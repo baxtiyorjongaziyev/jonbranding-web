@@ -1,0 +1,38 @@
+{
+  "vip": {
+    "name": "VIP",
+    "audience": "Eksportga chiqayotgan, marketplace yoki tarmoq do‘konga kirayotgan ishlab chiqaruvchilar uchun",
+    "features": [
+      "Neyming",
+      "Logotip",
+      "Firma uslubi",
+      "Brendbuk",
+      "Patent",
+      "Qadoq dizayni (3 mahsulot turi)"
+    ],
+    "duration": "35–45 kun"
+  },
+  "premium": {
+    "name": "PREMIUM",
+    "audience": "Brendini to‘liq tartibga solmoqchi bo‘lgan, o‘sayotgan biznes uchun",
+    "features": [
+      "Neyming",
+      "Logotip",
+      "Firma uslubi",
+      "Brendbuk",
+      "Patent"
+    ],
+    "duration": "30–35 kun",
+    "badge": "Ko‘p tanlanadi"
+  },
+  "standard": {
+    "name": "STANDART",
+    "audience": "Endi boshlayotgan yoki brendi hali yo‘q biznes uchun",
+    "features": [
+      "Neyming",
+      "Logotip",
+      "Patent"
+    ],
+    "duration": "20–25 kun"
+  }
+}

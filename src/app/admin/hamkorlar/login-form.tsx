@@ -1,5 +1,6 @@
 'use client';
-import { FC, useState } from 'react';
+import { FC, useRef, useState } from 'react';
+import uz from '@/locales/uz.json';
 
 type Props = {
   title?: string;
@@ -8,13 +9,16 @@ type Props = {
   labels?: { password: string; submit: string; error: string };
 };
 
-const LoginForm: FC<Props> = ({ title = 'Admin — Hamkorlar', scope = 'admin', labels = { password: 'Parol', submit: 'Kirish', error: "Parol noto'g'ri yoki ulanishda xato. Qayta urinib ko‘ring." } }) => {
+const LoginForm: FC<Props> = ({ title = 'Admin — Hamkorlar', scope = 'admin', labels = { password: uz.productBook.password, submit: uz.productBook.signIn, error: uz.productBook.loginError } }) => {
   const [secret, setSecret] = useState('');
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
+  const inFlight = useRef(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setError(false);
     try {
@@ -22,6 +26,7 @@ const LoginForm: FC<Props> = ({ title = 'Admin — Hamkorlar', scope = 'admin', 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ secret, scope }),
+        signal: AbortSignal.timeout(15_000),
       });
       if (res.ok) {
         window.location.reload();
@@ -31,6 +36,7 @@ const LoginForm: FC<Props> = ({ title = 'Admin — Hamkorlar', scope = 'admin', 
     } catch {
       setError(true);
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   };
@@ -41,6 +47,7 @@ const LoginForm: FC<Props> = ({ title = 'Admin — Hamkorlar', scope = 'admin', 
       <form onSubmit={submit} className="mt-6 space-y-4">
         <input
           type="password"
+          disabled={busy}
           value={secret}
           onChange={(e) => setSecret(e.target.value)}
           placeholder={labels.password}

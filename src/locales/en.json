@@ -2937,6 +2937,9 @@
     "noExtraDiscount": "Do not quote unlisted discounts or prices.",
     "painHeading": "Problems we solve for the customer",
     "now": "Now",
-    "withUs": "With us"
+    "withUs": "With us",
+    "estimate": "Estimate, from",
+    "promoCode": "Promo code",
+    "invalidPromo": "Invalid promo code. No additional discount applied."
   }
 }

@@ -6,22 +6,15 @@ import { BookOpen, Calculator, Check, ChevronDown, Copy, Package as PackageIcon,
 import type { SalesContent, Service, ServiceId } from '@/lib/sales-content';
 import type { Locale } from '@/lib/dictionaries';
 import type uz from '@/locales/uz.json';
+import { productBookQuote, priceNumber } from '@/lib/sales-content/quote';
+import { VALID_PROMO_CODES } from '@/lib/pricing';
 import { cn } from '@/lib/utils';
 
 export type ProductBookLabels = typeof uz.productBook;
 type Props = { content: SalesContent; lang: Locale; labels: ProductBookLabels };
 type Tab = 'services' | 'packages' | 'calc' | 'process' | 'faq';
 
-const TAB_IDS: Tab[] = ['services', 'packages', 'calc', 'process', 'faq'];
-
-/** Paket tarkibi xizmat ID larida (docs/NARXLAR.md 3-bo'lim: alohida narxlar yig'indisi `separate` ga teng). */
-const PACKAGE_SERVICES: Record<string, Partial<Record<ServiceId, number>>> = {
-  standard: { naming: 1, logo: 1, 'trademark-standard': 1 },
-  premium: { naming: 1, logo: 1, 'visual-identity': 1, brandbook: 1, 'trademark-standard': 1 },
-  vip: { naming: 1, logo: 1, 'visual-identity': 1, brandbook: 1, 'trademark-standard': 1, packaging: 1, 'packaging-extra': 2 },
-};
-
-const toNumber = (price: string) => Number(price.replace(/[^\d]/g, '')) || 0;
+const toNumber = priceNumber;
 const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0|,/g, ' ');
 
 const ServiceCard: FC<{ service: Service; group: string; currency: string; labels: ProductBookLabels }> = ({ service, group, currency, labels }) => {
@@ -43,7 +36,7 @@ const ServiceCard: FC<{ service: Service; group: string; currency: string; label
       await navigator.clipboard.writeText(pitch);
       if (attempt !== copyAttempt.current) return;
       setCopyState('copied');
-      resetTimer.current = setTimeout(() => setCopyState('idle'), 1500);
+      resetTimer.current = setTimeout(() => { setCopyState('idle'); }, 1500);
     } catch {
       if (attempt === copyAttempt.current) setCopyState('error');
     }
@@ -79,7 +72,7 @@ const ServiceCard: FC<{ service: Service; group: string; currency: string; label
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2554FF]">{labels.audience}</p>
               <p className="mt-1 text-slate-800">{service.audience}</p>
             </div>
-            {service.note ? <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{service.note}</p> : null}
+            {service.note ? <p className="rounded-xl bg-blue-50 p-3 text-sm text-[#0A0B0E]">{service.note}</p> : null}
             {service.addon ? (
               <p className="text-sm text-slate-700">{service.addon.label}: <b className="tabular-nums">{service.addon.price}</b></p>
             ) : null}
@@ -124,8 +117,17 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
   const [qty, setQty] = useState<Partial<Record<ServiceId, number>>>({});
   const [extraClasses, setExtraClasses] = useState(0);
   const [prepay, setPrepay] = useState(false);
-  const [promo, setPromo] = useState(false);
+  const [promoCode, setPromoCode] = useState('');
+  const [selectedPackageId, setSelectedPackageId] = useState<import('@/lib/sales-content').Package['id'] | null>(null);
+  const promo = VALID_PROMO_CODES.includes(promoCode.trim().toUpperCase());
 
+  const tabs = [
+    { id: 'services', label: labels.services },
+    { id: 'packages', label: labels.packages },
+    { id: 'calc', label: labels.calc },
+    { id: 'process', label: labels.process },
+    { id: 'faq', label: labels.faq },
+  ] satisfies { id: Tab; label: string }[];
   const currency = content.ui.currency;
   const services = useMemo(
     () => content.serviceGroups.flatMap((g) => g.items.map((s) => ({ ...s, group: g.title }))),
@@ -141,26 +143,19 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
   });
 
   const addonPrice = toNumber(byId.get('trademark-search')?.addon?.price ?? '0');
-  const subtotal =
-    services.reduce((sum, s) => sum + toNumber(s.price) * (qty[s.id] ?? 0), 0) +
-    (qty['trademark-search'] ? extraClasses * addonPrice : 0);
-
-  const covering = content.packages.filter((p) => {
-    const inside = PACKAGE_SERVICES[p.id];
-    if (!inside) return false;
-    const selected = Object.entries(qty).filter(([, n]) => (n ?? 0) > 0);
-    return selected.length > 0 && selected.every(([id, n]) => (inside[id as ServiceId] ?? 0) >= (n ?? 0));
-  });
-  const bestPackage = covering.sort((a, b) => toNumber(a.price) - toNumber(b.price))[0];
-
-  const base = bestPackage && toNumber(bestPackage.price) < subtotal ? toNumber(bestPackage.price) : subtotal;
+  const quote = productBookQuote(services, content.packages, qty, extraClasses, selectedPackageId);
+  const { subtotal, base, appliedPackage: bestPackage } = quote;
+  const amount = (n: number) => `${quote.estimate ? labels.estimate + ' ' : ''}${fmt(n)}`;
   const step1 = base * 0.9;
   const step2 = prepay ? step1 * 0.9 : step1;
   const step3 = promo ? step2 * 0.9 : step2;
 
   const setService = (id: ServiceId, n: number) => setQty((prev) => ({ ...prev, [id]: Math.max(0, n) }));
-  const applyPackage = (id: string) => {
-    setQty({ ...PACKAGE_SERVICES[id] });
+  const applyPackage = (id: import('@/lib/sales-content').Package['id']) => {
+    const selected = content.packages.find(p => p.id === id);
+    if (!selected) return;
+    setSelectedPackageId(id);
+    setQty({ ...selected.services });
     setExtraClasses(0);
     setTab('calc');
   };
@@ -196,18 +191,32 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
 
       <nav className="sticky top-16 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur" aria-label={labels.sections}>
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8" role="tablist">
-          {TAB_IDS.map((id) => (
+          {tabs.map(({ id, label }) => (
             <button
               key={id}
               role="tab"
+              id={`product-book-tab-${id}`}
+              aria-controls={`product-book-panel-${id}`}
+              tabIndex={tab === id ? 0 : -1}
               aria-selected={tab === id}
-              onClick={() => setTab(id)}
+              onClick={() => { setTab(id); }}
+              onKeyDown={(event) => {
+                const index = tabs.findIndex(item => item.id === id);
+                const next = event.key === 'Home' ? tabs.at(0)
+                  : event.key === 'End' ? tabs.at(-1)
+                    : event.key === 'ArrowRight' ? tabs.at((index + 1) % tabs.length)
+                      : event.key === 'ArrowLeft' ? tabs.at((index - 1 + tabs.length) % tabs.length) : undefined;
+                if (!next) return;
+                event.preventDefault();
+                setTab(next.id);
+                document.getElementById(`product-book-tab-${next.id}`)?.focus();
+              }}
               className={cn(
-                'min-h-[44px] whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors',
+                'min-h-[44px] whitespace-nowrap rounded-full border px-4 text-sm font-medium',
                 tab === id ? 'border-[#0A0B0E] bg-[#0A0B0E] text-white' : 'border-[#E5E7EB] hover:border-[#2554FF]/40 hover:text-[#2554FF]'
               )}
             >
-              {labels[id]}
+              {label}
             </button>
           ))}
         </div>
@@ -215,7 +224,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
 
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         {tab === 'services' ? (
-          <section>
+          <section role="tabpanel" id="product-book-panel-services" aria-labelledby="product-book-tab-services">
             <div className="mb-6 flex flex-col gap-3 sm:flex-row">
               <label className="relative flex-1">
                 <span className="sr-only">{labels.search}</span>
@@ -245,7 +254,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
         ) : null}
 
         {tab === 'packages' ? (
-          <section className="grid gap-4 md:grid-cols-3">
+          <section role="tabpanel" id="product-book-panel-packages" aria-labelledby="product-book-tab-packages" className="grid gap-4 md:grid-cols-3">
             {content.packages.map((p) => (
               <article key={p.name} className={cn('flex flex-col rounded-2xl border p-6', p.featured ? 'border-[#2554FF]' : 'border-[#E5E7EB]')}>
                 <div className="flex items-center justify-between">
@@ -259,7 +268,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
                   {p.features.map((f) => <li key={f} className="flex gap-2 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2554FF]" />{f}</li>)}
                 </ul>
                 <p className="mt-4 text-sm text-[#4B5563]">{labels.duration}: {p.duration}</p>
-                <button type="button" onClick={() => applyPackage(p.id)} className="mt-5 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0A0B0E] px-4 font-semibold text-white hover:bg-[#2554FF]">
+                <button type="button" onClick={() => { applyPackage(p.id); }} className="mt-5 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0A0B0E] px-4 font-semibold text-white hover:bg-[#2554FF]">
                   <Calculator className="h-4 w-4" /> {labels.calculate}
                 </button>
               </article>
@@ -271,7 +280,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
         ) : null}
 
         {tab === 'calc' ? (
-          <section className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+          <section role="tabpanel" id="product-book-panel-calc" aria-labelledby="product-book-tab-calc" className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
             <div className="space-y-2">
               {services.map((s) => {
                 const n = qty[s.id] ?? 0;
@@ -282,9 +291,9 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
                       <p className="text-sm tabular-nums text-[#4B5563]">{s.price} {currency}</p>
                     </div>
                     <div className="flex items-center gap-1">
-                      <button type="button" aria-label={`${s.name} ${labels.decrease}`} onClick={() => setService(s.id, n - 1)} className="h-11 w-11 rounded-lg border border-[#E5E7EB] text-lg">−</button>
+                      <button type="button" aria-label={`${s.name} ${labels.decrease}`} onClick={() => { setService(s.id, n - 1); }} className="h-11 w-11 rounded-lg border border-[#E5E7EB] text-lg">−</button>
                       <span className="w-6 text-center tabular-nums">{n}</span>
-                      <button type="button" aria-label={`${s.name} ${labels.increase}`} onClick={() => setService(s.id, n + 1)} className="h-11 w-11 rounded-lg border border-[#E5E7EB] text-lg">+</button>
+                      <button type="button" aria-label={`${s.name} ${labels.increase}`} onClick={() => { setService(s.id, n + 1); }} className="h-11 w-11 rounded-lg border border-[#E5E7EB] text-lg">+</button>
                     </div>
                   </div>
                 );
@@ -292,44 +301,44 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
               {qty['trademark-search'] ? (
                 <div className="flex items-center gap-3 rounded-xl border border-[#E5E7EB] p-3">
                   <p className="flex-1 text-sm">{labels.extraClasses} ({labels.each} {fmt(addonPrice)} {currency})</p>
-                  <input type="number" min={0} value={extraClasses} onChange={(e) => setExtraClasses(Math.max(0, Number(e.target.value)))} aria-label={labels.extraClasses} className="h-11 w-20 rounded-lg border border-[#E5E7EB] px-2 tabular-nums" />
+                  <input type="number" min={0} step={1} value={extraClasses} onChange={(e) => { setExtraClasses(Math.max(0, Math.floor(Number(e.target.value)))); }} aria-label={labels.extraClasses} className="h-11 w-20 rounded-lg border border-[#E5E7EB] px-2 tabular-nums" />
                 </div>
               ) : null}
             </div>
 
             <aside className="h-fit rounded-2xl bg-[#0A0B0E] p-6 text-white lg:sticky lg:top-36">
               <p className="text-sm text-slate-400">{labels.subtotal}</p>
-              <p className="text-3xl font-bold tabular-nums">{fmt(subtotal)} {currency}</p>
+              <p className="text-3xl font-bold tabular-nums">{amount(subtotal)} {currency}</p>
               {bestPackage && toNumber(bestPackage.price) < subtotal ? (
                 <p className="mt-3 rounded-xl bg-[#2554FF] p-3 text-sm">
-                  <PackageIcon className="mr-1 inline h-4 w-4" /> {bestPackage.name}: <b className="tabular-nums">{bestPackage.price} {currency}</b>. {labels.packageSuggestion}
+                  <PackageIcon className="mr-1 inline h-4 w-4" /> {bestPackage.name}: <b className="tabular-nums">{bestPackage.price} {currency}</b>{quote.extras > 0 ? <> + {amount(quote.extras)} {currency}</> : null}. {labels.packageSuggestion}
                 </p>
               ) : null}
               <div className="mt-6 space-y-3 border-t border-white/10 pt-4 text-sm">
                 <p className="font-semibold">{labels.cascade}</p>
-                <div className="flex justify-between"><span>{labels.exception}</span><span className="tabular-nums">{fmt(step1)}</span></div>
+                <div className="flex justify-between"><span>{labels.exception}</span><span className="tabular-nums">{amount(step1)}</span></div>
                 <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-2">
-                  <span><input type="checkbox" checked={prepay} onChange={(e) => setPrepay(e.target.checked)} className="mr-2" />{labels.prepay}</span>
-                  <span className="tabular-nums">{fmt(step2)}</span>
+                  <span><input type="checkbox" checked={prepay} onChange={(e) => { setPrepay(e.target.checked); }} className="mr-2" />{labels.prepay}</span>
+                  <span className="tabular-nums">{amount(step2)}</span>
                 </label>
                 <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-2">
-                  <span><input type="checkbox" checked={promo} onChange={(e) => setPromo(e.target.checked)} className="mr-2" />{labels.promo}</span>
-                  <span className="tabular-nums">{fmt(step3)}</span>
+                  <span>{labels.promo}<input value={promoCode} onChange={(e) => { setPromoCode(e.target.value); }} aria-label={labels.promoCode} placeholder={labels.promoCode} className="mt-2 min-h-[44px] w-full rounded-lg border border-white/30 bg-transparent px-2" />{promoCode && !promo ? <span role="status">{labels.invalidPromo}</span> : null}</span>
+                  <span className="tabular-nums">{amount(step3)}</span>
                 </label>
               </div>
               <div className="mt-4 border-t border-white/10 pt-4">
                 <p className="text-sm text-slate-400">{labels.total}</p>
-                <p className="text-4xl font-bold tabular-nums">{fmt(step3)} <span className="text-base font-normal">{currency}</span></p>
-                {!prepay ? <p className="mt-2 text-sm text-slate-300">{labels.installments.replace('{amount}', fmt(step3 / 2))}</p> : null}
+                <p className="text-4xl font-bold tabular-nums">{amount(step3)} <span className="text-base font-normal">{currency}</span></p>
+                {!prepay ? <p className="mt-2 text-sm text-slate-300">{labels.installments.replace('{amount}', amount(step3 / 2))}</p> : null}
                 <p className="mt-3 text-xs text-slate-400">{labels.arboun.replace('{fee}', content.arbounFee)}</p>
               </div>
-              <button type="button" onClick={() => { setQty({}); setExtraClasses(0); setPrepay(false); setPromo(false); }} className="mt-5 min-h-[44px] w-full rounded-xl border border-white/20 text-sm hover:bg-white/10">{labels.clear}</button>
+              <button type="button" onClick={() => { setQty({}); setExtraClasses(0); setPrepay(false); setPromoCode(''); setSelectedPackageId(null); }} className="mt-5 min-h-[44px] w-full rounded-xl border border-white/20 text-sm hover:bg-white/10">{labels.clear}</button>
             </aside>
           </section>
         ) : null}
 
         {tab === 'process' ? (
-          <section className="grid gap-8 lg:grid-cols-2">
+          <section role="tabpanel" id="product-book-panel-process" aria-labelledby="product-book-tab-process" className="grid gap-8 lg:grid-cols-2">
             <div>
               <h2 className="text-2xl font-bold">{labels.workflow}</h2>
               <ol className="mt-5 space-y-4">
@@ -348,7 +357,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
               <ul className="mt-5 space-y-2">
                 {content.guarantees.map((g) => <li key={g} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-[#2554FF]" />{g}</li>)}
               </ul>
-              <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
+              <div className="mt-8 rounded-2xl border border-[#2554FF] bg-blue-50 p-5 text-[#0A0B0E]">
                 <p className="flex items-center gap-2 font-semibold"><ShieldAlert className="h-5 w-5" /> {labels.redZone}</p>
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
                   <li>{labels.noRefund}</li>
@@ -370,7 +379,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
         ) : null}
 
         {tab === 'faq' ? (
-          <section className="mx-auto max-w-3xl space-y-3">
+          <section role="tabpanel" id="product-book-panel-faq" aria-labelledby="product-book-tab-faq" className="mx-auto max-w-3xl space-y-3">
             {content.faqs.map((f) => (
               <details key={f.q} className="group rounded-xl border border-[#E5E7EB] p-4">
                 <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 font-semibold">

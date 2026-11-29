@@ -9,14 +9,15 @@ import { uz, EXPERT_CHECK_SERVICE, BRAND_STRATEGY_SERVICE } from './uz';
 import { ru } from './ru';
 import { en } from './en';
 import { zh } from './zh';
-import type { SalesContent, ServiceId } from './types';
+import { getArbounFee } from './arboun';
+import type { SalesContent, LocalizedSalesContent, ServiceId } from './types';
 
 export type {
   Faq,
   Job,
   Package,
   ProcessStep,
-  SalesContent,
+  LocalizedSalesContent as SalesContent,
   SalesUi,
   Service,
   ServiceId,
@@ -27,8 +28,17 @@ export type {
 const BY_LOCALE: Record<string, SalesContent> = { uz, ru, en, zh };
 
 /** Til bo'yicha kontent. Noma'lum til kelsa — o'zbekcha (asosiy til). */
-export function getSalesContent(lang?: string): SalesContent {
-  return BY_LOCALE[lang ?? 'uz'] ?? uz;
+export function getSalesContent(lang?: string): LocalizedSalesContent {
+  const locale = lang ?? 'uz';
+  const content = BY_LOCALE[locale] ?? uz;
+  return {
+    ...content,
+    serviceGroups: content.serviceGroups.map(group => ({
+      ...group,
+      items: group.items.map(service => ({ ...service, priceKind: service.id === 'packaging-extra' ? 'starting' : 'fixed' })),
+    })),
+    arbounFee: getArbounFee(locale),
+  };
 }
 
 /**

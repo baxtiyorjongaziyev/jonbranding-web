@@ -1,4 +1,5 @@
 import { yearsLabel } from '@/lib/company-facts';
+import { ARBOUN_FEE_USD } from '@/lib/sales-content/arboun';
 const USD_TO_UZS_RATE = 12700;
 
 export const VALID_PROMO_CODES: readonly string[] = ['RAMAZON', 'PCG', 'TEZNATIJA', 'KURSDOSH', 'SALOM', 'ISTISNO'];
@@ -381,7 +382,7 @@ export const calculatePackagePrice = (
         savings: totalBeforeDiscounts - finalPrice,
         isPromoApplied,
         upfrontAmount,
-        arbounAmount: 50,
+        arbounAmount: ARBOUN_FEE_USD,
         arbounDays: 3,
     };
 }

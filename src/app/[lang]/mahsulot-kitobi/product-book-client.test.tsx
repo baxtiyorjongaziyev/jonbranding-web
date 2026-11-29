@@ -20,8 +20,10 @@ describe('product book locales', () => {
     expect(screen.getByRole('link', { name: labels.salesTechniques })).toHaveAttribute('href', `/${lang}/sotuv-texnikalari`);
     expect(screen.getByText(content.serviceGroups[0].items[0].name)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: labels.packages }));
-    const standard = content.packages.find(p => p.id === 'standard')!;
-    const card = screen.getByRole('heading', { name: standard.name }).closest('article')!;
+    const standard = content.packages.find(p => p.id === 'standard');
+    if (!standard) throw new Error('Standard package missing');
+    const card = screen.getByRole('heading', { name: standard.name }).closest('article');
+    if (!card) throw new Error('Package card missing');
     fireEvent.click(within(card).getByRole('button', { name: labels.calculate }));
     expect(screen.getByRole('tab', { name: labels.calc })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText(labels.total).nextElementSibling).toHaveTextContent('18 000 000');
@@ -37,13 +39,37 @@ describe('product book locales', () => {
     fireEvent.click(screen.getByRole('tab', { name: labels.calc }));
     expect(screen.getByText(labels.arboun.replace('{fee}', 'TEST FEE'))).toBeInTheDocument();
   });
+
+  it('navigates tabs with arrow, Home and End keys', async () => {
+    const { labels } = await setup();
+    const services = screen.getByRole('tab', { name: labels.services });
+    services.focus();
+    fireEvent.keyDown(services, { key: 'ArrowRight' });
+    expect(screen.getByRole('tab', { name: labels.packages })).toHaveFocus();
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'product-book-tab-packages');
+    fireEvent.keyDown(document.activeElement ?? services, { key: 'End' });
+    expect(screen.getByRole('tab', { name: labels.faq })).toHaveFocus();
+    fireEvent.keyDown(document.activeElement ?? services, { key: 'Home' });
+    expect(services).toHaveFocus();
+  });
+
+  it('applies the promo discount only for a valid code', async () => {
+    const { labels } = await setup();
+    fireEvent.click(screen.getByRole('tab', { name: labels.packages }));
+    fireEvent.click(screen.getAllByRole('button', { name: labels.calculate })[2]);
+    fireEvent.change(screen.getByRole('textbox', { name: labels.promoCode }), { target: { value: 'invalid' } });
+    expect(screen.getByText(labels.total).nextElementSibling).toHaveTextContent('18 000 000');
+    expect(screen.getByRole('status')).toHaveTextContent(labels.invalidPromo);
+    fireEvent.change(screen.getByRole('textbox', { name: labels.promoCode }), { target: { value: ' salom ' } });
+    expect(screen.getByText(labels.total).nextElementSibling).toHaveTextContent('16 200 000');
+  });
 });
 
 describe('copy feedback', () => {
   async function openPitch() {
     const { content, labels } = await setup();
     const service = content.serviceGroups[0].items[0];
-    fireEvent.click(screen.getByRole('button', { name: new RegExp(service.name) }));
+    fireEvent.click(screen.getByText(service.name).closest('button') ?? (() => { throw new Error('Service button missing'); })());
     return { labels, service };
   }
 
@@ -65,9 +91,9 @@ describe('copy feedback', () => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn().mockResolvedValue(undefined) } });
     const { labels } = await openPitch();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: labels.copy })); });
-    act(() => vi.advanceTimersByTime(1000));
+    await act(async () => { vi.advanceTimersByTime(1000); });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: labels.copied })); });
-    act(() => vi.advanceTimersByTime(500));
+    await act(async () => { vi.advanceTimersByTime(500); });
     expect(screen.getByRole('status')).toHaveTextContent(labels.copied);
     act(() => vi.advanceTimersByTime(1000));
     expect(screen.getByRole('status')).toBeEmptyDOMElement();

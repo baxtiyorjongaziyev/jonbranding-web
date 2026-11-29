@@ -1,3 +1,4 @@
+import { getPackages } from './packages';
 /**
  * Sotuv kontenti — O'ZBEK (asosiy til).
  *
@@ -5,7 +6,7 @@
  * Uzbek-first: har qanday o'zgarish avval shu faylda, keyin ru/en/zh ga.
  */
 
-import type { Package, SalesContent, Service, ServiceGroup } from './types';
+import type { SalesContent, Service, ServiceGroup } from './types';
 
 export const SERVICE_GROUPS: ServiceGroup[] = [
   {
@@ -217,40 +218,7 @@ export const BRAND_STRATEGY_SERVICE: Service = SERVICE_GROUPS
   .flatMap((group) => group.items)
   .find((item) => item.id === 'brand-strategy')!;
 
-export const PACKAGES: Package[] = [
-  {
-    id: 'vip',
-    name: 'VIP',
-    price: '70 000 000',
-    separate: '85 000 000',
-    saving: '15 000 000',
-    audience: 'Eksportga chiqayotgan, marketplace yoki tarmoq do‘konga kirayotgan ishlab chiqaruvchilar uchun',
-    features: ['Neyming', 'Logotip', 'Firma uslubi', 'Brendbuk', 'Patent', 'Qadoq dizayni (3 mahsulot turi)'],
-    duration: '35–45 kun',
-  },
-  {
-    id: 'premium',
-    name: 'PREMIUM',
-    price: '55 000 000',
-    separate: '65 000 000',
-    saving: '10 000 000',
-    audience: 'Brendini to‘liq tartibga solmoqchi bo‘lgan, o‘sayotgan biznes uchun',
-    features: ['Neyming', 'Logotip', 'Firma uslubi', 'Brendbuk', 'Patent'],
-    duration: '30–35 kun',
-    featured: true,
-    badge: 'Ko‘p tanlanadi',
-  },
-  {
-    id: 'standard',
-    name: 'STANDART',
-    price: '20 000 000',
-    separate: '23 000 000',
-    saving: '3 000 000',
-    audience: 'Endi boshlayotgan yoki brendi hali yo‘q biznes uchun',
-    features: ['Neyming', 'Logotip', 'Patent'],
-    duration: '20–25 kun',
-  },
-];
+export const PACKAGES = getPackages('uz');
 
 export const FAQS = [
   {
@@ -336,7 +304,6 @@ export const PRICE_FACTORS = [
 ];
 
 export const uz: SalesContent = {
-  arbounFee: '$50',
   serviceGroups: SERVICE_GROUPS,
   packages: PACKAGES,
   faqs: FAQS,

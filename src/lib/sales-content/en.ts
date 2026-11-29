@@ -1,3 +1,4 @@
+import { getPackages } from './packages';
 /**
  * Sotuv kontenti — INGLIZ tili.
  *
@@ -5,7 +6,7 @@
  * O'zgarish avval uz.ts da, keyin bu yerda.
  */
 
-import type { Package, SalesContent, ServiceGroup } from './types';
+import type { SalesContent, ServiceGroup } from './types';
 
 const SERVICE_GROUPS: ServiceGroup[] = [
   {
@@ -207,43 +208,9 @@ const SERVICE_GROUPS: ServiceGroup[] = [
   },
 ];
 
-const PACKAGES: Package[] = [
-  {
-    id: 'vip',
-    name: 'VIP',
-    price: '70 000 000',
-    separate: '85 000 000',
-    saving: '15 000 000',
-    audience: 'For producers going into export, marketplaces or retail chains',
-    features: ['Naming', 'Logo', 'Visual identity', 'Brandbook', 'Trademark', 'Packaging (3 SKU)'],
-    duration: '35–45 days',
-  },
-  {
-    id: 'premium',
-    name: 'PREMIUM',
-    price: '55 000 000',
-    separate: '65 000 000',
-    saving: '10 000 000',
-    audience: 'For a growing business that wants the brand fully in order',
-    features: ['Naming', 'Logo', 'Visual identity', 'Brandbook', 'Trademark'],
-    duration: '30–35 days',
-    featured: true,
-    badge: 'Most chosen',
-  },
-  {
-    id: 'standard',
-    name: 'STANDARD',
-    price: '20 000 000',
-    separate: '23 000 000',
-    saving: '3 000 000',
-    audience: 'For those just starting out, or with no brand yet',
-    features: ['Naming', 'Logo', 'Trademark'],
-    duration: '20–25 days',
-  },
-];
+const PACKAGES = getPackages('en');
 
 export const en: SalesContent = {
-  arbounFee: 'US$50',
   serviceGroups: SERVICE_GROUPS,
   packages: PACKAGES,
   faqs: [

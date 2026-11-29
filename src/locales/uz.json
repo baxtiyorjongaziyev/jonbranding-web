@@ -2951,6 +2951,9 @@
     "noExtraDiscount": "Ro‘yxatda yo‘q chegirma yoki narx aytmang.",
     "painHeading": "Mijoz qaysi muammodan qutuladi",
     "now": "Hozir",
-    "withUs": "Biz bilan"
+    "withUs": "Biz bilan",
+    "estimate": "Taxminan, dan",
+    "promoCode": "Promokod",
+    "invalidPromo": "Promokod yaroqsiz. Qo‘shimcha chegirma qo‘llanmadi."
   }
 }

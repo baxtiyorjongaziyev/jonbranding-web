@@ -1,3 +1,10 @@
+## 2026-11-29 — PR #412 quality follow-up
+- Removed duplicated package code: canonical prices, stable IDs and service membership in sales-content/packages.ts; locale text in sales-content/package-labels/*.json. Arboun amount shared by product book, pricing engine and KP builder.
+- Fixed analyzer findings without disabling rules. Package quotes retain discounts with standalone add-ons; starting-price remainders show estimates, extra classes are whole counts and charged per search; promo codes use the central allowlist.
+- Added keyboard tab navigation and accessible panels; warnings use the approved palette. Login prevents concurrent requests and times out after 15 seconds, with dictionary defaults.
+- Verification: local full harness 108 files/754 tests passed, then focused 20 tests passed after keyboard coverage; lint and design detector passed. Chromium authenticated E2E passed across 4 locales and 375/768/1280px. Dedicated PR E2E added.
+- Remote checks will rerun after push. Vercel GitHub check reports Account is blocked; connector reads do not expose an unblock reason. No paid changes or production deployment performed. Unrelated Oisha edits excluded.
+
 ## 2026-11-29 — PR #411 product-book follow-up
 - Checked merged main (9308bfc1) and PR #411 review comments. Fixed route-language rendering for uz/ru/en/zh, centralized Arboun fee, and clipboard failure feedback.
 - Product-book UI, login and metadata use locale dictionaries; sales content and links use the route locale. Stable package IDs preserve selection across translated names.

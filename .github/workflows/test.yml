@@ -88,7 +88,28 @@ jobs:
           NEXT_PUBLIC_OISHA_API_URL: ${{ secrets.NEXT_PUBLIC_OISHA_API_URL }}
           NEXT_TELEMETRY_DISABLED: '1'
 
-  # E2E faqat main'ga push'da — PR'larni ~2 daqiqa kutdirmaslik uchun.
+  # Product-book regression runs on PRs; the broader E2E suite also runs on main.
+  product-book-e2e:
+    name: Product book Chromium E2E
+    needs: test
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify product book in Chromium
+        run: npx playwright test tests/product-book.spec.ts --project=chromium --reporter=list
+        env:
+          SALES_TEAM_SECRET: product-book-ci-test-only
+          NEXT_TELEMETRY_DISABLED: '1'
+
+  # Full E2E remains on main pushes.
   e2e:
     name: Playwright Chromium E2E
     needs: test

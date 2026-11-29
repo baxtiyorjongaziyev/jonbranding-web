@@ -2945,6 +2945,9 @@
     "noExtraDiscount": "请勿报出未列明的折扣或价格。",
     "painHeading": "为客户解决的问题",
     "now": "现在",
-    "withUs": "与我们合作后"
+    "withUs": "与我们合作后",
+    "estimate": "估算，起价",
+    "promoCode": "优惠码",
+    "invalidPromo": "优惠码无效，未应用额外折扣。"
   }
 }
