@@ -5,9 +5,10 @@ type Props = {
   title?: string;
   /** `team` — sotuv jamoasi paroli ham qabul qilinadi (SALES_TEAM_SECRET). */
   scope?: 'admin' | 'team';
+  labels?: { password: string; submit: string; error: string };
 };
 
-const LoginForm: FC<Props> = ({ title = 'Admin — Hamkorlar', scope = 'admin' }) => {
+const LoginForm: FC<Props> = ({ title = 'Admin — Hamkorlar', scope = 'admin', labels = { password: 'Parol', submit: 'Kirish', error: "Parol noto'g'ri yoki ulanishda xato. Qayta urinib ko‘ring." } }) => {
   const [secret, setSecret] = useState('');
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -16,16 +17,21 @@ const LoginForm: FC<Props> = ({ title = 'Admin — Hamkorlar', scope = 'admin' }
     e.preventDefault();
     setBusy(true);
     setError(false);
-    const res = await fetch('/api/admin/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ secret, scope }),
-    });
-    setBusy(false);
-    if (res.ok) {
-      window.location.reload();
-    } else {
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ secret, scope }),
+      });
+      if (res.ok) {
+        window.location.reload();
+      } else {
+        setError(true);
+      }
+    } catch {
       setError(true);
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -37,17 +43,18 @@ const LoginForm: FC<Props> = ({ title = 'Admin — Hamkorlar', scope = 'admin' }
           type="password"
           value={secret}
           onChange={(e) => setSecret(e.target.value)}
-          placeholder="Parol"
+          placeholder={labels.password}
+          aria-label={labels.password}
           className="w-full rounded-xl border px-4 py-3"
           autoFocus
         />
-        {error && <p className="text-sm font-bold text-red-600">Parol noto'g'ri</p>}
+        {error && <p role="alert" className="text-sm font-bold text-red-600">{labels.error}</p>}
         <button
           type="submit"
           disabled={busy}
           className="w-full rounded-full bg-primary py-3 font-black text-white disabled:opacity-60"
         >
-          Kirish
+          {labels.submit}
         </button>
       </form>
     </main>

@@ -38,6 +38,7 @@ export type ServiceGroup = {
 };
 
 export type Package = {
+  id: 'standard' | 'premium' | 'vip';
   name: string;
   price: string;
   separate: string;
@@ -131,6 +132,8 @@ export type SalesUi = {
 };
 
 export type SalesContent = {
+  /** Localized Arboun fee; shared by sales surfaces. */
+  arbounFee: string;
   serviceGroups: ServiceGroup[];
   packages: Package[];
   faqs: Faq[];

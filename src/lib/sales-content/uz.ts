@@ -219,6 +219,7 @@ export const BRAND_STRATEGY_SERVICE: Service = SERVICE_GROUPS
 
 export const PACKAGES: Package[] = [
   {
+    id: 'vip',
     name: 'VIP',
     price: '70 000 000',
     separate: '85 000 000',
@@ -228,6 +229,7 @@ export const PACKAGES: Package[] = [
     duration: '35–45 kun',
   },
   {
+    id: 'premium',
     name: 'PREMIUM',
     price: '55 000 000',
     separate: '65 000 000',
@@ -239,6 +241,7 @@ export const PACKAGES: Package[] = [
     badge: 'Ko‘p tanlanadi',
   },
   {
+    id: 'standard',
     name: 'STANDART',
     price: '20 000 000',
     separate: '23 000 000',
@@ -333,6 +336,7 @@ export const PRICE_FACTORS = [
 ];
 
 export const uz: SalesContent = {
+  arbounFee: '$50',
   serviceGroups: SERVICE_GROUPS,
   packages: PACKAGES,
   faqs: FAQS,

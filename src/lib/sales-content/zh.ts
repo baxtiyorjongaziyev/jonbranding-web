@@ -209,6 +209,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
 
 const PACKAGES: Package[] = [
   {
+    id: 'vip',
     name: 'VIP',
     price: '70 000 000',
     separate: '85 000 000',
@@ -218,6 +219,7 @@ const PACKAGES: Package[] = [
     duration: '35–45 天',
   },
   {
+    id: 'premium',
     name: 'PREMIUM',
     price: '55 000 000',
     separate: '65 000 000',
@@ -229,6 +231,7 @@ const PACKAGES: Package[] = [
     badge: '多数人的选择',
   },
   {
+    id: 'standard',
     name: '标准版',
     price: '20 000 000',
     separate: '23 000 000',
@@ -240,6 +243,7 @@ const PACKAGES: Package[] = [
 ];
 
 export const zh: SalesContent = {
+  arbounFee: '50美元',
   serviceGroups: SERVICE_GROUPS,
   packages: PACKAGES,
   faqs: [
