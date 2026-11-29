@@ -95,7 +95,7 @@ describe('copy feedback', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: labels.copied })); });
     await act(async () => { vi.advanceTimersByTime(500); });
     expect(screen.getByRole('status')).toHaveTextContent(labels.copied);
-    act(() => vi.advanceTimersByTime(1000));
+    await act(async () => { vi.advanceTimersByTime(1000); });
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: labels.copy })); });
     cleanup();
