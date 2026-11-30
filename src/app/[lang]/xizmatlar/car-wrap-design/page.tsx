@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import ServiceJsonLd from '@/components/structured-data/service-json-ld';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import CarWrapDesignClient from './car-wrap-design-client';
-import { pageTitle } from '@/lib/seo';
+import { getPageAlternates, pageTitle } from '@/lib/seo';
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -28,9 +29,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title: pageTitle(metadata.title),
     description: metadata.description,
     keywords: metadata.keywords,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: getPageAlternates(
+      (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as Locale,
+      '/xizmatlar/car-wrap-design',
+    ),
     openGraph: {
       title: metadata.title,
       description: metadata.description,
@@ -59,5 +61,19 @@ export default async function Page(props: Props) {
   const { lang } = await props.params;
   const translations = await getPageTranslations(lang);
 
-  return <CarWrapDesignClient translations={translations} />;
+  const locale = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as Locale;
+
+  return (
+    <>
+      <ServiceJsonLd
+        lang={locale}
+        path="/xizmatlar/car-wrap-design"
+        name={translations.metadata.title}
+        description={translations.metadata.description}
+        faqs={translations.faq.items.map((item: { question: string; answer: string }) => ({ q: item.question, a: item.answer }))}
+        faqLang={locale}
+      />
+      <CarWrapDesignClient translations={translations} />
+    </>
+  );
 }
