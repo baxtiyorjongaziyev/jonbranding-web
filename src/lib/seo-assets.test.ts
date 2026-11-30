@@ -25,20 +25,19 @@ describe('SEO operational assets', () => {
     expect(llms).toContain('https://www.jonbranding.uz/zh');
   });
 
-  it('schedules weekly draft blog generation in vercel.json without bypassing drafts', () => {
-    const vercel = JSON.parse(readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')) as {
-      crons?: Array<{ path: string; schedule: string }>;
-    };
-    const blogCron = vercel.crons?.find((entry) => entry.path === '/api/blog-agent');
-    expect(blogCron).toBeDefined();
-    expect(blogCron?.schedule).toBeTruthy();
+  it('runs the daily blog autopilot from Cloudflare cron with a quality gate', () => {
+    const wrangler = readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+    expect(wrangler).toContain('"crons": ["0 4 * * *"]');
+    const vercel = readFileSync(path.join(ROOT, 'vercel.json'), 'utf8');
+    expect(vercel).not.toContain('/api/blog-agent');
 
-    const blogAgentSource = readFileSync(
-      path.join(ROOT, 'src/app/api/blog-agent/route.ts'),
-      'utf8',
-    );
-    expect(blogAgentSource).toContain('drafts.${randomUUID()}');
-    expect(blogAgentSource).toContain('Tovar belgisini');
-    expect(blogAgentSource).toContain('Brendbuk');
+    const runtime = readFileSync(path.join(ROOT, 'scripts/website-security-runtime.cjs'), 'utf8');
+    expect(runtime).toContain('.scheduled = async function');
+    expect(runtime).toContain('/api/blog-agent');
+
+    const blogAgentSource = readFileSync(path.join(ROOT, 'src/app/api/blog-agent/route.ts'), 'utf8');
+    expect(blogAgentSource).toContain('checkArticleQuality');
+    expect(blogAgentSource).toContain('drafts.${id}');
+    expect(blogAgentSource).toContain('BLOG_AUTOPILOT');
   });
 });
