@@ -104,8 +104,32 @@ raqam — topilmaydi).
 
 ## Kunlik keys sync (Telegram → sayt + LinkedIn/blog qoralamalari)
 
-`setup.sh` qo'shimcha ravishda `portfolio-bot-daily.timer` o'rnatadi — har kuni
-**10:00 (Toshkent)** da `dist/daily.js` bir marta ishlaydi:
+**Asosiy joy — GitHub Actions (24/7 bulutda, kompyuter yoqiq bo'lishi shart emas):**
+`.github/workflows/case-sync.yml` har kuni **10:00 (Toshkent)** da ishlaydi. Actions →
+"Daily case sync" → *Run workflow* orqali qo'lda ham (standart: dry-run) ishga tushiriladi.
+Cloudflare Workers emas, chunki Telegram userbot (gramjs/MTProto) xom TCP ulanish talab qiladi.
+
+GitHub → Settings → Secrets and variables → Actions ga egasi qo'yadigan secret'lar
+(qiymatlar repoga va chatga yozilmaydi):
+
+| Secret | Izoh |
+|---|---|
+| `TG_API_ID`, `TG_API_HASH` | my.telegram.org |
+| `TG_SESSION` | `npm run auth` natijasi (yoki Oisha `USERBOT_SESSION_STRING`, kanal o'qiy olsa) |
+| `TG_NOTIFY_CHAT_ID` | qoralamalar yuboriladigan chat |
+| `GEMINI_API_KEY` | LinkedIn tarjima/SEO; bo'lmasa xom shablon |
+| `SANITY_TOKEN` | Editor huquqli token |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | **Oisha'dagi bilan bir xil**: service-account JSON'ning o'zi (fayl yo'li emas). Oisha ham shu nomli env'dan faylni tiklaydi (`src/entrypoint/daemon_tasks.py`). Portfolio papkasi shu service account emailiga "Viewer" qilib ulashilgan bo'lishi shart |
+| `DRIVE_PARENT_FOLDER_ID` | `JonBranding/Portfolio` papkasining Drive ID'si (URL'dagi `folders/<ID>`) |
+
+Secret'lar qo'yilmaguncha workflow xatosiz o'tkazib yuboriladi (notice). Holat fayli
+`actions/cache` da saqlanadi, hisobot — run artifact'ida (30 kun).
+
+VM varianti (`setup.sh`) ham saqlangan: u qo'shimcha ravishda `portfolio-bot-daily.timer`
+o'rnatadi. **Ikkalasini birga yoqmang** — bittasini tanlang (dublikat bo'lmaydi, lekin
+qoralamalar ikki marta kelishi mumkin).
+
+Har ikkala joyda `dist/daily.js` bir marta ishlaydi:
 
 1. `TG_CHANNEL_IDS` dagi birinchi kanalning oxirgi `DAILY_LIMIT` (40) xabarini o'qiydi,
    albomlarni bitta postga birlashtiradi.

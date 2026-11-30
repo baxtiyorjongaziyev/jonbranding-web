@@ -1,0 +1,102 @@
+name: Daily case sync (Telegram -> Sanity + drafts)
+
+# 24/7 bulutda: egasining kompyuteri kerak emas. Har kuni 10:00 Toshkent (05:00 UTC).
+# Kod: services/portfolio-bot/src/daily.ts. Batafsil: services/portfolio-bot/deploy/README.md
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry-run (Sanity/Telegram ga yozmaydi)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: case-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: services/portfolio-bot
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: services/portfolio-bot/package-lock.json
+
+      - name: Check required secrets
+        id: check
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
+        run: |
+          if [ -z "$TG_API_ID" ] || [ -z "$TG_SESSION" ] || [ -z "$SANITY_TOKEN" ]; then
+            echo "::notice::TG_API_ID / TG_SESSION / SANITY_TOKEN secret'lari yo'q — case sync o'tkazib yuborildi."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.check.outputs.ready == 'true'
+        run: npm ci && npm run build && npm test
+
+      # Holat fayli (qaysi postlar ishlangani) ishga tushirishlar orasida saqlanadi.
+      # Yo'qolsa ham dublikat chiqmaydi: Sanity _id + brend nomi bo'yicha tekshiruv bor.
+      - if: steps.check.outputs.ready == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: services/portfolio-bot/state
+          key: case-sync-state-${{ github.run_id }}
+          restore-keys: case-sync-state-
+
+      - name: Run daily sync
+        if: steps.check.outputs.ready == 'true'
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          TG_CHANNEL_IDS: '@JonBranding'
+          TG_NOTIFY_CHAT_ID: ${{ secrets.TG_NOTIFY_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SANITY_PROJECT_ID: h6ymmj0v
+          SANITY_DATASET: production
+          SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
+          DRIVE_PARENT_FOLDER_ID: ${{ secrets.DRIVE_PARENT_FOLDER_ID }}
+          # Oisha bilan bir xil naqsh: secret ichida xom service-account JSON, ishga tushganda faylga yoziladi.
+          SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+        run: |
+          if [ -n "$SA_JSON" ]; then
+            umask 077
+            printf '%s' "$SA_JSON" > "$RUNNER_TEMP/sa.json"
+            export GOOGLE_SERVICE_ACCOUNT_JSON="$RUNNER_TEMP/sa.json"
+          else
+            echo "::warning::GOOGLE_SERVICE_ACCOUNT_JSON yo'q — rasmlar faqat Telegram albomidan olinadi."
+          fi
+          node dist/daily.js
+          rm -f "$RUNNER_TEMP/sa.json"
+
+      - if: always() && steps.check.outputs.ready == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: services/portfolio-bot/state
+          key: case-sync-state-${{ github.run_id }}
+
+      - if: always() && steps.check.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: case-sync-report-${{ github.run_id }}
+          path: services/portfolio-bot/state/reports/
+          if-no-files-found: ignore
+          retention-days: 30
