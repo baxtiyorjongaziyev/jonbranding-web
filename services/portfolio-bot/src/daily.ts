@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { groupPosts, isCaseCandidate, matchExistingCase, postKey, type ChannelMessage, type ChannelPost, type KnownCase } from './case-filter.js';
 import { loadState, saveState, isDone } from './state.js';
@@ -124,7 +125,7 @@ async function main() {
     } else if (DRY_RUN) {
       console.log(`[daily] ${key} — YANGI. Dry-run: Sanity'ga yozilmaydi (albom: ${post.mediaCount} rasm)`);
     } else {
-      const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'daily-'));
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'daily-'));
       try {
         const images = client ? await downloadAlbum(client, post, tmp) : [];
         const { processPost } = await import('./pipeline.js');

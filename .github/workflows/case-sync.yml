@@ -49,7 +49,7 @@ jobs:
           fi
 
       - if: steps.check.outputs.ready == 'true'
-        run: npm ci && npm run build && npm test
+        run: npm ci --ignore-scripts && npm run build && npm test
 
       # Holat fayli (qaysi postlar ishlangani) ishga tushirishlar orasida saqlanadi.
       # Yo'qolsa ham dublikat chiqmaydi: Sanity _id + brend nomi bo'yicha tekshiruv bor.
