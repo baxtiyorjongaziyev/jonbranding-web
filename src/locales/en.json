@@ -2876,7 +2876,60 @@
     "faqTitle": "Questions and answers",
     "pricesLink": "All prices and packages"
   },
+  "salesBook": {
+    "heading": "Sales book",
+    "intro": "Listen to the customer, ask a question and agree on the next step.",
+    "skipLesson": "Go to example conversations",
+    "lesson": {
+      "title": "What can you learn in a first conversation?",
+      "intro": "Listen first. Choose a question below to see that part of the lesson.",
+      "chapters": [
+        {
+          "title": "Need",
+          "text": "Ask: “What problem would you like to solve?”"
+        },
+        {
+          "title": "Timing",
+          "text": "“When would you like to start?”"
+        },
+        {
+          "title": "Decision",
+          "text": "“Who else will help make the final decision?”"
+        },
+        {
+          "title": "Budget",
+          "text": "“How much are you planning to spend on this work?”"
+        }
+      ],
+      "unavailable": "The video could not play. You can follow each step using the pictures and notes below."
+    }
+  },
   "productBook": {
+    "examples": {
+      "logo": "The SAVOD logo on a sign.",
+      "identity": "Look at the Diletta cards side by side. Their colours and lettering make them recognisable as one brand.",
+      "guide": "A brand guide shows how to use the logo, colours and typefaces."
+    },
+    "lesson": {
+      "title": "How is a logo different from a visual identity?",
+      "intro": "Take a look at SAVOD. Play the video or choose a picture to jump to that example.",
+      "chapters": [
+        {
+          "title": "The sign",
+          "text": "The SAVOD lettering and its outline form the logo."
+        },
+        {
+          "title": "The mug",
+          "text": "The same lettering and purple colour appear on the mug."
+        },
+        {
+          "title": "The book covers",
+          "text": "Familiar colours and lettering tie the covers to the other objects. Together, these choices form a visual identity."
+        }
+      ],
+      "unavailable": "The video could not play. You can follow each step using the pictures and notes below."
+    },
+    "skipLesson": "Go to services",
     "title": "Product book — for sales",
     "description": "Internal Jon Branding product book: services, packages and pricing calculator.",
     "loginTitle": "Product book — team access",

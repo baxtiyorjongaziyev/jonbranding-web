@@ -1,5 +1,7 @@
 'use client';
 
+import BookLesson from '@/components/sales/book-lesson';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type FC } from 'react';
 import { BookOpen, Calculator, Check, ChevronDown, Copy, Package as PackageIcon, Search, ShieldAlert } from 'lucide-react';
@@ -17,7 +19,14 @@ type Tab = 'services' | 'packages' | 'calc' | 'process' | 'faq';
 const toNumber = priceNumber;
 const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0|,/g, ' ');
 
+const examples: Partial<Record<ServiceId, { image: string; caption: keyof ProductBookLabels['examples'] }>> = {
+  logo: { image: '/images/book-lessons/sign.webp', caption: 'logo' },
+  'visual-identity': { image: '/images/cms/diletta-cards.webp', caption: 'identity' },
+  brandbook: { image: '/images/cms/brandbook-guide.webp', caption: 'guide' },
+};
+
 const ServiceCard: FC<{ service: Service; group: string; currency: string; labels: ProductBookLabels }> = ({ service, group, currency, labels }) => {
+  const example = examples[service.id];
   const [open, setOpen] = useState(false);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -63,6 +72,12 @@ const ServiceCard: FC<{ service: Service; group: string; currency: string; label
       {open ? (
         <div className="grid gap-5 border-t border-slate-200 p-5 md:grid-cols-2">
           <div className="space-y-4">
+            {example && (
+              <figure>
+                <Image unoptimized src={example.image} alt="" width={640} height={360} className="aspect-video w-full rounded-xl object-cover" />
+                <figcaption className="mt-2 text-sm text-slate-600">{labels.examples[example.caption]}</figcaption>
+              </figure>
+            )}
             <p className="text-slate-700">{service.lead}</p>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2554FF]">{labels.benefit}</p>
@@ -163,7 +178,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
   return (
     <main className="min-h-screen bg-white text-[#0A0B0E]">
       <section className="border-b border-[#E5E7EB]">
-        <div className="mx-auto max-w-6xl px-4 pb-12 pt-28 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 pb-2 pt-24 sm:px-6 lg:px-8">
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#2554FF]">
             <BookOpen className="h-4 w-4" /> {labels.internal}
           </p>
@@ -174,22 +189,12 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
             {labels.intro}{' '}
             <Link href={`/${lang}/sotuv-texnikalari`} className="font-semibold text-[#2554FF] underline-offset-4 hover:underline">{labels.salesTechniques}</Link>
           </p>
-          <dl className="mt-8 grid max-w-2xl grid-cols-3 gap-4">
-            {[
-              [String(services.length), labels.serviceCount],
-              [String(content.packages.length), labels.packageCount],
-              ['50 / 50', labels.paymentStage],
-            ].map(([v, l]) => (
-              <div key={l} className="border-l-2 border-[#2554FF] pl-3">
-                <dt className="text-2xl font-bold tabular-nums">{v}</dt>
-                <dd className="text-sm text-[#4B5563]">{l}</dd>
-              </div>
-            ))}
-          </dl>
+          <a href="#product-book-navigation" className="mt-2 inline-flex min-h-11 items-center font-semibold text-[#2554FF] underline underline-offset-4">{labels.skipLesson}</a>
+          <BookLesson lesson="savod" copy={labels.lesson} lang={lang} />
         </div>
       </section>
 
-      <nav className="sticky top-16 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur" aria-label={labels.sections}>
+      <nav id="product-book-navigation" className="scroll-mt-20 sticky top-16 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur" aria-label={labels.sections}>
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8" role="tablist">
           {tabs.map(({ id, label }) => (
             <button

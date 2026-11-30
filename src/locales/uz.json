@@ -2890,7 +2890,60 @@
     "faqTitle": "Savol-javob",
     "pricesLink": "Barcha narxlar va paketlar"
   },
+  "salesBook": {
+    "heading": "Sotuv kitobi",
+    "intro": "Mijozni tinglash, savol berish va keyingi qadamni kelishib olish uchun qo‘llanma.",
+    "skipLesson": "Suhbat misollariga o‘tish",
+    "lesson": {
+      "title": "Birinchi suhbatda nimani bilib olish kerak?",
+      "intro": "Avval tinglang. Quyidagi to‘rt savoldan mijozingizga mosini tanlab, videoda ko‘ring.",
+      "chapters": [
+        {
+          "title": "Ehtiyoj",
+          "text": "Mijozdan so‘rang: «Hozir qaysi masalani hal qilmoqchisiz?»"
+        },
+        {
+          "title": "Vaqt",
+          "text": "«Ishni qachon boshlamoqchisiz?»"
+        },
+        {
+          "title": "Qaror",
+          "text": "«Yakuniy qarorni kim bilan birga qabul qilasiz?»"
+        },
+        {
+          "title": "Budjet",
+          "text": "«Bu ish uchun qancha mablag‘ ajratishni rejalashtirgansiz?»"
+        }
+      ],
+      "unavailable": "Video ochilmadi. Har bir qadamni pastdagi rasmlar va izohlar orqali ko‘rishingiz mumkin."
+    }
+  },
   "productBook": {
+    "examples": {
+      "logo": "SAVOD peshlavhasidagi logotip.",
+      "identity": "Diletta kartochkalarini yonma-yon ko‘ring. Rang va yozuv uslubi ularni bir brendga bog‘laydi.",
+      "guide": "Brend qo‘llanmasida logotip, rang va shriftlarni qanday ishlatish ko‘rsatiladi."
+    },
+    "lesson": {
+      "title": "Logotip va firma uslubi nimasi bilan farq qiladi?",
+      "intro": "SAVOD misolida ko‘ring. Videoni yoqing yoki rasmlardan birini tanlang.",
+      "chapters": [
+        {
+          "title": "Peshlavhadagi belgi",
+          "text": "SAVOD yozuvi va uning shakli birgalikda logotipni hosil qiladi."
+        },
+        {
+          "title": "Qo‘ldagi krujka",
+          "text": "Shu yozuv va binafsha rang krujkada ham takrorlanadi."
+        },
+        {
+          "title": "Kitob muqovalari",
+          "text": "Muqovalarda ham tanish rang va yozuv bor. Turli buyumlarni shu tarzda bir-biriga bog‘lash firma uslubi deyiladi."
+        }
+      ],
+      "unavailable": "Video ochilmadi. Har bir qadamni pastdagi rasmlar va izohlar orqali ko‘rishingiz mumkin."
+    },
+    "skipLesson": "Xizmatlarga o‘tish",
     "title": "Mahsulot kitobi — sotuvchilar uchun",
     "description": "Jon Branding sotuvchilari uchun ichki mahsulot kitobi: xizmatlar, paketlar, narx kalkulyatori.",
     "loginTitle": "Mahsulot kitobi — jamoa uchun",

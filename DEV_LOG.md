@@ -1,3 +1,7 @@
+## 2026-11-30 | Illustrated team books
+
+Added a chaptered SAVOD visual identity lesson to the product book and a four-question first-conversation lesson to the sales book. Both use compact local video, picture navigation, native captions and readable steps. Service cards include visual examples and sales techniques expand on demand. Chromium coverage exercises captions, seeking, image decoding and the mobile layout.
+
 ## 2026-11-29 — PR #412 quality follow-up
 - Removed duplicated package code: canonical prices, stable IDs and service membership in sales-content/packages.ts; locale text in sales-content/package-labels/*.json. Arboun amount shared by product book, pricing engine and KP builder.
 - Fixed analyzer findings without disabling rules. Package quotes retain discounts with standalone add-ons; starting-price remainders show estimates, extra classes are whole counts and charged per search; promo codes use the central allowlist.
