@@ -60,6 +60,8 @@ const telegramTexts = () =>
 describe('/api/blog-agent autopilot', () => {
   it('rejects requests without the cron secret', async () => {
     expect((await call('', 'Bearer wrong')).status).toBe(401);
+    process.env.AMOCRM_CRON_SECRET = 'crm-secret';
+    expect((await call('?force=1', 'Bearer crm-secret')).status).toBe(401);
   });
 
   it('publishes a passing article and pings IndexNow + Telegram', async () => {
@@ -91,10 +93,14 @@ describe('/api/blog-agent autopilot', () => {
   });
 
   it('does not write twice on the same Tashkent day', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-01T20:30:00Z')); // Toshkentda 2-dekabr 01:30
     mocks.fetchSanity.mockResolvedValueOnce(1);
     const json = await (await call()).json();
     expect(json.skipped).toBe(true);
+    expect(mocks.fetchSanity.mock.calls[0][1]).toEqual({ since: '2026-12-01T19:00:00.000Z' });
     expect(mocks.generate).not.toHaveBeenCalled();
+    vi.useRealTimers();
   });
 
   it('fails before generation with an actionable error when write token is missing', async () => {
@@ -108,6 +114,8 @@ describe('/api/blog-agent autopilot', () => {
   it('stops when BLOG_AUTOPILOT=off', async () => {
     process.env.BLOG_AUTOPILOT = 'off';
     expect((await (await call()).json()).skipped).toBe(true);
+    expect((await (await call('?force=1')).json()).skipped).toBe(true);
+    expect(mocks.create).not.toHaveBeenCalled();
   });
 
   it('dry run generates and checks without writing', async () => {

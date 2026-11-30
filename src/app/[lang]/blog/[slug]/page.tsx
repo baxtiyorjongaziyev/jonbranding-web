@@ -308,7 +308,7 @@ export default async function BlogPostPage(props: Props) {
         {faqItems.length > 0 && (
           <section className="mt-14 border-t border-slate-200 pt-8" aria-labelledby="article-faq">
             <h2 id="article-faq" className="text-2xl font-bold text-[#0A0B0E]">
-              {safeLang === 'uz' ? 'Ko‘p beriladigan savollar' : safeLang === 'ru' ? 'Частые вопросы' : safeLang === 'zh' ? '常见问题' : 'FAQ'}
+              {dictionary.blogPost.faqTitle}
             </h2>
             <dl className="mt-6 space-y-6">
               {faqItems.map((item) => (
@@ -324,7 +324,7 @@ export default async function BlogPostPage(props: Props) {
         {relatedService && (
           <p className="mt-10 text-base">
             <Link href={getLocalizedPath(safeLang, relatedService)} className="font-semibold text-[#2554FF] underline underline-offset-4 hover:text-[#1D4ED8]">
-              {safeLang === 'uz' ? 'Xizmat haqida batafsil →' : safeLang === 'ru' ? 'Подробнее об услуге →' : safeLang === 'zh' ? '了解服务详情 →' : 'More about this service →'}
+              {dictionary.blogPost.relatedService}
             </Link>
           </p>
         )}

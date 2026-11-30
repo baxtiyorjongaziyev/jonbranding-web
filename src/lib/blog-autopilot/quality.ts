@@ -75,7 +75,14 @@ function checkFacts(text: string, now: Date): QualityIssue[] {
       issues.push({ code: 'UNVERIFIED_NUMBER', message: `Tasdiqlanmagan raqam: "${match[0].trim()}" (faqat company-facts.ts)` });
     }
   }
-  if (/\d ?%/.test(text)) {
+  const founded = text.match(/(\d{4})-yil(?:da|dan)? (?:beri|tashkil|asos)/i);
+  if (founded && Number(founded[1]) !== FOUNDED_YEAR) {
+    issues.push({ code: 'UNVERIFIED_NUMBER', message: `Tasdiqlanmagan yil: "${founded[0]}"` });
+  }
+  if (/\d ?so.?m/i.test(text)) {
+    issues.push({ code: 'INVENTED_PRICE', message: 'Aniq narx yozilmaydi — /narxlar sahifasiga havola' });
+  }
+  if (/\d ?(?:%|foiz)/i.test(text)) {
     issues.push({ code: 'INVENTED_STAT', message: 'Foiz ko‘rinishidagi statistika — manbasiz raqam taqiqlangan' });
   }
   return issues;
@@ -129,8 +136,14 @@ export function checkArticleQuality(
 
   const letters = text.replace(/[^\p{L}]/gu, '');
   const cyrillic = text.replace(/[^Ѐ-ӿ]/g, '');
-  if (letters.length && cyrillic.length / letters.length > 0.02) {
+  if (cyrillic.length > 0) {
     issues.push({ code: 'NOT_LATIN', message: 'Matn o‘zbek lotin yozuvida bo‘lishi kerak (kirill aralashgan)' });
+  }
+
+  // Ingliz yoki boshqa lotin tilidagi matn "uz" bo'lib chiqmasin: o'zbekcha belgilar va so'zlar bo'lishi shart.
+  const uzMarkers = (lower.match(/(?:va|uchun|bilan|qanday|nima|bo[‘’']lsa|kerak)|[og][‘’']/g) ?? []).length;
+  if (letters.length && uzMarkers < wordCount(text) / 20) {
+    issues.push({ code: 'NOT_UZBEK', message: 'Matn o‘zbek tilida emasdek ko‘rinadi' });
   }
 
   return issues;

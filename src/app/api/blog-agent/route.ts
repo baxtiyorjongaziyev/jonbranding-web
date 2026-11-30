@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 import { client, SANITY_TAGS } from '@/sanity/lib/client';
-import { isAuthorizedCronRequest } from '@/lib/cron-auth';
+import { safeCompare } from '@/lib/security';
 import { logger } from '@/lib/logger';
 import { slugify } from '@/lib/slug';
 import { SITE_URL } from '@/lib/seo';
@@ -17,7 +17,7 @@ import { generateArticle } from '@/lib/blog-autopilot/generate';
 import { pingIndexNow, resubmitGoogleSitemap } from '@/lib/blog-autopilot/indexing';
 import { markdownToPortableText } from '@/lib/blog-autopilot/portable-text';
 import { checkArticleQuality, type GeneratedArticle, type QualityIssue } from '@/lib/blog-autopilot/quality';
-import { pickTopic, topicFromTitle, type BlogTopic, type ExistingPost } from '@/lib/blog-autopilot/topics';
+import { isDuplicateTopic, pickTopic, topicFromTitle, type BlogTopic, type ExistingPost } from '@/lib/blog-autopilot/topics';
 
 // Kunlik blog avtomati (docs/BLOG-AVTOMAT.md). Cloudflare cron har kuni 09:00 (Toshkent)
 // shu yo'lni Bearer CRON_SECRET bilan chaqiradi. Bitta chuqur o'zbekcha maqola:
@@ -26,6 +26,13 @@ export const maxDuration = 300;
 
 const MAX_ATTEMPTS = 2;
 const AUTHOR = 'Baxtiyorjon Gaziyev';
+
+/** Faqat CRON_SECRET: amoCRM cron kaliti blogga yozolmasin. */
+function isBlogCronRequest(req: NextRequest): boolean {
+  const secret = process.env.CRON_SECRET?.trim();
+  const header = req.headers.get('authorization') || '';
+  return Boolean(secret) && header.startsWith('Bearer ') && safeCompare(header.slice(7).trim(), secret!);
+}
 
 type SanityWriter = ReturnType<typeof client.withConfig>;
 
@@ -56,7 +63,7 @@ function tashkentDayStart(now: Date): string {
 }
 
 export async function GET(req: NextRequest) {
-  if (!isAuthorizedCronRequest(req)) {
+  if (!isBlogCronRequest(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   const params = req.nextUrl.searchParams;
@@ -64,7 +71,7 @@ export async function GET(req: NextRequest) {
   const force = params.get('force') === '1';
 
   // To'xtatish: Workers secret/var BLOG_AUTOPILOT=off (deploy shart emas).
-  if (process.env.BLOG_AUTOPILOT?.trim().toLowerCase() === 'off' && !dryRun && !force) {
+  if (process.env.BLOG_AUTOPILOT?.trim().toLowerCase() === 'off' && !dryRun) {
     return NextResponse.json({ skipped: true, reason: 'BLOG_AUTOPILOT=off' });
   }
 
@@ -76,7 +83,7 @@ export async function GET(req: NextRequest) {
       { status: 503 },
     );
   }
-  const writer = client.withConfig({ token: token ?? undefined, apiVersion: '2024-04-14', useCdn: false });
+  const writer = client.withConfig({ token: token ?? undefined, apiVersion: '2024-04-14', useCdn: false, perspective: 'raw' });
   const now = new Date();
 
   try {
@@ -95,6 +102,9 @@ export async function GET(req: NextRequest) {
     );
     const manual = params.get('topic')?.trim().slice(0, 160);
     const topic: BlogTopic | null = manual ? topicFromTitle(manual) : pickTopic(existing, now);
+    if (manual && topic && !force && isDuplicateTopic(topic, existing)) {
+      return NextResponse.json({ skipped: true, reason: 'Bu mavzuda maqola bor' }, { status: 409 });
+    }
     if (!topic) {
       await notifyOwner('<b>Blog avtomati</b>: mavzu rejasi tugadi. src/lib/blog-autopilot/topics.ts ga yangi mavzu qo‘shing.');
       return NextResponse.json({ skipped: true, reason: 'Mavzular tugadi' });
@@ -116,7 +126,8 @@ export async function GET(req: NextRequest) {
     }
 
     const slug = await uniqueSlug(writer, slugify(article.title, 80) || slugify(topic.title, 80));
-    const id = randomUUID();
+    // Kunlik deterministik ID: bir vaqtda kelgan ikki so'rovdan bittasi create'da yiqiladi.
+    const id = force ? randomUUID() : `blog-autopilot-${tashkentDayStart(now).slice(0, 10)}`;
     const doc = {
       _id: passed ? id : `drafts.${id}`,
       _type: 'post',

@@ -911,6 +911,8 @@
     "rssLabel": "RSS 订阅"
   },
   "blogPost": {
+    "faqTitle": "常见问题",
+    "relatedService": "了解服务详情 →",
     "author": "作者",
     "ctaTitle": "这篇文章有用吗？",
     "ctaDesc": "现在是时候从理论转向实践了。与我们一起将您的品牌提升到一个新的水平。",

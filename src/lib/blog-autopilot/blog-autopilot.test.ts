@@ -34,6 +34,10 @@ describe('quality gate', () => {
   it('rejects numbers not from company-facts and invented percentages', () => {
     const result = codes(goodArticle({ content: `${goodArticle().content}\n\n350 dan ortiq mijoz. Sotuv 40% oshdi.` }));
     expect(result).toEqual(expect.arrayContaining(['UNVERIFIED_NUMBER', 'INVENTED_STAT']));
+    const extra = (line: string) => codes(goodArticle({ content: `${goodArticle().content}\n\n${line}` }));
+    expect(extra('Sotuv 40 foizga oshdi.')).toContain('INVENTED_STAT');
+    expect(extra('2017-yildan beri ishlaymiz.')).toContain('UNVERIFIED_NUMBER');
+    expect(extra("Narxi 5 000 000 so'm.")).toContain('INVENTED_PRICE');
   });
 
   it('requires length, FAQ, answer-first, service link', () => {
@@ -44,7 +48,9 @@ describe('quality gate', () => {
   it('flags translation calques and Cyrillic', () => {
     const calques = 'Bugungi kunda logotip muhim rol o‘ynaydi. Shuni ta’kidlash joizki, zamonaviy dunyoda hammasi o‘zgardi.';
     expect(codes(goodArticle({ content: `${goodArticle().content}\n\n${calques}` }))).toContain('CALQUE');
-    expect(codes(goodArticle({ content: `${goodArticle().content}\n\n${'Логотип очень важен для бизнеса. '.repeat(10)}` }))).toContain('NOT_LATIN');
+    expect(codes(goodArticle({ content: `${goodArticle().content}\n\nЛоготип.` }))).toContain('NOT_LATIN');
+    const english = `${'A logo is the face of a brand and the team draws sketches before choosing a direction. '.repeat(120)}[x](${HREF})`;
+    expect(codes(goodArticle({ content: english, faq: [] }))).toContain('NOT_UZBEK');
   });
 });
 
@@ -103,6 +109,8 @@ describe('IndexNow', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('skips without key', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
     expect((await pingIndexNow(['https://www.jonbranding.uz/blog/x'], 'https://www.jonbranding.uz', ''))[0].ok).toBe(false);
   });
 
@@ -111,7 +119,8 @@ describe('IndexNow', () => {
     vi.stubGlobal('fetch', fetchMock);
     const results = await pingIndexNow(['https://www.jonbranding.uz/blog/x'], 'https://www.jonbranding.uz', 'abc123');
     expect(results.every((r) => r.ok)).toBe(true);
-    const payload = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['https://api.indexnow.org/indexnow', 'https://yandex.com/indexnow']);
+    const payload = JSON.parse(fetchMock.mock.calls[1][1].body);
     expect(payload).toMatchObject({ host: 'www.jonbranding.uz', key: 'abc123', keyLocation: 'https://www.jonbranding.uz/indexnow-key.txt' });
   });
 });
