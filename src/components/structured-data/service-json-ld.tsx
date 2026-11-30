@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { getLocalizedAbsoluteUrl, type Locale } from '@/lib/i18n/locale';
 import { safeJsonStringify } from '@/lib/security';
 import { ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
@@ -128,8 +127,8 @@ export default function ServiceJsonLd({
   };
 
   return (
-    <Script
-      id={`json-ld-service-${path.split('/').filter(Boolean).pop()}`}
+    <script
+      id={`json-ld-service-${lang}-${path.split('/').filter(Boolean).pop()}`}
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: safeJsonStringify(graph) }}
     />
