@@ -1,6 +1,7 @@
+import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 const ROOT = process.cwd();
 
@@ -32,12 +33,31 @@ describe('SEO operational assets', () => {
     expect(vercel).not.toContain('/api/blog-agent');
 
     const runtime = readFileSync(path.join(ROOT, 'scripts/website-security-runtime.cjs'), 'utf8');
-    expect(runtime).toContain('.scheduled = async function');
-    expect(runtime).toContain('/api/blog-agent');
 
     const blogAgentSource = readFileSync(path.join(ROOT, 'src/app/api/blog-agent/route.ts'), 'utf8');
     expect(blogAgentSource).toContain('checkArticleQuality');
     expect(blogAgentSource).toContain('drafts.${id}');
     expect(blogAgentSource).toContain('BLOG_AUTOPILOT');
+  });
+
+  it('scheduled handler dispatches the blog-agent request through the worker', async () => {
+    const { wrapperSource } = createRequire(import.meta.url)('../../scripts/website-security-runtime.cjs');
+    const fetch = vi.fn(async (_request: Request) => new Response("ok"));
+    const worker: { fetch: typeof fetch; scheduled?: (c: unknown, e: unknown, x: unknown) => Promise<void> } = { fetch };
+    new Function('o', wrapperSource('o'))(worker);
+    const limiter = { limit: async () => ({ success: true }) };
+    const waits: Promise<unknown>[] = [];
+    const ctx = { waitUntil: (p: Promise<unknown>) => waits.push(p) };
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+
+    await worker.scheduled!({}, { CRON_SECRET: 's', JB_API_LIMIT: limiter, JB_PAGE_LIMIT: limiter }, ctx);
+    await Promise.all(waits);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    const request = fetch.mock.calls[0][0];
+    expect(request.url).toBe('https://www.jonbranding.uz/api/blog-agent');
+    expect(request.headers.get('authorization')).toBe('Bearer s');
+
+    await worker.scheduled!({}, { CRON_SECRET: 's', BLOG_AUTOPILOT: 'off' }, ctx);
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 });

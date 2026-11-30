@@ -57,7 +57,9 @@ describe('quality gate', () => {
 describe('topics', () => {
   it('covers all 8 services with a /xizmatlar link and unique ids', () => {
     expect(TOPIC_CLUSTERS.map((c) => c.id)).toHaveLength(8);
-    TOPIC_CLUSTERS.forEach((c) => expect(c.serviceHref).toMatch(/^\/xizmatlar\//));
+    expect(new Set(TOPIC_CLUSTERS.map((c) => c.serviceHref))).toEqual(
+      new Set(['logo-dizayni', 'qadoq-dizayni', 'patent', 'brandbook', 'neyming', 'firmenniy-stil', 'posm-materiallar', 'car-wrap-design'].map((slug) => `/xizmatlar/${slug}`)),
+    );
     const ids = allTopics().map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
@@ -102,6 +104,7 @@ describe('generation helpers', () => {
     expect(blocks[0].markDefs[0].href).toBe('/xizmatlar/logo-dizayni');
     expect(blocks[0].children.some((c) => c.marks.includes('strong'))).toBe(true);
     expect(blocks.slice(2).map((b) => b.listItem)).toEqual(['bullet', 'bullet', 'number']);
+    expect(blocks.slice(2).map((b) => b.children.map((c) => c.text).join(''))).toEqual(['bir', 'ikki', 'birinchi']);
   });
 });
 
