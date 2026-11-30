@@ -31,7 +31,8 @@ const AUTHOR = 'Baxtiyorjon Gaziyev';
 function isBlogCronRequest(req: NextRequest): boolean {
   const secret = process.env.CRON_SECRET?.trim();
   const header = req.headers.get('authorization') || '';
-  return Boolean(secret) && header.startsWith('Bearer ') && safeCompare(header.slice(7).trim(), secret!);
+  if (!secret || !header.startsWith('Bearer ')) return false;
+  return safeCompare(header.slice(7).trim(), secret);
 }
 
 type SanityWriter = ReturnType<typeof client.withConfig>;
