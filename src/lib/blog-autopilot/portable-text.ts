@@ -1,7 +1,6 @@
 // Gemini qaytargan Markdown'ni Sanity Portable Text bloklariga aylantiradi:
 // ## / ### sarlavhalar, - va 1. ro'yxatlar, **qalin** va [havola](/yo'l).
-let keyCounter = 0;
-const key = () => `k${(keyCounter += 1).toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+const key = () => `k${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
 
 type Span = { _type: 'span'; _key: string; text: string; marks: string[] };
 type MarkDef = { _type: 'link'; _key: string; href: string };

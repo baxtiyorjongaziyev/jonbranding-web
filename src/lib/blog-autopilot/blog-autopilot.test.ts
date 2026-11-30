@@ -5,29 +5,12 @@ import { buildPrompt, parseArticle } from './generate';
 import { pingIndexNow } from './indexing';
 import { markdownToPortableText } from './portable-text';
 import { checkArticleQuality, type GeneratedArticle } from './quality';
+import { sampleArticle } from './test-article';
 import { allTopics, isDuplicateTopic, pickTopic, TOPIC_CLUSTERS, topicFromTitle } from './topics';
 
 const HREF = '/xizmatlar/logo-dizayni';
-const answer =
-  'Toshkentda logotip narxi dizaynerning tajribasi, konsepsiyalar soni va topshiriladigan fayllar to‘plamiga bog‘liq. Arzon variant tez tayyorlanadi, lekin keyin bosma va tashqi reklamada muammo chiqaradi. Professional jarayonda brif, tahlil, eskizlar va barcha vektor formatlar bor, shuning uchun natija yillar davomida ishlaydi.';
-const body = Array.from({ length: 20 }, (_, i) =>
-  `## ${i + 1}-savol: nimaga e'tibor berish kerak?\n\nLogotip ustida ishlaganda biz avval biznesning maqsadini aniqlaymiz, keyin raqobatchilarni ko'rib chiqamiz va eskizlar chizamiz. Har bir variantni kichik o'lchamda, oq-qora rangda va katta banner ustida sinab ko'ramiz. Shunda belgi telefon ekranida ham, peshlavhada ham bir xil yaxshi o'qiladi va mijoz uni tez eslab qoladi.`,
-).join('\n\n');
-
-function goodArticle(overrides: Partial<GeneratedArticle> = {}): GeneratedArticle {
-  return {
-    title: 'Toshkentda logotip narxi nimaga bog‘liq: amaliy yo‘riqnoma',
-    description: 'Logotip narxi tajriba, konsepsiyalar soni va fayllar to‘plamiga bog‘liq. Qanday tanlashni va nimaga pul to‘lashni tushuntiramiz.',
-    content: `${answer}\n\n${body}\n\nBatafsil: [Logotip dizayni](${HREF}). ${CLIENTS_COUNT}+ mijoz va ${PROJECTS_COUNT}+ loyiha tajribasi.`,
-    faq: [
-      { question: 'Logotip necha kunda tayyor bo‘ladi?', answer: 'Odatda bir hafta atrofida.' },
-      { question: 'Qaysi fayllar beriladi?', answer: 'SVG, PDF va PNG.' },
-      { question: 'Logotipni keyin o‘zgartirsa bo‘ladimi?', answer: 'Ha, kelishilgan tahrirlar doirasida.' },
-    ],
-    keywords: ['logotip narxi'],
-    ...overrides,
-  };
-}
+const goodArticle = (overrides: Partial<GeneratedArticle> = {}) =>
+  sampleArticle(HREF, `${CLIENTS_COUNT}+ mijoz va ${PROJECTS_COUNT}+ loyiha tajribasi.`, overrides);
 
 const codes = (article: GeneratedArticle) => checkArticleQuality(article, { serviceHref: HREF }).map((i) => i.code);
 

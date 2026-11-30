@@ -66,7 +66,7 @@ function checkFacts(text: string, now: Date): QualityIssue[] {
     loyiha: [PROJECTS_COUNT],
     yil: [years],
   };
-  const claim = /(\d[\d\s]*)\s*\+?\s*(?:dan\s+ortiq\s+|ta\s+)?(mijoz|loyiha|yil(?:lik)?\s+tajriba|yildan\s+beri)/gi;
+  const claim = /(\d{1,3}(?: \d{3})*|\d+) ?\+? ?(?:dan ortiq |ta )?(mijoz|loyiha|yil(?:lik)?\s+tajriba|yildan\s+beri)/gi;
   for (const match of text.matchAll(claim)) {
     const value = Number(match[1].replace(/\s/g, ''));
     const kind = match[2].toLowerCase().startsWith('mijoz') ? 'mijoz' : match[2].toLowerCase().startsWith('loyiha') ? 'loyiha' : 'yil';
@@ -75,7 +75,7 @@ function checkFacts(text: string, now: Date): QualityIssue[] {
       issues.push({ code: 'UNVERIFIED_NUMBER', message: `Tasdiqlanmagan raqam: "${match[0].trim()}" (faqat company-facts.ts)` });
     }
   }
-  if (/\d+(?:[.,]\d+)?\s*%/.test(text)) {
+  if (/\d ?%/.test(text)) {
     issues.push({ code: 'INVENTED_STAT', message: 'Foiz ko‘rinishidagi statistika — manbasiz raqam taqiqlangan' });
   }
   return issues;

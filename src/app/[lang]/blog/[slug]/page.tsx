@@ -23,6 +23,7 @@ import {
   getAllPostSlugs,
   getPostData,
 } from '@/lib/blog-posts';
+import { TOPIC_CLUSTERS } from '@/lib/blog-autopilot/topics';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
 
@@ -226,11 +227,10 @@ export default async function BlogPostPage(props: Props) {
   };
 
   const faqItems: Array<{ question: string; answer: string }> = Array.isArray(post.faq)
-    ? post.faq.filter((item: { question?: string; answer?: string }) => item?.question && item?.answer)
+    ? post.faq.filter((item: { question?: string; answer?: string }) => item.question && item.answer)
     : [];
   const faqJsonLd = faqItems.length
     ? {
-        '@context': 'https://schema.org',
         '@type': 'FAQPage',
         '@id': `${canonical}#faq`,
         mainEntity: faqItems.map((item) => ({
@@ -240,18 +240,17 @@ export default async function BlogPostPage(props: Props) {
         })),
       }
     : null;
-  const relatedService = typeof post.relatedService === 'string' && post.relatedService.startsWith('/xizmatlar/')
-    ? post.relatedService
-    : null;
+  // Faqat ma'lum xizmat yo'llari (CMS qiymati to'g'ridan-to'g'ri href'ga tushmaydi).
+  const relatedService = TOPIC_CLUSTERS.find((cluster) => cluster.serviceHref === post.relatedService)?.serviceHref ?? null;
+  const structuredData = faqJsonLd
+    ? { '@context': 'https://schema.org', '@graph': [articleJsonLd, faqJsonLd] }
+    : articleJsonLd;
 
   return (
     <div className="min-h-screen bg-white pt-32 pb-24 text-[#0A0B0E] relative overflow-hidden border-b border-slate-100">
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-500/5 blur-[130px] pointer-events-none z-0" />
       <Script id="json-ld-breadcrumb-post" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbJsonLd) }} />
-      <Script id="json-ld-article" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(articleJsonLd) }} />
-      {faqJsonLd && (
-        <Script id="json-ld-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(faqJsonLd) }} />
-      )}
+      <Script id="json-ld-article" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(structuredData) }} />
 
       <article className="container mx-auto px-4 max-w-3xl relative z-10">
         <Link href={`/${safeLang}/blog`} className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#0A0B0E] transition-colors mb-8 font-medium">

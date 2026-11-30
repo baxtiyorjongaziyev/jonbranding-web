@@ -19,23 +19,9 @@ vi.mock('@/sanity/lib/client', () => ({
 vi.mock('@/lib/blog-autopilot/generate', () => ({ generateArticle: mocks.generate }));
 
 import { GET } from './route';
+import { sampleArticle } from '@/lib/blog-autopilot/test-article';
 
-const section = (i: number) =>
-  `## ${i}-savol: logotipda nimaga qarash kerak?\n\nLogotip ustida ishlaganda avval biznes maqsadini aniqlaymiz, keyin raqobatchilarni ko'rib chiqamiz va eskizlar chizamiz. Har variantni kichik o'lchamda, oq-qora rangda va katta banner ustida sinab ko'ramiz. Shunda belgi telefon ekranida ham, peshlavhada ham bir xil yaxshi o'qiladi va mijoz uni tez eslab qoladi.`;
-
-function article(extra = '', href = '/xizmatlar/logo-dizayni') {
-  return {
-    title: 'Toshkentda logotip narxi nimaga bog‘liq: amaliy yo‘riqnoma',
-    description: 'Logotip narxi tajriba, konsepsiyalar soni va fayllar to‘plamiga bog‘liq. Qanday tanlashni va nimaga pul to‘lashni tushuntiramiz.',
-    content: `Toshkentda logotip narxi dizaynerning tajribasi, konsepsiyalar soni va topshiriladigan fayllar to‘plamiga bog‘liq. Arzon variant tez tayyorlanadi, lekin keyin bosma va tashqi reklamada muammo chiqaradi. Professional jarayonda brif, tahlil, eskizlar va barcha vektor formatlar bor.\n\n${Array.from({ length: 20 }, (_, i) => section(i + 1)).join('\n\n')}\n\nBatafsil: [Xizmat](${href}). ${extra}`,
-    faq: [
-      { question: 'Logotip necha kunda tayyor bo‘ladi?', answer: 'Odatda bir hafta atrofida.' },
-      { question: 'Qaysi fayllar beriladi?', answer: 'SVG, PDF va PNG.' },
-      { question: 'Keyin o‘zgartirsa bo‘ladimi?', answer: 'Ha, kelishilgan tahrirlar doirasida.' },
-    ],
-    keywords: ['logotip narxi'],
-  };
-}
+const article = (extra = '', href = '/xizmatlar/logo-dizayni') => sampleArticle(href, extra);
 
 const ENV = { ...process.env };
 let fetchMock: ReturnType<typeof vi.fn>;
