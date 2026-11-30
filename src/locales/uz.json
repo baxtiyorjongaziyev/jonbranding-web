@@ -913,6 +913,8 @@
     "rssLabel": "RSS tasmasi"
   },
   "blogPost": {
+    "faqTitle": "Ko‘p beriladigan savollar",
+    "relatedService": "Xizmat haqida batafsil →",
     "author": "Muallif",
     "ctaTitle": "Maqola yoqdimi?",
     "ctaDesc": "Biznesingiz uchun professional yechim oling.",

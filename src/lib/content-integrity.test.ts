@@ -1,34 +1,26 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
 import { getPortfolioFallback, type PortfolioProject } from '@/lib/portfolio-fallbacks';
 import uz from '@/locales/uz.json';
 import ru from '@/locales/ru.json';
 import en from '@/locales/en.json';
 import zh from '@/locales/zh.json';
 
-// "Atelier" dizayn shablonidan qolgan to'qima mijozlar va natijalar. Ular hech
-// qachon Jon.Branding mijozi bo'lmagan — saytga qaytib kirmasligi kerak.
-// Mijoz natijasi faqat portfolio'dagi tasdiqlangan keysdan olinadi.
-const FABRICATED_CLIENTS = [
-  'Qumri Coffee',
-  'Teshabay osh',
-  'Humo Fintech',
-  'Oltin Bulut',
-  'Nur Sopol',
-  "Sardor Ro'ziyev",
-  'Malika Karimova',
-  'Rustam Xolmatov',
-];
+// To'qima mijozlar ro'yxati: src/lib/fabricated-clients.ts (o'zi tekshiruvdan chetda).
 
 const SRC_DIR = path.resolve(process.cwd(), 'src');
-const SELF = path.resolve(process.cwd(), 'src/lib/content-integrity.test.ts');
+const SELF = [
+  path.resolve(process.cwd(), 'src/lib/content-integrity.test.ts'),
+  path.resolve(process.cwd(), 'src/lib/fabricated-clients.ts'),
+];
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const full = path.join(dir, name);
     if (statSync(full).isDirectory()) return sourceFiles(full);
-    return /\.(tsx?|json|md)$/.test(name) && full !== SELF ? [full] : [];
+    return /\.(tsx?|json|md)$/.test(name) && !SELF.includes(full) ? [full] : [];
   });
 }
 

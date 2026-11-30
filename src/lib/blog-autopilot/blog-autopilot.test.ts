@@ -1,0 +1,129 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CLIENTS_COUNT, PROJECTS_COUNT } from '@/lib/company-facts';
+import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
+import { buildPrompt, parseArticle } from './generate';
+import { pingIndexNow } from './indexing';
+import { markdownToPortableText } from './portable-text';
+import { checkArticleQuality, type GeneratedArticle } from './quality';
+import { sampleArticle } from './test-article';
+import { allTopics, isDuplicateTopic, pickTopic, TOPIC_CLUSTERS, topicFromTitle } from './topics';
+
+const HREF = '/xizmatlar/logo-dizayni';
+const goodArticle = (overrides: Partial<GeneratedArticle> = {}) =>
+  sampleArticle(HREF, `${CLIENTS_COUNT}+ mijoz va ${PROJECTS_COUNT}+ loyiha tajribasi.`, overrides);
+
+const codes = (article: GeneratedArticle) => checkArticleQuality(article, { serviceHref: HREF }).map((i) => i.code);
+
+describe('quality gate', () => {
+  it('passes a clean article', () => {
+    expect(codes(goodArticle())).toEqual([]);
+  });
+
+  it.each(['Biz brend yaratamiz', 'logotip yaratib beramiz', 'Biz buni yaratdik'])('rejects banned verb: %s', (phrase) => {
+    expect(codes(goodArticle({ content: `${goodArticle().content}\n\n${phrase}.` }))).toContain('BANNED_VERB');
+  });
+
+  it('rejects javon', () => {
+    expect(codes(goodArticle({ content: `${goodArticle().content}\n\nMahsulot javonda turadi.` }))).toContain('JAVON');
+  });
+
+  it('rejects fabricated clients', () => {
+    expect(codes(goodArticle({ content: `${goodArticle().content}\n\n${FABRICATED_CLIENTS[0]} bilan ishladik.` }))).toContain('FAKE_CLIENT');
+  });
+
+  it('rejects numbers not from company-facts and invented percentages', () => {
+    const result = codes(goodArticle({ content: `${goodArticle().content}\n\n350 dan ortiq mijoz. Sotuv 40% oshdi.` }));
+    expect(result).toEqual(expect.arrayContaining(['UNVERIFIED_NUMBER', 'INVENTED_STAT']));
+    const extra = (line: string) => codes(goodArticle({ content: `${goodArticle().content}\n\n${line}` }));
+    expect(extra('Sotuv 40 foizga oshdi.')).toContain('INVENTED_STAT');
+    expect(extra('2017-yildan beri ishlaymiz.')).toContain('UNVERIFIED_NUMBER');
+    expect(extra("Narxi 5 000 000 so'm.")).toContain('INVENTED_PRICE');
+  });
+
+  it('requires length, FAQ, answer-first, service link', () => {
+    const result = codes(goodArticle({ content: '## Sarlavha\n\nQisqa matn.', faq: [] }));
+    expect(result).toEqual(expect.arrayContaining(['TOO_SHORT', 'FAQ_MISSING', 'ANSWER_FIRST', 'NO_SERVICE_LINK']));
+  });
+
+  it('flags translation calques and Cyrillic', () => {
+    const calques = 'Bugungi kunda logotip muhim rol o‘ynaydi. Shuni ta’kidlash joizki, zamonaviy dunyoda hammasi o‘zgardi.';
+    expect(codes(goodArticle({ content: `${goodArticle().content}\n\n${calques}` }))).toContain('CALQUE');
+    expect(codes(goodArticle({ content: `${goodArticle().content}\n\nЛоготип.` }))).toContain('NOT_LATIN');
+    const english = `${'A logo is the face of a brand and the team draws sketches before choosing a direction. '.repeat(120)}[x](${HREF})`;
+    expect(codes(goodArticle({ content: english, faq: [] }))).toContain('NOT_UZBEK');
+  });
+});
+
+describe('topics', () => {
+  it('covers all 8 services with a /xizmatlar link and unique ids', () => {
+    expect(TOPIC_CLUSTERS.map((c) => c.id)).toHaveLength(8);
+    expect(new Set(TOPIC_CLUSTERS.map((c) => c.serviceHref))).toEqual(
+      new Set(['logo-dizayni', 'qadoq-dizayni', 'patent', 'brandbook', 'neyming', 'firmenniy-stil', 'posm-materiallar', 'car-wrap-design'].map((slug) => `/xizmatlar/${slug}`)),
+    );
+    const ids = allTopics().map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('skips topics already used by id or similar title', () => {
+    const first = pickTopic([], new Date('2026-12-01T04:00:00Z'))!;
+    expect(isDuplicateTopic(first, [{ autopilotTopicId: first.id }])).toBe(true);
+    expect(isDuplicateTopic(first, [{ title: first.title }])).toBe(true);
+    const next = pickTopic([{ autopilotTopicId: first.id }], new Date('2026-12-01T04:00:00Z'))!;
+    expect(next.id).not.toBe(first.id);
+  });
+
+  it('rotates clusters day by day and returns null when exhausted', () => {
+    const a = pickTopic([], new Date('2026-12-01T04:00:00Z'))!;
+    const b = pickTopic([], new Date('2026-12-02T04:00:00Z'))!;
+    expect(a.clusterId).not.toBe(b.clusterId);
+    expect(pickTopic(allTopics().map((t) => ({ autopilotTopicId: t.id })))).toBeNull();
+  });
+
+  it('maps a manual topic to the closest service', () => {
+    expect(topicFromTitle('Tovar belgisini ro‘yxatdan o‘tkazish muddati').serviceHref).toBe('/xizmatlar/patent');
+  });
+});
+
+describe('generation helpers', () => {
+  it('prompt carries the rules and the service link', () => {
+    const prompt = buildPrompt(allTopics()[0]);
+    expect(prompt).toContain('yaratamiz');
+    expect(prompt).toContain('polka');
+    expect(prompt).toContain(`${CLIENTS_COUNT}+`);
+    expect(prompt).toContain(HREF);
+  });
+
+  it('parses JSON reply defensively', () => {
+    const parsed = parseArticle('```json\n{"title":"T","description":"D","content":"C","faq":[{"question":"Q?","answer":"A"},{"question":""}],"keywords":["k"]}\n```');
+    expect(parsed.faq).toEqual([{ question: 'Q?', answer: 'A' }]);
+  });
+
+  it('converts markdown with headings, lists, bold and links', () => {
+    const blocks = markdownToPortableText('# H1\n\nJavob **qalin** va [logotip](/xizmatlar/logo-dizayni).\n\n## Savol?\n\n- bir\n- ikki\n\n1. birinchi');
+    expect(blocks.map((b) => b.style)).toEqual(['normal', 'h2', 'normal', 'normal', 'normal']);
+    expect(blocks[0].markDefs[0].href).toBe('/xizmatlar/logo-dizayni');
+    expect(blocks[0].children.some((c) => c.marks.includes('strong'))).toBe(true);
+    expect(blocks.slice(2).map((b) => b.listItem)).toEqual(['bullet', 'bullet', 'number']);
+    expect(blocks.slice(2).map((b) => b.children.map((c) => c.text).join(''))).toEqual(['bir', 'ikki', 'birinchi']);
+  });
+});
+
+describe('IndexNow', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('skips without key', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    expect((await pingIndexNow(['https://www.jonbranding.uz/blog/x'], 'https://www.jonbranding.uz', ''))[0].ok).toBe(false);
+  });
+
+  it('posts url list with key location to Bing/Yandex endpoints', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 202 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const results = await pingIndexNow(['https://www.jonbranding.uz/blog/x'], 'https://www.jonbranding.uz', 'abc123');
+    expect(results.every((r) => r.ok)).toBe(true);
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['https://api.indexnow.org/indexnow', 'https://yandex.com/indexnow']);
+    const payload = JSON.parse(fetchMock.mock.calls[1][1].body);
+    expect(payload).toMatchObject({ host: 'www.jonbranding.uz', key: 'abc123', keyLocation: 'https://www.jonbranding.uz/indexnow-key.txt' });
+  });
+});
