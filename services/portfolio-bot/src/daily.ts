@@ -163,7 +163,7 @@ async function main() {
 
     report.push(
       `\n## ${title} (post ${post.id}, ${post.date?.slice(0, 10) ?? ''})`,
-      `- Sanity: ${existing ? `bor (${existing})` : sanityId ? `yaratildi (${sanityId})` : 'YANGI — dry-run, yozilmadi'}`,
+      `- Sanity: ${sanityId ? `yaratildi (${sanityId})` : 'YANGI — dry-run, yozilmadi'}`,
       `- Rasmlar: albomda ${post.mediaCount} ta${post.mediaCount === 0 ? ' — Drive papkasidan qidiriladi' : ''}`,
       `- Blog: src/posts/uz/${blogFile}\n\n${blog}`,
       `\n### LinkedIn draft (EN)\n\n${li}`

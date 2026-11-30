@@ -155,7 +155,7 @@ async function main() {
         const li = await linkedInDraft(post.text, caseUrl);
         const blog = blogSnippet(title, post.text, caseUrl.replace('/en/', '/uz/'));
         const blogFile = suggestBlogPost(category);
-        report.push(`\n## ${title} (post ${post.id}, ${post.date?.slice(0, 10) ?? ''})`, `- Sanity: ${existing ? `bor (${existing})` : sanityId ? `yaratildi (${sanityId})` : 'YANGI — dry-run, yozilmadi'}`, `- Rasmlar: albomda ${post.mediaCount} ta${post.mediaCount === 0 ? ' — Drive papkasidan qidiriladi' : ''}`, `- Blog: src/posts/uz/${blogFile}\n\n${blog}`, `\n### LinkedIn draft (EN)\n\n${li}`);
+        report.push(`\n## ${title} (post ${post.id}, ${post.date?.slice(0, 10) ?? ''})`, `- Sanity: ${sanityId ? `yaratildi (${sanityId})` : 'YANGI — dry-run, yozilmadi'}`, `- Rasmlar: albomda ${post.mediaCount} ta${post.mediaCount === 0 ? ' — Drive papkasidan qidiriladi' : ''}`, `- Blog: src/posts/uz/${blogFile}\n\n${blog}`, `\n### LinkedIn draft (EN)\n\n${li}`);
         await notify(client, `🆕 Yangi keys saytda: ${title}\n${caseUrl}\n\n— LinkedIn draft (tasdiqlang, keyin joylang):\n\n${li}`);
         await notify(client, `📝 Blog uchun misol (${blogFile}):\n\n${blog}`);
         if (!DRY_RUN) {
