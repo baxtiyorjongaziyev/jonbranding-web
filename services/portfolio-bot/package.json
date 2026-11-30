@@ -13,7 +13,10 @@
     "workflow:instagram": "WORKFLOW_MODE=instagram ts-node --esm src/index.ts",
     "workflow:telegram": "WORKFLOW_MODE=telegram ts-node --esm src/index.ts",
     "workflow:all": "WORKFLOW_MODE=all ts-node --esm src/index.ts",
-    "sync": "ts-node --esm src/sync.ts"
+    "sync": "ts-node --esm src/sync.ts",
+    "daily": "node dist/daily.js",
+    "daily:dry": "node dist/daily.js --dry-run",
+    "test": "tsc && node --test dist/*.test.js"
   },
   "dependencies": {
     "@sanity/client": "^6.22.0",

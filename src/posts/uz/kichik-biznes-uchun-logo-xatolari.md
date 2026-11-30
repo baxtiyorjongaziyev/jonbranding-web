@@ -33,4 +33,9 @@ Haddan tashqari ko'p (2 tadan ortiq) yoki o'qish qiyin bo'lgan dekorativ shriftl
 Internetdagi bepul logotip generatorlaridan olingan shablon belgilar sizning brendingiz noyobligini aks ettirmaydi. O'zbekistonda ochilgan har ikkinchi o'quv markazining logotipida kitob yoki qalpoqcha belgisini ko'rish mumkin. Bu sizni boshqalardan ajratib turmaydi.
 **Yechim:** Brendingizning noyob tarixi, qadriyatlari va falsafasidan kelib chiqib, o'ziga xos belgini ishlab chiqing. Bu jarayonga professional dizayner yoki brending agentligini jalb qilish eng to'g'ri sarmoyadir.
 
+<!-- real-cases -->
+### Amaliyotdan misol: Feel it
+
+Feel it — SAT tayyorloviga ixtisoslashgan online platforma. Shablon belgi o'rniga logoga platforma mohiyati joylandi: o'sish, modulli o'rganish va yashirin "F" harfi g'oyasi. Natija — digital muhitda yaxshi ishlaydigan va esda qoladigan belgi. [Keysni ko'rish →](/uz/portfolio/feel-it)
+
 **Xulosa:** Logotipga shunchaki bezak sifatida qaramang. U sizning biznesingiz kelajagiga qo'yilgan poydevordir. Yuqoridagi xatolardan qochish orqali siz o'z brendingiz uchun mustahkam asos yaratasiz.

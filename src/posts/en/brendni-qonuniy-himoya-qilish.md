@@ -42,4 +42,11 @@ The process consists of several stages and usually takes 7-9 months:
 
 In an expedited procedure, this process can be completed in 1.5-2 months, but the state fee for this will be significantly higher.
 
+<!-- real-cases -->
+### Real-world examples
+
+**PARFINO.** For years the store was known by the name of LA'ROMA, a product brand it did not own. Jon Branding developed the store's own brand: the name (PARFINO), the logo and visual identity — and the trademark was registered with the state and a certificate obtained. The brand now belongs to the store.
+
+**Bekmarket → Zayyan.** "Bek" had been registered by another party, so the business risked being forced to rename. We developed the new name Zayyan and helped with its registration. [See the case →](/en/portfolio/bekmarket-zayyan-naming-branding)
+
 **Conclusion:** If you are seriously investing in your brand, do not delay its legal protection. This will prevent many future headaches and financial losses. "Jon.Branding" agency provides professional assistance not only in creating a brand but also in its patenting and legal protection.

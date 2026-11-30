@@ -44,4 +44,9 @@ Olti oy ichida:
 *   Instagram'dagi obunachilar soni organik tarzda **5 barobarga o'sdi.**
 *   Restoran Toshkentdagi "food-blogger"lar va mashhur shaxslar uchun sevimli maskanga aylandi.
 
+<!-- real-cases -->
+### Yana bir real misol: Shirona Café & Bakery (Samarqand)
+
+Shirona — Samarqanddagi shirinliklar uyi: naming, logo, firma uslubi, brendbuk va patent. Logodagi "n" harfi va uning ustidagi chiziq birga Registon madrasasi peshtoqini eslatadi. Milliy naqsh piksel uslubida qayta chizildi, ranglar vitrinadagidek — kruassan, shokolad, qaymoq. Hammasini bitta shior bog'laydi: «Har bir shirinlikda mehr bor!». Brend bitta logo emas, butun tizim oldi: naqsh, ranglar, qadoq, merch, poligrafiya va fasad. [Keysni ko'rish →](/uz/portfolio/shirona)
+
 **Xulosa:** Ushbu keys shuni ko'rsatadiki, muvaffaqiyatli restoran biznesi nafaqat mazali taomlar, balki puxta o'ylangan brend strategiyasiga asoslanadi. Brending — bu har bir nuqtada — menyudan tortib ofitsiantning tabassumigacha — yagona va unutilmas tajriba yaratish san'atidir.

@@ -1,0 +1,190 @@
+import 'dotenv/config';
+import fs from 'fs';
+import path from 'path';
+import { groupPosts, isCaseCandidate, matchExistingCase, postKey, type ChannelMessage, type ChannelPost, type KnownCase } from './case-filter.js';
+import { loadState, saveState, isDone } from './state.js';
+import { blogSnippet, linkedInDraft, suggestBlogPost } from './drafts.js';
+
+/**
+ * Kunlik job (systemd timer, kuniga 1 marta):
+ *   1. @jonbranding kanalining oxirgi N postini o'qiydi.
+ *   2. Yangi keys postlarini ajratadi (holat fayli + Sanity `_id` dedup — ikki marta chiqmaydi).
+ *   3. Har biri uchun: Sanity portfolio (rasmlar — albomdan yoki Drive papkasidan),
+ *      LinkedIn (EN) qoralama va blog (UZ) misol qoralamasi.
+ *   4. Qoralamalarni egasiga Telegram orqali tasdiq uchun yuboradi.
+ *      LinkedIn'ga avtomatik joylamaydi (Community Management API ruxsati yo'q).
+ *
+ * DRY_RUN=1 — hech narsa yozilmaydi (Sanity, Telegram, holat fayli), faqat hisobot.
+ * FIXTURE=path.json — Telegram o'rniga saqlangan xabarlar (sessiyasiz sinov uchun).
+ */
+
+const DRY_RUN = process.env.DRY_RUN === '1' || process.argv.includes('--dry-run');
+const FIXTURE = process.env.FIXTURE || argValue('--fixture');
+const LIMIT = parseInt(process.env.DAILY_LIMIT || '40', 10);
+const CHANNEL = (process.env.TG_CHANNEL_IDS || '@JonBranding').split(',')[0].trim();
+const STATE_FILE = process.env.DAILY_STATE_FILE || path.resolve('state/daily-state.json');
+const SITE = process.env.SITE_URL || 'https://jonbranding.uz';
+const REPORT_DIR = process.env.DAILY_REPORT_DIR || path.resolve('state/reports');
+
+function argValue(flag: string): string | undefined {
+  const i = process.argv.indexOf(flag);
+  return i >= 0 ? process.argv[i + 1] : undefined;
+}
+
+// sanity.ts modul yuklanganda client yaratadi — projectId bo'lishi shart.
+process.env.SANITY_PROJECT_ID ||= 'h6ymmj0v';
+process.env.SANITY_DATASET ||= 'production';
+
+async function readChannel(): Promise<{ posts: ChannelPost[]; client?: any }> {
+  if (FIXTURE) {
+    const msgs = JSON.parse(fs.readFileSync(FIXTURE, 'utf8')) as ChannelMessage[];
+    return { posts: groupPosts(msgs) };
+  }
+  const { TelegramClient } = await import('telegram');
+  const { StringSession } = await import('telegram/sessions/index.js');
+  const apiId = parseInt(process.env.TG_API_ID || '', 10);
+  const apiHash = process.env.TG_API_HASH || '';
+  const session = process.env.TG_SESSION || '';
+  if (!apiId || !apiHash || !session) throw new Error('TG_API_ID, TG_API_HASH, TG_SESSION kerak (yoki FIXTURE bering)');
+  const client = new TelegramClient(new StringSession(session), apiId, apiHash, { connectionRetries: 3 });
+  await client.connect();
+  const raw = await client.getMessages(CHANNEL, { limit: LIMIT });
+  const msgs: ChannelMessage[] = raw.map((m: any) => ({
+    id: m.id,
+    text: m.message || '',
+    hasMedia: Boolean(m.photo || m.media?.photo),
+    groupedId: m.groupedId ? String(m.groupedId) : null,
+    date: new Date(m.date * 1000).toISOString(),
+  }));
+  (readChannel as any).raw = raw;
+  return { posts: groupPosts(msgs), client };
+}
+
+async function downloadAlbum(client: any, post: ChannelPost, dir: string) {
+  const raw: any[] = (readChannel as any).raw || [];
+  const out: Array<{ path: string; mime: string }> = [];
+  for (const m of raw.filter((x) => post.messageIds.includes(x.id) && x.photo)) {
+    const buf = await client.downloadMedia(m, {});
+    if (Buffer.isBuffer(buf)) {
+      const p = path.join(dir, `tg_${m.id}.jpg`);
+      fs.writeFileSync(p, buf);
+      out.push({ path: p, mime: 'image/jpeg' });
+    }
+  }
+  return out;
+}
+
+async function notify(client: any, text: string) {
+  const chat = process.env.TG_NOTIFY_CHAT_ID;
+  if (DRY_RUN || !client || !chat) return;
+  await client.sendMessage(chat, { message: text, linkPreview: false });
+}
+
+async function main() {
+  const state = loadState(STATE_FILE);
+  const { posts, client } = await readChannel();
+  const { portfolioDocId, findPortfolioById } = await import('./sanity.js');
+
+  const { createClient } = await import('@sanity/client');
+  const reader = createClient({ projectId: process.env.SANITY_PROJECT_ID!, dataset: process.env.SANITY_DATASET!, apiVersion: '2024-01-01', useCdn: false, token: process.env.SANITY_TOKEN || undefined });
+  const known = await reader.fetch<KnownCase[]>(`*[_type == "portfolio" && !(_id in path("drafts.**"))]{ _id, client, title }`);
+
+  const candidates = posts.filter(isCaseCandidate);
+  console.log(`[daily] ${posts.length} post, ${candidates.length} ta keys nomzodi. DRY_RUN=${DRY_RUN}`);
+  const report: string[] = [`# Daily case sync — ${new Date().toISOString()} ${DRY_RUN ? '(DRY RUN)' : ''}`];
+
+  for (const post of candidates) {
+    const key = postKey(CHANNEL, post.id);
+    if (isDone(state, key)) {
+      console.log(`[daily] ${key} — avval ishlangan, o'tkazildi`);
+      continue;
+    }
+    const docId = portfolioDocId(post.text);
+    let existing: string | null = null;
+    try {
+      existing = (docId ? await findPortfolioById(docId) : null) ?? matchExistingCase(post.text, known)?._id ?? null;
+    } catch (err) {
+      console.warn('[daily] Sanity dedup tekshiruvi ishlamadi:', (err as Error).message);
+    }
+
+    let title = post.text.split('\n').find((l) => l.trim())?.slice(0, 60) ?? `post ${post.id}`;
+    let sanityId = existing ?? undefined;
+    let category = 'brand-strategy';
+
+    if (existing) {
+      // Saytda allaqachon bor — qayta e'lon qilinmaydi, qoralama ham yuborilmaydi.
+      console.log(`[daily] ${key} — saytda bor (${existing}), o'tkazildi`);
+      report.push(`
+- post ${post.id}: saytda bor (${existing}) — o'tkazildi`);
+      if (!DRY_RUN) {
+        state.processed[key] = { status: 'skipped', sanityId: existing, reason: 'already on site', at: new Date().toISOString() };
+        saveState(STATE_FILE, state);
+      }
+      continue;
+    } else if (DRY_RUN) {
+      console.log(`[daily] ${key} — YANGI. Dry-run: Sanity'ga yozilmaydi (albom: ${post.mediaCount} rasm)`);
+    } else {
+      const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'daily-'));
+      try {
+        const images = client ? await downloadAlbum(client, post, tmp) : [];
+        const { processPost } = await import('./pipeline.js');
+        const res = await processPost(post.text, CHANNEL, images);
+        if (!res.success) {
+          const skip = /portfolio keysi emas/.test(res.error || '');
+          state.processed[key] = { status: skip ? 'skipped' : 'failed', reason: res.error, at: new Date().toISOString() };
+          saveState(STATE_FILE, state);
+          console.log(`[daily] ${key} — ${skip ? 'keys emas' : 'XATO'}: ${res.error}`);
+          if (!skip) await notify(client, `⚠️ Keys sync xatosi (post ${post.id}): ${res.error}`);
+          continue;
+        }
+        sanityId = res.sanityId;
+        title = res.title || title;
+      } finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+      }
+    }
+
+    // Kategoriya va slug Sanity'dan (bo'lsa) — havola va blog tavsiyasi uchun.
+    let caseUrl = `${SITE}/uz/portfolio`;
+    if (sanityId) {
+      try {
+        const doc = await reader.fetch<{ slug?: string; category?: string; title?: string } | null>(
+          `*[_id == $id][0]{ "slug": slug.current, category, title }`, { id: sanityId });
+        if (doc?.slug) caseUrl = `${SITE}/en/portfolio/${doc.slug}`;
+        if (doc?.category) category = doc.category;
+        if (doc?.title) title = doc.title;
+      } catch {}
+    }
+
+    const li = await linkedInDraft(post.text, caseUrl);
+    const blog = blogSnippet(title, post.text, caseUrl.replace('/en/', '/uz/'));
+    const blogFile = suggestBlogPost(category);
+
+    report.push(
+      `\n## ${title} (post ${post.id}, ${post.date?.slice(0, 10) ?? ''})`,
+      `- Sanity: ${existing ? `bor (${existing})` : sanityId ? `yaratildi (${sanityId})` : 'YANGI — dry-run, yozilmadi'}`,
+      `- Rasmlar: albomda ${post.mediaCount} ta${post.mediaCount === 0 ? ' — Drive papkasidan qidiriladi' : ''}`,
+      `- Blog: src/posts/uz/${blogFile}\n\n${blog}`,
+      `\n### LinkedIn draft (EN)\n\n${li}`
+    );
+
+    await notify(client, `🆕 Yangi keys saytda: ${title}\n${caseUrl}\n\n— LinkedIn draft (tasdiqlang, keyin joylang):\n\n${li}`);
+    await notify(client, `📝 Blog uchun misol (${blogFile}):\n\n${blog}`);
+
+    if (!DRY_RUN) {
+      state.processed[key] = { status: 'published', title, sanityId, at: new Date().toISOString() };
+      saveState(STATE_FILE, state);
+    }
+  }
+
+  fs.mkdirSync(REPORT_DIR, { recursive: true });
+  const reportFile = path.join(REPORT_DIR, `${new Date().toISOString().slice(0, 10)}${DRY_RUN ? '-dry' : ''}.md`);
+  fs.writeFileSync(reportFile, report.join('\n') + '\n');
+  console.log(`[daily] Hisobot: ${reportFile}`);
+  if (client) await client.disconnect();
+}
+
+main().catch((err) => {
+  console.error('[daily] fatal:', err);
+  process.exit(1);
+});

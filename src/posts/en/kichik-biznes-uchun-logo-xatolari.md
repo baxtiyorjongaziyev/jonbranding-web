@@ -33,4 +33,9 @@ Using too many (more than 2) or hard-to-read decorative fonts undermines the pro
 Template signs from free logo generators do not reflect the uniqueness of your brand. In Uzbekistan, every other training center's logo features a book or a graduation cap. This will not set you apart.
 **Solution:** Develop a unique sign based on your brand's unique history, values, and philosophy. Involving a professional designer or branding agency in this process is the best investment.
 
+<!-- real-cases -->
+### Real-world example: Feel it
+
+Feel it is an online SAT preparation platform. Instead of a template symbol, the logo carries the essence of the platform: growth, modular learning and a hidden letter "F". The result is a memorable mark that works well in digital channels. [See the case →](/en/portfolio/feel-it)
+
 **Conclusion:** Don't treat your logo as just a decoration. It is the foundation laid for the future of your business. By avoiding the mistakes mentioned above, you will create a solid foundation for your brand.

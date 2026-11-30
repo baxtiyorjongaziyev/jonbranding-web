@@ -40,4 +40,9 @@ Go'zal dizayndan tashqari, qadoq amaliy jihatdan ham puxta o'ylangan bo'lishi ke
 3.  **Dizayn va takomillashtirish:** Tanlangan konsepsiya asosida dizaynni detallarigacha ishlab chiqamiz: ranglar, shriftlar, illustratsiyalar.
 4.  **Chop etishga tayyorlash:** Dizaynni barcha texnik talablarga (o'lchamlar, rang modellari - CMYK) mos ravishda bosmaxonaga tayyorlab beramiz.
 
+<!-- real-cases -->
+### Amaliyotdan misol: Rash Milk — MIRO siroklari qadog'i
+
+RASH MILK kompaniyasining MIRO siroklari uchun qadoqda vazifa — mahsulotni savdo rastasida ajratib ko'rsatish va 4 ta ta'mni bitta oilaga birlashtirish edi. Qora rang mahsulotga premium xarakter berdi, har bir ta'm o'z rangi va meva vizuali bilan ajraldi, MIRO logotipi kompozitsiya markaziga chiqarildi. Natija — bir-biridan farqlanadigan, lekin bir qarashda bitta brendga tegishli ekani bilinadigan 4 xil qadoq. [Keysni ko'rish →](/uz/portfolio/rashmilk)
+
 **Xulosa:** Qadoq dizayniga shunchaki xarajat sifatida emas, balki mahsulotingizni sotadigan kuchli marketing vositasi va sarmoya sifatida qarang. To'g'ri dizayn sizning brendingizni yangi bosqichga olib chiqishi mumkin.

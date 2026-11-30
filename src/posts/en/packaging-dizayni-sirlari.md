@@ -40,4 +40,9 @@ Besides a beautiful design, the packaging must be well-thought-out from a practi
 3.  **Design and refinement:** Based on the chosen concept, we work out the design in detail: colors, fonts, illustrations.
 4.  **Preparation for printing:** We prepare the design for the printing house in accordance with all technical requirements (dimensions, color models - CMYK).
 
+<!-- real-cases -->
+### Real-world example: Rash Milk — MIRO curd snack packaging
+
+For RASH MILK's MIRO curd snacks, the brief was to make the product stand out on the shelf and unite 4 flavours into one family. Black gave the product a premium character, each flavour got its own colour and fruit visual, and the MIRO logo moved to the centre of the composition. The result: 4 packs that are distinct from each other yet read as one brand at a glance. [See the case →](/en/portfolio/rashmilk)
+
 **Conclusion:** Treat packaging design not just as a cost, but as a powerful marketing tool and an investment that sells your product. The right design can take your brand to the next level.

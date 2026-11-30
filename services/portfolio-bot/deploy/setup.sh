@@ -71,7 +71,41 @@ sudo systemctl daemon-reload
 sudo systemctl enable "${SERVICE_NAME}"
 sudo systemctl restart "${SERVICE_NAME}"
 
+echo "==> Kunlik keys sync timer'i o'rnatilmoqda (har kuni 10:00 Toshkent = 05:00 UTC)..."
+sudo tee "/etc/systemd/system/${SERVICE_NAME}-daily.service" > /dev/null <<UNIT
+[Unit]
+Description=JonBranding daily case sync (Telegram -> Sanity + LinkedIn/blog drafts)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=$(whoami)
+WorkingDirectory=${BOT_DIR}
+EnvironmentFile=${BOT_DIR}/.env
+ExecStart=$(command -v node) ${BOT_DIR}/dist/daily.js
+SyslogIdentifier=${SERVICE_NAME}-daily
+UNIT
+
+sudo tee "/etc/systemd/system/${SERVICE_NAME}-daily.timer" > /dev/null <<UNIT
+[Unit]
+Description=Run JonBranding daily case sync
+
+[Timer]
+OnCalendar=*-*-* 05:00:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
+UNIT
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now "${SERVICE_NAME}-daily.timer"
+
 echo ""
 echo "==> Tayyor. Holatni tekshirish uchun:"
 echo "    sudo systemctl status ${SERVICE_NAME}"
 echo "    journalctl -u ${SERVICE_NAME} -f"
+echo "    systemctl list-timers ${SERVICE_NAME}-daily.timer"
+echo "    journalctl -u ${SERVICE_NAME}-daily -n 100"

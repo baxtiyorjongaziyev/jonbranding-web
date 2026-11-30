@@ -131,3 +131,4 @@ npm-audit.json
 backups/
 *.json.gz
 *.json.gz.enc
+services/portfolio-bot/state/

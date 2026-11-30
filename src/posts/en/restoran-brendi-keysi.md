@@ -44,4 +44,9 @@ In six months:
 *   The number of Instagram followers organically **grew by 5 times.**
 *   The restaurant became a favorite spot for "food bloggers" and celebrities in Tashkent.
 
+<!-- real-cases -->
+### Another real example: Shirona Café & Bakery (Samarkand)
+
+Shirona is a pastry house in Samarkand: naming, logo, corporate identity, brandbook and trademark. The letter "n" in the logo, together with the line above it, echoes the portal of a Registan madrasa. A national ornament was redrawn in a pixel style, and the colours come straight from the display case — croissant, chocolate, cream. One line ties it all together: "Care in every sweet". The brand got a full system, not just a logo: pattern, colours, packaging, merch, print and storefront. [See the case →](/en/portfolio/shirona)
+
 **Conclusion:** This case shows that a successful restaurant business is based not only on delicious food but also on a well-thought-out brand strategy. Branding is the art of creating a single and unforgettable experience at every touchpoint—from the menu to the waiter's smile.

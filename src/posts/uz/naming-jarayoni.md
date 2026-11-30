@@ -47,4 +47,11 @@ Tekshiruvdan o'tmagan nomlar ro'yxatdan o'chiriladi.
 ### 5-bosqich: Taqdimot va yakuniy tanlov
 Biz mijozga 3-5 ta eng kuchli, barcha tekshiruvlardan o'tgan nomlarni taqdim etamiz. Har bir nomning afzalliklari, kamchiliklari va uning ortida turgan g'oya batafsil tushuntiriladi. Mijoz o'z biznesi uchun eng mos bo'lgan yakuniy nomni tanlaydi.
 
+<!-- real-cases -->
+### Amaliyotdan misollar
+
+**Bekmarket → Zayyan.** Supermarket nomidagi "Bek" so'zi boshqa tomon tomonidan patentlab qo'yilgan edi — bu ertaga nomni majburan o'zgartirish va reklama xarajatlari kuyishi xavfini anglatardi. Ishni neymingdan boshladik: yangi nom — Zayyan (arab tilida "ko'rk beruvchi", "ziynat"). Keyin logo, vizual uslub ishlab chiqildi va nomni patentlashda yordam berildi. Bu misol 4-bosqich — huquqiy tekshiruv — nega majburiy ekanini ko'rsatadi. [Keysni ko'rish →](/uz/portfolio/bekmarket-zayyan-naming-branding)
+
+**MELAMUS.** Pardalar yo'nalishida ishlaydigan biznes uchun nom va logotip ishlab chiqildi.
+
 **Xulosa:** Ko'rib turganingizdek, neyming murakkab va ko'p qirrali jarayon. Brendingizga to'g'ri nom tanlash orqali siz uning kelajakdagi muvaffaqiyatiga mustahkam zamin yaratasiz. Bu ishni professionallarga ishonib topshirish — bu xarajat emas, balki oqilona sarmoyadir.

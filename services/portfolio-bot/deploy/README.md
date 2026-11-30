@@ -101,3 +101,47 @@ loyiha yoki mijoz nomiga imkon qadar yaqin bo'lishi kerak (masalan
 "Fidda by Sevara" posti uchun `Fidda_Sevara` yoki `Fidda by Sevara` nomli
 papka mos keladi, lekin butunlay bog'liqsiz nom — masalan sana yoki
 raqam — topilmaydi).
+
+## Kunlik keys sync (Telegram → sayt + LinkedIn/blog qoralamalari)
+
+`setup.sh` qo'shimcha ravishda `portfolio-bot-daily.timer` o'rnatadi — har kuni
+**10:00 (Toshkent)** da `dist/daily.js` bir marta ishlaydi:
+
+1. `TG_CHANNEL_IDS` dagi birinchi kanalning oxirgi `DAILY_LIMIT` (40) xabarini o'qiydi,
+   albomlarni bitta postga birlashtiradi.
+2. Keys postlarini ajratadi (`src/case-filter.ts`: xizmat reklamasi, aksiya, qisqa
+   postlar o'tkaziladi; yakuniy qarorni Gemini `isPortfolioCase` qiladi).
+3. **Dublikat bo'lmaydi** — uch qatlam:
+   - holat fayli `state/daily-state.json` (kanal:post ID; `failed` keyingi kuni qayta uriniladi);
+   - post matnidan hisoblangan Sanity `_id` (`portfolioDocId`, webhook bilan bir xil);
+   - saytdagi mavjud keyslar mijoz nomi bo'yicha (`matchExistingCase`: "RASH MILK" ~ "Rashmilk",
+     "Zayyan (sobiq Bekmarket)" → ikkalasi ham). Saytda bor keys qayta chiqmaydi, qoralama ham yuborilmaydi.
+4. Yangi keys uchun mavjud pipeline ishlaydi: rasmlar **Drive papkasidan** (nom bo'yicha),
+   topilmasa **Telegram albomidan**; Gemini cover/tartib/SEO; Sanity'ga publish.
+5. `TG_NOTIFY_CHAT_ID` ga ikki xabar keladi:
+   - **LinkedIn draft (EN)** — faqat post faktlari, kontaktlarsiz. Egasi tekshirib,
+     Jon Branding Agency sahifasiga (page id `106096719`) o'zi joylaydi.
+   - **Blog misoli (UZ)** — qaysi maqolaga (`src/posts/uz/...`) qo'shish tavsiyasi bilan.
+6. Hisobot: `state/reports/YYYY-MM-DD.md`.
+
+### Nega LinkedIn'ga avtomatik joylanmaydi
+
+Kompaniya sahifasiga API orqali post qilish uchun LinkedIn **Community Management API**
+kerak (`w_organization_social` scope). U faqat LinkedIn tasdiqlagan ilovaga beriladi
+(Developer portal → Products → Community Management API → ariza, tasdiq bir necha hafta).
+Tasdiq kelguncha job faqat qoralama yuboradi. Muqobil: Postiz (o'z serverida, LinkedIn Page
+ulanadi) — ulansa, `drafts.ts` dagi matnni Postiz API'ga "draft" sifatida yuborish qo'shiladi.
+Ikkala holatda ham **joylashdan oldin egasi tasdiqlaydi**.
+
+### Qo'lda sinash (hech narsa yozmaydi)
+
+```bash
+cd ~/jonbranding-web/services/portfolio-bot
+npm run build
+DRY_RUN=1 node dist/daily.js                  # Telegram'dan o'qiydi, Sanity/TG'ga yozmaydi
+node dist/daily.js --dry-run --fixture f.json  # sessiyasiz: saqlangan xabarlar JSON'i
+npm test                                       # filtr/dedup/holat testlari
+sudo systemctl start portfolio-bot-daily       # hozir bir marta jonli ishga tushirish
+```
+
+`.env` ixtiyoriy kalitlari: `DAILY_LIMIT`, `DAILY_STATE_FILE`, `DAILY_REPORT_DIR`, `SITE_URL`.
