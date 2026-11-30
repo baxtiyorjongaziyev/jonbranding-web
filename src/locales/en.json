@@ -2875,5 +2875,124 @@
     "includes": "What is included",
     "faqTitle": "Questions and answers",
     "pricesLink": "All prices and packages"
+  },
+  "salesBook": {
+    "heading": "Sales book",
+    "intro": "Listen to the customer, ask a question and agree on the next step.",
+    "skipLesson": "Go to example conversations",
+    "lesson": {
+      "title": "What can you learn in a first conversation?",
+      "intro": "Listen first. Choose a question below to see that part of the lesson.",
+      "chapters": [
+        {
+          "title": "Need",
+          "text": "Ask: “What problem would you like to solve?”"
+        },
+        {
+          "title": "Timing",
+          "text": "“When would you like to start?”"
+        },
+        {
+          "title": "Decision",
+          "text": "“Who else will help make the final decision?”"
+        },
+        {
+          "title": "Budget",
+          "text": "“How much are you planning to spend on this work?”"
+        }
+      ],
+      "unavailable": "The video could not play. You can follow each step using the pictures and notes below."
+    }
+  },
+  "productBook": {
+    "examples": {
+      "logo": "The SAVOD logo on a sign.",
+      "identity": "Look at the Diletta cards side by side. Their colours and lettering make them recognisable as one brand.",
+      "guide": "A brand guide shows how to use the logo, colours and typefaces."
+    },
+    "lesson": {
+      "title": "How is a logo different from a visual identity?",
+      "intro": "Take a look at SAVOD. Play the video or choose a picture to jump to that example.",
+      "chapters": [
+        {
+          "title": "The sign",
+          "text": "The SAVOD lettering and its outline form the logo."
+        },
+        {
+          "title": "The mug",
+          "text": "The same lettering and purple colour appear on the mug."
+        },
+        {
+          "title": "The book covers",
+          "text": "Familiar colours and lettering tie the covers to the other objects. Together, these choices form a visual identity."
+        }
+      ],
+      "unavailable": "The video could not play. You can follow each step using the pictures and notes below."
+    },
+    "skipLesson": "Go to services",
+    "title": "Product book — for sales",
+    "description": "Internal Jon Branding product book: services, packages and pricing calculator.",
+    "loginTitle": "Product book — team access",
+    "password": "Password",
+    "signIn": "Sign in",
+    "loginError": "Incorrect password or connection error. Please try again.",
+    "services": "Services",
+    "packages": "Packages",
+    "calc": "Pricing calculator",
+    "process": "Process and guarantees",
+    "faq": "FAQ",
+    "internal": "Internal document · team only",
+    "heading": "Product book:",
+    "headingAccent": "what we sell, at what price, to whom",
+    "intro": "Every service, package, price and timeline in one place. Data shares the pricing page’s source, so price changes appear here too. For handling objections:",
+    "salesTechniques": "Sales techniques",
+    "serviceCount": "services",
+    "packageCount": "packages",
+    "paymentStage": "payment stages",
+    "sections": "Sections",
+    "search": "Search",
+    "searchPlaceholder": "Search by service, benefit or customer type…",
+    "group": "Group",
+    "allGroups": "All groups",
+    "empty": "No results found.",
+    "benefit": "Customer benefit",
+    "audience": "For whom",
+    "deliverables": "What the customer gets",
+    "pitch": "Short customer pitch",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyError": "Copy failed. Select and copy the text manually, or try again.",
+    "separate": "Separately",
+    "saving": "Savings",
+    "duration": "Design timeline",
+    "calculate": "Calculate",
+    "durationNote": "Package timelines cover design work only. Trademark certificates are issued separately: standard processing takes 7 months, expedited processing 20–40 days. Explain this to the customer.",
+    "decrease": "decrease",
+    "increase": "increase",
+    "extraClasses": "Additional classes",
+    "each": "each",
+    "subtotal": "Standalone services total",
+    "packageSuggestion": "covers the selected services at a lower price. Offer this package to the customer.",
+    "cascade": "Discount cascade (payment within 24 hours)",
+    "exception": "1. Istisno discount −10%",
+    "prepay": "2. Full prepayment −10%",
+    "promo": "3. Promo code −10%",
+    "total": "Final amount",
+    "installments": "Payment: 50% on signing ({amount}), 50% on delivery.",
+    "arboun": "If payment within 24 hours is not possible, offer a 3-day price hold for {fee} (Arboun).",
+    "clear": "Clear",
+    "workflow": "Workflow",
+    "factors": "Price factors",
+    "guarantees": "Guarantees — promise only these",
+    "redZone": "Red zone — do not promise",
+    "noRefund": "There is no money-back guarantee — do not add one.",
+    "noPatentTimeline": "Do not tie trademark certificates to package timelines (20–45 days).",
+    "noExtraDiscount": "Do not quote unlisted discounts or prices.",
+    "painHeading": "Problems we solve for the customer",
+    "now": "Now",
+    "withUs": "With us",
+    "estimate": "Estimate, from",
+    "promoCode": "Promo code",
+    "invalidPromo": "Invalid promo code. No additional discount applied."
   }
 }

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Check, Copy, Printer, RotateCcw } from 'lucide-react';
 import { calculatePackagePrice, getServiceDetails, type SelectedServices } from '@/lib/pricing';
+import { getArbounFee } from '@/lib/sales-content/arboun';
 
 const SERVICE_KEYS: (keyof SelectedServices)[] = [
   'namingPremium',
@@ -20,6 +21,7 @@ function money(value: number) {
 }
 
 export default function KpBuilderClient() {
+  const arbounFee = getArbounFee('uz');
   const details = getServiceDetails('uz') as Record<string, { label: string; price: number }>;
   const [client, setClient] = useState('');
   const [selectedServices, setSelectedServices] = useState<SelectedServices>({ logoPremium: true });
@@ -47,7 +49,7 @@ export default function KpBuilderClient() {
       ? `To'lov: 50% boshlanishida, 50% topshirishda`
       : `To'lov: 100% oldindan`,
     '',
-    `Chegirmalar 24 soat amal qiladi. $50 Arboun bilan narx 3 kunga muzlatiladi.`,
+    `Chegirmalar 24 soat amal qiladi. ${arbounFee} Arboun bilan narx 3 kunga muzlatiladi.`,
   ].filter((line) => line !== '').join('\n');
 
   const toggle = (key: keyof SelectedServices) => {
@@ -145,7 +147,7 @@ export default function KpBuilderClient() {
             <span className="font-bold">Yakuniy narx</span>
             <span className="text-2xl font-black tabular-nums">{money(result.final)}</span>
           </div>
-          <p className="mt-8 text-xs leading-5 text-neutral-500">Chegirmalar 24 soat amal qiladi. $50 Arboun to'lovi bilan narx 3 kunga muzlatiladi. Yakuniy scope shartnomada tasdiqlanadi.</p>
+          <p className="mt-8 text-xs leading-5 text-neutral-500">Chegirmalar 24 soat amal qiladi. {arbounFee} Arboun to'lovi bilan narx 3 kunga muzlatiladi. Yakuniy scope shartnomada tasdiqlanadi.</p>
         </section>
       </div>
     </main>

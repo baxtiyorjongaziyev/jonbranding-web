@@ -1,3 +1,5 @@
+> 2026-11-29 source update: package prices, stable IDs and service quantities are centralized in `src/lib/sales-content/packages.ts`; localized package copy is in `src/lib/sales-content/package-labels/{uz,ru,en,zh}.json`. Other sales copy stays in the locale `.ts` modules. Arboun amount is in `src/lib/sales-content/arboun.ts`. `getSalesContent(lang)` exposes the complete localized catalog; the product-book calculator uses `quote.ts`.
+
 # Narxlar sahifasi — barcha AI agentlar uchun ma'lumotnoma
 
 > Bu fayl `/narxlar` sahifasining **hozirgi holati** haqida. ChatGPT, Claude, Claude Code,

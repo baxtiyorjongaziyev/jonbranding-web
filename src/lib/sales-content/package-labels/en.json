@@ -1,0 +1,38 @@
+{
+  "vip": {
+    "name": "VIP",
+    "audience": "For producers going into export, marketplaces or retail chains",
+    "features": [
+      "Naming",
+      "Logo",
+      "Visual identity",
+      "Brandbook",
+      "Trademark",
+      "Packaging (3 SKU)"
+    ],
+    "duration": "35–45 days"
+  },
+  "premium": {
+    "name": "PREMIUM",
+    "audience": "For a growing business that wants the brand fully in order",
+    "features": [
+      "Naming",
+      "Logo",
+      "Visual identity",
+      "Brandbook",
+      "Trademark"
+    ],
+    "duration": "30–35 days",
+    "badge": "Most chosen"
+  },
+  "standard": {
+    "name": "STANDARD",
+    "audience": "For those just starting out, or with no brand yet",
+    "features": [
+      "Naming",
+      "Logo",
+      "Trademark"
+    ],
+    "duration": "20–25 days"
+  }
+}
