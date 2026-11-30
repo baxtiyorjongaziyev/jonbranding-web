@@ -32,7 +32,6 @@ describe('SEO operational assets', () => {
     const vercel = readFileSync(path.join(ROOT, 'vercel.json'), 'utf8');
     expect(vercel).not.toContain('/api/blog-agent');
 
-    const runtime = readFileSync(path.join(ROOT, 'scripts/website-security-runtime.cjs'), 'utf8');
 
     const blogAgentSource = readFileSync(path.join(ROOT, 'src/app/api/blog-agent/route.ts'), 'utf8');
     expect(blogAgentSource).toContain('checkArticleQuality');

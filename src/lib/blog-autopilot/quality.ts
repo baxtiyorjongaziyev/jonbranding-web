@@ -141,7 +141,7 @@ export function checkArticleQuality(
   }
 
   // Ingliz yoki boshqa lotin tilidagi matn "uz" bo'lib chiqmasin: o'zbekcha belgilar va so'zlar bo'lishi shart.
-  const uzMarkers = (lower.match(/(?:va|uchun|bilan|qanday|nima|bo[‘’']lsa|kerak)|[og][‘’']/g) ?? []).length;
+  const uzMarkers = (lower.match(/\b(?:va|uchun|bilan|qanday|nima|bo[‘’']lsa|kerak)\b|[og][‘’']/g) ?? []).length;
   if (letters.length && uzMarkers < wordCount(text) / 20) {
     issues.push({ code: 'NOT_UZBEK', message: 'Matn o‘zbek tilida emasdek ko‘rinadi' });
   }
