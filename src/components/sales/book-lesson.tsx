@@ -25,7 +25,7 @@ export default function BookLesson({ lesson, lang, copy }: {
   const player = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(0);
   const [failed, setFailed] = useState(false);
-  const pictures = lessons[lesson];
+  const pictures = lesson === 'savod' ? lessons.savod : lessons.conversation;
   const secondsPerChapter = 6;
 
   function addCaptions(video: HTMLVideoElement) {
@@ -63,24 +63,27 @@ export default function BookLesson({ lesson, lang, copy }: {
           controls
           playsInline
           preload="none"
-          onLoadedMetadata={event => addCaptions(event.currentTarget)}
-          onPlaying={() => setFailed(false)}
-          onError={() => setFailed(true)}
-          onTimeUpdate={event => setActive(Math.min(pictures.length - 1, Math.floor(event.currentTarget.currentTime / secondsPerChapter)))}
+          onLoadedMetadata={event => { addCaptions(event.currentTarget); }}
+          onPlaying={() => { setFailed(false); }}
+          onError={() => { setFailed(true); }}
+          onTimeUpdate={event => {
+            const chapter = Math.floor(event.currentTarget.currentTime / secondsPerChapter);
+            setActive(Math.min(pictures.length - 1, chapter));
+          }}
           className="aspect-[4/3] w-full rounded-2xl bg-slate-950"
         />
         {failed && <p role="status" className="mt-2 text-sm text-[#4B5563]">{copy.unavailable}</p>}
       </div>
       <ol className="grid min-w-0 gap-1 lg:col-start-2">
         {copy.chapters.map(({ title, text }, index) => (
-          <li key={pictures[index]}>
+          <li key={title}>
             <button
               type="button"
               aria-current={index === active ? 'step' : undefined}
-              onClick={() => playChapter(index)}
+              onClick={() => { void playChapter(index); }}
               className="flex w-full items-center gap-3 rounded-xl p-2 text-left hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-[#2554FF] aria-current:bg-blue-50"
             >
-              <Image unoptimized src={`${directory}/${pictures[index]}.webp`} alt="" width={64} height={48} className="h-12 w-16 shrink-0 rounded-md object-cover" />
+              <Image unoptimized src={`${directory}/${pictures.at(index)}.webp`} alt="" width={64} height={48} className="h-12 w-16 shrink-0 rounded-md object-cover" />
               <span className="min-w-0">
                 <span className="block text-sm font-semibold text-[#0A0B0E]"><span className="mr-2 font-mono text-xs text-[#2554FF]">0:{String(index * secondsPerChapter).padStart(2, '0')}</span>{title}</span>
                 <span className="block text-sm leading-5 text-[#4B5563]">{text}</span>
