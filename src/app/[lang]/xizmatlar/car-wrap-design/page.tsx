@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import ServiceJsonLd from '@/components/structured-data/service-json-ld';
+import { LandingServiceJsonLd } from '@/components/structured-data/service-json-ld';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import CarWrapDesignClient from './car-wrap-design-client';
 import { getPageAlternates, pageTitle } from '@/lib/seo';
@@ -61,18 +61,10 @@ export default async function Page(props: Props) {
   const { lang } = await props.params;
   const translations = await getPageTranslations(lang);
 
-  const locale = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as Locale;
 
   return (
     <>
-      <ServiceJsonLd
-        lang={locale}
-        path="/xizmatlar/car-wrap-design"
-        name={translations.metadata.title}
-        description={translations.metadata.description}
-        faqs={translations.faq.items.map((item: { question: string; answer: string }) => ({ q: item.question, a: item.answer }))}
-        faqLang={locale}
-      />
+      <LandingServiceJsonLd lang={lang} path="/xizmatlar/car-wrap-design" copy={translations} />
       <CarWrapDesignClient translations={translations} />
     </>
   );
