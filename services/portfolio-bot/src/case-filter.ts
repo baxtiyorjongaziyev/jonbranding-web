@@ -91,14 +91,26 @@ const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9Ѐ-ӿ]+/g, '');
  * matnida uchrashi tekshiriladi. "RASH MILK" ~ "Rashmilk" (bo'shliqsiz solishtirish).
  */
 export function matchExistingCase(text: string, cases: KnownCase[]): KnownCase | null {
-  const hay = squash(text);
+  // So'zlarga ajratamiz va 1-3 ta qo'shni so'z birikmasini solishtiramiz:
+  // "RASH MILK" -> "rashmilk" topiladi, lekin "Revo" "revolyutsiya" ichida topilmaydi.
+  const words = text.toLowerCase().split(/[^a-z0-9Ѐ-ӿ]+/).filter(Boolean);
+  const spans = new Set<string>();
+  for (let i = 0; i < words.length; i++) {
+    let acc = '';
+    for (let j = i; j < Math.min(i + 3, words.length); j++) {
+      acc += words[j];
+      spans.add(acc);
+    }
+  }
   for (const c of cases) {
-    const names = (c.client || '')
+    // client bo'sh bo'lsa, sarlavhaning brend qismi ("Brend — ..." / "Brend: ...") ishlatiladi.
+    const source = c.client?.trim() || (c.title || '').split(/\s[—–-]\s|:/)[0];
+    const names = source
       .split(/[()]/)
       .map((n) => n.replace(/\b(sobiq|ilgari|hozir)\b/gi, ''))
       .map(squash)
       .filter((n) => n.length >= 4);
-    if (names.some((n) => hay.includes(n))) return c;
+    if (names.some((n) => spans.has(n))) return c;
   }
   return null;
 }

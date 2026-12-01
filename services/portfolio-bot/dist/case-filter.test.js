@@ -55,3 +55,9 @@ test('saytdagi mavjud keys brend nomi bo‘yicha topiladi', () => {
     assert.equal(matchExistingCase('RASH MILK kompaniyasining MIRO siroklari', known)?._id, 'r');
     assert.equal(matchExistingCase('PARFINO loyihasida', known), null);
 });
+test('brend nomi so‘z ichida emas, butun so‘z sifatida; client bo‘sh bo‘lsa sarlavha', () => {
+    const known = [{ _id: 'v', client: 'Revo' }, { _id: 'g', client: '', title: 'Geonest — logotip' }];
+    assert.equal(matchExistingCase('Brendga revolyutsiya kerak', known), null);
+    assert.equal(matchExistingCase('REVO uchun rebrending', known)?._id, 'v');
+    assert.equal(matchExistingCase('Geonest loyihasi', known)?._id, 'g');
+});

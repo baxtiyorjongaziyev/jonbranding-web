@@ -69,6 +69,18 @@ async function downloadAlbum(client, post, dir) {
     }
     return out;
 }
+async function withRetry(fn, tries = 3) {
+    for (let i = 1;; i++) {
+        try {
+            return await fn();
+        }
+        catch (err) {
+            if (i >= tries)
+                throw err;
+            await new Promise((r) => setTimeout(r, 2000 * i));
+        }
+    }
+}
 async function notify(client, text) {
     const chat = process.env.TG_NOTIFY_CHAT_ID;
     if (DRY_RUN || !client || !chat)
@@ -81,7 +93,7 @@ async function main() {
     const { portfolioDocId, findPortfolioById } = await import('./sanity.js');
     const { createClient } = await import('@sanity/client');
     const reader = createClient({ projectId: process.env.SANITY_PROJECT_ID, dataset: process.env.SANITY_DATASET, apiVersion: '2024-01-01', useCdn: false, token: process.env.SANITY_TOKEN || undefined });
-    const known = await reader.fetch(`*[_type == "portfolio" && !(_id in path("drafts.**"))]{ _id, client, title }`);
+    const known = await withRetry(() => reader.fetch(`*[_type == "portfolio" && !(_id in path("drafts.**"))]{ _id, client, title }`));
     const candidates = posts.filter(isCaseCandidate);
     console.log(`[daily] ${posts.length} post, ${candidates.length} ta keys nomzodi. DRY_RUN=${DRY_RUN}`);
     const report = [`# Daily case sync — ${new Date().toISOString()} ${DRY_RUN ? '(DRY RUN)' : ''}`];
@@ -97,7 +109,9 @@ async function main() {
             existing = (docId ? await findPortfolioById(docId) : null) ?? matchExistingCase(post.text, known)?._id ?? null;
         }
         catch (err) {
-            console.warn('[daily] Sanity dedup tekshiruvi ishlamadi:', err.message);
+            // Dedup tekshirilmagan bo'lsa e'lon qilmaymiz — keyingi ishga tushirishda qayta uriniladi.
+            console.warn(`[daily] ${key} — Sanity dedup tekshiruvi ishlamadi, keyinroq:`, err.message);
+            continue;
         }
         let title = post.text.split('\n').find((l) => l.trim())?.slice(0, 60) ?? `post ${post.id}`;
         let sanityId = existing ?? undefined;
@@ -123,7 +137,8 @@ async function main() {
                 const { processPost } = await import('./pipeline.js');
                 const res = await processPost(post.text, CHANNEL, images);
                 if (!res.success) {
-                    const skip = /portfolio keysi emas/.test(res.error || '');
+                    // Gemini "keys emas" desa ham yakuniy emas — qayta uriniladi, egasi xabardor qilinadi.
+                    const skip = false;
                     state.processed[key] = { status: skip ? 'skipped' : 'failed', reason: res.error, at: new Date().toISOString() };
                     saveState(STATE_FILE, state);
                     console.log(`[daily] ${key} — ${skip ? 'keys emas' : 'XATO'}: ${res.error}`);
@@ -133,6 +148,8 @@ async function main() {
                 }
                 sanityId = res.sanityId;
                 title = res.title || title;
+                if (sanityId)
+                    known.push({ _id: sanityId, client: res.title, title: res.title });
             }
             finally {
                 fs.rmSync(tmp, { recursive: true, force: true });
@@ -150,7 +167,13 @@ async function main() {
                 if (doc?.title)
                     title = doc.title;
             }
-            catch { }
+            catch (err) {
+                console.warn(`[daily] ${key} — keys ma'lumoti olinmadi, qoralama keyingi safar:`, err.message);
+                state.processed[key] = { status: 'failed', sanityId, reason: 'metadata lookup failed', at: new Date().toISOString() };
+                if (!DRY_RUN)
+                    saveState(STATE_FILE, state);
+                continue;
+            }
         }
         const li = await linkedInDraft(post.text, caseUrl);
         const blog = blogSnippet(title, post.text, caseUrl.replace('/en/', '/uz/'));
