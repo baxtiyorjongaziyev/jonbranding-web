@@ -903,6 +903,8 @@
     "rssLabel": "RSS Feed"
   },
   "blogPost": {
+    "faqTitle": "Frequently asked questions",
+    "relatedService": "More about this service →",
     "author": "Author",
     "ctaTitle": "Did you like the article?",
     "ctaDesc": "Get a professional solution for your business.",

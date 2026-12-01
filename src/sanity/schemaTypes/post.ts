@@ -88,6 +88,35 @@ export const post = defineType({
       ],
     }),
     defineField({
+      name: 'faq',
+      title: 'FAQ (FAQPage JSON-LD)',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          name: 'faqItem',
+          fields: [
+            defineField({ name: 'question', title: 'Savol', type: 'string', validation: (rule) => rule.required() }),
+            defineField({ name: 'answer', title: 'Javob', type: 'text', rows: 3, validation: (rule) => rule.required() }),
+          ],
+          preview: { select: { title: 'question', subtitle: 'answer' } },
+        },
+      ],
+    }),
+    defineField({
+      name: 'relatedService',
+      title: 'Bog‘liq xizmat sahifasi',
+      type: 'string',
+      description: 'Masalan /xizmatlar/logo-dizayni — maqola oxirida havola chiqadi.',
+    }),
+    defineField({
+      name: 'autopilotTopicId',
+      title: 'Blog avtomati mavzu ID',
+      type: 'string',
+      readOnly: true,
+      description: 'Avtomat yozgan maqolada to‘ldiriladi (takror mavzuni oldini oladi).',
+    }),
+    defineField({
       name: 'language',
       title: 'Language',
       type: 'string',
