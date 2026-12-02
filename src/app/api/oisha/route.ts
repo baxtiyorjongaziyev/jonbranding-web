@@ -189,7 +189,7 @@ export async function POST(request: Request) {
             body: JSON.stringify({ user_id: session.userId, text: cleanText }),
             signal: AbortSignal.timeout(10_000),
         });
-        if (res.status >= 500) throw new Error(`Oisha backend ${res.status}`);
+        if (!res.ok) throw new Error(`Oisha backend ${res.status}`);
         const data = await res.json();
         return session.attach(NextResponse.json(data, { status: res.ok ? 200 : res.status }));
     } catch (err) {

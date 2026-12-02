@@ -1,3 +1,7 @@
+﻿## 2026-12-03 — Oisha API 4xx offline fallback
+- src/app/api/oisha/route.ts: Oisha backend !res.ok (jumladan 4xx) qaytarganda offline fallback javobiga o'tish.
+- src/app/api/oisha/route.test.ts: 404 javobida offline fallback ishlashi uchun test qo'shildi.
+
 ## 2026-11-30 | Illustrated team books
 
 Added a chaptered SAVOD visual identity lesson to the product book and a four-question first-conversation lesson to the sales book. Both use compact local video, picture navigation, native captions and readable steps. Service cards include visual examples and sales techniques expand on demand. Chromium coverage exercises captions, seeking, image decoding and the mobile layout.
@@ -17,7 +21,7 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
 - Validation: typecheck, verify:fast and verify passed (107 files / 749 tests); Impeccable detector passed. Browser E2E and build not run. Local changes only; unrelated Oisha edits preserved.
 
 
-## 2026-11-27 � Mahsulot kitobi (sotuvchilar uchun, yopiq)
+## 2026-11-27 � Mahsulot kitobi (sotuvchilar uchun, yopiq)
 - Yangi: src/app/[lang]/mahsulot-kitobi/ (page, layout, product-book-client). Jamoa/admin cookie bilan himoyalangan, noindex.
 - Ma'lumot manbai: src/lib/sales-content (uz). Tablar: xizmatlar (qidiruv, filtr, nusxa), paketlar, kalkulyator (paket tavsiyasi + chegirma kaskadi), jarayon/kafolat/qizil zona, FAQ.
 - Tekshiruv: eslint OK, npm run verify:fast OK.
