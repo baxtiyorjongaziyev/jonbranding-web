@@ -47,4 +47,11 @@ Names that do not pass the check are removed from the list.
 ### Stage 5: Presentation and final choice
 We present the client with 3-5 of the strongest names that have passed all checks. The advantages, disadvantages, and the idea behind each name are explained in detail. The client chooses the final name that is most suitable for their business.
 
+<!-- real-cases -->
+### Real-world examples
+
+**Bekmarket → Zayyan.** The word "Bek" in the supermarket's name had already been registered by another party, which meant a risk of a forced rename and wasted advertising spend. We started with naming: the new name is Zayyan (Arabic for "one who adorns", "ornament"). Then came the logo, the visual style and help with registering the name. This case shows why step 4 — the legal check — is not optional. [See the case →](/en/portfolio/bekmarket-zayyan-naming-branding)
+
+**MELAMUS.** A name and logo developed for a business in the curtains category.
+
 **Conclusion:** As you can see, naming is a complex and multifaceted process. By choosing the right name for your brand, you create a solid foundation for its future success. Entrusting this work to professionals is not an expense, but a wise investment.
