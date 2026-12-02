@@ -13,7 +13,7 @@ Cloudflare cron 0 4 * * * (09:00 Toshkent)
   → bugun maqola bormi? bo'lsa — to'xtaydi (qayta urinishdan himoya)
   → mavzu: src/lib/blog-autopilot/topics.ts (8 klaster, kunma-kun aylanadi,
      Sanity'dagi postlar bilan autopilotTopicId + sarlavha o'xshashligi bo'yicha dedup)
-  → Gemini (BLOG_GEMINI_MODEL, standart gemini-2.5-flash) → JSON maqola
+  → Gemini (BLOG_GEMINI_MODEL, standart gemini-3.8-flash, 404/429/5xx da zaxira modellar) → JSON maqola
   → sifat qo'riqchisi (quality.ts); o'tmasa xatolar bilan 1 marta qayta yozdiradi
   → o'tdi: Sanity'ga e'lon qilingan post → revalidate (sitemap, blog, llms-blog.txt)
            → IndexNow (Bing + Yandex) → Search Console sitemap qayta yuborish → Telegram

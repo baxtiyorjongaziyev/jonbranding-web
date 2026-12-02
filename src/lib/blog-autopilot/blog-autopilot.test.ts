@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CLIENTS_COUNT, PROJECTS_COUNT } from '@/lib/company-facts';
 import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
-import { buildPrompt, parseArticle } from './generate';
+import { buildPrompt, generateArticle, parseArticle } from './generate';
 import { pingIndexNow } from './indexing';
 import { markdownToPortableText } from './portable-text';
 import { checkArticleQuality, type GeneratedArticle } from './quality';
@@ -125,5 +125,32 @@ describe('IndexNow', () => {
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['https://api.indexnow.org/indexnow', 'https://yandex.com/indexnow']);
     const payload = JSON.parse(fetchMock.mock.calls[1][1].body);
     expect(payload).toMatchObject({ host: 'www.jonbranding.uz', key: 'abc123', keyLocation: 'https://www.jonbranding.uz/indexnow-key.txt' });
+  });
+});
+
+describe('Gemini model zaxirasi', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it('yopilgan model (404) oʻrniga keyingisini sinaydi', async () => {
+    vi.stubEnv('GEMINI_API_KEY', 'test');
+    vi.stubEnv('BLOG_GEMINI_MODEL', 'gemini-2.5-flash');
+    const reply = { candidates: [{ content: { parts: [{ text: '{"title":"Sarlavha"}' }] } }] };
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(Response.json(reply));
+    vi.stubGlobal('fetch', fetchMock);
+    expect((await generateArticle(allTopics()[0])).title).toBe('Sarlavha');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('kalit xatosida (403) boshqa modelni sinamaydi', async () => {
+    vi.stubEnv('GEMINI_API_KEY', 'test');
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 403 }));
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(generateArticle(allTopics()[0])).rejects.toThrow('403');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
