@@ -8,9 +8,16 @@ export default function robots(): MetadataRoute.Robots {
     'OAI-SearchBot',
     'ChatGPT-User',
     'PerplexityBot',
+    'Perplexity-User',
     'ClaudeBot',
+    'Claude-SearchBot',
+    'Claude-User',
+    'GPTBot',
+    'Google-Extended',
+    'Applebot-Extended',
     'Googlebot',
     'Bingbot',
+    'YandexBot',
   ];
 
   return {

@@ -16,7 +16,7 @@ describe('robots policy', () => {
     expect(config.sitemap).toBe('https://www.jonbranding.uz/sitemap.xml');
   });
 
-  it.each(['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot'])(
+  it.each(['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'GPTBot', 'Google-Extended', 'YandexBot'])(
     'explicitly allows the %s search crawler',
     (userAgent) => {
       const config = robots();
