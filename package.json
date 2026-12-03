@@ -155,7 +155,7 @@
     "markdown-it": "^14.3.3",
     "@grpc/grpc-js": "^1.14.5",
     "dompurify": "^3.4.17",
-    "ws": "^8.21.0",
+    "ws": "^8.23.1",
     "json-2-csv": "5.5.11",
     "smol-toml": "^1.9.1",
     "valibot": "1.4.2",
@@ -167,7 +167,9 @@
     "@fastify/busboy": "^3.2.3",
     "postcss-selector-parser": "^7.1.6",
     "glob": "^14.0.7",
-    "minimatch": "^11.0.5",
+    "minimatch": "^11.0.10",
+    "tar": "^8.1.0",
+    "websocket-driver": "^0.8.3",
     "cross-spawn": "^7.1.2"
   },
   "pnpm": {
