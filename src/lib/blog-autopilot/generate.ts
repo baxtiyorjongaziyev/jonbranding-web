@@ -59,7 +59,7 @@ export function parseArticle(reply: string): GeneratedArticle {
 }
 
 // Google modellarni ogohlantirishsiz yopadi (gemini-2.5-flash: 404), shuning uchun bittasiga tayanmaymiz.
-const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash'];
+const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-flash-lite'];
 
 export async function generateArticle(topic: BlogTopic, previousIssues: QualityIssue[] = []): Promise<GeneratedArticle> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();

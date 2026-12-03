@@ -28,7 +28,7 @@ describe('SEO operational assets', () => {
 
   it('runs the daily blog autopilot from Cloudflare cron with a quality gate', () => {
     const wrangler = readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
-    expect(wrangler).toContain('"crons": ["0 4 * * *"]');
+    expect(wrangler).toContain('"crons": ["0 4,6,8 * * *"]');
     const vercel = readFileSync(path.join(ROOT, 'vercel.json'), 'utf8');
     expect(vercel).not.toContain('/api/blog-agent');
 

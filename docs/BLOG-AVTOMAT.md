@@ -8,7 +8,7 @@ va blog sahifalari indeksatsiyasini har hafta ko'rib turing.
 ## Qanday ishlaydi
 
 ```
-Cloudflare cron 0 4 * * * (09:00 Toshkent)
+Cloudflare cron 0 4,6,8 * * * (09:00 Toshkent; Gemini band bo'lsa 11:00 va 13:00 da qayta urinadi)
   → security-worker.mjs `scheduled()` → GET /api/blog-agent (Bearer CRON_SECRET)
   → bugun maqola bormi? bo'lsa — to'xtaydi (qayta urinishdan himoya)
   → mavzu: src/lib/blog-autopilot/topics.ts (8 klaster, kunma-kun aylanadi,
@@ -20,7 +20,7 @@ Cloudflare cron 0 4 * * * (09:00 Toshkent)
   → o'tmadi: Sanity'da QORALAMA + egasiga Telegram (sabablar ro'yxati bilan)
 ```
 
-Vaqt: `wrangler.jsonc` → `"triggers": { "crons": ["0 4 * * *"] }` (UTC). Cron handler
+Vaqt: `wrangler.jsonc` → `"triggers": { "crons": ["0 4,6,8 * * *"] }` (UTC). Cron handler
 `scripts/website-security-runtime.cjs` ichida (`build:cloudflare` paytida worker'ga qo'shiladi).
 
 **Nega GitHub Actions emas:** Actions schedule kechikadi va yuklama paytida o'tkazib yuboriladi,
