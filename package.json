@@ -93,7 +93,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.20.17",
+    "@opennextjs/cloudflare": "^1.20.19",
     "@playwright/test": "^1.61.1",
     "@sanity/cli": "^7.8.0",
     "@sanity/client": "^7.23.1",
@@ -166,7 +166,7 @@
     "proxy-addr": "^2.0.8",
     "@fastify/busboy": "^3.2.3",
     "postcss-selector-parser": "^7.1.6",
-    "glob": "^14.0.4",
+    "glob": "^14.0.7",
     "minimatch": "^11.0.5",
     "cross-spawn": "^7.1.2"
   },
