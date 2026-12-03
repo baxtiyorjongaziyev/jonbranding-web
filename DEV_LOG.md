@@ -32,3 +32,16 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
 - ServiceJsonLd: next/script o'rniga server-render <script>, id da locale
 - robots: Claude-SearchBot, Claude-User, Perplexity-User, GPTBot, Google-Extended, Applebot-Extended, YandexBot
 - Tekshiruv: verify:fast yashil (738 test), tsc xatosiz
+
+
+## 2026-12-03 - Antigravity: Sanity token, PR merge va deploy handoff
+- Sanity token (`case-sync`, Editor): Sanity boshqaruv panelida yangi token yaratildi (`200 OK` tekshirildi), GitHub Secret (`SANITY_TOKEN`) va `services/portfolio-bot/.env` yangilandi. `Daily case sync (Telegram -> Sanity + drafts)` (#46943668684) muvaffaqiyatli (`success`, 38s, `DRY_RUN=1`) o'tdi.
+- PR merge'lar (`main` ga squash-merge, ochiq PR qolmadi — `0` ta):
+  - PR #413 (`seo(aeo/geo)`), PR #418 (`fix(blog): fall back when a Gemini model is retired`), PR #419 (`fix(oisha): fall back to offline reply on 4xx backend responses`), PR #423 (`fix(ci): Security Audit — actions versiyalarini v4ga tushirish`), PR #424 (`fix(blog): survive overloaded Gemini models`).
+  - Dependabot PRlari: #416, #417, #421, #422.
+- Deploy & CI: `CI - JonBranding-Web` (#46951056189, #47056928008) va `Deploy — Cloudflare Workers` (#46952303763) muvaffaqiyatli yakunlandi; oxirgi `9f3fa37` commit bo'yicha CI/deploy navbatda.
+- Keyingi agentlar uchun ochiq nuqtalar:
+  1. `Security Audit` (`npm audit`) `main` da hamon `failure` bermoqda — qolgan dependency zaifliklarini tekshirish kerak.
+  2. Vercel GitHub App (`Account is blocked`) har commitda qizil status qoldiradi (production Cloudflare Workers'da; Vercel integratsiyasi GitHub App sozlamasidan o'chirilishi kerak).
+  3. Lokal ishchi papkada (`detached HEAD`) `package.json` va `package-lock.json` da saqlanmagan o'zgarishlar bor (`git status` tekshirilsin).
+- Post-deploy smoke loop: `scripts/post-deploy-smoke.mjs` yaratildi va `.github/workflows/deploy-cloudflare.yml` ga qo'shildi (`docs/HARNESS.md` yangilandi). Jonli `jonbranding.uz` da 7 ta endpoint (`200 PASS`) va `npm run verify:fast` (`109` fayl / `786` test) + `check-secrets.mjs` (`0` sizish) o'tdi.
