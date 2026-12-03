@@ -85,7 +85,7 @@
     { "pattern": "www.jonbranding.uz", "custom_domain": true },
     { "pattern": "patent.jonbranding.uz", "custom_domain": true }
   ],
-  "triggers": { "crons": ["0 4 * * *"] },
+  "triggers": { "crons": ["0 4,6,8 * * *"] },
   "observability": {
     "enabled": true
   }
