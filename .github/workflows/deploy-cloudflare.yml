@@ -99,3 +99,6 @@ jobs:
       - name: Deploy
         if: steps.verify.outputs.run == 'true'
         run: npx wrangler deploy
+      - name: Post-deploy production smoke
+        if: steps.verify.outputs.run == 'true'
+        run: node scripts/post-deploy-smoke.mjs

@@ -42,7 +42,11 @@ node scripts/harness/verify.mjs --strict
 
 ---
 
-## 3. AmoCRM & Telegram Mock Harness
+## 3. Post-Deploy Production Smoke Loop
+
+Har bir Cloudflare Workers deploy'idan keyin `.github/workflows/deploy-cloudflare.yml` avtomatik `node scripts/post-deploy-smoke.mjs` ni ishga tushiradi. U asosiy sahifalar (`/uz`, `/uz/narxlar`, `/uz/xizmatlar/car-wrap-design`, `/uz/xizmatlar/posm-materiallar`), `robots.txt`, `sitemap.xml` va `llms.txt` jonli production'da `200 OK` va kerakli schema/SEO markerlari bilan javob berishini tekshiradi.
+
+## 4. AmoCRM & Telegram Mock Harness
 
 Lokal ishlab chiqish yoki testlash paytida tashqi AmoCRM / Telegram tizimlariga soxta lidlar tushmasligi uchun muhit o'zgaruvchilari orqali mock rejim qo'llab-quvvatlanadi:
 
