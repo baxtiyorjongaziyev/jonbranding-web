@@ -1,4 +1,4 @@
-import axios from 'axios';
+import { callGemini } from './gemini.js';
 
 /**
  * LinkedIn (inglizcha) va blog (o'zbekcha) qoralamalari.
@@ -44,17 +44,13 @@ ${post}
 
 export async function linkedInDraft(postText: string, caseUrl: string): Promise<string> {
   const clean = stripContacts(postText);
-  const key = process.env.GEMINI_API_KEY;
-  if (key) {
+  if (process.env.GEMINI_API_KEY) {
     try {
-      const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
-      const res = await axios.post(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+      const out = await callGemini(
         { contents: [{ parts: [{ text: LINKEDIN_PROMPT(clean, caseUrl) }] }] },
-        { timeout: 60000 }
+        { timeout: 60_000, rounds: 1 },
       );
-      const out: string | undefined = res.data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (out && out.trim()) return out.trim();
+      if (out.trim()) return out.trim();
     } catch (err) {
       console.warn('[drafts] Gemini LinkedIn draft failed, using template:', (err as Error).message);
     }

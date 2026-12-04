@@ -149,7 +149,7 @@ async function handleSync(request: NextRequest) {
         }
 
         // 5. Parse metadata using Gemini
-        logger.info(`[portfolio-sync] Sending metadata text to Gemini 2.5 Flash for parsing...`);
+        logger.info(`[portfolio-sync] Sending metadata text to Gemini for parsing...`);
         const parsedMeta = await parsePortfolioMetadata(textContent);
         logger.info(`[portfolio-sync] Successfully parsed metadata: "${parsedMeta.title}"`);
 

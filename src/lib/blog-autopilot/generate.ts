@@ -1,5 +1,6 @@
 // Gemini orqali bitta chuqur o'zbekcha maqola yozish.
 import { clientsLabel, FOUNDED_YEAR, projectsLabel, yearsLabel } from '@/lib/company-facts';
+import { geminiGenerateContent } from '@/lib/integrations/gemini-api';
 import { MIN_FAQ, MIN_WORDS, type GeneratedArticle, type QualityIssue } from './quality';
 import type { BlogTopic } from './topics';
 
@@ -58,32 +59,15 @@ export function parseArticle(reply: string): GeneratedArticle {
   };
 }
 
-// Google modellarni ogohlantirishsiz yopadi (gemini-2.5-flash: 404), shuning uchun bittasiga tayanmaymiz.
-const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-flash-lite'];
-
 export async function generateArticle(topic: BlogTopic, previousIssues: QualityIssue[] = []): Promise<GeneratedArticle> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) throw new Error('GEMINI_API_KEY sozlanmagan');
-  const models = [...new Set([process.env.BLOG_GEMINI_MODEL?.trim(), ...GEMINI_MODELS].filter((m): m is string => !!m))];
-  const body = JSON.stringify({
-    contents: [{ parts: [{ text: buildPrompt(topic, previousIssues) }] }],
-    generationConfig: { temperature: 0.6, maxOutputTokens: 12_000, responseMimeType: 'application/json' },
-  });
-  let response: Response | undefined;
-  const failures: string[] = [];
-  for (const model of models) {
-    response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body,
-      signal: AbortSignal.timeout(180_000),
-    });
-    if (response.ok) break;
-    failures.push(`${model}: ${response.status}`);
-    // 404 — model yopilgan, 429 — kvota, 5xx — band: keyingi model. Boshqa xato modelga bog'liq emas.
-    if (response.status !== 404 && response.status !== 429 && response.status < 500) break;
-  }
-  if (!response?.ok) throw new Error(`Gemini API ${failures.join(', ')}`);
-  const data = (await response.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
+  const data = await geminiGenerateContent(
+    {
+      contents: [{ parts: [{ text: buildPrompt(topic, previousIssues) }] }],
+      generationConfig: { temperature: 0.6, maxOutputTokens: 12_000, responseMimeType: 'application/json' },
+    },
+    { apiKey, preferredModel: process.env.BLOG_GEMINI_MODEL?.trim() || undefined, timeoutMs: 180_000 },
+  );
   return parseArticle(data.candidates?.[0]?.content?.parts?.map((part) => part.text ?? '').join('') ?? '');
 }

@@ -1,8 +1,15 @@
-﻿## 2026-12-05 — Xato portfolio keyslari tuzatildi
+## 2026-12-05 — Xato portfolio keyslari tuzatildi
 - Rash Milk, Revo, Yasira, Enros, Sarmilk sahifalarida keys matni o'rnida bot xabari, reklama ro'yxati yoki mijozga yozilgan xabar turgan edi. `src/lib/portfolio-corrections.ts` ularni kanal postlari va keys rasmlaridagi faktlar bilan almashtiradi. CMS tavsifi tuzatilsa, CMS matni ustun bo'ladi.
 - 6 ta takror CMS hujjati so'rovdan chiqarildi (CMS'dan o'chirilmadi), 4 ta eski manzil `next.config.js` da 308 bilan asosiy keysga yo'naltirildi.
 - `sanitize-portfolio-content.ts`: post oxiridagi reklama chaqirig'i va telefonlar kesiladi (Enros, Feel It, Geonest, Sarmilk).
 - Sourcery review tuzatishlari: `portfolio-telegram` va `content-agent` sync so'rovlari `DUPLICATE_PORTFOLIO_IDS` va kanonik slug bilan cheklandi; `correctPortfolioProject` qisman CMS tahririda ham qolgan eski maydonlarni tuzatadi; `sanitizePublicText` `@` siz telefon quyruqlarini ham kesadi.
+
+## 2026-12-04 — Eskirgan Gemini modellari almashtirildi
+- Rasmiy hujjat (ai.google.dev/gemini-api/docs/deprecations, 2026-12-04): `gemini-2.0-flash` yopilgan; `gemini-2.5-flash` eskirgan (hujjatda avtomatik yo'naltirish yozilgan, bizda esa 404 qaytgan); `gemini-2.5-flash-lite` yopilmagan, lekin faqat 2.5 ni avval ishlatgan akkauntlarga ochiq; `gemini-3.5-flash` ham ro'yxatdan chiqarilgan.
+- src/lib/integrations/gemini-api.ts: blog avtomatidagi zaxira mantig'i umumiy funksiyaga ko'chirildi (404/429/5xx — keyingi model, boshqa xato — to'xtaydi). Blog, content-agent, vimeo-webhook, telegram-testimonials, integrations/gemini.ts va scripts/ai-portfolio-sync shuni ishlatadi. `GEMINI_MODEL` (blogda `BLOG_GEMINI_MODEL`) birinchi sinaladi. API kalit URL'dan sarlavhaga ko'chdi va `redirect: 'error'` qo'shildi (`portfolio-bot` da `maxRedirects: 0`).
+- services/portfolio-bot (src/gemini.ts, dist qayta yig'ildi), services/case-reels va scripts/portfolio_drive_automation.py: o'z zaxira ro'yxati, chunki src/ dan alohida ishlaydi.
+- 3.x modellarda fikrlash tokenlari `maxOutputTokens` ga kiradi: chegara 8192 ga (audio 16384) oshirildi, portfolio-bot'dan eskirgan `thinkingBudget` olib tashlandi.
+- Tekshiruv: `npm run verify`, portfolio-bot va case-reels testlari. Haqiqiy API kaliti bilan sinalmagan.
 
 ## 2026-12-03 — Oisha API 4xx offline fallback
 - src/app/api/oisha/route.ts: Oisha backend !res.ok (jumladan 4xx) qaytarganda offline fallback javobiga o'tish.

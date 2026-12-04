@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  CTA, MAX_CAPTION_CHARS, assemble, buildPrompt, hashtagsFor, makeCaption, numbersIn, parseDraft,
+  CTA, GEMINI_MODELS, MAX_CAPTION_CHARS, assemble, buildPrompt, geminiGenerator, hashtagsFor, makeCaption, numbersIn, parseDraft,
   templateCaption, validateDraft, type CaptionFacts, type Draft,
 } from './caption';
 
@@ -128,5 +128,33 @@ describe('templateCaption CTA', () => {
     const long = 'x'.repeat(5000);
     const { text } = templateCaption({ client: long, title: long, category: long, result: null, url: 'u' } as never, 'uz');
     expect(text.endsWith(CTA.uz)).toBe(true);
+  });
+});
+
+describe('geminiGenerator zaxirasi', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const stub = (...statuses: number[]) => {
+    const mock = vi.fn();
+    for (const status of statuses) {
+      mock.mockResolvedValueOnce(
+        status === 200 ? Response.json({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }) : new Response(null, { status }),
+      );
+    }
+    vi.stubGlobal('fetch', mock);
+    return mock;
+  };
+
+  it.each([404, 429, 503])('%i da keyingi modelga oʻtadi', async (status) => {
+    const mock = stub(status, 200);
+    expect(await geminiGenerator('k', 'maxsus-model')('p')).toBe('ok');
+    expect(mock.mock.calls[0][0]).toContain('/maxsus-model:');
+    expect(mock.mock.calls[0][1].redirect).toBe('error');
+    expect(mock.mock.calls[1][0]).toContain(`/${GEMINI_MODELS[0]}:`);
+  });
+
+  it('403 da toʻxtaydi', async () => {
+    const mock = stub(403);
+    await expect(geminiGenerator('k', '')('p')).rejects.toThrow('403');
+    expect(mock).toHaveBeenCalledTimes(1);
   });
 });

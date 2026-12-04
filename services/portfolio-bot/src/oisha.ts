@@ -1,11 +1,8 @@
-import axios from 'axios';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { callGemini } from './gemini.js';
 import type { ParsedProject } from './types.js';
-
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY!;
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
 
 const PROMPT = (text: string) => `
 Quyidagi Telegram postdan loyiha ma'lumotlarini ajratib, FAQAT JSON formatda qaytargil (boshqa hech narsa yozma):
@@ -30,16 +27,13 @@ Agar biron maydon postda yo'q bo'lsa - bo'sh string yoki bo'sh array qo'y. categ
 `;
 
 export async function parsePostWithOisha(messageText: string): Promise<ParsedProject> {
-  const res = await axios.post(
-    GEMINI_URL,
+  const reply = await callGemini(
     {
       contents: [{ parts: [{ text: PROMPT(messageText) }] }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: 1024 },
+      generationConfig: { temperature: 0.1, maxOutputTokens: 8192 },
     },
     { timeout: 30_000 },
   );
-
-  const reply: string = res.data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
 
   const jsonMatch = reply.match(/\{[\s\S]*\}/);
   if (!jsonMatch) throw new Error(`Gemini JSON qaytarmadi: ${reply.slice(0, 200)}`);
@@ -89,24 +83,6 @@ QOIDALAR:
 4. metaTitle va metaDescription qidiruv tizimlarida jozibali ko'rinishi kerak, lekin faktlarga mos bo'lsin.
 `;
 
-const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function fetchWithRetry(url: string, data: any, config: any, retries = 3): Promise<any> {
-  for (let i = 0; i < retries; i++) {
-    try {
-      return await axios.post(url, data, config);
-    } catch (err: any) {
-      if (err.response && err.response.status === 429 && i < retries - 1) {
-        const waitTime = (i + 1) * 3000;
-        console.warn(`[oisha] 429 Too Many Requests. Retrying in ${waitTime}ms...`);
-        await delay(waitTime);
-        continue;
-      }
-      throw err;
-    }
-  }
-}
-
 export async function parseDriveFolderWithOisha(
   folderName: string,
   textContent: string = '',
@@ -152,16 +128,13 @@ export async function parseDriveFolderWithOisha(
     text: DRIVE_PROMPT(folderName, textContent, attachedImageCount),
   });
 
-  const res = await fetchWithRetry(
-    GEMINI_URL,
+  const reply = await callGemini(
     {
       contents: [{ parts }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 2048 },
+      generationConfig: { temperature: 0.2, maxOutputTokens: 8192 },
     },
     { timeout: 60_000 },
   );
-
-  const reply: string = res.data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
 
   const jsonMatch = reply.match(/\{[\s\S]*\}/);
   if (!jsonMatch) throw new Error(`Gemini JSON qaytarmadi: ${reply.slice(0, 200)}`);

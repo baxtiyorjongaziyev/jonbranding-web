@@ -1,3 +1,5 @@
+import { GEMINI_LITE_MODELS, geminiGenerateContent } from '../../src/lib/integrations/gemini-api';
+
 export interface SanityPortfolioItem {
   _type: 'portfolio';
   title: string;
@@ -46,20 +48,13 @@ export class GeminiProcessor {
       "results": [{ "metric": "string", "value": "string" }]
     }`;
 
-    // Here we use the generic "gemini-2.5-flash"
-    // For a real package, you might need to use the REST API directly or the correct SDK structure
-    // Since we are mocking the structure with `@google/genai` (or generic AI), we use a placeholder REST fetch:
-    
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${this.apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { response_mime_type: "application/json" }
-        })
-    });
-    
-    const data = await res.json();
+    const data = await geminiGenerateContent(
+      {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json' },
+      },
+      { apiKey: this.apiKey, models: GEMINI_LITE_MODELS },
+    );
     const resultText = data.candidates?.[0]?.content?.parts?.[0]?.text;
     
     if (!resultText) {
