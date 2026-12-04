@@ -50,3 +50,11 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
 ## 2026-12-04 - Claude: Agent saboqlari jurnali
 - `docs/AGENT_EXPERIENCE.md`: Belgi / Saboq / Dalil formati va 6 ta saboq qo'shildi (g'oya: google-research/harness2). `CLAUDE.md` va `AGENTS.md` dan havola berildi.
 - Kod o'zgarmadi.
+
+## 2026-12-04 - Claude: Meta domen tasdig'i
+- `src/app/[lang]/layout.tsx`: `facebook-domain-verification` metategi (ochiq qiymat, sir emas). Meta biznes tasdig'i uchun, o'chirilmasin.
+
+## 2026-12-04 - Claude: footer yuridik nomi va ofis manzili
+- `footer.legal_entity` (uz/ru/en/zh) va `footer.tsx`: "JON BRANDING" MCHJ nomi va Toshkent ofisi manzili. Egasi tasdiqlagan, Meta biznes tasdiqlashi uchun (PR #431).
+- Ofis kovorking shartnomasi 31.12.2026 gacha: uzaytirilmasa, manzilni yangilash kerak.
+- PR #430: maxfiylik sahifasiga Instagram ma'lumotlari va o'chirish tartibi (`/privacy#data-deletion`) qo'shildi.
