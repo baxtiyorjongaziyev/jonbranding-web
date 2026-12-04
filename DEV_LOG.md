@@ -1,4 +1,13 @@
-﻿## 2026-12-03 — Oisha API 4xx offline fallback
+## 2026-12-04 — Portfolio Telegram cron konfiguratsiyasi
+- Run 47091112005 / 6d0f482: domen 403 → workers.dev 500, SANITY_TOKEN runtime'da yo'q/bo'sh.
+- Endpoint legacy SANITY_TOKEN o'qiydi; boshqa Sanity write-token nomlari avtomatik almashtirilmaydi.
+- Universal cron workflow_dispatch uchun allowlist endpoint selector qo'shildi; default none, schedule o'zgarmadi.
+- docs/KOCHISH.md: aniq Worker secret tiklash, owner kontent tasdig'i va natijalarni tekshirish yo'riqnomasi.
+- Production secret o'qilmadi/o'zgartirilmadi; portfolio queue chaqirilmadi. Live unauthenticated tekshiruv Cloudflare 403/1010 bilan to'sildi.
+- Tekshiruv: verify:fast 109 fayl / 786 test PASS; typecheck PASS; 12 mocked workflow scenario PASS; secret scanner 0 sizish; git diff --check PASS. Full verify PASS (typecheck + 109 fayl / 786 test).
+- AGENTS.md so'ragan Impeccable detector yo'li repo'da mavjud emas (MODULE_NOT_FOUND).
+
+## 2026-12-03 — Oisha API 4xx offline fallback
 - src/app/api/oisha/route.ts: Oisha backend !res.ok (jumladan 4xx) qaytarganda offline fallback javobiga o'tish.
 - src/app/api/oisha/route.test.ts: 404 javobida offline fallback ishlashi uchun test qo'shildi.
 

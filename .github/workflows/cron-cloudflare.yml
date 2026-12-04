@@ -10,6 +10,17 @@ on:
     - cron: '0 4 * * *'   # lead-retry (04:00 UTC)
     - cron: '0 9 * * *'   # portfolio-telegram (09:00 UTC)
   workflow_dispatch:
+    inputs:
+      endpoint:
+        description: "Qo'lda chaqiriladigan endpoint (portfolio kontentni o'zgartirishi mumkin)"
+        type: choice
+        required: true
+        default: none
+        options:
+          - none
+          - content-agent
+          - lead-retry
+          - portfolio-telegram
 
 permissions:
   contents: read
@@ -22,6 +33,7 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           SCHEDULE: ${{ github.event.schedule }}
+          MANUAL_ENDPOINT: ${{ inputs.endpoint }}
         run: |
           if [ -z "$CRON_SECRET" ]; then
             echo "::notice::CRON_SECRET secret'i yo'q — cron chaqirilmadi."
@@ -31,7 +43,14 @@ jobs:
             "0 1 * * *") path=/api/content-agent ;;
             "0 4 * * *") path=/api/cron/lead-retry ;;
             "0 9 * * *") path=/api/portfolio-telegram ;;
-            *) echo "Qo'lda ishga tushirildi — endpoint tanlanmagan."; exit 0 ;;
+            *)
+              case "$MANUAL_ENDPOINT" in
+                content-agent) path=/api/content-agent ;;
+                lead-retry) path=/api/cron/lead-retry ;;
+                portfolio-telegram) path=/api/portfolio-telegram ;;
+                none|"") echo "Qo'lda ishga tushirildi — endpoint tanlanmagan."; exit 0 ;;
+                *) echo "::error::Noma'lum endpoint"; exit 1 ;;
+              esac ;;
           esac
           status=$(curl -sS -o /tmp/cron-body.txt -w "%{http_code}" -H "Authorization: Bearer $CRON_SECRET" "https://www.jonbranding.uz$path")
           if [ "$status" = "403" ]; then
