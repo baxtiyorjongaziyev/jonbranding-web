@@ -1,4 +1,5 @@
 import { logger } from '@/lib/logger';
+import { GEMINI_LITE_MODELS, geminiGenerateContent } from '@/lib/integrations/gemini-api';
 import { NextRequest, NextResponse } from 'next/server';
 import { createHmac } from 'node:crypto';
 import { client } from '@/sanity/lib/client';
@@ -42,8 +43,6 @@ function slugify(text: string): string {
 
 // AI Categorization function
 async function categorizeVideo(name: string, description: string) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
-  
   const prompt = `You are an AI assistant for a branding agency website.
 A new video was just uploaded to Vimeo with the following details:
 Title: "${name}"
@@ -63,17 +62,13 @@ Return the result strictly as JSON:
 }
 `;
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  const data = await geminiGenerateContent(
+    {
       contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: 1024 },
-    }),
-  });
-
-  if (!res.ok) throw new Error(`Gemini API Error: ${res.status}`);
-  const data = await res.json();
+      generationConfig: { temperature: 0.1, maxOutputTokens: 8192 },
+    },
+    { apiKey: GEMINI_API_KEY, models: GEMINI_LITE_MODELS },
+  );
   const reply = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
   
   const jsonMatch = reply.match(/\{[\s\S]*\}/);

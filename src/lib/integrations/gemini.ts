@@ -1,4 +1,5 @@
 import { logger } from '@/lib/logger';
+import { GEMINI_LITE_MODELS, geminiGenerateContent } from './gemini-api';
 
 export interface CallAnalysisResult {
   transcript: string;
@@ -7,7 +8,7 @@ export interface CallAnalysisResult {
 }
 
 /**
- * Sends audio to Gemini 1.5 Flash on Google AI Studio to transcribe, summarize, and categorize.
+ * Sends audio to Gemini to transcribe, summarize, and categorize.
  * Uses the free tier API key of Google AI Studio.
  * NOTE: We do NOT use responseSchema here because Gemini returns empty output when
  * responseSchema is combined with short/silent audio files. Instead, we ask for JSON
@@ -23,9 +24,6 @@ export async function analyzeCallAudio(
   }
 
   const base64Audio = audioBuffer.toString('base64');
-
-  const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
   const prompt = `Siz Jon Branding premium brend-agentligining aqlli yordamchisisiz.
 Ushbu audio yozuvni diqqat bilan eshitib chiqib, FAQAT quyidagi JSON formatida javob bering (boshqa hech narsa yozmang):
@@ -50,12 +48,8 @@ MUHIM: Agar audio juda qisqa, bo'sh yoki faqat shovqin bo'lsa:
   "category": "Boshqa"
 }`;
 
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
+  const result = await geminiGenerateContent(
+    {
       contents: [
         {
           parts: [
@@ -73,7 +67,7 @@ MUHIM: Agar audio juda qisqa, bo'sh yoki faqat shovqin bo'lsa:
       ],
       generationConfig: {
         temperature: 0.1,
-        maxOutputTokens: 4096,
+        maxOutputTokens: 16_384,
       },
       safetySettings: [
         { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
@@ -81,15 +75,9 @@ MUHIM: Agar audio juda qisqa, bo'sh yoki faqat shovqin bo'lsa:
         { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
         { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
       ],
-    }),
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Gemini API error (${response.status}): ${errorText}`);
-  }
-
-  const result = await response.json();
+    },
+    { apiKey },
+  );
 
   // Check for blocked/filtered responses
   const finishReason = result.candidates?.[0]?.finishReason;
@@ -163,9 +151,6 @@ export async function parsePortfolioMetadata(
     throw new Error('GEMINI_API_KEY is not configured in environment variables');
   }
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
   const prompt = `Siz Jon Branding premium brend-agentligining yordamchisisiz.
 Quyidagi matndan portfolio loyihasi uchun ma'lumotlarni ajratib, FAQAT quyidagi JSON formatida javob bering (boshqa hech narsa yozmang):
 
@@ -201,12 +186,8 @@ ${text}
 """
 `;
 
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
+  const result = await geminiGenerateContent(
+    {
       contents: [
         {
           parts: [
@@ -218,7 +199,7 @@ ${text}
       ],
       generationConfig: {
         temperature: 0.1,
-        maxOutputTokens: 2048,
+        maxOutputTokens: 8192,
       },
       safetySettings: [
         { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
@@ -226,15 +207,9 @@ ${text}
         { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
         { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
       ],
-    }),
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Gemini API error (${response.status}): ${errorText}`);
-  }
-
-  const result = await response.json();
+    },
+    { apiKey, models: GEMINI_LITE_MODELS },
+  );
   const textResponse = result.candidates?.[0]?.content?.parts?.[0]?.text;
 
   if (!textResponse || textResponse.trim() === '') {
@@ -288,9 +263,6 @@ export async function parseReviewMetadata(
     throw new Error('GEMINI_API_KEY is not configured in environment variables');
   }
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
   const prompt = `Siz Jon Branding premium brend-agentligining yordamchisisiz.
 Quyidagi mijoz sharhi matnini tahlil qiling. Undan mijozning ismi, kompaniya nomini ajrating va sharh matnini 4 ta tilga (o'zbek, rus, ingliz, xitoy) mukammal professional darajada tarjima qilib, FAQAT quyidagi JSON formatida javob bering (boshqa hech narsa yozmang):
 
@@ -322,12 +294,8 @@ ${text}
 """
 `;
 
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
+  const result = await geminiGenerateContent(
+    {
       contents: [
         {
           parts: [
@@ -339,7 +307,7 @@ ${text}
       ],
       generationConfig: {
         temperature: 0.1,
-        maxOutputTokens: 2048,
+        maxOutputTokens: 8192,
       },
       safetySettings: [
         { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
@@ -347,15 +315,9 @@ ${text}
         { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
         { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
       ],
-    }),
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Gemini API error (${response.status}): ${errorText}`);
-  }
-
-  const result = await response.json();
+    },
+    { apiKey },
+  );
   const textResponse = result.candidates?.[0]?.content?.parts?.[0]?.text;
 
   if (!textResponse || textResponse.trim() === '') {

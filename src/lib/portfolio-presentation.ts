@@ -1,4 +1,5 @@
 import { publicPortfolioResults } from '@/lib/portfolio-evidence';
+import { correctPortfolioProject } from '@/lib/portfolio-corrections';
 import { sanitizePortfolioProject } from '@/lib/sanitize-portfolio-content';
 import type { PortfolioProject } from '@/lib/portfolio-fallbacks';
 
@@ -104,7 +105,7 @@ export function cleanPortfolioTitle(title?: string, client?: string, slug?: stri
 
 export function presentPortfolioProject<T extends PortfolioProject>(project: T): T {
   let modified = false;
-  let current = sanitizePortfolioProject(project);
+  let current = sanitizePortfolioProject(correctPortfolioProject(project));
   if (current !== project) {
     modified = true;
   }

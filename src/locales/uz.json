@@ -120,6 +120,7 @@
     "blog": "Blog",
     "sitemap": "Sayt xaritasi",
     "all_rights_reserved": "Barcha huquqlar himoyalangan.",
+    "legal_entity": "\"JON BRANDING\" MCHJ. Ofis: Toshkent, Mirobod tumani, Shahrisabz ko'chasi, 25",
     "back_to_top": "Yuqoriga qaytish",
     "patent_calculator": "Patent kalkulyatori",
     "online_brief": "Onlayn-brief",
@@ -1225,8 +1226,35 @@
   },
   "namingPage": {
     "metadata": {
-      "title": "Neyming",
-      "description": "Brendingiz uchun esda qolarli, kuchli va yuridik toza nom tanlash."
+      "title": "Neyming Toshkentda: brend nomini tanlash — {price} {currency}, {duration}",
+      "description": "Brend nomini qanday tanlash kerak? Jon.Branding'da neyming {price} {currency}, muddat — {duration}: nom, tanlash izohi, raqobat tahlili, domen va patent tekshiruvi, 3 ta bepul tahrir.",
+      "keywords": "neyming narxi toshkent, brend nom tanlash, brend uchun nomlar, brend nomini qanday tanlash kerak, neyming bosqichlari"
+    },
+    "facts": {
+      "title": "Neyming: brend nomi qanday tanlanadi, bosqichlari, narxi va muddati",
+      "intro": "Jon.Branding'da neyming {price} {currency} turadi, muddati — {duration}. Bu chiroyli so'zlar ro'yxati emas: nom biznesingizga moslab ishlab chiqiladi va domen, ijtimoiy tarmoq hamda patent bazasi bo'yicha tekshiriladi.",
+      "faqs": [
+        {
+          "q": "Toshkentda neyming qancha turadi?",
+          "a": "Jon.Branding'da neyming {price} {currency} turadi, muddati — {duration}. Aniq muddat va hajm shartnomada yoziladi."
+        },
+        {
+          "q": "Narxga nimalar kiradi?",
+          "a": "{includes}."
+        },
+        {
+          "q": "Brend nomini qanday tanlash kerak?",
+          "a": "Avval biznesingiz, mijozlaringiz va raqobatchilaringiz nomlarini o'rganing. Keyin nom qisqa, talaffuzi oson, noqulay ma'no bermaydigan va biznes kengayganda ham tor bo'lib qolmaydigan bo'lsin. Oxirida nomni tekshiring: .uz domen, Telegram va Instagram username hamda tovar belgilari bazasida band emasligini."
+        },
+        {
+          "q": "Neyming qanday bosqichlardan iborat?",
+          "a": "1) Brif va tahlil: biznes, auditoriya va raqobatchilar. 2) Nom variantlarini ishlab chiqish va har biriga izoh yozish. 3) Tekshiruv: .uz va .com domen, Telegram va Instagram username, O'zbekiston bo'yicha patent bazasi. 4) Taqdimot va tahrir — 3 ta bepul tahrir. Siz tasdiqlamaguningizcha ish yakunlangan hisoblanmaydi."
+        },
+        {
+          "q": "Nomni ro'yxatdan o'tkazish neymingga kiradimi?",
+          "a": "Neymingga patent bazasi bo'yicha tekshiruv kiradi — nom bo'shligini oldindan bilasiz. Ro'yxatdan o'tkazishning o'zi alohida xizmat (patent)."
+        }
+      ]
     },
     "title": "Neyming",
     "subtitle": "Brend nomi — bu mijozlar bilan birinchi aloqa. U to'g'ri bo'lsa, qolgan hamma narsa osonlashadi.",

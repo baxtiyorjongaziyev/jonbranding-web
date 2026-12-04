@@ -160,6 +160,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="JonBranding" />
+        <meta name="facebook-domain-verification" content="5sqitrbg3tvovrzv2jfyro5i9m5iym" />
         <link
           rel="alternate"
           type="application/rss+xml"

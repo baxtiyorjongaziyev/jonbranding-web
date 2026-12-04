@@ -129,7 +129,7 @@ async function handleSync(request: NextRequest) {
         }
 
         // 5. Parse and translate metadata using Gemini
-        logger.info(`[reviews-sync] Sending text to Gemini 2.5 Flash for translation and parsing...`);
+        logger.info(`[reviews-sync] Sending text to Gemini for translation and parsing...`);
         const parsedMeta = await parseReviewMetadata(textContent);
         logger.info(`[reviews-sync] Successfully parsed review for client: "${parsedMeta.name}"`);
 

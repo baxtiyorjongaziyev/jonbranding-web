@@ -153,4 +153,15 @@ describe('Gemini model zaxirasi', () => {
     await expect(generateArticle(allTopics()[0])).rejects.toThrow('403');
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+
+  it('BLOG_GEMINI_MODEL bo‘sh bo‘lsa GEMINI_MODEL ni ishlatadi', async () => {
+    vi.stubEnv('GEMINI_API_KEY', 'test');
+    vi.stubEnv('BLOG_GEMINI_MODEL', '');
+    vi.stubEnv('GEMINI_MODEL', 'gemini-custom-blog');
+    const reply = { candidates: [{ content: { parts: [{ text: '{"title":"Sarlavha"}' }] } }] };
+    const fetchMock = vi.fn().mockResolvedValueOnce(Response.json(reply));
+    vi.stubGlobal('fetch', fetchMock);
+    expect((await generateArticle(allTopics()[0])).title).toBe('Sarlavha');
+    expect(String(fetchMock.mock.calls[0][0])).toContain('/gemini-custom-blog:');
+  });
 });

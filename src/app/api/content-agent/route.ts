@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { slugify } from '@/lib/slug';
+import { GEMINI_LITE_MODELS, geminiGenerateContent } from '@/lib/integrations/gemini-api';
+import { DUPLICATE_PORTFOLIO_IDS, resolveCanonicalPortfolioSlug } from '@/lib/portfolio-corrections';
 import { client } from '@/sanity/lib/client';
 import { google } from 'googleapis';
 import { isAuthorizedCronRequest } from '@/lib/cron-auth';
@@ -48,7 +50,6 @@ interface AIParsed {
 }
 
 async function parseWithGemini(text: string): Promise<AIParsed> {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
   const prompt = `Quyidagi postdan loyiha ma'lumotlarini ajratib, FAQAT JSON formatda qaytar:
 
 POST MATNI:
@@ -74,17 +75,13 @@ QOIDALAR:
 2. Agar Drive linki bo'lsa, folder ID ni ajratib ol
 3. Ma'lumotlar aniq bo'lishi kerak`;
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  const data = await geminiGenerateContent(
+    {
       contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: 2048 },
-    }),
-  });
-
-  if (!res.ok) throw new Error(`Gemini error: ${res.status}`);
-  const data = await res.json();
+      generationConfig: { temperature: 0.1, maxOutputTokens: 8192 },
+    },
+    { apiKey: GEMINI_API_KEY, models: GEMINI_LITE_MODELS },
+  );
   const reply: string = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
 
   const jsonMatch = reply.match(/\{[\s\S]*\}/);
@@ -146,10 +143,10 @@ async function uploadImageToSanity(buffer: Buffer, filename: string): Promise<st
 }
 
 async function createPortfolioDoc(parsed: AIParsed, imageIds: string[]): Promise<string> {
-  const slug = slugify(parsed.title);
+  const slug = resolveCanonicalPortfolioSlug(slugify(parsed.title));
   const existing = await sanityClient.fetch<string | null>(
-    `*[_type == 'portfolio' && slug.current == $slug][0]._id`,
-    { slug }
+    `*[_type == 'portfolio' && slug.current == $slug && !(_id in $duplicateIds)][0]._id`,
+    { slug, duplicateIds: DUPLICATE_PORTFOLIO_IDS }
   );
   if (existing) return existing;
 

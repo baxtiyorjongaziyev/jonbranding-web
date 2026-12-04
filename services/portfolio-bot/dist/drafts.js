@@ -1,4 +1,4 @@
-import axios from 'axios';
+import { callGemini } from './gemini.js';
 /**
  * LinkedIn (inglizcha) va blog (o'zbekcha) qoralamalari.
  * Avtomatik joylanmaydi — egasiga Telegram orqali tasdiq uchun yuboriladi.
@@ -38,13 +38,10 @@ ${post}
 """`;
 export async function linkedInDraft(postText, caseUrl) {
     const clean = stripContacts(postText);
-    const key = process.env.GEMINI_API_KEY;
-    if (key) {
+    if (process.env.GEMINI_API_KEY) {
         try {
-            const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
-            const res = await axios.post(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, { contents: [{ parts: [{ text: LINKEDIN_PROMPT(clean, caseUrl) }] }] }, { timeout: 60000 });
-            const out = res.data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (out && out.trim())
+            const out = await callGemini({ contents: [{ parts: [{ text: LINKEDIN_PROMPT(clean, caseUrl) }] }] }, { timeout: 60_000, rounds: 1 });
+            if (out.trim())
                 return out.trim();
         }
         catch (err) {

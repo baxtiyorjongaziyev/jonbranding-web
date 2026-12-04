@@ -1,5 +1,6 @@
 import type { Testimonial } from '@/lib/types';
 import { logger } from '@/lib/logger';
+import { GEMINI_LITE_MODELS, geminiGenerateContent } from '@/lib/integrations/gemini-api';
 
 const TG_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const CACHE_FILE = 'public/data/testimonials-telegram.json';
@@ -202,12 +203,8 @@ async function parseWithGemini(
   if (!apiKey) return null;
 
   try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+    const data = await geminiGenerateContent(
       {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
           contents: [{
             parts: [{
               text: `You are a multilingual translation AI for Jon Branding agency.
@@ -238,24 +235,24 @@ ${caption}
 """`,
             }],
           }],
-          generationConfig: { temperature: 0.1, maxOutputTokens: 2048 },
+          generationConfig: { temperature: 0.1, maxOutputTokens: 8192 },
           safetySettings: [
             { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
             { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
             { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
             { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
           ],
-        }),
-      }
+      },
+      { apiKey, models: GEMINI_LITE_MODELS },
     );
 
-    const data = await res.json();
     const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!text) return null;
 
     const cleaned = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
     return JSON.parse(cleaned);
-  } catch {
+  } catch (err) {
+    logger.warn('[telegram-testimonials] Gemini xatosi:', err);
     return null;
   }
 }

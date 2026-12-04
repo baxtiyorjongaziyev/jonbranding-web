@@ -25,6 +25,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: cron-cloudflare
+  cancel-in-progress: false
+
 jobs:
   call:
     runs-on: ubuntu-latest
@@ -35,10 +39,6 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           MANUAL_ENDPOINT: ${{ inputs.endpoint }}
         run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::notice::CRON_SECRET secret'i yo'q — cron chaqirilmadi."
-            exit 0
-          fi
           case "$SCHEDULE" in
             "0 1 * * *") path=/api/content-agent ;;
             "0 4 * * *") path=/api/cron/lead-retry ;;
@@ -52,6 +52,14 @@ jobs:
                 *) echo "::error::Noma'lum endpoint"; exit 1 ;;
               esac ;;
           esac
+          if [ -z "$CRON_SECRET" ]; then
+            if [ -n "$MANUAL_ENDPOINT" ] && [ "$MANUAL_ENDPOINT" != "none" ]; then
+              echo "::error::CRON_SECRET secret'i yo'q — qo'lda tanlangan $path chaqirilmadi."
+              exit 1
+            fi
+            echo "::notice::CRON_SECRET secret'i yo'q — cron chaqirilmadi."
+            exit 0
+          fi
           status=$(curl -sS -o /tmp/cron-body.txt -w "%{http_code}" -H "Authorization: Bearer $CRON_SECRET" "https://www.jonbranding.uz$path")
           if [ "$status" = "403" ]; then
             echo "::notice::www.jonbranding.uz$path HTTP 403 qaytardi (Cloudflare challenge) — workers.dev orqali chaqirilmoqda."
