@@ -182,6 +182,16 @@ const nextConfig = {
       // (proxy'dan oldin ishlaydi); til prefiksi saqlanadi.
       { source: '/:uz(uz)?/xizmatlar/:old(brand-strategiyasi|brand-strategy)', destination: '/brand-strategy', permanent: true },
       { source: '/:lang(ru|en|zh)/xizmatlar/:old(brand-strategiyasi|brand-strategy)', destination: '/:lang/brand-strategy', permanent: true },
+      // CMS'dagi takror keyslar asosiysiga birlashtirildi (src/lib/portfolio-corrections.ts).
+      ...Object.entries({
+        'yasira-gozallik-va-tozalik': 'yasira',
+        'sarmilk-brend-identikasini-yaratish': 'sarmilk',
+        'feel-it-sat-uchun-logo': 'feel-it',
+        'savod-rebrending-keys': 'savod',
+      }).flatMap(([old, slug]) => [
+        { source: `/:uz(uz)?/portfolio/${old}`, destination: `/portfolio/${slug}`, permanent: true },
+        { source: `/:lang(ru|en|zh)/portfolio/${old}`, destination: `/:lang/portfolio/${slug}`, permanent: true },
+      ]),
     ];
   },
   async rewrites() {
