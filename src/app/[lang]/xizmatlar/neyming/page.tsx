@@ -34,7 +34,12 @@ export default async function Page(props: Props) {
   // Uzbek-first: batafsil sahifa avval o'zbekchada; tarjimalar tayyor bo'lguncha
   // boshqa tillar eski sahifani ko'rsatadi.
   if (lang === 'uz') {
+    const dictionary = await getDictionary('uz');
     const works = await fetchServiceWorks(NAMING_PAGE.serviceKey, lang);
+    const { facts, serviceFacts: labels } = { facts: dictionary.namingPage.facts, serviceFacts: dictionary.serviceFacts };
+    // Nom tanlash va bosqichlar savollari matni `uz.json` dan olinadi (yagona manba).
+    const extraFaqs = facts && labels ? buildServiceFaqs('uz', 'naming', facts, labels).slice(2, 4) : [];
+    const content = { ...NAMING_PAGE, faqs: [NAMING_PAGE.faqs[0], ...extraFaqs, ...NAMING_PAGE.faqs.slice(1)] };
     return (
       <>
         <ServiceJsonLd
@@ -42,9 +47,9 @@ export default async function Page(props: Props) {
           path="/xizmatlar/neyming"
           name="Neyming — brend nomini ishlab chiqish"
           description={NAMING_PAGE.hero.lead}
-          faqs={NAMING_PAGE.faqs}
+          faqs={content.faqs}
         />
-        <ServiceLanding content={NAMING_PAGE} works={works} />
+        <ServiceLanding content={content} works={works} />
       </>
     );
   }

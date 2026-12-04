@@ -128,8 +128,6 @@ export const NAMING_PAGE: ServicePageContent = {
 
   faqs: [
     { q: 'Neyming narxi qancha va nimalar kiradi?', a: `Neyming ${naming.price} so‘m. Narxga nom, uning strategik izohi, raqobatchilar tahlili, domen va ijtimoiy tarmoq tekshiruvi, O‘zbekiston bo‘yicha patent bazasi tekshiruvi hamda 3 ta bepul tahrir kiradi.` },
-    { q: 'Brend nomini qanday tanlash kerak?', a: 'Avval biznesingiz, mijozlaringiz va raqobatchilaringiz nomlarini o‘rganing. Nom qisqa, talaffuzi oson, noqulay ma’no bermaydigan va biznes kengayganda tor bo‘lib qolmaydigan bo‘lsin. Oxirida tekshiring: .uz domen, Telegram va Instagram username hamda tovar belgilari bazasida band emasligini.' },
-    { q: 'Neyming qanday bosqichlardan iborat?', a: '1) Brif va tahlil: biznes, auditoriya, raqobatchilar. 2) Nom variantlarini ishlab chiqish va har biriga izoh yozish. 3) Tekshiruv: domen, username va patent bazasi. 4) Taqdimot va tahrir — 3 ta bepul tahrir.' },
     { q: 'Qancha vaqt oladi?', a: `Odatda ${naming.duration}. Brif tez o‘tsa va javoblaringiz o‘z vaqtida bo‘lsa, muddat shartnomada qat’iy belgilanadi.` },
     { q: 'Nomlar yoqmasa-chi?', a: '3 ta bepul tahrir kiritiladi. Har bir tahrirda fikringizni hisobga olib yangi variantlar beramiz. Siz tasdiqlamaguningizcha ish yakunlangan hisoblanmaydi.' },
     { q: 'Nomni patentlab berasizmi?', a: 'Neyming narxiga patent bazasi bo‘yicha tekshiruv kiradi — nom bo‘shligini oldindan bilasiz. Ro‘yxatdan o‘tkazishning o‘zi alohida xizmat: oddiy tartibda ~7 oy, tezkor tartibda 20–40 kun.' },
