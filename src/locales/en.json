@@ -1213,8 +1213,35 @@
   },
   "namingPage": {
     "metadata": {
-      "title": "Naming Services in Tashkent",
-      "description": "Choosing a memorable and strong name for your brand. A good name conveys essence and stands out."
+      "title": "Brand Naming in Tashkent: How to Choose a Name — {price} {currency}, {duration}",
+      "description": "Choosing a brand name: the naming process at Jon.Branding. {price} {currency}, timeline — {duration}. A name, the reasoning behind it, competitor analysis, domain and trademark checks, 3 free revisions.",
+      "keywords": "naming agency tashkent, choosing a brand name, how to choose a brand name, naming process, business name ideas uzbekistan"
+    },
+    "facts": {
+      "title": "Naming: how a brand name is chosen, the stages, price and timeline",
+      "intro": "Naming at Jon.Branding costs {price} {currency} and takes {duration}. It is not a list of nice-sounding words: the name is developed for your business and checked against domains, social accounts and the trademark register.",
+      "faqs": [
+        {
+          "q": "How much does naming cost in Tashkent?",
+          "a": "Naming at Jon.Branding costs {price} {currency} and takes {duration}. Exact timing and scope are written into the contract."
+        },
+        {
+          "q": "What is included in the price?",
+          "a": "{includes}."
+        },
+        {
+          "q": "How do you choose a brand name?",
+          "a": "First study your business, your customers and your competitors' names. A good name is short, easy to say, free of awkward meanings and does not limit the business as it grows. Finally, check it: is the .uz domain free, are the Telegram and Instagram usernames free, and is the name absent from the trademark register."
+        },
+        {
+          "q": "What are the stages of naming?",
+          "a": "1) Brief and analysis: business, audience, competitors. 2) Developing name options with the reasoning for each. 3) Checks: .uz and .com domains, Telegram and Instagram usernames, the Uzbekistan trademark register. 4) Presentation and revisions — 3 free revisions. The work is not considered complete until you approve it."
+        },
+        {
+          "q": "Is trademark registration included in naming?",
+          "a": "Naming includes a trademark-register search, so you know in advance whether the name is available. Registration itself is a separate service (patent)."
+        }
+      ]
     },
     "title": "Naming — A Strong Brand Name",
     "subtitle": "A brand name is its first impression, its energy, character, and idea expressed in a word.",

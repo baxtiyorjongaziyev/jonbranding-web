@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { FC, ReactNode } from 'react';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { pageTitle } from '@/lib/seo';
+import { fillServiceTokens } from '@/lib/service-pages/localized-facts';
 
 type Props = {
   children: ReactNode;
@@ -12,11 +13,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { lang: rawLang } = await props.params;
   const lang = rawLang as Locale;
   const dict = await getDictionary(lang);
-  const t = dict.namingPage?.metadata || { 
-    title: "Naming Services", 
+  const raw = dict.namingPage?.metadata || {
+    title: "Naming Services",
     description: "Professional naming for your brand",
     keywords: "naming, brand name, branding"
   };
+  const currency = dict.serviceFacts?.currency ?? '';
+  const fill = (v?: string) => (v ? fillServiceTokens(v, lang, 'naming', currency) : v);
+  const t = { title: fill(raw.title) as string, description: fill(raw.description) as string, keywords: fill(raw.keywords) };
 
   const canonicalUrl = `https://www.jonbranding.uz/${lang === 'uz' ? '' : lang + '/'}xizmatlar/neyming`;
 

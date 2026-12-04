@@ -3056,3 +3056,8 @@ Final local production Chrome result: contextual lead CTA passed (2.3s); remaini
 - GSC (`docs/seo/gsc-2026-10.md`): «брендинг ташкент» 46 ko'rsatish / 9.3 o'rin / 0 klik; «брендинг в ташкенте» 19.2; «брендинговое агентство ташкент» 10.4; «заказать брендинг» 23.9; «брендинг» 8.1.
 - `servicesPage.seo` (title/description/keywords, 4 til) va `servicesPage.overview` (kirish, paketlar, jarayon, FAQ) qo'shildi; narx/muddat/paket tarkibi/jarayon `sales-content`dan (`src/lib/service-pages/overview-facts.ts`).
 - `ServicesOverview` bloki va FAQPage/Service JSON-LD `/[lang]/xizmatlar` da. Test: `overview-facts.test.ts`.
+
+## 2026-12-04 — SEO: nom tanlash / нейминг этапы (`/xizmatlar/neyming`)
+- GSC (`docs/seo/gsc-2026-10.md`, 2026-10-13 eksporti): «brend nom tanlash» 122 ko'rsatish / 4.7 o'rin / 5 klik; «choosing a brand name» 51 / 4.0 / 0; «brend uchun nomlar» 91 / 6.3; «нейминг этапы» 15 / 28.1; «neyming» 19 / 7.4.
+- `namingPage.metadata` (title/description/keywords, 4 til; narx/muddat tokenlari `sales-content`dan) va `namingPage.facts` (kirish + FAQ: narx, tarkib, nom qanday tanlanadi, bosqichlar, ro'yxatdan o'tkazish) qo'shildi.
+- ru/en/zh sahifalarda `LocalizedServiceFacts` bloki va FAQPage/Service JSON-LD; uz FAQ'ga 2 savol (`naming.ts`). Test: `localized-facts.test.ts` ga `namingPage` qo'shildi.
