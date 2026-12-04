@@ -1,4 +1,11 @@
-﻿## 2026-12-03 — Oisha API 4xx offline fallback
+﻿## 2026-12-04 — Eskirgan Gemini modellari almashtirildi
+- Rasmiy hujjat (ai.google.dev/gemini-api/docs/deprecations, 2026-12-04): `gemini-2.0-flash` yopilgan; `gemini-2.5-flash` eskirgan (hujjatda avtomatik yo'naltirish yozilgan, bizda esa 404 qaytgan); `gemini-2.5-flash-lite` yopilmagan, lekin faqat 2.5 ni avval ishlatgan akkauntlarga ochiq; `gemini-3.5-flash` ham ro'yxatdan chiqarilgan.
+- src/lib/integrations/gemini-api.ts: blog avtomatidagi zaxira mantig'i umumiy funksiyaga ko'chirildi (404/429/5xx — keyingi model, boshqa xato — to'xtaydi). Blog, content-agent, vimeo-webhook, telegram-testimonials, integrations/gemini.ts va scripts/ai-portfolio-sync shuni ishlatadi. `GEMINI_MODEL` (blogda `BLOG_GEMINI_MODEL`) birinchi sinaladi. API kalit URL'dan sarlavhaga ko'chdi.
+- services/portfolio-bot (src/gemini.ts, dist qayta yig'ildi), services/case-reels va scripts/portfolio_drive_automation.py: o'z zaxira ro'yxati, chunki src/ dan alohida ishlaydi.
+- 3.x modellarda fikrlash tokenlari `maxOutputTokens` ga kiradi: chegara 8192 ga (audio 16384) oshirildi, portfolio-bot'dan eskirgan `thinkingBudget` olib tashlandi.
+- Tekshiruv: `npm run verify`, portfolio-bot va case-reels testlari. Haqiqiy API kaliti bilan sinalmagan.
+
+## 2026-12-03 — Oisha API 4xx offline fallback
 - src/app/api/oisha/route.ts: Oisha backend !res.ok (jumladan 4xx) qaytarganda offline fallback javobiga o'tish.
 - src/app/api/oisha/route.test.ts: 404 javobida offline fallback ishlashi uchun test qo'shildi.
 

@@ -8,7 +8,7 @@ Monitors:
 
 Workflow on new brand discovery:
 1. Discovers genuine case texts from Telegram (@JonBranding, dialogs) and Instagram.
-2. Uses Gemini 2.5 Flash for multimodal structuring (Uzbek-first, zero fabrication).
+2. Uses Gemini for multimodal structuring (Uzbek-first, zero fabrication).
 3. Uploads assets and creates documents in Sanity CMS production.
 4. If local repo exists, updates static fallbacks (src/lib/portfolio-fallbacks.ts).
 5. Sends Telegram notification with live link to Baxtiyorjon.
@@ -313,12 +313,35 @@ def parse_case_fallback(brand_name: str, raw_text: str, image_names: List[str]) 
     }
 
 
+# Model holati: https://ai.google.dev/gemini-api/docs/deprecations (2026-12-04 da tekshirilgan).
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"]
+
+
+def generate_with_fallback(ai_client: Any, prompt: str) -> str:
+    """GEMINI_MODEL first; on 404/429/5xx try the next model, any other error is raised at once."""
+    models = list(dict.fromkeys(m for m in [os.environ.get("GEMINI_MODEL", "").strip(), *GEMINI_MODELS] if m))
+    for index, model in enumerate(models):
+        try:
+            return ai_client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config={"response_mime_type": "application/json"},
+            ).text
+        except Exception as e:
+            code = getattr(e, "code", None)
+            retryable = isinstance(code, int) and (code in (404, 429) or code >= 500)
+            if not retryable or index == len(models) - 1:
+                raise
+            log(f"⚠️ {model}: {code}, trying next model...")
+    raise RuntimeError("No Gemini model configured")
+
+
 def parse_case_with_gemini(brand_name: str, raw_text: str, image_names: List[str]) -> Dict[str, Any]:
-    """Structure case study data with Gemini 2.5 Flash adhering to zero-hallucination rules."""
+    """Structure case study data with Gemini adhering to zero-hallucination rules."""
     if not GEMINI_API_KEY:
         log("⚠️ GEMINI_API_KEY not configured in environment. Falling back to authentic text parser...")
         return parse_case_fallback(brand_name, raw_text, image_names)
-    log(f"🤖 Structuring case with Gemini 2.5 Flash for: {brand_name}...")
+    log(f"🤖 Structuring case with Gemini for: {brand_name}...")
     try:
         ai_client = genai.Client(api_key=GEMINI_API_KEY)
         prompt = f"""
@@ -379,12 +402,7 @@ QAT'IY QOIDALAR (Zero Hallucination):
 }}
 Faqat valid JSON qaytaring, ortiqcha belgilarsiz.
 """
-        response = ai_client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt,
-            config={"response_mime_type": "application/json"}
-        )
-        return json.loads(response.text)
+        return json.loads(generate_with_fallback(ai_client, prompt))
     except Exception as e:
         log(f"⚠️ Gemini API unavailable/quota exceeded ({e}). Using authentic text parser fallback...")
         return parse_case_fallback(brand_name, raw_text, image_names)

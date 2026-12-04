@@ -189,22 +189,32 @@ export async function makeCaption(
   return { lang, text: t.text, hashtags, needsReview: t.needsReview, source: 'template', errors };
 }
 
-/** Gemini REST (portfolio-bot bilan bir xil provayder); JSON rejimida, 20 s timeout. */
-export function geminiGenerator(apiKey: string, model = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash-lite'): Generate {
+// Model holati: https://ai.google.dev/gemini-api/docs/deprecations (2026-12-04 da tekshirilgan).
+export const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
+
+/** Gemini REST; JSON rejimida, 20 s timeout. Model yopilgan (404), kvota (429) yoki band (5xx) bo'lsa — keyingisi. */
+export function geminiGenerator(apiKey: string, preferred = process.env.GEMINI_MODEL?.trim()): Generate {
   return async (prompt) => {
     // Kalit URL'da emas, sarlavhada (loglarga tushmaydi); model nomi qat'iy formatda.
-    if (!/^[a-z0-9.-]+$/.test(model)) throw new Error(`Noto'g'ri GEMINI_MODEL: ${model}`);
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      signal: AbortSignal.timeout(20_000),
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.6, responseMimeType: 'application/json' },
-      }),
-    });
-    if (!res.ok) throw new Error(`Gemini ${res.status}`);
-    const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
-    return data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
+    if (preferred && !/^[a-z0-9.-]+$/.test(preferred)) throw new Error(`Noto'g'ri GEMINI_MODEL: ${preferred}`);
+    const failures: string[] = [];
+    for (const model of new Set([...(preferred ? [preferred] : []), ...GEMINI_MODELS])) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        signal: AbortSignal.timeout(20_000),
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.6, responseMimeType: 'application/json' },
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+        return data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
+      }
+      failures.push(`${model}: ${res.status}`);
+      if (res.status !== 404 && res.status !== 429 && res.status < 500) break;
+    }
+    throw new Error(`Gemini ${failures.join(', ')}`);
   };
 }

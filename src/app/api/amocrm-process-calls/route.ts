@@ -124,7 +124,7 @@ async function handleCallProcessing(request: Request) {
 
         const audioBuffer = Buffer.from(await audioRes.arrayBuffer());
 
-        logger.info(`Sending call recording to Gemini 1.5 Flash for Lead ID ${lead.id}...`);
+        logger.info(`Sending call recording to Gemini for Lead ID ${lead.id}...`);
         const analysis = await analyzeCallAudio(audioBuffer, 'audio/mp3');
 
         logger.info(`Gemini analysis completed for Lead ID ${lead.id}. Category: ${analysis.category}`);

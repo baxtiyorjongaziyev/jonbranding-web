@@ -1,27 +1,5 @@
 import fs from 'fs';
-import axios from 'axios';
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
-async function callGeminiWithRetry(url, data, options, maxRetries = 4) {
-    let delay = 2000;
-    for (let attempt = 1; attempt <= maxRetries; attempt++) {
-        try {
-            return await axios.post(url, data, options);
-        }
-        catch (err) {
-            const status = err.response?.status;
-            if ((status === 429 || status === 503 || status === 500) && attempt < maxRetries) {
-                const waitTime = status === 429 ? 21000 : delay;
-                console.warn(`[ai-processor] Gemini API error ${status}, waiting ${waitTime / 1000}s (attempt ${attempt}/${maxRetries})...`);
-                await new Promise((r) => setTimeout(r, waitTime));
-                delay *= 2;
-                continue;
-            }
-            throw err;
-        }
-    }
-}
+import { callGemini } from './gemini.js';
 const FULL_PROMPT = (text) => `
 Quyidagi postdan loyiha ma'lumotlarini ajratib, FAQAT JSON formatda qaytar (boshqa hech narsa yozma):
 
@@ -58,15 +36,13 @@ QATTIQ QOIDALAR:
  * Postdan AI orqali to'liq portfolio ma'lumotlarini ajratib olish
  */
 export async function parseWithAI(messageText) {
-    const res = await callGeminiWithRetry(GEMINI_URL, {
+    const reply = await callGemini({
         contents: [{ parts: [{ text: FULL_PROMPT(messageText) }] }],
         generationConfig: {
             temperature: 0.1,
-            maxOutputTokens: 4096,
-            thinkingConfig: { thinkingBudget: 0 },
+            maxOutputTokens: 8192,
         },
     }, { timeout: 30_000 });
-    const reply = res.data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
     const jsonMatch = reply.match(/\{[\s\S]*\}/);
     if (!jsonMatch)
         throw new Error(`Gemini JSON qaytarmadi: ${reply.slice(0, 200)}`);
@@ -162,15 +138,13 @@ QOIDALAR:
  * (Google Drive'da papka qidirishdan OLDIN chaqiriladi, arzon va tez chaqiruv).
  */
 export async function extractSearchTerms(postText) {
-    const res = await callGeminiWithRetry(GEMINI_URL, {
+    const reply = await callGemini({
         contents: [{ parts: [{ text: SEARCH_TERMS_PROMPT(postText) }] }],
         generationConfig: {
             temperature: 0.1,
-            maxOutputTokens: 2048,
-            thinkingConfig: { thinkingBudget: 0 },
+            maxOutputTokens: 8192,
         },
     }, { timeout: 20_000 });
-    const reply = res.data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
     const jsonMatch = reply.match(/\{[\s\S]*\}/);
     if (!jsonMatch)
         throw new Error(`Gemini qidiruv atamalarini qaytarmadi: ${reply.slice(0, 200)}`);
@@ -238,15 +212,13 @@ export async function parseFullCase(postText, folderName, imageFiles) {
         parts.push({ inlineData: { mimeType: img.mime, data: base64 } });
     }
     parts.push({ text: FULL_CASE_PROMPT(postText, folderName, limitedImages.length) });
-    const res = await callGeminiWithRetry(GEMINI_URL, {
+    const reply = await callGemini({
         contents: [{ parts }],
         generationConfig: {
             temperature: 0.2,
-            maxOutputTokens: 4096,
-            thinkingConfig: { thinkingBudget: 0 },
+            maxOutputTokens: 8192,
         },
     }, { timeout: 90_000 });
-    const reply = res.data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
     const jsonMatch = reply.match(/\{[\s\S]*\}/);
     if (!jsonMatch)
         throw new Error(`Gemini JSON qaytarmadi: ${reply.slice(0, 200)}`);
