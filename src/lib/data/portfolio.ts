@@ -3,10 +3,11 @@ import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { locales } from '@/lib/i18n/locale';
 import { getPortfolioFallback, PortfolioProject } from '@/lib/portfolio-fallbacks';
 import { logger } from '@/lib/logger';
+import { DUPLICATE_PORTFOLIO_IDS } from '@/lib/portfolio-corrections';
 import { presentPortfolioProject } from '@/lib/portfolio-presentation';
 
 const LIST_QUERY = `
-  *[_type == "portfolio"] | order(publishedAt desc, _createdAt desc) {
+  *[_type == "portfolio" && !(_id in $duplicateIds)] | order(publishedAt desc, _createdAt desc) {
     _id,
     title,
     "slug": slug.current,
@@ -32,7 +33,7 @@ const LIST_QUERY = `
 `;
 
 const SLUG_QUERY = `
-  *[_type == "portfolio" && slug.current == $slug][0] {
+  *[_type == "portfolio" && slug.current == $slug && !(_id in $duplicateIds)][0] {
     _id,
     title,
     "slug": slug.current,
@@ -75,7 +76,7 @@ const fetchSanityPortfolioList = cache(async (): Promise<PortfolioProject[]> => 
   try {
     const projects = await sanityFetch<PortfolioProject[]>(
       LIST_QUERY,
-      {},
+      { duplicateIds: DUPLICATE_PORTFOLIO_IDS },
       { tags: [SANITY_TAGS.all, SANITY_TAGS.portfolio] },
     );
     return (projects ?? []).map(presentPortfolioProject);
@@ -146,7 +147,7 @@ export const fetchPortfolioBySlug = cache(async (slug: string): Promise<Portfoli
   try {
     const project = await sanityFetch<PortfolioProject | null>(
       SLUG_QUERY,
-      { slug },
+      { slug, duplicateIds: DUPLICATE_PORTFOLIO_IDS },
       { tags: [SANITY_TAGS.all, SANITY_TAGS.portfolio] },
     );
     return project ? presentPortfolioProject(project) : null;

@@ -26,6 +26,8 @@ const CRM_PATTERNS = [
   /📊\s*Natija:\s*[\w_]+/gi,
   /🎯\s*Keyingi\s+qadam:[^\n]*/gi,
   /💡\s*Konversiya\s+Tavsiyalari:[^\n]*/gi,
+  // Kanal postining oxiridagi reklama chaqirig'i va kontaktlar (matn oxirigacha)
+  /(?:Siz(?:ga)? ham [^?@]{0,120}(?:\?|—)[^@]{0,60})?(?:📲\s*)?Yoz(?:ing|in):\s*@[\s\S]*$/i,
   // Bo'sh qolgan gorizontal chiziqlar
   /━{4,}/g,
 ];

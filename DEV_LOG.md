@@ -1,4 +1,9 @@
-﻿## 2026-12-03 — Oisha API 4xx offline fallback
+﻿## 2026-12-05 — Xato portfolio keyslari tuzatildi
+- Rash Milk, Revo, Yasira, Enros, Sarmilk sahifalarida keys matni o'rnida bot xabari, reklama ro'yxati yoki mijozga yozilgan xabar turgan edi. `src/lib/portfolio-corrections.ts` ularni kanal postlari va keys rasmlaridagi faktlar bilan almashtiradi. CMS tavsifi tuzatilsa, CMS matni ustun bo'ladi.
+- 6 ta takror CMS hujjati so'rovdan chiqarildi (CMS'dan o'chirilmadi), 4 ta eski manzil `next.config.js` da 308 bilan asosiy keysga yo'naltirildi.
+- `sanitize-portfolio-content.ts`: post oxiridagi reklama chaqirig'i va telefonlar kesiladi (Enros, Feel It, Geonest, Sarmilk).
+
+## 2026-12-03 — Oisha API 4xx offline fallback
 - src/app/api/oisha/route.ts: Oisha backend !res.ok (jumladan 4xx) qaytarganda offline fallback javobiga o'tish.
 - src/app/api/oisha/route.test.ts: 404 javobida offline fallback ishlashi uchun test qo'shildi.
 
