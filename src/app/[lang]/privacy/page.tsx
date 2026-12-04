@@ -34,16 +34,18 @@ export async function generateMetadata(props: PrivacyPageProps): Promise<Metadat
 const PrivacyPage = async ({ params }: PrivacyPageProps) => {
   const { lang } = await params;
 
-  const content: Record<string, { intro: string; sections: { title: string; text: string }[] }> = {
+  const content: Record<string, { intro: string; sections: { id?: string; title: string; text: string }[] }> = {
     uz: {
       intro: "Jon.Branding Agency mijozlarimizning maxfiyligi va ma'lumotlari xavfsizligini birinchi o'ringa qo'yadi. Ushbu hujjat biz qanday ma'lumotlarni to'plashimiz va ulardan qanday foydalanishimizni tushuntiradi.",
       sections: [
         { title: "1. Ma'lumotlarni yig'ish", text: "Biz bilan bog'lanish shakli orqali taqdim etilgan ism, telefon raqami, Telegram foydalanuvchi nomi va loyihangiz haqidagi ma'lumotlarni to'playmiz." },
         { title: "2. Ma'lumotlardan foydalanish", text: "Yig'ilgan ma'lumotlar faqatgina siz bilan bog'lanish, xizmat ko'rsatish shartnomalarini rasmiylashtirish va loyiha jarayonini muvofiqlashtirish uchun xizmat qiladi." },
-        { title: "3. Maxfiylik kafolati", text: "Sizning shaxsiy ma'lumotlaringiz hech qachon uchinchi shaxslarga sotilmaydi, ijaraga berilmaydi yoki topshirilmaydi." },
+        { title: "3. Maxfiylik kafolati", text: "Sizning shaxsiy ma'lumotlaringiz hech qachon uchinchi shaxslarga sotilmaydi va ijaraga berilmaydi. Ularni faqat bizga xizmat ko'rsatuvchi tizimlar (masalan, CRM) qayta ishlaydi." },
         { title: "4. Texnik xavfsizlik", text: "Ma'lumotlaringizni himoya qilish uchun zamonaviy texnik va tashkiliy choralarni qo'llaymiz." },
         { title: "5. Cookie fayllari", text: "Veb-saytimiz tashrif statistikasini yig'ish va xizmat sifatini yaxshilash uchun cookie fayllaridan foydalanadi. Boshqa shaxsiy ma'lumotlarni kuzatmaymiz." },
-        { title: "6. Aloqa", text: "Agar maxfiylik siyosatimiz haqida savollaringiz bo'lsa, +998792000097 yoki Telegram @jonbranding orqali bog'lanishingiz mumkin." }
+        { title: "6. Instagram izohlari va xabarlari", text: "Instagram sahifamizga izoh yoki xabar yozsangiz, foydalanuvchi nomingiz, yozgan matningiz va o'zingiz yuborgan telefon raqamini javob berish va siz bilan bog'lanish uchun saqlaymiz. Javoblarning bir qismi avtomatik tayyorlanadi. Bu ma'lumotlarni Meta, CRM va sun'iy intellekt xizmatlari faqat shu maqsadda qayta ishlaydi." },
+        { id: "data-deletion", title: "7. Ma'lumotlarni o'chirish", text: "Ma'lumotlaringizni o'chirish uchun +998792000097 raqamiga yoki Telegram @jonbranding ga «Ma'lumotlarimni o'chiring» deb yozing va Instagram foydalanuvchi nomingiz yoki telefon raqamingizni ko'rsating. Qonun bo'yicha saqlanishi shart bo'lmagan ma'lumotlaringizni o'chiramiz va sizga xabar beramiz." },
+        { title: "8. Aloqa", text: "Agar maxfiylik siyosatimiz haqida savollaringiz bo'lsa, +998792000097 yoki Telegram @jonbranding orqali bog'lanishingiz mumkin." }
       ]
     },
     ru: {
@@ -51,10 +53,12 @@ const PrivacyPage = async ({ params }: PrivacyPageProps) => {
       sections: [
         { title: "1. Сбор информации", text: "Мы собираем имя, номер телефона, имя пользователя Telegram и информацию о проекте, предоставленные через форму связи." },
         { title: "2. Использование информации", text: "Собранные данные используются только для связи с вами, оформления договоров и координации проекта." },
-        { title: "3. Гарантия конфиденциальности", text: "Ваши личные данные никогда не продаются, не передаются и не сдаются в аренду третьим лицам." },
+        { title: "3. Гарантия конфиденциальности", text: "Ваши личные данные никогда не продаются и не сдаются в аренду третьим лицам. Их обрабатывают только сервисы, которые мы используем в работе (например, CRM)." },
         { title: "4. Техническая безопасность", text: "Мы применяем современные технические и организационные меры для защиты ваших данных." },
         { title: "5. Файлы cookie", text: "Наш сайт использует cookie для сбора статистики посещений и улучшения качества обслуживания." },
-        { title: "6. Контакты", text: "По вопросам политики конфиденциальности: +998792000097 или Telegram @jonbranding." }
+        { title: "6. Комментарии и сообщения в Instagram", text: "Если вы пишете комментарий или сообщение на нашей странице в Instagram, мы сохраняем имя пользователя, текст и номер телефона, который вы сами отправили, чтобы ответить и связаться с вами. Часть ответов готовится автоматически. Эти данные обрабатывают Meta, CRM и сервисы искусственного интеллекта только для этой цели." },
+        { id: "data-deletion", title: "7. Удаление данных", text: "Чтобы удалить свои данные, напишите «Удалите мои данные» на +998792000097 или в Telegram @jonbranding и укажите имя пользователя Instagram или номер телефона. Мы удалим данные, которые не обязаны хранить по закону, и сообщим вам об этом." },
+        { title: "8. Контакты", text: "По вопросам политики конфиденциальности: +998792000097 или Telegram @jonbranding." }
       ]
     },
     en: {
@@ -62,10 +66,12 @@ const PrivacyPage = async ({ params }: PrivacyPageProps) => {
       sections: [
         { title: "1. Information Collection", text: "We collect name, phone number, Telegram username and project details provided via our contact form." },
         { title: "2. Use of Information", text: "Collected data is used solely to contact you, formalise agreements and coordinate the project." },
-        { title: "3. Confidentiality Guarantee", text: "Your personal data is never sold, rented or transferred to third parties." },
+        { title: "3. Confidentiality Guarantee", text: "Your personal data is never sold or rented to third parties. It is processed only by the services we use to work with you (for example, our CRM)." },
         { title: "4. Technical Security", text: "We use modern technical and organisational measures to protect your data." },
         { title: "5. Cookies", text: "Our website uses cookies to collect visit statistics and improve service quality." },
-        { title: "6. Contact", text: "For privacy policy questions: +998792000097 or Telegram @jonbranding." }
+        { title: "6. Instagram comments and messages", text: "When you comment on or message our Instagram page, we store your username, the text you write and any phone number you choose to send, in order to reply and contact you. Some replies are prepared automatically. Meta, our CRM and AI service providers process this data for this purpose only." },
+        { id: "data-deletion", title: "7. Data deletion", text: "To have your data deleted, write “Delete my data” to +998792000097 or Telegram @jonbranding and include your Instagram username or phone number. We will delete the data we are not legally required to keep and confirm this to you." },
+        { title: "8. Contact", text: "For privacy policy questions: +998792000097 or Telegram @jonbranding." }
       ]
     },
     zh: {
@@ -73,10 +79,12 @@ const PrivacyPage = async ({ params }: PrivacyPageProps) => {
       sections: [
         { title: "1. 信息收集", text: "我们通过联系表格收集姓名、电话号码、Telegram 用户名和项目详情。" },
         { title: "2. 信息使用", text: "收集的数据仅用于与您联系、签订协议和协调项目。" },
-        { title: "3. 保密保证", text: "您的个人数据绝不会出售、出租或转让给第三方。" },
+        { title: "3. 保密保证", text: "您的个人数据绝不会出售或出租给第三方，仅由我们工作中使用的服务（例如 CRM）处理。" },
         { title: "4. 技术安全", text: "我们采用现代技术和管理措施保护您的数据。" },
         { title: "5. Cookie 文件", text: "我们的网站使用 cookie 收集访问统计信息并改善服务质量。" },
-        { title: "6. 联系方式", text: "如有隐私政策问题：+998792000097 或 Telegram @jonbranding。" }
+        { title: "6. Instagram 评论和消息", text: "当您在我们的 Instagram 页面发表评论或发送消息时，我们会保存您的用户名、所写内容以及您主动提供的电话号码，用于回复和联系您。部分回复由系统自动生成。Meta、我们的 CRM 和人工智能服务商仅为此目的处理这些数据。" },
+        { id: "data-deletion", title: "7. 数据删除", text: "如需删除您的数据，请发送“删除我的数据”至 +998792000097 或 Telegram @jonbranding，并注明您的 Instagram 用户名或电话号码。我们将删除法律未要求保留的数据，并通知您。" },
+        { title: "8. 联系方式", text: "如有隐私政策问题：+998792000097 或 Telegram @jonbranding。" }
       ]
     }
   };
@@ -92,7 +100,7 @@ const PrivacyPage = async ({ params }: PrivacyPageProps) => {
         <p className="text-muted-foreground mb-12 leading-relaxed">{c.intro}</p>
         <div className="space-y-10">
           {c.sections.map((section, i) => (
-            <div key={i}>
+            <div key={i} id={section.id} className="scroll-mt-32">
               <h2 className="text-xl font-bold mb-3">{section.title}</h2>
               <p className="text-muted-foreground leading-relaxed">{section.text}</p>
             </div>
