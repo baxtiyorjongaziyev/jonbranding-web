@@ -1,17 +1,16 @@
+import BookLesson from '@/components/sales/book-lesson';
+import { getDictionary, type Locale } from '@/lib/dictionaries';
+import type uz from '@/locales/uz.json';
 import type { ReactNode } from 'react';
 import { cookies } from 'next/headers';
 import { ADMIN_COOKIE, TEAM_COOKIE, verifyAdminSession, verifyTeamSession } from '@/lib/admin/auth';
 import LoginForm from '@/app/admin/hamkorlar/login-form';
 import {
   ArrowRight,
-  Brain,
   CheckCircle2,
   ChevronRight,
   CircleAlert,
-  GitBranch,
   MessageSquareQuote,
-  ShieldCheck,
-  Target,
   XCircle,
 } from 'lucide-react';
 
@@ -207,25 +206,16 @@ const OBJECTIONS = [
 ];
 
 function SectionTitle({
-  index,
-  eyebrow,
   title,
   description,
   dark = false,
 }: {
-  index: string;
-  eyebrow: string;
   title: string;
   description?: string;
   dark?: boolean;
 }) {
   return (
     <div className={`mb-8 border-b pb-6 ${dark ? 'border-white/10' : 'border-slate-200'}`}>
-      <div className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">
-        <span>{index}</span>
-        <span className="h-px w-8 bg-blue-600" />
-        <span>{eyebrow}</span>
-      </div>
       <h2 className={`max-w-4xl text-3xl font-bold tracking-tight sm:text-4xl ${dark ? 'text-white' : 'text-slate-950'}`}>{title}</h2>
       {description ? <p className={`mt-3 max-w-3xl text-base leading-7 ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{description}</p> : null}
     </div>
@@ -246,7 +236,7 @@ function FormulaStep({ children, number }: { children: ReactNode; number: number
 // Ichki sotuv skriptlari (narx e'tirozlari va h.k.) — faqat jamoa paroli
 // (SALES_TEAM_SECRET) yoki admin sessiyasi bilan. Tekshiruv sahifaning o'zida:
 // layout'da qilinsa, sahifa matni baribir RSC ma'lumotida HTML'ga tushardi.
-export default async function SalesTechniquesPage() {
+export default async function SalesTechniquesPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const cookieStore = await cookies();
   const allowed =
     verifyAdminSession(cookieStore.get(ADMIN_COOKIE)?.value) ||
@@ -256,54 +246,36 @@ export default async function SalesTechniquesPage() {
     return <LoginForm title="Sotuv texnikalari — jamoa uchun" scope="team" />;
   }
 
-  return <SalesTechniques />;
+  const { lang } = await params;
+  const dictionary = await getDictionary(lang);
+  return <SalesTechniques lang={lang} copy={dictionary.salesBook} />;
 }
 
-function SalesTechniques() {
+function SalesTechniques({ lang, copy }: { lang: Locale; copy: typeof uz.salesBook }) {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-950">
       <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-6 lg:px-8 lg:pb-20">
-          <div className="grid gap-10 lg:grid-cols-[1.3fr_.7fr] lg:items-end">
-            <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
-                <Target className="h-3.5 w-3.5" />
-                Jon Branding Sales Playbook
-              </div>
-              <h1 className="max-w-5xl text-4xl font-bold tracking-[-0.045em] text-slate-950 sm:text-6xl lg:text-7xl">
-                Savolga javob bermang. <span className="text-blue-600">Suhbatni boshqaring.</span>
-              </h1>
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-                Bu sahifa sotuvchiga mijoz e’tiroziga oddiy javob berish o‘rniga qaysi texnikani tanlash,
-                qanday savol berish va suhbatni keyingi qadamga olib borishni ko‘rsatadi.
-              </p>
-            </div>
-            <div className="rounded-3xl border border-slate-200 bg-slate-950 p-6 text-white shadow-sm">
-              <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-blue-300">
-                <ShieldCheck className="h-4 w-4" />
-                Asosiy qoida
-              </div>
-              <p className="text-xl font-semibold leading-8">
-                Sotuvchining vazifasi mijozni “yengish” emas. Muammoni to‘g‘ri tushunib, mos keyingi qadamga olib borish.
-              </p>
-            </div>
-          </div>
+        <div className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{copy.heading}</h1>
+          <p className="mt-4 max-w-2xl text-lg text-slate-600">{copy.intro}</p>
+          <a href="#formula" className="mt-2 inline-flex min-h-11 items-center font-semibold text-[#2554FF] underline underline-offset-4">{copy.skipLesson}</a>
+          <BookLesson lesson="conversation" lang={lang} copy={copy.lesson} />
         </div>
       </section>
 
       <nav className="sticky top-16 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
           {[
-            ['formula', 'Universal formula'],
+            ['formula', 'Javob berish'],
             ['techniques', '8 texnika'],
-            ['objections', 'Real e’tirozlar'],
-            ['evqn', 'EVQN'],
-            ['red-zone', 'Qizil zona'],
+            ['objections', 'Mijoz savollari'],
+            ['evqn', 'Uchrashuvga tayyorgarlik'],
+            ['red-zone', 'Nimalardan saqlanish kerak'],
           ].map(([id, label]) => (
             <a
               key={id}
               href={'#' + id}
-              className="whitespace-nowrap rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-[#0A0B0E] transition hover:border-[#2554FF]/40 hover:bg-slate-100 hover:text-[#2554FF]"
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-[#0A0B0E] transition hover:border-[#2554FF]/40 hover:bg-slate-100 hover:text-[#2554FF]"
             >
               {label}
             </a>
@@ -314,8 +286,6 @@ function SalesTechniques() {
       <section id="formula" className="scroll-mt-32 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            index="01"
-            eyebrow="Default formula"
             title="Har bir e’tirozga 7 bosqichli javob"
             description="Menejer nimani aytishni bilmay qolsa, shu ketma-ketlikka qaytadi."
           />
@@ -325,8 +295,8 @@ function SalesTechniques() {
               'Aniqlashtir',
               'Savol ber',
               'Muammoning oqibatini och',
-              'Foydaga qayta ramkala',
-              'Dalil yoki kontrast ber',
+              'Bu xizmat mijozga qanday foyda berishini tushuntir',
+              'Misol keltir yoki ikki variantni solishtir',
               'Keyingi qadamga olib bor',
             ].map((step, index) => (
               <FormulaStep key={step} number={index + 1}>
@@ -364,16 +334,14 @@ function SalesTechniques() {
       <section id="techniques" className="scroll-mt-32 border-y border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            index="02"
-            eyebrow="Sales techniques"
             title="8 ta asosiy texnika"
             description="Skriptni yodlash emas — vaziyatga qarab to‘g‘ri fikrlash usulini tanlash."
           />
 
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid items-start gap-5 lg:grid-cols-2">
             {TECHNIQUES.map((technique, index) => (
-              <article key={technique.id} id={technique.id} className="scroll-mt-32 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-7">
-                <div className="mb-5 flex items-start justify-between gap-4">
+              <details key={technique.id} id={technique.id} className="group scroll-mt-32 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-7">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4">
                   <div>
                     <span className="font-mono text-xs font-semibold text-blue-600">
                       {String(index + 1).padStart(2, '0')}
@@ -381,10 +349,10 @@ function SalesTechniques() {
                     <h3 className="mt-2 text-2xl font-bold tracking-tight">{technique.name}</h3>
                     <p className="mt-2 text-sm font-medium text-blue-700">{technique.short}</p>
                   </div>
-                  <Brain className="h-6 w-6 shrink-0 text-slate-400" />
-                </div>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-[#2554FF] group-open:rotate-90" />
+                </summary>
 
-                <div className="space-y-5">
+                <div className="mt-5 space-y-5">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">Maqsad</p>
                     <p className="mt-2 text-sm leading-6 text-slate-700">{technique.purpose}</p>
@@ -427,7 +395,7 @@ function SalesTechniques() {
                     </div>
                   </div>
                 </div>
-              </article>
+              </details>
             ))}
           </div>
         </div>
@@ -436,8 +404,6 @@ function SalesTechniques() {
       <section id="objections" className="scroll-mt-32 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            index="03"
-            eyebrow="Real objections"
             title="Jon Branding’dagi real e’tirozlar"
             description="Har bir javobdan oldin qaysi texnika ishlatilayotganiga e’tibor bering."
           />
@@ -478,10 +444,8 @@ function SalesTechniques() {
       <section id="evqn" className="scroll-mt-32 border-y border-slate-200 bg-slate-950 py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            index="04"
-            eyebrow="Qualification"
-            title="Texnika ≠ kvalifikatsiya. EVQN doim qoladi."
-            description="SPIN, FAB yoki LAER suhbatni boshqaradi. EVQN esa lead uchrashuvga tayyormi — shuni tekshiradi."
+            title="Mijoz uchrashuvga tayyormi?"
+            description="Uchrashuvni belgilashdan oldin to‘rt narsani aniqlang. Ularning bosh harflari EVQN deb qisqartiriladi."
             dark
           />
           <div className="grid gap-4 md:grid-cols-4">
@@ -511,8 +475,6 @@ function SalesTechniques() {
       <section id="red-zone" className="scroll-mt-32 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            index="05"
-            eyebrow="Red zone"
             title="Sotuvchi qilmaydigan ishlar"
             description="Texnika ishlatish — manipulyatsiya qilish degani emas. Jon Branding sotuvchisi aniqlik va foyda bilan ishlaydi."
           />
@@ -542,11 +504,7 @@ function SalesTechniques() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-blue-100">
-                <GitBranch className="h-4 w-4" />
-                Bir jumlada
-              </div>
-              <h2 className="max-w-4xl text-3xl font-bold tracking-tight sm:text-4xl">
+                      <h2 className="max-w-4xl text-3xl font-bold tracking-tight sm:text-4xl">
                 Har bir javob keyingi savol bilan tugasin.
               </h2>
               <p className="mt-3 max-w-3xl text-base leading-7 text-blue-100">

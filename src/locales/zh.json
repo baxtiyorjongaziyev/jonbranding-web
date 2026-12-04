@@ -120,6 +120,7 @@
     "blog": "博客",
     "sitemap": "网站地图",
     "all_rights_reserved": "版权所有。",
+    "legal_entity": "\"JON BRANDING\" MCHJ（有限责任公司）。办公室：乌兹别克斯坦塔什干市米拉巴德区 Shahrisabz 街 25 号",
     "back_to_top": "返回顶部",
     "patent_calculator": "专利计算器",
     "online_brief": "在线简报",
@@ -911,6 +912,8 @@
     "rssLabel": "RSS 订阅"
   },
   "blogPost": {
+    "faqTitle": "常见问题",
+    "relatedService": "了解服务详情 →",
     "author": "作者",
     "ctaTitle": "这篇文章有用吗？",
     "ctaDesc": "现在是时候从理论转向实践了。与我们一起将您的品牌提升到一个新的水平。",
@@ -2910,5 +2913,124 @@
     "includes": "价格包含",
     "faqTitle": "常见问题",
     "pricesLink": "全部价格与套餐"
+  },
+  "salesBook": {
+    "heading": "销售手册",
+    "intro": "倾听客户的需求，提出问题，再一起商定下一步。",
+    "skipLesson": "查看对话示例",
+    "lesson": {
+      "title": "第一次交谈要了解什么？",
+      "intro": "先听客户说，再选一个合适的问题。点选图片可跳到相应片段。",
+      "chapters": [
+        {
+          "title": "需求",
+          "text": "问客户：“您现在最想解决什么问题？”"
+        },
+        {
+          "title": "时间",
+          "text": "“您计划什么时候开始？”"
+        },
+        {
+          "title": "决策",
+          "text": "“还有谁会和您一起做最终决定？”"
+        },
+        {
+          "title": "预算",
+          "text": "“您打算为这项工作安排多少预算？”"
+        }
+      ],
+      "unavailable": "视频暂时无法播放。您可以通过下方的图片和说明了解每一步。"
+    }
+  },
+  "productBook": {
+    "examples": {
+      "logo": "SAVOD 招牌上的标志。",
+      "identity": "把 Diletta 的卡片放在一起看。相同的配色和字体让人一眼认出它们属于同一个品牌。",
+      "guide": "品牌指南说明标志、颜色和字体的使用方法。"
+    },
+    "lesson": {
+      "title": "标志和品牌视觉识别有什么区别？",
+      "intro": "看看 SAVOD 的例子。播放视频，或点选图片直接观看相应片段。",
+      "chapters": [
+        {
+          "title": "门头招牌",
+          "text": "SAVOD 字样和外框共同组成了标志。"
+        },
+        {
+          "title": "杯子",
+          "text": "杯子上也出现了同样的字样和紫色。"
+        },
+        {
+          "title": "书籍封面",
+          "text": "熟悉的颜色和字样让不同物品看起来属于同一个品牌。这就是品牌视觉识别。"
+        }
+      ],
+      "unavailable": "视频暂时无法播放。您可以通过下方的图片和说明了解每一步。"
+    },
+    "skipLesson": "查看服务",
+    "title": "产品手册 — 销售团队",
+    "description": "Jon Branding 内部产品手册：服务、套餐和价格计算器。",
+    "loginTitle": "产品手册 — 团队访问",
+    "password": "密码",
+    "signIn": "登录",
+    "loginError": "密码错误或连接失败，请重试。",
+    "services": "服务",
+    "packages": "套餐",
+    "calc": "价格计算器",
+    "process": "流程与保障",
+    "faq": "常见问题",
+    "internal": "内部文件 · 仅供团队使用",
+    "heading": "产品手册：",
+    "headingAccent": "卖什么、多少钱、卖给谁",
+    "intro": "所有服务、套餐、价格和工期集中展示。与价格页面使用同一数据源，价格变更会同步到此处。异议处理请参阅：",
+    "salesTechniques": "销售技巧",
+    "serviceCount": "项服务",
+    "packageCount": "个套餐",
+    "paymentStage": "付款阶段",
+    "sections": "章节",
+    "search": "搜索",
+    "searchPlaceholder": "按服务、价值或客户类型搜索…",
+    "group": "分组",
+    "allGroups": "所有分组",
+    "empty": "未找到结果。",
+    "benefit": "客户价值",
+    "audience": "适合谁",
+    "deliverables": "客户将获得什么",
+    "pitch": "客户简短介绍",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyError": "复制失败。请选择文字手动复制，或重试。",
+    "separate": "单独购买",
+    "saving": "节省",
+    "duration": "设计工期",
+    "calculate": "计算价格",
+    "durationNote": "套餐工期仅指设计工作。商标证书另行签发：常规流程为7个月，加急流程为20–40天。请向客户说明。",
+    "decrease": "减少",
+    "increase": "增加",
+    "extraClasses": "附加类别",
+    "each": "每类",
+    "subtotal": "单项服务总计",
+    "packageSuggestion": "涵盖所选服务且价格更低，请向客户推荐此套餐。",
+    "cascade": "阶梯折扣（24小时内付款）",
+    "exception": "1. Istisno 折扣 −10%",
+    "prepay": "2. 全额预付 −10%",
+    "promo": "3. 优惠码 −10%",
+    "total": "最终金额",
+    "installments": "付款：签约时支付50%（{amount}），交付时支付50%。",
+    "arboun": "若无法在24小时内付款，可支付{fee}锁定价格3天（Arboun）。",
+    "clear": "清空",
+    "workflow": "工作流程",
+    "factors": "价格影响因素",
+    "guarantees": "保障 — 仅承诺以下内容",
+    "redZone": "红线 — 不可承诺",
+    "noRefund": "不提供退款保证，请勿自行承诺。",
+    "noPatentTimeline": "请勿将商标证书办理时间与套餐工期（20–45天）混淆。",
+    "noExtraDiscount": "请勿报出未列明的折扣或价格。",
+    "painHeading": "为客户解决的问题",
+    "now": "现在",
+    "withUs": "与我们合作后",
+    "estimate": "估算，起价",
+    "promoCode": "优惠码",
+    "invalidPromo": "优惠码无效，未应用额外折扣。"
   }
 }

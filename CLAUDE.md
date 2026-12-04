@@ -67,11 +67,20 @@ Eski manzillar `/tariflar` va `/presentation` 308 bilan yo'naltiriladi.
 **Tegishdan oldin `docs/NARXLAR.md` ni o'qing** — barcha narxlar, paket tarkibi,
 kafolatlar va egasining uslub talablari o'sha yerda.
 
+## Saboqlar
+
+Ish boshida [`docs/AGENT_EXPERIENCE.md`](docs/AGENT_EXPERIENCE.md) dagi `Belgi` qatorlarini ko'ring. Ildizi topilgan va tuzatilgan takrorlanuvchi xatoni o'sha yerga dalili bilan yozing.
+
 ## Agentlik raqamlari
 
 Yil (2018-yil 27-noyabrdan), tajriba, mijoz (600+) va loyiha (1200+) soni — faqat
 `src/lib/company-facts.ts` dan. Lug'atda `{{years}}`, `{{clients}}`, `{{projects}}`, `{{founded}}`.
 **Batafsil: `docs/FAKTLAR.md`.**
+
+## Blog avtomati
+
+Har kuni 09:00 (Toshkent) Cloudflare cron bitta o'zbekcha maqola yozib e'lon qiladi; sifat qo'riqchisidan
+o'tmasa qoralama + Telegram. **Batafsil va to'xtatish: `docs/BLOG-AVTOMAT.md`.** Kod: `src/lib/blog-autopilot/`.
 
 ## Keys nomlari
 

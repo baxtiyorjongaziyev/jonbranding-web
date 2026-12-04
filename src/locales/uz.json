@@ -120,6 +120,7 @@
     "blog": "Blog",
     "sitemap": "Sayt xaritasi",
     "all_rights_reserved": "Barcha huquqlar himoyalangan.",
+    "legal_entity": "\"JON BRANDING\" MCHJ. Ofis: Toshkent, Mirobod tumani, Shahrisabz ko'chasi, 25",
     "back_to_top": "Yuqoriga qaytish",
     "patent_calculator": "Patent kalkulyatori",
     "online_brief": "Onlayn-brief",
@@ -913,6 +914,8 @@
     "rssLabel": "RSS tasmasi"
   },
   "blogPost": {
+    "faqTitle": "Ko‘p beriladigan savollar",
+    "relatedService": "Xizmat haqida batafsil →",
     "author": "Muallif",
     "ctaTitle": "Maqola yoqdimi?",
     "ctaDesc": "Biznesingiz uchun professional yechim oling.",
@@ -2916,5 +2919,124 @@
     "includes": "Narxga nimalar kiradi",
     "faqTitle": "Savol-javob",
     "pricesLink": "Barcha narxlar va paketlar"
+  },
+  "salesBook": {
+    "heading": "Sotuv kitobi",
+    "intro": "Mijozni tinglash, savol berish va keyingi qadamni kelishib olish uchun qo‘llanma.",
+    "skipLesson": "Suhbat misollariga o‘tish",
+    "lesson": {
+      "title": "Birinchi suhbatda nimani bilib olish kerak?",
+      "intro": "Avval tinglang. Quyidagi to‘rt savoldan mijozingizga mosini tanlab, videoda ko‘ring.",
+      "chapters": [
+        {
+          "title": "Ehtiyoj",
+          "text": "Mijozdan so‘rang: «Hozir qaysi masalani hal qilmoqchisiz?»"
+        },
+        {
+          "title": "Vaqt",
+          "text": "«Ishni qachon boshlamoqchisiz?»"
+        },
+        {
+          "title": "Qaror",
+          "text": "«Yakuniy qarorni kim bilan birga qabul qilasiz?»"
+        },
+        {
+          "title": "Budjet",
+          "text": "«Bu ish uchun qancha mablag‘ ajratishni rejalashtirgansiz?»"
+        }
+      ],
+      "unavailable": "Video ochilmadi. Har bir qadamni pastdagi rasmlar va izohlar orqali ko‘rishingiz mumkin."
+    }
+  },
+  "productBook": {
+    "examples": {
+      "logo": "SAVOD peshlavhasidagi logotip.",
+      "identity": "Diletta kartochkalarini yonma-yon ko‘ring. Rang va yozuv uslubi ularni bir brendga bog‘laydi.",
+      "guide": "Brend qo‘llanmasida logotip, rang va shriftlarni qanday ishlatish ko‘rsatiladi."
+    },
+    "lesson": {
+      "title": "Logotip va firma uslubi nimasi bilan farq qiladi?",
+      "intro": "SAVOD misolida ko‘ring. Videoni yoqing yoki rasmlardan birini tanlang.",
+      "chapters": [
+        {
+          "title": "Peshlavhadagi belgi",
+          "text": "SAVOD yozuvi va uning shakli birgalikda logotipni hosil qiladi."
+        },
+        {
+          "title": "Qo‘ldagi krujka",
+          "text": "Shu yozuv va binafsha rang krujkada ham takrorlanadi."
+        },
+        {
+          "title": "Kitob muqovalari",
+          "text": "Muqovalarda ham tanish rang va yozuv bor. Turli buyumlarni shu tarzda bir-biriga bog‘lash firma uslubi deyiladi."
+        }
+      ],
+      "unavailable": "Video ochilmadi. Har bir qadamni pastdagi rasmlar va izohlar orqali ko‘rishingiz mumkin."
+    },
+    "skipLesson": "Xizmatlarga o‘tish",
+    "title": "Mahsulot kitobi — sotuvchilar uchun",
+    "description": "Jon Branding sotuvchilari uchun ichki mahsulot kitobi: xizmatlar, paketlar, narx kalkulyatori.",
+    "loginTitle": "Mahsulot kitobi — jamoa uchun",
+    "password": "Parol",
+    "signIn": "Kirish",
+    "loginError": "Parol noto‘g‘ri yoki ulanishda xato. Qayta urinib ko‘ring.",
+    "services": "Xizmatlar",
+    "packages": "Paketlar",
+    "calc": "Narx kalkulyatori",
+    "process": "Jarayon va kafolat",
+    "faq": "Savol-javob",
+    "internal": "Ichki hujjat · faqat jamoa uchun",
+    "heading": "Mahsulot kitobi:",
+    "headingAccent": "nima sotamiz, qancha, kimga",
+    "intro": "Har bir xizmat, paket, narx va muddat bir joyda. Ma’lumotlar narxlar sahifasi bilan bir manbadan olinadi — saytda narx o‘zgarsa, bu yerda ham o‘zgaradi. E’tirozlar bilan ishlash uchun:",
+    "salesTechniques": "Sotuv texnikalari",
+    "serviceCount": "xizmat",
+    "packageCount": "paket",
+    "paymentStage": "to‘lov bosqichi",
+    "sections": "Bo‘limlar",
+    "search": "Qidirish",
+    "searchPlaceholder": "Xizmat, foyda yoki mijoz turi bo‘yicha qidiring…",
+    "group": "Guruh",
+    "allGroups": "Barcha guruhlar",
+    "empty": "Hech narsa topilmadi.",
+    "benefit": "Mijoz foydasi",
+    "audience": "Kimga",
+    "deliverables": "Mijoz nima oladi",
+    "pitch": "Mijozga qisqa taqdimot",
+    "copy": "Nusxa olish",
+    "copied": "Nusxalandi",
+    "copyError": "Nusxalanmadi. Matnni belgilang va qo‘lda nusxa oling yoki qayta urinib ko‘ring.",
+    "separate": "Alohida",
+    "saving": "Tejaladi",
+    "duration": "Dizayn muddati",
+    "calculate": "Kalkulyatorda hisoblash",
+    "durationNote": "Paket muddati faqat dizayn ishlariga tegishli. Patent guvohnomasi alohida chiqadi: oddiy tartibda 7 oy, tezkorda 20–40 kun. Mijozga shuni aniq ayting.",
+    "decrease": "kamaytirish",
+    "increase": "qo‘shish",
+    "extraClasses": "Qo‘shimcha sinflar",
+    "each": "har biri",
+    "subtotal": "Alohida xizmatlar yig‘indisi",
+    "packageSuggestion": "paketi tanlangan xizmatlarni qamraydi va arzonroq. Mijozga paketni taklif qiling.",
+    "cascade": "Chegirma kaskadi (24 soat ichida to‘lov)",
+    "exception": "1. Istisno chegirmasi −10%",
+    "prepay": "2. 100% oldindan to‘lov −10%",
+    "promo": "3. Promokod −10%",
+    "total": "Yakuniy summa",
+    "installments": "To‘lov: 50% shartnomada ({amount}), 50% topshirishda.",
+    "arboun": "24 soatda to‘lay olmasa: {fee} to‘lab narxni 3 kunga muzlatish (Arboun) taklif qilinadi.",
+    "clear": "Tozalash",
+    "workflow": "Ish jarayoni",
+    "factors": "Narxga ta’sir qiluvchi omillar",
+    "guarantees": "Kafolatlar — faqat shularni va’da qilamiz",
+    "redZone": "Qizil zona — va’da qilinmaydi",
+    "noRefund": "Pul qaytarish kafolati yo‘q — o‘zingizdan qo‘shmang.",
+    "noPatentTimeline": "Patent guvohnomasini paket muddatiga (20–45 kun) bog‘lamang.",
+    "noExtraDiscount": "Ro‘yxatda yo‘q chegirma yoki narx aytmang.",
+    "painHeading": "Mijoz qaysi muammodan qutuladi",
+    "now": "Hozir",
+    "withUs": "Biz bilan",
+    "estimate": "Taxminan, dan",
+    "promoCode": "Promokod",
+    "invalidPromo": "Promokod yaroqsiz. Qo‘shimcha chegirma qo‘llanmadi."
   }
 }

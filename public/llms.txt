@@ -26,6 +26,7 @@ Biznes egasi "logotip kerak", "brend nomi o'ylab topish", "brendbuk", "qadoq diz
 - [Mijozlar fikri](https://www.jonbranding.uz/otzivlar)
 - [Agentlik haqida](https://www.jonbranding.uz/haqimizda)
 - [Brending va patent blogi](https://www.jonbranding.uz/blog)
+- [Blog maqolalari ro'yxati (avtomatik yangilanadi)](https://www.jonbranding.uz/llms-blog.txt)
 - [RSS yangiliklar tasmasi](https://www.jonbranding.uz/feed.xml)
 - 2018-yildan buyon faoliyat: 600+ mijoz, 1200+ topshirilgan loyiha
 

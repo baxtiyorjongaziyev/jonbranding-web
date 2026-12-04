@@ -93,7 +93,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.20.17",
+    "@opennextjs/cloudflare": "^1.20.19",
     "@playwright/test": "^1.61.1",
     "@sanity/cli": "^7.8.0",
     "@sanity/client": "^7.23.1",
@@ -154,8 +154,8 @@
     "brace-expansion@^5.0.0": "^5.0.12",
     "markdown-it": "^14.3.3",
     "@grpc/grpc-js": "^1.14.5",
-    "dompurify": "^3.4.17",
-    "ws": "^8.21.0",
+    "dompurify": "^3.5.0",
+    "ws": "^8.23.1",
     "json-2-csv": "5.5.11",
     "smol-toml": "^1.9.1",
     "valibot": "1.4.2",
@@ -166,8 +166,11 @@
     "proxy-addr": "^2.0.8",
     "@fastify/busboy": "^3.2.3",
     "postcss-selector-parser": "^7.1.6",
-    "glob": "^14.0.4",
-    "minimatch": "^11.0.5"
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.10",
+    "tar": "^8.1.0",
+    "websocket-driver": "^0.8.3",
+    "cross-spawn": "^7.1.2"
   },
   "pnpm": {
     "overrides": {
@@ -184,7 +187,7 @@
       "brace-expansion@>=4.0.0 <5.0.12": ">=5.0.12",
       "markdown-it@<14.3.1": ">=14.3.1",
       "@grpc/grpc-js@>=1.14.0 <1.14.5": ">=1.14.5",
-      "dompurify@>=3.4.13 <3.4.17": ">=3.4.17",
+      "dompurify@<3.5.0": ">=3.5.0",
       "proxy-addr@<2.0.8": ">=2.0.8",
       "@fastify/busboy@<3.2.2": ">=3.2.3",
       "postcss-selector-parser@<7.1.6": ">=7.1.6"

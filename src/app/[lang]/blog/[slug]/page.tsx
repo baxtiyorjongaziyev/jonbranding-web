@@ -23,6 +23,7 @@ import {
   getAllPostSlugs,
   getPostData,
 } from '@/lib/blog-posts';
+import { TOPIC_CLUSTERS } from '@/lib/blog-autopilot/topics';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
 
@@ -34,7 +35,8 @@ const fetchSanityPost = cache(async (slug: string, lang: Locale) => {
   const query = `*[_type == "post" && !(_id in path("drafts.**")) && slug.current == $slug && language == $lang][0] {
     title, description, "image": image.asset->url, publishedAt,
     "updatedAt": _updatedAt, content, author, keywords,
-    sources[]{title, url, publisher}
+    sources[]{title, url, publisher},
+    faq[]{question, answer}, relatedService
   }`;
   return sanityFetch<any | null>(query, { slug, lang }, { tags: [SANITY_TAGS.all, SANITY_TAGS.post] });
 });
@@ -224,11 +226,31 @@ export default async function BlogPostPage(props: Props) {
     citation: post.sources?.map((source: { url: string }) => source.url),
   };
 
+  const faqItems: Array<{ question: string; answer: string }> = Array.isArray(post.faq)
+    ? post.faq.filter((item: { question?: string; answer?: string }) => item.question && item.answer)
+    : [];
+  const faqJsonLd = faqItems.length
+    ? {
+        '@type': 'FAQPage',
+        '@id': `${canonical}#faq`,
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      }
+    : null;
+  // Faqat ma'lum xizmat yo'llari (CMS qiymati to'g'ridan-to'g'ri href'ga tushmaydi).
+  const relatedService = TOPIC_CLUSTERS.find((cluster) => cluster.serviceHref === post.relatedService)?.serviceHref ?? null;
+  const structuredData = faqJsonLd
+    ? { '@context': 'https://schema.org', '@graph': [articleJsonLd, faqJsonLd] }
+    : articleJsonLd;
+
   return (
     <div className="min-h-screen bg-white pt-32 pb-24 text-[#0A0B0E] relative overflow-hidden border-b border-slate-100">
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-500/5 blur-[130px] pointer-events-none z-0" />
       <Script id="json-ld-breadcrumb-post" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbJsonLd) }} />
-      <Script id="json-ld-article" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(articleJsonLd) }} />
+      <Script id="json-ld-article" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(structuredData) }} />
 
       <article className="container mx-auto px-4 max-w-3xl relative z-10">
         <Link href={`/${safeLang}/blog`} className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#0A0B0E] transition-colors mb-8 font-medium">
@@ -281,6 +303,30 @@ export default async function BlogPostPage(props: Props) {
             className="prose prose-lg max-w-none [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#0A0B0E] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0A0B0E] [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]"
             dangerouslySetInnerHTML={{ __html: post.htmlContent }}
           />
+        )}
+
+        {faqItems.length > 0 && (
+          <section className="mt-14 border-t border-slate-200 pt-8" aria-labelledby="article-faq">
+            <h2 id="article-faq" className="text-2xl font-bold text-[#0A0B0E]">
+              {dictionary.blogPost.faqTitle}
+            </h2>
+            <dl className="mt-6 space-y-6">
+              {faqItems.map((item) => (
+                <div key={item.question}>
+                  <dt className="font-semibold text-[#0A0B0E]">{item.question}</dt>
+                  <dd className="mt-2 leading-relaxed text-slate-700">{item.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {relatedService && (
+          <p className="mt-10 text-base">
+            <Link href={getLocalizedPath(safeLang, relatedService)} className="font-semibold text-[#2554FF] underline underline-offset-4 hover:text-[#1D4ED8]">
+              {dictionary.blogPost.relatedService}
+            </Link>
+          </p>
         )}
 
         {post.sources?.length > 0 && (

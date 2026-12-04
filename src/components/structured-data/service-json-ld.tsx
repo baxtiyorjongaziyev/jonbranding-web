@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { getLocalizedAbsoluteUrl, type Locale } from '@/lib/i18n/locale';
 import { safeJsonStringify } from '@/lib/security';
 import { ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
@@ -128,10 +127,30 @@ export default function ServiceJsonLd({
   };
 
   return (
-    <Script
-      id={`json-ld-service-${path.split('/').filter(Boolean).pop()}`}
+    <script
+      id={`json-ld-service-${lang}-${path.split('/').filter(Boolean).pop()}`}
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: safeJsonStringify(graph) }}
+    />
+  );
+}
+
+type LandingCopy = {
+  metadata: { title: string; description: string };
+  faq: { items: Array<{ question: string; answer: string }> };
+};
+
+/** Lug'atdan (metadata + faq) Service/FAQPage JSON-LD — oddiy landing sahifalar uchun. */
+export function LandingServiceJsonLd({ lang, path, copy }: { lang: string; path: string; copy: LandingCopy }) {
+  const locale = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as Locale;
+  return (
+    <ServiceJsonLd
+      lang={locale}
+      path={path}
+      name={copy.metadata.title}
+      description={copy.metadata.description}
+      faqs={copy.faq.items.map((item) => ({ q: item.question, a: item.answer }))}
+      faqLang={locale}
     />
   );
 }

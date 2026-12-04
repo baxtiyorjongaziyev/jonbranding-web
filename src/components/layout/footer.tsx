@@ -32,6 +32,7 @@ type Dictionary = {
     blog: string;
     sitemap: string;
     all_rights_reserved: string;
+    legal_entity: string;
     back_to_top: string;
     patent_calculator: string;
     solutions: string;
@@ -198,6 +199,7 @@ const Footer: FC<{ lang: string, dictionary: Dictionary }> = ({ lang = 'uz', dic
             <Link href={getLocalizedPath('/terms')} className="hover:text-white transition-colors py-2 inline-flex items-center min-h-[44px]">
               {copy.terms_of_use_link}
             </Link>
+            <p className="basis-full text-center md:text-left normal-case">{copy.legal_entity}</p>
           </div>
 
 

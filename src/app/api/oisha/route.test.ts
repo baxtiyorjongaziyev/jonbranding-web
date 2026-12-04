@@ -190,4 +190,20 @@ describe('POST /api/oisha bot defenses', () => {
     await send({ user_id: 'web_bot_contact', text: 'Qo‘ng‘iroq qiling: +998 90 123 45 67' });
     expect(telegramCalls()).toHaveLength(2);
   });
+
+  it('falls back to offline reply when the Oisha backend returns 4xx', async () => {
+    process.env.OISHA_API_URL = 'https://oisha.example';
+    process.env.OISHA_SECRET_KEY = 'test-secret';
+    fetchMock.mockImplementation(async (input) => {
+      if (String(input).startsWith('https://oisha.example')) {
+        return new Response(JSON.stringify({ detail: 'Not Found' }), { status: 404 });
+      }
+      return defaultFetch();
+    });
+
+    const res = await send({ user_id: 'web_4xx_fallback', text: 'Va alaykum assalom' });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.response).toBeTruthy();
+  });
 });

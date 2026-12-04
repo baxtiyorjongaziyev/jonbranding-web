@@ -13,10 +13,6 @@
     {
       "path": "/api/cron/lead-retry",
       "schedule": "0 4 * * *"
-    },
-    {
-      "path": "/api/blog-agent",
-      "schedule": "0 3 * * 1"
     }
   ]
 }

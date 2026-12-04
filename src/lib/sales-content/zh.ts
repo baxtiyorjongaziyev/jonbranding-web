@@ -1,3 +1,4 @@
+import { getPackages } from './packages';
 /**
  * Sotuv kontenti — XITOY tili.
  *
@@ -5,7 +6,7 @@
  * O'zgarish avval uz.ts da, keyin bu yerda.
  */
 
-import type { Package, SalesContent, ServiceGroup } from './types';
+import type { SalesContent, ServiceGroup } from './types';
 
 const SERVICE_GROUPS: ServiceGroup[] = [
   {
@@ -207,37 +208,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
   },
 ];
 
-const PACKAGES: Package[] = [
-  {
-    name: 'VIP',
-    price: '70 000 000',
-    separate: '85 000 000',
-    saving: '15 000 000',
-    audience: '适合进军出口、电商平台或连锁商超的生产商',
-    features: ['命名', '标志设计', '视觉识别系统', '品牌手册', '商标注册', '包装（3 个 SKU）'],
-    duration: '35–45 天',
-  },
-  {
-    name: 'PREMIUM',
-    price: '55 000 000',
-    separate: '65 000 000',
-    saving: '10 000 000',
-    audience: '适合希望把品牌彻底理顺的成长型企业',
-    features: ['命名', '标志设计', '视觉识别系统', '品牌手册', '商标注册'],
-    duration: '30–35 天',
-    featured: true,
-    badge: '多数人的选择',
-  },
-  {
-    name: '标准版',
-    price: '20 000 000',
-    separate: '23 000 000',
-    saving: '3 000 000',
-    audience: '适合刚起步、尚无品牌的企业',
-    features: ['命名', '标志设计', '商标注册'],
-    duration: '20–25 天',
-  },
-];
+const PACKAGES = getPackages('zh');
 
 export const zh: SalesContent = {
   serviceGroups: SERVICE_GROUPS,

@@ -42,4 +42,11 @@ Jarayon bir necha bosqichdan iborat va odatda 7-9 oy vaqt oladi:
 
 Tezlashtirilgan tartibda bu jarayonni 1.5-2 oy ichida ham amalga oshirish mumkin, lekin buning uchun davlat boji miqdori ancha yuqori bo'ladi.
 
+<!-- real-cases -->
+### Amaliyotdan misollar
+
+**PARFINO.** Do'kon uzoq vaqt o'ziga tegishli bo'lmagan LA'ROMA mahsulot brendi nomi bilan tanilgan edi. Jon Branding do'konning o'z brendini ishlab chiqdi: nom (PARFINO), logotip va vizual aydentika — va tovar belgisi davlat ro'yxatidan o'tkazilib, patent guvohnomasi olindi. Endi brend do'konning o'z mulki.
+
+**Bekmarket → Zayyan.** "Bek" nomi boshqa tomon tomonidan patentlangan edi, shuning uchun biznes nomni o'zgartirishga majbur bo'lishi mumkin edi. Yangi nom Zayyan ishlab chiqildi va patentlash jarayonida yordam berildi. [Keysni ko'rish →](/uz/portfolio/bekmarket-zayyan-naming-branding)
+
 **Xulosa:** Brendingizga jiddiy sarmoya kiritayotgan ekansiz, uni qonuniy himoya qilishni kechiktirmang. Bu kelajakda yuzaga kelishi mumkin bo'lgan ko'plab bosh og'riqlar va moliyaviy yo'qotishlarning oldini oladi. "Jon.Branding" agentligi nafaqat brend yaratishda, balki uni patentlash va qonuniy himoya qilishda ham professional yordam ko'rsatadi.
