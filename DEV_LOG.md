@@ -45,3 +45,8 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
   2. Vercel GitHub App (`Account is blocked`) har commitda qizil status qoldiradi (production Cloudflare Workers'da; Vercel integratsiyasi GitHub App sozlamasidan o'chirilishi kerak).
   3. Lokal ishchi papkada (`detached HEAD`) `package.json` va `package-lock.json` da saqlanmagan o'zgarishlar bor (`git status` tekshirilsin).
 - Post-deploy smoke loop: `scripts/post-deploy-smoke.mjs` yaratildi va `.github/workflows/deploy-cloudflare.yml` ga qo'shildi (`docs/HARNESS.md` yangilandi). Jonli `jonbranding.uz` da 7 ta endpoint (`200 PASS`) va `npm run verify:fast` (`109` fayl / `786` test) + `check-secrets.mjs` (`0` sizish) o'tdi.
+
+
+## 2026-12-04 - Claude: Agent saboqlari jurnali
+- `docs/AGENT_EXPERIENCE.md`: Belgi / Saboq / Dalil formati va 6 ta saboq qo'shildi (g'oya: google-research/harness2). `CLAUDE.md` va `AGENTS.md` dan havola berildi.
+- Kod o'zgarmadi.

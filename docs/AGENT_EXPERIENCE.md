@@ -2,6 +2,50 @@
 
 Tekshirilgan tajribalar. Har bir yozuv aniq buyruq yoki xato bilan tasdiqlangan.
 
+**O'qish:** ish boshida `Belgi` qatorlarini ko'zdan kechiring, vazifangizga mosini oching.
+Hosting va Cloudflare tuzoqlari bu yerda emas, `docs/KOCHISH.md` da.
+
+**Yozish:** xato ildizi topilib, tuzatish tekshirilgandan keyin. Uch qator shart:
+
+- **Belgi:** qaysi ish yoki alomatda esga olish kerak
+- **Saboq:** nima qilish kerak
+- **Dalil:** commit, PR, test yoki xato matni
+
+Dalilsiz yoki faqat bir martalik holatga tegishli saboq yozilmaydi. Takror bo'lsa mavjud yozuvni
+yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test yozing.
+
+## Saboqlar
+
+### Gemini modeli yopilishi
+- **Belgi:** kodda Gemini chaqiruvi bor yoki `Gemini API 404` / `503` chiqdi.
+- **Saboq:** bitta modelga tayanmang. 404, 429 va 5xx da keyingi modelga o'ting, xatoda har model statusini ko'rsating. Namuna: `src/lib/blog-autopilot/generate.ts`.
+- **Dalil:** `83f2f3dc` (#418, `gemini-2.5-flash` 404), `c9154ff0` (#424, uch model 503).
+
+### Blog posti Cloudflare'da ko'rinmasligi
+- **Belgi:** `src/posts` dagi markdown qo'shildi yoki o'zgardi.
+- **Saboq:** Worker `src/posts` ni diskdan o'qiy olmaydi. `src/lib/blog-markdown-index.json` ham yangilanishi shart.
+- **Dalil:** `src/lib/blog-feed.test.ts` dagi disk-paritet testi.
+
+### Texnik xabar sotuv guruhiga tushishi
+- **Belgi:** Telegram'ga xato yoki texnik bildirishnoma yuboriladi.
+- **Saboq:** `TELEGRAM_CHAT_ID` sotuv guruhi, unga zaxira sifatida qaytmang. Alohida xato chati bo'lmasa, faqat logga yozing.
+- **Dalil:** `src/app/api/report-error/route.ts`, `docs/DEV_LOG.md` 2026-11-14 yozuvi.
+
+### `<Image fill>` ko'rinmasligi
+- **Belgi:** rasm chiqmaydi, `naturalWidth` 0, o'ram balandligi 0px.
+- **Saboq:** `fill` rasm o'ramiga aniq balandlik bering. `items-center` flex ichida `h-full` 0 ga tushishi mumkin, lazy rasm esa yuklanmay qoladi.
+- **Dalil:** `src/components/credentials/certificate-card.tsx`, `docs/DEV_LOG.md` dagi "Patent rasmlari ko'rinmayapti" yozuvi.
+
+### Sanity galereya URL'lari
+- **Belgi:** GROQ so'rovida rasmlar massivi yoki Sanity rasmi sekin ochiladi.
+- **Saboq:** GROQ'da massivga matn qo'shmang (`images[].asset->url + "?w=..."`). URL'ni xom oling, parametrni `optimizeSanityUrl` bilan bering.
+- **Dalil:** `ae4ee9c7`, `src/lib/portfolio-presentation.ts`.
+
+### CI'dan o'z API'mizga so'rov
+- **Belgi:** GitHub Actions `jonbranding.uz/api/*` ni chaqiradi.
+- **Saboq:** `www` manzilini ishlating. Cloudflare 403 qaytarsa, `workers.dev` manziliga qayta uring.
+- **Dalil:** `e99172e8`, `.github/workflows/amocrm-keepalive.yml`, `scripts/post-deploy-smoke.mjs`.
+
 ## 2026-11-09 — GitHub PR va Dependabot
 
 - ✅ **Ishladi:** Dependabot alertlarini to'liq ro'yxat olish —
