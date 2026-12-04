@@ -5,12 +5,14 @@ import { callGemini, GEMINI_MODELS } from './gemini.js';
 const realPost = axios.post;
 let calls = [];
 let waits = [];
+let configs = [];
 const options = { timeout: 1000, wait: async (ms) => void waits.push(ms) };
 /** Har chaqiruvga navbatdagi status; ro'yxat tugasa oxirgisi takrorlanadi. */
 function stub(...statuses) {
-    axios.post = (async (url) => {
+    axios.post = (async (url, _body, config) => {
         const status = statuses[Math.min(calls.length, statuses.length - 1)];
         calls.push(url.match(/models\/(.+):generateContent$/)?.[1] ?? url);
+        configs.push(config ?? {});
         if (status !== 200)
             throw Object.assign(new Error(`HTTP ${status}`), { response: { status } });
         return { data: { candidates: [{ content: { parts: [{ text: 'ok' }] } }] } };
@@ -19,6 +21,7 @@ function stub(...statuses) {
 beforeEach(() => {
     calls = [];
     waits = [];
+    configs = [];
     delete process.env.GEMINI_MODEL;
 });
 afterEach(() => {
@@ -31,6 +34,7 @@ for (const status of [404, 429, 503]) {
         assert.equal(await callGemini({}, options), 'ok');
         assert.deepEqual(calls, GEMINI_MODELS.slice(0, 2));
         assert.deepEqual(waits, []);
+        assert.equal(configs[0]?.maxRedirects, 0);
     });
 }
 test('403: boshqa model sinalmaydi', async () => {

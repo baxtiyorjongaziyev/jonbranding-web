@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { slugify } from '@/lib/slug';
+import { DUPLICATE_PORTFOLIO_IDS, resolveCanonicalPortfolioSlug } from '@/lib/portfolio-corrections';
 import { createClient } from '@sanity/client';
 import { listSubfolders, listFiles, downloadFileBuffer } from '@/lib/google-drive';
 import { parsePortfolioMetadata } from '@/lib/gemini';
@@ -158,7 +159,7 @@ async function publishGroup(key: string, group: QueuedGroup) {
       return { title: meta.title, status: 'skipped', reason: 'Not a portfolio case' };
     }
 
-    const slug = slugify(meta.title);
+    const slug = resolveCanonicalPortfolioSlug(slugify(meta.title));
 
     const existing = await sanity.fetch<{
       _id: string;
@@ -168,8 +169,8 @@ async function publishGroup(key: string, group: QueuedGroup) {
       coverImage?: { asset?: { _ref?: string } };
       galleryImages?: Array<{ _key?: string; asset?: { _ref?: string } }>;
     } | null>(
-      '*[_type == "portfolio" && slug.current == $slug][0] { _id, tags, results, description, coverImage, galleryImages }',
-      { slug }
+      '*[_type == "portfolio" && slug.current == $slug && !(_id in $duplicateIds)][0] { _id, tags, results, description, coverImage, galleryImages }',
+      { slug, duplicateIds: DUPLICATE_PORTFOLIO_IDS }
     );
 
     let images = await imagesFromDrive(meta.title, meta.client);

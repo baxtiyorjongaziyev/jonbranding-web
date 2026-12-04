@@ -32,6 +32,7 @@ export async function geminiGenerateContent(
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: payload,
+      redirect: 'error',
       signal: timeoutMs ? AbortSignal.timeout(timeoutMs) : undefined,
     });
     if (response.ok) return (await response.json()) as GeminiResponse;

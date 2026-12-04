@@ -148,6 +148,7 @@ describe('geminiGenerator zaxirasi', () => {
     const mock = stub(status, 200);
     expect(await geminiGenerator('k', 'maxsus-model')('p')).toBe('ok');
     expect(mock.mock.calls[0][0]).toContain('/maxsus-model:');
+    expect(mock.mock.calls[0][1].redirect).toBe('error');
     expect(mock.mock.calls[1][0]).toContain(`/${GEMINI_MODELS[0]}:`);
   });
 

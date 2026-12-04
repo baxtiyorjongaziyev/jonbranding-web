@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { slugify } from '@/lib/slug';
 import { GEMINI_LITE_MODELS, geminiGenerateContent } from '@/lib/integrations/gemini-api';
+import { DUPLICATE_PORTFOLIO_IDS, resolveCanonicalPortfolioSlug } from '@/lib/portfolio-corrections';
 import { client } from '@/sanity/lib/client';
 import { google } from 'googleapis';
 import { isAuthorizedCronRequest } from '@/lib/cron-auth';
@@ -142,10 +143,10 @@ async function uploadImageToSanity(buffer: Buffer, filename: string): Promise<st
 }
 
 async function createPortfolioDoc(parsed: AIParsed, imageIds: string[]): Promise<string> {
-  const slug = slugify(parsed.title);
+  const slug = resolveCanonicalPortfolioSlug(slugify(parsed.title));
   const existing = await sanityClient.fetch<string | null>(
-    `*[_type == 'portfolio' && slug.current == $slug][0]._id`,
-    { slug }
+    `*[_type == 'portfolio' && slug.current == $slug && !(_id in $duplicateIds)][0]._id`,
+    { slug, duplicateIds: DUPLICATE_PORTFOLIO_IDS }
   );
   if (existing) return existing;
 

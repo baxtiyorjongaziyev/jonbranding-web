@@ -202,6 +202,7 @@ export function geminiGenerator(apiKey: string, preferred = process.env.GEMINI_M
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        redirect: 'error',
         signal: AbortSignal.timeout(20_000),
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],

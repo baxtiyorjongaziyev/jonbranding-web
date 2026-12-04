@@ -67,7 +67,7 @@ export async function generateArticle(topic: BlogTopic, previousIssues: QualityI
       contents: [{ parts: [{ text: buildPrompt(topic, previousIssues) }] }],
       generationConfig: { temperature: 0.6, maxOutputTokens: 12_000, responseMimeType: 'application/json' },
     },
-    { apiKey, preferredModel: process.env.BLOG_GEMINI_MODEL ?? '', timeoutMs: 180_000 },
+    { apiKey, preferredModel: process.env.BLOG_GEMINI_MODEL?.trim() || undefined, timeoutMs: 180_000 },
   );
   return parseArticle(data.candidates?.[0]?.content?.parts?.map((part) => part.text ?? '').join('') ?? '');
 }

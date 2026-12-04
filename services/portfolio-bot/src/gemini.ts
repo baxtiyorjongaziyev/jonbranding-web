@@ -24,7 +24,7 @@ export async function callGemini(
         const res = await axios.post(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
           body,
-          { timeout, headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY ?? '' } },
+          { timeout, maxRedirects: 0, headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY ?? '' } },
         );
         return res.data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('') ?? '';
       } catch (err: any) {
