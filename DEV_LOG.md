@@ -46,6 +46,11 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
   3. Lokal ishchi papkada (`detached HEAD`) `package.json` va `package-lock.json` da saqlanmagan o'zgarishlar bor (`git status` tekshirilsin).
 - Post-deploy smoke loop: `scripts/post-deploy-smoke.mjs` yaratildi va `.github/workflows/deploy-cloudflare.yml` ga qo'shildi (`docs/HARNESS.md` yangilandi). Jonli `jonbranding.uz` da 7 ta endpoint (`200 PASS`) va `npm run verify:fast` (`109` fayl / `786` test) + `check-secrets.mjs` (`0` sizish) o'tdi.
 
+
+## 2026-12-04 - Claude: Agent saboqlari jurnali
+- `docs/AGENT_EXPERIENCE.md`: Belgi / Saboq / Dalil formati va 6 ta saboq qo'shildi (g'oya: google-research/harness2). `CLAUDE.md` va `AGENTS.md` dan havola berildi.
+- Kod o'zgarmadi.
+
 ## 2026-12-04 - Claude: Meta domen tasdig'i
 - `src/app/[lang]/layout.tsx`: `facebook-domain-verification` metategi (ochiq qiymat, sir emas). Meta biznes tasdig'i uchun, o'chirilmasin.
 
@@ -53,3 +58,6 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
 - `footer.legal_entity` (uz/ru/en/zh) va `footer.tsx`: "JON BRANDING" MCHJ nomi va Toshkent ofisi manzili. Egasi tasdiqlagan, Meta biznes tasdiqlashi uchun (PR #431).
 - Ofis kovorking shartnomasi 31.12.2026 gacha: uzaytirilmasa, manzilni yangilash kerak.
 - PR #430: maxfiylik sahifasiga Instagram ma'lumotlari va o'chirish tartibi (`/privacy#data-deletion`) qo'shildi.
+
+## 2026-12-05 - Claude: dompurify zaifligi yopildi (PR #433)
+- `dompurify` 3.4.17 -> 3.5.1 (GHSA-hrxw-jjj6-2g2j, high). `main` dagi Security Audit ham shu sabab qizil edi. `check-audit.mjs`: 0 ta zaiflik.
