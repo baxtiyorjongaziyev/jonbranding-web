@@ -31,11 +31,11 @@ npx wrangler tail jonbranding-web --format json  # jonli xatolar
 CI: `.github/workflows/deploy-cloudflare.yml` (kerakli GitHub secret'lar pastda).
 
 ## Secret'lar (nomlari; qiymatlar repo'da YO'Q)
-Worker'da hozir: `AMOCRM_SUBDOMAIN`, `OISHA_API_URL`, `OISHA_SECRET_KEY`, `OISHA_CAPI_URL`,
+2026-11-05 ko'chishidagi tarixiy snapshot (joriy secret inventari emas): `AMOCRM_SUBDOMAIN`, `OISHA_API_URL`, `OISHA_SECRET_KEY`, `OISHA_CAPI_URL`,
 `OISHA_CAPI_INGEST_SECRET`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_MESSAGE_THREAD_ID`,
 `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`.
 
-**Hali ko'chirilmagan** (Vercel'da bor edi): `FIREBASE_SERVICE_ACCOUNT_JSON` (lead zaxira navbati;
+**2026-11-05 da hali ko'chirilmagan** (Vercel'da bor edi): `FIREBASE_SERVICE_ACCOUNT_JSON` (lead zaxira navbati;
 yo'qligida javobda `saved:false`), `TURNSTILE_SECRET_KEY`, `ADMIN_SECRET`, `CRON_SECRET`, Sanity/Gemini/
 Instagram/Vimeo kalitlari. Ko'chishdan OLDIN Vercel'dan to'liq ro'yxatni eksport qilib qo'ying
 (Vercel → Settings → Environment Variables), keyin `wrangler secret put` / `wrangler secret bulk`.
@@ -82,4 +82,57 @@ wrangler OAuth'da DNS-yozish ruxsati yo'q. Ularni Dashboard'da egasi bajaradi.
 ## Hosting'dan mustaqillik qoidalari (kodda)
 - Faqat Web API: Node-only modul (`fs`, `net`, gRPC, `eval`/`new Function` ishlatuvchi paketlar) top-level import qilinmaydi.
 - Env faqat `process.env` orqali, `src/lib/` ichida bitta joyda o'qiladi.
-- Cron: `vercel.json` cron'lari Cloudflare'da ishlamaydi → `wrangler.jsonc` `triggers.crons` yoki GitHub Actions (`amocrm-keepalive.yml`) ishlating. **Hozir Cloudflare'da cron sozlanmagan:** `vercel.json`dagi 3 ta cron (`/api/content-agent` 01:00, `/api/portfolio-telegram` 09:00, `/api/cron/lead-retry` 04:00 UTC) to'xtagan. Ular `CRON_SECRET` Bearer talab qiladi (Worker'da hali yo'q) — avval secret qo'ying, keyin GitHub Actions `schedule` orqali chaqiring.
+- Cron: `vercel.json` cron'lari Cloudflare'da ishlamaydi. Universal endpointlar hozir `.github/workflows/cron-cloudflare.yml` orqali 01:00 / 04:00 / 09:00 UTC'da chaqiriladi. GitHub va Worker'dagi `CRON_SECRET` mos bo'lishi kerak. `wrangler.jsonc`dagi native cron esa `scripts/website-security-runtime.cjs` orqali `/api/blog-agent`ni chaqiradi; universal workflow'dan alohida.
+
+
+## Portfolio Telegram cron: `SANITY_TOKEN` tiklash (2026-12-04)
+
+Run `47091112005` (`6d0f482`) da asosiy domen 403 qaytargach, ayni
+`jonbranding-web` Worker'ning `workers.dev` manzili 500 va
+`Sozlanmagan: SANITY_TOKEN` qaytargan. Bu Cloudflare challenge'dan alohida
+runtime konfiguratsiya xatosi. `src/app/api/portfolio-telegram/route.ts` ichida
+Sanity client ham, `missingConfig()` ham aynan `process.env.SANITY_TOKEN` o'qiydi.
+Tekshiruv auth va queue'dan oldin: bu javob cron auth muvaffaqiyatini isbotlamaydi.
+
+**Egasi bajaradi (maxfiy qiymatni chatga yoki repo'ga yozmang):**
+
+Secretni yoqishdan **oldin** pending queue kontentini tekshiring/tasdiqlang:
+keyingi scheduled run ham avtomatik ishlov berishi mumkin. Hozirgi route yangi
+hujjatni `drafts.` prefiksisiz yaratadi va mavjud portfolio'ni patch qiladi;
+root AGENTS.md'dagi owner tasdig'i/draft talabi bajarilgan bo'lishi kerak.
+
+1. Sanity Manage → `h6ymmj0v` loyiha → API → Tokens orqali `production`
+   datasetga hujjat yaratish/patch va image asset upload huquqi bor server tokenini
+   oling. Oddiy Viewer tokeni yetmaydi; mavjud mos Editor tokenini parol menejeridan
+   ishlating yoki yangisini yarating.
+2. Cloudflare hisob `e29fda2e66e08927a6423c2d8d7320ce` → Workers & Pages →
+   **jonbranding-web** → Settings → Variables and Secrets → Add → **Secret**,
+   nomi **SANITY_TOKEN**. Qiymatini kiriting va Deploy/Save and deploy qiling.
+   Staging Worker yoki GitHub Actions secret'iga qo'yish production binding yaratmaydi.
+   CLI muqobili (repo ildizida, to'g'ri Cloudflare hisob bilan):
+   ```bash
+   npx wrangler secret put SANITY_TOKEN --name jonbranding-web
+   npx wrangler secret list --name jonbranding-web
+   ```
+   Birinchi buyruq qiymatni interaktiv so'raydi; ikkinchisi faqat nomlarni ko'rsatadi.
+   `secret put` production Worker versiyasini yangilaydi; alohida app build kerak emas.
+3. `SANITY_WRITE_TOKEN` (`services/case-reels`) yoki `SANITY_API_WRITE_TOKEN`
+   (`src/lib/sanity-write.ts`) bu endpointning o'rnini bosmaydi. `NEXT_PUBLIC_*`
+   nomida token saqlamang. `.github/workflows/deploy-cloudflare.yml` Sanity
+   secret'ini Worker'ga uzatmaydi; undagi project/dataset qiymatlari ommaviy build
+   konfiguratsiyasi. `wrangler.jsonc`dagi `keep_vars` secret yaratmaydi.
+4. **Kontentni tekshirib/tasdiqlagach**, GitHub Actions →
+   **Cron — Universal production endpoints** → Run workflow →
+   endpoint **portfolio-telegram** tanlang (selector o'zgarishi main'ga kirgach).
+   Default `none` hech narsa chaqirmaydi; eski workflow'da oddiy Run workflow ham
+   endpoint chaqirmagan. Mavjud failed job'ni Re-run qilish ham queue'ni ishlatadi.
+   Bu read-only health check emas: GET/POST queue'dan 5 tagacha yozuvni ko'radi,
+   asset yuklashi va portfolio hujjatlarini yaratishi/yangilashi mumkin.
+   Yangi kontent uchun root AGENTS.md'dagi owner tasdig'i/draft talabi amal qiladi.
+5. Natija 2xx, JSON `success:true` bo'lishini **va har bir `results` yozuvini**
+   tekshiring: ichki `failed` natija ham umumiy 200 ichida qaytishi mumkin.
+   Keyingi Firebase/Gemini/Telegram yoki Sanity permission xatosi alohida tuzatiladi;
+   secret nomi mavjudligi tokenning haqiqiyligi/huquqini isbotlamaydi.
+
+403 uchun mavjud workers.dev fallback saqlanadi. Secret qo'shilmaguncha 500'ni
+success/skip qilib yashirmang. Production secret qiymati bu tekshiruvda olinmadi.

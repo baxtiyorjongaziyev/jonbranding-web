@@ -4,6 +4,16 @@
 - `sanitize-portfolio-content.ts`: post oxiridagi reklama chaqirig'i va telefonlar kesiladi (Enros, Feel It, Geonest, Sarmilk).
 - Sourcery review tuzatishlari: `portfolio-telegram` va `content-agent` sync so'rovlari `DUPLICATE_PORTFOLIO_IDS` va kanonik slug bilan cheklandi; `correctPortfolioProject` qisman CMS tahririda ham qolgan eski maydonlarni tuzatadi; `sanitizePublicText` `@` siz telefon quyruqlarini ham kesadi.
 
+## 2026-12-04 — Portfolio Telegram cron konfiguratsiyasi
+- Run 47091112005 / 6d0f482: domen 403 → workers.dev 500, SANITY_TOKEN runtime'da yo'q/bo'sh.
+- Endpoint legacy SANITY_TOKEN o'qiydi; boshqa Sanity write-token nomlari avtomatik almashtirilmaydi.
+- Universal cron workflow_dispatch uchun allowlist endpoint selector qo'shildi; default none, schedule o'zgarmadi.
+- Sourcery review tuzatishlari: `concurrency: { group: cron-cloudflare, cancel-in-progress: false }` qo'shildi va `CRON_SECRET` bo'lmaganda qo'lda tanlangan endpoint (`MANUAL_ENDPOINT != none`) xato bilan (`exit 1`) tugaydigan qilindi (rejalashtirilgan/`none` skip saqlandi).
+- docs/KOCHISH.md: aniq Worker secret tiklash, owner kontent tasdig'i va natijalarni tekshirish yo'riqnomasi.
+- Production secret o'qilmadi/o'zgartirilmadi; portfolio queue chaqirilmadi. Live unauthenticated tekshiruv Cloudflare 403/1010 bilan to'sildi.
+- Tekshiruv: verify:fast 109 fayl / 786 test PASS; typecheck PASS; 12 mocked workflow scenario PASS; secret scanner 0 sizish; git diff --check PASS. Full verify PASS (typecheck + 109 fayl / 786 test).
+- AGENTS.md so'ragan Impeccable detector yo'li repo'da mavjud emas (MODULE_NOT_FOUND).
+
 ## 2026-12-04 — Eskirgan Gemini modellari almashtirildi
 - Rasmiy hujjat (ai.google.dev/gemini-api/docs/deprecations, 2026-12-04): `gemini-2.0-flash` yopilgan; `gemini-2.5-flash` eskirgan (hujjatda avtomatik yo'naltirish yozilgan, bizda esa 404 qaytgan); `gemini-2.5-flash-lite` yopilmagan, lekin faqat 2.5 ni avval ishlatgan akkauntlarga ochiq; `gemini-3.5-flash` ham ro'yxatdan chiqarilgan.
 - src/lib/integrations/gemini-api.ts: blog avtomatidagi zaxira mantig'i umumiy funksiyaga ko'chirildi (404/429/5xx — keyingi model, boshqa xato — to'xtaydi). Blog, content-agent, vimeo-webhook, telegram-testimonials, integrations/gemini.ts va scripts/ai-portfolio-sync shuni ishlatadi. `GEMINI_MODEL` (blogda `BLOG_GEMINI_MODEL`) birinchi sinaladi. API kalit URL'dan sarlavhaga ko'chdi va `redirect: 'error'` qo'shildi (`portfolio-bot` da `maxRedirects: 0`).
