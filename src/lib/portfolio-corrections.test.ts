@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { correctPortfolioProject } from './portfolio-corrections';
+import { correctPortfolioProject, resolveCanonicalPortfolioSlug } from './portfolio-corrections';
 import { getPortfolioFallback, type PortfolioProject } from './portfolio-fallbacks';
 import { presentPortfolioProject } from './portfolio-presentation';
 import { sanitizePublicText } from './sanitize-portfolio-content';
@@ -26,9 +26,30 @@ describe('portfolio corrections', () => {
     expect(correctPortfolioProject(edited)).toBe(edited);
   });
 
+  it('fixes stale title or body even if description was edited in the CMS', () => {
+    const partial = {
+      ...base,
+      slug: 'revo',
+      description: 'CMS ichida tuzatilgan matn',
+      title: '1. Biznesingiz uchun 10 kun ichida nom',
+      body: [{ heading: 'Eski', paragraph: 'Biznesingiz uchun 10 kun ichida' }],
+    };
+    const fixed = correctPortfolioProject(partial);
+    expect(fixed.description).toBe('CMS ichida tuzatilgan matn');
+    expect(fixed.title).toBe('Revo');
+    expect(JSON.stringify(fixed.body)).not.toContain('10 kun ichida');
+  });
+
+  it('resolves canonical slugs for duplicate portfolio entries', () => {
+    expect(resolveCanonicalPortfolioSlug('yasira-gozallik-va-tozalik')).toBe('yasira');
+    expect(resolveCanonicalPortfolioSlug('rashmilk')).toBe('rashmilk');
+  });
+
   it('cuts the channel call-to-action and contacts off the end of a case', () => {
     expect(sanitizePublicText("Uslub tayyor. Siz ham katta ishlar qilasiz ammo brendiz yo'qmi? 📲 Yozing: @someone 📞 Gaplashamiz: +998000000000")).toBe('Uslub tayyor.');
     expect(sanitizePublicText("Uslub tayyor. Sizga ham biznesingizga mos, ma’noli va professional brend kerak bo‘lsa — bizga murojaat qiling. Yozing: @someone Telegram kanal: @x")).toBe('Uslub tayyor.');
+    expect(sanitizePublicText("Uslub tayyor. Siz ham brend qurasizmi? 📞 +998 90 123 45 67")).toBe('Uslub tayyor.');
+    expect(sanitizePublicText("Uslub tayyor. Gaplashamiz: +998 90 123 45 67\nTelegram kanal: @x")).toBe('Uslub tayyor.');
     expect(sanitizePublicText('Yozing, birga topamiz.')).toBe('Yozing, birga topamiz.');
   });
 });

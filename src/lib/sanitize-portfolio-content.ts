@@ -14,8 +14,10 @@ const CRM_PATTERNS = [
   /👤?\s*(?:Lid|Lead|Sdelka):\s*(?:\[[^\]]*\]\([^)]*\)|#?\d+)/gi,
   // AI Qo'ng'iroq Tahlili va bot xabarlari
   /🎙?\s*AI\s+Qo['’`]?ng['’`]?iroq\s+Tahlili[^\n]*/gi,
-  // Telefon raqamlar va kontaktlar (ichki xabarlardagi)
-  /📞\s*Telefon:\s*[\d\s+()-]+/gi,
+  // Kanal postining oxiridagi reklama chaqirig'i va kontaktlar (telefon patternidan oldin tekshiriladi)
+  /(?:Siz(?:ga)? ham [^?@\n]{0,120}(?:\?|—)[^@\n]{0,80}(?:📲|📞|Yoz(?:ing|in)|Murojaat|Bog['’`]?lanish|Gaplashamiz|Telegram|Tel|@|\+?998)|(?:📲\s*|📞\s*)?(?:Yoz(?:ing|in)\s*:?\s*(?:@|\+?\d)|(?:Gaplashamiz|Murojaat(?:\s+uchun)?|Bog['’`]?lanish|Telegram(?:\s+kanal)?)\s*:\s*(?:@|\+?\d))|📲\s*(?:Yoz(?:ing|in)|Murojaat|Bog['’`]?lanish))[\s\S]*$/i,
+  // Telefon raqamlar va kontaktlar (ichki xabarlar yoki qator ichidagi reklama satrlari)
+  /📞\s*(?:Telefon|Gaplashamiz|Murojaat|Bog['’`]?lanish|Aloqa|Tel)?\s*:?\s*\+?\d[\d\s()-]{6,}/gi,
   // Menejer / bot nishonlari
   /🧑‍💼\s*Menejer:\s*@?[\w.-]+/gi,
   // Davomiyligi, kayfiyat, sifat bahosi
@@ -26,8 +28,6 @@ const CRM_PATTERNS = [
   /📊\s*Natija:\s*[\w_]+/gi,
   /🎯\s*Keyingi\s+qadam:[^\n]*/gi,
   /💡\s*Konversiya\s+Tavsiyalari:[^\n]*/gi,
-  // Kanal postining oxiridagi reklama chaqirig'i va kontaktlar (matn oxirigacha)
-  /(?:Siz(?:ga)? ham [^?@]{0,120}(?:\?|—)[^@]{0,60})?(?:📲\s*)?Yoz(?:ing|in):\s*@[\s\S]*$/i,
   // Bo'sh qolgan gorizontal chiziqlar
   /━{4,}/g,
 ];

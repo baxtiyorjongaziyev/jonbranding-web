@@ -14,6 +14,17 @@ export const DUPLICATE_PORTFOLIO_IDS = [
   'v2QPAS0EbzGFgyFjtc1BJR', // savod-rebrending-keys
 ];
 
+const CANONICAL_PORTFOLIO_SLUGS: Readonly<Record<string, string>> = {
+  'yasira-gozallik-va-tozalik': 'yasira',
+  'sarmilk-brend-identikasini-yaratish': 'sarmilk',
+  'feel-it-sat-uchun-logo': 'feel-it',
+  'savod-rebrending-keys': 'savod',
+};
+
+export function resolveCanonicalPortfolioSlug(slug: string): string {
+  return CANONICAL_PORTFOLIO_SLUGS[slug] ?? slug;
+}
+
 type Correction = {
   /** CMS tavsifida shu parcha turgandagina almashtiriladi: CMS tuzatilsa, CMS matni ustun. */
   marker: string;
@@ -101,5 +112,35 @@ const CORRECTIONS: Readonly<Record<string, Correction>> = {
 
 export function correctPortfolioProject<T extends PortfolioProject>(project: T): T {
   const correction = CORRECTIONS[project.slug];
-  return correction && project.description?.includes(correction.marker) ? { ...project, ...correction.text } : project;
+  if (!correction) return project;
+
+  const hasMarker = (value?: unknown): boolean =>
+    typeof value === 'string' && value.includes(correction.marker);
+
+  const descStale = hasMarker(project.description);
+  const titleStale = hasMarker(project.title) || hasMarker(project.metaTitle);
+  const metaDescStale = hasMarker(project.metaDescription);
+  const bodyStale = Array.isArray(project.body)
+    && JSON.stringify(project.body).includes(correction.marker);
+
+  if (!descStale && !titleStale && !metaDescStale && !bodyStale) {
+    return project;
+  }
+
+  if (descStale) {
+    return { ...project, ...correction.text };
+  }
+
+  const patched: T = { ...project };
+  if (titleStale) {
+    patched.title = correction.text.title;
+    patched.metaTitle = correction.text.metaTitle;
+  }
+  if (metaDescStale) {
+    patched.metaDescription = correction.text.metaDescription;
+  }
+  if (bodyStale) {
+    patched.body = correction.text.body;
+  }
+  return patched;
 }
