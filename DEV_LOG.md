@@ -58,3 +58,6 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
 - `footer.legal_entity` (uz/ru/en/zh) va `footer.tsx`: "JON BRANDING" MCHJ nomi va Toshkent ofisi manzili. Egasi tasdiqlagan, Meta biznes tasdiqlashi uchun (PR #431).
 - Ofis kovorking shartnomasi 31.12.2026 gacha: uzaytirilmasa, manzilni yangilash kerak.
 - PR #430: maxfiylik sahifasiga Instagram ma'lumotlari va o'chirish tartibi (`/privacy#data-deletion`) qo'shildi.
+
+## 2026-12-05 - Claude: dompurify zaifligi yopildi (PR #433)
+- `dompurify` 3.4.17 -> 3.5.1 (GHSA-hrxw-jjj6-2g2j, high). `main` dagi Security Audit ham shu sabab qizil edi. `check-audit.mjs`: 0 ta zaiflik.
