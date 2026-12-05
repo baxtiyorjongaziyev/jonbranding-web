@@ -59,7 +59,7 @@ describe('pickSource', () => {
 describe('first post sample', () => {
   it('owner-facing sample passes the gate', async () => {
     const { FIRST_POST } = await import('./first-post-sample');
-    const src: PostSource = { kind: 'case', id: 'case-muborak', case: { slug: 'muborak', title: 'Muborak', client: 'MELAMUS' } };
+    const src: PostSource = { kind: 'facts', id: 'facts-0' };
     expect(checkPost({ text: FIRST_POST }, src, NOW)).toEqual([]);
   });
 });
