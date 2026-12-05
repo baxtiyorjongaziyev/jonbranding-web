@@ -21,7 +21,7 @@ export type WebsiteGuardEnv = {
 
 const browserPosts = new Set(['/api/submit-form', '/api/diagnostics', '/api/navigator-lead', '/api/affiliate/register', '/api/affiliate/validate-code', '/api/report-error', '/api/oisha', '/api/admin/login', '/api/admin/logout', '/api/security/verify']);
 const leadPosts = new Set(['/api/submit-form', '/api/diagnostics', '/api/navigator-lead', '/api/affiliate/register']);
-const cronRoutes = new Set(['/api/content-agent', '/api/blog-agent', '/api/portfolio-sync', '/api/reviews-sync', '/api/cron/lead-retry']);
+const cronRoutes = new Set(['/api/content-agent', '/api/blog-agent', '/api/linkedin-agent', '/api/portfolio-sync', '/api/reviews-sync', '/api/cron/lead-retry']);
 const serviceRoutes = new Set(['/api/amocrm-health', '/api/amocrm-refresh', '/api/amocrm-process-calls']);
 const knownRoutes = new Set([...browserPosts, ...cronRoutes, ...serviceRoutes, '/api/revalidate', '/api/comparisons', '/api/testimonials', '/api/amocrm-webhook', '/api/vimeo-webhook', '/api/portfolio-telegram', '/api/admin/retry-amocrm-leads', '/api/auth/instagram', '/api/auth/instagram/callback']);
 const publicHosts = new Set(['jonbranding.uz', 'www.jonbranding.uz', 'patent.jonbranding.uz']);

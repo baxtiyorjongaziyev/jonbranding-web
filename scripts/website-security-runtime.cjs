@@ -84,15 +84,18 @@ ${originalName}.fetch = async function(request, env, ctx) {
   }
   return secured;
 };
-// Cloudflare cron (wrangler triggers.crons) — blog avtomatini o'z worker'i orqali chaqiradi.
+// Cloudflare cron (wrangler triggers.crons) — blog va LinkedIn avtomatlarini o'z worker'i orqali chaqiradi.
 ${originalName}.scheduled = async function(controller, env, ctx) {
-  if (!env.CRON_SECRET || String(env.BLOG_AUTOPILOT || '').toLowerCase() === 'off') return;
-  const request = new Request('https://www.jonbranding.uz/api/blog-agent', {headers: {authorization: 'Bearer ' + env.CRON_SECRET, 'cf-connecting-ip': '127.0.0.1'}});
-  ctx.waitUntil(${originalName}.fetch(request, env, ctx).then(async response => {
-    console.log('[cron] blog-agent', response.status, (await response.text()).slice(0, 500));
-  }).catch(error => console.error('[cron] blog-agent failed', String(error))));
-};
-`;
+  if (!env.CRON_SECRET) return;
+  const jobs = [['blog-agent', env.BLOG_AUTOPILOT], ['linkedin-agent', env.LINKEDIN_AUTOPILOT]];
+  for (const [job, flag] of jobs) {
+    if (String(flag || '').toLowerCase() === 'off') continue;
+    const request = new Request('https://www.jonbranding.uz/api/' + job, {headers: {authorization: 'Bearer ' + env.CRON_SECRET, 'cf-connecting-ip': '127.0.0.1'}});
+    ctx.waitUntil(${originalName}.fetch(request, env, ctx).then(async response => {
+      console.log('[cron] ' + job, response.status, (await response.text()).slice(0, 500));
+    }).catch(error => console.error('[cron] ' + job + ' failed', String(error))));
+  }
+};`;
 }
 
 function patchSnapshot(source, legacyOrigin) {
