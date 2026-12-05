@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { buildRssFeedXml, escapeXml, type BlogFeedItem } from './blog-feed';
 import { getSortedPostsData } from './blog-posts';
 import bundledMarkdownIndex from './blog-markdown-index.json';
+import bundledMarkdownContent from './blog-markdown-content.json';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 describe('blog-feed RSS builder', () => {
   it('escapes XML special characters safely', () => {
@@ -79,6 +82,16 @@ describe('blog-feed RSS builder', () => {
   it('keeps bundled blog-markdown-index.json synchronized with src/posts markdown files', () => {
     for (const lang of ['uz', 'ru', 'en', 'zh'] as const) {
       expect(bundledMarkdownIndex[lang]).toEqual(getSortedPostsData(lang));
+    }
+  });
+
+  it('keeps bundled blog-markdown-content.json synchronized with src/posts (run: node scripts/build-blog-content.mjs)', () => {
+    for (const lang of ['uz', 'ru', 'en', 'zh'] as const) {
+      const dir = join(process.cwd(), 'src/posts', lang);
+      const expected = Object.fromEntries(
+        readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) => [f.slice(0, -3), readFileSync(join(dir, f), 'utf8')]),
+      );
+      expect((bundledMarkdownContent as Record<string, Record<string, string>>)[lang]).toEqual(expected);
     }
   });
 });
