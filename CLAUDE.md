@@ -82,6 +82,11 @@ Yil (2018-yil 27-noyabrdan), tajriba, mijoz (600+) va loyiha (1200+) soni — fa
 Har kuni 09:00 (Toshkent) Cloudflare cron bitta o'zbekcha maqola yozib e'lon qiladi; sifat qo'riqchisidan
 o'tmasa qoralama + Telegram. **Batafsil va to'xtatish: `docs/BLOG-AVTOMAT.md`.** Kod: `src/lib/blog-autopilot/`.
 
+## LinkedIn avtomati
+
+Har kuni bitta post kompaniya sahifasiga, o'zbek + rus tilida (keys yoki maslahat); Telegram'ga faqat o'zbekcha. `LINKEDIN_AUTOPILOT=on` bo'lmaguncha faqat Telegram'ga ko'rik.
+**Batafsil: `docs/LINKEDIN-AVTOMAT.md`.** Kod: `src/lib/linkedin-autopilot/`.
+
 ## Keys nomlari
 
 Format: `{Brend} — {ish turi}` (masalan `Rash Milk — qadoq dizayni`), kod `src/lib/case-naming.ts`.

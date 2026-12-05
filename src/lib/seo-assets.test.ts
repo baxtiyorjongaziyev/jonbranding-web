@@ -51,12 +51,13 @@ describe('SEO operational assets', () => {
 
     await worker.scheduled!({}, { CRON_SECRET: 's', JB_API_LIMIT: limiter, JB_PAGE_LIMIT: limiter }, ctx);
     await Promise.all(waits);
-    expect(fetch).toHaveBeenCalledTimes(1);
-    const request = fetch.mock.calls[0][0];
-    expect(request.url).toBe('https://www.jonbranding.uz/api/blog-agent');
-    expect(request.headers.get('authorization')).toBe('Bearer s');
+    expect(fetch.mock.calls.map((c) => c[0].url)).toEqual([
+      'https://www.jonbranding.uz/api/blog-agent',
+      'https://www.jonbranding.uz/api/linkedin-agent',
+    ]);
+    expect(fetch.mock.calls[0][0].headers.get('authorization')).toBe('Bearer s');
 
-    await worker.scheduled!({}, { CRON_SECRET: 's', BLOG_AUTOPILOT: 'off' }, ctx);
-    expect(fetch).toHaveBeenCalledTimes(1);
+    await worker.scheduled!({}, { CRON_SECRET: 's', BLOG_AUTOPILOT: 'off', LINKEDIN_AUTOPILOT: 'off' }, ctx);
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 });
