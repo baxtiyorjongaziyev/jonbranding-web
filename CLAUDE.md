@@ -84,7 +84,7 @@ o'tmasa qoralama + Telegram. **Batafsil va to'xtatish: `docs/BLOG-AVTOMAT.md`.**
 
 ## LinkedIn avtomati
 
-Har kuni bitta rus tilidagi post kompaniya sahifasiga (keys yoki maslahat). `LINKEDIN_AUTOPILOT=on` bo'lmaguncha faqat Telegram'ga ko'rik.
+Har kuni bitta post kompaniya sahifasiga, o'zbek + rus tilida (keys yoki maslahat); Telegram'ga faqat o'zbekcha. `LINKEDIN_AUTOPILOT=on` bo'lmaguncha faqat Telegram'ga ko'rik.
 **Batafsil: `docs/LINKEDIN-AVTOMAT.md`.** Kod: `src/lib/linkedin-autopilot/`.
 
 ## Keys nomlari

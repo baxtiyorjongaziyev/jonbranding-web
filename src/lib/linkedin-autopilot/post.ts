@@ -5,8 +5,10 @@ import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
 import { geminiGenerateContent } from '@/lib/integrations/gemini-api';
 
 export const SITE = 'https://www.jonbranding.uz';
-export const MAX_CHARS = 1300;
-export const MIN_CHARS = 300;
+/** LinkedIn chegarasi 3000; ikki til + havola + xeshteglar uchun. */
+export const MAX_CHARS = 2600;
+export const MAX_BLOCK_CHARS = 1100;
+export const MIN_CHARS = 250;
 
 /** Sanity'dagi tasdiqlangan portfolio keysi — post faqat shu faktlarga tayanadi. */
 export type CaseSource = {
@@ -24,7 +26,8 @@ export type PostSource =
   | { kind: 'case'; id: string; case: CaseSource }
   | { kind: 'facts'; id: string };
 
-export type LinkedInPost = { text: string };
+/** text — LinkedIn'ga chiqadigan to'liq matn; uz — Telegram ko'rigi uchun. */
+export type LinkedInPost = { uz: string; ru: string; text: string };
 export type PostIssue = { code: string; message: string };
 
 /**
@@ -60,6 +63,10 @@ const FACT_ANGLES = [
   'Markaziy Osiyo bozori uchun brend: ikki tilda nom va shrift',
 ];
 
+export function sourceLink(source: PostSource): string {
+  return source.kind === 'case' ? `${SITE}/portfolio/${source.case.slug}` : SITE;
+}
+
 export function buildPrompt(source: PostSource, previousIssues: PostIssue[] = [], now = new Date()): string {
   const retry = previousIssues.length
     ? `\nOLDINGI VARIANT RAD ETILDI. Tuzating:\n${previousIssues.map((i) => `- ${i.message}`).join('\n')}\n`
@@ -71,29 +78,34 @@ export function buildPrompt(source: PostSource, previousIssues: PostIssue[] = []
 - Mijoz: ${source.case.client ?? source.case.title}
 - Ish turi: ${source.case.category ?? '—'}; soha: ${source.case.industry ?? '—'}; shahar: ${source.case.city ?? '—'}
 - Tavsif: ${source.case.description ?? '—'}
-- Natija (agar bo'lsa): ${source.case.results ?? '—'}
-Havola: ${SITE}/portfolio/${source.case.slug}`
-      : `Mavzu: foydali maslahat — "${FACT_ANGLES[Number(source.id.split('-')[1]) % FACT_ANGLES.length]}". Mijoz nomi tilga olinmaydi.
-Havola: ${SITE}/ru`;
-  return `Вы — копирайтер брендингового агентства Jon.Branding (Ташкент). Напишите ОДИН пост для LinkedIn-страницы компании.
+- Natija (agar bo'lsa): ${source.case.results ?? '—'}`
+      : `Mavzu: foydali maslahat — "${FACT_ANGLES[Number(source.id.split('-')[1]) % FACT_ANGLES.length]}". Mijoz nomi tilga olinmaydi.`;
+  return `Siz Jon.Branding (Toshkent) brending agentligining kopirayterisiz. Kompaniyaning LinkedIn sahifasi uchun BITTA post yozing, ikki tilda.
 ${subject}
 
-ПРАВИЛА:
-1. Язык — русский. В конце можно одну короткую строку на узбекском (латиница).
-2. 500–1100 символов. Первая строка — цепляющая мысль без эмодзи-спама (максимум 2 эмодзи на весь пост).
-3. Не выдумывайте клиентов, цифры, проценты, отзывы, награды и результаты. Только факты выше.
-4. Об агентстве допустимы только: с ${FOUNDED_YEAR} года, ${yearsLabel(now)} лет опыта, ${clientsLabel} клиентов, ${projectsLabel} проектов.
-5. Не используйте узбекское слово "yaratamiz" и его формы.
-6. Последняя строка перед хэштегами — ссылка из поля «Havola» как есть.
-7. 3–5 хэштегов в самом конце (#брендинг #branding и т.п.).
-Верните ТОЛЬКО JSON: {"text": "текст поста"}${retry}`;
+QOIDALAR:
+1. "uz" — o'zbek tilida, LOTIN yozuvida, tabiiy ohangda (tarjimadek emas). "ru" — o'sha fikr rus tilida.
+2. Har biri 350–1000 belgi. Birinchi qator — diqqatni tortadigan fikr. Butun postda ko'pi bilan 2 emoji.
+3. Mijoz, raqam, foiz, sharh, mukofot, natijani O'YLAB TOPMANG. Faqat yuqoridagi faktlar.
+4. Agentlik haqida faqat: ${FOUNDED_YEAR}-yildan beri, ${yearsLabel(now)} yil tajriba, ${clientsLabel} mijoz, ${projectsLabel} loyiha.
+5. "yaratamiz", "yaratib beramiz", "yaratdik" so'zlarini ishlatmang — qilamiz, ishlab chiqamiz, chizamiz.
+6. Havola va xeshteglarni matn ichiga yozmang — ular alohida qo'shiladi.
+7. "hashtags": 3–5 ta xeshteg (masalan #brending #брендинг #branding).
+Javobni FAQAT JSON ko'rinishida qaytaring: {"uz": "...", "ru": "...", "hashtags": ["#..."]}${retry}`;
 }
 
-export function parsePost(reply: string): LinkedInPost {
+/** LinkedIn matni: o'zbekcha blok, rus bloki, havola, xeshteglar. */
+export function assemblePost(uz: string, ru: string, hashtags: string[], link: string): LinkedInPost {
+  const tags = hashtags.map((t) => `#${String(t).replace(/^#+/, '').replace(/\s+/g, '')}`).filter((t) => t.length > 1).slice(0, 5);
+  return { uz, ru, text: [uz, '— — —', ru, link, tags.join(' ')].filter(Boolean).join('\n\n') };
+}
+
+export function parsePost(reply: string, link: string): LinkedInPost {
   const json = reply.match(/\{[\s\S]*\}/)?.[0];
   if (!json) throw new Error('Gemini javobi JSON emas');
-  const data = JSON.parse(json) as { text?: unknown };
-  return { text: String(data.text ?? '').trim() };
+  const data = JSON.parse(json) as { uz?: unknown; ru?: unknown; hashtags?: unknown };
+  const tags = Array.isArray(data.hashtags) ? data.hashtags.map(String) : [];
+  return assemblePost(String(data.uz ?? '').trim(), String(data.ru ?? '').trim(), tags, link);
 }
 
 export async function generatePost(source: PostSource, previousIssues: PostIssue[] = []): Promise<LinkedInPost> {
@@ -102,23 +114,29 @@ export async function generatePost(source: PostSource, previousIssues: PostIssue
   const data = await geminiGenerateContent(
     {
       contents: [{ parts: [{ text: buildPrompt(source, previousIssues) }] }],
-      generationConfig: { temperature: 0.7, maxOutputTokens: 2_000, responseMimeType: 'application/json' },
+      generationConfig: { temperature: 0.7, maxOutputTokens: 3_000, responseMimeType: 'application/json' },
     },
     { apiKey, preferredModel: process.env.BLOG_GEMINI_MODEL?.trim() || undefined, timeoutMs: 60_000 },
   );
-  return parsePost(data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '');
+  return parsePost(data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '', sourceLink(source));
 }
 
 const BANNED_VERB = /yarat(?:amiz|ib\s+beramiz|ib\s+berdik|dik)/i;
 const PERCENT = /\d+(?:[.,]\d+)?\s?(?:%|процент|foiz)/i;
+const CYRILLIC = /[а-яё]/i;
 
 /** Bitta muammo bo'lsa ham post chiqmaydi: qoralama + Telegram. */
 export function checkPost(post: LinkedInPost, source: PostSource, now = new Date()): PostIssue[] {
   const issues: PostIssue[] = [];
   const text = post.text;
-  if (text.length < MIN_CHARS || text.length > MAX_CHARS) {
-    issues.push({ code: 'LENGTH', message: `Uzunlik ${text.length} belgi (${MIN_CHARS}–${MAX_CHARS} kerak)` });
+  for (const [lang, block] of [['uz', post.uz], ['ru', post.ru]] as const) {
+    if (block.length < MIN_CHARS || block.length > MAX_BLOCK_CHARS) {
+      issues.push({ code: 'LENGTH', message: `${lang} qismi ${block.length} belgi (${MIN_CHARS}–${MAX_BLOCK_CHARS} kerak)` });
+    }
   }
+  if (text.length > MAX_CHARS) issues.push({ code: 'LENGTH', message: `Post ${text.length} belgi (ko'pi bilan ${MAX_CHARS})` });
+  if (CYRILLIC.test(post.uz)) issues.push({ code: 'NOT_LATIN', message: "O'zbekcha qismda kirill harflari bor" });
+  if (!/[а-яё]{3,}/i.test(post.ru)) issues.push({ code: 'NOT_RUSSIAN', message: 'Rus qismi rus tilida emas' });
   if (BANNED_VERB.test(text)) issues.push({ code: 'BANNED_VERB', message: '"yaratamiz" va shakllari taqiqlangan' });
   for (const name of FABRICATED_CLIENTS) {
     if (text.toLowerCase().includes(name.toLowerCase())) issues.push({ code: 'FAKE_CLIENT', message: `To'qima mijoz: ${name}` });
@@ -126,15 +144,14 @@ export function checkPost(post: LinkedInPost, source: PostSource, now = new Date
   const results = source.kind === 'case' ? source.case.results ?? '' : '';
   if (PERCENT.test(text) && !PERCENT.test(results)) issues.push({ code: 'INVENTED_STAT', message: 'Foiz keys natijasida yo‘q' });
   const allowed = new Set([CLIENTS_COUNT, PROJECTS_COUNT, yearsOfExperience(now), FOUNDED_YEAR]);
-  for (const m of text.matchAll(/(\d[\d\s]{0,6})\s?\+?\s?(клиент|проект|лет|год|mijoz|loyiha|yil)/gi)) {
+  for (const m of text.matchAll(/(\d[\d\s]{0,6})\s?\+?\s?(?:dan ortiq |ta |более |свыше )?(клиент|проект|лет|год|mijoz|loyiha|yil)/gi)) {
     const value = Number(m[1].replace(/\s/g, ''));
     if (!allowed.has(value) && !results.includes(String(value))) {
       issues.push({ code: 'UNVERIFIED_NUMBER', message: `Tasdiqlanmagan raqam: "${m[0].trim()}"` });
     }
   }
-  const link = source.kind === 'case' ? `${SITE}/portfolio/${source.case.slug}` : SITE;
+  const link = sourceLink(source);
   if (!text.includes(link)) issues.push({ code: 'NO_LINK', message: `Havola yo'q: ${link}` });
   if (!/#\S+/.test(text)) issues.push({ code: 'NO_HASHTAG', message: 'Xeshteg yo‘q' });
-  if (!/[а-яё]{3,}/i.test(text)) issues.push({ code: 'NOT_RUSSIAN', message: 'Post rus tilida emas' });
   return issues;
 }

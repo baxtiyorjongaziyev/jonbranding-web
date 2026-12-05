@@ -10,10 +10,11 @@ Cloudflare cron 0 4,6,8 * * * (09:00 Toshkent, blog bilan bir tikda; 11:00/13:00
   → security-worker `scheduled()` → GET /api/linkedin-agent (Bearer CRON_SECRET)
   → bugun `linkedin-post-YYYY-MM-DD` hujjati bormi? bo'lsa — to'xtaydi
   → manba: Sanity portfolio'dagi ishlatilmagan eng yangi keys; har 4-kun — foydali maslahat (mijozsiz)
-  → Gemini → rus tilida 500–1100 belgili post (+ bitta o'zbekcha qator), keys havolasi, 3–5 xeshteg
+  → Gemini → bitta post ikki tilda: o'zbekcha (lotin) blok, rus bloki (har biri 250–1100 belgi), keys havolasi, 3–5 xeshteg
   → sifat qo'riqchisi; o'tmasa xatolar bilan 1 marta qayta yozdiradi
   → LINKEDIN_AUTOPILOT=on va o'tdi: LinkedIn'ga e'lon → Telegram'ga havola
   → on emas (standart "preview"): e'lon QILINMAYDI, matn Telegram'ga ko'rik uchun
+  → Telegram'ga faqat o'zbekcha qism boradi (egasining qarori, 2026-12-05: ruschani o'qimaydi)
   → o'tmadi: e'lon qilinmaydi, Telegram'ga sabablar bilan
   → har holatda Sanity'ga `linkedinPost` hujjati (sourceId, text, status) — takrorlanmaslik uchun
 ```
@@ -32,12 +33,13 @@ Cloudflare cron 0 4,6,8 * * * (09:00 Toshkent, blog bilan bir tikda; 11:00/13:00
 
 | Kod | Tekshiruv |
 |---|---|
-| LENGTH | 300–1300 belgi |
+| LENGTH | har bir til 250–1100 belgi, jami ≤ 2600 (LinkedIn chegarasi 3000) |
+| NOT_LATIN / NOT_RUSSIAN | o'zbekcha qismda kirill yo'q; rus qismi ruscha |
 | BANNED_VERB | "yaratamiz" va shakllari |
 | FAKE_CLIENT | `fabricated-clients.ts` ro'yxati |
 | INVENTED_STAT | foiz — faqat keysning `results` maydonida bo'lsa |
 | UNVERIFIED_NUMBER | mijoz/loyiha/yil soni `company-facts.ts` dan farq qilsa |
-| NO_LINK / NO_HASHTAG / NOT_RUSSIAN | keys havolasi, xeshteg, rus tili |
+| NO_LINK / NO_HASHTAG | keys havolasi, xeshteg |
 
 Mijoz nomi faqat Sanity portfolio keysidan keladi — prompt boshqa faktni taqiqlaydi.
 

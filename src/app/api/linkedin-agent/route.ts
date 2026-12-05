@@ -80,9 +80,10 @@ export async function GET(req: NextRequest) {
     let urn = '';
     if (live) urn = await publishOrganizationPost(post.text);
     const status = live ? 'published' : passed ? 'preview' : 'rejected';
-    await writer.create({ _id: id, _type: 'linkedinPost', sourceId: source.id, text: post.text, status, urn, issues: issues.map((i) => i.message) });
+    await writer.create({ _id: id, _type: 'linkedinPost', sourceId: source.id, text: post.text, uz: post.uz, status, urn, issues: issues.map((i) => i.message) });
 
-    const body = escapeTelegramHtml(post.text);
+    // Egasi ruschani o'qimaydi: Telegram'ga faqat o'zbekcha qism (LinkedIn'ga ikki tilda chiqadi).
+    const body = `${escapeTelegramHtml(post.uz)}\n\n<i>LinkedIn'ga o'zbek va rus tilida chiqadi.</i>`;
     if (live) {
       await notifyOwner(`<b>LinkedIn'da yangi post</b>\nhttps://www.linkedin.com/feed/update/${escapeTelegramHtml(urn)}\n\n${body}`);
     } else if (passed) {
