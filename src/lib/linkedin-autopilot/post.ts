@@ -34,6 +34,8 @@ export type PostIssue = { code: string; message: string };
 export function pickSource(cases: CaseSource[], usedIds: string[], now = new Date()): PostSource {
   const day = Math.floor(now.getTime() / 86_400_000);
   if (day % 4 === 0 || !cases.length) return { kind: 'facts', id: `facts-${day % 7}` };
+  cases = cases.filter(isUsableCase);
+  if (!cases.length) return { kind: 'facts', id: `facts-${day % 7}` };
   const used = new Set(usedIds);
   const fresh = cases.find((c) => !used.has(`case-${c.slug}`));
   if (fresh) return { kind: 'case', id: `case-${fresh.slug}`, case: fresh };
@@ -41,6 +43,11 @@ export function pickSource(cases: CaseSource[], usedIds: string[], now = new Dat
   const order = new Map(usedIds.map((id, i) => [id, i]));
   const oldest = [...cases].sort((a, b) => (order.get(`case-${b.slug}`) ?? 0) - (order.get(`case-${a.slug}`) ?? 0))[0];
   return { kind: 'case', id: `case-${oldest.slug}`, case: oldest };
+}
+
+/** Telegram bot xabari kabi buzuq sarlavhali keyslar postga manba bo'lmaydi. */
+export function isUsableCase(c: CaseSource): boolean {
+  return /^[\p{L}\d]/u.test(c.title ?? '') && !/joylandi|portfolio keysi/i.test(`${c.title} ${c.description ?? ''}`);
 }
 
 const FACT_ANGLES = [

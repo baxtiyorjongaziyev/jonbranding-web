@@ -45,10 +45,22 @@ describe('pickSource', () => {
   it('recycles the least recently used case when all are used', () => {
     expect(pickSource(cases, ['case-b', 'case-rash-milk'], caseDay)).toMatchObject({ id: 'case-rash-milk' });
   });
+  it('skips broken bot-message cases', () => {
+    const broken = { slug: 'x', title: '🚀 *Yangi Portfolio keysi saytga muvaffaqiyatli joylandi!*' };
+    expect(pickSource([broken, CASE], [], caseDay)).toMatchObject({ id: 'case-rash-milk' });
+  });
   it('uses a facts post every 4th day or without cases', () => {
     const factsDay = new Date(Math.floor(caseDay.getTime() / 86_400_000 / 4 + 1) * 4 * 86_400_000);
     expect(pickSource(cases, [], factsDay).kind).toBe('facts');
     expect(pickSource([], [], caseDay).kind).toBe('facts');
+  });
+});
+
+describe('first post sample', () => {
+  it('owner-facing sample passes the gate', async () => {
+    const { FIRST_POST } = await import('./first-post-sample');
+    const src: PostSource = { kind: 'case', id: 'case-muborak', case: { slug: 'muborak', title: 'Muborak', client: 'MELAMUS' } };
+    expect(checkPost({ text: FIRST_POST }, src, NOW)).toEqual([]);
   });
 });
 
