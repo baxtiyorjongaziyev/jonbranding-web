@@ -4,6 +4,7 @@ import { load as loadYaml } from 'js-yaml';
 import { Marked } from 'marked';
 import type { BlogPost } from '@/lib/types';
 import bundledMarkdownIndex from './blog-markdown-index.json';
+import bundledMarkdownContent from './blog-markdown-content.json';
 
 const postsDirectory = path.join(process.cwd(), 'src/posts');
 const postsRoot = path.resolve(postsDirectory);
@@ -145,21 +146,27 @@ export async function getPostData(
     return null;
   }
 
-  let files: string[];
+  let fileContents: string | undefined;
+  let files: string[] | null = null;
   try {
     files = fs.readdirSync(langDirectory);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException)?.code === 'ENOENT') return null;
-    throw error;
+  } catch {
+    // Cloudflare Workers'da fayl tizimi yo'q (ENOENT yoki "not implemented") —
+    // build vaqtida yig'ilgan matndan o'qiymiz: scripts/build-blog-content.mjs.
   }
 
-  const matchedFile = files.find((file) => file === `${slug}.md`);
-  if (!matchedFile) return null;
+  if (files) {
+    const matchedFile = files.find((file) => file === `${slug}.md`);
+    if (!matchedFile) return null;
+    const fullPath = path.resolve(langDirectory, matchedFile);
+    if (!fullPath.startsWith(`${langDirectory}${path.sep}`)) return null;
+    fileContents = fs.readFileSync(fullPath, 'utf8');
+  } else {
+    const bundled = (bundledMarkdownContent as Record<string, Record<string, string>>)[lang];
+    fileContents = bundled && Object.prototype.hasOwnProperty.call(bundled, slug) ? bundled[slug] : undefined;
+    if (fileContents === undefined) return null;
+  }
 
-  const fullPath = path.resolve(langDirectory, matchedFile);
-  if (!fullPath.startsWith(`${langDirectory}${path.sep}`)) return null;
-
-  const fileContents = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = parseMarkdownFile(fileContents);
   const htmlContent = await markdown.parse(content);
 
