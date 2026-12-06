@@ -1,5 +1,5 @@
 import fs from 'fs';
-import { callGemini } from './gemini.js';
+import { callLLM } from './llm.js';
 const FULL_PROMPT = (text) => `
 Quyidagi postdan loyiha ma'lumotlarini ajratib, FAQAT JSON formatda qaytar (boshqa hech narsa yozma):
 
@@ -36,7 +36,7 @@ QATTIQ QOIDALAR:
  * Postdan AI orqali to'liq portfolio ma'lumotlarini ajratib olish
  */
 export async function parseWithAI(messageText) {
-    const reply = await callGemini({
+    const reply = await callLLM({
         contents: [{ parts: [{ text: FULL_PROMPT(messageText) }] }],
         generationConfig: {
             temperature: 0.1,
@@ -138,7 +138,7 @@ QOIDALAR:
  * (Google Drive'da papka qidirishdan OLDIN chaqiriladi, arzon va tez chaqiruv).
  */
 export async function extractSearchTerms(postText) {
-    const reply = await callGemini({
+    const reply = await callLLM({
         contents: [{ parts: [{ text: SEARCH_TERMS_PROMPT(postText) }] }],
         generationConfig: {
             temperature: 0.1,
@@ -212,7 +212,7 @@ export async function parseFullCase(postText, folderName, imageFiles) {
         parts.push({ inlineData: { mimeType: img.mime, data: base64 } });
     }
     parts.push({ text: FULL_CASE_PROMPT(postText, folderName, limitedImages.length) });
-    const reply = await callGemini({
+    const reply = await callLLM({
         contents: [{ parts }],
         generationConfig: {
             temperature: 0.2,

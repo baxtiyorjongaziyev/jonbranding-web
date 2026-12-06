@@ -1,4 +1,4 @@
-import { callGemini } from './gemini.js';
+import { callLLM, llmProvider } from './llm.js';
 
 /**
  * LinkedIn (inglizcha) va blog (o'zbekcha) qoralamalari.
@@ -44,15 +44,15 @@ ${post}
 
 export async function linkedInDraft(postText: string, caseUrl: string): Promise<string> {
   const clean = stripContacts(postText);
-  if (process.env.GEMINI_API_KEY) {
+  if (llmProvider()) {
     try {
-      const out = await callGemini(
+      const out = await callLLM(
         { contents: [{ parts: [{ text: LINKEDIN_PROMPT(clean, caseUrl) }] }] },
         { timeout: 60_000, rounds: 1 },
       );
       if (out.trim()) return out.trim();
     } catch (err) {
-      console.warn('[drafts] Gemini LinkedIn draft failed, using template:', (err as Error).message);
+      console.warn('[drafts] LLM LinkedIn draft failed, using template:', (err as Error).message);
     }
   }
   // Kalitsiz zaxira: tarjima qilinmagan, egasi tahrirlashi uchun xom shablon.

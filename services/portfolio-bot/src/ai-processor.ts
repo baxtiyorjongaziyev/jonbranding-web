@@ -1,6 +1,6 @@
 import fs from 'fs';
 import type { AIEnrichedData, ParsedProject, SearchTerms } from './types.js';
-import { callGemini } from './gemini.js';
+import { callLLM } from './llm.js';
 
 /**
  * AI Processor — Telegram/Instagram postlaridan to'liq portfolio case study yaratadi
@@ -46,7 +46,7 @@ QATTIQ QOIDALAR:
  * Postdan AI orqali to'liq portfolio ma'lumotlarini ajratib olish
  */
 export async function parseWithAI(messageText: string): Promise<AIEnrichedData> {
-  const reply = await callGemini(
+  const reply = await callLLM(
     {
       contents: [{ parts: [{ text: FULL_PROMPT(messageText) }] }],
       generationConfig: {
@@ -163,7 +163,7 @@ QOIDALAR:
  * (Google Drive'da papka qidirishdan OLDIN chaqiriladi, arzon va tez chaqiruv).
  */
 export async function extractSearchTerms(postText: string): Promise<SearchTerms> {
-  const reply = await callGemini(
+  const reply = await callLLM(
     {
       contents: [{ parts: [{ text: SEARCH_TERMS_PROMPT(postText) }] }],
       generationConfig: {
@@ -250,7 +250,7 @@ export async function parseFullCase(
 
   parts.push({ text: FULL_CASE_PROMPT(postText, folderName, limitedImages.length) });
 
-  const reply = await callGemini(
+  const reply = await callLLM(
     {
       contents: [{ parts }],
       generationConfig: {

@@ -117,7 +117,8 @@ GitHub → Settings → Secrets and variables → Actions ga egasi qo'yadigan se
 | `TG_API_ID`, `TG_API_HASH` | my.telegram.org |
 | `TG_SESSION` | `npm run auth` natijasi (yoki Oisha `USERBOT_SESSION_STRING`, kanal o'qiy olsa) |
 | `TG_NOTIFY_CHAT_ID` | qoralamalar yuboriladigan chat |
-| `GEMINI_API_KEY` | LinkedIn tarjima/SEO; bo'lmasa xom shablon |
+| `CLAUDE_CODE_OAUTH_TOKEN` | **Asosiy LLM.** Kompyuteringizda `claude setup-token` buyrug'i (Claude obunasi bilan) chiqargan token. Bo'lsa — keys tahlili, cover tanlash, SEO va LinkedIn draft Claude orqali |
+| `GEMINI_API_KEY` | Zaxira LLM — faqat `CLAUDE_CODE_OAUTH_TOKEN` yo'q bo'lsa ishlatiladi |
 | `SANITY_TOKEN` | Editor huquqli token |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | **Oisha'dagi bilan bir xil**: service-account JSON'ning o'zi (fayl yo'li emas). Oisha ham shu nomli env'dan faylni tiklaydi (`src/entrypoint/daemon_tasks.py`). Portfolio papkasi shu service account emailiga "Viewer" qilib ulashilgan bo'lishi shart |
 | `DRIVE_PARENT_FOLDER_ID` | `JonBranding/Portfolio` papkasining Drive ID'si (URL'dagi `folders/<ID>`) |
