@@ -18,7 +18,7 @@ describe('Oisha CAPI server adapter (synthetic only)', () => {
     const [url, request] = fetcher.mock.calls[0];
     expect(String(url)).toBe(env.OISHA_CAPI_URL);
     expect(request.headers.Authorization).toBe('Bearer synthetic-secret');
-    expect(request.redirect).toBe('error');
+    expect(request.redirect).toBe('manual');
     expect(JSON.parse(request.body)).toMatchObject({
       event_id: synthetic.eventId, event_source_url: 'https://jonbranding.uz/contact', consent: true,
     });
