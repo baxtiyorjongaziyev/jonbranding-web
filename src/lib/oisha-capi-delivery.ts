@@ -21,7 +21,7 @@ export async function deliverOishaCapi(
     const pageUrl = cleanMetaSourceUrl(data.pageLocation) || 'https://www.jonbranding.uz';
     const response = await fetcher(target, {
       method: 'POST',
-      redirect: 'error',
+      redirect: 'manual', // Workers 'error'ni qo'llamaydi (fetch_redirect_error flag); 3xx ok emas — xato bo'ladi
       signal: AbortSignal.timeout(5000),
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${secret}` },
       body: JSON.stringify({

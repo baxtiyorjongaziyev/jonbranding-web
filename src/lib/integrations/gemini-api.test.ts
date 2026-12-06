@@ -47,7 +47,7 @@ describe('geminiGenerateContent', () => {
     expect(modelsCalled(fetchMock)).toEqual([GEMINI_MODELS[1], GEMINI_MODELS[0]]);
     expect(fetchMock.mock.calls[0][0]).not.toContain('test-key');
     expect(fetchMock.mock.calls[0][1].headers['x-goog-api-key']).toBe('test-key');
-    expect(fetchMock.mock.calls[0][1].redirect).toBe('error');
+    expect(fetchMock.mock.calls[0][1].redirect).toBe('manual');
   });
 
   it('gemini.ts funksiyalari zaxira orqali ishlaydi', async () => {
