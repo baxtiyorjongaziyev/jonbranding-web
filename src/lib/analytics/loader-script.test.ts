@@ -51,6 +51,20 @@ describe('analytics loader script', () => {
     );
   });
 
+  it('passes the page CSP nonce to GTM so it can stamp the tags it injects', () => {
+    const current = document.createElement('script');
+    current.nonce = 'test-nonce';
+    Object.defineProperty(document, 'currentScript', { value: current, configurable: true });
+    try {
+      document.cookie = 'cookie_consent_accepted=true; path=/';
+      run();
+    } finally {
+      delete (document as unknown as Record<string, unknown>).currentScript;
+    }
+    const gtm = document.head.querySelector<HTMLScriptElement>('script[src*="gtm.js"]');
+    expect(gtm?.nonce).toBe('test-nonce');
+  });
+
   it('loads each vendor once even if consent fires again', () => {
     run();
     window.dispatchEvent(new CustomEvent('cookie-consent-accepted'));

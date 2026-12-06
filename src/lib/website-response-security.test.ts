@@ -1,6 +1,6 @@
 import { webcrypto, createHmac } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { secureWebsiteResponse } from './website-response-security';
+import { secureWebsiteResponse, strictScriptSrc } from './website-response-security';
 import { verifiedWebsiteRole } from './website-admin-session';
 import { guardWebsiteRequest, type WebsiteGuardEnv } from './website-edge-guard';
 
@@ -67,5 +67,61 @@ describe('outer response security', () => {
     expect(response.headers.get('cache-control')).toBe('private, no-store');
     expect(response.headers.get('x-content-type-options')).toBe('nosniff');
     expect(response.headers.get('content-security-policy')).toBe("default-src 'none'; frame-ancestors 'none'");
+  });
+});
+
+describe('script nonce (Report-Only phase)', () => {
+  const policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'";
+  const html = (init: ResponseInit = {}) => new Response('<script>1</script>', { ...init, headers: { 'content-type': 'text/html; charset=utf-8', 'content-length': '18', 'content-security-policy': policy, ...init.headers } });
+  /** Minimal stand-in for the Workers HTMLRewriter: records selectors, stamps <script> tags. */
+  function stubRewriter() {
+    const selectors: string[] = [];
+    class FakeRewriter {
+      private stamp: (element: { setAttribute(name: string, value: string): void }) => void = () => {};
+      on(selector: string, handlers: { element: FakeRewriter['stamp'] }) { selectors.push(selector); this.stamp = handlers.element; return this; }
+      transform(response: Response) {
+        let nonce = '';
+        this.stamp({ setAttribute: (_name, value) => { nonce = value; } });
+        const body = new ReadableStream({ async start(controller) { controller.enqueue(new TextEncoder().encode((await response.text()).replace(/<script/g, `<script nonce="${nonce}"`))); controller.close(); } });
+        return new Response(body, response);
+      }
+    }
+    vi.stubGlobal('HTMLRewriter', FakeRewriter);
+    return selectors;
+  }
+
+  it('drops unsafe-inline and adds nonce + strict-dynamic, keeping host fallbacks', () => {
+    expect(strictScriptSrc(policy, 'abc')).toBe("script-src 'nonce-abc' 'strict-dynamic' 'self' https://challenges.cloudflare.com");
+    expect(strictScriptSrc("default-src 'self'", 'abc')).toBeNull();
+  });
+  it('leaves responses untouched where HTMLRewriter does not exist (Node, Vercel)', async () => {
+    const response = secureWebsiteResponse(new Request(site), html());
+    expect(response.headers.has('content-security-policy-report-only')).toBe(false);
+    expect(await response.text()).toBe('<script>1</script>');
+  });
+  it('stamps a fresh nonce on scripts and reports the strict policy without changing the enforced one', async () => {
+    const selectors = stubRewriter();
+    const first = secureWebsiteResponse(new Request(site), html());
+    const second = secureWebsiteResponse(new Request(site), html());
+    const reportOnly = first.headers.get('content-security-policy-report-only') || '';
+    const nonce = /'nonce-([A-Za-z0-9+/=]{22,})'/.exec(reportOnly)?.[1];
+    expect(nonce).toBeTruthy();
+    expect(reportOnly).toContain("'strict-dynamic'");
+    expect(reportOnly).not.toContain("'unsafe-inline'");
+    expect(await first.text()).toBe(`<script nonce="${nonce}">1</script>`);
+    expect(first.headers.get('content-security-policy')).toContain("script-src 'self' 'unsafe-inline'");
+    expect(first.headers.has('content-length')).toBe(false);
+    expect(second.headers.get('content-security-policy-report-only')).not.toBe(reportOnly);
+    expect(selectors).toEqual(expect.arrayContaining(['script', 'link[rel="preload"][as="script"]', 'link[rel="modulepreload"]']));
+  });
+  it('skips non-HTML, HEAD and 304 responses so a cached body never meets a new nonce', () => {
+    stubRewriter();
+    const skipped = [
+      secureWebsiteResponse(new Request(site), new Response('{}', { headers: { 'content-type': 'application/json', 'content-security-policy': policy } })),
+      secureWebsiteResponse(new Request(site, { method: 'HEAD' }), html()),
+      secureWebsiteResponse(new Request(site), new Response(null, { status: 304, headers: { 'content-type': 'text/html', 'content-security-policy': policy } })),
+      secureWebsiteResponse(new Request(site), new Response('<script>1</script>', { headers: { 'content-type': 'text/html' } })),
+    ];
+    for (const response of skipped) expect(response.headers.has('content-security-policy-report-only')).toBe(false);
   });
 });

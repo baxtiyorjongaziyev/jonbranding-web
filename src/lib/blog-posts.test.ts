@@ -49,3 +49,14 @@ describe('repository blog posts', () => {
     expect(await getPostData('../', 'package')).toBeNull();
   });
 });
+
+describe('article HTML scripts', () => {
+  // Edge worker sahifadagi har bir <script> ga CSP nonce qo'yadi. Maqola HTML'i
+  // `dangerouslySetInnerHTML` bilan chiqadi, shuning uchun unda skript bo'lmasligi shart.
+  it('serves repository posts without scripts, so content never receives the CSP nonce', async () => {
+    for (const { lang, slug } of getAllPostSlugs()) {
+      const post = await getPostData(lang, slug);
+      expect(post?.htmlContent ?? '', `${lang}/${slug}`).not.toMatch(/<script/i);
+    }
+  });
+});

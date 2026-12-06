@@ -17,6 +17,7 @@ const jsString = (value: string) => JSON.stringify(value).replace(/</g, '\\u003c
  */
 export function getAnalyticsLoaderScript({ gtmId, gaId, adsId }: LoaderIds): string {
   return `(function(){
+  var nonce = (document.currentScript && document.currentScript.nonce) || '';
   var loadAnalytics = function () {
     if (window.analyticsLoaded) return;
     window.analyticsLoaded = true;
@@ -30,6 +31,7 @@ export function getAnalyticsLoaderScript({ gtmId, gaId, adsId }: LoaderIds): str
 
     var gtm = document.createElement('script');
     gtm.async = true;
+    if (nonce) gtm.nonce = nonce;
     gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(${jsString(gtmId)});
     document.head.appendChild(gtm);
 

@@ -1,3 +1,11 @@
+## 2026-12-06 — CSP nonce, 1-bosqich (Report-Only)
+- Maqsad: `script-src` dan `'unsafe-inline'` ni olib tashlash. Bu bosqichda majburiy CSP o'zgarmaydi.
+- `src/lib/website-response-security.ts`: edge worker har HTML javobga yangi nonce yaratadi, `HTMLRewriter` bilan `<script>` va skript preload teglariga qo'yadi va qat'iy siyosatni (`'nonce-…' 'strict-dynamic'`, `'unsafe-inline'`siz) `Content-Security-Policy-Report-Only` sifatida yuboradi. Nonce keshdan keyin qo'yiladi, ISR keshiga tushmaydi. 304, HEAD va HTML bo'lmagan javoblar o'tkazib yuboriladi. `HTMLRewriter` yo'q muhitda (Vitest, Vercel) javob o'zgarmaydi.
+- `src/components/layout/nonced-script.tsx`: `lazyOnload` inline skriptlar (`analytics-delayed-load`, `yandex-metrika`) nonce'ni DOM'dan o'qib oladi. Analitika yuklovchisi nonce'ni GTM tegiga uzatadi.
+- Blog: `marked` xom HTML'ni allaqachon tashlab yuboradi, maqola HTML'ida skript yo'q. Buni test qo'riqlaydi.
+- Tekshiruv: 113 fayl / 835 test, typecheck, lint PASS. `opennextjs-cloudflare preview` da bosh sahifa, blog maqolasi, `/narxlar`, `/admin`: Report-Only buzilishi 0. Qat'iy siyosat lokal majburiy qilinganda ham (faqat build artefaktida) GTM, GA4, Google Ads konversiyasi, Clarity, Hotjar, Yandex, Oisha vidjeti yuklandi. Ommaviy GTM konteynerida (2-versiya) teg yo'q, Custom HTML inline skripti yo'q.
+- Qolgan ish: prod'da Report-Only kuzatilgach, alohida PR bilan majburiyga o'tkazish. `style-src 'unsafe-inline'` bu ishga kirmaydi.
+
 ## 2026-12-05 — Xato portfolio keyslari tuzatildi
 - Rash Milk, Revo, Yasira, Enros, Sarmilk sahifalarida keys matni o'rnida bot xabari, reklama ro'yxati yoki mijozga yozilgan xabar turgan edi. `src/lib/portfolio-corrections.ts` ularni kanal postlari va keys rasmlaridagi faktlar bilan almashtiradi. CMS tavsifi tuzatilsa, CMS matni ustun bo'ladi.
 - 6 ta takror CMS hujjati so'rovdan chiqarildi (CMS'dan o'chirilmadi), 4 ta eski manzil `next.config.js` da 308 bilan asosiy keysga yo'naltirildi.
