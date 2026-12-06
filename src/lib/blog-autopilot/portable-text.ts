@@ -76,7 +76,7 @@ export function markdownToPortableText(markdown: string): PortableBlock[] {
 
   for (const raw of markdown.replace(/\r/g, '').split('\n')) {
     const line = raw.trim();
-    if (!line || /^<!--.*-->$/.test(line) || /^(-{3,}|\*{3,})$/.test(line)) {
+    if (!line || (line.startsWith('<!--') && line.endsWith('-->')) || /^(-{3,}|\*{3,})$/.test(line)) {
       flush();
       continue;
     }
