@@ -1,4 +1,5 @@
 'use client';
+import { PHONE_DISPLAY, PHONE_TEL_HREF, TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
@@ -705,13 +706,13 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
           </button>
           <a
             data-oisha-phone=""
-            href="tel:+998792000097"
+            href={PHONE_TEL_HREF}
             className="rounded-full border border-white/30 px-8 py-4 text-base sm:text-lg font-semibold text-white transition-colors hover:bg-white hover:text-black"
           >
-            +998 79 200 00 97
+            {PHONE_DISPLAY}
           </a>
           <a
-            href="https://t.me/baxtiyorjongaziyev"
+            href={TELEGRAM_CONTACT_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full border border-white/30 px-8 py-4 text-base sm:text-lg font-semibold text-white transition-colors hover:bg-white hover:text-black"

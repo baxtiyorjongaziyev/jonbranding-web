@@ -1,4 +1,5 @@
 'use client';
+import { PHONE_DISPLAY, PHONE_TEL_HREF, TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
 import { FC, ReactNode, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
@@ -351,10 +352,10 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
               <dd className="mt-1 text-3xl font-bold tracking-tight text-white">{priceText}</dd>
             </dl>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="tel:+998792000097" data-oisha-phone="" className={`${btnBase} border border-white/30 text-white hover:bg-white/10`}>
-                +998 79 200 00 97
+              <a href={PHONE_TEL_HREF} data-oisha-phone="" className={`${btnBase} border border-white/30 text-white hover:bg-white/10`}>
+                {PHONE_DISPLAY}
               </a>
-              <a href="https://t.me/baxtiyorjongaziyev" target="_blank" rel="noopener noreferrer" className={`${btnBase} border border-white/30 text-white hover:bg-white/10`}>
+              <a href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer" className={`${btnBase} border border-white/30 text-white hover:bg-white/10`}>
                 Telegram
               </a>
             </div>

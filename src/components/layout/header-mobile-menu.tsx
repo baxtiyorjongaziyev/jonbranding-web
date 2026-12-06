@@ -1,4 +1,5 @@
 'use client';
+import { PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contacts';
 
 import Link from 'next/link';
 import { getSalesFlow } from '@/lib/sales-flow';
@@ -162,7 +163,7 @@ export function MobileMenu({
                 <a
                   data-oisha-phone=""
                   data-oisha-phone-text="0"
-                  href="tel:+998792000097"
+                  href={PHONE_TEL_HREF}
                   onClick={() => trackContactClick('phone', 'mobile_menu')}
                   className="flex h-14 items-center gap-4 rounded-2xl border border-[#DDE0E6] bg-[#F4F5F7] px-4 transition duration-200 hover:bg-[#EAECF0] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
@@ -170,7 +171,7 @@ export function MobileMenu({
                     <Phone className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="text-[13px] font-bold text-[#0E1015]">+998 79 200 00 97</div>
+                    <div className="text-[13px] font-bold text-[#0E1015]">{PHONE_DISPLAY}</div>
                     <div className="text-[11px] text-[#6B7280]">{dictionary.contact_by_phone}</div>
                   </div>
                 </a>

@@ -1,4 +1,5 @@
 'use client';
+import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 import type { FC } from 'react';
 import { useState, useEffect, useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -216,7 +217,7 @@ const AtModal: FC<Props> = ({ open, onClose, lang = 'uz', dictionary }) => {
               </p>
               <div className="flex flex-col gap-3 pt-2">
                 <a
-                  href="https://t.me/jonbranding"
+                  href={TELEGRAM_CONTACT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 font-semibold rounded-full py-4 text-sm transition-opacity hover:opacity-90 cursor-pointer"
@@ -365,7 +366,7 @@ const AtModal: FC<Props> = ({ open, onClose, lang = 'uz', dictionary }) => {
               </button>
 
               <a
-                href="https://t.me/jonbranding"
+                href={TELEGRAM_CONTACT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 font-medium rounded-full py-2.5 mb-2 text-xs transition-colors hover:bg-black/5"

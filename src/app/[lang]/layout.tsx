@@ -7,6 +7,7 @@ import '../globals.css';
 import '../atelier.css';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
+import { getSiteContacts } from '@/lib/site-contacts';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { safeJsonStringify } from '@/lib/security';
 import { locales, defaultLocale } from '@/lib/i18n/locale';
@@ -203,7 +204,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
           <main id="main-content" tabIndex={-1} className="flex-grow outline-none">
             {children}
           </main>
-        <Footer lang={lang} dictionary={dictionary.footer} />
+        <Footer lang={lang} dictionary={dictionary.footer} contacts={await getSiteContacts()} />
           {/* Yandex.Metrika counter */}
         <Script id="yandex-metrika" strategy="lazyOnload">
           {`

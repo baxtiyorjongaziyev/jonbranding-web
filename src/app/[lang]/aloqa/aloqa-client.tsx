@@ -1,3 +1,4 @@
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contacts';
 import type { FC } from 'react';
 import { TELEGRAM_CONTACT_HANDLE, TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
@@ -11,9 +12,9 @@ const t = {
     subtext: 'Yangi loyiha, hamkorlik yoki savol — arizani istalgan payt qoldiring, ish vaqtida javob beramiz.',
     contactsLabel: "Bog'lanish",
     contacts: [
-      { label: 'Telefon', value: '+998 79 200 00 97', href: 'tel:+998792000097' },
+      { label: 'Telefon', value: PHONE_DISPLAY, href: PHONE_TEL_HREF },
       { label: 'Telegram', value: TELEGRAM_CONTACT_HANDLE, href: TELEGRAM_CONTACT_URL },
-      { label: 'Instagram', value: '@jonbranding.uz', href: 'https://www.instagram.com/jon.branding/' },
+      { label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL },
     ],
     addressLabel: 'Manzil',
     address: "Toshkent shahri, O'zbekiston",
@@ -32,9 +33,9 @@ const t = {
     subtext: 'Новый проект, сотрудничество или вопрос — оставьте заявку в любое время, ответим в рабочие часы.',
     contactsLabel: 'Связаться',
     contacts: [
-      { label: 'Телефон', value: '+998 79 200 00 97', href: 'tel:+998792000097' },
+      { label: 'Телефон', value: PHONE_DISPLAY, href: PHONE_TEL_HREF },
       { label: 'Telegram', value: TELEGRAM_CONTACT_HANDLE, href: TELEGRAM_CONTACT_URL },
-      { label: 'Instagram', value: '@jonbranding.uz', href: 'https://www.instagram.com/jon.branding/' },
+      { label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL },
     ],
     addressLabel: 'Адрес',
     address: 'г. Ташкент, Узбекистан',
@@ -53,9 +54,9 @@ const t = {
     subtext: 'New project, collaboration or question — leave a request any time, we reply during working hours.',
     contactsLabel: 'Get in touch',
     contacts: [
-      { label: 'Phone', value: '+998 79 200 00 97', href: 'tel:+998792000097' },
+      { label: 'Phone', value: PHONE_DISPLAY, href: PHONE_TEL_HREF },
       { label: 'Telegram', value: TELEGRAM_CONTACT_HANDLE, href: TELEGRAM_CONTACT_URL },
-      { label: 'Instagram', value: '@jonbranding.uz', href: 'https://www.instagram.com/jon.branding/' },
+      { label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL },
     ],
     addressLabel: 'Address',
     address: 'Tashkent, Uzbekistan',
@@ -74,9 +75,9 @@ const t = {
     subtext: '新项目、合作或问题——随时留言，我们在工作时间回复。',
     contactsLabel: '联系方式',
     contacts: [
-      { label: '电话', value: '+998 79 200 00 97', href: 'tel:+998792000097' },
+      { label: '电话', value: PHONE_DISPLAY, href: PHONE_TEL_HREF },
       { label: 'Telegram', value: TELEGRAM_CONTACT_HANDLE, href: TELEGRAM_CONTACT_URL },
-      { label: 'Instagram', value: '@jonbranding.uz', href: 'https://www.instagram.com/jon.branding/' },
+      { label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL },
     ],
     addressLabel: '地址',
     address: '塔什干，乌兹别克斯坦',

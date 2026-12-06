@@ -1,4 +1,5 @@
 'use client';
+import { PHONE_TEL_HREF } from '@/lib/contacts';
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -184,7 +185,7 @@ export function DesktopNav({
           <LanguageSwitcher lang={lang as any} isInverted={!useDarkHeaderText} />
           <div className="flex items-center gap-1 xl:gap-1.5 shrink-0">
             <ExpandingButton
-              href="tel:+998792000097"
+              href={PHONE_TEL_HREF}
               phoneTracking
               ariaLabel={dictionary.contact_by_phone}
               icon={<Phone className="h-4.5 w-4.5" />}

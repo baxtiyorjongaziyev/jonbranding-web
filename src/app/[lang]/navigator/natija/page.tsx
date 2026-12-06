@@ -1,3 +1,4 @@
+import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
@@ -124,7 +125,7 @@ export default async function ResultPage() {
             20 daqiqalik suhbatda asosiy muammo va keyingi qadamlarni birga ko'rib chiqamiz.
           </p>
           <Button asChild size="lg" className="bg-white text-blue-900 hover:bg-slate-100 text-lg px-8 h-14">
-            <Link href="https://t.me/baxtiyorjongaziyev" target="_blank" rel="noopener noreferrer">
+            <Link href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer">
               <Calendar className="mr-2 h-5 w-5" />
               Uchrashuv belgilash
             </Link>

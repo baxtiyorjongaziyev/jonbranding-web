@@ -8,6 +8,7 @@ const TYPE_TO_TAGS: Record<string, readonly string[]> = {
   comparison: [SANITY_TAGS.comparisons],
   brand: [SANITY_TAGS.brands],
   post: [SANITY_TAGS.post],
+  siteSettings: [SANITY_TAGS.settings],
 };
 
 const MAX_EXPLICIT_PATHS = 6;

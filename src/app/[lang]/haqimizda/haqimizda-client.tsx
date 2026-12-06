@@ -1,3 +1,4 @@
+import { PHONE_DISPLAY } from '@/lib/contacts';
 import type { FC } from 'react';
 import Image from 'next/image';
 import AtRatings from '@/components/sections/at-ratings';
@@ -43,7 +44,7 @@ const t = {
     ],
     ctaLabel: 'Hamkorlikni boshlash',
     cta: 'Bepul brifing →',
-    footerNote: "Jon.Branding Agency · Toshkent, O'zbekiston · +998 79 200 00 97",
+    footerNote: `Jon.Branding Agency · Toshkent, O'zbekiston · ${PHONE_DISPLAY}`,
   },
   ru: {
     founderLabel: 'Основатель',
@@ -82,7 +83,7 @@ const t = {
     ],
     ctaLabel: 'Начать сотрудничество',
     cta: 'Бесплатный брифинг →',
-    footerNote: 'Jon.Branding Agency · Ташкент, Узбекистан · +998 79 200 00 97',
+    footerNote: `Jon.Branding Agency · Ташкент, Узбекистан · ${PHONE_DISPLAY}`,
   },
   en: {
     founderLabel: 'Founder',
@@ -121,7 +122,7 @@ const t = {
     ],
     ctaLabel: 'Start collaboration',
     cta: 'Free briefing →',
-    footerNote: 'Jon.Branding Agency · Tashkent, Uzbekistan · +998 79 200 00 97',
+    footerNote: `Jon.Branding Agency · Tashkent, Uzbekistan · ${PHONE_DISPLAY}`,
   },
   zh: {
     founderLabel: '创始人',
@@ -160,7 +161,7 @@ const t = {
     ],
     ctaLabel: '开始合作',
     cta: '免费简报 →',
-    footerNote: 'Jon.Branding Agency · 塔什干，乌兹别克斯坦 · +998 79 200 00 97',
+    footerNote: `Jon.Branding Agency · 塔什干，乌兹别克斯坦 · ${PHONE_DISPLAY}`,
   },
 } as const;
 
