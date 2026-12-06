@@ -7,7 +7,7 @@ import { presentTestimonial } from '@/lib/testimonial-presentation';
 const QUERY = `
   *[_type == "testimonial"] | order(coalesce(order, 999) asc) {
     _id,
-    "name": name,
+    "name": coalesce(localizedName[$lang], name),
     "avatar": coalesce(avatar, "??"),
     "image": image.asset->url,
     "imageHint": coalesce(imageHint, name),

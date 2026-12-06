@@ -6,6 +6,17 @@ export const testimonial = defineType({
   type: 'document',
   fields: [
     defineField({ name: 'name', title: 'Ism', type: 'string', validation: (r) => r.required() }),
+    defineField({
+      name: 'localizedName',
+      title: "Ism boshqa tillarda (ixtiyoriy)",
+      description: "Bo'sh bo'lsa hamma tilda yuqoridagi Ism ko'rsatiladi.",
+      type: 'object',
+      fields: [
+        defineField({ name: 'ru', title: 'Rus', type: 'string' }),
+        defineField({ name: 'en', title: 'Ingliz', type: 'string' }),
+        defineField({ name: 'zh', title: 'Xitoy', type: 'string' }),
+      ],
+    }),
     defineField({ name: 'avatar', title: 'Avatar (initials fallback)', type: 'string' }),
     defineField({ name: 'image', title: 'Rasm', type: 'image', options: { hotspot: true } }),
     defineField({ name: 'imageHint', title: 'Rasm tavsifi', type: 'string' }),
