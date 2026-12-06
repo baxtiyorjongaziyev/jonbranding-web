@@ -1,7 +1,7 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { callGemini } from './gemini.js';
+import { callLLM } from './llm.js';
 const PROMPT = (text) => `
 Quyidagi Telegram postdan loyiha ma'lumotlarini ajratib, FAQAT JSON formatda qaytargil (boshqa hech narsa yozma):
 
@@ -24,7 +24,7 @@ Qaytarish formati (faqat JSON):
 Agar biron maydon postda yo'q bo'lsa - bo'sh string yoki bo'sh array qo'y. category faqat yuqoridagilardan biri bo'lishi shart.
 `;
 export async function parsePostWithOisha(messageText) {
-    const reply = await callGemini({
+    const reply = await callLLM({
         contents: [{ parts: [{ text: PROMPT(messageText) }] }],
         generationConfig: { temperature: 0.1, maxOutputTokens: 8192 },
     }, { timeout: 30_000 });
@@ -106,7 +106,7 @@ export async function parseDriveFolderWithOisha(folderName, textContent = '', im
     parts.push({
         text: DRIVE_PROMPT(folderName, textContent, attachedImageCount),
     });
-    const reply = await callGemini({
+    const reply = await callLLM({
         contents: [{ parts }],
         generationConfig: { temperature: 0.2, maxOutputTokens: 8192 },
     }, { timeout: 60_000 });

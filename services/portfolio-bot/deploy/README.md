@@ -117,7 +117,8 @@ GitHub → Settings → Secrets and variables → Actions ga egasi qo'yadigan se
 | `TG_API_ID`, `TG_API_HASH` | my.telegram.org |
 | `TG_SESSION` | `npm run auth` natijasi (yoki Oisha `USERBOT_SESSION_STRING`, kanal o'qiy olsa) |
 | `TG_NOTIFY_CHAT_ID` | qoralamalar yuboriladigan chat |
-| `GEMINI_API_KEY` | LinkedIn tarjima/SEO; bo'lmasa xom shablon |
+| `CLAUDE_CODE_OAUTH_TOKEN` | **Asosiy LLM.** Kompyuteringizda `claude setup-token` buyrug'i (Claude obunasi bilan) chiqargan token. Bo'lsa — keys tahlili, cover tanlash, SEO va LinkedIn draft Claude orqali |
+| `GEMINI_API_KEY` | Zaxira LLM — faqat `CLAUDE_CODE_OAUTH_TOKEN` yo'q bo'lsa ishlatiladi |
 | `SANITY_TOKEN` | Editor huquqli token |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | **Oisha'dagi bilan bir xil**: service-account JSON'ning o'zi (fayl yo'li emas). Oisha ham shu nomli env'dan faylni tiklaydi (`src/entrypoint/daemon_tasks.py`). Portfolio papkasi shu service account emailiga "Viewer" qilib ulashilgan bo'lishi shart |
 | `DRIVE_PARENT_FOLDER_ID` | `JonBranding/Portfolio` papkasining Drive ID'si (URL'dagi `folders/<ID>`) |
@@ -141,7 +142,7 @@ Har ikkala joyda `dist/daily.js` bir marta ishlaydi:
    - saytdagi mavjud keyslar mijoz nomi bo'yicha (`matchExistingCase`: "RASH MILK" ~ "Rashmilk",
      "Zayyan (sobiq Bekmarket)" → ikkalasi ham). Saytda bor keys qayta chiqmaydi, qoralama ham yuborilmaydi.
 4. Yangi keys uchun mavjud pipeline ishlaydi: rasmlar **Drive papkasidan** (nom bo'yicha),
-   topilmasa **Telegram albomidan**; Gemini cover/tartib/SEO; Sanity'ga publish.
+   topilmasa **Telegram albomidan**; LLM (Claude — `CLAUDE_CODE_OAUTH_TOKEN` bo'lsa, aks holda Gemini) cover/tartib/SEO; Sanity'ga publish.
 5. `TG_NOTIFY_CHAT_ID` ga ikki xabar keladi:
    - **LinkedIn draft (EN)** — faqat post faktlari, kontaktlarsiz. Egasi tekshirib,
      Jon Branding Agency sahifasiga (page id `106096719`) o'zi joylaydi.
@@ -169,3 +170,10 @@ sudo systemctl start portfolio-bot-daily       # hozir bir marta jonli ishga tus
 ```
 
 `.env` ixtiyoriy kalitlari: `DAILY_LIMIT`, `DAILY_STATE_FILE`, `DAILY_REPORT_DIR`, `SITE_URL`.
+
+### Claude (LLM) — VM'da
+
+GitHub Actions workflow Claude Code CLI'ni o'zi o'rnatadi. VM'da (`setup.sh`) `CLAUDE_CODE_OAUTH_TOKEN` qo'ysangiz,
+CLI'ni alohida o'rnating: `npm install -g @anthropic-ai/claude-code` (systemd xizmati ko'radigan `PATH`da bo'lsin).
+CLI topilmasa yoki xato bersa va `GEMINI_API_KEY` bo'lsa — avtomatik Gemini'ga o'tiladi.
+Claude'ga faqat rasm papkasini o'qish ruxsati va minimal env beriladi (Sanity/Telegram sirlari uzatilmaydi).

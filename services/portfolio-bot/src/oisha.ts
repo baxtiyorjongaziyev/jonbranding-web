@@ -1,7 +1,7 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { callGemini } from './gemini.js';
+import { callLLM } from './llm.js';
 import type { ParsedProject } from './types.js';
 
 const PROMPT = (text: string) => `
@@ -27,7 +27,7 @@ Agar biron maydon postda yo'q bo'lsa - bo'sh string yoki bo'sh array qo'y. categ
 `;
 
 export async function parsePostWithOisha(messageText: string): Promise<ParsedProject> {
-  const reply = await callGemini(
+  const reply = await callLLM(
     {
       contents: [{ parts: [{ text: PROMPT(messageText) }] }],
       generationConfig: { temperature: 0.1, maxOutputTokens: 8192 },
@@ -128,7 +128,7 @@ export async function parseDriveFolderWithOisha(
     text: DRIVE_PROMPT(folderName, textContent, attachedImageCount),
   });
 
-  const reply = await callGemini(
+  const reply = await callLLM(
     {
       contents: [{ parts }],
       generationConfig: { temperature: 0.2, maxOutputTokens: 8192 },
