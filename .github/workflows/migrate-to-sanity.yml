@@ -8,7 +8,7 @@ on:
       target:
         description: "Nima ko'chiriladi"
         type: choice
-        options: [blog, content, settings]
+        options: [blog, content, settings, portfolio]
         default: blog
       write:
         description: "Sanity'ga yozish (o'chiq bo'lsa faqat hisobot)"
@@ -41,4 +41,5 @@ jobs:
         run: |
           if [ "$TARGET" = "content" ]; then node scripts/migrate-content-to-sanity.mts $WRITE
           elif [ "$TARGET" = "settings" ]; then node scripts/migrate-settings-to-sanity.mts $WRITE
+          elif [ "$TARGET" = "portfolio" ]; then node scripts/migrate-portfolio-to-sanity.mts $WRITE
           else node scripts/migrate-blog-to-sanity.mts $WRITE; fi
