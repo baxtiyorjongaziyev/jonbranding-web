@@ -1,6 +1,6 @@
+'use client';
 import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
-'use client';
 
 import { Check, Send } from 'lucide-react';
 import Script from 'next/script';

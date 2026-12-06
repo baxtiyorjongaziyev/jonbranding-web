@@ -29,7 +29,8 @@ describe('Telegram contact links', () => {
 // Yagona manba: telefon/kontakt havolalari faqat contacts.ts da (va Sanity sxemasining
 // initialValue'sida) yoziladi. Yangi joyga qo'lda yozilsa — test yiqiladi.
 const ALLOWED = new Set(['src/lib/contacts.ts', 'src/sanity/schemaTypes/settings.ts']);
-const LITERALS = [/998\s?79\s?200\s?00\s?97/, /t\.me\/baxtiyorjongaziyev/i, /instagram\.com\/jon\.branding/i];
+// Oddiy substring qidiruv (URL tekshiruvi emas) — manba matnida literal borligini topadi.
+const LITERALS = ['998792000097', '998 79 200 00 97', 't.me/baxtiyorjongaziyev', 'instagram.com/jon.branding'];
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -46,7 +47,8 @@ describe('contacts single source', () => {
       .filter((f) => !ALLOWED.has(f))
       .filter((f) => {
         const src = readFileSync(f, 'utf8');
-        return LITERALS.some((re) => re.test(src));
+        const lower = src.toLowerCase();
+        return LITERALS.some((lit) => lower.includes(lit));
       });
     expect(offenders).toEqual([]);
   });
