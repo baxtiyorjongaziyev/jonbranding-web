@@ -58,7 +58,12 @@ jobs:
         env:
           HAS_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
         run: |
-          if [ "$HAS_CLAUDE" = "true" ]; then npm install -g @anthropic-ai/claude-code && claude --version; fi
+          if [ "$HAS_CLAUDE" = "true" ]; then
+            # Versiya qotirilgan; faqat paketning o'z o'rnatuvchisi (native binary) ishga tushiriladi.
+            npm install -g --ignore-scripts @anthropic-ai/claude-code@2.1.337
+            node "$(npm root -g)/@anthropic-ai/claude-code/install.cjs"
+            claude --version
+          fi
 
       # Holat fayli (qaysi postlar ishlangani) ishga tushirishlar orasida saqlanadi.
       # Yo'qolsa ham dublikat chiqmaydi: Sanity _id + brend nomi bo'yicha tekshiruv bor.
