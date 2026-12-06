@@ -1,5 +1,5 @@
 
-import { type Brand, type Project, type Testimonial } from '@/lib/types';
+import type { Brand, Project, Testimonial } from '@/lib/types';
 
 export const staticBrands: Brand[] = [
     { name: 'Rash Milk', logo: '/images/clients/rashmilk.svg' },

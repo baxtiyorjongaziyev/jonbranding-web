@@ -2,7 +2,7 @@
 // Ishga tushirish: node scripts/migrate-blog-to-sanity.mts            (dry-run: faqat hisobot)
 //                  SANITY_TOKEN=... node scripts/migrate-blog-to-sanity.mts --write
 // Idempotent: _id = md-{lang}-{slug}, createIfNotExists — Studio'da tahrirlangan maqola qayta yozilmaydi.
-// GitHub Actions: .github/workflows/migrate-blog.yml (SANITY_TOKEN secret bilan).
+// GitHub Actions: .github/workflows/migrate-to-sanity.yml (SANITY_TOKEN secret bilan).
 import fs from 'node:fs';
 import path from 'node:path';
 import { load as loadYaml } from 'js-yaml';
