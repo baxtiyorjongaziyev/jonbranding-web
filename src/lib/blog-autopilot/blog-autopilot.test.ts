@@ -165,3 +165,33 @@ describe('Gemini model zaxirasi', () => {
     expect(String(fetchMock.mock.calls[0][0])).toContain('/gemini-custom-blog:');
   });
 });
+
+describe('markdownToPortableText — blog migration features', () => {
+  it('handles quotes, italics, h4, nested lists, tables and skips comments/rules', () => {
+    const md = [
+      '<!-- real-cases -->',
+      '> **Misol.** Matn *kursiv* bilan.',
+      '',
+      '#### Kichik sarlavha',
+      '- bir',
+      '    - ichki',
+      '',
+      '| | Oddiy | Tezkor |',
+      '|---|---|---|',
+      '| **Muddat** | 7 oy | 10 kun |',
+      '',
+      '---',
+      'Oxiri.',
+    ].join('\n');
+    const blocks = markdownToPortableText(md);
+    const plain = (b: (typeof blocks)[number]) => b.children.map((c) => c.text).join('');
+    expect(blocks[0].style).toBe('blockquote');
+    expect(blocks[0].children.some((c) => c.marks.includes('em'))).toBe(true);
+    expect(blocks[1].style).toBe('h4');
+    expect(blocks[3]).toMatchObject({ listItem: 'bullet', level: 2 });
+    expect(plain(blocks[4])).toBe('Muddat; Oddiy: 7 oy; Tezkor: 10 kun');
+    expect(blocks[4].listItem).toBe('bullet');
+    expect(plain(blocks[5])).toBe('Oxiri.');
+    expect(blocks).toHaveLength(6);
+  });
+});

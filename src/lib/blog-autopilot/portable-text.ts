@@ -1,5 +1,6 @@
-// Gemini qaytargan Markdown'ni Sanity Portable Text bloklariga aylantiradi:
-// ## / ### sarlavhalar, - va 1. ro'yxatlar, **qalin** va [havola](/yo'l).
+// Markdown'ni Sanity Portable Text bloklariga aylantiradi (blog avtomati va markdown → Sanity ko'chirish):
+// ## / ### / #### sarlavhalar, - va 1. ro'yxatlar (ichma-ich ham), > iqtibos, **qalin**, *kursiv*,
+// [havola](/yo'l) va jadvallar (har qator — "Ustun: qiymat; ..." ro'yxat bandi).
 const key = () => `k${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
 
 type Span = { _type: 'span'; _key: string; text: string; marks: string[] };
@@ -17,13 +18,15 @@ export type PortableBlock = {
 function inline(text: string): { children: Span[]; markDefs: MarkDef[] } {
   const children: Span[] = [];
   const markDefs: MarkDef[] = [];
-  const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|(?<![*\w])\*([^*\s][^*]*?)\*(?![*\w])/g;
   let last = 0;
   for (const match of text.matchAll(pattern)) {
     const index = match.index ?? 0;
     if (index > last) children.push({ _type: 'span', _key: key(), text: text.slice(last, index), marks: [] });
     if (match[1]) {
       children.push({ _type: 'span', _key: key(), text: match[1], marks: ['strong'] });
+    } else if (match[4]) {
+      children.push({ _type: 'span', _key: key(), text: match[4], marks: ['em'] });
     } else {
       const def: MarkDef = { _type: 'link', _key: key(), href: match[3] };
       markDefs.push(def);
@@ -36,27 +39,72 @@ function inline(text: string): { children: Span[]; markDefs: MarkDef[] } {
   return { children, markDefs };
 }
 
+const cells = (row: string) =>
+  row
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((c) => c.trim());
+
 export function markdownToPortableText(markdown: string): PortableBlock[] {
   const blocks: PortableBlock[] = [];
   const paragraph: string[] = [];
+  const quote: string[] = [];
+  let table: string[][] = [];
   const flush = () => {
-    if (!paragraph.length) return;
-    blocks.push({ _type: 'block', _key: key(), style: 'normal', ...inline(paragraph.join(' ')) });
-    paragraph.length = 0;
+    if (paragraph.length) {
+      blocks.push({ _type: 'block', _key: key(), style: 'normal', ...inline(paragraph.join(' ')) });
+      paragraph.length = 0;
+    }
+    if (quote.length) {
+      blocks.push({ _type: 'block', _key: key(), style: 'blockquote', ...inline(quote.join(' ')) });
+      quote.length = 0;
+    }
+    if (table.length) {
+      // 1-qator — sarlavhalar; har keyingi qator bitta ro'yxat bandi bo'ladi.
+      const [header, ...rows] = table;
+      for (const row of rows) {
+        const parts = row
+          .map((cell, i) => (i === 0 || !header[i] ? cell : `${header[i]}: ${cell}`))
+          .filter(Boolean);
+        blocks.push({ _type: 'block', _key: key(), style: 'normal', listItem: 'bullet', level: 1, ...inline(parts.join('; ')) });
+      }
+      table = [];
+    }
   };
 
   for (const raw of markdown.replace(/\r/g, '').split('\n')) {
     const line = raw.trim();
-    if (!line) {
+    if (!line || /^<!--.*-->$/.test(line) || /^(-{3,}|\*{3,})$/.test(line)) {
       flush();
       continue;
     }
-    const heading = line.match(/^(#{2,4})\s+(.*)$/);
+    if (line.startsWith('|')) {
+      if (paragraph.length || quote.length) {
+        const pending = table;
+        table = [];
+        flush();
+        table = pending;
+      }
+      if (!/^\|?\s*:?-{2,}/.test(line)) table.push(cells(line));
+      continue;
+    }
+    if (table.length) flush();
+    if (line.startsWith('>')) {
+      if (paragraph.length) flush();
+      quote.push(line.replace(/^>\s?/, ''));
+      continue;
+    }
+    if (quote.length) flush();
+    const heading = line.match(/^(#{2,6})\s+(.*)$/);
     const bullet = line.match(/^[-*]\s+(.*)$/);
     const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+    const level = /^\s{2,}/.test(raw) ? 2 : 1;
     if (heading) {
       flush();
-      blocks.push({ _type: 'block', _key: key(), style: heading[1].length === 2 ? 'h2' : 'h3', ...inline(heading[2]) });
+      const style = heading[1].length === 2 ? 'h2' : heading[1].length === 3 ? 'h3' : 'h4';
+      blocks.push({ _type: 'block', _key: key(), style, ...inline(heading[2]) });
     } else if (bullet || numbered) {
       flush();
       blocks.push({
@@ -64,7 +112,7 @@ export function markdownToPortableText(markdown: string): PortableBlock[] {
         _key: key(),
         style: 'normal',
         listItem: bullet ? 'bullet' : 'number',
-        level: 1,
+        level,
         ...inline((bullet ?? numbered)![1]),
       });
     } else if (/^#\s/.test(line)) {

@@ -1,0 +1,35 @@
+name: Migrate markdown blog to Sanity
+
+# Bir martalik: src/posts/*.md → Sanity `post`. Standart — dry-run (hech narsa yozmaydi).
+# Idempotent: _id = md-{lang}-{slug}, createIfNotExists. Skript: scripts/migrate-blog-to-sanity.mts
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: "Sanity'ga yozish (o'chiq bo'lsa faqat hisobot)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrate-blog
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Migrate
+        env:
+          SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
+          WRITE: ${{ inputs.write && '--write' || '' }}
+        run: node scripts/migrate-blog-to-sanity.mts $WRITE
