@@ -6,7 +6,7 @@
     "dev": "next dev --webpack -p 9002 -H 0.0.0.0",
     "dev:turbo": "cross-env NODE_OPTIONS=--max-old-space-size=8192 UV_THREADPOOL_SIZE=16 next dev --webpack -p 9002 -H 0.0.0.0",
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next build --webpack",
-    "build:cloudflare": "opennextjs-cloudflare build && node scripts/website-security-runtime.cjs",
+    "build:cloudflare": "node scripts/build-blog-content.mjs && opennextjs-cloudflare build && node scripts/website-security-runtime.cjs",
     "preview:cloudflare": "npm run build:cloudflare && opennextjs-cloudflare preview",
     "deploy:cloudflare": "npm run build:cloudflare && opennextjs-cloudflare deploy",
     "deploy:vercel": "npx vercel --prod",

@@ -160,8 +160,13 @@ export async function getPostData(
     if (!matchedFile) return null;
     const fullPath = path.resolve(langDirectory, matchedFile);
     if (!fullPath.startsWith(`${langDirectory}${path.sep}`)) return null;
-    fileContents = fs.readFileSync(fullPath, 'utf8');
-  } else {
+    try {
+      fileContents = fs.readFileSync(fullPath, 'utf8');
+    } catch {
+      // Ro'yxat bor, lekin fayl o'qilmadi — pastdagi yig'ilgan nusxaga o'tamiz.
+    }
+  }
+  if (fileContents === undefined) {
     const bundled = (bundledMarkdownContent as Record<string, Record<string, string>>)[lang];
     fileContents = bundled && Object.prototype.hasOwnProperty.call(bundled, slug) ? bundled[slug] : undefined;
     if (fileContents === undefined) return null;

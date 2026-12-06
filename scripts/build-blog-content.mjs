@@ -12,7 +12,7 @@ for (const lang of ['uz', 'ru', 'en', 'zh']) {
   content[lang] = {};
   if (!fs.existsSync(dir)) continue;
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
-    content[lang][file.slice(0, -3)] = fs.readFileSync(path.join(dir, file), 'utf8');
+    content[lang][file.slice(0, -3)] = fs.readFileSync(path.join(dir, file), 'utf8').replace(/\r\n/g, '\n');
   }
 }
 fs.writeFileSync(out, JSON.stringify(content) + '\n');

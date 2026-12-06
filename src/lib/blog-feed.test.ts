@@ -89,7 +89,7 @@ describe('blog-feed RSS builder', () => {
     for (const lang of ['uz', 'ru', 'en', 'zh'] as const) {
       const dir = join(process.cwd(), 'src/posts', lang);
       const expected = Object.fromEntries(
-        readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) => [f.slice(0, -3), readFileSync(join(dir, f), 'utf8')]),
+        readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) => [f.slice(0, -3), readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n')]),
       );
       expect((bundledMarkdownContent as Record<string, Record<string, string>>)[lang]).toEqual(expected);
     }
