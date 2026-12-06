@@ -1,3 +1,4 @@
+import { INSTAGRAM_URL, PHONE_E164 } from '@/lib/contacts';
 import {
   getLocaleAlternates,
   getLocalizedAbsoluteUrl,
@@ -178,7 +179,7 @@ export function getSiteEntityGraph(locale: Locale) {
         foundingDate: '2018-11-27',
         logo: `${SITE_URL}/icon.svg`,
         image: `${SITE_URL}/images/cms/og-image.jpeg`,
-        telephone: '+998792000097',
+        telephone: PHONE_E164,
         priceRange: '$$$',
         address: {
           '@type': 'PostalAddress',
@@ -211,7 +212,7 @@ export function getSiteEntityGraph(locale: Locale) {
         ],
         founder: { '@id': FOUNDER_ID },
         sameAs: [
-          'https://www.instagram.com/jon.branding/',
+          INSTAGRAM_URL,
           TELEGRAM_CHANNEL_URL,
           'https://www.linkedin.com/in/baxtiyorjongaziyev/',
         ],
@@ -245,7 +246,7 @@ export function getSiteEntityGraph(locale: Locale) {
         ],
         sameAs: [
           'https://www.linkedin.com/in/baxtiyorjongaziyev/',
-          'https://www.instagram.com/jon.branding/',
+          INSTAGRAM_URL,
           TELEGRAM_CHANNEL_URL,
         ],
       },

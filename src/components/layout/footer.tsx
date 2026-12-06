@@ -1,4 +1,5 @@
 'use client';
+import { DEFAULT_CONTACTS, type SiteContacts } from '@/lib/contacts';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -47,7 +48,7 @@ type Dictionary = {
     contacts_page: string;
 }
 
-const Footer: FC<{ lang: string, dictionary: Dictionary }> = ({ lang = 'uz', dictionary }) => {
+const Footer: FC<{ lang: string, dictionary: Dictionary, contacts?: SiteContacts }> = ({ lang = 'uz', dictionary, contacts = DEFAULT_CONTACTS }) => {
   const pathname = usePathname();
   const mainSiteOrigin = useMainSiteOrigin();
   const pathnameWithoutLocale = pathname.replace(/^\/(uz|ru|en|zh)(?=\/|$)/, '') || '/';
@@ -147,11 +148,11 @@ const Footer: FC<{ lang: string, dictionary: Dictionary }> = ({ lang = 'uz', dic
               <div className="space-y-4">
                 <a 
                   data-oisha-phone=""
-                  href="tel:+998792000097"
+                  href={`tel:${contacts.phoneE164}`}
                   onClick={() => trackContactClick('phone', 'footer')}
                   className="inline-flex items-center justify-center whitespace-nowrap px-3 sm:px-6 py-3 border border-white/20 rounded-full text-xs sm:text-sm font-medium hover:bg-white hover:text-[#0a0a10] transition duration-300 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                  +998 79 200 00 97
+                  {contacts.phoneDisplay}
                 </a>
                 <button type="button"
                   onClick={() => window.dispatchEvent(new CustomEvent('openContactModal', { detail: { source: 'footer_team', intent: 'project' } }))}
@@ -205,10 +206,10 @@ const Footer: FC<{ lang: string, dictionary: Dictionary }> = ({ lang = 'uz', dic
 
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <a href="https://www.instagram.com/jon.branding/" target="_blank" rel="noopener noreferrer" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Instagram">
+              <a href={contacts.instagramUrl} target="_blank" rel="noopener noreferrer" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Instagram">
                 <Instagram size={20} />
               </a>
-              <a href="https://t.me/JonBranding" target="_blank" rel="noopener noreferrer" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Telegram Channel">
+              <a href={contacts.telegramChannelUrl} target="_blank" rel="noopener noreferrer" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Telegram Channel">
                 <Send size={20} />
               </a>
               <a href="https://www.linkedin.com/in/baxtiyorjongaziyev/" target="_blank" rel="noopener noreferrer" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="LinkedIn">

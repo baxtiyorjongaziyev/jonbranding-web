@@ -1,6 +1,6 @@
 name: Migrate content to Sanity
 
-# Bir martalik: blog (src/posts/*.md → post) yoki content (logotiplar, mijoz fikrlari → brand, testimonial). Standart — dry-run (hech narsa yozmaydi).
+# Bir martalik: blog (src/posts/*.md → post), content (logotiplar, mijoz fikrlari → brand, testimonial) yoki settings (kontaktlar → siteSettings). Standart — dry-run (hech narsa yozmaydi).
 # Idempotent: _id = md-{lang}-{slug}, createIfNotExists. Skript: scripts/migrate-blog-to-sanity.mts
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
       target:
         description: "Nima ko'chiriladi"
         type: choice
-        options: [blog, content]
+        options: [blog, content, settings]
         default: blog
       write:
         description: "Sanity'ga yozish (o'chiq bo'lsa faqat hisobot)"
@@ -40,4 +40,5 @@ jobs:
           TARGET: ${{ inputs.target }}
         run: |
           if [ "$TARGET" = "content" ]; then node scripts/migrate-content-to-sanity.mts $WRITE
+          elif [ "$TARGET" = "settings" ]; then node scripts/migrate-settings-to-sanity.mts $WRITE
           else node scripts/migrate-blog-to-sanity.mts $WRITE; fi

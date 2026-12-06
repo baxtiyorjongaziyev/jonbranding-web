@@ -1,3 +1,4 @@
+import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 import type { Metadata } from 'next';
 import styles from './pro-preview.module.css';
 import { clientsLabel, yearsLabel } from '@/lib/company-facts';
@@ -160,7 +161,7 @@ export default async function ProPreviewPage({ params }: Props) {
             {/* Security: Used rel="noopener noreferrer" instead of only noreferrer to prevent reverse tabnabbing */}
             <a
               className={styles.topCta}
-              href="https://t.me/baxtiyorjongaziyev"
+              href={TELEGRAM_CONTACT_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -183,7 +184,7 @@ export default async function ProPreviewPage({ params }: Props) {
                 {/* Security: Used rel="noopener noreferrer" instead of only noreferrer to prevent reverse tabnabbing */}
                 <a
                   className={styles.primaryButton}
-                  href="https://t.me/baxtiyorjongaziyev"
+                  href={TELEGRAM_CONTACT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -349,7 +350,7 @@ export default async function ProPreviewPage({ params }: Props) {
                 </ul>
                 {/* Security: Used rel="noopener noreferrer" instead of only noreferrer to prevent reverse tabnabbing */}
                 <a
-                  href="https://t.me/baxtiyorjongaziyev"
+                  href={TELEGRAM_CONTACT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -405,7 +406,7 @@ export default async function ProPreviewPage({ params }: Props) {
             {/* Security: Used rel="noopener noreferrer" instead of only noreferrer to prevent reverse tabnabbing */}
             <a
               className={styles.primaryButton}
-              href="https://t.me/baxtiyorjongaziyev"
+              href={TELEGRAM_CONTACT_URL}
               target="_blank"
               rel="noopener noreferrer"
             >

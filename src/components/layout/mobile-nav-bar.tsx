@@ -1,4 +1,5 @@
 'use client';
+import { PHONE_TEL_HREF } from '@/lib/contacts';
 
 import { useState } from 'react';
 import { useScroll, useMotionValueEvent, motion, AnimatePresence } from 'framer-motion';
@@ -101,7 +102,7 @@ export default function MobileNavBar({ lang, dictionary }: MobileNavBarProps) {
             <a
               data-oisha-phone=""
               data-oisha-phone-text="0"
-              href="tel:+998792000097"
+              href={PHONE_TEL_HREF}
               aria-label={labels.call}
               onClick={() => trackContactClick('phone', 'mobile_nav_bar')}
               className="mobile-press flex flex-1 flex-col items-center justify-center gap-1 py-3 text-slate-300 transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:bg-white/5"

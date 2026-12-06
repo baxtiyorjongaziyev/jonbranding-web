@@ -1,4 +1,5 @@
 'use client';
+import { PHONE_DISPLAY, PHONE_TEL_HREF, TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
 import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -298,14 +299,14 @@ export default function PatentClient() {
             </button>
             <a
               data-oisha-phone=""
-              href="tel:+998792000097"
+              href={PHONE_TEL_HREF}
               className="rounded-full border px-7 py-3.5 text-sm font-medium transition-colors hover:bg-white hover:text-black"
               style={{ borderColor: 'rgba(255,255,255,.28)', color: '#fff' }}
             >
-              +998 79 200 00 97
+              {PHONE_DISPLAY}
             </a>
             <a
-              href="https://t.me/baxtiyorjongaziyev"
+              href={TELEGRAM_CONTACT_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full border px-7 py-3.5 text-sm font-medium transition-colors hover:bg-white hover:text-black"
