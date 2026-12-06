@@ -142,7 +142,7 @@ Har ikkala joyda `dist/daily.js` bir marta ishlaydi:
    - saytdagi mavjud keyslar mijoz nomi bo'yicha (`matchExistingCase`: "RASH MILK" ~ "Rashmilk",
      "Zayyan (sobiq Bekmarket)" → ikkalasi ham). Saytda bor keys qayta chiqmaydi, qoralama ham yuborilmaydi.
 4. Yangi keys uchun mavjud pipeline ishlaydi: rasmlar **Drive papkasidan** (nom bo'yicha),
-   topilmasa **Telegram albomidan**; Gemini cover/tartib/SEO; Sanity'ga publish.
+   topilmasa **Telegram albomidan**; LLM (Claude — `CLAUDE_CODE_OAUTH_TOKEN` bo'lsa, aks holda Gemini) cover/tartib/SEO; Sanity'ga publish.
 5. `TG_NOTIFY_CHAT_ID` ga ikki xabar keladi:
    - **LinkedIn draft (EN)** — faqat post faktlari, kontaktlarsiz. Egasi tekshirib,
      Jon Branding Agency sahifasiga (page id `106096719`) o'zi joylaydi.
@@ -170,3 +170,10 @@ sudo systemctl start portfolio-bot-daily       # hozir bir marta jonli ishga tus
 ```
 
 `.env` ixtiyoriy kalitlari: `DAILY_LIMIT`, `DAILY_STATE_FILE`, `DAILY_REPORT_DIR`, `SITE_URL`.
+
+### Claude (LLM) — VM'da
+
+GitHub Actions workflow Claude Code CLI'ni o'zi o'rnatadi. VM'da (`setup.sh`) `CLAUDE_CODE_OAUTH_TOKEN` qo'ysangiz,
+CLI'ni alohida o'rnating: `npm install -g @anthropic-ai/claude-code` (systemd xizmati ko'radigan `PATH`da bo'lsin).
+CLI topilmasa yoki xato bersa va `GEMINI_API_KEY` bo'lsa — avtomatik Gemini'ga o'tiladi.
+Claude'ga faqat rasm papkasini o'qish ruxsati va minimal env beriladi (Sanity/Telegram sirlari uzatilmaydi).
