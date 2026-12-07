@@ -49,7 +49,7 @@ Animations: Framer Motion
 | URL | Fayl | Tavsif |
 |---|---|---|
 | `/[lang]/` | `src/app/[lang]/page.tsx` | Bosh sahifa |
-| `/[lang]/xizmatlar/` | xizmatlar | 6 ta xizmat |
+| `/[lang]/xizmatlar/` | xizmatlar | 8 ta xizmat kartochkasi |
 | `/[lang]/narxlar/` | `src/app/[lang]/narxlar/` | **Narxlar sahifasi** — matni `src/lib/sales-content.ts` da. Tegishdan oldin [`docs/NARXLAR.md`](docs/NARXLAR.md) ni o'qing |
 | `/[lang]/credentials/` | `src/app/[lang]/credentials/` | Sotuvchi taqdimoti (slaydlar + PDF). Xuddi shu `sales-content.ts` dan o'qiydi |
 | `/[lang]/blog/` | Markdown blog (`src/posts`); Sanity post schema migration uchun tayyor | |

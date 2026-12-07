@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, BarChart3, Check, Crosshair, Minus, Rocket, Settings2, SlidersHorizontal, Target, Users } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import type { TargetingTier } from '@/lib/service-pages/targeting';
+import { cn } from '@/lib/utils';
 import type targetingUz from '@/locales/targeting-uz.json';
 
 type Copy = typeof targetingUz;
@@ -13,14 +14,17 @@ type Props = { copy: Copy; tiers: TargetingTier[]; currency: string };
 const includedIcons = [Settings2, Users, Rocket, SlidersHorizontal, Crosshair, BarChart3];
 const RECOMMENDED_TIER = 'targeting-premium';
 
-function openContactModal() {
-  window.dispatchEvent(new CustomEvent('openContactModal', { detail: { via: 'oisha' } }));
+/** `service` zaxira ariza oynasiga uzatiladi: Oisha vidjeti yuklanmasa ham lid qaysi xizmat uchunligi yo'qolmaydi. */
+function openContactModal(service: string) {
+  window.dispatchEvent(
+    new CustomEvent('openContactModal', { detail: { via: 'oisha', service, source: 'targeting_page', section: 'targeting_page' } }),
+  );
 }
 
 const eyebrowClass =
   'inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2554FF]';
 const primaryButtonClass =
-  'group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#2554FF] px-8 text-base font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2554FF]';
+  'group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#2554FF] px-8 text-base font-semibold text-white hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2554FF]';
 
 const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
   const tierNames = new Map(Object.entries(t.pricing.tierNames));
@@ -40,13 +44,13 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
           <p className="mt-5 max-w-3xl text-pretty text-xl font-semibold leading-8 text-[#2554FF] sm:text-2xl">{t.hero.subtitle}</p>
           <p className="mt-5 max-w-2xl text-pretty text-base leading-8 text-slate-600 sm:text-lg">{t.hero.description}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <button type="button" data-oisha-callback="" onClick={openContactModal} className={primaryButtonClass}>
+            <button type="button" data-oisha-callback="" onClick={() => openContactModal(t.hero.eyebrow)} className={primaryButtonClass}>
               {t.hero.primaryCta}
               <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </button>
             <Link
               href="#targeting-tariffs"
-              className="inline-flex h-14 items-center justify-center rounded-full border border-slate-200 bg-white px-8 text-base font-semibold text-[#0A0B0E] transition-colors hover:border-[#0A0B0E]"
+              className="inline-flex h-14 items-center justify-center rounded-full border border-slate-200 bg-white px-8 text-base font-semibold text-[#0A0B0E] hover:border-[#0A0B0E]"
             >
               {t.hero.secondaryCta}
             </Link>
@@ -75,20 +79,20 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
               return (
                 <article
                   key={tier.id}
-                  className={`flex flex-col rounded-2xl p-7 sm:p-8 ${featured ? 'bg-[#0A0B0E] text-white' : 'border border-slate-200 bg-white'}`}
+                  className={cn('flex flex-col rounded-2xl p-7 sm:p-8', featured ? 'bg-[#0A0B0E] text-white' : 'border border-slate-200 bg-white')}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className={`text-2xl font-bold ${featured ? 'text-white' : 'text-[#0A0B0E]'}`}>{tierNames.get(tier.id) ?? tier.id}</h3>
+                    <h3 className={cn('text-2xl font-bold', featured ? 'text-white' : 'text-[#0A0B0E]')}>{tierNames.get(tier.id) ?? tier.id}</h3>
                     {featured && (
                       <span className="rounded-full bg-[#2554FF] px-3 py-1 text-xs font-semibold text-white">{t.pricing.recommended}</span>
                     )}
                   </div>
                   <p className="mt-6 text-4xl font-bold tabular-nums tracking-tight">{tier.price}</p>
-                  <p className={`mt-1 text-sm ${featured ? 'text-slate-300' : 'text-slate-500'}`}>
+                  <p className={cn('mt-1 text-sm', featured ? 'text-slate-300' : 'text-slate-500')}>
                     {currency} · {t.pricing.perMonth}
                   </p>
-                  <p className={`mt-5 text-sm leading-6 ${featured ? 'text-slate-300' : 'text-slate-600'}`}>{tier.audience}</p>
-                  <ul className={`mt-6 flex-grow space-y-3 border-t pt-6 ${featured ? 'border-white/15' : 'border-slate-200'}`}>
+                  <p className={cn('mt-5 text-sm leading-6', featured ? 'text-slate-300' : 'text-slate-600')}>{tier.audience}</p>
+                  <ul className={cn('mt-6 flex-grow space-y-3 border-t pt-6', featured ? 'border-white/15' : 'border-slate-200')}>
                     {tier.deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-3 text-sm leading-6">
                         <Check className="mt-1 h-4 w-4 shrink-0 text-[#2554FF]" aria-hidden="true" />
@@ -99,10 +103,8 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
                   <button
                     type="button"
                     data-oisha-callback=""
-                    onClick={openContactModal}
-                    className={`mt-8 inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors ${
-                      featured ? 'bg-[#2554FF] text-white hover:bg-[#1D4ED8]' : 'bg-[#0A0B0E] text-white hover:bg-[#1D4ED8]'
-                    }`}
+                    onClick={() => openContactModal(`${t.hero.eyebrow} — ${tierNames.get(tier.id) ?? tier.id}`)}
+                    className={cn('mt-8 inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-white hover:bg-[#1D4ED8]', featured ? 'bg-[#2554FF]' : 'bg-[#0A0B0E]')}
                   >
                     {t.hero.primaryCta}
                   </button>
@@ -197,7 +199,7 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
               <h2 className="mt-5 max-w-3xl text-balance text-3xl font-bold tracking-tight sm:text-5xl">{t.cta.title}</h2>
               <p className="mt-4 max-w-2xl text-pretty text-base leading-8 text-slate-600 sm:text-lg">{t.cta.description}</p>
             </div>
-            <button type="button" data-oisha-callback="" onClick={openContactModal} className={primaryButtonClass}>
+            <button type="button" data-oisha-callback="" onClick={() => openContactModal(t.hero.eyebrow)} className={primaryButtonClass}>
               {t.cta.button}
               <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </button>

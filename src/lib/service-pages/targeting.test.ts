@@ -32,6 +32,10 @@ describe('targeting page', () => {
     expect(filled).toContain('3 600 000');
   });
 
+  it.each(['uz', 'ru', 'en', 'zh'] as const)('puts each tier price on its own token (%s)', (lang) => {
+    expect(fillTargetingTokens('{standardPrice}|{premiumPrice}|{vipPrice}', lang)).toBe('3 600 000|6 000 000|8 400 000');
+  });
+
   it.each(['uz', 'ru', 'en', 'zh'] as const)('names every tier (%s)', (lang) => {
     expect(Object.keys(copies[lang].pricing.tierNames)).toEqual([...TARGETING_TIER_IDS]);
   });

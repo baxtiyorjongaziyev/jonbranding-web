@@ -99,6 +99,9 @@ function parseInitialServices(preset: string, allOptions: ServiceOption[], notSu
     return [notSureValue];
   }
 
+  // Targeting tariflari ham "Standart/Premium/VIP" deb nomlanadi: brending paketi bilan adashmasin.
+  if (['target', 'таргет', '定向'].some((word) => pLower.includes(word))) return [preset];
+
   // Package presets
   if (pLower.includes('standart')) {
     return allOptions.filter((o) => ['naming', 'logo', 'patent'].includes(o.id)).map((o) => o.label);

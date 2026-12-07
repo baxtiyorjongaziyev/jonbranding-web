@@ -21,6 +21,17 @@ describe('contextual lead form', () => {
     expect(body).toMatchObject({ role: name, source: 'home_logo_modal', phone: '+998901234567' });
     expect(fetch.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
   });
+  it.each(['uz', 'ru', 'en', 'zh'] as const)('keeps a targeting tier as the requested service, not a brand package (%s)', async (lang) => {
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    vi.stubGlobal('fetch', fetch);
+    const content = getSalesContent(lang);
+    const name = content.serviceGroups.flatMap(group => group.items).find(item => item.id === 'targeting-standard')!.name;
+    render(<LeadModal open onClose={() => {}} presetService={name} source="narxlar" lang={lang} />);
+    fireEvent.change(screen.getByLabelText(/\*$/), { target: { value: '+998901234567' } });
+    fireEvent.click(screen.getByRole('button', { name: getSalesFlow(lang).submit }));
+    await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    expect(JSON.parse(fetch.mock.calls[0][1].body).role).toBe(name);
+  });
   // K-2: reklamadan kelgan mehmon boshqa sahifada yozsa ham manba amoCRM'ga borsin.
   it('sends the stored campaign source with the lead', async () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
