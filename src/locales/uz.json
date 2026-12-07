@@ -141,12 +141,12 @@
   },
   "brandbookPage": {
     "metadata": {
-      "title": "Brendbuk ishlab chiqish Toshkentda — {price} {currency}, {duration}",
-      "description": "Toshkentda brendbuk: {price} {currency}, muddat — {duration}. 60+ betlik PDF: logotip qoidalari, ranglar, shriftlar, maketlar va tone of voice. Shartnoma asosida.",
+      "title": "Brendbuk nima? Toshkentda {price} {currency}, {duration}",
+      "description": "Brendbuk nima va nega kerak: logotip, ranglar, shriftlar va muloqot ohangi qoidalari bitta hujjatda. Toshkentda: {price} {currency}, muddat — {duration}. Shartnoma asosida.",
       "keywords": "brendbuk narxi toshkent, brendbuk ishlab chiqish, brendbuk nima, brend qo'llanmasi"
     },
     "facts": {
-      "title": "Toshkentda brendbuk: narxi, muddati va tarkibi",
+      "title": "Brendbuk nima, qancha turadi va nimalar kiradi",
       "intro": "Jon.Branding'da brendbuk {price} {currency} turadi, muddati — {duration}. Brendbuk — brend qoidalari bitta hujjatda: yangi dizayner kelsa ham tizim buzilmaydi.",
       "faqs": [
         {
@@ -158,12 +158,20 @@
           "a": "{includes}."
         },
         {
-          "q": "Brendbuk nima — oddiy so'z bilan?",
-          "a": "Brendbuk — brend qoidalari yozilgan hujjat: logotipni qanday ishlatish, qaysi ranglar va shriftlar, mijoz bilan qanday gaplashish. Shu sababli har bir yangi dizayner yoki pudratchi bir xil uslubda ishlaydi."
+          "q": "Brendbuk nima va u nima uchun kerak?",
+          "a": "Brendbuk — brendingizning yozma qoidalari: logotipni qayerda va qanday ishlatish, qaysi ranglar va shriftlar, mijoz bilan qanday gaplashish. U brend har xil dizayner, bosmaxona va xodim qo'lida ham bir xil ko'rinishda qolishi uchun kerak."
         },
         {
-          "q": "Brendbuk logotip va firma uslubidan nimasi bilan farq qiladi?",
-          "a": "Logotip — bitta belgi. Firma uslubi — ranglar, shriftlar va maketlar. Brendbuk esa shularni qanday qo'llash qoidalarini bitta hujjatga jamlaydi."
+          "q": "Brendbuk ichida nimalar bo'ladi?",
+          "a": "Odatda: brend haqida qisqa kirish, logotip va uning xavfsiz zonasi, minimal o'lcham, taqiqlangan holatlar, ranglar (CMYK, RGB, HEX), shriftlar, maket namunalari va muloqot ohangi. Bizda aniq tarkib: {includes}."
+        },
+        {
+          "q": "Brendbuk har bir biznesga kerakmi?",
+          "a": "Bir kishi hamma materialni o'zi chiqarsa, shart emas. Filial, franshiza, bir nechta dizayner yoki bosmaxona bilan ishlasangiz, brendbuk bo'lmasa brend tezda tarqalib ketadi. Avval logotip va firma uslubi bo'lishi kerak."
+        },
+        {
+          "q": "Brendbuk, gaydlayn va brend kitobi — farqi bormi?",
+          "a": "Amalda bu bir narsa: brend qoidalari yig'ilgan hujjat. Nomlar har xil, mazmuni — logotip, ranglar, shriftlar va qo'llash qoidalari."
         }
       ]
     },
