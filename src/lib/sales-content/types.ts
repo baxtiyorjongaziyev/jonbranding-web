@@ -8,7 +8,10 @@ export type ServiceId =
   | 'packaging-extra'
   | 'trademark-search'
   | 'trademark-standard'
-  | 'trademark-express';
+  | 'trademark-express'
+  | 'targeting-standard'
+  | 'targeting-premium'
+  | 'targeting-vip';
 
 /**
  * Sotuv kontenti tiplari — barcha tillar shu shaklga bo'ysunadi.

@@ -9,6 +9,7 @@ export const SMOKE_CHECKS = [
   { path: '/uz/narxlar', mustInclude: '<html' },
   { path: '/uz/xizmatlar/car-wrap-design', mustInclude: 'application/ld+json' },
   { path: '/uz/xizmatlar/posm-materiallar', mustInclude: 'application/ld+json' },
+  { path: '/uz/xizmatlar/targeting', mustInclude: 'application/ld+json' },
   { path: '/robots.txt', mustInclude: 'GPTBot' },
   { path: '/sitemap.xml', mustInclude: '<urlset' },
   { path: '/llms.txt', mustInclude: 'jonbranding' },

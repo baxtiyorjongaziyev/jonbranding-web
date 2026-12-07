@@ -206,6 +206,63 @@ const SERVICE_GROUPS: ServiceGroup[] = [
       },
     ],
   },
+  {
+    title: 'Targeted advertising',
+    intro: 'Ad setup and monthly management. The ad budget is paid separately.',
+    items: [
+      {
+        id: 'targeting-standard',
+        cta: 'Talk about targeting',
+        name: 'Targeting — Standard',
+        price: '3 600 000',
+        duration: '1 month',
+        lead: 'We set up ads on one platform and manage them for a month.',
+        deliverables: [
+          '1 platform: Instagram and Facebook, Telegram Ads, Google and YouTube, TikTok or ChatGPT Ads',
+          'Ad account and campaign setup',
+          'Audience selection and daily management',
+          'Pixel and conversion tracking',
+          'Report once a month',
+        ],
+        benefit: 'You see in numbers where the ad money went and how many leads came in.',
+        audience: 'For businesses starting ads on a single platform',
+        note: 'The price covers one month of work. Ad budget and creatives (banners, video) are not included.',
+      },
+      {
+        id: 'targeting-premium',
+        cta: 'Talk about targeting',
+        name: 'Targeting — Premium',
+        price: '6 000 000',
+        duration: '1 month',
+        lead: 'We run ads on up to three platforms and report more often.',
+        deliverables: [
+          'Up to 3 platforms',
+          'Everything in Standard',
+          'Full pixel, event and analytics setup',
+          'Report every 2 weeks',
+        ],
+        benefit: 'You compare which platform brings cheaper leads and move the budget there.',
+        audience: 'For businesses advertising on several platforms',
+        note: 'The price covers one month of work. Ad budget and creatives (banners, video) are not included.',
+      },
+      {
+        id: 'targeting-vip',
+        cta: 'Talk about targeting',
+        name: 'Targeting — VIP',
+        price: '8 400 000',
+        duration: '1 month',
+        lead: 'We fully manage ads on all platforms, with a report every week.',
+        deliverables: [
+          'All 5 platforms: Instagram and Facebook, Telegram Ads, Google and YouTube, TikTok, ChatGPT Ads',
+          'Everything in Premium',
+          'Report every week',
+        ],
+        benefit: 'You see the numbers every week and decide quickly.',
+        audience: 'For businesses with a larger ad budget that want every channel',
+        note: 'The price covers one month of work. Ad budget and creatives (banners, video) are not included.',
+      },
+    ],
+  },
 ];
 
 const PACKAGES = getPackages('en');

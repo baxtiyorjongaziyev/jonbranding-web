@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "title": "定向广告服务 — Instagram、Telegram、Google、TikTok",
+    "description": "定向广告的设置与管理：Instagram、Facebook、Telegram Ads、Google、YouTube、TikTok 和 ChatGPT Ads。月度套餐 {standardPrice} {currency}起。广告预算另计。",
+    "keywords": ["定向广告", "广告投放", "广告代运营", "Instagram 广告", "Telegram Ads", "Google Ads", "TikTok 广告", "ChatGPT Ads", "Jon Branding"]
+  },
+  "hero": {
+    "eyebrow": "定向广告",
+    "title": "让广告到达真正需要的人",
+    "subtitle": "Instagram、Telegram、Google、TikTok 和 ChatGPT Ads，由一个团队负责",
+    "description": "我们设置广告账户、选择受众、每天跟进，并用数字展示结果。每个月您都清楚钱花在了哪里。",
+    "primaryCta": "咨询定向广告",
+    "secondaryCta": "查看套餐"
+  },
+  "platforms": {
+    "title": "我们投放的平台",
+    "items": [
+      { "name": "Instagram 和 Facebook", "description": "信息流、Stories 和 Reels 广告" },
+      { "name": "Telegram Ads", "description": "频道内的官方广告" },
+      { "name": "Google 和 YouTube", "description": "搜索、展示和视频广告" },
+      { "name": "TikTok", "description": "短视频广告" },
+      { "name": "ChatGPT Ads", "description": "ChatGPT 内的广告位" }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "套餐",
+    "title": "月度套餐",
+    "perMonth": "每月",
+    "recommended": "推荐",
+    "note": "价格是我们一个月的服务费。广告预算由您直接支付给平台，不包含在套餐内。横幅和视频由您提供或另行订购。",
+    "tierNames": {
+      "targeting-standard": "标准版",
+      "targeting-premium": "高级版",
+      "targeting-vip": "VIP"
+    }
+  },
+  "problem": {
+    "title": "广告费花了，客户却没来？",
+    "description": "很多企业只用一个“推广”按钮投放广告。广告展示给所有人，却不知道谁看了、谁咨询了。月底预算用完，结果却无法衡量。"
+  },
+  "solution": {
+    "title": "我们把广告变成一套系统",
+    "description": "先明确您卖给谁，再设置账户、像素和广告系列。我们每天跟进：停掉无效的广告，把预算加到有效的广告上。报告中能看到花费、咨询数量和单次咨询成本。"
+  },
+  "included": {
+    "eyebrow": "服务内容",
+    "title": "服务包含什么",
+    "items": [
+      { "title": "广告账户设置", "description": "整理商务账户、支付方式和权限。" },
+      { "title": "受众选择", "description": "按年龄、地区、兴趣和行为精确分组。" },
+      { "title": "启动广告系列", "description": "符合目标的广告系列类型和版位。" },
+      { "title": "每日管理", "description": "每天跟进，把预算转向有效的广告。" },
+      { "title": "像素与分析", "description": "在网站安装像素，跟踪咨询和购买。" },
+      { "title": "报告", "description": "花费、咨询数量和单次咨询成本汇总在一份文件中。" }
+    ]
+  },
+  "notIncluded": {
+    "title": "套餐不包含什么",
+    "items": [
+      "广告预算。由您直接支付给平台。",
+      "横幅、视频和广告文案。由您提供现成素材或另行订购。",
+      "销售团队的工作。咨询由您的团队跟进。"
+    ]
+  },
+  "audience": {
+    "title": "适合谁",
+    "items": [
+      "自己投放过广告但无法衡量结果的企业",
+      "正在推出新产品或开设分店的公司",
+      "网店和电商平台卖家",
+      "服务型企业：诊所、培训中心、美容院、餐厅",
+      "希望同时出现在多个平台的品牌"
+    ]
+  },
+  "process": {
+    "title": "工作流程",
+    "steps": [
+      "需求沟通：明确产品、客户和目标",
+      "设置账户、像素和分析",
+      "启动广告系列",
+      "每天跟进并持续优化广告",
+      "按套餐提供报告，并商定下个月的计划"
+    ]
+  },
+  "cta": {
+    "brandLabel": "Jon.Branding · 定向广告",
+    "title": "一起看看您的广告",
+    "description": "通过简短沟通，我们会告诉您哪个平台和哪个套餐适合您的业务。",
+    "button": "获取咨询"
+  },
+  "faq": {
+    "title": "常见问题",
+    "items": [
+      { "question": "定向广告服务多少钱？", "answer": "共有三个套餐：标准版 {standardPrice} {currency}，高级版 {premiumPrice} {currency}，VIP {vipPrice} {currency}。价格为一个月的服务费。" },
+      { "question": "价格包含广告预算吗？", "answer": "不包含。套餐是我们的服务费。广告预算由您直接支付给平台，金额由您决定。" },
+      { "question": "横幅和视频由谁制作？", "answer": "由您提供现成素材。如有需要，可以另行订购。" },
+      { "question": "多久提供一次报告？", "answer": "标准版每月一次，高级版每两周一次，VIP 每周一次。" },
+      { "question": "你们保证效果吗？", "answer": "我们不承诺具体的销售数量，因为它还取决于产品、价格和销售团队。我们会公开展示花费、咨询数量和单次咨询成本，并根据这些数字持续优化广告。" },
+      { "question": "应该从哪个平台开始？", "answer": "这取决于您的产品和客户。需求沟通后，我们会告诉您哪个平台更合适。" }
+    ]
+  }
+}

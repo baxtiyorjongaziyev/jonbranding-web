@@ -206,6 +206,63 @@ const SERVICE_GROUPS: ServiceGroup[] = [
       },
     ],
   },
+  {
+    title: '定向广告',
+    intro: '广告设置与按月管理。广告预算另行支付。',
+    items: [
+      {
+        id: 'targeting-standard',
+        cta: '咨询定向广告',
+        name: '定向广告 — 标准版',
+        price: '3 600 000',
+        duration: '1 个月',
+        lead: '我们在一个平台上设置广告并管理一个月。',
+        deliverables: [
+          '1 个平台：Instagram 和 Facebook、Telegram Ads、Google 和 YouTube、TikTok 或 ChatGPT Ads',
+          '广告账户与广告系列设置',
+          '受众选择与每日管理',
+          '像素与转化跟踪',
+          '每月 1 次报告',
+        ],
+        benefit: '用数字看清广告费花在哪里、带来多少咨询。',
+        audience: '适合从单一平台开始投放广告的企业',
+        note: '价格为一个月的服务费。广告预算和素材（横幅、视频）不包含在套餐内。',
+      },
+      {
+        id: 'targeting-premium',
+        cta: '咨询定向广告',
+        name: '定向广告 — 高级版',
+        price: '6 000 000',
+        duration: '1 个月',
+        lead: '我们在最多三个平台上投放广告，并更频繁地汇报结果。',
+        deliverables: [
+          '最多 3 个平台',
+          '标准版的全部工作',
+          '像素、事件与分析的完整设置',
+          '每 2 周 1 次报告',
+        ],
+        benefit: '比较哪个平台的咨询成本更低，并把预算转向那里。',
+        audience: '适合在多个平台投放广告的企业',
+        note: '价格为一个月的服务费。广告预算和素材（横幅、视频）不包含在套餐内。',
+      },
+      {
+        id: 'targeting-vip',
+        cta: '咨询定向广告',
+        name: '定向广告 — VIP',
+        price: '8 400 000',
+        duration: '1 个月',
+        lead: '我们全面管理所有平台的广告，每周提供报告。',
+        deliverables: [
+          '全部 5 个平台：Instagram 和 Facebook、Telegram Ads、Google 和 YouTube、TikTok、ChatGPT Ads',
+          '高级版的全部工作',
+          '每周报告',
+        ],
+        benefit: '每周查看数据，快速做出决定。',
+        audience: '适合广告预算较大、希望覆盖所有渠道的企业',
+        note: '价格为一个月的服务费。广告预算和素材（横幅、视频）不包含在套餐内。',
+      },
+    ],
+  },
 ];
 
 const PACKAGES = getPackages('zh');

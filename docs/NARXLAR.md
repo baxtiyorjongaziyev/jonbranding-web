@@ -65,6 +65,21 @@ Eski manzillar: `/tariflar` → `/narxlar`, `/presentation` → `/credentials`
 Patent tekshiruviga qo'shimcha: **har qo‘shimcha sinf +440 000 so'm**.
 Bu alohida xizmat emas — ekspert tekshiruviga qo'shilib ketadigan summa.
 
+### Targeting reklama
+
+Oylik xizmat: narx bir oylik ish haqi. **Reklama byudjeti va kreativlar (banner, video) tarifga kirmaydi.**
+Platformalar: Instagram va Facebook, Telegram Ads, Google va YouTube, TikTok, ChatGPT Ads.
+Sahifa: `/xizmatlar/targeting` (matni `src/locales/targeting-{uz,ru,en,zh}.json`, narx shu yerdan emas, `sales-content` dan).
+
+| Xizmat | Narx (so'm) | Muddat | Platforma | Hisobot |
+|---|---|---|---|---|
+| Targeting — Standart | 3 600 000 | 1 oy | 1 ta | oyiga 1 marta |
+| Targeting — Premium | 6 000 000 | 1 oy | 3 tagacha | 2 haftada 1 marta |
+| Targeting — VIP | 8 400 000 | 1 oy | barcha 5 ta | har hafta |
+
+Hammasida: kabinet va kampaniyalarni sozlash, auditoriya, kundalik boshqaruv, piksel va konversiya kuzatuvi.
+Natija (sotuv soni) kafolati YO'Q, uni o'zingizdan qo'shmang.
+
 ---
 
 ## 3. Paketlar

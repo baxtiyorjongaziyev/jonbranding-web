@@ -65,7 +65,10 @@ export function XizmatlarHero({ lang }: { lang: string; dictionary?: any }) {
     brandbook: '/xizmatlar/brandbook',
     packaging: '/xizmatlar/qadoq-dizayni',
     'trademark-search': '/xizmatlar/patent',
+    'targeting-standard': '/xizmatlar/targeting',
   };
+  /** Kartochkalar tartibi: har xizmat sahifasi bitta kartochka (targeting uchun eng arzon tarif narxi). */
+  const cards = Object.keys(serviceSubpageMap).flatMap((id) => services.filter((service) => service.id === id));
 
   return (
     <section className="atelier-theme jon-home bg-white pt-24 pb-16 md:pt-32 md:pb-24 border-b border-[var(--at-line)] relative overflow-hidden">
@@ -106,9 +109,9 @@ export function XizmatlarHero({ lang }: { lang: string; dictionary?: any }) {
           </div>
         </div>
 
-        {/* 6 Core Services Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.slice(0, 6).map((service) => {
+        {/* Xizmatlar kartochkalari */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {cards.map((service) => {
             const href = getLocalizedPath(serviceSubpageMap[service.id] || '/narxlar');
             return (
               <Link

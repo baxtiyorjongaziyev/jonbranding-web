@@ -206,6 +206,63 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
       },
     ],
   },
+  {
+    title: 'Targeting reklama',
+    intro: 'Reklamani sozlash va har oy boshqarish. Reklama byudjeti alohida to‘lanadi.',
+    items: [
+      {
+        id: 'targeting-standard',
+        cta: 'Targeting bo‘yicha maslahat',
+        name: 'Targeting — Standart',
+        price: '3 600 000',
+        duration: '1 oy',
+        lead: 'Bitta platformada reklamani sozlaymiz va bir oy davomida boshqaramiz.',
+        deliverables: [
+          '1 ta platforma: Instagram va Facebook, Telegram Ads, Google va YouTube, TikTok yoki ChatGPT Ads',
+          'Reklama kabineti va kampaniyalarni sozlash',
+          'Auditoriya tanlash va kundalik boshqaruv',
+          'Piksel va konversiya kuzatuvi',
+          'Oyiga 1 marta hisobot',
+        ],
+        benefit: 'Reklama puli qayerga ketgani va nechta ariza kelgani raqamlarda ko‘rinadi.',
+        audience: 'Reklamani bitta platformadan boshlayotgan biznes uchun',
+        note: 'Narx bir oylik ish uchun. Reklama byudjeti va kreativlar (banner, video) tarifga kirmaydi.',
+      },
+      {
+        id: 'targeting-premium',
+        cta: 'Targeting bo‘yicha maslahat',
+        name: 'Targeting — Premium',
+        price: '6 000 000',
+        duration: '1 oy',
+        lead: 'Uchtagacha platformada reklamani birga yuritamiz va natijani tez-tez ko‘rsatamiz.',
+        deliverables: [
+          '3 tagacha platforma',
+          'Standart tarifdagi barcha ishlar',
+          'Piksel, hodisalar va analitikani to‘liq sozlash',
+          '2 haftada 1 marta hisobot',
+        ],
+        benefit: 'Qaysi platforma arzonroq ariza berayotganini solishtirib, byudjetni o‘sha yerga yo‘naltirasiz.',
+        audience: 'Bir nechta platformada reklama berayotgan biznes uchun',
+        note: 'Narx bir oylik ish uchun. Reklama byudjeti va kreativlar (banner, video) tarifga kirmaydi.',
+      },
+      {
+        id: 'targeting-vip',
+        cta: 'Targeting bo‘yicha maslahat',
+        name: 'Targeting — VIP',
+        price: '8 400 000',
+        duration: '1 oy',
+        lead: 'Barcha platformalarda reklamani to‘liq boshqaramiz, hisobot har hafta.',
+        deliverables: [
+          'Barcha 5 platforma: Instagram va Facebook, Telegram Ads, Google va YouTube, TikTok, ChatGPT Ads',
+          'Premium tarifdagi barcha ishlar',
+          'Har hafta hisobot',
+        ],
+        benefit: 'Har hafta raqamlarni ko‘rib, qarorni tez qabul qilasiz.',
+        audience: 'Reklamaga katta byudjet ajratadigan va barcha kanallarda ko‘rinmoqchi bo‘lgan biznes uchun',
+        note: 'Narx bir oylik ish uchun. Reklama byudjeti va kreativlar (banner, video) tarifga kirmaydi.',
+      },
+    ],
+  },
 ];
 
 /** Ekspert tekshiruv (`/expert-tekshiruv`) — narx va muddat shu yozuvdan olinadi. */
