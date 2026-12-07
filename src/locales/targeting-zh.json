@@ -10,7 +10,8 @@
     "subtitle": "Instagram、Telegram、Google、TikTok 和 ChatGPT Ads，由一个团队负责",
     "description": "我们设置广告账户、选择受众、每天跟进，并用数字展示结果。每个月您都清楚钱花在了哪里。",
     "primaryCta": "咨询定向广告",
-    "secondaryCta": "查看套餐"
+    "secondaryCta": "查看套餐",
+    "report": { "label": "报告示例", "spend": "花费", "leads": "咨询数", "costPerLead": "单次咨询成本", "byPlatform": "按平台" }
   },
   "platforms": {
     "title": "我们投放的平台",

@@ -10,7 +10,8 @@
     "subtitle": "Instagram, Telegram, Google, TikTok va ChatGPT Ads bitta jamoada",
     "description": "Reklama kabinetini sozlaymiz, auditoriyani tanlaymiz, har kuni kuzatamiz va natijani raqamlar bilan ko‘rsatamiz. Har oy pulingiz qayerga ketganini aniq bilasiz.",
     "primaryCta": "Targeting bo‘yicha maslahat",
-    "secondaryCta": "Tariflarni ko‘rish"
+    "secondaryCta": "Tariflarni ko‘rish",
+    "report": { "label": "Hisobot namunasi", "spend": "Sarf", "leads": "Arizalar", "costPerLead": "Ariza narxi", "byPlatform": "Platformalar bo‘yicha" }
   },
   "platforms": {
     "title": "Qaysi platformalarda ishlaymiz",

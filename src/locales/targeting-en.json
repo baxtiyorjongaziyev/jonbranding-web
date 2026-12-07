@@ -10,7 +10,8 @@
     "subtitle": "Instagram, Telegram, Google, TikTok and ChatGPT Ads with one team",
     "description": "We set up the ad account, choose the audience, watch the ads every day and show the result in numbers. Every month you know exactly where the money went.",
     "primaryCta": "Talk about targeting",
-    "secondaryCta": "See the plans"
+    "secondaryCta": "See the plans",
+    "report": { "label": "Sample report", "spend": "Spend", "leads": "Leads", "costPerLead": "Cost per lead", "byPlatform": "By platform" }
   },
   "platforms": {
     "title": "Platforms we work with",
