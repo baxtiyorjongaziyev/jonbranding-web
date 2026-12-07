@@ -7,34 +7,34 @@
   "tiers": {
     "targeting-standard": {
       "name": "Targeting — Standard",
-      "lead": "We set up ads on one platform and manage them for a month.",
+      "lead": "We set up ads on Instagram and manage them for a month.",
       "deliverables": [
-        "1 platform: Instagram and Facebook, Telegram Ads, Google and YouTube, TikTok or ChatGPT Ads",
+        "1 platform: Instagram",
         "Ad account and campaign setup",
         "Audience selection and daily management",
         "Pixel and conversion tracking",
         "Report once a month"
       ],
       "benefit": "You see in numbers where the ad money went and how many leads came in.",
-      "audience": "For businesses starting ads on a single platform"
+      "audience": "For businesses starting their ads on Instagram"
     },
     "targeting-premium": {
       "name": "Targeting — Premium",
-      "lead": "We run ads on up to three platforms and report more often.",
+      "lead": "We run ads on Facebook, Instagram and Telegram and report more often.",
       "deliverables": [
-        "Up to 3 platforms",
+        "3 platforms: Facebook, Instagram, Telegram Ads",
         "Everything in Standard",
         "Full pixel, event and analytics setup",
         "Report every 2 weeks"
       ],
       "benefit": "You compare which platform brings cheaper leads and move the budget there.",
-      "audience": "For businesses advertising on several platforms"
+      "audience": "For businesses advertising on Facebook, Instagram and Telegram"
     },
     "targeting-vip": {
       "name": "Targeting — VIP",
       "lead": "We fully manage ads on all platforms, with a report every week.",
       "deliverables": [
-        "All 5 platforms: Instagram and Facebook, Telegram Ads, Google and YouTube, TikTok, ChatGPT Ads",
+        "All platforms: Instagram, Facebook, Telegram Ads, Google and YouTube, TikTok, ChatGPT Ads",
         "Everything in Premium",
         "Report every week"
       ],

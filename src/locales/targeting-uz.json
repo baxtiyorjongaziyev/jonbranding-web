@@ -97,7 +97,7 @@
       { "question": "Banner va videolarni kim tayyorlaydi?", "answer": "Tayyor materiallarni siz berasiz. Kerak bo‘lsa, ularni alohida buyurtma qilishingiz mumkin." },
       { "question": "Hisobot qanchalik tez-tez beriladi?", "answer": "Standart tarifda oyiga bir marta, Premiumda ikki haftada bir marta, VIPda har hafta." },
       { "question": "Natija kafolatlanadimi?", "answer": "Aniq sotuv sonini va’da qilmaymiz, chunki u mahsulot, narx va sotuv bo‘limiga ham bog‘liq. Biz sarf, arizalar soni va ariza narxini ochiq ko‘rsatamiz va shu raqamlar asosida reklamani yaxshilab boramiz." },
-      { "question": "Qaysi platformadan boshlash kerak?", "answer": "Bu mahsulot va mijozingizga bog‘liq. Brifdan keyin qaysi platforma mos kelishini aytamiz." }
+      { "question": "Qaysi platformadan boshlash kerak?", "answer": "Bu mahsulot va mijozingizga bog‘liq. Standart tarif Instagramda, Premium Facebook, Instagram va Telegramda, VIP barcha platformalarda ishlaydi. Brifdan keyin qaysi biri mos kelishini aytamiz." }
     ]
   }
 }

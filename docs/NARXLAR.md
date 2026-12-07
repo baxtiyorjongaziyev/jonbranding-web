@@ -73,9 +73,9 @@ Sahifa: `/xizmatlar/targeting` (matni `src/locales/targeting-{uz,ru,en,zh}.json`
 
 | Xizmat | Narx (so'm) | Muddat | Platforma | Hisobot |
 |---|---|---|---|---|
-| Targeting — Standart | 3 600 000 | 1 oy | 1 ta | oyiga 1 marta |
-| Targeting — Premium | 6 000 000 | 1 oy | 3 tagacha | 2 haftada 1 marta |
-| Targeting — VIP | 8 400 000 | 1 oy | barcha 5 ta | har hafta |
+| Targeting — Standart | 3 600 000 | 1 oy | Instagram | oyiga 1 marta |
+| Targeting — Premium | 6 000 000 | 1 oy | Facebook, Instagram, Telegram | 2 haftada 1 marta |
+| Targeting — VIP | 8 400 000 | 1 oy | barchasi | har hafta |
 
 Hammasida: kabinet va kampaniyalarni sozlash, auditoriya, kundalik boshqaruv, piksel va konversiya kuzatuvi.
 Natija (sotuv soni) kafolati YO'Q, uni o'zingizdan qo'shmang.

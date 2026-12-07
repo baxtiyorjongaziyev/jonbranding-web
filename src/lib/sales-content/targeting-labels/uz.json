@@ -7,34 +7,34 @@
   "tiers": {
     "targeting-standard": {
       "name": "Targeting — Standart",
-      "lead": "Bitta platformada reklamani sozlaymiz va bir oy davomida boshqaramiz.",
+      "lead": "Instagramda reklamani sozlaymiz va bir oy davomida boshqaramiz.",
       "deliverables": [
-        "1 ta platforma: Instagram va Facebook, Telegram Ads, Google va YouTube, TikTok yoki ChatGPT Ads",
+        "1 ta platforma: Instagram",
         "Reklama kabineti va kampaniyalarni sozlash",
         "Auditoriya tanlash va kundalik boshqaruv",
         "Piksel va konversiya kuzatuvi",
         "Oyiga 1 marta hisobot"
       ],
       "benefit": "Reklama puli qayerga ketgani va nechta ariza kelgani raqamlarda ko‘rinadi.",
-      "audience": "Reklamani bitta platformadan boshlayotgan biznes uchun"
+      "audience": "Reklamani Instagramdan boshlayotgan biznes uchun"
     },
     "targeting-premium": {
       "name": "Targeting — Premium",
-      "lead": "Uchtagacha platformada reklamani birga yuritamiz va natijani tez-tez ko‘rsatamiz.",
+      "lead": "Facebook, Instagram va Telegramda reklamani birga yuritamiz va natijani tez-tez ko‘rsatamiz.",
       "deliverables": [
-        "3 tagacha platforma",
+        "3 ta platforma: Facebook, Instagram, Telegram Ads",
         "Standart tarifdagi barcha ishlar",
         "Piksel, hodisalar va analitikani to‘liq sozlash",
         "2 haftada 1 marta hisobot"
       ],
       "benefit": "Qaysi platforma arzonroq ariza berayotganini solishtirib, byudjetni o‘sha yerga yo‘naltirasiz.",
-      "audience": "Bir nechta platformada reklama berayotgan biznes uchun"
+      "audience": "Facebook, Instagram va Telegramda birga reklama beradigan biznes uchun"
     },
     "targeting-vip": {
       "name": "Targeting — VIP",
       "lead": "Barcha platformalarda reklamani to‘liq boshqaramiz, hisobot har hafta.",
       "deliverables": [
-        "Barcha 5 platforma: Instagram va Facebook, Telegram Ads, Google va YouTube, TikTok, ChatGPT Ads",
+        "Barcha platformalar: Instagram, Facebook, Telegram Ads, Google va YouTube, TikTok, ChatGPT Ads",
         "Premium tarifdagi barcha ishlar",
         "Har hafta hisobot"
       ],
