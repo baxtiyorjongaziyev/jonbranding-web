@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { client } from '@/sanity/lib/client';
 import { safeCompare } from '@/lib/security';
 import { logger } from '@/lib/logger';
-import { escapeTelegramHtml, sendTelegramIfConfigured } from '@/lib/services/telegram-service';
+import { escapeTelegramHtml, opsChatId, sendTelegramIfConfigured } from '@/lib/services/telegram-service';
 import { getSanityWriteToken, SANITY_WRITE_TOKEN_ENV } from '@/lib/sanity-write';
 import { DUPLICATE_PORTFOLIO_IDS } from '@/lib/portfolio-corrections';
 import { publishOrganizationPost } from '@/lib/linkedin-autopilot/linkedin-api';
@@ -23,7 +23,7 @@ function isCronRequest(req: NextRequest): boolean {
 }
 
 async function notifyOwner(text: string) {
-  const chatId = (process.env.BLOG_TELEGRAM_CHAT_ID || process.env.TELEGRAM_ADMIN_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '').trim();
+  const chatId = opsChatId(process.env.BLOG_TELEGRAM_CHAT_ID);
   await sendTelegramIfConfigured(
     (process.env.TELEGRAM_BOT_TOKEN || '').trim(),
     chatId,

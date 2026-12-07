@@ -7,7 +7,7 @@ import { logger } from '@/lib/logger';
 import { slugify } from '@/lib/slug';
 import { SITE_URL } from '@/lib/seo';
 import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
-import { escapeTelegramHtml, sendTelegramIfConfigured } from '@/lib/services/telegram-service';
+import { escapeTelegramHtml, opsChatId, sendTelegramIfConfigured } from '@/lib/services/telegram-service';
 import {
   getSanityWriteDiagnostic,
   getSanityWriteToken,
@@ -38,7 +38,7 @@ function isBlogCronRequest(req: NextRequest): boolean {
 type SanityWriter = ReturnType<typeof client.withConfig>;
 
 async function notifyOwner(text: string) {
-  const chatId = (process.env.BLOG_TELEGRAM_CHAT_ID || process.env.TELEGRAM_ADMIN_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '').trim();
+  const chatId = opsChatId(process.env.BLOG_TELEGRAM_CHAT_ID);
   await sendTelegramIfConfigured(
     (process.env.TELEGRAM_BOT_TOKEN || '').trim(),
     chatId,

@@ -116,7 +116,7 @@ export async function generatePost(source: PostSource, previousIssues: PostIssue
       contents: [{ parts: [{ text: buildPrompt(source, previousIssues) }] }],
       generationConfig: { temperature: 0.7, maxOutputTokens: 3_000, responseMimeType: 'application/json' },
     },
-    { apiKey, preferredModel: process.env.BLOG_GEMINI_MODEL?.trim() || undefined, timeoutMs: 60_000 },
+    { apiKey, preferredModel: process.env.BLOG_GEMINI_MODEL?.trim() || undefined, timeoutMs: 45_000 },
   );
   return parsePost(data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '', sourceLink(source));
 }
