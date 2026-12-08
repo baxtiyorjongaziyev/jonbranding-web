@@ -141,12 +141,12 @@
   },
   "brandbookPage": {
     "metadata": {
-      "title": "Brandbook Development in Tashkent — {price} {currency}, {duration}",
-      "description": "Brandbook in Tashkent: {price} {currency}, timeline — {duration}. A 60+ page PDF guide: logo rules, colours, fonts, layouts and tone of voice. Contract-based work.",
+      "title": "What Is a Brandbook? Tashkent — {price} {currency}, {duration}",
+      "description": "What a brandbook is and why you need one: logo, colour, font and tone-of-voice rules in one document. In Tashkent: {price} {currency}, timeline — {duration}. Contract-based work.",
       "keywords": "brandbook price tashkent, brandbook development, what is a brandbook, brand guidelines uzbekistan"
     },
     "facts": {
-      "title": "Brandbook in Tashkent: price, timeline and what is included",
+      "title": "What is a brandbook, how much it costs and what is included",
       "intro": "A brandbook at Jon.Branding costs {price} {currency} and takes {duration}. A brandbook is the rules of your brand in one document, so the system holds when a new designer joins.",
       "faqs": [
         {
@@ -158,12 +158,20 @@
           "a": "{includes}."
         },
         {
-          "q": "What is a brandbook, in simple words?",
-          "a": "A brandbook is a document with the rules of your brand: how to use the logo, which colours and fonts to apply, how to speak to customers. With it, any new designer or contractor produces materials in one consistent style."
+          "q": "What is a brandbook and why do you need one?",
+          "a": "A brandbook is the written rules of your brand: where and how to use the logo, which colours and fonts to apply, how to speak to customers. It keeps the brand looking the same in the hands of different designers, printers and employees."
         },
         {
-          "q": "How is a brandbook different from a logo and a visual identity?",
-          "a": "A logo is a single mark. A visual identity is the colours, fonts and layouts. A brandbook collects the rules for applying them in one document."
+          "q": "What goes into a brandbook?",
+          "a": "Typically: a short brand introduction, the logo and its clear space, minimum sizes, misuse examples, colours (CMYK, RGB, HEX), fonts, layout examples and tone of voice. In ours: {includes}."
+        },
+        {
+          "q": "Does every business need a brandbook?",
+          "a": "Not if one person produces all the materials. With branches, a franchise, several designers or printers, a brand without a brandbook drifts apart quickly. A logo and visual identity come first."
+        },
+        {
+          "q": "Brandbook, brand guidelines, brand book — is there a difference?",
+          "a": "In practice they are the same thing: a document with the rules of the brand. The names vary; the content is the logo, colours, fonts and usage rules."
         }
       ]
     },
