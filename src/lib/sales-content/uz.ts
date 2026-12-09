@@ -1,4 +1,5 @@
 import { getPackages } from './packages';
+import { getTargetingGroup } from './targeting';
 /**
  * Sotuv kontenti — O'ZBEK (asosiy til).
  *
@@ -206,6 +207,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
       },
     ],
   },
+  getTargetingGroup('uz'),
 ];
 
 /** Ekspert tekshiruv (`/expert-tekshiruv`) — narx va muddat shu yozuvdan olinadi. */

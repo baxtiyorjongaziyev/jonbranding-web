@@ -1,4 +1,5 @@
 import { getPackages } from './packages';
+import { getTargetingGroup } from './targeting';
 /**
  * Sotuv kontenti — XITOY tili.
  *
@@ -206,6 +207,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
       },
     ],
   },
+  getTargetingGroup('zh'),
 ];
 
 const PACKAGES = getPackages('zh');

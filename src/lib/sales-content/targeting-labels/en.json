@@ -1,0 +1,45 @@
+{
+  "title": "Targeted advertising",
+  "intro": "Ad setup and monthly management. The ad budget is paid separately.",
+  "cta": "Talk about targeting",
+  "duration": "1 month",
+  "note": "The price covers one month of work. Ad budget and creatives (banners, video) are not included.",
+  "tiers": {
+    "targeting-standard": {
+      "name": "Targeting — Standard",
+      "lead": "We set up ads on Instagram and manage them for a month.",
+      "deliverables": [
+        "1 platform: Instagram",
+        "Ad account and campaign setup",
+        "Audience selection and daily management",
+        "Pixel and conversion tracking",
+        "Report once a month"
+      ],
+      "benefit": "You see in numbers where the ad money went and how many leads came in.",
+      "audience": "For businesses starting their ads on Instagram"
+    },
+    "targeting-premium": {
+      "name": "Targeting — Premium",
+      "lead": "We run ads on Facebook, Instagram and Telegram and report more often.",
+      "deliverables": [
+        "3 platforms: Facebook, Instagram, Telegram Ads",
+        "Everything in Standard",
+        "Full pixel, event and analytics setup",
+        "Report every 2 weeks"
+      ],
+      "benefit": "You compare which platform brings cheaper leads and move the budget there.",
+      "audience": "For businesses advertising on Facebook, Instagram and Telegram"
+    },
+    "targeting-vip": {
+      "name": "Targeting — VIP",
+      "lead": "We fully manage ads on all platforms, with a report every week.",
+      "deliverables": [
+        "All platforms: Instagram, Facebook, Telegram Ads, Google and YouTube, TikTok, ChatGPT Ads",
+        "Everything in Premium",
+        "Report every week"
+      ],
+      "benefit": "You see the numbers every week and decide quickly.",
+      "audience": "For businesses with a larger ad budget that want every channel"
+    }
+  }
+}

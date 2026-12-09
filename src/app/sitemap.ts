@@ -33,6 +33,7 @@ const staticRoutes = [
   '/xizmatlar/qadoq-dizayni',
   '/xizmatlar/car-wrap-design',
   '/xizmatlar/posm-materiallar',
+  '/xizmatlar/targeting',
   '/xizmatlar/brandbook',
   '/xizmatlar/patent',
   '/xizmatlar/patent-kalkulyatori',

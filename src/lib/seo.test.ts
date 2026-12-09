@@ -92,6 +92,7 @@ describe('SEO entity and AI referral helpers', () => {
         'https://www.jonbranding.uz/xizmatlar/patent',
         'https://www.jonbranding.uz/xizmatlar/posm-materiallar',
         'https://www.jonbranding.uz/xizmatlar/car-wrap-design',
+        'https://www.jonbranding.uz/xizmatlar/targeting',
       ]),
     );
   });
