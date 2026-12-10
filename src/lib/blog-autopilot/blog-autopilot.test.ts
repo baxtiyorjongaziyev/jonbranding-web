@@ -72,6 +72,21 @@ describe('topics', () => {
     expect(next.id).not.toBe(first.id);
   });
 
+  it('does not treat the same industry angle of another service as a duplicate', () => {
+    const angles = allTopics().filter((t) => t.id.includes('-soha-'));
+    for (const topic of angles) {
+      const others = angles.filter((other) => other.clusterId !== topic.clusterId).map((other) => ({ title: other.title }));
+      expect(isDuplicateTopic(topic, others), topic.id).toBe(false);
+      expect(isDuplicateTopic(topic, [{ title: topic.title }]), topic.id).toBe(true);
+    }
+  });
+
+  it('maps every seed title given manually to its own cluster', () => {
+    for (const cluster of TOPIC_CLUSTERS) {
+      for (const seed of cluster.seeds) expect(topicFromTitle(seed).clusterId, seed).toBe(cluster.id);
+    }
+  });
+
   it('rotates clusters day by day and returns null when exhausted', () => {
     const a = pickTopic([], new Date('2026-12-01T04:00:00Z'))!;
     const b = pickTopic([], new Date('2026-12-02T04:00:00Z'))!;
