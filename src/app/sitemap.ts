@@ -201,4 +201,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [...staticPages, ...uzOnlyPages, ...uniqueBlogEntries, ...(await getPortfolioEntries())];
 }
 
-export const revalidate = 3600;
+export const revalidate = 86400;

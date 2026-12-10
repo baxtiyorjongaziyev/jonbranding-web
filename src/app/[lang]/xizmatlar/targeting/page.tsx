@@ -9,7 +9,7 @@ import { buildLandingMetadata, toLandingLocale } from '@/lib/service-pages/landi
 import { fillTargetingTokens, getTargetingTiers } from '@/lib/service-pages/targeting';
 import { getPageAlternates } from '@/lib/seo';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const PATH = '/xizmatlar/targeting';
 const COPY_BY_LANG: Record<string, typeof targetingUz> = { uz: targetingUz, ru: targetingRu, en: targetingEn, zh: targetingZh };

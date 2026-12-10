@@ -5,7 +5,7 @@ import { getDictionary, Locale } from '@/lib/dictionaries';
 import PortfolioListClient from '@/components/portfolio-list-client';
 import { getPageAlternates } from '@/lib/seo';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 type Props = {
   params: Promise<{ lang: string }>;

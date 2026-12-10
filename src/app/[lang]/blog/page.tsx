@@ -13,7 +13,7 @@ import { ORGANIZATION_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo';
 import { getSortedPostsData } from '@/lib/blog-posts';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ lang: string }> };
 
