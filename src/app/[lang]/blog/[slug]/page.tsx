@@ -27,7 +27,7 @@ import { TOPIC_CLUSTERS } from '@/lib/blog-autopilot/topics';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 

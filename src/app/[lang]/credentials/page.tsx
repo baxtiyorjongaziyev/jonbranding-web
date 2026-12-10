@@ -12,7 +12,7 @@ import type { CredCase, CredLogo, CredQuote } from './credentials-client';
 
 const VALID_LOCALES: Locale[] = ['uz', 'ru', 'en', 'zh'];
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 /**
  * Sotuvchi uchun taqdimot sahifasi. Link bilan ochiq, lekin qidiruv tizimlari

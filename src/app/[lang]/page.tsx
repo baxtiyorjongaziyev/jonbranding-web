@@ -15,7 +15,7 @@ import {
 import { ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
 import { getSalesFlow } from '@/lib/sales-flow';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 type Props = {
   params: Promise<{ lang: string }>;
