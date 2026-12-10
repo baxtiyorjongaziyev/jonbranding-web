@@ -102,6 +102,16 @@ Car wrap uchun plyonka va bosma sifatini qanday tanlash
 Avtomobil brendlashda telefon raqami va QR-kod joylashuvi
 Avtopark brendlash: bir xil uslubni saqlash
 Mashina brendlash dizayni necha kunda tayyorlanadi
+
+# targeting | /xizmatlar/targeting | Targeting reklama | targeting reklama; targetolog xizmati; Instagram reklama
+Targeting reklama nima va oddiy “ko‘tarish” tugmasidan farqi
+Instagram reklamasi uchun auditoriya qanday tanlanadi
+Reklama byudjeti va targetolog xizmati haqi: ikkalasi nega alohida
+Bitta ariza narxi qanday hisoblanadi va uni nima oshiradi
+Piksel nima va saytga nega o‘rnatiladi
+Telegram Ads qanday ishlaydi va kimlarga mos keladi
+Targetologdan qanday hisobot so‘rash kerak: 5 ta ko‘rsatkich
+Reklama ishlamayotganini bildiruvchi belgilar va birinchi tekshiruvlar
 `;
 
 /** Ko'p qatorli matn -> bo'sh bo'lmagan qatorlar ro'yxati. */
@@ -183,12 +193,23 @@ export function allTopics(): BlogTopic[] {
 
 export type ExistingPost = { title?: string; slug?: string; autopilotTopicId?: string };
 
+/**
+ * Soha burchagi sarlavhalari bir xil qolipda ("{soha} uchun {xizmat}: amaliy yo‘riqnoma"), shuning uchun
+ * boshqa xizmatning shu sohadagi maqolasi ham o'xshash chiqadi. Ular takror sanalmasligi uchun
+ * solishtirilayotgan matnda xizmat nomi ham bo'lishi shart.
+ */
+function sameSubject(topic: BlogTopic, text: string): boolean {
+  if (titleSimilarity(topic.title, text) < DUPLICATE_THRESHOLD) return false;
+  if (!topic.id.includes('-soha-')) return true;
+  return normalizeTitle(text).includes(normalizeTitle(topic.serviceName));
+}
+
 export function isDuplicateTopic(topic: BlogTopic, existing: ExistingPost[]): boolean {
   return existing.some(
     (post) =>
       post.autopilotTopicId === topic.id ||
-      (post.title ? titleSimilarity(topic.title, post.title) >= DUPLICATE_THRESHOLD : false) ||
-      (post.slug ? titleSimilarity(topic.title, post.slug.replace(/-/g, ' ')) >= DUPLICATE_THRESHOLD : false),
+      (post.title ? sameSubject(topic, post.title) : false) ||
+      (post.slug ? sameSubject(topic, post.slug.replace(/-/g, ' ')) : false),
   );
 }
 
@@ -211,7 +232,7 @@ export function pickTopic(existing: ExistingPost[], now: Date = new Date()): Blo
 export function topicFromTitle(title: string): BlogTopic {
   const scored = TOPIC_CLUSTERS.map((cluster) => ({
     cluster,
-    score: Math.max(...[cluster.serviceName, ...cluster.keywords].map((k) => titleSimilarity(title, k))),
+    score: Math.max(...[cluster.serviceName, ...cluster.keywords, ...cluster.seeds].map((k) => titleSimilarity(title, k))),
   })).sort((a, b) => b.score - a.score);
   const cluster = scored[0].cluster;
   return {

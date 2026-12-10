@@ -11,7 +11,7 @@ va blog sahifalari indeksatsiyasini har hafta ko'rib turing.
 Cloudflare cron 0 4,6,8 * * * (09:00 Toshkent; Gemini band bo'lsa 11:00 va 13:00 da qayta urinadi)
   → security-worker.mjs `scheduled()` → GET /api/blog-agent (Bearer CRON_SECRET)
   → bugun maqola bormi? bo'lsa — to'xtaydi (qayta urinishdan himoya)
-  → mavzu: src/lib/blog-autopilot/topics.ts (8 klaster, kunma-kun aylanadi,
+  → mavzu: src/lib/blog-autopilot/topics.ts (9 klaster, kunma-kun aylanadi,
      Sanity'dagi postlar bilan autopilotTopicId + sarlavha o'xshashligi bo'yicha dedup)
   → Gemini (BLOG_GEMINI_MODEL, standart gemini-3.8-flash, 404/429/5xx da zaxira modellar) → JSON maqola
   → sifat qo'riqchisi (quality.ts); o'tmasa xatolar bilan 1 marta qayta yozdiradi
@@ -102,5 +102,5 @@ To'liq zanjir testi (mock): `src/app/api/blog-agent/route.test.ts`.
 
 ## Mavzu rejasi tugasa
 
-8 klaster × (8 seed + 8 soha burchagi) ≈ 128 mavzu (~4 oy). Tugaganda avtomat to'xtaydi va
+9 klaster × (8 seed + 8 soha burchagi) ≈ 144 mavzu (~5 oy). Tugaganda avtomat to'xtaydi va
 Telegram'ga xabar yuboradi — `topics.ts`ga yangi seed qo'shing.
