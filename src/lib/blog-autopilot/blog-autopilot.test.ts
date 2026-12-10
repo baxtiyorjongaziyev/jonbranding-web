@@ -55,10 +55,10 @@ describe('quality gate', () => {
 });
 
 describe('topics', () => {
-  it('covers all 8 services with a /xizmatlar link and unique ids', () => {
-    expect(TOPIC_CLUSTERS.map((c) => c.id)).toHaveLength(8);
+  it('covers all 9 services with a /xizmatlar link and unique ids', () => {
+    expect(TOPIC_CLUSTERS.map((c) => c.id)).toHaveLength(9);
     expect(new Set(TOPIC_CLUSTERS.map((c) => c.serviceHref))).toEqual(
-      new Set(['logo-dizayni', 'qadoq-dizayni', 'patent', 'brandbook', 'neyming', 'firmenniy-stil', 'posm-materiallar', 'car-wrap-design'].map((slug) => `/xizmatlar/${slug}`)),
+      new Set(['logo-dizayni', 'qadoq-dizayni', 'patent', 'brandbook', 'neyming', 'firmenniy-stil', 'posm-materiallar', 'car-wrap-design', 'targeting'].map((slug) => `/xizmatlar/${slug}`)),
     );
     const ids = allTopics().map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);

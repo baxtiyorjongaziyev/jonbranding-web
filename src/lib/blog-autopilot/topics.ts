@@ -102,6 +102,16 @@ Car wrap uchun plyonka va bosma sifatini qanday tanlash
 Avtomobil brendlashda telefon raqami va QR-kod joylashuvi
 Avtopark brendlash: bir xil uslubni saqlash
 Mashina brendlash dizayni necha kunda tayyorlanadi
+
+# targeting | /xizmatlar/targeting | Targeting reklama | targeting reklama; targetolog xizmati; Instagram reklama
+Targeting reklama nima va oddiy “ko‘tarish” tugmasidan farqi
+Instagram reklamasi uchun auditoriya qanday tanlanadi
+Reklama byudjeti va targetolog xizmati haqi: ikkalasi nega alohida
+Bitta ariza narxi qanday hisoblanadi va uni nima oshiradi
+Piksel nima va saytga nega o‘rnatiladi
+Telegram Ads qanday ishlaydi va kimlarga mos keladi
+Targetologdan qanday hisobot so‘rash kerak: 5 ta ko‘rsatkich
+Reklama ishlamayotganini bildiruvchi belgilar va birinchi tekshiruvlar
 `;
 
 /** Ko'p qatorli matn -> bo'sh bo'lmagan qatorlar ro'yxati. */
