@@ -44,7 +44,7 @@ Eski manzillar: `/tariflar` → `/narxlar`, `/presentation` → `/credentials`
 | Brend strategiyasi | 48 000 000 | — |
 | Neyming — nom ishlab chiqish | 10 000 000 | 10 kun |
 | Logotip | 8 000 000 | 7 kun |
-| Firma uslubi | 18 000 000 | 10 kun |
+| Firma uslubi | 18 000 000 | 7 kun |
 | Brendbuk — qo‘llash qoidalari | 24 000 000 | 7 kun |
 
 ### Qadoq
