@@ -81,7 +81,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         cta: 'Консультация по фирменному стилю',
         name: "Фирменный стиль",
         price: '18 000 000',
-        duration: '10 дней',
+        duration: '7 дней',
         lead: 'Логотип — это один знак. Фирменный стиль — узнаваемость бренда везде.',
         deliverables: [
           'Цветовая палитра (Pantone, CMYK, RGB, HEX)',

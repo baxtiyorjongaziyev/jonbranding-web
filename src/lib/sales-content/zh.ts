@@ -81,7 +81,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         cta: '视觉识别咨询',
         name: "视觉识别系统",
         price: '18 000 000',
-        duration: '10 天',
+        duration: '7 天',
         lead: '标志只是一个符号。视觉识别系统让品牌在任何地方都被认出来。',
         deliverables: [
           '色彩体系（Pantone、CMYK、RGB、HEX）',

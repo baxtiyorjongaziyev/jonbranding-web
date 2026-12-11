@@ -203,9 +203,10 @@ export function getSiteEntityGraph(locale: Locale) {
             'Thursday',
             'Friday',
             'Saturday',
+            'Sunday',
           ],
-          opens: '09:00',
-          closes: '20:00',
+          opens: '10:00',
+          closes: '19:00',
         },
         areaServed: [
           { '@type': 'Country', name: 'Uzbekistan' },

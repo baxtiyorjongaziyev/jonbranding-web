@@ -81,7 +81,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         cta: 'Firma uslubi bo‘yicha maslahat',
         name: "Firma uslubi",
         price: '18 000 000',
-        duration: '10 kun',
+        duration: '7 kun',
         lead: 'Logotip — bitta belgi. Firma uslubi — ranglar, shriftlar va grafik elementlarning turli materiallarda bir xil ishlashi.',
         deliverables: [
           'Rang palitrasi (Pantone, CMYK, RGB, HEX)',
