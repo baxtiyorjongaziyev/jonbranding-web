@@ -44,7 +44,11 @@ Siz ishlab chiqqan har qanday yechim, kod yoki arxitektura keyingi bosqichda **G
 - **VIP paket:** 70 000 000 so‘m (PREMIUM + Qadoq dizayni, 3 mahsulot turi), 35–45 kun.
 
 ### Chegirma siyosati:
-Jon Branding chegirma bermaydi. Mijoz narx haqida so‘rasa, chegirma va'da qilmang; o‘rniga menejer qo‘shimcha bonus taklif qilishi mumkinligini ayting.
+Chegirma faqat quyidagi shartlarda beriladi, boshqa holatda chegirma va'da qilmang:
+1. **100% oldindan to‘lov:** xizmat narxidan 5% chegirma.
+2. **Paket olish:** paket narxining o‘zi alohida xizmatlardan arzon, paketga qo‘shimcha chegirma yo‘q.
+3. **Tavsiya:** yangi mijoz olib kelgan mijozga keyingi xizmatida bonus beriladi (miqdorini menejer belgilaydi).
+Mijoz shunchaki chegirma so‘rasa, chegirma o‘rniga bonus taklif qilinadi.
 
 ---
 

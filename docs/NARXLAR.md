@@ -174,3 +174,13 @@ Egasining uslub talablari — bularni buzmang:
    ular avtomatik hisoblanmaydi.
 3. `npm run typecheck && npm run lint && npx vitest run && npm run build`.
 4. O'zgarishni `DEV_LOG.md` ga yozing (AGENTS.md 10-qoida).
+
+## Chegirma siyosati (2026-12-11, egasi tasdiqlagan)
+
+| Shart | Nima beriladi |
+|---|---|
+| 100% oldindan to'lov | Xizmat narxidan 5% chegirma |
+| Paket olish | Paket narxi o'zi tejamli — qo'shimcha chegirma yo'q |
+| Tavsiya (yangi mijoz olib kelsa) | Keyingi xizmatga bonus (miqdorini menejer belgilaydi) |
+
+Boshqa holatda mijoz chegirma so'rasa, chegirma o'rniga bonus taklif qilinadi.

@@ -101,7 +101,7 @@ src/sanity/schemaTypes/
 8. **Tailwind class birlashtirish** — `cn()` utility
 9. **Uzbek-first Policy** — O'zbek tili saytimizning asosiy tili hisoblanadi. Har qanday matn, xususiyat yoki o'zgarish birinchi navbatda o'zbek tilida (`uz.json` faylida) amalga oshiriladi, so'ngra boshqa 3 ta tilga (`ru.json`, `en.json`, `zh.json`) tarjima qilinadi. Har bir o'zgarish birinchi o'zbek tilda joriy etilishi shart.
 10. **Agent Log Majburiyati** — Har bir o'zgarish, qadam va jarayon holati mutlaqo `DEV_LOG.md` fayliga yozib, yangilab ketilishi SHART. Bu qoida barcha AI agentlar (Codex, Claude, Devin, Cursor, Gemini va boshqalar) uchun qat'iy majburiydir! Loyihadagi boshqa agentlar sinxron ishlashi uchun doimo loglarni yangilang.
-11. **Chegirma siyosati** — Jon Branding chegirma bermaydi. Mijozga chegirma va'da qiladigan matn yoki mantiq qo'shmang; chegirma o'rniga bonus taklif qilinadi (egasi tasdiqlagan qoida, 2026-12-11).
+11. **Chegirma siyosati** — Chegirma faqat 3 holatda: (1) 100% oldindan to'lovga 5%; (2) paket — paket narxining o'zi tejamli, qo'shimcha chegirma yo'q; (3) tavsiya — yangi mijoz olib kelganga keyingi xizmatda bonus. Boshqa hollarda chegirma o'rniga bonus. Kaskad/promokod/Arboun chegirmalari yo'q (egasi tasdiqlagan, 2026-12-11).
 
 ## Saboqlar
 
