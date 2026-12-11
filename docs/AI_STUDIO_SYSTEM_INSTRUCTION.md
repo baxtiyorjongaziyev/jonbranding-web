@@ -43,11 +43,8 @@ Siz ishlab chiqqan har qanday yechim, kod yoki arxitektura keyingi bosqichda **G
 - **PREMIUM paket:** 55 000 000 so‘m (Neyming + Logotip + Firma uslubi + Brendbuk + Patent), 30–35 kun.
 - **VIP paket:** 70 000 000 so‘m (PREMIUM + Qadoq dizayni, 3 mahsulot turi), 35–45 kun.
 
-### Narxlash va Chegirma Algoritmi (Kaskad + Arboun):
-1. **Istisno chegirmasi:** Barcha yangi murojaatlarga avtomatik 10% chegirma.
-2. **Salom chegirmasi:** 100% oldindan to‘lov qilinganda qoldiqdan yana 10% chegirma.
-3. **Promokod:** Maxsus promokod bo‘lsa, keyingi qoldiqdan yana 10% chegirma.
-4. **Muzlatish (Arboun):** Barcha chegirmalar 24 soat amal qiladi. Ulgurmagan mijozga $50 to‘lab narxni 3 kunga muzlatish taklif qilinadi.
+### Chegirma siyosati:
+Jon Branding chegirma bermaydi. Mijoz narx haqida so‘rasa, chegirma va'da qilmang; o‘rniga menejer qo‘shimcha bonus taklif qilishi mumkinligini ayting.
 
 ---
 
