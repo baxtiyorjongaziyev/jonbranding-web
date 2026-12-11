@@ -81,7 +81,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         cta: 'Visual identity consultation',
         name: "Visual identity",
         price: '18 000 000',
-        duration: '10 days',
+        duration: '7 days',
         lead: 'A logo is one mark. A visual identity is your brand being recognised everywhere.',
         deliverables: [
           'Colour palette (Pantone, CMYK, RGB, HEX)',
