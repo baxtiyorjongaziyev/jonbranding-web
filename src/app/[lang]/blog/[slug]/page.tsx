@@ -26,6 +26,7 @@ import {
 import { TOPIC_CLUSTERS } from '@/lib/blog-autopilot/topics';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
+import { absoluteBlogImage, getBlogCoverImage } from '@/lib/blog-cover';
 
 export const revalidate = 86400;
 
@@ -127,15 +128,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [post.author || 'Baxtiyorjon Gaziyev'],
-      images: post.image
-        ? [{ url: post.image, alt: post.title }]
-        : [{ url: '/images/cms/og-image.jpeg', alt: 'Jon.Branding' }],
+      images: [{ url: absoluteBlogImage(getBlogCoverImage(post)), alt: post.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.description || post.title,
-      images: [post.image || '/images/cms/og-image.jpeg'],
+      images: [absoluteBlogImage(getBlogCoverImage(post))],
     },
     robots: {
       index: true,
@@ -197,13 +196,8 @@ export default async function BlogPostPage(props: Props) {
     ],
   };
 
-  const coverImage =
-    post.image && (
-      post.image.startsWith('/') ||
-      /^https:\/\/(cdn\.sanity\.io|images\.unsplash\.com|cdn\.prod\.website-files\.com)\//i.test(post.image)
-    )
-      ? post.image
-      : `${SITE_URL}/images/cms/og-image.jpeg`;
+  // Lokal yo'l yoki ruxsat etilgan CDN — `/_next/image` rad etmaydi (src/lib/blog-cover.ts).
+  const coverImage = getBlogCoverImage(post);
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -211,7 +205,7 @@ export default async function BlogPostPage(props: Props) {
     '@id': `${canonical}#article`,
     headline: post.title,
     description: post.description || post.title,
-    image: coverImage,
+    image: absoluteBlogImage(coverImage),
     datePublished: post.publishedAt || post.updatedAt,
     dateModified: post.updatedAt || post.publishedAt,
     inLanguage: safeLang,

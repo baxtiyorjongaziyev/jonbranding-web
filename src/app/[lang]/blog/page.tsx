@@ -12,6 +12,7 @@ import {
 import { ORGANIZATION_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo';
 import { getSortedPostsData } from '@/lib/blog-posts';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
+import { getBlogCoverImage } from '@/lib/blog-cover';
 
 export const revalidate = 86400;
 
@@ -67,7 +68,9 @@ export default async function BlogPage(props: Props) {
     "image": image.asset->url,
     publishedAt,
     "updatedAt": _updatedAt,
-    author
+    author,
+    keywords,
+    relatedService
   }`;
   
   let posts: any[] = [];
@@ -78,13 +81,6 @@ export default async function BlogPage(props: Props) {
   }
   const markdownPosts = getSortedPostsData(safeLang).map((post) => ({
     ...post,
-    image:
-      post.image && (
-        post.image.startsWith('/') ||
-        /^https:\/\/(cdn\.sanity\.io|images\.unsplash\.com|cdn\.prod\.website-files\.com)\//i.test(post.image)
-      )
-        ? post.image
-        : '/images/cms/blog-post-hero.webp',
     publishedAt: post.date,
     updatedAt: post.date,
   }));
@@ -96,7 +92,7 @@ export default async function BlogPage(props: Props) {
     (a, b) =>
       new Date(b.publishedAt || b.updatedAt || 0).getTime() -
       new Date(a.publishedAt || a.updatedAt || 0).getTime(),
-  );
+  ).map((post) => ({ ...post, image: getBlogCoverImage(post) }));
 
   let dictionary;
   try { dictionary = await getDictionary(safeLang); } catch { dictionary = await getDictionary('uz'); }
