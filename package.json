@@ -81,6 +81,7 @@
     "negotiator": "^0.6.3",
     "next": "16.4.5",
     "next-sanity": "^13.1.1",
+    "posthog-js": "1.458.9",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-hook-form": "^7.52.1",

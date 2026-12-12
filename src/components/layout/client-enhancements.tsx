@@ -3,6 +3,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { trackPostHog } from '@/lib/analytics/posthog';
 import { pageview } from '@/lib/analytics/gtag';
 import { Toaster } from '@/components/ui/toaster';
 import { trackCtaClick, trackEvent } from '@/lib/analytics';
@@ -43,6 +44,13 @@ function AnalyticsTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const isFirstRunRef = useRef(true);
+
+  useEffect(() => {
+    const recordPage = () => trackPostHog('page_viewed');
+    recordPage();
+    window.addEventListener('cookie-consent-accepted', recordPage);
+    return () => window.removeEventListener('cookie-consent-accepted', recordPage);
+  }, [pathname]);
 
   useEffect(() => {
     // Birinchi yuklanishdagi page_view'ni GA loader'ining `config` chaqiruvi yuboradi;
