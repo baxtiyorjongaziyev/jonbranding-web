@@ -20,10 +20,12 @@ const COVER_BY_SERVICE: Record<string, string> = {
   '/xizmatlar/firmenniy-stil': '/images/cms/corporate-identity.webp',
   '/xizmatlar/posm-materiallar': '/images/cms/corporate-process.webp',
   '/xizmatlar/car-wrap-design': '/images/cms/portfolio/shirona/Brandbook_Page_44_Outdoor_advertisement.jpeg',
+  '/xizmatlar/targeting': '/images/cms/targeting-cover.webp',
 };
 
 /** `relatedService` yo'q eski maqolalar uchun sarlavhadagi kalit so'z bo'yicha muqova. */
 const COVER_BY_KEYWORD: Array<[RegExp, string]> = [
+  [/targeting|targetolog|piksel|telegram ads|instagram reklama/i, COVER_BY_SERVICE['/xizmatlar/targeting']],
   [/posm|vobler|stoper|shelf|savdo nuqtasi|reklama material/i, COVER_BY_SERVICE['/xizmatlar/posm-materiallar']],
   [/avtomobil|car ?wrap|mashina/i, COVER_BY_SERVICE['/xizmatlar/car-wrap-design']],
   [/qadoq|etiketka|upakovka|dieline|packag/i, COVER_BY_SERVICE['/xizmatlar/qadoq-dizayni']],
