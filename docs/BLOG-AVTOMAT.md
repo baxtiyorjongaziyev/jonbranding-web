@@ -123,6 +123,19 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni Gemini rasm modeli chizadi.
   to'lanadi va tashkilot tasdig'ini (Organization Verification) so'rashi mumkin; taxminiy narx
   1 ta rasm ≈ $0.17 (high). Gemini — bepul tarifda yo'q, 1 ta rasm ≈ $0.05. Billing yoqilmagan
   bo'lsa generatsiya 4xx qaytaradi.
+- **Drive'dan muqova (rassom agenti):** tashqi agent (masalan ChatGPT) rasm chizib Google Drive
+  papkasiga `{slug}.jpg` (yoki png/webp) nomi bilan saqlaydi; avtomat 11:00 va 13:00 dagi chaqiruvda
+  (yoki `?covers=1`) papkani o'qib, rasmni Sanity'ga yuklaydi va `coverImage`ga qo'yadi
+  (`src/lib/blog-autopilot/drive-covers.ts`, bir chaqiruvda 5 tagacha). **Drive rasmi doim ustun** —
+  AI yoki chizma muqovani almashtiradi; fayl qayta chizilsa (yangi fayl yoki o'zgargan vaqt) muqova
+  ham yangilanadi (`coverDriveFileId` belgisi). Slug'ga to'g'ri kelmagan nomlar javobda `unmatched`.
+  - Sozlash: `BLOG_COVER_DRIVE_FOLDER_ID` (papka ID yoki havolasi) + `GOOGLE_SERVICE_ACCOUNT_JSON`;
+    papka servis hisobining `client_email`iga **Viewer** qilib ulashiladi.
+  - Agent nima chizishini `GET /api/blog-covers/queue` dan oladi (ochiq): Drive'dan muqova olmagan
+    maqolalar, har biriga `fileName` va `prompt`.
+  - **Tasdiqsiz chiqadi — egasining qarori (2026-12-14).** `AGENTS.md`dagi "Drive'dan olingan narsa
+    avval tasdiqlanadi" qoidasidan faqat blog muqovasi uchun istisno: rasm darhol qo'yiladi, egasiga
+    Telegram xabari boradi. Bu istisno matn, keys yoki boshqa Drive kontentiga taalluqli emas.
 - **Zaxira:** generatsiya ishlamasa yoki rasm hali yo'q bo'lsa — chizma muqova
   (`public/images/blog-covers/{belgi}-{1..8}.png`, `src/lib/blog-cover.ts`): xizmat belgini, slug
   variantni tanlaydi. `src/posts/` dagi markdown maqolalar Sanity'da yo'q — ular doim chizma muqovada.

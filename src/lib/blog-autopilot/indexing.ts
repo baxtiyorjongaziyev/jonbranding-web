@@ -42,13 +42,16 @@ function base64Url(input: ArrayBuffer | string): string {
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-async function googleAccessToken(account: ServiceAccount): Promise<string> {
+export async function googleAccessToken(
+  account: ServiceAccount,
+  scope = 'https://www.googleapis.com/auth/webmasters',
+): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   const header = base64Url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
   const claims = base64Url(
     JSON.stringify({
       iss: account.client_email,
-      scope: 'https://www.googleapis.com/auth/webmasters',
+      scope,
       aud: 'https://oauth2.googleapis.com/token',
       iat: now,
       exp: now + 3600,

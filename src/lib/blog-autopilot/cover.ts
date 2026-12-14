@@ -189,7 +189,7 @@ interface CoverTarget {
   keywords?: string[] | null;
 }
 
-interface CoverWriter {
+export interface CoverWriter {
   fetch<T>(query: string, params?: Record<string, unknown>): Promise<T>;
   assets: { upload(type: 'image', body: Blob, options: { filename: string; contentType: string }): Promise<{ _id: string }> };
   patch(id: string): { set(value: Record<string, unknown>): { commit(): Promise<unknown> } };

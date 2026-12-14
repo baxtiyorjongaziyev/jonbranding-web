@@ -1,0 +1,200 @@
+// Tashqi rassom (masalan ChatGPT agenti) chizgan muqovalar: Google Drive papkasi → Sanity.
+// Fayl nomi = maqola slug'i (`logo-nima.jpg`). Papka servis hisobiga "Viewer" qilib ulashiladi.
+// Drive'dagi rasm har doim ustun: AI yoki chizma muqovani almashtiradi. docs/BLOG-AVTOMAT.md.
+import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
+import { slugify } from '@/lib/slug';
+import { buildCoverPrompt, type CoverWriter } from './cover';
+import { googleAccessToken } from './indexing';
+
+const DRIVE_API = 'https://www.googleapis.com/drive/v3/files';
+const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.readonly';
+/** Sanity va Worker xotirasi uchun chegara. */
+const MAX_BYTES = 20 * 1024 * 1024;
+
+export interface DriveCoverFile {
+  id: string;
+  name: string;
+  mimeType: string;
+  modifiedTime?: string;
+  size?: string;
+}
+
+interface DrivePost {
+  _id: string;
+  title: string;
+  slug: string;
+  coverDriveFileId?: string | null;
+}
+
+export interface DriveSyncResult {
+  done: string[];
+  failed: Array<{ file: string; error: string }>;
+  /** Hech bir maqola slug'iga to'g'ri kelmagan fayl nomlari. */
+  unmatched: string[];
+  remaining: number;
+}
+
+/** Papka ID'si: to'liq havola berilsa ham ichidan ajratib oladi. */
+export function driveFolderId(raw = process.env.BLOG_COVER_DRIVE_FOLDER_ID): string | null {
+  const value = (raw || '').trim();
+  if (!value) return null;
+  const fromUrl = /\/folders\/([\w-]+)/.exec(value)?.[1];
+  const id = fromUrl || value;
+  return /^[\w-]{10,}$/.test(id) ? id : null;
+}
+
+export function driveCoversConfigured(): boolean {
+  return !!driveFolderId() && !!process.env.GOOGLE_SERVICE_ACCOUNT_JSON?.trim();
+}
+
+function serviceAccount(): { client_email: string; private_key: string } {
+  let raw = (process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '').trim();
+  if (!raw) throw new Error('GOOGLE_SERVICE_ACCOUNT_JSON sozlanmagan');
+  if (!raw.startsWith('{')) raw = atob(raw);
+  const account = JSON.parse(raw) as { client_email?: string; private_key?: string };
+  if (!account.client_email || !account.private_key) throw new Error('GOOGLE_SERVICE_ACCOUNT_JSON noto‘g‘ri');
+  return { client_email: account.client_email, private_key: account.private_key };
+}
+
+/** `Logo nima.JPG` → `logo-nima`; `slug (1).png` kabi nusxa qo'shimchasi olib tashlanadi. */
+export function slugFromFileName(name: string): string {
+  const base = name.replace(/\.[a-z0-9]{2,5}$/i, '').trimEnd().replace(/\(\d+\)$/, '');
+  return slugify(base);
+}
+
+/** Fayl almashtirilganini bilish uchun belgi: ID + oxirgi o'zgarish vaqti. */
+export const driveMarker = (file: DriveCoverFile) => `${file.id}:${file.modifiedTime || ''}`;
+
+/** Papkada juda ko'p fayl bo'lsa ham hammasi ko'rilsin (sahifama-sahifa), cheksiz aylanmasin. */
+const MAX_LIST_PAGES = 10;
+
+async function listDriveImages(token: string, folderId: string): Promise<DriveCoverFile[]> {
+  const files: DriveCoverFile[] = [];
+  let pageToken: string | undefined;
+  for (let page = 0; page < MAX_LIST_PAGES; page++) {
+    const url = new URL(DRIVE_API);
+    url.searchParams.set('q', `'${folderId}' in parents and trashed = false and mimeType contains 'image/'`);
+    url.searchParams.set('fields', 'nextPageToken,files(id,name,mimeType,modifiedTime,size)');
+    url.searchParams.set('orderBy', 'modifiedTime desc');
+    url.searchParams.set('pageSize', '200');
+    url.searchParams.set('supportsAllDrives', 'true');
+    url.searchParams.set('includeItemsFromAllDrives', 'true');
+    if (pageToken) url.searchParams.set('pageToken', pageToken);
+    const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20_000) });
+    if (!response.ok) throw new Error(`Drive ro‘yxati ${response.status}: ${(await response.text()).slice(0, 200)}`);
+    const data = (await response.json()) as { files?: DriveCoverFile[]; nextPageToken?: string };
+    files.push(...(data.files ?? []));
+    pageToken = data.nextPageToken;
+    if (!pageToken) break;
+  }
+  return files;
+}
+
+async function downloadDriveImage(token: string, file: DriveCoverFile): Promise<Uint8Array> {
+  if (Number(file.size || 0) > MAX_BYTES) throw new Error('fayl 20 MB dan katta');
+  const response = await fetch(`${DRIVE_API}/${encodeURIComponent(file.id)}?alt=media&supportsAllDrives=true`, {
+    headers: { Authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(60_000),
+  });
+  if (!response.ok) throw new Error(`Drive yuklash ${response.status}`);
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (!bytes.length) throw new Error('bo‘sh fayl');
+  if (bytes.length > MAX_BYTES) throw new Error('fayl 20 MB dan katta');
+  return bytes;
+}
+
+/**
+ * Papkadagi yangi yoki almashtirilgan rasmlarni maqolalarga biriktiradi.
+ * Bir slug uchun bir nechta fayl bo'lsa — eng oxirgi o'zgartirilgani olinadi.
+ */
+export async function syncDriveCovers(writer: CoverWriter, limit: number): Promise<DriveSyncResult> {
+  const folderId = driveFolderId();
+  if (!folderId) throw new Error('BLOG_COVER_DRIVE_FOLDER_ID sozlanmagan');
+  const token = await googleAccessToken(serviceAccount(), DRIVE_SCOPE);
+  const files = await listDriveImages(token, folderId);
+  const posts = await writer.fetch<DrivePost[]>(
+    '*[_type == "post" && !(_id in path("drafts.**")) && defined(slug.current)]{ _id, title, "slug": slug.current, coverDriveFileId }',
+  );
+  // Tarjimalar bitta slug'ni bo'lishadi (uz/ru/en/zh alohida hujjat) — rasm hammasiga qo'yiladi.
+  const bySlug = new Map<string, DrivePost[]>();
+  for (const post of posts) {
+    const key = post.slug.toLowerCase();
+    bySlug.set(key, [...(bySlug.get(key) ?? []), post]);
+  }
+
+  const result: DriveSyncResult = { done: [], failed: [], unmatched: [], remaining: 0 };
+  const seen = new Set<string>();
+  const pending: Array<{ file: DriveCoverFile; slug: string; targets: DrivePost[] }> = [];
+  for (const file of files) {
+    const slug = slugFromFileName(file.name);
+    const group = bySlug.get(slug);
+    if (!group) {
+      result.unmatched.push(file.name);
+      continue;
+    }
+    if (seen.has(slug)) continue; // eskiroq nusxa
+    seen.add(slug);
+    const targets = group.filter((post) => post.coverDriveFileId !== driveMarker(file));
+    if (targets.length) pending.push({ file, slug, targets });
+  }
+
+  for (const { file, slug, targets } of pending.slice(0, Math.max(0, limit))) {
+    try {
+      const bytes = await downloadDriveImage(token, file);
+      const extension = file.mimeType.includes('png') ? 'png' : file.mimeType.includes('webp') ? 'webp' : 'jpg';
+      const asset = await writer.assets.upload('image', new Blob([bytes as BlobPart], { type: file.mimeType }), {
+        filename: `blog-cover-${slug}.${extension}`,
+        contentType: file.mimeType,
+      });
+      for (const post of targets) {
+        await writer
+          .patch(post._id)
+          .set({
+            coverImage: { _type: 'image', asset: { _type: 'reference', _ref: asset._id } },
+            coverGeneratedAt: new Date().toISOString(),
+            coverDriveFileId: driveMarker(file),
+          })
+          .commit();
+      }
+      result.done.push(slug);
+    } catch (error) {
+      result.failed.push({ file: file.name, error: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  result.remaining = Math.max(0, pending.length - result.done.length - result.failed.length);
+  return result;
+}
+
+export interface CoverQueueItem {
+  slug: string;
+  title: string;
+  /** Drive'ga shu nom bilan saqlansin. */
+  fileName: string;
+  url: string;
+  prompt: string;
+}
+
+interface QueuePost {
+  title: string;
+  slug: string;
+  relatedService?: string | null;
+  keywords?: string[] | null;
+}
+
+/** Rassom uchun navbat: Drive'dan muqova olmagan maqolalar, yangisi birinchi. */
+export async function coverQueue(reader: Pick<CoverWriter, 'fetch'>, siteUrl: string, limit = 20): Promise<CoverQueueItem[]> {
+  const posts = await reader.fetch<QueuePost[]>(
+    `*[_type == "post" && !(_id in path("drafts.**")) && defined(slug.current) && !defined(coverDriveFileId)]
+      | order(coalesce(publishedAt, _createdAt) desc)[0...$limit]{ title, "slug": slug.current, relatedService, keywords }`,
+    { limit },
+  );
+  // Bir slug — bitta rasm: tarjimalar navbatda takrorlanmasin.
+  const unique = posts.filter((post, index) => posts.findIndex((other) => other.slug === post.slug) === index);
+  return unique.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    fileName: `${post.slug}.jpg`,
+    url: getLocalizedAbsoluteUrl(siteUrl, 'uz', `/blog/${post.slug}`),
+    prompt: buildCoverPrompt(post),
+  }));
+}

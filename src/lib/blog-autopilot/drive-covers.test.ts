@@ -1,0 +1,133 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('./indexing', () => ({ googleAccessToken: vi.fn(async () => 'token') }));
+
+import { coverQueue, driveCoversConfigured, driveFolderId, driveMarker, slugFromFileName, syncDriveCovers } from './drive-covers';
+
+const FOLDER = '1AbCdEfGhIjKlMnOpQrStUv';
+
+function writer(posts: Array<Record<string, unknown>>) {
+  const sets: Array<{ id: string; value: Record<string, unknown> }> = [];
+  const uploads: Array<{ filename: string; contentType: string }> = [];
+  return {
+    sets,
+    uploads,
+    fetch: vi.fn(async () => posts) as never,
+    assets: {
+      upload: vi.fn(async (_type: 'image', _body: Blob, options: { filename: string; contentType: string }) => {
+        uploads.push(options);
+        return { _id: `image-${uploads.length}` };
+      }),
+    },
+    patch: (id: string) => ({
+      set: (value: Record<string, unknown>) => ({
+        commit: async () => {
+          sets.push({ id, value });
+        },
+      }),
+    }),
+  };
+}
+
+function driveFetch(files: Array<Record<string, unknown>>) {
+  return vi.fn(async (input: string | URL) => {
+    const url = new URL(String(input));
+    if (url.searchParams.get('alt') === 'media') return new Response(new Uint8Array([1, 2, 3]), { status: 200 });
+    return new Response(JSON.stringify({ files }), { status: 200 });
+  });
+}
+
+describe('blog covers from Google Drive', () => {
+  beforeEach(() => {
+    vi.stubEnv('BLOG_COVER_DRIVE_FOLDER_ID', FOLDER);
+    vi.stubEnv('GOOGLE_SERVICE_ACCOUNT_JSON', JSON.stringify({ client_email: 'bot@x.iam', private_key: 'key' }));
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it('reads the folder id from a bare id or a full link, and rejects junk', () => {
+    expect(driveFolderId(FOLDER)).toBe(FOLDER);
+    expect(driveFolderId(`https://drive.google.com/drive/folders/${FOLDER}?usp=sharing`)).toBe(FOLDER);
+    expect(driveFolderId("x' or 1=1")).toBeNull();
+    expect(driveFolderId('')).toBeNull();
+    expect(driveCoversConfigured()).toBe(true);
+    vi.stubEnv('GOOGLE_SERVICE_ACCOUNT_JSON', '');
+    expect(driveCoversConfigured()).toBe(false);
+  });
+
+  it('maps a file name to a post slug', () => {
+    expect(slugFromFileName('logo-nima.jpg')).toBe('logo-nima');
+    expect(slugFromFileName('Logo Nima (1).PNG')).toBe('logo-nima');
+  });
+
+  it('attaches new files, skips ones already used and reports unmatched names', async () => {
+    const fresh = { id: 'f1', name: 'logo-nima.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T10:00:00Z' };
+    const used = { id: 'f2', name: 'qadoq.png', mimeType: 'image/png', modifiedTime: '2026-12-01T10:00:00Z' };
+    const stray = { id: 'f3', name: 'random.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-01T10:00:00Z' };
+    vi.stubGlobal('fetch', driveFetch([fresh, used, stray]));
+    const w = writer([
+      { _id: 'p1', title: 'Logo nima', slug: 'logo-nima', coverDriveFileId: null },
+      { _id: 'p2', title: 'Qadoq', slug: 'qadoq', coverDriveFileId: driveMarker(used) },
+    ]);
+    const result = await syncDriveCovers(w, 5);
+    expect(result.done).toEqual(['logo-nima']);
+    expect(result.unmatched).toEqual(['random.jpg']);
+    expect(result.remaining).toBe(0);
+    expect(w.uploads).toEqual([{ filename: 'blog-cover-logo-nima.jpg', contentType: 'image/jpeg' }]);
+    expect(w.sets[0].id).toBe('p1');
+    expect(w.sets[0].value.coverDriveFileId).toBe(driveMarker(fresh));
+    expect(w.sets[0].value.coverImage).toMatchObject({ asset: { _ref: 'image-1' } });
+  });
+
+  it('replaces the cover when the file was redrawn, and respects the per-run limit', async () => {
+    const redrawn = { id: 'f2', name: 'qadoq.png', mimeType: 'image/png', modifiedTime: '2026-12-14T12:00:00Z' };
+    const other = { id: 'f1', name: 'logo-nima.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T10:00:00Z' };
+    vi.stubGlobal('fetch', driveFetch([redrawn, other]));
+    const w = writer([
+      { _id: 'p1', title: 'Logo nima', slug: 'logo-nima' },
+      { _id: 'p2', title: 'Qadoq', slug: 'qadoq', coverDriveFileId: 'f2:2026-12-01T10:00:00Z' },
+    ]);
+    const result = await syncDriveCovers(w, 1);
+    expect(result.done).toEqual(['qadoq']);
+    expect(result.remaining).toBe(1);
+  });
+
+  it('puts one Drive image on every translation that shares the slug', async () => {
+    const file = { id: 'f1', name: 'brendbuk-nima.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T10:00:00Z' };
+    vi.stubGlobal('fetch', driveFetch([file]));
+    const w = writer([
+      { _id: 'uz1', title: 'Brendbuk nima', slug: 'brendbuk-nima' },
+      { _id: 'en1', title: 'What is a brand book', slug: 'brendbuk-nima' },
+    ]);
+    const result = await syncDriveCovers(w, 5);
+    expect(result.done).toEqual(['brendbuk-nima']);
+    expect(w.uploads).toHaveLength(1);
+    expect(w.sets.map((item) => item.id).sort()).toEqual(['en1', 'uz1']);
+  });
+
+  it('reads every page of a large folder', async () => {
+    const first = { id: 'f9', name: 'random.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T12:00:00Z' };
+    const second = { id: 'f1', name: 'logo-nima.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-01T10:00:00Z' };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: string | URL) => {
+        const url = new URL(String(input));
+        if (url.searchParams.get('alt') === 'media') return new Response(new Uint8Array([1]), { status: 200 });
+        const page2 = url.searchParams.get('pageToken') === 'next';
+        return new Response(JSON.stringify(page2 ? { files: [second] } : { files: [first], nextPageToken: 'next' }), { status: 200 });
+      }),
+    );
+    const w = writer([{ _id: 'p1', title: 'Logo nima', slug: 'logo-nima' }]);
+    expect((await syncDriveCovers(w, 5)).done).toEqual(['logo-nima']);
+  });
+
+  it('builds the artist queue with a file name and prompt per post', async () => {
+    const reader = { fetch: vi.fn(async () => [{ title: 'Logo nima', slug: 'logo-nima', relatedService: 'logo-dizayni' }]) as never };
+    const [item] = await coverQueue(reader, 'https://www.jonbranding.uz');
+    expect(item.fileName).toBe('logo-nima.jpg');
+    expect(item.url).toContain('/blog/logo-nima');
+    expect(item.prompt).toMatch(/photograph/i);
+  });
+});
