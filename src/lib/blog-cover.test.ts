@@ -36,6 +36,7 @@ describe('blog cover', () => {
     expect(getBlogCoverImage({ title: 'POSM materiallar: vobler, stoper va shelf-talker farqi' })).toBe('/images/cms/corporate-process.webp');
     expect(getBlogCoverImage({ title: 'Brendbuk nima' })).toBe('/images/cms/brandbook-guide.webp');
     expect(getBlogCoverImage({ title: 'Xalqaro Patentlash: Madrid Tizimi' })).toBe('/images/cms/brand-strategy-chart.webp');
+    expect(getBlogCoverImage({ title: 'Telegram Ads qanday ishlaydi' })).toBe('/images/cms/targeting-cover.webp');
     expect(getBlogCoverImage({ title: 'Boshqa mavzu' })).toBe(DEFAULT_BLOG_COVER);
   });
 
