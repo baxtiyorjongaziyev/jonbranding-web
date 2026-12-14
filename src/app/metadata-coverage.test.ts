@@ -10,7 +10,10 @@ import { describe, it, expect } from 'vitest';
  */
 const LANG_DIR = join(__dirname, '[lang]');
 const HAS_META = /export\s+(async\s+)?function\s+generateMetadata|export\s+const\s+metadata\b/;
-const HAS_CANONICAL = /alternates|getPageAlternates|landingMetadata|buildLandingMetadata/;
+// Faqat haqiqiy canonical: `canonical:` kaliti yoki getPageAlternates(...) chaqiruvi (u canonical qaytaradi).
+// Importdagi nom yoki faqat `languages` li alternates yetmaydi.
+const HAS_CANONICAL = /\bcanonical\s*[:,}]|\bgetPageAlternates\s*\(/;
+const stripImports = (src: string) => src.replace(/^\s*import[\s\S]*?from\s+['"][^'"]+['"];?/gm, '');
 const NOINDEX = /index:\s*false/;
 const REDIRECT_ONLY = /\b(redirect|permanentRedirect)\(/;
 
@@ -24,12 +27,12 @@ function findPages(dir: string): string[] {
 
 /** Sahifadan [lang] gacha: page.tsx va har bir layout.tsx matni (yaqinidan boshlab). */
 function metaSources(page: string): string[] {
-  const sources = [readFileSync(page, 'utf8')];
+  const sources = [stripImports(readFileSync(page, 'utf8'))];
   let dir = dirname(page);
   // Ildiz [lang]/layout.tsx umumiy shablon — hisobga olinmaydi, sahifa o'zinikini berishi kerak.
   while (dir !== LANG_DIR && dir.startsWith(LANG_DIR)) {
     const layout = join(dir, 'layout.tsx');
-    if (existsSync(layout)) sources.push(readFileSync(layout, 'utf8'));
+    if (existsSync(layout)) sources.push(stripImports(readFileSync(layout, 'utf8')));
     dir = dirname(dir);
   }
   return sources;
