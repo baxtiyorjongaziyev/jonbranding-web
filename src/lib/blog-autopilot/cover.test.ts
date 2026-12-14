@@ -82,7 +82,7 @@ describe('blog cover generation', () => {
     const calls: Array<{ url: string; body: Record<string, unknown> }> = [];
     const mock = vi.fn(async (url: string, init: RequestInit) => {
       calls.push({ url, body: JSON.parse(String(init.body)) });
-      if (url.includes('api.openai.com')) {
+      if (new URL(url).hostname === 'api.openai.com') {
         return new Response(JSON.stringify({ output_format: 'jpeg', data: [{ b64_json: 'AQID' }] }), { status: 200 });
       }
       return new Response('{}', { status: 500 });
@@ -99,7 +99,7 @@ describe('blog cover generation', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) =>
-        url.includes('api.openai.com')
+        new URL(url).hostname === 'api.openai.com'
           ? new Response('billing', { status: 403 })
           : new Response(
               JSON.stringify({ steps: [{ type: 'model_output', content: [{ type: 'image', data: 'AQID', mime_type: 'image/jpeg' }] }] }),
