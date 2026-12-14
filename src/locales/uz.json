@@ -1228,6 +1228,13 @@
     "cta_description": "Bepul konsultatsiyada brendingiz uchun ideal vizual yechimni muhokama qilamiz.",
     "cta_button": "Logotip yaratishni boshlash"
   },
+  "patentPage": {
+    "metadata": {
+      "title": "Tovar belgisini ro‘yxatdan o‘tkazish narxi — patent xizmati",
+      "description": "Tovar belgisini ro‘yxatdan o‘tkazish: tekshiruv {check} so‘m, oddiy tartib {standard} so‘m (~{standardDuration}), tezkor {express} so‘m ({expressDuration}). Patent markazi bilan ishni biz yuritamiz, {count} ta guvohnoma olib berganmiz. Davlat boji alohida.",
+      "keywords": "tovar belgisini ro‘yxatdan o‘tkazish narxi, tovar belgisi narxi, patent narxi, patent markazi, patent xizmati, patent olish, tovar belgisi, intellektual mulk markazi, trademark, brendni ro‘yxatdan o‘tkazish, guvohnoma, Adliya vazirligi"
+    }
+  },
   "namingPage": {
     "metadata": {
       "title": "Neyming Toshkentda: brend nomini tanlash — {price} {currency}, {duration}",

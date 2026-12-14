@@ -1,3 +1,9 @@
+## 2026-12-14 | SEO (haftalik): tovar belgisini ro'yxatdan o'tkazish narxi / сколько стоит патент
+- **GSC (gsc-2026-10.md):** "tovar belgisi ro'yxatdan o'tkazish narxi" 35 ko'rsatish, o'rin 5.3, 0 klik; "сколько стоит патент" 22 / 5.5; "патент сколько стоит" 18 / 4.7; "регистрация бренда в узбекистане" 6 / 61.3.
+- `/xizmatlar/patent`: title/description/keywords lug'atga (`patentPage.metadata`, 4 til) ko'chirildi, narx/muddat `{check}`, `{standard}`... belgilari orqali (avval description'da qo'lda 880 000 va "15 ta" yozilgan edi). ru/en/zh uchun avval o'zbekcha sahifa chiqardi — endi `PatentLocalized` (narx, jarayon, FAQ, guvohnomalar) + Service/FAQPage JSON-LD. uz FAQ'ga 2 ta savol qo'shildi.
+- Narx manbasi tuzatildi: patent tekshiruvi muddati ru/en/zh `sales-content`da "2 kun" edi, NARXLAR.md va uz bo'yicha — 1 ish kuni.
+- `blog-cover.test` (main'da qizil edi): `/xizmatlar/targeting` klasteriga muqova qo'shildi.
+
 ## 2026-11-29 — PR #412 quality follow-up
 - Removed duplicated package code: canonical prices, stable IDs and service membership in sales-content/packages.ts; locale text in sales-content/package-labels/*.json. Arboun amount shared by product book, pricing engine and KP builder.
 - Fixed analyzer findings without disabling rules. Package quotes retain discounts with standalone add-ons; starting-price remainders show estimates, extra classes are whole counts and charged per search; promo codes use the central allowlist.

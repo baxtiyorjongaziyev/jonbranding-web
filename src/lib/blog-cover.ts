@@ -19,6 +19,7 @@ const COVER_BY_SERVICE: Record<string, string> = {
   '/xizmatlar/neyming': '/images/cms/naming-process.webp',
   '/xizmatlar/firmenniy-stil': '/images/cms/corporate-identity.webp',
   '/xizmatlar/posm-materiallar': '/images/cms/corporate-process.webp',
+  '/xizmatlar/targeting': '/images/cms/blog-post-hero.webp',
   '/xizmatlar/car-wrap-design': '/images/cms/portfolio/shirona/Brandbook_Page_44_Outdoor_advertisement.jpeg',
 };
 
