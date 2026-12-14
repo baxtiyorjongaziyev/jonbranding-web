@@ -129,8 +129,9 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni Gemini rasm modeli chizadi.
   (`src/lib/blog-autopilot/drive-covers.ts`, bir chaqiruvda 5 tagacha). **Drive rasmi doim ustun** —
   AI yoki chizma muqovani almashtiradi; fayl qayta chizilsa (yangi fayl yoki o'zgargan vaqt) muqova
   ham yangilanadi (`coverDriveFileId` belgisi). Slug'ga to'g'ri kelmagan nomlar javobda `unmatched`.
-  - Sozlash: `BLOG_COVER_DRIVE_FOLDER_ID` (papka ID yoki havolasi) + `GOOGLE_SERVICE_ACCOUNT_JSON`;
-    papka servis hisobining `client_email`iga **Viewer** qilib ulashiladi.
+  - Sozlash: `BLOG_COVER_DRIVE_FOLDER_ID` — `wrangler.jsonc` `vars`da (papka "Jon Branding — Blog
+    muqovalari", egasining Drive'ida) + `GOOGLE_SERVICE_ACCOUNT_JSON` secret'i; papka servis
+    hisobining `client_email`iga **Viewer** qilib ulashiladi.
   - Agent nima chizishini `GET /api/blog-covers/queue` dan oladi (ochiq): Drive'dan muqova olmagan
     maqolalar, har biriga `fileName` va `prompt`.
   - **Tasdiqsiz chiqadi — egasining qarori (2026-12-14).** `AGENTS.md`dagi "Drive'dan olingan narsa
