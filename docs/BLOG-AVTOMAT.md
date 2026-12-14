@@ -107,16 +107,25 @@ Telegram'ga xabar yuboradi — `topics.ts`ga yangi seed qo'shing.
 
 ## Muqova
 
-Har bir maqola — eski ham, yangi ham — bitta uslubdagi tayyor muqova oladi: oq fon, siyoh belgi,
-ko'k aksent, ichida matn yo'q. Rasm qo'lda tanlanmaydi va Sanity'ga yuklanmaydi.
+Har maqola fotosuratga o'xshash, bitta uslubdagi muqova oladi: yorug' fon, haqiqiy buyumlar,
+bitta ko'k aksent, yozuv va odam yo'q. Rasmni Gemini rasm modeli chizadi.
 
-- **Tanlash** (`src/lib/blog-cover.ts`): xizmat (`relatedService`, bo'lmasa sarlavhadagi kalit so'z)
-  belgini beradi, slug — shu belgining 8 variantidan birini. Bir maqola har doim bir xil muqovada.
-  Xizmati aniqlanmagan maqola `general` belgisini oladi. Sanity'dagi `image` maydoni e'tiborga olinmaydi.
-- **Fayllar:** `public/images/blog-covers/{belgi}-{1..8}.png`, 1200x630 — sahifada ham, havola
-  ulashilganda (OG / Twitter / JSON-LD) ham aynan shu fayl chiqadi.
-- **Uslubni o'zgartirish yoki yangi xizmat qo'shish:** `scripts/generate-blog-covers.mjs`da belgi
-  chiziladi, `node scripts/generate-blog-covers.mjs` barcha rasmlarni qayta chizadi, kalit
-  `blog-cover.ts`dagi ro'yxatga qo'shiladi. `blog-cover.test.ts` ikkalasi mos kelishini tekshiradi.
-- Telegram, Facebook va LinkedIn havola rasmini keshlaydi: eski maqolalar havolasida yangi muqova
-  ular keshi yangilangach ko'rinadi.
+- **Yangi maqola:** e'lon paytida `attachCover` (`src/lib/blog-autopilot/cover.ts`) rasm generatsiya
+  qiladi, Sanity'ga yuklaydi va postning `coverImage` maydoniga yozadi. Telegram xabarida
+  "Muqova: AI surat" yoki "chizma zaxira — sabab" chiqadi.
+- **Eski maqolalar:** kunlik cron'ning 11:00 va 13:00 dagi chaqiruvlari (maqola allaqachon yozilgan
+  bo'lsa) `coverImage`si yo'q maqolalardan 2 tadan oladi. Tezlashtirish:
+  `GET /api/blog-agent?covers=5` (Bearer CRON_SECRET, bir chaqiruvda ko'pi bilan 5 ta).
+- **Shart:** rasm generatsiyasi Gemini'ning **pullik** tarifida ishlaydi (bepul tarifda yo'q),
+  1 ta rasm ≈ $0.05. `GEMINI_API_KEY` loyihasida billing yoqilmagan bo'lsa generatsiya 4xx qaytaradi.
+- **Zaxira:** generatsiya ishlamasa yoki rasm hali yo'q bo'lsa — chizma muqova
+  (`public/images/blog-covers/{belgi}-{1..8}.png`, `src/lib/blog-cover.ts`): xizmat belgini, slug
+  variantni tanlaydi. `src/posts/` dagi markdown maqolalar Sanity'da yo'q — ular doim chizma muqovada.
+- **Ulashish:** OG / Twitter / JSON-LD rasmi — o'sha muqova (Sanity surati 1200x630 qilib kesiladi).
+  Telegram, Facebook va LinkedIn havola rasmini keshlaydi: eski havolalarda yangi rasm kesh
+  yangilangach ko'rinadi.
+- **Sozlash:** `BLOG_COVERS=off` — generatsiyani to'xtatadi; `BLOG_COVER_MODEL` — ustun model
+  (standart ro'yxat: `COVER_MODELS`). Uslub — `buildCoverPrompt` va `SCENES`.
+- **Bitta rasm yoqmasa:** Sanity Studio'da postning "Blog cover (auto)" maydonini o'chiring —
+  avtomat keyingi chaqiruvda qayta generatsiya qiladi; yoki o'sha maydonga o'z rasmingizni yuklang.
+- Chizma zaxirani qayta chizish: `node scripts/generate-blog-covers.mjs`.

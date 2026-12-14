@@ -69,6 +69,13 @@ describe('blog cover', () => {
     expect(getBlogCoverImage(post)).toMatch(/^\/images\/blog-covers\/logo-dizayni-[1-8]\.png$/);
   });
 
+  it('prefers a generated Sanity cover and crops it for sharing', () => {
+    const generated = 'https://cdn.sanity.io/images/h6ymmj0v/production/abc-2752x1536.jpg';
+    expect(getBlogCoverImage({ slug: 'x', generatedCover: generated })).toBe(generated);
+    expect(getBlogCoverImage({ slug: 'x', generatedCover: 'https://evil.example/a.jpg' })).toMatch(/^\/images\/blog-covers\//);
+    expect(absoluteBlogImage(generated)).toBe(`${generated}?w=1200&h=630&fit=crop&fm=jpg&q=82`);
+  });
+
   it('falls back to title keywords for posts without relatedService', () => {
     expect(getBlogCoverKey({ title: 'POSM materiallar: vobler, stoper va shelf-talker farqi' })).toBe('posm-materiallar');
     expect(getBlogCoverKey({ title: 'Brendbuk nima' })).toBe('brandbook');
@@ -79,6 +86,6 @@ describe('blog cover', () => {
 
   it('makes absolute URLs for OG and JSON-LD', () => {
     expect(absoluteBlogImage('/images/cms/a.webp')).toBe('https://www.jonbranding.uz/images/cms/a.webp');
-    expect(absoluteBlogImage('https://cdn.sanity.io/images/x.jpg')).toBe('https://cdn.sanity.io/images/x.jpg');
+    expect(absoluteBlogImage('https://images.unsplash.com/x.jpg')).toBe('https://images.unsplash.com/x.jpg');
   });
 });

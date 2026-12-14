@@ -3,7 +3,10 @@
 // bilan chiziladi va `public/images/blog-covers/` da turadi — 1200x630 PNG,
 // shuning uchun havola ulashilganda ham aynan shu rasm ko'rinadi.
 //
-// Tanlash qoidasi: maqola xizmati (yoki sarlavhadagi kalit so'z) → belgi,
+// AI muqova: blog avtomati maqolaga fotosuratga o'xshash muqova yuklagan bo'lsa (Sanity
+// `coverImage`, src/lib/blog-autopilot/cover.ts), o'sha ko'rsatiladi. Quyidagi chizma to'plam — zaxira.
+//
+// Zaxirani tanlash qoidasi: maqola xizmati (yoki sarlavhadagi kalit so'z) → belgi,
 // slug → shu belgining variantlaridan biri. Qo'lda rasm tanlash kerak emas:
 // yangi maqola ham, eski maqola ham shu qoida bilan muqova oladi.
 //
@@ -62,6 +65,8 @@ export function normalizeBlogImage(image?: string | null): string | null {
 }
 
 export type BlogCoverInput = {
+  /** Avtomat generatsiya qilgan muqova (Sanity CDN URL). */
+  generatedCover?: string | null;
   slug?: string | null;
   relatedService?: string | null;
   title?: string | null;
@@ -90,14 +95,22 @@ function stableHash(value: string): number {
   return hash >>> 0;
 }
 
-/** Maqola muqovasi — har doim lokal, tayyor, yagona uslubdagi rasm. */
+const SANITY_IMAGE = /^https:\/\/cdn\.sanity\.io\/images\//i;
+
+/** Maqola muqovasi: avtomat generatsiya qilgan surat, bo'lmasa yagona uslubdagi chizma zaxira. */
 export function getBlogCoverImage(post: BlogCoverInput): string {
+  const generated = (post.generatedCover || '').trim();
+  if (SANITY_IMAGE.test(generated)) return generated;
   const seed = (post.slug || post.title || '').trim().toLowerCase();
   const variant = (stableHash(seed) % BLOG_COVER_VARIANTS) + 1;
   return `${BLOG_COVER_DIR}/${getBlogCoverKey(post)}-${variant}.png`;
 }
 
-/** OG, Twitter va JSON-LD uchun to'liq URL. */
+/** OG, Twitter va JSON-LD uchun to'liq URL; Sanity surati 1200x630 JPEG qilib kesiladi. */
 export function absoluteBlogImage(src: string): string {
-  return src.startsWith('/') ? `${SITE_URL}${src}` : src;
+  if (src.startsWith('/')) return `${SITE_URL}${src}`;
+  if (SANITY_IMAGE.test(src) && !src.includes('?')) {
+    return `${src}?w=${BLOG_COVER_WIDTH}&h=${BLOG_COVER_HEIGHT}&fit=crop&fm=jpg&q=82`;
+  }
+  return src;
 }
