@@ -5,6 +5,7 @@
 // Kalitlar va variantlar soni src/lib/blog-cover.ts bilan bir xil bo'lishi shart (test tekshiradi).
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
 const INK = '#0A0B0E';
@@ -61,7 +62,7 @@ export function coverSvg(key, variant) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${WHITE}"/>${MOTIFS[l.motif](l.x)}${ACCENTS[l.accent]}<circle cx="${l.x}" cy="${H / 2}" r="285" fill="${WHITE}"/><g transform="translate(${l.x} ${H / 2}) scale(1.25)">${GLYPHS[key]}</g></svg>`;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const out = path.resolve('public/images/blog-covers');
   fs.mkdirSync(out, { recursive: true });
   let bytes = 0;
