@@ -94,6 +94,22 @@ describe('blog covers from Google Drive', () => {
     expect(result.remaining).toBe(1);
   });
 
+  it('reads every page of a large folder', async () => {
+    const first = { id: 'f9', name: 'random.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T12:00:00Z' };
+    const second = { id: 'f1', name: 'logo-nima.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-01T10:00:00Z' };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: string | URL) => {
+        const url = new URL(String(input));
+        if (url.searchParams.get('alt') === 'media') return new Response(new Uint8Array([1]), { status: 200 });
+        const page2 = url.searchParams.get('pageToken') === 'next';
+        return new Response(JSON.stringify(page2 ? { files: [second] } : { files: [first], nextPageToken: 'next' }), { status: 200 });
+      }),
+    );
+    const w = writer([{ _id: 'p1', title: 'Logo nima', slug: 'logo-nima' }]);
+    expect((await syncDriveCovers(w, 5)).done).toEqual(['logo-nima']);
+  });
+
   it('builds the artist queue with a file name and prompt per post', async () => {
     const reader = { fetch: vi.fn(async () => [{ title: 'Logo nima', slug: 'logo-nima', relatedService: 'logo-dizayni' }]) as never };
     const [item] = await coverQueue(reader, 'https://www.jonbranding.uz');

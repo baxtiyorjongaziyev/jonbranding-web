@@ -65,17 +65,29 @@ export function slugFromFileName(name: string): string {
 /** Fayl almashtirilganini bilish uchun belgi: ID + oxirgi o'zgarish vaqti. */
 export const driveMarker = (file: DriveCoverFile) => `${file.id}:${file.modifiedTime || ''}`;
 
+/** Papkada juda ko'p fayl bo'lsa ham hammasi ko'rilsin (sahifama-sahifa), cheksiz aylanmasin. */
+const MAX_LIST_PAGES = 10;
+
 async function listDriveImages(token: string, folderId: string): Promise<DriveCoverFile[]> {
-  const url = new URL(DRIVE_API);
-  url.searchParams.set('q', `'${folderId}' in parents and trashed = false and mimeType contains 'image/'`);
-  url.searchParams.set('fields', 'files(id,name,mimeType,modifiedTime,size)');
-  url.searchParams.set('orderBy', 'modifiedTime desc');
-  url.searchParams.set('pageSize', '200');
-  url.searchParams.set('supportsAllDrives', 'true');
-  url.searchParams.set('includeItemsFromAllDrives', 'true');
-  const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20_000) });
-  if (!response.ok) throw new Error(`Drive ro‘yxati ${response.status}: ${(await response.text()).slice(0, 200)}`);
-  return ((await response.json()) as { files?: DriveCoverFile[] }).files ?? [];
+  const files: DriveCoverFile[] = [];
+  let pageToken: string | undefined;
+  for (let page = 0; page < MAX_LIST_PAGES; page++) {
+    const url = new URL(DRIVE_API);
+    url.searchParams.set('q', `'${folderId}' in parents and trashed = false and mimeType contains 'image/'`);
+    url.searchParams.set('fields', 'nextPageToken,files(id,name,mimeType,modifiedTime,size)');
+    url.searchParams.set('orderBy', 'modifiedTime desc');
+    url.searchParams.set('pageSize', '200');
+    url.searchParams.set('supportsAllDrives', 'true');
+    url.searchParams.set('includeItemsFromAllDrives', 'true');
+    if (pageToken) url.searchParams.set('pageToken', pageToken);
+    const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20_000) });
+    if (!response.ok) throw new Error(`Drive ro‘yxati ${response.status}: ${(await response.text()).slice(0, 200)}`);
+    const data = (await response.json()) as { files?: DriveCoverFile[]; nextPageToken?: string };
+    files.push(...(data.files ?? []));
+    pageToken = data.nextPageToken;
+    if (!pageToken) break;
+  }
+  return files;
 }
 
 async function downloadDriveImage(token: string, file: DriveCoverFile): Promise<Uint8Array> {

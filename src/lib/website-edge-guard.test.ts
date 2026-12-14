@@ -304,4 +304,9 @@ describe('website edge boundary', () => {
       expect(result.headers.get(name), name).toBeNull();
     }
   });
+
+  it('lets the public blog cover queue through and still hides unknown API paths', async () => {
+    expect(await guardWebsiteRequest(new Request(host + '/api/blog-covers/queue'), environment())).toBeInstanceOf(Request);
+    expect((await guardWebsiteRequest(new Request(host + '/api/blog-covers/other'), environment()) as Response).status).toBe(404);
+  });
 });

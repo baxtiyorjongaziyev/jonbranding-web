@@ -59,6 +59,16 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
       revalidateTag(SANITY_TAGS.all, 'max');
     }
     if (result.failed.length) logger.warn('[blog-agent] drive covers failed', result.failed);
+    // Egasi nazorati: saytga qo'yilgan har bir Drive muqovasi haqida darhol xabar.
+    if (result.done.length || result.failed.length) {
+      const lines = [
+        ...result.done.map((slug) => `✅ ${escapeTelegramHtml(getLocalizedAbsoluteUrl(SITE_URL, 'uz', `/blog/${slug}`))}`),
+        ...result.failed.map((item) => `⚠️ ${escapeTelegramHtml(item.file)} — ${escapeTelegramHtml(item.error)}`),
+      ];
+      await notifyOwner(
+        `<b>Blog muqovasi: Drive'dan olindi</b>\n${lines.join('\n')}\n\nYoqmasa: Drive'dagi faylni almashtiring yoki Sanity'da "Blog cover (auto)" maydonini o'zgartiring.`,
+      ).catch((error) => logger.warn('[blog-agent] drive covers notify failed', error));
+    }
     return result;
   } catch (error) {
     logger.warn('[blog-agent] drive covers error', error);
