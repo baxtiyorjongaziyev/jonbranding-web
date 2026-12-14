@@ -63,6 +63,13 @@ export const post = defineType({
       readOnly: true,
     }),
     defineField({
+      name: 'coverDriveFileId',
+      title: 'Cover source (Google Drive)',
+      description: 'Muqova Drive papkasidan olingan bo‘lsa — fayl belgisi. O‘chirsangiz avtomat faylni qayta oladi.',
+      type: 'string',
+      readOnly: true,
+    }),
+    defineField({
       name: 'publishedAt',
       title: 'Published at',
       type: 'datetime',

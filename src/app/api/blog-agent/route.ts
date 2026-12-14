@@ -14,6 +14,7 @@ import {
   SANITY_WRITE_TOKEN_ENV,
 } from '@/lib/sanity-write';
 import { attachCover, backfillCovers, type BackfillResult } from '@/lib/blog-autopilot/cover';
+import { driveCoversConfigured, syncDriveCovers, type DriveSyncResult } from '@/lib/blog-autopilot/drive-covers';
 import { generateArticle } from '@/lib/blog-autopilot/generate';
 import { pingIndexNow, resubmitGoogleSitemap } from '@/lib/blog-autopilot/indexing';
 import { markdownToPortableText } from '@/lib/blog-autopilot/portable-text';
@@ -29,6 +30,8 @@ const MAX_ATTEMPTS = 2;
 /** Har chaqiruvda eski maqolalardan nechtasiga muqova generatsiya qilinadi (kuniga 3 chaqiruv). */
 const BACKFILL_PER_RUN = 2;
 const BACKFILL_MAX = 5;
+/** Har chaqiruvda Google Drive papkasidan nechta tayyor muqova olinadi. */
+const DRIVE_PER_RUN = 5;
 const AUTHOR = 'Baxtiyorjon Gaziyev';
 
 /** Faqat CRON_SECRET: amoCRM cron kaliti blogga yozolmasin. */
@@ -44,6 +47,23 @@ type SanityWriter = ReturnType<typeof client.withConfig>;
 /** BLOG_COVERS=off — rasm generatsiyasini to'xtatadi (maqolalar chizma zaxira muqovada chiqadi). */
 function coversEnabled(): boolean {
   return process.env.BLOG_COVERS?.trim().toLowerCase() !== 'off';
+}
+
+/** Drive papkasidagi tayyor muqovalar (rassom agenti chizgan); sozlanmagan bo'lsa — null. */
+async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | { error: string } | null> {
+  if (!driveCoversConfigured()) return null;
+  try {
+    const result = await syncDriveCovers(writer, DRIVE_PER_RUN);
+    if (result.done.length) {
+      revalidateTag(SANITY_TAGS.post, 'max');
+      revalidateTag(SANITY_TAGS.all, 'max');
+    }
+    if (result.failed.length) logger.warn('[blog-agent] drive covers failed', result.failed);
+    return result;
+  } catch (error) {
+    logger.warn('[blog-agent] drive covers error', error);
+    return { error: error instanceof Error ? error.message : String(error) };
+  }
 }
 
 /** Eski maqolalar muqovasi; xato maqola e'lonini to'xtatmaydi. */
@@ -116,8 +136,9 @@ export async function GET(req: NextRequest) {
   // Faqat muqovalar: GET /api/blog-agent?covers=3 — maqola yozmasdan eski maqolalarga muqova.
   const coversOnly = Number.parseInt(params.get('covers') || '', 10);
   if (Number.isFinite(coversOnly) && coversOnly > 0 && !dryRun) {
-    if (!coversEnabled()) return NextResponse.json({ skipped: true, reason: 'BLOG_COVERS=off' });
-    return NextResponse.json({ covers: await runCoverBackfill(writer, coversOnly) });
+    const drive = await runDriveCovers(writer);
+    if (!coversEnabled()) return NextResponse.json({ skipped: true, reason: 'BLOG_COVERS=off', drive });
+    return NextResponse.json({ drive, covers: await runCoverBackfill(writer, coversOnly) });
   }
 
   try {
@@ -129,8 +150,10 @@ export async function GET(req: NextRequest) {
       );
       if (today > 0) {
         // Kunlik qayta urinish chaqiruvlari bekor ketmasin: eski maqolalarga muqova qo'yamiz.
+        // Avval Drive: rassom chizgan muqova AI muqovadan ustun.
+        const drive = await runDriveCovers(writer);
         const covers = await runCoverBackfill(writer, BACKFILL_PER_RUN);
-        return NextResponse.json({ skipped: true, reason: 'Bugun maqola allaqachon yozilgan', covers });
+        return NextResponse.json({ skipped: true, reason: 'Bugun maqola allaqachon yozilgan', drive, covers });
       }
     }
 
