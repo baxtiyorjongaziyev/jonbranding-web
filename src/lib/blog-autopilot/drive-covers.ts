@@ -58,7 +58,7 @@ function serviceAccount(): { client_email: string; private_key: string } {
 
 /** `Logo nima.JPG` → `logo-nima`; `slug (1).png` kabi nusxa qo'shimchasi olib tashlanadi. */
 export function slugFromFileName(name: string): string {
-  const base = name.replace(/\.[a-z0-9]{2,5}$/i, '').replace(/\s*\(\d+\)$/, '');
+  const base = name.replace(/\.[a-z0-9]{2,5}$/i, '').trimEnd().replace(/\(\d+\)$/, '');
   return slugify(base);
 }
 
