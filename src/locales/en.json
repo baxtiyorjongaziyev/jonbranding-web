@@ -1218,6 +1218,104 @@
     "cta_description": "Don't settle for a template logo. Let's create a unique and strong symbol for your business that will become the foundation of your success.",
     "cta_button": "Get Free Consultation"
   },
+  "patentPage": {
+    "metadata": {
+      "title": "Trademark Registration in Uzbekistan: Cost and Timeline",
+      "description": "Trademark (patent) registration in Uzbekistan: search {check} UZS, standard {standard} UZS (~{standardDuration}), expedited {express} UZS ({expressDuration}). State fees extra. {count} certificates obtained for clients.",
+      "keywords": "trademark registration uzbekistan, trademark registration cost uzbekistan, how much does a patent cost, brand registration tashkent, trademark search uzbekistan"
+    },
+    "hero": {
+      "eyebrow": "Patent · trademark",
+      "title": "A name that is not registered in your name is not yours",
+      "lead": "We register your brand name and logo as a trademark in Uzbekistan: from the search to the certificate. We handle the documents, correspondence and follow-up, so you do not have to visit any offices.",
+      "note": "In 2025–2026 we obtained {count} certificates for clients. The fastest result took {fastest} days."
+    },
+    "pricesTitle": "Trademark registration cost: three stages",
+    "pricesLead": "Each stage can be ordered separately. State fees are not included and are paid separately.",
+    "currency": "UZS",
+    "durationLabel": "Timeline",
+    "includesLabel": "What is included",
+    "whatIsTitle": "What trademark registration is",
+    "whatIs": [
+      "The application is filed with the Ministry of Justice and the examination is carried out by the Intellectual Property Center. The certificate is valid across Uzbekistan for the classes of goods and services you choose, for 10 years, and can then be renewed.",
+      "We first check the name against the official database, determine the classes you need, prepare and file the documents, and follow the process until the certificate is in your hands."
+    ],
+    "isNotTitle": "What the service does not include",
+    "isNot": [
+      "A guarantee of registration — the final decision is made by the state examination",
+      "State fees — they are paid separately",
+      "Worldwide protection — the certificate is valid in Uzbekistan"
+    ],
+    "processTitle": "How registration works: five steps",
+    "process": [
+      {
+        "title": "Search",
+        "desc": "Is the name free, are there similar marks, which classes are needed.",
+        "time": "{checkDuration}"
+      },
+      {
+        "title": "Application",
+        "desc": "We prepare the documents and file them with the Ministry of Justice. Protection starts from this day.",
+        "time": ""
+      },
+      {
+        "title": "Formal check",
+        "desc": "The documents are checked for correct completion.",
+        "time": "~30 days"
+      },
+      {
+        "title": "Examination",
+        "desc": "The Intellectual Property Center reviews whether the name can be protected and does not resemble others.",
+        "time": "standard procedure ~6–7 months"
+      },
+      {
+        "title": "Certificate",
+        "desc": "The mark is entered in the state register and a certificate with a QR code is issued."
+      }
+    ],
+    "certsTitle": "Our clients' brands — with certificates",
+    "certsLead": "Copies of certificates from clients who agreed to their publication.",
+    "faqTitle": "Questions and answers",
+    "faqs": [
+      {
+        "q": "How much does trademark registration (patent) cost?",
+        "a": "The search costs {check} UZS (1 class, each additional class {addon}). Registration: {standard} UZS in the standard procedure, {express} UZS in the expedited one. State fees are not included and are paid separately."
+      },
+      {
+        "q": "How long does registration take?",
+        "a": "About {standardDuration} in the standard procedure (for our clients it usually took 6.7–7.4 months). The expedited procedure takes {expressDuration}; our fastest result was {fastest} days."
+      },
+      {
+        "q": "Is a patent the same as a trademark?",
+        "a": "When people ask about a patent for a brand, they usually mean trademark registration of a name or logo. A patent for an invention is a different procedure."
+      },
+      {
+        "q": "Where do I start to register a brand in Uzbekistan?",
+        "a": "With a search of the name in the official database: {check} UZS, {checkDuration}. You see the risk level, we determine the classes you need, and then we prepare and file the application with the Ministry of Justice."
+      },
+      {
+        "q": "What if the certificate is not granted?",
+        "a": "That is why we check the name in the official database before filing and tell you the risk level. If the risk is high, we say so openly and suggest changing the name — we do not knowingly put your money at risk. If an application is still rejected, there is a way forward: an appeal to the Appeals Board within 3 months, then to court."
+      },
+      {
+        "q": "How do you work with the patent center?",
+        "a": "We are not a state body — Jon.Branding is a private patent service. We file the application with the Ministry of Justice and the examination is carried out by the Intellectual Property Center (the patent center). We handle the documents, classes and correspondence from start to finish."
+      },
+      {
+        "q": "How long is the certificate valid?",
+        "a": "10 years from the filing date, and it can then be renewed for another 10 years."
+      },
+      {
+        "q": "Do I need to register both the name and the logo?",
+        "a": "It depends on how you use the brand. During the search we decide together what to register and in which classes."
+      }
+    ],
+    "cta": {
+      "calculator": "Calculate the cost",
+      "prices": "All prices and packages",
+      "contact": "Check my name"
+    }
+  },
   "namingPage": {
     "metadata": {
       "title": "Brand Naming in Tashkent: How to Choose a Name — {price} {currency}, {duration}",
