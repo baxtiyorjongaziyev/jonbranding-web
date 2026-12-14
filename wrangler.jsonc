@@ -3,7 +3,10 @@
   "name": "jonbranding-web",
   "main": ".open-next/security-worker.mjs",
   "workers_dev": true,
-  "vars": { "TRUSTED_PROXY": "cloudflare" },
+  "vars": {
+    "TRUSTED_PROXY": "cloudflare",
+    "BLOG_COVER_DRIVE_FOLDER_ID": "1NGo3G-gCSFg8Ezmybmsh5PkQmGNTzLyo"
+  },
   "ratelimits": [
     { "name": "OISHA_CHAT_BURST", "namespace_id": "2026111401", "simple": { "limit": 5, "period": 10 } },
     { "name": "OISHA_CHAT_MINUTE", "namespace_id": "2026111402", "simple": { "limit": 30, "period": 60 } },
