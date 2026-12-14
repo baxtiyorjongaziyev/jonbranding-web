@@ -26,7 +26,7 @@ import {
 import { TOPIC_CLUSTERS } from '@/lib/blog-autopilot/topics';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
-import { absoluteBlogImage, getBlogCoverImage } from '@/lib/blog-cover';
+import { absoluteBlogImage, BLOG_COVER_HEIGHT, BLOG_COVER_WIDTH, getBlogCoverImage } from '@/lib/blog-cover';
 
 export const revalidate = 86400;
 
@@ -34,7 +34,7 @@ type Props = { params: Promise<{ lang: string; slug: string }> };
 
 const fetchSanityPost = cache(async (slug: string, lang: Locale) => {
   const query = `*[_type == "post" && !(_id in path("drafts.**")) && slug.current == $slug && language == $lang][0] {
-    title, description, "image": image.asset->url, publishedAt,
+    title, description, "image": image.asset->url, "generatedCover": coverImage.asset->url, publishedAt,
     "updatedAt": _updatedAt, content, author, keywords,
     sources[]{title, url, publisher},
     faq[]{question, answer}, relatedService
@@ -128,13 +128,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [post.author || 'Baxtiyorjon Gaziyev'],
-      images: [{ url: absoluteBlogImage(getBlogCoverImage(post)), alt: post.title }],
+      images: [{ url: absoluteBlogImage(getBlogCoverImage({ ...post, slug })), width: BLOG_COVER_WIDTH, height: BLOG_COVER_HEIGHT, alt: post.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.description || post.title,
-      images: [absoluteBlogImage(getBlogCoverImage(post))],
+      images: [absoluteBlogImage(getBlogCoverImage({ ...post, slug }))],
     },
     robots: {
       index: true,
@@ -196,8 +196,8 @@ export default async function BlogPostPage(props: Props) {
     ],
   };
 
-  // Lokal yo'l yoki ruxsat etilgan CDN — `/_next/image` rad etmaydi (src/lib/blog-cover.ts).
-  const coverImage = getBlogCoverImage(post);
+  // Yagona uslubdagi tayyor muqova; OG/Twitter rasmi ham aynan shu fayl (src/lib/blog-cover.ts).
+  const coverImage = getBlogCoverImage({ ...post, slug });
 
   const articleJsonLd = {
     '@context': 'https://schema.org',

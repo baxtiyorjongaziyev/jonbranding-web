@@ -66,6 +66,7 @@ export default async function BlogPage(props: Props) {
     "slug": slug.current,
     description,
     "image": image.asset->url,
+    "generatedCover": coverImage.asset->url,
     publishedAt,
     "updatedAt": _updatedAt,
     author,

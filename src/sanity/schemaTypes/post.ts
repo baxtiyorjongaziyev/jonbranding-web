@@ -50,6 +50,19 @@ export const post = defineType({
       options: { hotspot: true }
     }),
     defineField({
+      name: 'coverImage',
+      title: 'Blog cover (auto)',
+      description: 'Blog avtomati generatsiya qiladi. Bo‘sh bo‘lsa saytda chizma zaxira muqova chiqadi; o‘chirsangiz avtomat qayta generatsiya qiladi.',
+      type: 'image',
+      options: { hotspot: true }
+    }),
+    defineField({
+      name: 'coverGeneratedAt',
+      title: 'Cover generated at',
+      type: 'datetime',
+      readOnly: true,
+    }),
+    defineField({
       name: 'publishedAt',
       title: 'Published at',
       type: 'datetime',

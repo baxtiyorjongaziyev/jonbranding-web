@@ -13,6 +13,7 @@ import {
   getSanityWriteToken,
   SANITY_WRITE_TOKEN_ENV,
 } from '@/lib/sanity-write';
+import { attachCover, backfillCovers, type BackfillResult } from '@/lib/blog-autopilot/cover';
 import { generateArticle } from '@/lib/blog-autopilot/generate';
 import { pingIndexNow, resubmitGoogleSitemap } from '@/lib/blog-autopilot/indexing';
 import { markdownToPortableText } from '@/lib/blog-autopilot/portable-text';
@@ -25,6 +26,9 @@ import { isDuplicateTopic, pickTopic, topicFromTitle, type BlogTopic, type Exist
 export const maxDuration = 300;
 
 const MAX_ATTEMPTS = 2;
+/** Har chaqiruvda eski maqolalardan nechtasiga muqova generatsiya qilinadi (kuniga 3 chaqiruv). */
+const BACKFILL_PER_RUN = 2;
+const BACKFILL_MAX = 5;
 const AUTHOR = 'Baxtiyorjon Gaziyev';
 
 /** Faqat CRON_SECRET: amoCRM cron kaliti blogga yozolmasin. */
@@ -36,6 +40,28 @@ function isBlogCronRequest(req: NextRequest): boolean {
 }
 
 type SanityWriter = ReturnType<typeof client.withConfig>;
+
+/** BLOG_COVERS=off — rasm generatsiyasini to'xtatadi (maqolalar chizma zaxira muqovada chiqadi). */
+function coversEnabled(): boolean {
+  return process.env.BLOG_COVERS?.trim().toLowerCase() !== 'off';
+}
+
+/** Eski maqolalar muqovasi; xato maqola e'lonini to'xtatmaydi. */
+async function runCoverBackfill(writer: SanityWriter, limit: number): Promise<BackfillResult | null> {
+  if (!coversEnabled() || limit <= 0) return null;
+  try {
+    const result = await backfillCovers(writer, Math.min(limit, BACKFILL_MAX));
+    if (result.done.length) {
+      revalidateTag(SANITY_TAGS.post, 'max');
+      revalidateTag(SANITY_TAGS.all, 'max');
+    }
+    if (result.failed.length) logger.warn('[blog-agent] cover backfill failed', result.failed);
+    return result;
+  } catch (error) {
+    logger.warn('[blog-agent] cover backfill error', error);
+    return null;
+  }
+}
 
 async function notifyOwner(text: string) {
   const chatId = opsChatId(process.env.BLOG_TELEGRAM_CHAT_ID);
@@ -87,6 +113,13 @@ export async function GET(req: NextRequest) {
   const writer = client.withConfig({ token: token ?? undefined, apiVersion: '2024-04-14', useCdn: false, perspective: 'raw' });
   const now = new Date();
 
+  // Faqat muqovalar: GET /api/blog-agent?covers=3 — maqola yozmasdan eski maqolalarga muqova.
+  const coversOnly = Number.parseInt(params.get('covers') || '', 10);
+  if (Number.isFinite(coversOnly) && coversOnly > 0 && !dryRun) {
+    if (!coversEnabled()) return NextResponse.json({ skipped: true, reason: 'BLOG_COVERS=off' });
+    return NextResponse.json({ covers: await runCoverBackfill(writer, coversOnly) });
+  }
+
   try {
     // Cron qayta urinsa ikkinchi maqola chiqmasin: bugun avtomat yozgan post bo'lsa — to'xtaymiz.
     if (!dryRun && !force) {
@@ -94,7 +127,11 @@ export async function GET(req: NextRequest) {
         'count(*[_type == "post" && defined(autopilotTopicId) && _createdAt >= $since])',
         { since: tashkentDayStart(now) },
       );
-      if (today > 0) return NextResponse.json({ skipped: true, reason: 'Bugun maqola allaqachon yozilgan' });
+      if (today > 0) {
+        // Kunlik qayta urinish chaqiruvlari bekor ketmasin: eski maqolalarga muqova qo'yamiz.
+        const covers = await runCoverBackfill(writer, BACKFILL_PER_RUN);
+        return NextResponse.json({ skipped: true, reason: 'Bugun maqola allaqachon yozilgan', covers });
+      }
     }
 
     // Qoralamalar ham hisobga olinadi — rad etilgan mavzu qayta-qayta chiqmasin.
@@ -157,13 +194,25 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ published: false, draft: true, slug, issues });
     }
 
+    // Muqova e'londan oldin: havola birinchi marta ulashilganda ham to'g'ri rasm chiqsin.
+    let coverNote = 'chizma zaxira (BLOG_COVERS=off)';
+    if (coversEnabled()) {
+      try {
+        await attachCover(writer, { _id: doc._id, title: article.title, slug, relatedService: topic.serviceHref, keywords: article.keywords });
+        coverNote = 'AI surat';
+      } catch (error) {
+        logger.warn('[blog-agent] cover generation failed', error);
+        coverNote = `chizma zaxira — ${String(error).slice(0, 160)}`;
+      }
+    }
+
     revalidateTag(SANITY_TAGS.post, 'max');
     revalidateTag(SANITY_TAGS.all, 'max');
     revalidatePath('/sitemap.xml');
     const pings = [...(await pingIndexNow([url, getLocalizedAbsoluteUrl(SITE_URL, 'uz', '/blog')], SITE_URL)), await resubmitGoogleSitemap(SITE_URL)];
     logger.info('[blog-agent] published', { slug, pings });
-    await notifyOwner(`<b>Blogda yangi maqola</b>\n${escapeTelegramHtml(article.title)}\n${url}`);
-    return NextResponse.json({ published: true, slug, url, topic: topic.id, pings });
+    await notifyOwner(`<b>Blogda yangi maqola</b>\n${escapeTelegramHtml(article.title)}\n${url}\nMuqova: ${escapeTelegramHtml(coverNote)}`);
+    return NextResponse.json({ published: true, slug, url, topic: topic.id, cover: coverNote, pings });
   } catch (error) {
     logger.error('[blog-agent] Error:', error);
     const diagnostic = getSanityWriteDiagnostic(error);
