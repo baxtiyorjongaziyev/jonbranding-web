@@ -94,6 +94,19 @@ describe('blog covers from Google Drive', () => {
     expect(result.remaining).toBe(1);
   });
 
+  it('puts one Drive image on every translation that shares the slug', async () => {
+    const file = { id: 'f1', name: 'brendbuk-nima.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T10:00:00Z' };
+    vi.stubGlobal('fetch', driveFetch([file]));
+    const w = writer([
+      { _id: 'uz1', title: 'Brendbuk nima', slug: 'brendbuk-nima' },
+      { _id: 'en1', title: 'What is a brand book', slug: 'brendbuk-nima' },
+    ]);
+    const result = await syncDriveCovers(w, 5);
+    expect(result.done).toEqual(['brendbuk-nima']);
+    expect(w.uploads).toHaveLength(1);
+    expect(w.sets.map((item) => item.id).sort()).toEqual(['en1', 'uz1']);
+  });
+
   it('reads every page of a large folder', async () => {
     const first = { id: 'f9', name: 'random.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T12:00:00Z' };
     const second = { id: 'f1', name: 'logo-nima.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-01T10:00:00Z' };

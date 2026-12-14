@@ -115,39 +115,48 @@ export async function syncDriveCovers(writer: CoverWriter, limit: number): Promi
   const posts = await writer.fetch<DrivePost[]>(
     '*[_type == "post" && !(_id in path("drafts.**")) && defined(slug.current)]{ _id, title, "slug": slug.current, coverDriveFileId }',
   );
-  const bySlug = new Map(posts.map((post) => [post.slug.toLowerCase(), post]));
+  // Tarjimalar bitta slug'ni bo'lishadi (uz/ru/en/zh alohida hujjat) — rasm hammasiga qo'yiladi.
+  const bySlug = new Map<string, DrivePost[]>();
+  for (const post of posts) {
+    const key = post.slug.toLowerCase();
+    bySlug.set(key, [...(bySlug.get(key) ?? []), post]);
+  }
 
   const result: DriveSyncResult = { done: [], failed: [], unmatched: [], remaining: 0 };
   const seen = new Set<string>();
-  const pending: Array<{ file: DriveCoverFile; post: DrivePost }> = [];
+  const pending: Array<{ file: DriveCoverFile; slug: string; targets: DrivePost[] }> = [];
   for (const file of files) {
     const slug = slugFromFileName(file.name);
-    const post = bySlug.get(slug);
-    if (!post) {
+    const group = bySlug.get(slug);
+    if (!group) {
       result.unmatched.push(file.name);
       continue;
     }
     if (seen.has(slug)) continue; // eskiroq nusxa
     seen.add(slug);
-    if (post.coverDriveFileId !== driveMarker(file)) pending.push({ file, post });
+    const targets = group.filter((post) => post.coverDriveFileId !== driveMarker(file));
+    if (targets.length) pending.push({ file, slug, targets });
   }
 
-  for (const { file, post } of pending.slice(0, Math.max(0, limit))) {
+  for (const { file, slug, targets } of pending.slice(0, Math.max(0, limit))) {
     try {
       const bytes = await downloadDriveImage(token, file);
+      const extension = file.mimeType.includes('png') ? 'png' : file.mimeType.includes('webp') ? 'webp' : 'jpg';
       const asset = await writer.assets.upload('image', new Blob([bytes as BlobPart], { type: file.mimeType }), {
-        filename: `blog-cover-${post.slug}.${file.mimeType.includes('png') ? 'png' : file.mimeType.includes('webp') ? 'webp' : 'jpg'}`,
+        filename: `blog-cover-${slug}.${extension}`,
         contentType: file.mimeType,
       });
-      await writer
-        .patch(post._id)
-        .set({
-          coverImage: { _type: 'image', asset: { _type: 'reference', _ref: asset._id } },
-          coverGeneratedAt: new Date().toISOString(),
-          coverDriveFileId: driveMarker(file),
-        })
-        .commit();
-      result.done.push(post.slug);
+      for (const post of targets) {
+        await writer
+          .patch(post._id)
+          .set({
+            coverImage: { _type: 'image', asset: { _type: 'reference', _ref: asset._id } },
+            coverGeneratedAt: new Date().toISOString(),
+            coverDriveFileId: driveMarker(file),
+          })
+          .commit();
+      }
+      result.done.push(slug);
     } catch (error) {
       result.failed.push({ file: file.name, error: error instanceof Error ? error.message : String(error) });
     }
@@ -179,7 +188,9 @@ export async function coverQueue(reader: Pick<CoverWriter, 'fetch'>, siteUrl: st
       | order(coalesce(publishedAt, _createdAt) desc)[0...$limit]{ title, "slug": slug.current, relatedService, keywords }`,
     { limit },
   );
-  return posts.map((post) => ({
+  // Bir slug — bitta rasm: tarjimalar navbatda takrorlanmasin.
+  const unique = posts.filter((post, index) => posts.findIndex((other) => other.slug === post.slug) === index);
+  return unique.map((post) => ({
     slug: post.slug,
     title: post.title,
     fileName: `${post.slug}.jpg`,
