@@ -30,7 +30,7 @@ Workers secret'larida, chaqiruv tashqi tarmoqsiz o'z worker'i ichida bo'ladi.
 ## Maqola tarkibi (SEO / AEO / GEO)
 
 - **SEO:** title, meta description, slug (sarlavhadan, takrorsiz), canonical va hreflang
-  (`blog/[slug]/page.tsx`), OG rasm — muqova bo'lmasa `/images/cms/og-image.jpeg`;
+  (`blog/[slug]/page.tsx`), OG rasm — maqola muqovasining o'zi (pastda "Muqova");
   sitemap Sanity'dan o'zi yig'iladi.
 - **AEO:** birinchi paragraf — 25–90 so'zli to'g'ridan-to'g'ri javob; kamida 3 ta FAQ,
   sahifada ko'rinadi va `FAQPage` JSON-LD chiqadi.
@@ -104,3 +104,19 @@ To'liq zanjir testi (mock): `src/app/api/blog-agent/route.test.ts`.
 
 9 klaster × (8 seed + 8 soha burchagi) ≈ 144 mavzu (~5 oy). Tugaganda avtomat to'xtaydi va
 Telegram'ga xabar yuboradi — `topics.ts`ga yangi seed qo'shing.
+
+## Muqova
+
+Har bir maqola — eski ham, yangi ham — bitta uslubdagi tayyor muqova oladi: oq fon, siyoh belgi,
+ko'k aksent, ichida matn yo'q. Rasm qo'lda tanlanmaydi va Sanity'ga yuklanmaydi.
+
+- **Tanlash** (`src/lib/blog-cover.ts`): xizmat (`relatedService`, bo'lmasa sarlavhadagi kalit so'z)
+  belgini beradi, slug — shu belgining 8 variantidan birini. Bir maqola har doim bir xil muqovada.
+  Xizmati aniqlanmagan maqola `general` belgisini oladi. Sanity'dagi `image` maydoni e'tiborga olinmaydi.
+- **Fayllar:** `public/images/blog-covers/{belgi}-{1..8}.png`, 1200x630 — sahifada ham, havola
+  ulashilganda (OG / Twitter / JSON-LD) ham aynan shu fayl chiqadi.
+- **Uslubni o'zgartirish yoki yangi xizmat qo'shish:** `scripts/generate-blog-covers.mjs`da belgi
+  chiziladi, `node scripts/generate-blog-covers.mjs` barcha rasmlarni qayta chizadi, kalit
+  `blog-cover.ts`dagi ro'yxatga qo'shiladi. `blog-cover.test.ts` ikkalasi mos kelishini tekshiradi.
+- Telegram, Facebook va LinkedIn havola rasmini keshlaydi: eski maqolalar havolasida yangi muqova
+  ular keshi yangilangach ko'rinadi.
