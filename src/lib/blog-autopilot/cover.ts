@@ -63,11 +63,64 @@ export function decodeBase64(data: string): Uint8Array {
   return bytes;
 }
 
-export async function generateCoverImage(prompt: string, timeoutMs = 120_000): Promise<CoverImage> {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) throw new Error('GEMINI_API_KEY sozlanmagan');
+/** ChatGPT'dagi rasm modeli (OpenAI API). `OPENAI_API_KEY` bo'lsa birinchi shu ishlatiladi. */
+export const OPENAI_COVER_MODELS = ['gpt-image-2.6-sunburst', 'gpt-image-2.5-sunburst'];
+
+const isOpenAiModel = (model: string) => /^(gpt-|chatgpt-)/i.test(model);
+
+/** `BLOG_COVER_MODEL` faqat o'z provayderining navbatiga qo'shiladi. */
+function modelQueue(defaults: string[], openai: boolean): string[] {
   const preferred = process.env.BLOG_COVER_MODEL?.trim();
-  const queue = [...new Set([preferred, ...COVER_MODELS].filter((m): m is string => !!m))];
+  const own = preferred && isOpenAiModel(preferred) === openai ? preferred : undefined;
+  return [...new Set([own, ...defaults].filter((m): m is string => !!m))];
+}
+
+interface OpenAiImageResponse {
+  output_format?: string;
+  data?: Array<{ b64_json?: string }>;
+}
+
+async function generateWithOpenAi(prompt: string, apiKey: string, timeoutMs: number): Promise<CoverImage> {
+  const failures: string[] = [];
+  let detail = '';
+  for (const model of modelQueue(OPENAI_COVER_MODELS, true)) {
+    let response: Response;
+    try {
+      response = await fetch('https://api.openai.com/v1/images/generations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({
+          model,
+          prompt,
+          size: '1536x1024',
+          quality: 'high',
+          output_format: 'jpeg',
+          output_compression: 88,
+          n: 1,
+        }),
+        redirect: 'manual',
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch (error) {
+      failures.push(`${model}: ${error instanceof Error ? error.name : 'xato'}`);
+      continue;
+    }
+    if (response.ok) {
+      const data = (await response.json()) as OpenAiImageResponse;
+      const b64 = data.data?.[0]?.b64_json;
+      if (b64) return { bytes: decodeBase64(b64), mimeType: `image/${data.output_format || 'jpeg'}`, model };
+      failures.push(`${model}: rasm qaytmadi`);
+      continue;
+    }
+    failures.push(`${model}: ${response.status}`);
+    detail = (await response.text()).slice(0, 300);
+    if (response.status !== 404 && response.status !== 429 && response.status < 500) break;
+  }
+  throw new Error(`OpenAI rasm API ${failures.join(', ')}${detail ? ` — ${detail}` : ''}`);
+}
+
+async function generateWithGemini(prompt: string, apiKey: string, timeoutMs: number): Promise<CoverImage> {
+  const queue = modelQueue(COVER_MODELS, false);
   const failures: string[] = [];
   let detail = '';
   for (const model of queue) {
@@ -103,6 +156,29 @@ export async function generateCoverImage(prompt: string, timeoutMs = 120_000): P
     if (response.status !== 404 && response.status !== 429 && response.status < 500) break;
   }
   throw new Error(`Gemini rasm API ${failures.join(', ')}${detail ? ` — ${detail}` : ''}`);
+}
+
+/** Avval ChatGPT rasm modeli (kalit bo'lsa), keyin Gemini. Ikkalasi ham yiqilsa — xato. */
+export async function generateCoverImage(prompt: string, timeoutMs = 120_000): Promise<CoverImage> {
+  const openAiKey = process.env.OPENAI_API_KEY?.trim();
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!openAiKey && !geminiKey) throw new Error('OPENAI_API_KEY ham, GEMINI_API_KEY ham sozlanmagan');
+  const errors: string[] = [];
+  if (openAiKey) {
+    try {
+      return await generateWithOpenAi(prompt, openAiKey, timeoutMs);
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : String(error));
+    }
+  }
+  if (geminiKey) {
+    try {
+      return await generateWithGemini(prompt, geminiKey, timeoutMs);
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : String(error));
+    }
+  }
+  throw new Error(errors.join(' | '));
 }
 
 interface CoverTarget {

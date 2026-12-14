@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TOPIC_CLUSTERS } from './topics';
-import { attachCover, backfillCovers, buildCoverPrompt, COVER_MODELS, decodeBase64, generateCoverImage } from './cover';
+import { attachCover, backfillCovers, buildCoverPrompt, COVER_MODELS, decodeBase64, generateCoverImage, OPENAI_COVER_MODELS } from './cover';
 
 const PIXEL = 'aGVsbG8='; // "hello"
 const okBody = { steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'image', data: PIXEL, mime_type: 'image/jpeg' }] }] };
@@ -27,6 +27,7 @@ describe('blog cover generation', () => {
   beforeEach(() => {
     vi.stubEnv('GEMINI_API_KEY', 'test-key');
     vi.stubEnv('BLOG_COVER_MODEL', '');
+    vi.stubEnv('OPENAI_API_KEY', '');
   });
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -74,6 +75,39 @@ describe('blog cover generation', () => {
     vi.stubGlobal('fetch', denied);
     await expect(generateCoverImage('prompt')).rejects.toThrow(/403/);
     expect(denied).toHaveBeenCalledTimes(1);
+  });
+
+  it('prefers the ChatGPT image model when an OpenAI key is set, with Gemini as backup', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    const calls: Array<{ url: string; body: Record<string, unknown> }> = [];
+    const mock = vi.fn(async (url: string, init: RequestInit) => {
+      calls.push({ url, body: JSON.parse(String(init.body)) });
+      if (url.includes('api.openai.com')) {
+        return new Response(JSON.stringify({ output_format: 'jpeg', data: [{ b64_json: 'AQID' }] }), { status: 200 });
+      }
+      return new Response('{}', { status: 500 });
+    });
+    vi.stubGlobal('fetch', mock);
+    const image = await generateCoverImage('prompt');
+    expect(image.model).toBe(OPENAI_COVER_MODELS[0]);
+    expect(image.mimeType).toBe('image/jpeg');
+    expect([...image.bytes]).toEqual([1, 2, 3]);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].body).toMatchObject({ size: '1536x1024', output_format: 'jpeg' });
+
+    // OpenAI to'lov xatosi bersa — Gemini'ga o'tadi.
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.includes('api.openai.com')
+          ? new Response('billing', { status: 403 })
+          : new Response(
+              JSON.stringify({ steps: [{ type: 'model_output', content: [{ type: 'image', data: 'AQID', mime_type: 'image/jpeg' }] }] }),
+              { status: 200 },
+            ),
+      ),
+    );
+    expect((await generateCoverImage('prompt')).model).toBe(COVER_MODELS[0]);
   });
 
   it('uploads the cover and sets coverImage on the post', async () => {

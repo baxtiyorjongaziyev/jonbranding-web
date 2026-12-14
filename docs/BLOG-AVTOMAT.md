@@ -116,8 +116,13 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni Gemini rasm modeli chizadi.
 - **Eski maqolalar:** kunlik cron'ning 11:00 va 13:00 dagi chaqiruvlari (maqola allaqachon yozilgan
   bo'lsa) `coverImage`si yo'q maqolalardan 2 tadan oladi. Tezlashtirish:
   `GET /api/blog-agent?covers=5` (Bearer CRON_SECRET, bir chaqiruvda ko'pi bilan 5 ta).
-- **Shart:** rasm generatsiyasi Gemini'ning **pullik** tarifida ishlaydi (bepul tarifda yo'q),
-  1 ta rasm ≈ $0.05. `GEMINI_API_KEY` loyihasida billing yoqilmagan bo'lsa generatsiya 4xx qaytaradi.
+- **Kim chizadi:** `OPENAI_API_KEY` bo'lsa — ChatGPT'dagi rasm modeli (OpenAI API,
+  `OPENAI_COVER_MODELS`, 1536x1024, `quality: high`); u yiqilsa yoki kalit yo'q bo'lsa — Gemini
+  (`COVER_MODELS`). Kalit: `npx wrangler secret put OPENAI_API_KEY`.
+- **Shart:** ikkalasi ham **pullik API**. OpenAI API hisobi ChatGPT obunasidan (Plus/Pro) alohida
+  to'lanadi va tashkilot tasdig'ini (Organization Verification) so'rashi mumkin; taxminiy narx
+  1 ta rasm ≈ $0.17 (high). Gemini — bepul tarifda yo'q, 1 ta rasm ≈ $0.05. Billing yoqilmagan
+  bo'lsa generatsiya 4xx qaytaradi.
 - **Zaxira:** generatsiya ishlamasa yoki rasm hali yo'q bo'lsa — chizma muqova
   (`public/images/blog-covers/{belgi}-{1..8}.png`, `src/lib/blog-cover.ts`): xizmat belgini, slug
   variantni tanlaydi. `src/posts/` dagi markdown maqolalar Sanity'da yo'q — ular doim chizma muqovada.
@@ -125,7 +130,7 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni Gemini rasm modeli chizadi.
   Telegram, Facebook va LinkedIn havola rasmini keshlaydi: eski havolalarda yangi rasm kesh
   yangilangach ko'rinadi.
 - **Sozlash:** `BLOG_COVERS=off` — generatsiyani to'xtatadi; `BLOG_COVER_MODEL` — ustun model
-  (standart ro'yxat: `COVER_MODELS`). Uslub — `buildCoverPrompt` va `SCENES`.
+  (`gpt-`/`chatgpt-` bilan boshlansa OpenAI navbatiga, aks holda Gemini navbatiga qo'shiladi). Uslub — `buildCoverPrompt` va `SCENES`.
 - **Bitta rasm yoqmasa:** Sanity Studio'da postning "Blog cover (auto)" maydonini o'chiring —
   avtomat keyingi chaqiruvda qayta generatsiya qiladi; yoki o'sha maydonga o'z rasmingizni yuklang.
 - Chizma zaxirani qayta chizish: `node scripts/generate-blog-covers.mjs`.
