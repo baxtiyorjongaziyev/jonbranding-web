@@ -50,6 +50,12 @@ describe('content integrity', () => {
     expect(hits).toEqual([]);
   });
 
+  // Beyaz: saytdagi sher belgisi eski variant edi, mijoz tasdiqlagan yakuniy logo emas —
+  // egasi olib tashlatdi (2026-12-15). Tasdiqlangan versiya faqat Sanity orqali qaytadi.
+  it.each(['uz', 'ru', 'en', 'zh'])('the retired Beyaz case is not in the fallback list (%s)', (lang) => {
+    expect(getPortfolioFallback(lang, 'beyaz')).toBeNull();
+  });
+
   it('the before/after block shows no metric cards in any language', () => {
     for (const dict of [uz, ru, en, zh]) {
       expect(dict.beforeAfter).not.toHaveProperty('proofCards');
