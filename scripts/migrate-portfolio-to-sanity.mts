@@ -8,7 +8,7 @@ import { createClient } from '@sanity/client';
 import { FALLBACK_PORTFOLIO } from '../src/lib/portfolio-fallbacks.ts';
 
 const WRITE = process.argv.includes('--write');
-const SLUGS = ['beyaz', 'diletta'];
+const SLUGS = ['diletta'];
 
 const token = process.env.SANITY_TOKEN;
 const client = createClient({
