@@ -3075,3 +3075,8 @@ Final local production Chrome result: contextual lead CTA passed (2.3s); remaini
 - GSC (`docs/seo/gsc-2026-10.md`, 2026-10-13 eksporti): «brend nom tanlash» 122 ko'rsatish / 4.7 o'rin / 5 klik; «choosing a brand name» 51 / 4.0 / 0; «brend uchun nomlar» 91 / 6.3; «нейминг этапы» 15 / 28.1; «neyming» 19 / 7.4.
 - `namingPage.metadata` (title/description/keywords, 4 til; narx/muddat tokenlari `sales-content`dan) va `namingPage.facts` (kirish + FAQ: narx, tarkib, nom qanday tanlanadi, bosqichlar, ro'yxatdan o'tkazish) qo'shildi.
 - ru/en/zh sahifalarda `LocalizedServiceFacts` bloki va FAQPage/Service JSON-LD; uz FAQ'ga 2 savol (`naming.ts`). Test: `localized-facts.test.ts` ga `namingPage` qo'shildi.
+
+## 2026-12-15 | Patent kalkulyatori: sinf tavsiyasi zaxirasi (Claude)
+- Sabab: `/api/trademark-classes` doim 503 — Oisha'da `/api/llm/json` yo'q, Cloudflare'da `GEMINI_API_KEY` yo'q. PR #473: model ishlamasa `src/lib/txxt/local.ts` ro'yxat bo'yicha tavsiya beradi.
+- Keyingi tuzatish (Codex review): avval to'liq so'z mosligi ("klinika" endi 8-sinf "клинки"ga tushmaydi), `yordamchi` rol `qoshimcha`ni almashtiradi, zaxira sabablari 4 tilda locale'da (`advisorLocalReason_*`).
+- Haqiqiy model tavsiyasi uchun hali Oisha endpoint yoki `GEMINI_API_KEY` kerak — egasining qarori.

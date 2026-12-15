@@ -50,20 +50,22 @@ function words(text: string): string[] {
 type Stem = { text: string; exact: boolean };
 
 /**
- * Mijoz so'zidan qidiruv o'zagi: qo'shimchalar ("-lar", "-ning", "-ya") tushib qolsa ham topilsin.
- * 3 harfli so'z ("non", "choy") faqat aynan o'zi bilan solishtiriladi, aks holda juda ko'p narsaga mos keladi.
+ * Mijoz yozgan so'zlar (umumiy so'zlarsiz). 3 harfli so'z ("non", "choy") faqat aynan o'zi bilan
+ * solishtiriladi, aks holda juda ko'p narsaga mos keladi.
  */
-function stems(text: string): Stem[] {
-  const seen = new Set<string>();
-  const result: Stem[] = [];
-  for (const word of words(text)) {
-    if (GENERIC.has(word)) continue;
-    const stem: Stem = word.length <= 3 ? { text: word, exact: true } : { text: word.slice(0, Math.max(4, word.length - 3)), exact: false };
-    if (seen.has(stem.text)) continue;
-    seen.add(stem.text);
-    result.push(stem);
-  }
-  return result;
+function queryWords(text: string): string[] {
+  return words(text).filter((word) => !GENERIC.has(word));
+}
+
+/**
+ * Qidiruv o'zagi: avval so'zning o'zi ("klinika" → "klinikalari"). Faqat u hech narsaga mos kelmasa,
+ * qo'shimchasi kesilgan qisqa o'zak ishlatiladi — aks holda "klin" ruscha "клинки"ga (8-sinf) tushadi.
+ */
+function stemFor(word: string, fits: (stem: Stem) => boolean): Stem {
+  if (word.length <= 3) return { text: word, exact: true };
+  const full: Stem = { text: word, exact: false };
+  if (fits(full)) return full;
+  return { text: word.slice(0, Math.max(4, word.length - 3)), exact: false };
 }
 
 type Indexed = { item: TxxtItem; words: string[] };
@@ -83,24 +85,8 @@ function indexOf(items: TxxtItems) {
 
 const matches = (list: string[], stem: Stem) => list.some((word) => (stem.exact ? word === stem.text : word.startsWith(stem.text)));
 
-/** Ko'p sinfda uchraydigan umumiy so'z ("ishlab chiqarish", "xizmat") sinfni ajratmaydi. */
-const COMMON_STEM_CLASSES = 10;
-
 const MAX_ITEMS = 5;
 const MAX_CLASSES = 8;
-
-const REASON: Record<'uz' | 'ru', Record<ClassRole, string>> = {
-  uz: {
-    asosiy: "Faoliyatingiz shu sinfdagi tovar yoki xizmatlarga to'g'ri keladi.",
-    yordamchi: 'Odatda asosiy sinf bilan birga himoyalanadi: mahsulotni sotish yoki xizmat ko\'rsatish uchun.',
-    qoshimcha: 'Raqobatchi shu yo\'nalishda nomingizni egallab olmasligi uchun tavsiya etiladi.',
-  },
-  ru: {
-    asosiy: 'Ваша деятельность относится к товарам или услугам этого класса.',
-    yordamchi: 'Обычно защищается вместе с основным классом: для продажи товара или оказания услуг.',
-    qoshimcha: 'Рекомендуется, чтобы конкурент не занял ваше название в этом направлении.',
-  },
-};
 
 /**
  * Model ishlamaganda: sinflarni kalit so'z mosligi bo'yicha tartiblaydi.
@@ -108,30 +94,25 @@ const REASON: Record<'uz' | 'ru', Record<ClassRole, string>> = {
  * Topilmasa bo'sh ro'yxat qaytaradi.
  */
 export function localRecommendation(industry: string, items: TxxtItems, lang: 'uz' | 'ru' = 'uz'): ClassRecommendation[] {
-  const query = stems(industry);
-  if (!query.length) return [];
   const { index, titles } = indexOf(items);
-
-  // Har bir o'zak qaysi sinflarda uchrashini sanaymiz; umumiy o'zaklar (boshqasi bo'lsa) tashlanadi.
-  const classesPerStem = query.map((stem) => {
-    let count = 0;
-    for (let n = 1; n <= 45; n++) if (matches(titles[n], stem) || index[n].some((entry) => matches(entry.words, stem))) count++;
-    return count;
-  });
-  const specific = query.filter((_, i) => classesPerStem[i] > 0 && classesPerStem[i] <= COMMON_STEM_CLASSES);
-  const used = specific.length ? specific : query;
+  const anywhere = (stem: Stem) => {
+    for (let n = 1; n <= 45; n++) if (matches(titles[n], stem) || index[n].some((entry) => matches(entry.words, stem))) return true;
+    return false;
+  };
+  const query = [...new Map(queryWords(industry).map((word) => stemFor(word, anywhere)).map((stem) => [stem.text, stem])).values()];
+  if (!query.length) return [];
 
   const scored: Array<{ number: number; score: number; found: TxxtItem[] }> = [];
   for (let n = 1; n <= 45; n++) {
     let score = 0;
-    for (const stem of used) {
+    for (const stem of query) {
       const title = matches(titles[n], stem) ? 10 : 0;
       const itemHits = index[n].reduce((count, entry) => count + (matches(entry.words, stem) ? 1 : 0), 0);
       score += title + Math.min(itemHits, 10);
     }
     if (!score) continue;
     const found = index[n]
-      .map((entry) => ({ item: entry.item, hits: used.filter((stem) => matches(entry.words, stem)).length }))
+      .map((entry) => ({ item: entry.item, hits: query.filter((stem) => matches(entry.words, stem)).length }))
       .filter((entry) => entry.hits > 0)
       .sort((a, b) => b.hits - a.hits || a.item[1].length - b.item[1].length)
       .slice(0, MAX_ITEMS)
@@ -147,7 +128,8 @@ export function localRecommendation(industry: string, items: TxxtItems, lang: 'u
   const roles = new Map<number, ClassRole>(main.map((entry) => [entry.number, 'asosiy']));
   for (const entry of main) {
     for (const role of ['yordamchi', 'qoshimcha'] as const) {
-      for (const n of RELATED_CLASSES[entry.number]?.[role] ?? []) if (!roles.has(n)) roles.set(n, role);
+      // "yordamchi" "qoshimcha"dan kuchli: boshqa asosiy sinf uni talab qilsa, rol ko'tariladi.
+      for (const n of RELATED_CLASSES[entry.number]?.[role] ?? []) if (!roles.has(n) || (role === 'yordamchi' && roles.get(n) === 'qoshimcha')) roles.set(n, role);
     }
   }
 
@@ -160,7 +142,8 @@ export function localRecommendation(industry: string, items: TxxtItems, lang: 'u
       number,
       title: CLASS_TITLES[number],
       role,
-      reason: REASON[lang][role],
+      // Sabab matni sahifada locale'dan olinadi (advisorLocalReason_*), 4 tilda.
+      reason: '',
       items: (found.get(number) ?? []).map((item) => ({ position: item[0], name: lang === 'ru' ? item[2] : item[1] })),
     }));
 }
