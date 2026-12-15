@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./indexing', () => ({ googleAccessToken: vi.fn(async () => 'token') }));
 
-import { coverQueue, driveCoversConfigured, driveFolderId, driveMarker, matchSlug, slugFromFileName, syncDriveCovers } from './drive-covers';
+import { coverQueue, driveCoversConfigured, driveFolderId, driveMarker, driveNoticeSince, matchSlug, slugFromFileName, syncDriveCovers } from './drive-covers';
 
 const FOLDER = '1AbCdEfGhIjKlMnOpQrStUv';
 
@@ -131,6 +131,12 @@ describe('blog covers from Google Drive', () => {
     expect(matchSlug('brendbuk', slugs)).toBeNull(); // juda qisqa
     expect(matchSlug('photo-2026-12-15-07-39-29', slugs)).toBeNull();
     expect(matchSlug('brendbuk-va-g', ['brendbuk-va-guideline', 'brendbuk-va-gayd'])).toBeNull(); // ikki nomzod
+  });
+
+  it('the first scan of the day (06:00 UTC) looks back to yesterday, later ones two hours', () => {
+    const at = (iso: string) => driveNoticeSince(new Date(iso)).toISOString();
+    expect(at('2026-12-15T06:00:00Z')).toBe('2026-12-14T07:45:00.000Z'); // kechagi 08:00 tekshiruvidan oldin
+    expect(at('2026-12-15T08:00:00Z')).toBe('2026-12-15T05:45:00.000Z');
   });
 
   it('reports only freshly saved unmatched files as new', async () => {

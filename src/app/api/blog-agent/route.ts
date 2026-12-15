@@ -14,7 +14,7 @@ import {
   SANITY_WRITE_TOKEN_ENV,
 } from '@/lib/sanity-write';
 import { attachCover, backfillCovers, type BackfillResult } from '@/lib/blog-autopilot/cover';
-import { driveCoversConfigured, syncDriveCovers, type DriveSyncResult } from '@/lib/blog-autopilot/drive-covers';
+import { driveCoversConfigured, driveNoticeSince, syncDriveCovers, type DriveSyncResult } from '@/lib/blog-autopilot/drive-covers';
 import { generateArticle } from '@/lib/blog-autopilot/generate';
 import { pingIndexNow, resubmitGoogleSitemap } from '@/lib/blog-autopilot/indexing';
 import { markdownToPortableText } from '@/lib/blog-autopilot/portable-text';
@@ -49,14 +49,8 @@ function coversEnabled(): boolean {
   return process.env.BLOG_COVERS?.trim().toLowerCase() !== 'off';
 }
 
-/**
- * Mos kelmagan fayl haqida bir marta xabar: oldingi cron'dan beri qo'yilganlar.
- * Cron 04/06/08 UTC — ertalabki ishga tushish kechagi 08:00 dan beri hammasini ko'radi.
- */
-function driveNoticeSince(now: Date): Date {
-  const hours = now.getUTCHours() < 5 ? 20.25 : 2.25;
-  return new Date(now.getTime() - hours * 3_600_000);
-}
+/** Telegram xabari 4096 belgidan oshmasin: mos kelmagan fayllardan shunchasi nomma-nom yoziladi. */
+const UNMATCHED_SHOWN = 10;
 
 /** Drive papkasidagi tayyor muqovalar (rassom agenti chizgan); sozlanmagan bo'lsa — null. */
 async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | { error: string } | null> {
@@ -74,7 +68,12 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
         ...result.done.map((slug) => `✅ ${escapeTelegramHtml(getLocalizedAbsoluteUrl(SITE_URL, 'uz', `/blog/${slug}`))}`),
         ...result.failed.map((item) => `⚠️ ${escapeTelegramHtml(item.file)} — ${escapeTelegramHtml(item.error)}`),
         // Jim o'tkazib yuborilmasin: nomi hech bir maqolaga to'g'ri kelmagan fayl.
-        ...result.unmatchedNew.map((name) => `❓ ${escapeTelegramHtml(name)} — bu nomga mos maqola yo'q`),
+        ...result.unmatchedNew
+          .slice(0, UNMATCHED_SHOWN)
+          .map((name) => `❓ ${escapeTelegramHtml(name.slice(0, 120))} — bu nomga mos maqola yo'q`),
+        ...(result.unmatchedNew.length > UNMATCHED_SHOWN
+          ? [`…va yana ${result.unmatchedNew.length - UNMATCHED_SHOWN} ta mos kelmagan fayl`]
+          : []),
       ];
       const hint = result.unmatchedNew.length
         ? `\n\nFayl nomi maqola manzili bilan bir xil bo'lsin (to'g'ri nomlar: ${SITE_URL}/api/blog-covers/queue).`

@@ -105,6 +105,16 @@ async function downloadDriveImage(token: string, file: DriveCoverFile): Promise<
   return bytes;
 }
 
+/**
+ * Mos kelmagan fayl haqida bir marta xabar: oldingi Drive tekshiruvidan beri qo'yilganlar.
+ * Cron 04/06/08 UTC, lekin 04:00 maqola yozadi va Drive'ga qaramaydi — kunning birinchi
+ * tekshiruvi 06:00, u kechagi 08:00 dan beri hammasini ko'radi.
+ */
+export function driveNoticeSince(now: Date): Date {
+  const hours = now.getUTCHours() < 7 ? 22.25 : 2.25;
+  return new Date(now.getTime() - hours * 3_600_000);
+}
+
 /** Nom to'liq yozilmagan bo'lsa ham topilsin: kamida shuncha belgi va yagona maqola. */
 const MIN_PREFIX = 12;
 
