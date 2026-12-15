@@ -120,9 +120,11 @@ export function searchItems(items: TxxtItem[], keywords: string[], limit = 12): 
 }
 
 const extractJson = (reply: string): any => {
-  const json = reply.match(/\{[\s\S]*\}/)?.[0];
-  if (!json) throw new Error('Model javobi JSON emas');
-  return JSON.parse(json);
+  // Regex emas: birinchi '{' dan oxirgi '}' gacha (regex orqaga qaytishi uzun javobda sekinlashadi).
+  const start = reply.indexOf('{');
+  const end = reply.lastIndexOf('}');
+  if (start < 0 || end <= start) throw new Error('Model javobi JSON emas');
+  return JSON.parse(reply.slice(start, end + 1));
 };
 
 /** 1-qadam javobi: nomzod sinflar va qidiruv kalit so'zlari. */
