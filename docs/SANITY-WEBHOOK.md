@@ -17,9 +17,13 @@ Webhook sozlanmasa, `/portfolio` kabi sahifalar keshdan (`revalidate`, hozir por
 | Projection | `{_type, "slug": slug.current}` |
 | HTTP method | POST |
 | Drafts | o'chiq |
-| Secret | Cloudflare'dagi `REVALIDATE_SECRET` bilan bir xil |
+| HTTP headers | `Authorization` = `Bearer <REVALIDATE_SECRET>` (Cloudflare'dagi qiymat) |
+| Secret | bo'sh qoldiring |
 
-Endpoint secret'ni `x-sanity-webhook-secret` sarlavhasidan (yoki `Authorization: Bearer`) qabul qiladi.
+**Diqqat:** Sanity'ning "Secret" maydoni qiymatni sarlavhada yubormaydi, faqat payload'ni imzolaydi
+(`sanity-webhook-signature`). Endpoint imzoni tekshirmaydi: u `Authorization: Bearer` yoki
+`x-sanity-webhook-secret` sarlavhasini kutadi. Shu sabab secret "HTTP headers" maydoniga yoziladi,
+aks holda webhook `401` oladi.
 `_type` → tag (`portfolio` → `sanity:portfolio`), shu tag ro'yxat va detal sahifalarni birdan eskirtiradi.
 
 ## Qo'lda tozalash
