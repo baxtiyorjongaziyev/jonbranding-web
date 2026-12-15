@@ -15,9 +15,12 @@ interface Props {
 }
 
 const ROLES: ClassRole[] = ['asosiy', 'yordamchi', 'qoshimcha'];
+const LANGS = ['uz', 'ru', 'en', 'zh'] as const;
 
 const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }) => {
-  const lang = usePathname()?.split('/')[1] || 'uz';
+  // O'zbekcha sahifada til prefiksi yo'q (/xizmatlar/...): birinchi bo'lak til bo'lmasa — 'uz'.
+  const segment = usePathname()?.split('/')[1] ?? '';
+  const lang = (LANGS as readonly string[]).includes(segment) ? segment : 'uz';
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [classes, setClasses] = useState<ClassRecommendation[] | null>(null);
