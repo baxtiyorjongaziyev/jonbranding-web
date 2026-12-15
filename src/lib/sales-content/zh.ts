@@ -189,6 +189,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         ],
         benefit: "准备文件并跟进注册。决定取决于审查结果。",
         audience: '适合不赶时间，但希望保护名称的经营者',
+        note: '价格仅为代理服务费，国家规费另行支付。',
       },
       {
         id: 'trademark-express',
@@ -204,6 +205,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         ],
         benefit: "按加急程序准备申请并跟进。最终周期取决于官方流程。",
         audience: '适合受投标、电商平台或出口期限压力的企业',
+        note: '价格仅为代理服务费，国家规费另行支付。',
       },
     ],
   },
