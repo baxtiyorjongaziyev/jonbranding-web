@@ -18,6 +18,7 @@ import { Checkbox } from '../ui/checkbox';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '../ui/form';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import TrademarkClassAdvisor from './trademark-class-advisor';
 import { z } from 'zod';
 
 
@@ -403,6 +404,11 @@ export default function TrademarkCalculator({
                         <FormMessage />
                     </FormItem>
                 )} />
+                <TrademarkClassAdvisor
+                  activity={watchFields.activity ?? ''}
+                  translations={translations}
+                  onApply={(count) => form.setValue('classCount', clampClassCount(count))}
+                />
                 {isManager ? (
                   <>
                     <FormField control={form.control} name="brand" render={({ field }) => ( <FormItem><FormLabel>{translations?.managerBrandLabel ?? 'Brend nomi'}</FormLabel><FormControl><Input placeholder={translations?.brandNamePlaceholder ?? ''} {...field} /></FormControl></FormItem> )} />
