@@ -72,7 +72,9 @@ const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }
                       <p className="font-medium text-foreground">
                         {c.number}-{t?.advisorClassWord ?? 'sinf'}: {c.title}
                       </p>
-                      {c.reason && <p className="mt-0.5 text-muted-foreground">{c.reason}</p>}
+                      {(c.reason || t?.[`advisorLocalReason_${c.role}`]) && (
+                        <p className="mt-0.5 text-muted-foreground">{c.reason || t?.[`advisorLocalReason_${c.role}`]}</p>
+                      )}
                       {c.items.length > 0 && (
                         <p className="mt-0.5 text-xs text-muted-foreground">{c.items.map((item) => item.name).join(' · ')}</p>
                       )}

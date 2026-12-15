@@ -30,6 +30,14 @@ describe('localRecommendation', () => {
   });
   it('qisqa so\'z faqat aynan o\'zi bilan solishtiriladi', () => expect(main('non')).toEqual([30]));
   it('kafe — 43-sinf', () => expect(main('kafe')).toEqual([43]));
+  it('to\'liq so\'z avval: "klinika" ruscha "клинки"ga (8-sinf) tushmaydi', () => expect(main('klinika')).toEqual([44]));
+  it('boshqa asosiy sinf talab qilsa, qo\'shimcha sinf yordamchiga ko\'tariladi', () => {
+    const result = localRecommendation("ta'lim va dasturlash", data);
+    expect(result.find((c) => c.number === 9)?.role).toBe('yordamchi');
+    expect(localRecommendation('elektronika va kiyim', data).find((c) => c.number === 35)?.role).toBe('yordamchi');
+  });
+  it('sabab matni bo\'sh — sahifa uni locale\'dan oladi', () =>
+    expect(localRecommendation('parfumeriya', data).every((c) => c.reason === '')).toBe(true));
   it('ma\'nosiz matnga bo\'sh javob', () => expect(localRecommendation('xyz qwerty', data)).toEqual([]));
   it('faqat ro\'yxatdagi tovarlar va 1–45 sinflar, ko\'pi bilan 8 ta', () => {
     for (const industry of ['parfumeriya va kosmetika do\'koni', 'IT kompaniya dasturlash', 'kiyim-kechak savdosi']) {
