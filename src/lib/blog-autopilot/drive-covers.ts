@@ -31,6 +31,8 @@ export interface DriveSyncResult {
   failed: Array<{ file: string; error: string }>;
   /** Hech bir maqola slug'iga to'g'ri kelmagan fayl nomlari. */
   unmatched: string[];
+  /** Shulardan `since` dan keyin qo'yilganlari — egasiga bir marta xabar qilish uchun. */
+  unmatchedNew: string[];
   remaining: number;
 }
 
@@ -104,10 +106,35 @@ async function downloadDriveImage(token: string, file: DriveCoverFile): Promise<
 }
 
 /**
+ * Mos kelmagan fayl haqida bir marta xabar: oldingi Drive tekshiruvidan beri qo'yilganlar.
+ * Cron 04/06/08 UTC, lekin 04:00 maqola yozadi va Drive'ga qaramaydi — kunning birinchi
+ * tekshiruvi 06:00, u kechagi 08:00 dan beri hammasini ko'radi.
+ */
+export function driveNoticeSince(now: Date): Date {
+  const hours = now.getUTCHours() < 7 ? 22.25 : 2.25;
+  return new Date(now.getTime() - hours * 3_600_000);
+}
+
+/** Nom to'liq yozilmagan bo'lsa ham topilsin: kamida shuncha belgi va yagona maqola. */
+const MIN_PREFIX = 12;
+
+/**
+ * Fayl nomidan maqola slug'i: avval aynan o'zi, bo'lmasa yagona old qo'shimcha mosligi
+ * (rassom uzun slug'ni qisqartirib yoki ortiqcha so'z qo'shib saqlagan holat).
+ */
+export function matchSlug(fileSlug: string, slugs: Iterable<string>): string | null {
+  const all = [...slugs];
+  if (all.includes(fileSlug)) return fileSlug;
+  if (fileSlug.length < MIN_PREFIX) return null;
+  const close = all.filter((slug) => slug.startsWith(fileSlug) || (slug.length >= MIN_PREFIX && fileSlug.startsWith(slug)));
+  return close.length === 1 ? close[0] : null;
+}
+
+/**
  * Papkadagi yangi yoki almashtirilgan rasmlarni maqolalarga biriktiradi.
  * Bir slug uchun bir nechta fayl bo'lsa — eng oxirgi o'zgartirilgani olinadi.
  */
-export async function syncDriveCovers(writer: CoverWriter, limit: number): Promise<DriveSyncResult> {
+export async function syncDriveCovers(writer: CoverWriter, limit: number, since?: Date): Promise<DriveSyncResult> {
   const folderId = driveFolderId();
   if (!folderId) throw new Error('BLOG_COVER_DRIVE_FOLDER_ID sozlanmagan');
   const token = await googleAccessToken(serviceAccount(), DRIVE_SCOPE);
@@ -122,14 +149,16 @@ export async function syncDriveCovers(writer: CoverWriter, limit: number): Promi
     bySlug.set(key, [...(bySlug.get(key) ?? []), post]);
   }
 
-  const result: DriveSyncResult = { done: [], failed: [], unmatched: [], remaining: 0 };
+  const result: DriveSyncResult = { done: [], failed: [], unmatched: [], unmatchedNew: [], remaining: 0 };
   const seen = new Set<string>();
   const pending: Array<{ file: DriveCoverFile; slug: string; targets: DrivePost[] }> = [];
   for (const file of files) {
-    const slug = slugFromFileName(file.name);
-    const group = bySlug.get(slug);
-    if (!group) {
+    const slug = matchSlug(slugFromFileName(file.name), bySlug.keys());
+    const group = slug ? bySlug.get(slug) : undefined;
+    if (!slug || !group) {
       result.unmatched.push(file.name);
+      const modified = Date.parse(file.modifiedTime || '');
+      if (!since || !Number.isFinite(modified) || modified >= since.getTime()) result.unmatchedNew.push(file.name);
       continue;
     }
     if (seen.has(slug)) continue; // eskiroq nusxa
