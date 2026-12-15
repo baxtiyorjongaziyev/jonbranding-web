@@ -189,6 +189,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         ],
         benefit: "Document preparation and registration support. The decision depends on examination.",
         audience: 'For those in no hurry who still want the name protected',
+        note: 'The price covers our agency service only. The state fee is paid separately.',
       },
       {
         id: 'trademark-express',
@@ -204,6 +205,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         ],
         benefit: "Application preparation and support through the expedited procedure. Final timing depends on the official process.",
         audience: 'For those under pressure from a tender, marketplace or export deadline',
+        note: 'The price covers our agency service only. The state fee is paid separately.',
       },
     ],
   },

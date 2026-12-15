@@ -189,6 +189,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         ],
         benefit: "Ro‘yxatdan o‘tkazish uchun hujjatlar tayyorlanadi va jarayon kuzatiladi. Qaror ekspertiza natijasiga bog‘liq.",
         audience: 'Shoshilmayotgan, lekin nomini himoyalamoqchi bo‘lganlar uchun',
+        note: 'Narx faqat agentlik xizmati uchun. Davlat boji alohida to‘lanadi.',
       },
       {
         id: 'trademark-express',
@@ -204,6 +205,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         ],
         benefit: "Tezlashtirilgan tartibda ariza tayyorlash va jarayonni kuzatish. Yakuniy muddat rasmiy jarayonga bog‘liq.",
         audience: 'Tender, marketplace yoki eksport muddati siqib turganlar uchun',
+        note: 'Narx faqat agentlik xizmati uchun. Davlat boji alohida to‘lanadi.',
       },
     ],
   },

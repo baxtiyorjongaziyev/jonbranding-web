@@ -62,6 +62,9 @@ Eski manzillar: `/tariflar` → `/narxlar`, `/presentation` → `/credentials`
 | Patent (oddiy) | 5 000 000 | **7 oy** |
 | Patent (tezkor) | 7 000 000 | **20–40 kun** |
 
+Patent narxlari (5 000 000 va 7 000 000) **faqat agentlik xizmati**; davlat boji
+alohida to'lanadi (egasi tasdiqlagan, 2026-12-15). Sahifada `note` bilan ko'rsatilgan.
+
 Patent tekshiruviga qo'shimcha: **har qo‘shimcha sinf +440 000 so'm**.
 Bu alohida xizmat emas — ekspert tekshiruviga qo'shilib ketadigan summa.
 
