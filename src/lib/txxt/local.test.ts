@@ -78,6 +78,11 @@ describe('soha kalit so\'zlari', () => {
     expect(main('автосервис')).toContain(37);
     expect(main('туристическое агентство')).toContain(39);
   });
+  it('soha so\'zi mahsulotni siqib chiqarmaydi', () => {
+    expect(main('стоматологические инструменты')).toEqual(expect.arrayContaining([10, 44]));
+    expect(main('туристическая одежда')).toEqual(expect.arrayContaining([25, 39]));
+    expect(main('turistik kiyim')).toEqual(expect.arrayContaining([25, 39]));
+  });
   it('ruscha sinf nomi', () => {
     expect(classTitle(25, 'ru')).toMatch(/Одежда/);
     expect(classTitle(25, 'uz')).not.toMatch(/Одежда/);

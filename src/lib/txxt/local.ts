@@ -65,7 +65,12 @@ const HINTS: Array<[string, number[], number]> = [
   ['marketpleis', [35], 12],
 ];
 
-function hintScores(text: string): Map<number, number> {
+/**
+ * Soha so'zlari bo'yicha qo'shimcha ball va qaysi so'zlar soha so'zi bo'lib ishlatilgani.
+ * Ishlatilgan so'zlar keyin "mahsulot so'zlari"dan chiqariladi: "стоматологические инструменты"da
+ * "инструменты" o'z sinfini (10) asosiy qilib saqlab qolishi kerak.
+ */
+function hintScores(text: string): { scores: Map<number, number>; used: string[] } {
   const normalized = ` ${text
     .toLowerCase()
     .split(/[^\p{L}\p{N}'‘’ʻʼ`]+/u)
@@ -73,11 +78,13 @@ function hintScores(text: string): Map<number, number> {
     .filter(Boolean)
     .join(' ')}`;
   const scores = new Map<number, number>();
+  const used: string[] = [];
   for (const [prefix, classes, weight] of HINTS) {
     if (!normalized.includes(` ${prefix}`)) continue;
+    used.push(...prefix.split(' '));
     for (const n of classes) scores.set(n, Math.max(scores.get(n) ?? 0, weight));
   }
-  return scores;
+  return { scores, used };
 }
 
 function words(text: string): string[] {
@@ -143,17 +150,21 @@ const MAX_CLASSES = 8;
 export function localRecommendation(industry: string, items: TxxtItems, lang: 'uz' | 'ru' = 'uz'): ClassRecommendation[] {
   const { index, titles } = indexOf(items);
   const query = [...new Map(queryWords(industry).map((word) => [word, stemsFor(word)] as const)).values()];
-  const hints = hintScores(industry);
+  const { scores: hints, used } = hintScores(industry);
   if (!query.length && !hints.size) return [];
+  const isHint = (w: Word) => used.some((piece) => w.full.text.startsWith(piece));
   const hit = (list: string[], w: Word) => matches(list, w.full) || (w.short ? matches(list, w.short) : false);
 
-  const scored: Array<{ number: number; score: number; found: TxxtItem[] }> = [];
+  const scored: Array<{ number: number; score: number; product: number; found: TxxtItem[] }> = [];
   for (let n = 1; n <= 45; n++) {
     let score = 0;
+    let product = 0;
     for (const w of query) {
       const part = (stem: Stem) =>
         (matches(titles[n], stem) ? 10 : 0) + Math.min(index[n].reduce((c, e) => c + (matches(e.words, stem) ? 1 : 0), 0), 10);
-      score += Math.max(2 * part(w.full), w.short ? part(w.short) : 0);
+      const points = Math.max(2 * part(w.full), w.short ? part(w.short) : 0);
+      score += points;
+      if (!isHint(w)) product += points;
     }
     score += hints.get(n) ?? 0;
     if (!score) continue;
@@ -163,14 +174,19 @@ export function localRecommendation(industry: string, items: TxxtItems, lang: 'u
       .sort((a, b) => b.hits - a.hits || a.item[1].length - b.item[1].length)
       .slice(0, MAX_ITEMS)
       .map((entry) => entry.item);
-    scored.push({ number: n, score, found });
+    scored.push({ number: n, score, product, found });
   }
   if (!scored.length) return [];
   scored.sort((a, b) => b.score - a.score || a.number - b.number);
 
-  // Asosiy: eng kuchli sinf va unga yaqin kuchdagilar (ko'pi bilan 3 ta).
+  // Asosiy: eng kuchli sinf va unga yaqin kuchdagilar (ko'pi bilan 3 ta). Soha so'zi bonusi
+  // mijoz aniq yozgan mahsulotni siqib chiqarmasin: soha so'zidan tashqari so'zlarda eng kuchli
+  // sinf ham asosiyda qoladi ("туристическая одежда" → 39 va 25).
   const top = scored[0].score;
-  const main = scored.filter((entry) => entry.score >= top * 0.6).slice(0, 3);
+  const topProduct = Math.max(...scored.map((entry) => entry.product));
+  const main = scored
+    .filter((entry) => entry.score >= top * 0.6 || (hints.size > 0 && topProduct > 0 && entry.product >= topProduct * 0.6))
+    .slice(0, 3);
   const roles = new Map<number, ClassRole>(main.map((entry) => [entry.number, 'asosiy']));
   for (const entry of main) {
     for (const role of ['yordamchi', 'qoshimcha'] as const) {
