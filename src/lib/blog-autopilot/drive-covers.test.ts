@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./indexing', () => ({ googleAccessToken: vi.fn(async () => 'token') }));
 
-import { coverQueue, driveCoversConfigured, driveFolderId, driveMarker, slugFromFileName, syncDriveCovers } from './drive-covers';
+import { coverQueue, driveCoversConfigured, driveFolderId, driveMarker, matchSlug, slugFromFileName, syncDriveCovers } from './drive-covers';
 
 const FOLDER = '1AbCdEfGhIjKlMnOpQrStUv';
 
@@ -121,6 +121,27 @@ describe('blog covers from Google Drive', () => {
     );
     const w = writer([{ _id: 'p1', title: 'Logo nima', slug: 'logo-nima' }]);
     expect((await syncDriveCovers(w, 5)).done).toEqual(['logo-nima']);
+  });
+
+  it('matches a shortened or padded file name only when exactly one post fits', () => {
+    const slugs = ['brendbuk-va-guideline-farqi-biznesingiz-uchun', 'brendbuk-nima-va-kimga-kerak', 'logo-nima'];
+    expect(matchSlug('logo-nima', slugs)).toBe('logo-nima');
+    expect(matchSlug('brendbuk-va-guideline', slugs)).toBe('brendbuk-va-guideline-farqi-biznesingiz-uchun');
+    expect(matchSlug('brendbuk-nima-va-kimga-kerak-cover', slugs)).toBe('brendbuk-nima-va-kimga-kerak');
+    expect(matchSlug('brendbuk', slugs)).toBeNull(); // juda qisqa
+    expect(matchSlug('photo-2026-12-15-07-39-29', slugs)).toBeNull();
+    expect(matchSlug('brendbuk-va-g', ['brendbuk-va-guideline', 'brendbuk-va-gayd'])).toBeNull(); // ikki nomzod
+  });
+
+  it('reports only freshly saved unmatched files as new', async () => {
+    const old = { id: 'f3', name: 'random.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-01T10:00:00Z' };
+    const fresh = { id: 'f4', name: 'photo_2026-12-15_07-39-29.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-15T07:39:33Z' };
+    vi.stubGlobal('fetch', driveFetch([fresh, old]));
+    const w = writer([{ _id: 'p1', title: 'Logo nima', slug: 'logo-nima' }]);
+    const result = await syncDriveCovers(w, 5, new Date('2026-12-15T06:00:00Z'));
+    expect(result.unmatched).toEqual(['photo_2026-12-15_07-39-29.jpg', 'random.jpg']);
+    expect(result.unmatchedNew).toEqual(['photo_2026-12-15_07-39-29.jpg']);
+    expect(result.done).toEqual([]);
   });
 
   it('builds the artist queue with a file name and prompt per post', async () => {

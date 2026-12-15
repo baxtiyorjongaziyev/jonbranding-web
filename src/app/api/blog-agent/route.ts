@@ -49,30 +49,49 @@ function coversEnabled(): boolean {
   return process.env.BLOG_COVERS?.trim().toLowerCase() !== 'off';
 }
 
+/**
+ * Mos kelmagan fayl haqida bir marta xabar: oldingi cron'dan beri qo'yilganlar.
+ * Cron 04/06/08 UTC — ertalabki ishga tushish kechagi 08:00 dan beri hammasini ko'radi.
+ */
+function driveNoticeSince(now: Date): Date {
+  const hours = now.getUTCHours() < 5 ? 20.25 : 2.25;
+  return new Date(now.getTime() - hours * 3_600_000);
+}
+
 /** Drive papkasidagi tayyor muqovalar (rassom agenti chizgan); sozlanmagan bo'lsa — null. */
 async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | { error: string } | null> {
   if (!driveCoversConfigured()) return null;
   try {
-    const result = await syncDriveCovers(writer, DRIVE_PER_RUN);
+    const result = await syncDriveCovers(writer, DRIVE_PER_RUN, driveNoticeSince(new Date()));
     if (result.done.length) {
       revalidateTag(SANITY_TAGS.post, 'max');
       revalidateTag(SANITY_TAGS.all, 'max');
     }
     if (result.failed.length) logger.warn('[blog-agent] drive covers failed', result.failed);
     // Egasi nazorati: saytga qo'yilgan har bir Drive muqovasi haqida darhol xabar.
-    if (result.done.length || result.failed.length) {
+    if (result.done.length || result.failed.length || result.unmatchedNew.length) {
       const lines = [
         ...result.done.map((slug) => `✅ ${escapeTelegramHtml(getLocalizedAbsoluteUrl(SITE_URL, 'uz', `/blog/${slug}`))}`),
         ...result.failed.map((item) => `⚠️ ${escapeTelegramHtml(item.file)} — ${escapeTelegramHtml(item.error)}`),
+        // Jim o'tkazib yuborilmasin: nomi hech bir maqolaga to'g'ri kelmagan fayl.
+        ...result.unmatchedNew.map((name) => `❓ ${escapeTelegramHtml(name)} — bu nomga mos maqola yo'q`),
       ];
+      const hint = result.unmatchedNew.length
+        ? `\n\nFayl nomi maqola manzili bilan bir xil bo'lsin (to'g'ri nomlar: ${SITE_URL}/api/blog-covers/queue).`
+        : '';
       await notifyOwner(
-        `<b>Blog muqovasi: Drive'dan olindi</b>\n${lines.join('\n')}\n\nYoqmasa: Drive'dagi faylni almashtiring yoki Sanity'da "Blog cover (auto)" maydonini o'zgartiring.`,
+        `<b>Blog muqovasi: Drive papkasi</b>\n${lines.join('\n')}${hint}\n\nYoqmasa: Drive'dagi faylni almashtiring yoki Sanity'da "Blog cover (auto)" maydonini o'zgartiring.`,
       ).catch((error) => logger.warn('[blog-agent] drive covers notify failed', error));
     }
     return result;
   } catch (error) {
     logger.warn('[blog-agent] drive covers error', error);
-    return { error: error instanceof Error ? error.message : String(error) };
+    const message = error instanceof Error ? error.message : String(error);
+    // Papka o'qilmasa (ruxsat, kalit) egasi bilsin — aks holda rasm saqlanadi-yu, hech narsa bo'lmaydi.
+    await notifyOwner(
+      `<b>Blog muqovasi: Drive papkasi o'qilmadi</b>\n${escapeTelegramHtml(message.slice(0, 300))}\n\nTekshiring: papka servis hisobiga ulashilganmi, GOOGLE_SERVICE_ACCOUNT_JSON to'g'rimi.`,
+    ).catch((notifyError) => logger.warn('[blog-agent] drive covers notify failed', notifyError));
+    return { error: message };
   }
 }
 

@@ -134,6 +134,7 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni Gemini rasm modeli chizadi.
     hisobining `client_email`iga **Viewer** qilib ulashiladi.
   - Agent nima chizishini `GET /api/blog-covers/queue` dan oladi (ochiq): Drive'dan muqova olmagan
     maqolalar, har biriga `fileName` va `prompt`.
+  - Nom qisqartirilgan bo'lsa ham topiladi (kamida 12 belgi va yagona maqola). Mos kelmagan yangi fayl va papka o'qilmagan holat egasiga Telegram'da aytiladi — jim o'tkazilmaydi.
   - **Tasdiqsiz chiqadi — egasining qarori (2026-12-14).** `AGENTS.md`dagi "Drive'dan olingan narsa
     avval tasdiqlanadi" qoidasidan faqat blog muqovasi uchun istisno: rasm darhol qo'yiladi, egasiga
     Telegram xabari boradi. Bu istisno matn, keys yoki boshqa Drive kontentiga taalluqli emas.
