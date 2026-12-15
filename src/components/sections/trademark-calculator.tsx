@@ -336,6 +336,21 @@ export default function TrademarkCalculator({
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <HoneypotField value={honeypot} onChange={setHoneypot} />
+                <FormField control={form.control} name="activity" render={({ field, fieldState }) => (
+                    <FormItem>
+                        <FormLabel className="font-medium">{translations.activityLabel}</FormLabel>
+                        <FormControl>
+                            <Textarea className="mt-1" rows={3} placeholder={translations.activityPlaceholder} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                )} />
+                <TrademarkClassAdvisor
+                  activity={watchFields.activity ?? ''}
+                  translations={translations}
+                  onApply={(count) => form.setValue('classCount', clampClassCount(count))}
+                />
+
                 <FormField control={form.control} name="classCount" render={({ field }) => (
                     <FormItem>
                          <div className="flex items-center justify-between mb-2">
@@ -395,20 +410,6 @@ export default function TrademarkCalculator({
                     </FormItem>
                 )} />
 
-                <FormField control={form.control} name="activity" render={({ field, fieldState }) => (
-                    <FormItem>
-                        <FormLabel className="font-medium">{translations.activityLabel}</FormLabel>
-                        <FormControl>
-                            <Textarea className="mt-1" rows={3} placeholder={translations.activityPlaceholder} {...field} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                )} />
-                <TrademarkClassAdvisor
-                  activity={watchFields.activity ?? ''}
-                  translations={translations}
-                  onApply={(count) => form.setValue('classCount', clampClassCount(count))}
-                />
                 {isManager ? (
                   <>
                     <FormField control={form.control} name="brand" render={({ field }) => ( <FormItem><FormLabel>{translations?.managerBrandLabel ?? 'Brend nomi'}</FormLabel><FormControl><Input placeholder={translations?.brandNamePlaceholder ?? ''} {...field} /></FormControl></FormItem> )} />
