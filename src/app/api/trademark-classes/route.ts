@@ -14,6 +14,7 @@ import {
   type TxxtItems,
 } from '@/lib/txxt/recommend';
 import { txxtLlm } from '@/lib/txxt/llm';
+import { localRecommendation } from '@/lib/txxt/local';
 
 const schema = z.object({
   industry: z.string().trim().min(3).max(300),
@@ -41,7 +42,13 @@ export async function POST(request: Request) {
     const classes = validateRecommendation(await txxtLlm(buildRolesPrompt(industry, offered, lang)), offered, lang);
     return NextResponse.json({ classes });
   } catch (error) {
-    logger.error('TXXT tavsiyasi ishlamadi', { reason: error instanceof Error ? error.message : String(error) });
+    // Model ishlamasa (Oisha endpoint yo'q, Gemini kaliti yo'q yoki limit) — ro'yxat bo'yicha zaxira tavsiya.
+    const classes = localRecommendation(industry, items as unknown as TxxtItems, lang);
+    logger.error('TXXT tavsiyasi: model ishlamadi', {
+      reason: error instanceof Error ? error.message : String(error),
+      fallback: classes.length ? 'local' : 'none',
+    });
+    if (classes.length) return NextResponse.json({ classes, source: 'local' });
     return NextResponse.json({ error: 'Unavailable' }, { status: 503 });
   }
 }

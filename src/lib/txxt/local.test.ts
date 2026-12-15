@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import items from '@/data/txxt-items.json';
+import { localRecommendation, normalizeWord } from './local';
+import type { TxxtItems } from './recommend';
+
+const data = items as unknown as TxxtItems;
+const main = (industry: string) => localRecommendation(industry, data).filter((c) => c.role === 'asosiy').map((c) => c.number);
+
+describe('normalizeWord', () => {
+  it('lotin va kirill yozuvi bir xil shaklga keladi', () => {
+    expect(normalizeWord('parfumeriya')).toBe(normalizeWord('parfyumeriya'));
+    expect(normalizeWord('parfumeriya')).toBe(normalizeWord('парфюмерия'));
+  });
+});
+
+describe('localRecommendation', () => {
+  it('"parfumeriya" — 3-sinf asosiy, 35-sinf yordamchi', () => {
+    const result = localRecommendation('parfumeriya', data);
+    expect(result[0]).toMatchObject({ number: 3, role: 'asosiy' });
+    expect(result.find((c) => c.number === 35)?.role).toBe('yordamchi');
+  });
+  it('ruscha va kirill matnni ham tushunadi', () => {
+    expect(main('духи')).toContain(3);
+    expect(main('Одежда и обувь магазин')).toContain(25);
+  });
+  it('umumiy so\'zlar sinfni chalg\'itmaydi', () => {
+    expect(main('kiyim ishlab chiqarish')).toEqual([25]);
+    expect(main('qurilish kompaniyasi')).toContain(37);
+    expect(main('qurilish kompaniyasi')).not.toContain(35);
+  });
+  it('qisqa so\'z faqat aynan o\'zi bilan solishtiriladi', () => expect(main('non')).toEqual([30]));
+  it('kafe — 43-sinf', () => expect(main('kafe')).toEqual([43]));
+  it('ma\'nosiz matnga bo\'sh javob', () => expect(localRecommendation('xyz qwerty', data)).toEqual([]));
+  it('faqat ro\'yxatdagi tovarlar va 1–45 sinflar, ko\'pi bilan 8 ta', () => {
+    for (const industry of ['parfumeriya va kosmetika do\'koni', 'IT kompaniya dasturlash', 'kiyim-kechak savdosi']) {
+      const result = localRecommendation(industry, data);
+      expect(result.length).toBeLessThanOrEqual(8);
+      for (const entry of result) {
+        expect(entry.number).toBeGreaterThanOrEqual(1);
+        expect(entry.number).toBeLessThanOrEqual(45);
+        const positions = new Set(data[String(entry.number)].map((item) => item[0]));
+        for (const item of entry.items) expect(positions.has(item.position)).toBe(true);
+      }
+    }
+  });
+  it('ruscha so\'rovda ruscha nomlar', () => {
+    const [first] = localRecommendation('parfumeriya', data, 'ru');
+    expect(first.items.every((item) => /[а-я]/i.test(item.name))).toBe(true);
+  });
+});
