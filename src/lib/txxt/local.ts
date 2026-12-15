@@ -1,6 +1,6 @@
 // Model (Oisha / Gemini) ishlamaganda zaxira tavsiya: faqat TXXT ro'yxati va sinf sarlavhalari
 // bo'yicha kalit so'z qidiruvi. Model kabi aqlli emas, lekin mijoz "ishlamadi" xatosini ko'rmaydi.
-import { CLASS_TITLES, RELATED_CLASSES, type ClassRecommendation, type ClassRole, type TxxtItem, type TxxtItems } from './recommend';
+import { CLASS_TITLES, RELATED_CLASSES, classTitle, type ClassRecommendation, type ClassRole, type TxxtItem, type TxxtItems } from './recommend';
 
 const CYRILLIC: Record<string, string> = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'o', ж: 'j', з: 'z', и: 'i', й: '', к: 'k', л: 'l', м: 'm',
@@ -33,6 +33,52 @@ const GENERIC = new Set(
     'компания', 'фирма', 'ооо', 'бизнес', 'магазин', 'центр', 'торговля', 'продажа', 'производство', 'услуги', 'товары', 'бренд', 'онлайн', 'для',
   ].map((word) => normalizeWord(word)),
 );
+
+/**
+ * Ro'yxatda yo'q yoki boshqa sinfga adashtiradigan so'zlar uchun qo'lda berilgan ishora
+ * (normalizeWord shaklida, so'z boshi bo'yicha). Masalan "stomatologiya" ro'yxatda faqat 10-sinf
+ * asboblarida uchraydi, lekin biznes — 44-sinf xizmati. Iboralar bo'sh joy bilan yoziladi.
+ */
+const HINTS: Array<[string, number[], number]> = [
+  ['stomatolog', [44], 40],
+  ['dorixona', [5], 40],
+  ['apteka', [5], 40],
+  ['maishi kimo', [3], 40],
+  ['bitovaa xim', [3], 40],
+  ['bosmaxona', [40], 40],
+  ['tipografi', [40], 40],
+  ['poligrafi', [40], 40],
+  ['produkt', [29, 30], 40],
+  ['oziq ovqat', [29, 30], 40],
+  ['avtoservis', [37], 40],
+  ['avtoremont', [37], 40],
+  ['turist', [39], 40],
+  ['turizm', [39], 40],
+  ['turagent', [39], 40],
+  ['saohat', [39], 40],
+  ['puteshestv', [39], 40],
+  // Do'kon so'zlari umumiy: aniq mahsulot bo'lsa u ustun turadi, bo'lmasa — savdo (35).
+  ['internet', [35], 12],
+  ['dokon', [35], 12],
+  ['magazin', [35], 12],
+  ['onlan', [35], 12],
+  ['marketpleis', [35], 12],
+];
+
+function hintScores(text: string): Map<number, number> {
+  const normalized = ` ${text
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}'‘’ʻʼ`]+/u)
+    .map(normalizeWord)
+    .filter(Boolean)
+    .join(' ')}`;
+  const scores = new Map<number, number>();
+  for (const [prefix, classes, weight] of HINTS) {
+    if (!normalized.includes(` ${prefix}`)) continue;
+    for (const n of classes) scores.set(n, Math.max(scores.get(n) ?? 0, weight));
+  }
+  return scores;
+}
 
 function words(text: string): string[] {
   return [
@@ -97,7 +143,8 @@ const MAX_CLASSES = 8;
 export function localRecommendation(industry: string, items: TxxtItems, lang: 'uz' | 'ru' = 'uz'): ClassRecommendation[] {
   const { index, titles } = indexOf(items);
   const query = [...new Map(queryWords(industry).map((word) => [word, stemsFor(word)] as const)).values()];
-  if (!query.length) return [];
+  const hints = hintScores(industry);
+  if (!query.length && !hints.size) return [];
   const hit = (list: string[], w: Word) => matches(list, w.full) || (w.short ? matches(list, w.short) : false);
 
   const scored: Array<{ number: number; score: number; found: TxxtItem[] }> = [];
@@ -108,6 +155,7 @@ export function localRecommendation(industry: string, items: TxxtItems, lang: 'u
         (matches(titles[n], stem) ? 10 : 0) + Math.min(index[n].reduce((c, e) => c + (matches(e.words, stem) ? 1 : 0), 0), 10);
       score += Math.max(2 * part(w.full), w.short ? part(w.short) : 0);
     }
+    score += hints.get(n) ?? 0;
     if (!score) continue;
     const found = index[n]
       .map((entry) => ({ item: entry.item, hits: query.reduce((sum, w) => sum + (matches(entry.words, w.full) ? 2 : hit(entry.words, w) ? 1 : 0), 0) }))
@@ -138,7 +186,7 @@ export function localRecommendation(industry: string, items: TxxtItems, lang: 'u
     .slice(0, MAX_CLASSES)
     .map(([number, role]) => ({
       number,
-      title: CLASS_TITLES[number],
+      title: classTitle(number, lang),
       role,
       // Sabab matni sahifada locale'dan olinadi (advisorLocalReason_*), 4 tilda.
       reason: '',
