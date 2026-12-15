@@ -110,7 +110,7 @@ export function localRecommendation(industry: string, items: TxxtItems, lang: 'u
     }
     if (!score) continue;
     const found = index[n]
-      .map((entry) => ({ item: entry.item, hits: query.filter((w) => hit(entry.words, w)).length }))
+      .map((entry) => ({ item: entry.item, hits: query.reduce((sum, w) => sum + (matches(entry.words, w.full) ? 2 : hit(entry.words, w) ? 1 : 0), 0) }))
       .filter((entry) => entry.hits > 0)
       .sort((a, b) => b.hits - a.hits || a.item[1].length - b.item[1].length)
       .slice(0, MAX_ITEMS)
