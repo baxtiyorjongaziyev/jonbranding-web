@@ -52,7 +52,7 @@ describe('validateRecommendation', () => {
   it('ko\'rsatilmagan sinf, uydirma tovar va noma\'lum rolni tashlaydi', () => {
     const reply = JSON.stringify({
       classes: [
-        { number: 35, role: 'yordamchi', reason: 'sotuv', items: [350001, 999] },
+        { number: 35, role: 'yordamchi', reason: 'sotuv', condition: 'Alohida chakana savdo xizmati bo‘lsa', items: [350001, 999] },
         { number: 25, role: 'asosiy', reason: 'kiyim', items: [250001] },
         { number: 9, role: 'asosiy', reason: 'x', items: [] },
         { number: 25, role: 'qoshimcha', reason: 'takror', items: [] },
@@ -62,9 +62,23 @@ describe('validateRecommendation', () => {
     expect(result.map((c) => [c.number, c.role])).toEqual([[25, 'asosiy'], [35, 'yordamchi']]);
     expect(result[1].items).toEqual([{ position: 350001, name: 'reklama' }]);
   });
-  it('asosiy bo\'lmasa birinchisini asosiy qiladi; ruscha nom beradi', () => {
-    const result = validateRecommendation('{"classes":[{"number":35,"role":"qoshimcha","reason":"","items":[350001]}]}', offered, 'ru');
-    expect(result[0].role).toBe('asosiy');
-    expect(result[0].items[0].name).toBe('реклама');
+  it('does not promote an optional class', () => {
+    const result = validateRecommendation('{"classes":[{"number":35,"role":"qoshimcha","reason":"savdo","condition":"alohida xizmat bo‘lsa","items":[350001]}]}', offered);
+    expect(result).toEqual([]);
+  });
+  it('requires an explicit condition and rejects a related-only primary', () => {
+    const result = validateRecommendation(JSON.stringify({ classes: [
+      { number: 35, role: 'asosiy', reason: 'savdo', items: [350001] },
+      { number: 35, role: 'qoshimcha', reason: 'savdo', items: [350001] },
+      { number: 25, role: 'asosiy', reason: 'kiyim', items: [250001] },
+    ] }), offered, 'ru', [25]);
+    expect(result.map(({ number, items }) => [number, items[0].name])).toEqual([[25, 'одежда']]);
+  });
+  it('retains multiple explicitly stated principal classes', () => {
+    const result = validateRecommendation(JSON.stringify({ classes: [
+      { number: 25, role: 'asosiy', reason: 'kiyim', items: [250001] },
+      { number: 35, role: 'asosiy', reason: 'alohida reklama xizmati', items: [350001] },
+    ] }), offered, 'uz', [25, 35]);
+    expect(result.map(({ number }) => number)).toEqual([25, 35]);
   });
 });
