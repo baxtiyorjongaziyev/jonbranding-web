@@ -31,6 +31,11 @@ describe('localRecommendation', () => {
   it('qisqa so\'z faqat aynan o\'zi bilan solishtiriladi', () => expect(main('non')).toEqual([30]));
   it('kafe — 43-sinf', () => expect(main('kafe')).toEqual([43]));
   it('to\'liq so\'z avval: "klinika" ruscha "клинки"ga (8-sinf) tushmaydi', () => expect(main('klinika')).toEqual([44]));
+  it('qo\'shimchali so\'z ham o\'zagi bilan topiladi: "пошив одежды" — 25-sinf', () => expect(main('пошив одежды')).toContain(25));
+  it('tovarlar ro\'yxatida to\'liq so\'z avval: "telefon" — telefonlar, "teleskop" emas', () => {
+    const found = localRecommendation('telefon', data).find((c) => c.number === 9)?.items ?? [];
+    expect(found.some((item) => /teleskop|televizor|teletayp/i.test(item.name))).toBe(false);
+  });
   it('boshqa asosiy sinf talab qilsa, qo\'shimcha sinf yordamchiga ko\'tariladi', () => {
     const result = localRecommendation("ta'lim va dasturlash", data);
     expect(result.find((c) => c.number === 9)?.role).toBe('yordamchi');

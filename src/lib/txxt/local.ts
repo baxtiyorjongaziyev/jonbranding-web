@@ -58,14 +58,15 @@ function queryWords(text: string): string[] {
 }
 
 /**
- * Qidiruv o'zagi: avval so'zning o'zi ("klinika" → "klinikalari"). Faqat u hech narsaga mos kelmasa,
- * qo'shimchasi kesilgan qisqa o'zak ishlatiladi — aks holda "klin" ruscha "клинки"ga (8-sinf) tushadi.
+ * Qidiruv o'zaklari: so'zning o'zi va qo'shimchasi kesilgan qisqa o'zak. To'liq so'z mosligi
+ * ikki baravar og'irroq ("klinika" 44-sinfga, "klin" esa ruscha "клинки"ga — 8-sinfga ham tushadi),
+ * lekin qisqa o'zak tashlab yuborilmaydi: "одежды" → "одеж" 25-sinfdagi "одежда"ni topishi kerak.
  */
-function stemFor(word: string, fits: (stem: Stem) => boolean): Stem {
-  if (word.length <= 3) return { text: word, exact: true };
-  const full: Stem = { text: word, exact: false };
-  if (fits(full)) return full;
-  return { text: word.slice(0, Math.max(4, word.length - 3)), exact: false };
+type Word = { full: Stem; short?: Stem };
+function stemsFor(word: string): Word {
+  if (word.length <= 3) return { full: { text: word, exact: true } };
+  const short = word.slice(0, Math.max(4, word.length - 3));
+  return { full: { text: word, exact: false }, short: short === word ? undefined : { text: short, exact: false } };
 }
 
 type Indexed = { item: TxxtItem; words: string[] };
@@ -95,24 +96,21 @@ const MAX_CLASSES = 8;
  */
 export function localRecommendation(industry: string, items: TxxtItems, lang: 'uz' | 'ru' = 'uz'): ClassRecommendation[] {
   const { index, titles } = indexOf(items);
-  const anywhere = (stem: Stem) => {
-    for (let n = 1; n <= 45; n++) if (matches(titles[n], stem) || index[n].some((entry) => matches(entry.words, stem))) return true;
-    return false;
-  };
-  const query = [...new Map(queryWords(industry).map((word) => stemFor(word, anywhere)).map((stem) => [stem.text, stem])).values()];
+  const query = [...new Map(queryWords(industry).map((word) => [word, stemsFor(word)] as const)).values()];
   if (!query.length) return [];
+  const hit = (list: string[], w: Word) => matches(list, w.full) || (w.short ? matches(list, w.short) : false);
 
   const scored: Array<{ number: number; score: number; found: TxxtItem[] }> = [];
   for (let n = 1; n <= 45; n++) {
     let score = 0;
-    for (const stem of query) {
-      const title = matches(titles[n], stem) ? 10 : 0;
-      const itemHits = index[n].reduce((count, entry) => count + (matches(entry.words, stem) ? 1 : 0), 0);
-      score += title + Math.min(itemHits, 10);
+    for (const w of query) {
+      const part = (stem: Stem) =>
+        (matches(titles[n], stem) ? 10 : 0) + Math.min(index[n].reduce((c, e) => c + (matches(e.words, stem) ? 1 : 0), 0), 10);
+      score += Math.max(2 * part(w.full), w.short ? part(w.short) : 0);
     }
     if (!score) continue;
     const found = index[n]
-      .map((entry) => ({ item: entry.item, hits: query.filter((stem) => matches(entry.words, stem)).length }))
+      .map((entry) => ({ item: entry.item, hits: query.reduce((sum, w) => sum + (matches(entry.words, w.full) ? 2 : hit(entry.words, w) ? 1 : 0), 0) }))
       .filter((entry) => entry.hits > 0)
       .sort((a, b) => b.hits - a.hits || a.item[1].length - b.item[1].length)
       .slice(0, MAX_ITEMS)
