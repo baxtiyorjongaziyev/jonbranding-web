@@ -2,6 +2,7 @@
 
 import { useState, type FC } from 'react';
 import { usePathname } from 'next/navigation';
+import { defaultLocale, locales, type Locale } from '@/lib/i18n/locale';
 import { Loader2, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { ClassRecommendation, ClassRole } from '@/lib/txxt/recommend';
@@ -10,14 +11,15 @@ interface Props {
   /** Mijoz yozgan faoliyat matni. */
   activity: string;
   translations: Record<string, string> | undefined;
-  /** Tavsiya etilgan asosiy + yordamchi sinflar sonini kalkulyatorga qo'llaydi. */
+  /** Faqat tavsiya etilgan asosiy sinflar sonini kalkulyatorga qo'llaydi. */
   onApply: (classCount: number) => void;
 }
 
 const ROLES: ClassRole[] = ['asosiy', 'yordamchi', 'qoshimcha'];
 
 const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }) => {
-  const lang = usePathname()?.split('/')[1] || 'uz';
+  const segment = usePathname()?.split('/')[1] as Locale;
+  const lang = locales.includes(segment) ? segment : defaultLocale;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [classes, setClasses] = useState<ClassRecommendation[] | null>(null);
@@ -26,6 +28,7 @@ const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }
   const suggest = async () => {
     setLoading(true);
     setError(false);
+    setClasses(null);
     try {
       const res = await fetch('/api/trademark-classes', {
         method: 'POST',
@@ -41,7 +44,7 @@ const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }
     }
   };
 
-  const core = classes?.filter((c) => c.role !== 'qoshimcha').length ?? 0;
+  const core = classes?.filter((c) => c.role === 'asosiy').length ?? 0;
 
   return (
     <div className="space-y-3">
@@ -70,6 +73,7 @@ const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }
                         {c.number}-{t?.advisorClassWord ?? 'sinf'}: {c.title}
                       </p>
                       {c.reason && <p className="mt-0.5 text-muted-foreground">{c.reason}</p>}
+                      {c.condition && <p className="mt-0.5 text-xs text-muted-foreground">{t?.advisorCondition ?? "Faqat quyidagi holatda:"} {c.condition}</p>}
                       {c.items.length > 0 && (
                         <p className="mt-0.5 text-xs text-muted-foreground">{c.items.map((item) => item.name).join(' · ')}</p>
                       )}
@@ -79,9 +83,10 @@ const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }
               </div>
             );
           })}
-          <Button type="button" size="sm" className="w-full" onClick={() => onApply(Math.max(1, core))}>
-            {(t?.advisorApply ?? 'Asosiy va yordamchi sinflarni hisobga qo\'shish ({{count}} ta)').replace('{{count}}', String(Math.max(1, core)))}
-          </Button>
+          {core > 0 && <Button type="button" size="sm" className="w-full" onClick={() => onApply(core)}>
+            {(t?.advisorApply ?? 'Faqat asosiy sinflarni hisobga qo\'shish ({{count}} ta)').replace('{{count}}', String(core))}
+          </Button>}
+          {classes.some((c) => c.role !== 'asosiy') && <p className="text-xs text-muted-foreground">{t?.advisorOptional ?? "Shartli sinflar hisobga kirmaydi. Shart sizga mos bo‘lsa, sonini qo‘lda oshiring."}</p>}
           <p className="text-xs text-muted-foreground">
             {t?.advisorDisclaimer ?? "Bu dastlabki tavsiya, yuridik xulosa emas. Yakuniy sinflarni patent mutaxassisimiz tasdiqlaydi."}
           </p>
