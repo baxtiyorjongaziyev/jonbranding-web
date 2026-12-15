@@ -66,3 +66,10 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Sabab:** `src/lib/website-edge-guard.ts` dagi ruxsat ro'yxati (`knownRoutes` / `browserPosts`). Ro'yxatda yo'q yo'l Next'ga yetib bormaydi. `/api/trademark-classes` (PR #466) shunday tushib qolgan, patent kalkulyatorida "Tavsiya hozir ishlamadi" chiqqan.
 - ✅ **Yechim:** yo'lni ro'yxatga qo'shish (brauzer POST bo'lsa `browserPosts` + kirish tekshiruvi).
 - ➡️ **Qoida:** `website-edge-guard.test.ts` endi `src/app/api/**/route.ts` ni aylanib chiqadi — ro'yxatga qo'shilmagan yo'l CI'ni yiqitadi.
+
+## 2026-12-15 — O'zbekcha sahifada til `xizmatlar` bo'lib ketdi
+
+- **Belgi:** funksiya /ru/... sahifada ishlaydi, o'zbekcha (prefikssiz) sahifada darhol xato beradi.
+- **Sabab:** til `usePathname().split('/')[1]` dan olingan; o'zbekcha URL'da prefiks yo'q, shuning uchun til `xizmatlar` bo'lib, API'dagi `z.enum` so'rovni 400 bilan rad etgan. Patent kalkulyatorida "Tavsiya hozir ishlamadi" shu sababdan edi (model ishlab turgan).
+- ✅ **Yechim:** birinchi bo'lak `uz/ru/en/zh` dan biri bo'lmasa — `uz`; API til maydonini qat'iy rad etmaydi.
+- ➡️ **Qoida:** pathname'dan til olinganda doim ro'yxat bilan tekshiring; xatoni ham o'zbekcha, ham /ru sahifada sinab ko'ring.

@@ -18,7 +18,8 @@ import { localRecommendation } from '@/lib/txxt/local';
 
 const schema = z.object({
   industry: z.string().trim().min(3).max(300),
-  lang: z.enum(['uz', 'ru', 'en', 'zh']).default('uz'),
+  // Noma'lum til so'rovni yiqitmasin (avval o'zbekcha sahifa 'xizmatlar' yuborib 400 olardi).
+  lang: z.string().max(10).optional(),
 });
 
 /** Mijoz faoliyati bo'yicha TXXT sinflarini asosiy / yordamchi / qo'shimcha qilib tavsiya qiladi. */
