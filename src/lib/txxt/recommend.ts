@@ -223,6 +223,7 @@ Vazifa: har bir mos sinfga rol ber:
 - "yordamchi" — shu mahsulotni sotish, yetkazish yoki ko'rsatish uchun kerak sinf;
 - "qoshimcha" — raqobatchi egallab olmasligi uchun yoki yaqin kengayish uchun tavsiya etiladigan sinf.
 Mos kelmaydigan sinfni tashlab ket. Har biriga bir gapli sabab yoz (${lang === 'ru' ? 'rus tilida' : "o'zbek tilida"}, mijozning biznesiga bog'lab).
+Sabab mijozga ko'rsatiladi: unda ro'yxat, o'rin raqami yoki nima topilmagani haqida yozma — faqat biznesga foydasini ayt.
 "items" — faqat yuqorida berilgan o'rin raqamlaridan 1–5 tasi; ro'yxatda yo'q raqam yozma.
 
 Faqat JSON qaytar: {"classes":[{"number":25,"role":"asosiy","reason":"...","items":[250001]}]}`;
