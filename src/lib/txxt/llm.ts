@@ -32,9 +32,17 @@ export async function txxtLlm(prompt: string): Promise<string> {
   const data = await geminiGenerateContent(
     {
       contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 2_000, responseMimeType: 'application/json' },
+      // 2000 token o'zbekcha javobga yetmasligi ehtimol: yangi modellar avval "o'ylaydi" va bu ham shu limitdan
+      // ketadi. 15-dekabrda o'zbekcha sahifada tavsiya 3 marta ketma-ket zaxiraga tushdi, ruschada ishladi.
+      generationConfig: { temperature: 0.2, maxOutputTokens: 8_192, responseMimeType: 'application/json' },
     },
     { apiKey, models: GEMINI_LITE_MODELS, timeoutMs: 30_000 },
   );
-  return data.candidates?.[0]?.content?.parts?.map((part) => part.text ?? '').join('') ?? '';
+  const candidate = data.candidates?.[0];
+  const text = candidate?.content?.parts?.map((part) => part.text ?? '').join('') ?? '';
+  // Uzilgan javobni JSON deb o'qishga urinmaymiz — sababi logda aniq ko'rinsin.
+  if (candidate?.finishReason && candidate.finishReason !== 'STOP') {
+    throw new Error(`Gemini javobi to'liq emas: ${candidate.finishReason}, ${text.length} belgi`);
+  }
+  return text;
 }

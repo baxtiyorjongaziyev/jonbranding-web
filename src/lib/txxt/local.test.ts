@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import items from '@/data/txxt-items.json';
 import { localRecommendation, normalizeWord } from './local';
+import { classTitle } from './recommend';
 import type { TxxtItems } from './recommend';
 
 const data = items as unknown as TxxtItems;
@@ -59,5 +60,32 @@ describe('localRecommendation', () => {
   it('ruscha so\'rovda ruscha nomlar', () => {
     const [first] = localRecommendation('parfumeriya', data, 'ru');
     expect(first.items.every((item) => /[а-я]/i.test(item.name))).toBe(true);
+  });
+});
+
+describe('soha kalit so\'zlari', () => {
+  it('stomatologiya — 44-sinf asosiy', () => {
+    expect(main('stomatologiya')).toContain(44);
+    expect(main('стоматология')).toContain(44);
+  });
+  it('internet do\'kon — 35-sinf', () => {
+    expect(main("internet do'kon")).toContain(35);
+  });
+  it('dorixona — 5-sinf', () => {
+    expect(main('dorixona')).toContain(5);
+  });
+  it('avtoservis va turizm', () => {
+    expect(main('автосервис')).toContain(37);
+    expect(main('туристическое агентство')).toContain(39);
+  });
+  it('soha so\'zi mahsulotni siqib chiqarmaydi', () => {
+    expect(main('стоматологические инструменты')).toEqual(expect.arrayContaining([10, 44]));
+    expect(main('туристическая одежда')).toEqual(expect.arrayContaining([25, 39]));
+    expect(main('turistik kiyim')).toEqual(expect.arrayContaining([25, 39]));
+  });
+  it('ruscha sinf nomi', () => {
+    expect(classTitle(25, 'ru')).toMatch(/Одежда/);
+    expect(classTitle(25, 'uz')).not.toMatch(/Одежда/);
+    expect(localRecommendation('стоматология', data, 'ru')[0].title).toMatch(/[а-я]/i);
   });
 });
