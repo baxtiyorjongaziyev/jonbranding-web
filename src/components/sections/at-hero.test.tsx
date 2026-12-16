@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import AtHero from './at-hero';
 
@@ -31,4 +31,22 @@ describe('AtHero LCP media', () => {
     expect(screen.getByText('aslida')).toBeInTheDocument();
     expect(screen.queryByText('aslida*')).not.toBeInTheDocument();
   });
+  it.each([
+    ['uz', '/portfolio'],
+    ['en', '/en/portfolio'],
+    ['ru', '/ru/portfolio'],
+    ['zh', '/zh/portfolio'],
+  ])('updates the case link with the slide in %s', (lang, prefix) => {
+    render(<AtHero onOpen={vi.fn()} lang={lang} portfolioImages={[
+      { src: '/first.webp', name: 'Rash Milk', year: '2026', slug: 'rashmilk' },
+      { src: '/second.webp', name: 'Shirona', year: '2025', slug: 'shirona' },
+      { src: '/missing.webp', name: 'Missing', year: '' },
+    ]} />);
+    expect(screen.getByRole('link', { name: /Rash Milk/ })).toHaveAttribute('href', `${prefix}/rashmilk`);
+    fireEvent.click(screen.getByRole('button', { name: /Shirona keysiga/ }));
+    expect(screen.getByRole('link', { name: /Shirona/ })).toHaveAttribute('href', `${prefix}/shirona`);
+    fireEvent.click(screen.getByRole('button', { name: /Missing keysiga/ }));
+    expect(screen.getByRole('link', { name: /Missing/ })).toHaveAttribute('href', '#ishlar');
+  });
+
 });
