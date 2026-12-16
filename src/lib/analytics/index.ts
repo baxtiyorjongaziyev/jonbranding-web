@@ -1,5 +1,7 @@
 'use client';
 
+import { trackPostHog } from './posthog';
+
 const ADS_CONVERSION_ID = process.env.NEXT_PUBLIC_ADS_CONVERSION_ID || 'AW-389056476';
 export const DEFAULT_GA_ID = 'G-BTSGJQLMMV';
 
@@ -46,6 +48,8 @@ const trackAmplitudeEvent = (eventName: string, eventProperties?: Record<string,
 
 export const trackEvent = ({ action, category, label, value, ...rest }: AnalyticsEvent) => {
   if (typeof window === 'undefined') return;
+
+  trackPostHog(action);
 
   const eventPayload = {
     event_category: category,
