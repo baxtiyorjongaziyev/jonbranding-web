@@ -49,6 +49,7 @@ const config = [
       "graphify-out/**",
       "services/case-reels/**",
       "DESIGN_AUDIT/**",
+      "widget-eng-muhim/**",
       "opencode_app/**",
     ],
   },
