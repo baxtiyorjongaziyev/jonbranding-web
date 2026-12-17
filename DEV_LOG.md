@@ -96,3 +96,6 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
 2026-12-17 — Veb-sayt ishlab chiqish: /xizmatlar/veb-sayt, UZ/RU/EN/ZH, menyu, sitemap, SEO, loyiha arizasi. Lokal verify va verify:fast o‘tdi.
 
 2026-12-17 — 11 jonli xizmat sahifasi ko‘rildi. Veb-sayt tanlovi, xizmat va tarifni arizaga uzatish, oltita xizmat uchun ixtiyoriy maqsad va forma tasdig‘i yangilandi.
+
+## 2026-12-17 Oisha widget
+- Replace initial welcome on proactive open, preserve conversations and draw the accessible close icon with CSS. Widget tests 6/6 and verify:fast passed.
