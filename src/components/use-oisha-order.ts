@@ -113,5 +113,10 @@ export function useOishaOrder(lang: Locale, c: Copy, say: (text: string) => void
     }
     return true;
   }
-  return { handle, buttons, busy, step };
+  const previews = new Map<string, string>();
+  for (const item of choices) {
+    if (item.id === 'website-landing') previews.set(item.name, '/images/landing1280.jpg');
+    if (item.id === 'website-company') previews.set(item.name, '/images/company1280.jpg');
+  }
+  return { handle, buttons, busy, step, previews };
 }

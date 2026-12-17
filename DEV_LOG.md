@@ -102,3 +102,5 @@ POSM va car wrap tariflari umumiy komponentga ajratildi. Sinov uchun ajratilgan 
 
 ## 2026-12-17 Oisha widget
 - Replace initial welcome on proactive open, preserve conversations and draw the accessible close icon with CSS. Widget tests 6/6 and verify:fast passed.
+
+2026-12-17 — Jon.Branding jonli bosh sahifa va logo landing namunalari, mobil/desktop tanlovi, Oisha chatida xizmat rasmlari va to‘lov ikonkalari.

@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+import { CreditCard, Landmark, Clock3, Layers, ArrowUpRight, Check, Pencil, CircleHelp } from 'lucide-react';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { Loader2, Send } from 'lucide-react';
@@ -64,6 +66,11 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
     setMessages(prev => [...prev, { id: crypto.randomUUID(), text, role: 'model', timestamp: new Date().toISOString() }]);
   });
 
+  const actionIcons = new Map<string, typeof CreditCard>([
+    [sales.card, CreditCard], [sales.bank, Landmark], [sales.later, Clock3],
+    [sales.menu, Layers], [sales.order, ArrowUpRight], [sales.confirm, Check],
+    [sales.edit, Pencil], [sales.details, CircleHelp],
+  ] as const);
   const triggerTalking = useCallback(() => {
     if (talkingTimeoutRef.current) clearTimeout(talkingTimeoutRef.current);
     setIsTalking(true);
@@ -343,14 +350,20 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
                     ))}
                     {!isLoading && !order.busy && (
                       <div className="flex max-h-44 flex-wrap gap-2 overflow-y-auto">
-                        {order.buttons.map(label => (
+                        {order.buttons.map(label => {
+                          const Icon = actionIcons.get(label);
+                          const preview = order.previews.get(label);
+                          return (
                           <button type="button" key={label}
                             disabled={label === sales.confirm && !turnstileReady}
                             onClick={() => handleSendMessage(label)}
-                            className="min-h-11 rounded-xl border border-blue-200 px-3 py-2 text-left text-sm font-medium text-blue-700 hover:bg-blue-50 disabled:opacity-50 dark:text-blue-200">
+                            className="inline-flex items-center gap-2 min-h-11 rounded-xl border border-blue-200 px-3 py-2 text-left text-sm font-medium text-blue-700 hover:bg-blue-50 disabled:opacity-50 dark:text-blue-200">
+                            {preview && <Image unoptimized src={preview} width={88} height={56} alt="" className="rounded-md border" />}
+                            {Icon && <Icon size={18} aria-hidden className="shrink-0" />}
                             {label}
                           </button>
-                        ))}
+                          );
+                        })}
                       </div>
                     )}
                     {(isLoading || order.busy) && (

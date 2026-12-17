@@ -1,5 +1,7 @@
 {
   "websiteDevelopment": {
+    "phoneView": "手机预览",
+    "desktopView": "电脑预览",
     "title": "网站开发",
     "description": "我们设计并开发落地页和企业网站。",
     "quote": "按项目报价",

@@ -1,5 +1,7 @@
 {
   "websiteDevelopment": {
+    "phoneView": "Mobile preview",
+    "desktopView": "Desktop preview",
     "title": "Website development",
     "description": "We build landing pages and company websites.",
     "quote": "On request",
