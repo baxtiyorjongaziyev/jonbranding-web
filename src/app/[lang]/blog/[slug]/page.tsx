@@ -8,6 +8,7 @@ import { getDictionary, Locale } from '@/lib/dictionaries';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { PortableText } from '@portabletext/react';
 import { safeJsonStringify } from '@/lib/security';
+import { translatedBlogSlug } from '@/lib/i18n/blog-slugs';
 import {
   defaultLocale,
   getLocalizedAbsoluteUrl,
@@ -87,7 +88,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!post) return { title: 'Maqola topilmadi' };
 
   const markdownLocales = getAllPostSlugs()
-    .filter((item) => item.slug === slug && locales.includes(item.lang as Locale))
+    .filter((item) => locales.includes(item.lang as Locale) && item.slug === translatedBlogSlug(item.lang, slug))
     .map((item) => item.lang as Locale);
   let sanityLocales: Locale[] = [];
   try {
@@ -115,9 +116,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       languages: Object.fromEntries([
         ...availableLocales.map((locale) => [
           locale,
-          getLocalizedAbsoluteUrl(SITE_URL, locale, `/blog/${slug}`),
+          getLocalizedAbsoluteUrl(SITE_URL, locale, `/blog/${translatedBlogSlug(locale, slug)}`),
         ]),
-        ['x-default', getLocalizedAbsoluteUrl(SITE_URL, xDefault, `/blog/${slug}`)],
+        ['x-default', getLocalizedAbsoluteUrl(SITE_URL, xDefault, `/blog/${translatedBlogSlug(xDefault, slug)}`)],
       ]),
     },
     openGraph: {

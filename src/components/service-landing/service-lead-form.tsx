@@ -13,9 +13,10 @@ const mono = { fontFamily: 'var(--font-mono), "JetBrains Mono", monospace', lett
 /** Bitta bosqichli ariza: ism, telefon, kompaniya, izoh → `/api/submit-form`. */
 export const ServiceLeadForm: FC<{
   content: ServicePageContent;
+  lang?: 'uz' | 'ru';
   formRef: React.RefObject<HTMLDivElement | null>;
   phoneRef: React.RefObject<HTMLInputElement | null>;
-}> = ({ content, formRef, phoneRef }) => {
+}> = ({ content, formRef, phoneRef, lang = 'uz' }) => {
   const { source, serviceKey, serviceName, price, priceValue } = content;
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -36,8 +37,8 @@ export const ServiceLeadForm: FC<{
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     const nextErrors: typeof errors = {};
-    if (name.trim().length < 2) nextErrors.name = 'Ismingizni kiriting';
-    if (!isValidPhone(phone)) nextErrors.phone = 'Telefon raqamini to‘g‘ri kiriting (+998...)';
+    if (name.trim().length < 2) nextErrors.name = (lang === 'ru' ? 'Введите имя' : 'Ismingizni kiriting');
+    if (!isValidPhone(phone)) nextErrors.phone = (lang === 'ru' ? 'Введите корректный номер (+998...)' : 'Telefon raqamini to‘g‘ri kiriting (+998...)');
     setErrors(nextErrors);
     if (nextErrors.name || nextErrors.phone) return;
 
@@ -64,7 +65,7 @@ export const ServiceLeadForm: FC<{
           serviceKeys: [serviceKey],
           totalPrice: priceValue,
           source,
-          lang: 'uz',
+          lang,
           eventId,
           gaClientId,
           pageLocation: window.location.href,
@@ -75,7 +76,7 @@ export const ServiceLeadForm: FC<{
       result = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error('submit failed');
     } catch {
-      setErrors({ submit: 'Xatolik yuz berdi. Qayta urinib ko‘ring yoki to‘g‘ridan-to‘g‘ri qo‘ng‘iroq qiling.' });
+      setErrors({ submit: (lang === 'ru' ? 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.' : 'Xatolik yuz berdi. Qayta urinib ko‘ring yoki to‘g‘ridan-to‘g‘ri qo‘ng‘iroq qiling.') });
       setSending(false);
       return;
     }
@@ -103,9 +104,9 @@ export const ServiceLeadForm: FC<{
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-blue-700">
           <Check className="h-7 w-7" />
         </div>
-        <p className="mt-5 text-xl font-bold">Arizangiz qabul qilindi</p>
+        <p className="mt-5 text-xl font-bold">{lang === 'ru' ? 'Заявка принята' : 'Arizangiz qabul qilindi'}</p>
         <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-          Menejerimiz ish vaqtida tez orada qo‘ng‘iroq qiladi va loyihangizni muhokama qiladi.
+          {lang === 'ru' ? 'В рабочее время менеджер свяжется с вами и обсудит проект.' : 'Menejerimiz ish vaqtida tez orada qo‘ng‘iroq qiladi va loyihangizni muhokama qiladi.'}
         </p>
       </div>
     );
@@ -114,13 +115,13 @@ export const ServiceLeadForm: FC<{
   return (
     <div ref={formRef} className="scroll-mt-24 rounded-3xl bg-white p-6 text-neutral-900 sm:p-8">
       <p className="text-[11px] uppercase text-neutral-400" style={mono}>
-        {serviceName} · {price} so‘m{content.priceFrom ? 'dan' : ''}
+        {serviceName} · {lang === 'ru' ? (content.priceFrom ? 'от ' : '') + price + ' сум' : price + ' so‘m' + (content.priceFrom ? 'dan' : '')}
       </p>
-      <p className="mt-2 text-lg font-bold">Bepul maslahatga yoziling</p>
+      <p className="mt-2 text-lg font-bold">{lang === 'ru' ? 'Запишитесь на бесплатную консультацию' : 'Bepul maslahatga yoziling'}</p>
       <form onSubmit={handleSubmit} onChange={onStart} className="mt-6 space-y-3" noValidate>
         <HoneypotField value={honeypot} onChange={setHoneypot} />
         <div>
-          <input className={inputCls} placeholder="Ismingiz" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" aria-invalid={!!errors.name} />
+          <input className={inputCls} placeholder={lang === 'ru' ? 'Ваше имя' : 'Ismingiz'} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" aria-invalid={!!errors.name} />
           {errors.name ? <p className="mt-1 text-xs text-red-600">{errors.name}</p> : null}
         </div>
         <div>
@@ -136,18 +137,18 @@ export const ServiceLeadForm: FC<{
           />
           {errors.phone ? <p className="mt-1 text-xs text-red-600">{errors.phone}</p> : null}
         </div>
-        <input className={inputCls} placeholder="Kompaniya yoki brend (ixtiyoriy)" value={company} onChange={(e) => setCompany(e.target.value)} />
-        <textarea className={`${inputCls} min-h-[96px] resize-y`} placeholder="Qisqacha: nima qilmoqchisiz? (ixtiyoriy)" value={comment} onChange={(e) => setComment(e.target.value)} />
+        <input className={inputCls} placeholder={lang === 'ru' ? 'Компания или бренд (необязательно)' : 'Kompaniya yoki brend (ixtiyoriy)'} value={company} onChange={(e) => setCompany(e.target.value)} />
+        <textarea className={`${inputCls} min-h-[96px] resize-y`} placeholder={lang === 'ru' ? 'Кратко опишите вашу задачу (необязательно)' : 'Qisqacha: nima qilmoqchisiz? (ixtiyoriy)'} value={comment} onChange={(e) => setComment(e.target.value)} />
         {errors.submit ? <p className="text-xs text-red-600">{errors.submit}</p> : null}
         <button
           type="submit"
           disabled={sending}
           className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-black px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:opacity-60"
         >
-          {sending ? 'Yuborilmoqda…' : 'Maslahatga yozilish'}
+          {sending ? (lang === 'ru' ? 'Отправляем…' : 'Yuborilmoqda…') : (lang === 'ru' ? 'Записаться на консультацию' : 'Maslahatga yozilish')}
           {!sending ? <ArrowRight className="h-4 w-4" /> : null}
         </button>
-        <p className="text-center text-[11px] text-neutral-400">Majburiyatsiz. 20 daqiqalik suhbat.</p>
+        <p className="text-center text-[11px] text-neutral-400">{lang === 'ru' ? '20 минут без обязательств.' : 'Majburiyatsiz. 20 daqiqalik suhbat.'}</p>
       </form>
     </div>
   );

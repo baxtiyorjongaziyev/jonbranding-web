@@ -1,8 +1,9 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getSalesContent } from '@/lib/sales-content';
+import type { Locale } from '@/lib/i18n/locale';
+import { getSalesContent, serviceCategories } from '@/lib/sales-content';
 import type { Service } from '@/lib/sales-content';
-import NarxlarClient from './narxlar-client';
+import NarxlarClient, { type ServiceCase } from './narxlar-client';
 
 const leadModal = vi.hoisted(() => vi.fn());
 
@@ -17,8 +18,8 @@ vi.mock('@/components/sales/lead-modal', () => ({
 }));
 
 const labels = { title: 'Mijozlar', pauseLabel: 'Pauza', resumeLabel: 'Davom' };
-const renderPage = (lang = 'uz') =>
-  render(<NarxlarClient lang={lang} cases={[]} quotes={[]} clientLogoLabels={labels} showcase={[]} />);
+const renderPage = (lang: Locale = 'uz', cases: ServiceCase[] = []) =>
+  render(<NarxlarClient lang={lang} cases={cases} quotes={[]} clientLogoLabels={labels} showcase={[]} />);
 
 const servicesOf = (lang: string): Service[] => getSalesContent(lang).serviceGroups.flatMap((group) => group.items);
 
@@ -84,6 +85,13 @@ describe('/narxlar layout (conversion audit K-5)', () => {
       expect(container.textContent).not.toContain('Kimga');
       expect(container.textContent).not.toContain('Muddat:');
     }
+  });
+
+  it('keeps a portfolio proof link in the current Russian locale', () => {
+    const { container } = renderPage('ru', [
+      { slug: 'sample', title: 'Пример', client: 'Sample', category: serviceCategories('naming')[0], categoryLabel: 'Нейминг', coverImage: '/sample.jpg' },
+    ]);
+    expect(el(container, '#service-naming a[href="/ru/portfolio/sample"]')).toBeInTheDocument();
   });
 
   it('opens the row a home-page price link points to', () => {

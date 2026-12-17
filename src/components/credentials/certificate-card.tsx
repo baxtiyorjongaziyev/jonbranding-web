@@ -9,13 +9,14 @@ const BLUE = '#1677ff';
  * Barcha o'lchamlar `cqw` da: karta qaysi kenglikda turmasin, matn va logo
  * proporsiyasi bir xil qoladi (slayd panjarasida ham, katta ko'rinishda ham).
  */
-const CertificateCard: FC<{ cert: PatentCertificate }> = ({ cert }) => {
+const CertificateCard: FC<{ cert: PatentCertificate; lang?: 'uz' | 'ru' }> = ({ cert, lang = 'uz' }) => {
+  const ru = lang === 'ru';
   const rows: [string, string][] = [
-    ['Guvohnoma egasi', cert.owner],
-    ['Talabnoma raqami', cert.application],
-    ['Talabnoma kelib tushgan sana', formatCertDate(cert.filed)],
-    ['Amal qilish muddati', validUntil(cert)],
-    ['Tovarlar va xizmatlar xalqaro tasnifi', cert.classes.join(', ')],
+    [ru ? 'Правообладатель' : 'Guvohnoma egasi', cert.owner],
+    [ru ? 'Номер заявки' : 'Talabnoma raqami', cert.application],
+    [ru ? 'Дата подачи заявки' : 'Talabnoma kelib tushgan sana', formatCertDate(cert.filed)],
+    [ru ? 'Действует до' : 'Amal qilish muddati', validUntil(cert)],
+    [ru ? 'Классы МКТУ' : 'Tovarlar va xizmatlar xalqaro tasnifi', cert.classes.join(', ')],
   ];
 
   return (
@@ -31,13 +32,13 @@ const CertificateCard: FC<{ cert: PatentCertificate }> = ({ cert }) => {
         }}
       >
         <p style={{ fontSize: '2.6cqw', fontWeight: 700, letterSpacing: '0.01em' }}>
-          TOVAR BELGISI VA XIZMAT KO‘RSATISH BELGISIGA DOIR
+          {ru ? 'О ТОВАРНОМ ЗНАКЕ И ЗНАКЕ ОБСЛУЖИВАНИЯ' : 'TOVAR BELGISI VA XIZMAT KO‘RSATISH BELGISIGA DOIR'}
         </p>
         <p style={{ fontSize: '7.6cqw', fontWeight: 800, color: BLUE, lineHeight: 1.1, marginTop: '1.4cqw' }}>
           MA’LUMOTNOMA
         </p>
         <p style={{ fontSize: '2cqw', fontWeight: 600, marginTop: '2.4cqw', opacity: 0.8 }}>
-          Jon Branding patentlash agentligi tomonidan olib berildi
+          {ru ? 'Свидетельство получено при содействии Jon Branding' : 'Jon Branding patentlash agentligi tomonidan olib berildi'}
         </p>
         <p style={{ fontSize: '2.2cqw', fontWeight: 700, marginTop: '2.6cqw' }}>№ {cert.number}</p>
 
@@ -46,7 +47,7 @@ const CertificateCard: FC<{ cert: PatentCertificate }> = ({ cert }) => {
             <div className="relative" style={{ width: '74%', height: '36cqw' }}>
               <Image
                 src={cert.logo}
-                alt={`${cert.brand} — ro‘yxatdan o‘tgan tovar belgisi`}
+                alt={cert.brand + (ru ? ' — зарегистрированный товарный знак' : ' — ro‘yxatdan o‘tgan tovar belgisi')}
                 fill
                 unoptimized
                 priority
@@ -75,7 +76,7 @@ const CertificateCard: FC<{ cert: PatentCertificate }> = ({ cert }) => {
           <div className="text-left leading-none">
             <img src="/assets/logos/logo-black.svg" alt="Jon Branding" style={{ height: '4.4cqw', width: 'auto' }} />
             <p style={{ fontSize: '1.5cqw', letterSpacing: '0.32em', marginTop: '1cqw', opacity: 0.7 }}>
-              PATENTLASH AGENTLIGI
+              {ru ? 'ПАТЕНТНОЕ АГЕНТСТВО' : 'PATENTLASH AGENTLIGI'}
             </p>
           </div>
           <Stamp />

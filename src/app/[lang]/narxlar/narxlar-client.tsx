@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { trackEvent } from '@/lib/analytics';
 import { getSalesContent, serviceCategories } from '@/lib/sales-content';
 import type { SalesUi, Service, ServiceId } from '@/lib/sales-content';
@@ -29,7 +30,7 @@ export type ServiceCase = {
 export type ServiceQuote = { name: string; company: string; quote: string };
 
 type Props = {
-  lang: string;
+  lang: Locale;
   cases: ServiceCase[];
   quotes: ServiceQuote[];
   clientLogoLabels: { title: string; pauseLabel: string; resumeLabel: string };
@@ -115,6 +116,7 @@ function useOpenServiceFromHash() {
 }
 
 type ServiceRowProps = {
+  lang: Locale;
   service: Service;
   number: number;
   ui: SalesUi;
@@ -128,7 +130,7 @@ type ServiceRowProps = {
  * ochilganda tarkib, foyda va o'sha xizmatga bog'langan tugma.
  * Matn DOM'da qoladi: qidiruv tizimi va sahifa ichidan qidirish uni topadi.
  */
-function ServiceRow({ service, number, ui, cases, showcase, onCta }: ServiceRowProps) {
+function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: ServiceRowProps) {
   const showReel = service.id === 'brandbook' && showcase.length > 0;
   return (
     <details
@@ -254,7 +256,7 @@ function ServiceRow({ service, number, ui, cases, showcase, onCta }: ServiceRowP
               {cases.map((item) => (
                 <a
                   key={item.slug}
-                  href={`/portfolio/${item.slug}`}
+                  href={getLocalizedPath(lang, '/portfolio/' + item.slug)}
                   className="group/case block overflow-hidden rounded-2xl border border-neutral-200 transition-colors hover:border-neutral-400"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
@@ -557,6 +559,7 @@ export default function NarxlarClient({ lang, cases, quotes, clientLogoLabels, s
                 </h3>
                 {group.items.map((service) => (
                   <ServiceRow
+                    lang={lang}
                     key={service.id}
                     service={service}
                     number={serviceNumbers.get(service.id) ?? 0}

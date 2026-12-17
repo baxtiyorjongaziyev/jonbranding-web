@@ -3,6 +3,7 @@ import { getDictionary, Locale } from '@/lib/dictionaries';
 import PackagingClient from './packaging-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
 import { PACKAGING_PAGE } from '@/lib/service-pages/packaging';
+import { PACKAGING_PAGE_RU } from '@/lib/service-pages/ru/packaging';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
 import { fetchServiceWorks } from '@/lib/service-pages/works';
 import { pageTitle } from '@/lib/seo';
@@ -31,16 +32,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Page(props: Props) {
   const { lang } = await props.params;
+  const isRich = lang === 'uz' || lang === 'ru';
+  const content = lang === 'ru' ? PACKAGING_PAGE_RU : PACKAGING_PAGE;
   const [dictionary, works] = await Promise.all([
     getDictionary(lang as Locale),
-    lang === 'uz' ? fetchServiceWorks(PACKAGING_PAGE.serviceKey, lang) : Promise.resolve([]),
+    isRich ? fetchServiceWorks(content.serviceKey, lang) : Promise.resolve([]),
   ]);
 
   const fillPage = (v: string) => fillServiceTokens(v, lang, 'packaging', dictionary.serviceFacts?.currency ?? '');
   const facts = dictionary.packagingPage.facts;
   const labels = dictionary.serviceFacts;
-  const isUz = lang === 'uz';
-  const localizedFaqs = !isUz && facts && labels ? buildServiceFaqs(lang as Locale, 'packaging', facts, labels) : undefined;
+  const localizedFaqs = !isRich && facts && labels ? buildServiceFaqs(lang as Locale, 'packaging', facts, labels) : undefined;
 
   return (
     <>
@@ -49,12 +51,12 @@ export default async function Page(props: Props) {
         path="/xizmatlar/qadoq-dizayni"
         name={dictionary.header.packaging_design}
         description={fillPage(dictionary.packagingPage.metadata.description)}
-        faqs={isUz ? PACKAGING_PAGE.faqs : localizedFaqs}
+        faqs={isRich ? content.faqs : localizedFaqs}
         faqLang={lang as Locale}
       />
       {/* Uzbek-first: zamonaviy ServiceLanding sahifasi */}
-      {isUz ? (
-        <ServiceLanding content={PACKAGING_PAGE} works={works} />
+      {isRich ? (
+        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'} />
       ) : (
         <>
           <PackagingClient lang={lang as Locale} translations={dictionary.packagingPage} />
