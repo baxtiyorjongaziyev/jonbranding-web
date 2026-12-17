@@ -8,9 +8,9 @@ import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { trackEvent } from '@/lib/analytics';
 import { getSalesContent, serviceCategories } from '@/lib/sales-content';
 import type { SalesUi, Service, ServiceId } from '@/lib/sales-content';
-import PriceOverview from '@/components/sales/price-overview';
+import { cn } from '@/lib/utils';
 import LeadModal from '@/components/sales/lead-modal';
-import ClientLogos from '@/components/sections/client-logos';
+import type uz from '@/locales/uz.json';
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -27,13 +27,10 @@ export type ServiceCase = {
   result?: { metric: string; value: string };
 };
 
-export type ServiceQuote = { name: string; company: string; quote: string };
-
 type Props = {
   lang: Locale;
   cases: ServiceCase[];
-  quotes: ServiceQuote[];
-  clientLogoLabels: { title: string; pauseLabel: string; resumeLabel: string };
+  policy: typeof uz.pricingPolicy;
   showcase: string[];
 };
 
@@ -70,7 +67,7 @@ function ShowcaseReel({ images }: { images: string[] }) {
           <span
             key={src}
             className="h-0.5 flex-1 rounded-full transition-colors duration-300 motion-reduce:transition-none"
-            style={{ background: i === index ? '#2554FF' : '#e5e5e5' }}
+            style={{ background: i === index ? '#2554FF' : 'var(--color-neutral-200)' }}
           />
         ))}
       </div>
@@ -138,7 +135,12 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
       className="group scroll-mt-24 border-b border-neutral-200"
       onToggle={(event) => {
         if (event.currentTarget.open) {
-          trackEvent({ action: 'pricing_service_open', category: 'Pricing', label: service.id, source: 'narxlar' });
+          trackEvent({
+            action: 'pricing_service_open',
+            category: 'Pricing',
+            label: service.id,
+            source: 'narxlar',
+          });
         }
       }}
     >
@@ -147,7 +149,10 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
           {String(number).padStart(2, '0')}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[17px] font-semibold leading-snug sm:text-xl" style={{ letterSpacing: '-0.02em' }}>
+          <span
+            className="block text-[17px] font-semibold leading-snug sm:text-xl"
+            style={{ letterSpacing: '-0.02em' }}
+          >
             {service.name}
           </span>
           <span className="mt-1 block text-sm text-neutral-500 sm:hidden" style={numerals}>
@@ -160,12 +165,18 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
             {service.price} <span className="text-sm font-medium text-neutral-400">{ui.currency}</span>
           </span>
           {service.duration && (
-            <span className="mt-0.5 block text-[11px] uppercase text-neutral-400" style={{ ...mono, letterSpacing: '0.06em' }}>
+            <span
+              className="mt-0.5 block text-[11px] uppercase text-neutral-400"
+              style={{ ...mono, letterSpacing: '0.06em' }}
+            >
               {service.duration}
             </span>
           )}
         </span>
-        <span className="hidden text-[11px] uppercase text-neutral-400 md:inline" style={{ ...mono, letterSpacing: '0.08em' }}>
+        <span
+          className="hidden text-[11px] uppercase text-neutral-400 md:inline"
+          style={{ ...mono, letterSpacing: '0.08em' }}
+        >
           {ui.services.details}
         </span>
         <span
@@ -178,22 +189,32 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
 
       <div className="grid gap-10 pb-12 pt-2 sm:pl-12 md:grid-cols-2 md:gap-14">
         <div>
-          <p className="text-neutral-700" style={{ fontSize: 'clamp(16px, 1.4vw, 18px)', lineHeight: 1.6, maxWidth: '40ch' }}>
+          <p
+            className="text-neutral-700"
+            style={{ fontSize: 'clamp(16px, 1.4vw, 18px)', lineHeight: 1.6, maxWidth: '40ch' }}
+          >
             {service.lead}
           </p>
 
           {service.addon && (
             <p className="mt-6 flex items-center justify-between gap-3 border-t border-neutral-200 pt-4 text-sm">
               <span className="text-neutral-600">{service.addon.label}</span>
-              <span className="whitespace-nowrap font-medium" style={numerals}>{service.addon.price}</span>
+              <span className="whitespace-nowrap font-medium" style={numerals}>
+                {service.addon.price}
+              </span>
             </p>
           )}
 
           <div className="mt-6 rounded-2xl bg-neutral-50 p-5 sm:p-6">
-            <p className="mb-2 text-[10px] uppercase text-neutral-400" style={{ ...mono, letterSpacing: '0.12em' }}>
+            <p
+              className="mb-2 text-[10px] uppercase text-neutral-400"
+              style={{ ...mono, letterSpacing: '0.12em' }}
+            >
               {ui.services.benefit}
             </p>
-            <p className="text-[15px] text-neutral-900" style={{ lineHeight: 1.6 }}>{service.benefit}</p>
+            <p className="text-[15px] text-neutral-900" style={{ lineHeight: 1.6 }}>
+              {service.benefit}
+            </p>
           </div>
 
           <p className="mt-6 text-sm text-neutral-500" style={{ lineHeight: 1.55 }}>
@@ -202,7 +223,11 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
             </span>
             {service.audience}
           </p>
-          {service.note && <p className="mt-3 text-xs text-neutral-400" style={{ lineHeight: 1.6 }}>{service.note}</p>}
+          {service.note && (
+            <p className="mt-3 text-xs text-neutral-400" style={{ lineHeight: 1.6 }}>
+              {service.note}
+            </p>
+          )}
 
           <button
             type="button"
@@ -233,7 +258,10 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
               <Label>{service.proof.label}</Label>
               <ul className="flex flex-wrap gap-x-2 gap-y-2">
                 {service.proof.items.map((item) => (
-                  <li key={item} className="rounded-full border border-neutral-200 px-3 py-1.5 text-sm text-neutral-700">
+                  <li
+                    key={item}
+                    className="rounded-full border border-neutral-200 px-3 py-1.5 text-sm text-neutral-700"
+                  >
                     {item}
                   </li>
                 ))}
@@ -275,7 +303,9 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
                     </div>
                     {item.result && (
                       <p className="shrink-0 text-right">
-                        <span className="block text-sm font-bold" style={numerals}>{item.result.value}</span>
+                        <span className="block text-sm font-bold" style={numerals}>
+                          {item.result.value}
+                        </span>
                         <span className="block text-[10px] text-neutral-400">{item.result.metric}</span>
                       </p>
                     )}
@@ -290,24 +320,23 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
   );
 }
 
-/**
- * `/narxlar` — tartib (konversiya auditi, K-5): sarlavha va tez tanlov → paketlar →
- * "Nega arzon dizayner emas" → yig'iladigan xizmatlar → vazifa → ishonch → jarayon →
- * omillar → FAQ → suhbat. Eng foydali taklif va eng kuchli e'tiroz javobi yuqorida.
- */
-export default function NarxlarClient({ lang, cases, quotes, clientLogoLabels, showcase }: Props) {
-  const content = getSalesContent(lang);
-  const {
-    serviceGroups: SERVICE_GROUPS,
-    packages: PACKAGES,
-    faqs: FAQS,
-    whyUs: WHY_US,
-    guarantees: GUARANTEES,
-    jobs: JOBS,
-    processSteps: PROCESS_STEPS,
-    priceFactors: PRICE_FACTORS,
-    ui,
-  } = content;
+/** Narxlar, tarkib va to‘lov tartibi, keyin alohida xizmatlar. */
+export default function NarxlarClient({ lang, cases, policy, showcase }: Props) {
+  const { serviceGroups: SERVICE_GROUPS, packages, faqs: FAQS, ui } = getSalesContent(lang);
+  const offers = ['standard', 'identity', 'premium', 'vip'].flatMap((id) =>
+    packages.filter((pkg) => pkg.id === id)
+  );
+  const [choice, setChoice] = useState('premium');
+  useEffect(() => {
+    const selectFromLink = () => {
+      const id = window.location.hash.replace(/^#offer-/, '');
+      if (window.location.hash.startsWith('#offer-') && packages.some((pkg) => pkg.id === id)) setChoice(id);
+    };
+    selectFromLink();
+    window.addEventListener('hashchange', selectFromLink);
+    return () => window.removeEventListener('hashchange', selectFromLink);
+  }, [packages]);
+  const current = offers.find((pkg) => pkg.id === choice) ?? packages[0];
   const [modalOpen, setModalOpen] = useState(false);
   const [presetService, setPresetService] = useState(ui.notSure);
   useOpenServiceFromHash();
@@ -330,207 +359,159 @@ export default function NarxlarClient({ lang, cases, quotes, clientLogoLabels, s
   };
 
   // Raqamlash guruhlar bo'ylab davom etadi: 01…10.
-  const serviceNumbers = new Map(SERVICE_GROUPS.flatMap((group) => group.items).map((service, i) => [service.id, i + 1]));
+  const serviceNumbers = new Map(
+    SERVICE_GROUPS.flatMap((group) => group.items).map((service, i) => [service.id, i + 1])
+  );
 
+  const example = casesFor(
+    current.id === 'vip'
+      ? 'packaging'
+      : current.id === 'standard'
+        ? 'logo'
+        : current.id === 'identity'
+          ? 'visual-identity'
+          : 'brandbook'
+  )[0];
+  const rows = Array.from(new Set(offers.flatMap((pkg) => pkg.features)));
   return (
     <div className="bg-white text-black">
-      {/* HERO + TEZ TANLOV */}
-      <section className="px-5 sm:px-8 pt-20 pb-16 md:pt-28 md:pb-24 max-w-3xl mx-auto text-center">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-          <Eyebrow label={ui.eyebrows.prices} />
-        </motion.div>
-        <motion.h1
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="font-bold leading-[1.02]"
-          style={{ fontSize: 'clamp(40px, 6.6vw, 72px)', letterSpacing: '-0.035em' }}
+      <section id="packages" className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-9 md:pt-32">
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-3 md:mb-10">
+          <h1 className="text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[1.04] tracking-[-0.045em]">
+            {policy.title}
+          </h1>
+          <a
+            className="inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-[#2554FF] underline underline-offset-4"
+            href="#services"
+          >
+            {policy.priceList} ↓
+          </a>
+        </div>
+        <div
+          className="grid grid-cols-2 gap-px border border-neutral-200 bg-neutral-200 md:grid-cols-4"
+          role="group"
+          aria-label={policy.title}
         >
-          {ui.hero.pre} <span className="serif-highlight">{ui.hero.hi}</span>
-        </motion.h1>
-        <motion.p
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="mx-auto mt-6 text-neutral-600"
-          style={{ fontSize: 'clamp(16px, 1.5vw, 19px)', lineHeight: 1.65, maxWidth: '38ch' }}
-        >
-          {ui.hero.sub}
-        </motion.p>
-        <PriceOverview lang={lang} local />
-        <motion.dl
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="mx-auto mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-neutral-200 pt-6"
-        >
-          {[
-            { value: '4', label: ui.stats.experience },
-            { value: '50/50', label: ui.stats.clients },
-            { value: '100%', label: ui.stats.projects },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <dt className="sr-only">{stat.label}</dt>
-              <dd>
-                <span className="block text-2xl font-bold sm:text-3xl" style={numerals}>{stat.value}</span>
-                <span
-                  className="mt-1 block text-[11px] uppercase text-neutral-400"
-                  style={{ ...mono, letterSpacing: '0.08em' }}
-                >
-                  {stat.label}
-                </span>
-              </dd>
-            </div>
-          ))}
-        </motion.dl>
-      </section>
-
-      {/* PAKETLAR */}
-      <section id="packages" className="scroll-mt-24 px-5 sm:px-8 pb-20 md:pb-28 max-w-6xl mx-auto">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="text-center max-w-2xl mx-auto mb-14"
-        >
-          <Eyebrow label={ui.eyebrows.packages} />
-          <h2 className="font-bold" style={h2Style}>
-            {ui.packages.pre} <span className="serif-highlight">{ui.packages.hi}</span>
-          </h2>
-          <p className="mx-auto mt-5 text-neutral-600" style={{ fontSize: 17, lineHeight: 1.65, maxWidth: '46ch' }}>
-            {ui.packages.sub}
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-3 gap-6 items-stretch">
-          {PACKAGES.map((pkg) => (
-            <motion.div
-              key={pkg.name}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
-              className={`relative flex flex-col rounded-2xl p-8 ${pkg.featured ? 'bg-black text-white md:-translate-y-3 md:shadow-2xl' : 'bg-white text-black border border-neutral-200'}`}
-            >
-              {pkg.badge && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white text-black text-xs font-semibold px-4 py-1 border border-neutral-200">
-                  {pkg.badge}
-                </span>
+          {offers.map((pkg) => (
+            <button
+              id={'offer-' + pkg.id}
+              key={pkg.id}
+              type="button"
+              aria-pressed={choice === pkg.id}
+              aria-controls="offer-details"
+              onClick={() => setChoice(pkg.id)}
+              className={cn(
+                'relative flex scroll-mt-24 min-h-20 flex-col items-start justify-between gap-2 p-3 text-left transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5',
+                choice === pkg.id ? 'bg-[#2554FF] text-white' : 'bg-white hover:bg-neutral-50'
               )}
-              <h3
-                className="mb-4 text-xs uppercase"
-                style={{ ...mono, letterSpacing: '0.14em', color: pkg.featured ? 'rgba(255,255,255,.65)' : '#737373' }}
-              >
-                {pkg.name}
-              </h3>
-              <div className="mb-1.5 flex items-baseline gap-2">
-                <span className="font-bold" style={{ fontSize: 'clamp(30px, 3.2vw, 38px)', ...numerals, letterSpacing: '-0.035em' }}>
-                  {pkg.price}
-                </span>
-                <span className="text-sm" style={{ color: pkg.featured ? 'rgba(255,255,255,.6)' : '#737373' }}>{ui.currency}</span>
-              </div>
-              <p className="mb-5 text-xs" style={{ lineHeight: 1.5, color: pkg.featured ? 'rgba(255,255,255,.6)' : '#a3a3a3' }}>
-                {ui.packages.separate.pre} <span style={numerals}>{pkg.separate}</span> {ui.currency}{' '}
-                {ui.packages.separate.mid} <span style={numerals}>{pkg.saving}</span> {ui.currency}{' '}
-                {ui.packages.separate.suf}
-              </p>
-              <p className="mb-7 text-[15px]" style={{ lineHeight: 1.6, color: pkg.featured ? 'rgba(255,255,255,.75)' : '#525252' }}>
-                {pkg.audience}
-              </p>
-              <ul className="flex flex-col gap-2.5 mb-8 flex-grow">
-                {pkg.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm">
-                    <span className="mt-0.5 shrink-0" style={{ color: pkg.featured ? '#fff' : '#000' }}>✓</span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <p
-                className="mb-5 text-[11px] uppercase"
-                style={{ ...mono, letterSpacing: '0.08em', color: pkg.featured ? 'rgba(255,255,255,.5)' : '#a3a3a3' }}
-              >
-                {ui.services.duration}: {pkg.duration}
-              </p>
-              <button
-                type="button"
-                onClick={() => openModal(`${pkg.name} ${ui.modal.packageSuffix}`)}
-                className={`inline-flex w-full items-center justify-center rounded-full py-4 text-sm font-semibold transition-opacity hover:opacity-90 ${pkg.featured ? 'bg-white text-black' : 'bg-black text-white'}`}
-              >{ui.packages.cta}</button>
-            </motion.div>
+            >
+              <span className="text-[13px] font-semibold sm:text-base">{pkg.name}</span>
+              <span className="text-lg font-semibold tracking-tight sm:text-2xl">
+                {pkg.price} <small className="text-xs font-normal">{ui.currency}</small>
+              </span>
+            </button>
           ))}
         </div>
-
-        <p
-          className="mt-10 text-center text-[11px] uppercase text-neutral-400"
-          style={{ ...mono, letterSpacing: '0.06em', lineHeight: 1.7 }}
-        >
-          {ui.packages.note}
-        </p>
-      </section>
-
-      {/* NEGA ARZON DIZAYNER EMAS */}
-      <section className="border-t border-neutral-200 px-5 py-20 sm:px-8 md:py-28">
-        <div className="mx-auto max-w-5xl">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="mx-auto mb-12 max-w-2xl text-center"
-          >
-            <Eyebrow label={ui.eyebrows.difference} />
-            <h2 className="font-bold" style={h2Style}>
-              {ui.difference.pre} <span className="serif-highlight">{ui.difference.hi}</span>
-            </h2>
-          </motion.div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            {WHY_US.map((item) => (
-              <motion.div
-                key={item.title}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                className="rounded-2xl border border-neutral-200 p-6 sm:p-7"
-              >
-                <h3 className="mb-2 text-lg font-semibold" style={{ letterSpacing: '-0.02em' }}>{item.title}</h3>
-                <p className="text-[15px] text-neutral-600" style={{ lineHeight: 1.6 }}>{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="mt-6 rounded-2xl bg-neutral-50 p-6 sm:p-8"
-          >
-            <p
-              className="mb-5 text-[10px] uppercase text-neutral-400"
-              style={{ ...mono, letterSpacing: '0.14em' }}
-            >
-              {ui.difference.guaranteesTitle}
-            </p>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {GUARANTEES.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-700" style={{ lineHeight: 1.55 }}>
-                  <span className="mt-[3px] shrink-0 text-xs text-neutral-900">✓</span>
-                  {item}
+        <div id="offer-details" className="grid items-stretch gap-6 py-5 md:grid-cols-2 md:gap-14 md:py-12">
+          <div aria-live="polite" aria-atomic="true">
+            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">{current.name}</h2>
+            <p className="mt-3 max-w-md text-base leading-relaxed text-neutral-700">{current.audience}</p>
+            <ul className="my-4 grid grid-cols-2 gap-2">
+              {current.features.map((f) => (
+                <li className="flex gap-2 text-sm" key={f}>
+                  <span aria-hidden="true" className="text-[#2554FF]">
+                    ✓
+                  </span>
+                  {f}
                 </li>
               ))}
             </ul>
-          </motion.div>
+            <div className="space-y-1 border-t border-neutral-200 py-4 text-sm text-neutral-700">
+              <p>
+                {ui.services.duration} · {current.duration}
+              </p>
+              <p>
+                {policy.payLabel} · {current.id === 'standard' ? '50/50' : '50/30/20'}
+              </p>
+              <p>
+                {policy.fromLabel} · {current.separate} {ui.currency}
+              </p>
+              <p className="font-semibold text-[#2554FF]">
+                {policy.save} · {current.saving} {ui.currency}
+              </p>
+            </div>
+            <button
+              type="button"
+              id="package-cta"
+              onClick={() => openModal(current.name + ' ' + ui.modal.packageSuffix)}
+              className="flex min-h-14 w-full items-center justify-between gap-3 rounded-md bg-black px-5 py-3 text-left text-base font-semibold text-white hover:bg-[#2554FF]"
+            >
+              {ui.packages.cta}
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          {example && (
+            <a
+              key={example.slug}
+              href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
+              className="group flex flex-col"
+            >
+              <div className="relative aspect-[3/2] flex-1 overflow-hidden rounded-md bg-neutral-100">
+                <Image
+                  fill
+                  sizes="(min-width: 768px) 50vw, 94vw"
+                  className="object-cover"
+                  src={example.coverImage}
+                  alt={example.title}
+                  priority
+                />
+              </div>
+              <span className="mt-3 flex justify-between gap-3 text-sm">
+                <span className="text-neutral-600">{policy.sample}</span>
+                <strong>{example.title} ↗</strong>
+              </span>
+            </a>
+          )}
+        </div>
+        <details className="border-y border-neutral-300">
+          <summary className="cursor-pointer py-5 text-lg font-semibold">{policy.compare}</summary>
+          <div className="overflow-x-auto pb-5">
+            <table className="w-full min-w-[620px] text-center text-sm">
+              <thead>
+                <tr>
+                  <th className="text-left">{ui.eyebrows.services}</th>
+                  {offers.map((p) => (
+                    <th scope="col" className="p-3" key={p.id}>
+                      {p.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((f) => (
+                  <tr className="border-t border-neutral-200" key={f}>
+                    <th scope="row" className="py-3 text-left font-normal">
+                      {f}
+                    </th>
+                    {offers.map((p) => (
+                      <td key={p.id}>{p.features.includes(f) ? '✓' : '—'}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <div className="grid gap-4 py-9 md:grid-cols-3">
+          <h2 className="text-2xl font-semibold">{ui.process.paymentTitle}</h2>
+          <p className="leading-relaxed">{policy.payment}</p>
+          <p className="leading-relaxed">
+            {policy.terms} {ui.packages.note}
+          </p>
         </div>
       </section>
-
       {/* ALOHIDA XIZMATLAR — YIG'ILADIGAN RO'YXAT */}
-      <section className="border-t border-neutral-200 px-5 py-20 sm:px-8 md:py-28">
+      <section id="services" className="scroll-mt-16 border-t border-neutral-200 px-5 py-20 sm:px-8 md:py-28">
         <div className="mx-auto max-w-5xl">
           <motion.div
             initial="hidden"
@@ -543,7 +524,10 @@ export default function NarxlarClient({ lang, cases, quotes, clientLogoLabels, s
             <h2 className="font-bold" style={h2Style}>
               {ui.services.pre} <span className="serif-highlight">{ui.services.hi}</span>
             </h2>
-            <p className="mx-auto mt-5 text-neutral-600" style={{ fontSize: 17, lineHeight: 1.65, maxWidth: '46ch' }}>
+            <p
+              className="mx-auto mt-5 text-neutral-600"
+              style={{ fontSize: 17, lineHeight: 1.65, maxWidth: '46ch' }}
+            >
               {ui.services.sub}
             </p>
           </motion.div>
@@ -581,178 +565,6 @@ export default function NarxlarClient({ lang, cases, quotes, clientLogoLabels, s
           </p>
         </div>
       </section>
-
-      {/* JTBD — BIZ NIMANI HAL QILAMIZ */}
-      <section className="border-t border-neutral-200 px-5 py-20 sm:px-8 md:py-28">
-        <div className="mx-auto max-w-5xl">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="mx-auto mb-12 max-w-2xl text-center"
-          >
-            <Eyebrow label={ui.eyebrows.task} />
-            <h2 className="font-bold" style={h2Style}>
-              {ui.jobs.pre} <span className="serif-highlight">{ui.jobs.hi}</span>
-            </h2>
-            <p className="mx-auto mt-5 text-neutral-600" style={{ fontSize: 17, lineHeight: 1.65, maxWidth: '46ch' }}>
-              {ui.jobs.sub}
-            </p>
-          </motion.div>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            {JOBS.map((job) => (
-              <motion.div
-                key={job.pain}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                className="rounded-2xl border border-neutral-200 p-6 sm:p-7"
-              >
-                <p
-                  className="mb-2 text-[10px] uppercase text-neutral-400"
-                  style={{ ...mono, letterSpacing: '0.12em' }}
-                >{ui.jobs.now}</p>
-                <p className="mb-5 text-[15px] text-neutral-500" style={{ lineHeight: 1.6 }}>{job.pain}</p>
-                <p
-                  className="mb-2 text-[10px] uppercase text-neutral-400"
-                  style={{ ...mono, letterSpacing: '0.12em' }}
-                >{ui.jobs.withUs}</p>
-                <p className="text-[15px] font-medium text-neutral-900" style={{ lineHeight: 1.6 }}>{job.gain}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* IJTIMOIY ISBOT */}
-      <section className="border-t border-neutral-200 py-10 md:py-14">
-        <ClientLogos title={clientLogoLabels.title} pauseLabel={clientLogoLabels.pauseLabel} resumeLabel={clientLogoLabels.resumeLabel} />
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
-          {quotes.length > 0 && (
-            <div className="grid gap-5 md:grid-cols-3">
-              {quotes.map((item) => (
-                <motion.figure
-                  key={item.name}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}
-                  className="flex flex-col rounded-2xl border border-neutral-200 p-6"
-                >
-                  <blockquote className="mb-5 flex-grow text-[15px] text-neutral-700" style={{ lineHeight: 1.6 }}>
-                    “{item.quote}”
-                  </blockquote>
-                  <figcaption className="border-t border-neutral-100 pt-4">
-                    <p className="text-sm font-medium">{item.name}</p>
-                    <p className="text-xs text-neutral-400">{item.company}</p>
-                  </figcaption>
-                </motion.figure>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* ISHLASH TARTIBI */}
-      <section className="border-t border-neutral-200 px-5 py-20 sm:px-8 md:py-28">
-        <div className="mx-auto max-w-4xl">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="mb-12 text-center"
-          >
-            <Eyebrow label={ui.eyebrows.process} />
-            <h2 className="font-bold" style={h2Style}>
-              {ui.process.pre} <span className="serif-highlight">{ui.process.hi}</span>
-            </h2>
-          </motion.div>
-          <div className="grid sm:grid-cols-2 gap-6 mb-12">
-            {PROCESS_STEPS.map((step, i) => (
-              <motion.div
-                key={step.title}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                className="flex gap-4"
-              >
-                <span
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-black text-[13px] font-medium text-white"
-                  style={mono}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3 className="mb-1 font-semibold" style={{ letterSpacing: '-0.015em' }}>{step.title}</h3>
-                  <p className="text-sm text-neutral-600" style={{ lineHeight: 1.6 }}>{step.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="rounded-2xl border border-neutral-200 p-6 sm:p-8"
-          >
-            <h3
-              className="mb-6 text-[10px] uppercase text-neutral-400"
-              style={{ ...mono, letterSpacing: '0.14em' }}
-            >
-              {ui.process.paymentTitle}
-            </h3>
-            <div className="grid gap-6 sm:grid-cols-2">
-              {[
-                { value: '50%', label: ui.payment.contract },
-                { value: '50%', label: ui.payment.delivery },
-              ].map((stage) => (
-                <div key={stage.label}>
-                  <p className="text-3xl font-bold" style={{ ...numerals, letterSpacing: '-0.035em' }}>{stage.value}</p>
-                  <p className="mt-1.5 text-sm text-neutral-600" style={{ lineHeight: 1.5 }}>{stage.label}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* NARXGA TA'SIR QILUVCHI OMILLAR */}
-      <section className="px-5 sm:px-8 pb-20 md:pb-28 max-w-3xl mx-auto">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="mb-8 text-center"
-        >
-          <Eyebrow label={ui.eyebrows.factors} />
-          <h2 className="font-bold" style={{ fontSize: 'clamp(26px, 3.2vw, 36px)', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
-            {ui.factors.pre} <span className="serif-highlight">{ui.factors.hi}</span>
-          </h2>
-        </motion.div>
-        <motion.ul
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="flex flex-col gap-3"
-        >
-          {PRICE_FACTORS.map((factor) => (
-            <li key={factor} className="flex items-start gap-3 text-sm sm:text-base text-neutral-700 border border-neutral-200 rounded-xl px-5 py-4">
-              <span className="mt-0.5 shrink-0 font-semibold">•</span>
-              {factor}
-            </li>
-          ))}
-        </motion.ul>
-      </section>
-
       {/* FAQ */}
       <section className="border-t border-neutral-200 px-5 py-20 sm:px-8 md:py-28">
         <div className="mx-auto max-w-3xl">
@@ -844,7 +656,14 @@ export default function NarxlarClient({ lang, cases, quotes, clientLogoLabels, s
       </p>
 
       {/* Har tugma "... bo'yicha maslahat" — shuning uchun oyna ham maslahat oynasi, xizmat oldindan belgilangan. */}
-      <LeadModal open={modalOpen} onClose={() => setModalOpen(false)} presetService={presetService} source="narxlar" lang={lang} intent="consultation" />
+      <LeadModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        presetService={presetService}
+        source="narxlar"
+        lang={lang}
+        intent="consultation"
+      />
     </div>
   );
 }

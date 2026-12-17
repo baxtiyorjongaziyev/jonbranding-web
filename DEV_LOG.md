@@ -122,3 +122,8 @@ Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashu
 2026-12-17 — Oisha website test accepted by Telegram but CRM unconfirmed. Route phone leads via configured Oisha /api/leads with verified ID, no second writer.
 
 2026-12-17 — Cloudflare rejected redirect:error before Oisha. Use manual fail-closed redirect, scoped bearer and Cloudflare queue with isolated retries and dead-letter queue.
+
+## 2026-12-17 — Narx siyosati va narxlar UX
+- Owner tasdig‘i. Start 22, Visual Identity System 42, Premium 55, VIP 72 mln. Patentli paketlarda tezkor tartib, boj alohida.
+- Katalog, 4 til, narxlar, taqdimot, kitob va tijorat taklifi hisoblari sinxronlandi. Ariza tanlangan tarkibni oladi.
+- Mobil panel o‘rniga sahifadagi tanlov, taqqoslash jadvali, portfolio va xizmatlar havolasi. 375, 768, 1440 px mahalliy ko‘rik. Real ariza yuborilmadi.
