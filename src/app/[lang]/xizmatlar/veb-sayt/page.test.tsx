@@ -50,3 +50,17 @@ it.each([0, 1])('submits the inline website form %i with the selected service', 
     ctaSource: index ? 'website_development_final' : 'website_development_hero',
   });
 });
+
+it('cycles examples manually and keeps the concept label separate from live work', async () => {
+  const c = (await getDictionary('uz')).websiteDevelopment;
+  render(await WebsitePage({ params: Promise.resolve({ lang: 'uz' }) }));
+  fireEvent.click(screen.getByRole('button', { name: c.next }));
+  expect(screen.getByText(c.home)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: c.previous }));
+  expect(screen.getByText('Arfadel · ' + c.concept)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: c.concepts }));
+  expect(screen.queryByRole('link', { name: c.visit })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: c.live }));
+  expect(screen.queryByText('Diletta')).toBeNull();
+  expect(screen.getByRole('link', { name: c.visit }).getAttribute('href')).toBe('/');
+});

@@ -106,3 +106,6 @@ POSM va car wrap tariflari umumiy komponentga ajratildi. Sinov uchun ajratilgan 
 2026-12-17 — Jon.Branding jonli bosh sahifa va logo landing namunalari, mobil/desktop tanlovi, Oisha chatida xizmat rasmlari va to‘lov ikonkalari.
 
 2026-12-17 — Veb-sayt xizmati: asoschi portreti, ikki qisqa ariza, interaktiv namuna, 4 bosqich va FAQ. Mahalliy brauzerda 340, 390, 768, 1024, 1366px tekshirildi.
+
+2026-12-17 — Veb-sayt xizmati: qurilmalarda almashuvchi 2 jonli sahifa va 2 dizayn konsepti, filtrlar, taklif va maslahat formasi.
+Ko‘rik: ko‘rinishdagi ekranlar kesishuvi, kichik telefon CTA va reduced-motion hydration tuzatildi. Konsept kattalashtirish, telefon/desktop ko‘rinishi va arizaga tanlov uzatilishi brauzerda tekshirildi.
