@@ -9,10 +9,14 @@ it.each(['uz', 'ru', 'en', 'zh'] as const)('requests website development in %s',
   const { websiteDevelopment: copy } = await getDictionary(lang);
   render(await WebsitePage({ params: Promise.resolve({ lang }) }));
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(copy.title);
+  fireEvent.click(screen.getByRole('button', { name: copy.multiple }));
+  expect(screen.getByText(copy.multipleMap)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: copy.single }));
+  expect(screen.getByText(copy.singleMap)).toBeTruthy();
   const listener = vi.fn();
   window.addEventListener('openContactModal', listener, { once: true });
   fireEvent.click(screen.getByRole('button', { name: copy.cta }));
   expect(listener).toHaveBeenCalledWith(expect.objectContaining({
-    detail: expect.objectContaining({ service: copy.title, intent: 'project' }),
+    detail: expect.objectContaining({ service: [copy.title, copy.landing].join(' — '), intent: 'project' }),
   }));
 });

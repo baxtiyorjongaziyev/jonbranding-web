@@ -83,8 +83,9 @@ function getCoreOptions(lang: string = 'uz'): { primary: ServiceOption[]; second
   };
 }
 
-function parseInitialServices(preset: string, allOptions: ServiceOption[], notSureValue: string): string[] {
+function parseInitialServices(preset: string, allOptions: ServiceOption[], notSureValue: string, source?: string): string[] {
   if (!preset) return ['Naming'];
+  if (source && ['posm-materiallar_page', 'car-wrap-design_page', 'website_development', 'targeting_page'].includes(source)) return [preset];
   const pLower = preset.toLowerCase();
 
   if (
@@ -161,7 +162,7 @@ export default function LeadModal({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [selectedServices, setSelectedServices] = useState<string[]>(() =>
-    parseInitialServices(presetService, allCoreOptions, content.ui.notSure)
+    parseInitialServices(presetService, allCoreOptions, content.ui.notSure, source)
   );
   const [phoneErr, setPhoneErr] = useState('');
   const [submitErr, setSubmitErr] = useState('');
@@ -174,7 +175,7 @@ export default function LeadModal({
     if (open) {
       setName('');
       setPhone('');
-      setSelectedServices(parseInitialServices(presetService, allCoreOptions, content.ui.notSure));
+      setSelectedServices(parseInitialServices(presetService, allCoreOptions, content.ui.notSure, source));
       setPhoneErr('');
       setSubmitErr('');
       setSending(false);

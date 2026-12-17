@@ -8,6 +8,13 @@ import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 vi.mock('@/lib/analytics', () => ({ trackEvent: vi.fn(), trackLead: vi.fn(), trackContactClick: vi.fn(), generateEventId: () => 'test-event', getGaClientId: () => undefined }));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 describe('contextual lead form', () => {
+  it.each(['posm-materiallar_page', 'car-wrap-design_page', 'website_development', 'targeting_page'])(
+    'preserves a service-specific choice from %s', (source) => {
+      const name = source + ' — Premium';
+      render(<LeadModal open onClose={() => {}} presetService={name} source={source} />);
+      expect(screen.getByLabelText('Xizmat')).toHaveValue(name);
+    }
+  );
   it('preserves the selected service and source in the server request', async () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
     vi.stubGlobal('fetch', fetch);

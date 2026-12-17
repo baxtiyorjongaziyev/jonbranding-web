@@ -123,9 +123,10 @@ export const BrandStrategyForm: FC<{
       value: PRICE_VALUE,
     });
 
-    let result: { eventId?: string } = {};
+    let result: { ok?: boolean; eventId?: string } = {};
     try {
       const res = await fetch('/api/submit-form', {
+        signal: AbortSignal.timeout(15000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -146,7 +147,7 @@ export const BrandStrategyForm: FC<{
         }),
       });
       result = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error('submit failed');
+      if (!res.ok || result.ok !== true) throw new Error('submit failed');
     } catch {
       setSubmitErr(t('Xatolik yuz berdi. Iltimos qayta urinib ko‘ring yoki to‘g‘ridan-to‘g‘ri qo‘ng‘iroq qiling.'));
       setSending(false);
