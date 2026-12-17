@@ -103,3 +103,13 @@ describe('contextual lead form', () => {
     expect(body.role).toBe('Naming, Patent');
   });
 });
+
+it.each(['uz','ru','en','zh'] as const)('submits only the chosen package contents in %s', lang=>{
+  const content=getSalesContent(lang);
+  for(const pkg of content.packages){
+    const preset=pkg.name+' '+content.ui.modal.packageSuffix;
+    const view=render(<LeadModal open onClose={()=>{}} presetService={preset} lang={lang} source="narxlar"/>);
+    expect(view.container.ownerDocument.querySelector('#tariflar-service')).toHaveValue([preset,...pkg.features].join(', '));
+    view.unmount();
+  }
+});

@@ -1040,7 +1040,7 @@
       },
       {
         "question": "有任何保证吗？",
-        "answer": "是的，我们有“100% 满意保证”。如果您完全不喜欢初始概念，我们准备退还您的款项。您的结果是我们的首要任务。"
+        "answer": "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。 单项服务全额预付享 5% 优惠。套餐不叠加优惠，政府规费另付。"
       }
     ],
     "ctaTitle": "不要留下疑虑的空间！",
@@ -1675,7 +1675,7 @@
     },
     "seo": {
       "title": "塔什干品牌设计：服务、价格与周期",
-      "description": "塔什干品牌代理公司：命名、标志、品牌识别、品牌手册、包装与商标注册。套餐 {fromPrice} {currency}起。先展示3个方向，付款50/50。",
+      "description": "塔什干品牌代理公司：命名、标志、品牌识别、品牌手册、包装与商标注册。套餐 {fromPrice} {currency}起。",
       "keywords": "塔什干品牌设计, 塔什干品牌代理, 乌兹别克斯坦品牌, 品牌设计价格, 命名, 标志设计, 品牌手册"
     },
     "overview": {
@@ -1691,15 +1691,15 @@
       "faqs": [
         {
           "q": "在塔什干做品牌设计多少钱？",
-          "a": "单项服务：标志 {logoPrice} {currency}，品牌识别 {identityPrice} {currency}，品牌手册 {brandbookPrice} {currency}。套餐：{standardName} — {standardPrice} {currency}，{premiumName} — {premiumPrice} {currency}，{vipName} — {vipPrice} {currency}。最终价格取决于产品类型数量、商标类别和工期。"
+          "a": "单项服务：标志 {logoPrice} {currency}，品牌识别 {identityPrice} {currency}，品牌手册 {brandbookPrice} {currency}。套餐：{standardName} — {standardPrice} {currency}，{visName} — {visPrice} {currency}, {premiumName} — {premiumPrice} {currency}，{vipName} — {vipPrice} {currency}。最终价格取决于产品类型数量、商标类别和工期。"
         },
         {
           "q": "品牌设计需要多长时间？",
-          "a": "各套餐的设计周期：{standardName} — {standardDuration}，{premiumName} — {premiumDuration}，{vipName} — {vipDuration}。商标证书单独办理：普通流程7个月，加急流程20–40天。"
+          "a": "各套餐的设计周期：{standardName} — {standardDuration}，{visName} — {visDuration}, {premiumName} — {premiumDuration}，{vipName} — {vipDuration}。商标证书单独办理：普通流程7个月，加急流程20–40天。"
         },
         {
           "q": "品牌套餐包含什么？",
-          "a": "{standardName}：{standardFeatures}。{premiumName}：{premiumFeatures}。{vipName}：{vipFeatures}。"
+          "a": "{standardName}：{standardFeatures}。{visName}：{visFeatures}, {premiumName}：{premiumFeatures}。{vipName}：{vipFeatures}。"
         },
         {
           "q": "品牌设计分哪几个阶段？",
@@ -1707,7 +1707,7 @@
         },
         {
           "q": "可以分期付款吗？",
-          "a": "可以，分两次付款：签订合同时 50%，交付项目时 50%。"
+          "a": "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。"
         },
         {
           "q": "可以只购买单项服务吗？",
@@ -2940,7 +2940,7 @@
       "subtitle": "合同中确认范围、时间和交付内容。",
       "exampleLabel": "阶段成果",
       "cta": "20分钟免费咨询",
-      "note": "签约支付50% · 交付支付50%",
+      "note": "START · 50/50   /   PREMIUM · 50/30/20",
       "steps": [
         {
           "n": "01",
@@ -3025,7 +3025,7 @@
         },
         {
           "q": "付款和交付如何进行？",
-          "a": "签约支付50%，交付支付50%。提供约定的源文件和使用规则。责任写入合同。"
+          "a": "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。"
         }
       ]
     },
@@ -3044,7 +3044,7 @@
         },
         {
           "k": "付款",
-          "v": "50/50",
+          "v": "50/30/20",
           "s": ""
         },
         {
@@ -3107,6 +3107,17 @@
       ],
       "unavailable": "视频暂时无法播放。您可以通过下方的图片和说明了解每一步。"
     }
+  },
+  "pricingPolicy": {
+    "title": "品牌套餐",
+    "payment": "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。",
+    "terms": "单项服务全额预付享 5% 优惠。套餐不叠加优惠，政府规费另付。",
+    "compare": "比较套餐",
+    "sample": "精选案例",
+    "fromLabel": "单项合计",
+    "save": "节省",
+    "payLabel": "付款方式",
+    "priceList": "单项服务"
   },
   "productBook": {
     "examples": {
@@ -3179,7 +3190,7 @@
     "packageSuggestion": "涵盖所选服务且价格更低，请向客户推荐此套餐。",
     "cascade": "阶梯折扣（24小时内付款）",
     "exception": "1. Istisno 折扣 −10%",
-    "prepay": "2. 全额预付 −10%",
+    "prepay": "全额预付 −5%",
     "promo": "3. 优惠码 −10%",
     "total": "最终金额",
     "installments": "付款：签约时支付50%（{amount}），交付时支付50%。",

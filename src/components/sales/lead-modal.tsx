@@ -103,14 +103,6 @@ function parseInitialServices(preset: string, allOptions: ServiceOption[], notSu
   // Targeting tariflari ham "Standart/Premium/VIP" deb nomlanadi: brending paketi bilan adashmasin.
   if (['target', 'таргет', '定向'].some((word) => pLower.includes(word))) return [preset];
 
-  // Package presets
-  if (pLower.includes('standart')) {
-    return allOptions.filter((o) => ['naming', 'logo', 'patent'].includes(o.id)).map((o) => o.label);
-  }
-  if (pLower.includes('premium') || pLower.includes('vip')) {
-    return allOptions.filter((o) => ['naming', 'logo', 'patent', 'packaging'].includes(o.id)).map((o) => o.label);
-  }
-
   // Check if preset matches one of our options
   if (pLower.includes('logo')) return [preset];
   if (pLower.includes('neyming') || pLower.includes('naming')) return [preset];
@@ -226,7 +218,10 @@ export default function LeadModal({
     });
   };
 
-  const finalServiceString =
+  const selectedPackage = content.packages.find(pkg => presetService === pkg.name + ' ' + t.packageSuffix);
+  const finalServiceString = selectedPackage
+    ? [presetService, ...selectedPackage.features].join(', ')
+    :
     selectedServices.length > 0 ? selectedServices.join(', ') : content.ui.notSure;
 
   // Check if preset is a custom service not covered in core options
@@ -379,7 +374,11 @@ export default function LeadModal({
                 {phoneErr && <span role="alert" className="text-xs text-red-600">{phoneErr}</span>}
               </div>
 
-              {/* MODERN MULTI-SELECT CHECKBOXES */}
+              {selectedPackage ? <section className="mt-4 border-y border-neutral-200 py-4">
+                <p className="font-semibold">{selectedPackage.name} · {selectedPackage.price} {content.ui.currency}</p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-700">{selectedPackage.features.join(' · ')}</p>
+                <p className="mt-2 text-xs">{content.ui.services.note}</p>
+              </section> : <>
               <div className="flex flex-col gap-2 pt-1">
                 <div className="flex items-center justify-between">
                   <label id="tariflar-service-label" className="text-sm font-medium text-neutral-700">
@@ -465,6 +464,7 @@ export default function LeadModal({
                   })}
                 </div>
 
+              </div></>}
                 {/* Hidden input to maintain accessible name and compatibility for forms and tests */}
                 <input
                   type="hidden"
@@ -473,7 +473,6 @@ export default function LeadModal({
                   value={finalServiceString}
                   readOnly
                 />
-              </div>
 
               {submitErr && <p role="alert" className="text-xs text-red-600 text-center">{submitErr}</p>}
               <button

@@ -41,10 +41,10 @@ test('protected product book follows the route locale and handles clipboard fail
     await expect(book.getByRole('status').first()).toHaveText(labels.copyError);
 
     await book.getByRole('tab', { name: labels.packages, exact: true }).click();
-    await book.locator('article').last().getByRole('button', { name: labels.calculate, exact: true }).click();
+    await book.locator('article').filter({hasText:'START'}).getByRole('button', { name: labels.calculate, exact: true }).click();
     await expect(book.getByRole('tab', { name: labels.calc, exact: true })).toHaveAttribute('aria-selected', 'true');
-    await expect(book.locator('aside')).toContainText('18 000 000');
-    await expect(book.locator('aside')).toContainText('Arboun');
+    await expect(book.locator('aside')).toContainText('22 000 000');
+    await expect(book.locator('aside')).not.toContainText('Arboun');
     for (const width of [375, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       const overflow = await book.evaluate(el => el.scrollWidth > window.innerWidth);

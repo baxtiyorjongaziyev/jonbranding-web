@@ -17,11 +17,12 @@ vi.mock('@/components/sales/lead-modal', () => ({
   },
 }));
 
-const labels = { title: 'Mijozlar', pauseLabel: 'Pauza', resumeLabel: 'Davom' };
+import uz from '@/locales/uz.json';
 const renderPage = (lang: Locale = 'uz', cases: ServiceCase[] = []) =>
-  render(<NarxlarClient lang={lang} cases={cases} quotes={[]} clientLogoLabels={labels} showcase={[]} />);
+  render(<NarxlarClient lang={lang} cases={cases} policy={uz.pricingPolicy} showcase={[]} />);
 
-const servicesOf = (lang: string): Service[] => getSalesContent(lang).serviceGroups.flatMap((group) => group.items);
+const servicesOf = (lang: string): Service[] =>
+  getSalesContent(lang).serviceGroups.flatMap((group) => group.items);
 
 /** Topilmasa aniq xato beradi — `!` bilan jim o'tib ketmaydi. */
 function el<T extends Element = HTMLElement>(root: ParentNode, selector: string): T {
@@ -37,7 +38,14 @@ function serviceById(lang: string, id: string): Service {
 }
 
 beforeEach(() => {
-  vi.stubGlobal('IntersectionObserver', class { observe = vi.fn(); unobserve = vi.fn(); disconnect = vi.fn(); });
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    }
+  );
 });
 
 afterEach(() => {
@@ -47,17 +55,23 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
 });
 
-const precedes = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+const precedes = (a: Element, b: Element) =>
+  Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
 describe('/narxlar layout (conversion audit K-5)', () => {
-  it('shows packages and the "why not a cheap designer" answer before the service list', () => {
-    const { difference } = getSalesContent('uz').ui;
+  it('prioritizes packages and opens the exact offer selected', () => {
     const { container } = renderPage();
-    const packages = el(container, '#packages');
-    const differenceHeading = screen.getByRole('heading', { level: 2, name: (name) => name.startsWith(difference.pre) });
-    const firstService = el(container, 'details[id^="service-"]');
-    expect(precedes(packages, differenceHeading)).toBe(true);
-    expect(precedes(differenceHeading, firstService)).toBe(true);
+    expect(precedes(el(container, '#packages'), el(container, '#services'))).toBe(true);
+    for (const pkg of getSalesContent('uz').packages) {
+      fireEvent.click(el(container, '#offer-' + pkg.id));
+      fireEvent.click(el(container, '#package-cta'));
+      expect(leadModal).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          open: true,
+          presetService: pkg.name + ' ' + getSalesContent('uz').ui.modal.packageSuffix,
+        })
+      );
+    }
   });
 
   it('lists every service as a collapsed row with its price visible', () => {
@@ -89,7 +103,14 @@ describe('/narxlar layout (conversion audit K-5)', () => {
 
   it('keeps a portfolio proof link in the current Russian locale', () => {
     const { container } = renderPage('ru', [
-      { slug: 'sample', title: 'Пример', client: 'Sample', category: serviceCategories('naming')[0], categoryLabel: 'Нейминг', coverImage: '/sample.jpg' },
+      {
+        slug: 'sample',
+        title: 'Пример',
+        client: 'Sample',
+        category: serviceCategories('naming')[0],
+        categoryLabel: 'Нейминг',
+        coverImage: '/sample.jpg',
+      },
     ]);
     expect(el(container, '#service-naming a[href="/ru/portfolio/sample"]')).toBeInTheDocument();
   });
@@ -118,6 +139,8 @@ describe('/narxlar layout (conversion audit K-5)', () => {
     const logo = serviceById('uz', 'logo');
     const { container } = renderPage();
     fireEvent.click(within(el(container, '#service-logo')).getByRole('button', { name: logo.cta, hidden: true }));
-    expect(leadModal).toHaveBeenLastCalledWith(expect.objectContaining({ open: true, presetService: logo.name, intent: 'consultation' }));
+    expect(leadModal).toHaveBeenLastCalledWith(
+      expect.objectContaining({ open: true, presetService: logo.name, intent: 'consultation' })
+    );
   });
 });

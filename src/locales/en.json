@@ -1032,7 +1032,7 @@
       },
       {
         "question": "Are there guarantees?",
-        "answer": "Yes, we have a satisfaction guarantee. If initial concepts fail, we refund."
+        "answer": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery. Save 5% on an individual service paid in full upfront. No extra discounts on packages. State fees are separate."
       }
     ],
     "ctaTitle": "No room for doubt!",
@@ -1667,7 +1667,7 @@
     },
     "seo": {
       "title": "Branding in Tashkent: Services, Prices and Timelines",
-      "description": "Branding agency in Tashkent: naming, logo, brand identity, brandbook, packaging and trademark registration. Packages from {fromPrice} {currency}. We show 3 directions, payment 50/50.",
+      "description": "Branding agency in Tashkent: naming, logo, brand identity, brandbook, packaging and trademark registration. Packages from {fromPrice} {currency}.",
       "keywords": "branding agency Tashkent, branding Tashkent, order branding Uzbekistan, branding cost, brand identity Tashkent, naming, logo design, brandbook"
     },
     "overview": {
@@ -1683,15 +1683,15 @@
       "faqs": [
         {
           "q": "How much does branding cost in Tashkent?",
-          "a": "Separate services: logo {logoPrice} {currency}, brand identity {identityPrice} {currency}, brandbook {brandbookPrice} {currency}. Packages: {standardName} — {standardPrice} {currency}, {premiumName} — {premiumPrice} {currency}, {vipName} — {vipPrice} {currency}. The final price depends on the number of product types, trademark classes and the deadline."
+          "a": "Separate services: logo {logoPrice} {currency}, brand identity {identityPrice} {currency}, brandbook {brandbookPrice} {currency}. Packages: {standardName} — {standardPrice} {currency}, {visName} — {visPrice} {currency}, {premiumName} — {premiumPrice} {currency}, {vipName} — {vipPrice} {currency}. The final price depends on the number of product types, trademark classes and the deadline."
         },
         {
           "q": "How long does branding take?",
-          "a": "Design work by package: {standardName} — {standardDuration}, {premiumName} — {premiumDuration}, {vipName} — {vipDuration}. The trademark certificate is separate: 7 months by the standard route, 20–40 days by the express route."
+          "a": "Design work by package: {standardName} — {standardDuration}, {visName} — {visDuration}, {premiumName} — {premiumDuration}, {vipName} — {vipDuration}. The trademark certificate is separate: 7 months by the standard route, 20–40 days by the express route."
         },
         {
           "q": "What does a branding package include?",
-          "a": "{standardName}: {standardFeatures}. {premiumName}: {premiumFeatures}. {vipName}: {vipFeatures}."
+          "a": "{standardName}: {standardFeatures}. {visName}: {visFeatures}, {premiumName}: {premiumFeatures}. {vipName}: {vipFeatures}."
         },
         {
           "q": "What are the stages of branding?",
@@ -1699,7 +1699,7 @@
         },
         {
           "q": "Can I pay in instalments?",
-          "a": "Yes, payment is in two stages: 50% when the contract is signed and 50% when the project is delivered."
+          "a": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery."
         },
         {
           "q": "Can I order only individual services?",
@@ -2932,7 +2932,7 @@
       "subtitle": "Scope, timeline and deliverables are agreed in the contract.",
       "exampleLabel": "Stage outcome",
       "cta": "Free 20-minute consultation",
-      "note": "50% at contract · 50% at delivery",
+      "note": "START · 50/50   /   PREMIUM · 50/30/20",
       "steps": [
         {
           "n": "01",
@@ -3017,7 +3017,7 @@
         },
         {
           "q": "How do payment and delivery work?",
-          "a": "50% at contract signing and 50% at project delivery. You receive agreed source files and usage rules. Obligations are stated in the contract."
+          "a": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery."
         }
       ]
     },
@@ -3036,7 +3036,7 @@
         },
         {
           "k": "Payment",
-          "v": "50/50",
+          "v": "50/30/20",
           "s": ""
         },
         {
@@ -3099,6 +3099,17 @@
       ],
       "unavailable": "The video could not play. You can follow each step using the pictures and notes below."
     }
+  },
+  "pricingPolicy": {
+    "title": "Branding packages",
+    "payment": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery.",
+    "terms": "Save 5% on an individual service paid in full upfront. No extra discounts on packages. State fees are separate.",
+    "compare": "Compare packages",
+    "sample": "Selected work",
+    "fromLabel": "Separately",
+    "save": "You save",
+    "payLabel": "Payment",
+    "priceList": "Individual services"
   },
   "productBook": {
     "examples": {
@@ -3171,7 +3182,7 @@
     "packageSuggestion": "covers the selected services at a lower price. Offer this package to the customer.",
     "cascade": "Discount cascade (payment within 24 hours)",
     "exception": "1. Istisno discount −10%",
-    "prepay": "2. Full prepayment −10%",
+    "prepay": "Pay in full upfront −5%",
     "promo": "3. Promo code −10%",
     "total": "Final amount",
     "installments": "Payment: 50% on signing ({amount}), 50% on delivery.",

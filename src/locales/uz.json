@@ -1034,7 +1034,7 @@
       },
       {
         "question": "To'lov shartlari qanday?",
-        "answer": "Standart shartlar: 50% oldindan to'lov va 50% loyiha topshirilgandan so'ng. Agar 100% oldindan to'lov amalga oshirilsa, maxsus chegirmalar taqdim etiladi."
+        "answer": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin. Alohida xizmatga 100% oldindan to‘lovda 5% chegirma. Paketlarga qo‘shimcha chegirma yo‘q. Davlat boji alohida."
       },
       {
         "question": "Natijaga kafolat bormi?",
@@ -1851,7 +1851,7 @@
     },
     "seo": {
       "title": "Brending Toshkentda — xizmatlar, narxlar va muddatlar",
-      "description": "Toshkentdagi brending agentligi: neyming, logotip, firma uslubi, brendbuk, qadoq dizayni va patent. Paketlar {fromPrice} {currency}dan. 3 ta yo‘nalish ko‘rsatamiz, to‘lov 50/50.",
+      "description": "Toshkentdagi brending agentligi: neyming, logotip, firma uslubi, brendbuk, qadoq dizayni va patent. Paketlar {fromPrice} {currency}dan.",
       "keywords": "brending Toshkent, brending agentligi Toshkent, brending buyurtma, brending narxi, brend yaratish, neyming, logotip, firma uslubi, brendbuk"
     },
     "overview": {
@@ -1867,15 +1867,15 @@
       "faqs": [
         {
           "q": "Toshkentda brending qancha turadi?",
-          "a": "Alohida xizmatlar narxi: logotip {logoPrice} {currency}, firma uslubi {identityPrice} {currency}, brendbuk {brandbookPrice} {currency}. Paketlar: {standardName} — {standardPrice} {currency}, {premiumName} — {premiumPrice} {currency}, {vipName} — {vipPrice} {currency}. Narx mahsulot turlari soni, patent sinflari va muddatga qarab o‘zgaradi."
+          "a": "Alohida xizmatlar narxi: logotip {logoPrice} {currency}, firma uslubi {identityPrice} {currency}, brendbuk {brandbookPrice} {currency}. Paketlar: {standardName} — {standardPrice} {currency}, {visName} — {visPrice} {currency}, {premiumName} — {premiumPrice} {currency}, {vipName} — {vipPrice} {currency}. Narx mahsulot turlari soni, patent sinflari va muddatga qarab o‘zgaradi."
         },
         {
           "q": "Brending necha kunda tayyor bo‘ladi?",
-          "a": "Paket bo‘yicha dizayn ishlari: {standardName} — {standardDuration}, {premiumName} — {premiumDuration}, {vipName} — {vipDuration}. Patent guvohnomasi alohida: oddiy tartibda 7 oy, tezkor tartibda 20–40 kun."
+          "a": "Paket bo‘yicha dizayn ishlari: {standardName} — {standardDuration}, {visName} — {visDuration}, {premiumName} — {premiumDuration}, {vipName} — {vipDuration}. Patent guvohnomasi alohida: oddiy tartibda 7 oy, tezkor tartibda 20–40 kun."
         },
         {
           "q": "Brending paketiga nimalar kiradi?",
-          "a": "{standardName}: {standardFeatures}. {premiumName}: {premiumFeatures}. {vipName}: {vipFeatures}."
+          "a": "{standardName}: {standardFeatures}. {visName}: {visFeatures}, {premiumName}: {premiumFeatures}. {vipName}: {vipFeatures}."
         },
         {
           "q": "Brending qanday bosqichlarda o‘tadi?",
@@ -1883,7 +1883,7 @@
         },
         {
           "q": "To‘lovni qismlarga bo‘lish mumkinmi?",
-          "a": "Ha, to‘lov ikki bosqichda: shartnoma imzolanganda 50% va loyiha topshirilganda 50%."
+          "a": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin."
         },
         {
           "q": "Brendni alohida xizmatlar bilan buyurtma qilsa bo‘ladimi?",
@@ -2946,7 +2946,7 @@
       "subtitle": "Hajm, muddat va topshiriladigan materiallar shartnomada kelishiladi.",
       "exampleLabel": "Topshiriladigan natija",
       "cta": "20 daqiqalik bepul maslahat",
-      "note": "50% shartnomada · 50% topshirilganda",
+      "note": "START · 50/50   /   PREMIUM · 50/30/20",
       "steps": [
         {
           "n": "01",
@@ -3031,7 +3031,7 @@
         },
         {
           "q": "To‘lov va fayllar topshirilishi qanday?",
-          "a": "50% shartnoma imzolanganda, 50% loyiha topshirilganda. Kelishilgan manba fayllari va qo‘llash qoidalari sizga beriladi. Majburiyatlar shartnomada belgilanadi."
+          "a": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin."
         }
       ]
     },
@@ -3050,7 +3050,7 @@
         },
         {
           "k": "To‘lov",
-          "v": "50/50",
+          "v": "50/30/20",
           "s": ""
         },
         {
@@ -3113,6 +3113,17 @@
       ],
       "unavailable": "Video ochilmadi. Har bir qadamni pastdagi rasmlar va izohlar orqali ko‘rishingiz mumkin."
     }
+  },
+  "pricingPolicy": {
+    "title": "Brending paketlari",
+    "payment": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin.",
+    "terms": "Alohida xizmatga 100% oldindan to‘lovda 5% chegirma. Paketlarga qo‘shimcha chegirma yo‘q. Davlat boji alohida.",
+    "compare": "Paketlarni solishtirish",
+    "sample": "Ishlarimizdan namunalar",
+    "fromLabel": "Alohida olinsa",
+    "save": "Tejam",
+    "payLabel": "To‘lov",
+    "priceList": "Alohida xizmatlar"
   },
   "productBook": {
     "examples": {
@@ -3185,7 +3196,7 @@
     "packageSuggestion": "paketi tanlangan xizmatlarni qamraydi va arzonroq. Mijozga paketni taklif qiling.",
     "cascade": "Chegirma kaskadi (24 soat ichida to‘lov)",
     "exception": "1. Istisno chegirmasi −10%",
-    "prepay": "2. 100% oldindan to‘lov −10%",
+    "prepay": "100% oldindan to‘lov −5%",
     "promo": "3. Promokod −10%",
     "total": "Yakuniy summa",
     "installments": "To‘lov: 50% shartnomada ({amount}), 50% topshirishda.",

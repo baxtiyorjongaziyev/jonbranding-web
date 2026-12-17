@@ -1,60 +1,43 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Check, Copy, Printer, RotateCcw } from 'lucide-react';
-import { calculatePackagePrice, getServiceDetails, type SelectedServices } from '@/lib/pricing';
-import { getArbounFee } from '@/lib/sales-content/arboun';
+import { getSalesContent, type ServiceId } from '@/lib/sales-content';
+import { productBookQuote, payable, priceNumber } from '@/lib/sales-content/quote';
+import uz from '@/locales/uz.json';
 
-const SERVICE_KEYS: (keyof SelectedServices)[] = [
-  'namingPremium',
-  'logoPremium',
-  'logoVIP',
-  'packaging',
-  'strategy',
-  'smm',
-];
-
-const UZS_RATE = 12_700;
+const catalog = getSalesContent('uz');
+const services = catalog.serviceGroups.flatMap((group) => group.items);
 
 function money(value: number) {
-  return `${Math.round(value * UZS_RATE).toLocaleString('uz-UZ')} so'm`;
+  return value.toLocaleString('uz-UZ') + ' ' + catalog.ui.currency;
 }
 
 export default function KpBuilderClient() {
-  const arbounFee = getArbounFee('uz');
-  const details = getServiceDetails('uz') as Record<string, { label: string; price: number }>;
   const [client, setClient] = useState('');
-  const [selectedServices, setSelectedServices] = useState<SelectedServices>({ logoPremium: true });
-  const [discountType, setDiscountType] = useState<'half' | 'full'>('half');
-  const [promoCode, setPromoCode] = useState('');
+  const [qty, setQty] = useState<Partial<Record<ServiceId, number>>>({ logo: 1 });
+  const [full, setFull] = useState(false);
   const [copied, setCopied] = useState(false);
-
-  const result = useMemo(() => calculatePackagePrice({
-    selectedServices,
-    discountType,
-    promoCode,
-  }, 'uz'), [discountType, promoCode, selectedServices]);
-
-  const selected = SERVICE_KEYS.filter((key) => selectedServices[key]);
+  const quote = productBookQuote(services, catalog.packages, qty, 0, null);
+  const pack = quote.appliedPackage;
+  const total = payable(quote, full);
+  const selected = services.filter((s) => qty[s.id]);
+  const items = selected.map(
+    (s) => '• ' + s.name + ' × ' + qty[s.id] + ' — ' + money(priceNumber(s.price) * (qty[s.id] ?? 0))
+  );
   const proposal = [
-    `JONBRANDING — TIJORAT TAKLIFI`,
-    client ? `Mijoz: ${client}` : '',
-    '',
-    ...selected.map((key) => `• ${details[key].label} — ${money(details[key].price)}`),
-    '',
-    `Bazaviy narx: ${money(result.base)}`,
-    ...result.discountApplied.map((item: { name: string; value: number }) => `${item.name}: -${money(item.value)}`),
-    `Yakuniy narx: ${money(result.final)}`,
-    discountType === 'half'
-      ? `To'lov: 50% boshlanishida, 50% topshirishda`
-      : `To'lov: 100% oldindan`,
-    '',
-    `Chegirmalar 24 soat amal qiladi. ${arbounFee} Arboun bilan narx 3 kunga muzlatiladi.`,
-  ].filter((line) => line !== '').join('\n');
-
-  const toggle = (key: keyof SelectedServices) => {
-    setSelectedServices((current) => ({ ...current, [key]: !current[key] }));
-  };
+    'JONBRANDING — TIJORAT TAKLIFI',
+    client ? 'Mijoz: ' + client : '',
+    ...items,
+    pack?.name,
+    uz.pricingPolicy.fromLabel + ' — ' + money(quote.subtotal),
+    uz.pricingPolicy.save + ' — ' + money(quote.subtotal - total),
+    uz.productBook.total + ' — ' + (quote.estimate ? uz.productBook.estimate + ' ' : '') + money(total),
+    full && !pack ? uz.productBook.prepay : uz.pricingPolicy.payment,
+    uz.pricingPolicy.terms,
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   const copy = async () => {
     await navigator.clipboard.writeText(proposal);
@@ -71,13 +54,34 @@ export default function KpBuilderClient() {
             <h1 className="text-xl font-black">KP / Invoice Builder</h1>
           </div>
           <div className="flex gap-2">
-            <button type="button" onClick={() => { setSelectedServices({ logoPremium: true }); setPromoCode(''); setClient(''); }} aria-label="Tozalash" title="Tozalash" className="grid size-10 place-items-center border border-neutral-300 hover:bg-neutral-100">
+            <button
+              type="button"
+              onClick={() => {
+                setQty({});
+                setFull(false);
+                setClient('');
+              }}
+              aria-label="Tozalash"
+              title="Tozalash"
+              className="grid size-10 place-items-center border border-neutral-300 hover:bg-neutral-100"
+            >
               <RotateCcw size={17} />
             </button>
-            <button type="button" onClick={copy} className="inline-flex h-10 items-center gap-2 bg-neutral-950 px-4 text-sm font-bold text-white">
-              {copied ? <Check size={17} /> : <Copy size={17} />}{copied ? 'Nusxalandi' : 'Nusxalash'}
+            <button
+              type="button"
+              onClick={copy}
+              className="inline-flex h-10 items-center gap-2 bg-neutral-950 px-4 text-sm font-bold text-white"
+            >
+              {copied ? <Check size={17} /> : <Copy size={17} />}
+              {copied ? 'Nusxalandi' : 'Nusxalash'}
             </button>
-            <button type="button" onClick={() => window.print()} aria-label="Chop etish" title="Chop etish" className="grid size-10 place-items-center bg-blue-600 text-white">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              aria-label="Chop etish"
+              title="Chop etish"
+              className="grid size-10 place-items-center bg-blue-600 text-white"
+            >
               <Printer size={17} />
             </button>
           </div>
@@ -88,66 +92,63 @@ export default function KpBuilderClient() {
         <section className="space-y-8 print:hidden" aria-label="KP sozlamalari">
           <label className="block">
             <span className="mb-2 block text-sm font-bold">Mijoz / kompaniya</span>
-            <input value={client} onChange={(event) => setClient(event.target.value)} placeholder="Masalan: RashMilk" className="h-12 w-full border border-neutral-300 px-4 outline-none focus:border-blue-600" />
+            <input
+              value={client}
+              onChange={(event) => setClient(event.target.value)}
+              placeholder="Masalan: RashMilk"
+              className="h-12 w-full border border-neutral-300 px-4 outline-none focus:border-blue-600"
+            />
           </label>
 
           <fieldset>
-            <legend className="mb-3 text-sm font-bold">Xizmatlar</legend>
-            <div className="divide-y divide-neutral-200 border-y border-neutral-200">
-              {SERVICE_KEYS.map((key) => (
-                <label key={key} className="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3">
-                  <span className="flex items-center gap-3">
-                    <input type="checkbox" checked={Boolean(selectedServices[key])} onChange={() => toggle(key)} className="size-4 accent-blue-600" />
-                    <span className="font-semibold">{details[key].label}</span>
-                  </span>
-                  <span className="text-sm tabular-nums text-neutral-500">{money(details[key].price)}</span>
-                </label>
+            <legend className="mb-3 font-bold">{uz.productBook.packages}</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {catalog.packages.map((pkg) => (
+                <button
+                  type="button"
+                  className="min-h-12 border p-3"
+                  key={pkg.id}
+                  aria-pressed={pack?.id === pkg.id}
+                  onClick={() => {
+                    setFull(false);
+                    setQty({ ...pkg.services });
+                  }}
+                >
+                  {pkg.name}
+                </button>
               ))}
             </div>
           </fieldset>
-
           <fieldset>
-            <legend className="mb-3 text-sm font-bold">To'lov turi</legend>
-            <div className="grid grid-cols-2 border border-neutral-300 p-1">
-              <button type="button" onClick={() => setDiscountType('half')} className={`h-11 text-sm font-bold ${discountType === 'half' ? 'bg-neutral-950 text-white' : ''}`}>50 / 50</button>
-              <button type="button" onClick={() => setDiscountType('full')} className={`h-11 text-sm font-bold ${discountType === 'full' ? 'bg-blue-600 text-white' : ''}`}>100% oldindan</button>
-            </div>
+            <legend className="mb-3 text-sm font-bold">{uz.productBook.services}</legend>
+            {services.map((s) => (
+              <label key={s.id} className="flex min-h-14 items-center justify-between gap-4 border-t">
+                <span>
+                  {s.name} · {s.price}
+                </span>
+                <input
+                  type="number"
+                  min="0"
+                  max="100"
+                  className="w-16 border p-2"
+                  value={qty[s.id] ?? 0}
+                  onChange={(e) =>
+                    setQty({ ...qty, [s.id]: Math.min(100, Math.max(0, Math.floor(e.target.valueAsNumber || 0))) })
+                  }
+                />
+              </label>
+            ))}
           </fieldset>
-
-          <label className="block">
-            <span className="mb-2 block text-sm font-bold">Promokod</span>
-            <input value={promoCode} onChange={(event) => setPromoCode(event.target.value.toUpperCase())} placeholder="SALOM" className="h-12 w-full border border-neutral-300 px-4 uppercase outline-none focus:border-blue-600" />
-          </label>
+          {!pack && (
+            <label>
+              <input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} />{' '}
+              {uz.productBook.prepay}
+            </label>
+          )}
         </section>
-
-        <section className="border border-blue-600/30 rounded-2xl bg-neutral-50 p-6 sm:p-8 print:border-0 print:bg-white print:p-10" aria-label="Tijorat taklifi">
-          <div className="flex items-start justify-between border-b border-neutral-300 pb-6">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Tijorat taklifi</p>
-              <h2 className="mt-2 text-3xl font-black">JONBRANDING</h2>
-            </div>
-            <p className="text-right text-sm text-neutral-500">{new Date().toLocaleDateString('uz-UZ')}</p>
-          </div>
-          {client && <p className="mt-6 text-sm"><span className="text-neutral-500">Mijoz:</span> <strong>{client}</strong></p>}
-          <div className="mt-8 divide-y divide-neutral-200 border-y border-neutral-300">
-            {selected.map((key) => (
-              <div key={key} className="flex justify-between gap-4 py-4 text-sm">
-                <span className="font-semibold">{details[key].label}</span><span className="tabular-nums">{money(details[key].price)}</span>
-              </div>
-            ))}
-            {selected.length === 0 && <p className="py-5 text-sm text-neutral-500">Kamida bitta xizmat tanlang.</p>}
-          </div>
-          <div className="mt-6 space-y-2 text-sm">
-            <div className="flex justify-between"><span>Bazaviy narx</span><span>{money(result.base)}</span></div>
-            {result.discountApplied.map((item: { name: string; value: number }) => (
-              <div key={item.name} className="flex justify-between text-blue-700"><span>{item.name}</span><span>-{money(item.value)}</span></div>
-            ))}
-          </div>
-          <div className="mt-6 flex items-end justify-between border-t-2 border-neutral-950 pt-5">
-            <span className="font-bold">Yakuniy narx</span>
-            <span className="text-2xl font-black tabular-nums">{money(result.final)}</span>
-          </div>
-          <p className="mt-8 text-xs leading-5 text-neutral-500">Chegirmalar 24 soat amal qiladi. {arbounFee} Arboun to'lovi bilan narx 3 kunga muzlatiladi. Yakuniy scope shartnomada tasdiqlanadi.</p>
+        <section className="border border-neutral-300 p-6">
+          <p className="mb-4">{new Date().toLocaleDateString('uz-UZ')}</p>
+          <div className="whitespace-pre-line leading-8">{proposal}</div>
         </section>
       </div>
     </main>
