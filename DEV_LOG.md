@@ -118,3 +118,5 @@ Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashu
 2026-12-17 — React #418: Playwright traced the root head style to a collision with a first-party Google tag. Moved background to globals.css. Oisha CRM test pending.
 
 2026-12-17 — Production Oisha review accepted punctuation rejected by lead guard. Shared name and phone checks, 500-character summary limit, regression test. No CRM record on rejected test.
+
+2026-12-17 — Oisha website test accepted by Telegram but CRM unconfirmed. Route phone leads via configured Oisha /api/leads with verified ID, no second writer.
