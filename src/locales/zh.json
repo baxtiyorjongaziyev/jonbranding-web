@@ -1,5 +1,7 @@
 {
   "websiteDevelopment": {
+    "founderName": "Baxtiyorjon Gaziyev",
+    "founderRole": "Jon.Branding 创始人",
     "auditCheckTitle": "广告有点击，咨询却很少？",
     "auditCheckIntro": "选择客户流失的环节，获取三条网站自查建议。",
     "auditFreeCheck": "免费自查",
@@ -108,8 +110,8 @@
     "updateBody": "请留下电话。通话时提供网站链接并说明需要调整的内容。",
     "hosting": "报价包含域名和托管吗？",
     "hostingBody": "请在方案中分别确认域名、托管、文案和系统对接的费用。",
-    "close": "找到适合您的网站方案。",
-    "follow": "留下电话，我们将与您讨论项目范围、价格和工期。"
+    "close": "哪种网站适合您？",
+    "follow": "请留下电话号码。我们将致电您，讨论网站类型、费用和时间安排。"
   },
   "header": {
     "portfolio": "作品集",

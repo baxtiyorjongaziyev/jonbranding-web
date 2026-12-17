@@ -1,5 +1,7 @@
 {
   "websiteDevelopment": {
+    "founderName": "Baxtiyorjon Gaziyev",
+    "founderRole": "Jon.Branding asoschisi",
     "auditCheckTitle": "Reklama ishlayapti, arizalar kammi?",
     "auditCheckIntro": "Mijoz qayerda to‘xtab qolayotganini tanlang. Saytingizda tekshirish uchun uchta tavsiya oling.",
     "auditFreeCheck": "Bepul tekshiruv",
@@ -108,8 +110,8 @@
     "updateBody": "Arizada telefon raqamingizni qoldiring. Suhbatda mavjud sayt havolasini va nimani o‘zgartirmoqchi ekaningizni ayting.",
     "hosting": "Domen va hosting narxga kiradimi?",
     "hostingBody": "Domen, hosting, matn va tashqi tizimlarga ulanish xarajatlarini taklifda alohida aniqlashtiring.",
-    "close": "Sizga qaysi sayt mosligini birga aniqlaymiz.",
-    "follow": "Raqamingizni qoldiring. Jamoamiz bog‘lanib, loyiha hajmi, narxi va muddatini muhokama qiladi."
+    "close": "Sizga qanday sayt kerak?",
+    "follow": "Raqamingizni qoldiring. Sizga qo‘ng‘iroq qilib, sayt turi, narxi va muddatini birga aniqlaymiz."
   },
   "header": {
     "portfolio": "Portfolio",

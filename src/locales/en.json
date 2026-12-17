@@ -1,5 +1,7 @@
 {
   "websiteDevelopment": {
+    "founderName": "Baxtiyorjon Gaziyev",
+    "founderRole": "Founder of Jon.Branding",
     "auditCheckTitle": "Getting clicks but few enquiries?",
     "auditCheckIntro": "Choose where you lose customers. Get three practical checks for your website.",
     "auditFreeCheck": "Free self-check",
@@ -108,8 +110,8 @@
     "updateBody": "Leave your number. When we call, share your site and what you want to change.",
     "hosting": "Are the domain and hosting included?",
     "hostingBody": "Confirm the costs of the domain, hosting, copy and integrations separately in your proposal.",
-    "close": "Find the right website for your business.",
-    "follow": "Leave your number so we can discuss scope, price and timing."
+    "close": "Which website fits your business?",
+    "follow": "Leave your number. Our team will call to discuss the type of website, budget and timeline."
   },
   "header": {
     "portfolio": "Portfolio",

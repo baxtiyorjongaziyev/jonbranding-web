@@ -9,6 +9,9 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 it.each(['uz', 'ru', 'en', 'zh'] as const)('requests website development in %s', async (lang) => {
   const { websiteDevelopment: copy } = await getDictionary(lang);
   render(await WebsitePage({ params: Promise.resolve({ lang }) }));
+  const closing = screen.getByRole('region', { name: copy.close });
+  expect(within(closing).getByText(copy.founderName)).toBeTruthy();
+  expect(within(closing).getByRole('form')).toBeTruthy();
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(copy.title);
   fireEvent.click(screen.getByRole('button', { name: copy.phoneView }));
   expect(screen.getByRole('img').getAttribute('src')).toContain('company390.jpg');
