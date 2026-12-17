@@ -3,6 +3,7 @@ import { getDictionary, Locale } from '@/lib/dictionaries';
 import LogoClient from './logo-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
 import { LOGO_PAGE } from '@/lib/service-pages/logo';
+import { LOGO_PAGE_RU } from '@/lib/service-pages/ru/logo';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
 import { fetchServiceWorks } from '@/lib/service-pages/works';
 import { pageTitle } from '@/lib/seo';
@@ -31,16 +32,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Page(props: Props) {
   const { lang } = await props.params;
+  const isRich = lang === 'uz' || lang === 'ru';
+  const content = lang === 'ru' ? LOGO_PAGE_RU : LOGO_PAGE;
   const [dictionary, works] = await Promise.all([
     getDictionary(lang as Locale),
-    lang === 'uz' ? fetchServiceWorks(LOGO_PAGE.serviceKey, lang) : Promise.resolve([]),
+    isRich ? fetchServiceWorks(content.serviceKey, lang) : Promise.resolve([]),
   ]);
 
   const fill = (v: string) => fillServiceTokens(v, lang, 'logo', dictionary.serviceFacts?.currency ?? '');
   const facts = dictionary.logoDesignPage.facts;
   const labels = dictionary.serviceFacts;
-  const isUz = lang === 'uz';
-  const localizedFaqs = !isUz && facts && labels ? buildServiceFaqs(lang as Locale, 'logo', facts, labels) : undefined;
+  const localizedFaqs = !isRich && facts && labels ? buildServiceFaqs(lang as Locale, 'logo', facts, labels) : undefined;
 
   return (
     <>
@@ -49,12 +51,12 @@ export default async function Page(props: Props) {
         path="/xizmatlar/logo-dizayni"
         name={dictionary.header.logo_design}
         description={fill(dictionary.logoDesignPage.metadata.description)}
-        faqs={isUz ? LOGO_PAGE.faqs : localizedFaqs}
+        faqs={isRich ? content.faqs : localizedFaqs}
         faqLang={lang as Locale}
       />
       {/* Uzbek-first: batafsil sahifa avval o'zbekchada. */}
-      {isUz ? (
-        <ServiceLanding content={LOGO_PAGE} works={works} />
+      {isRich ? (
+        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'} />
       ) : (
         <>
           <LogoClient lang={lang as Locale} translations={dictionary.logoDesignPage} />

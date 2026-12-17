@@ -101,7 +101,7 @@ export default async function PatentCalculatorPage({ params }: Props) {
 
       <section id="patent-calculator" className="py-8 sm:py-12 bg-secondary">
         <div className="container mx-auto px-4">
-            <TrademarkCalculator translations={translations.trademarkCalculator} />
+            <TrademarkCalculator translations={translations.trademarkCalculator} lang={safeLang} />
         </div>
       </section>
 

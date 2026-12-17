@@ -3,6 +3,7 @@ import { getDictionary, Locale } from '@/lib/dictionaries';
 import NamingClient from './naming-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
 import { NAMING_PAGE } from '@/lib/service-pages/naming';
+import { NAMING_PAGE_RU } from '@/lib/service-pages/ru/naming';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
 import { fetchServiceWorks } from '@/lib/service-pages/works';
 import { pageTitle } from '@/lib/seo';
@@ -31,25 +32,25 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Page(props: Props) {
   const { lang } = await props.params;
-  // Uzbek-first: batafsil sahifa avval o'zbekchada; tarjimalar tayyor bo'lguncha
-  // boshqa tillar eski sahifani ko'rsatadi.
-  if (lang === 'uz') {
-    const dictionary = await getDictionary('uz');
-    const works = await fetchServiceWorks(NAMING_PAGE.serviceKey, lang);
+  if (lang === 'uz' || lang === 'ru') {
+    const page = lang === 'ru' ? NAMING_PAGE_RU : NAMING_PAGE;
+    const dictionary = await getDictionary(lang);
+    const works = await fetchServiceWorks(page.serviceKey, lang);
     const { facts, serviceFacts: labels } = { facts: dictionary.namingPage.facts, serviceFacts: dictionary.serviceFacts };
     // Nom tanlash va bosqichlar savollari matni `uz.json` dan olinadi (yagona manba).
-    const extraFaqs = facts && labels ? buildServiceFaqs('uz', 'naming', facts, labels).slice(2, 4) : [];
-    const content = { ...NAMING_PAGE, faqs: [NAMING_PAGE.faqs[0], ...extraFaqs, ...NAMING_PAGE.faqs.slice(1)] };
+    const extraFaqs = facts && labels ? buildServiceFaqs(lang, 'naming', facts, labels).slice(2, 4) : [];
+    const content = { ...page, faqs: [page.faqs[0], ...extraFaqs, ...page.faqs.slice(1)] };
     return (
       <>
         <ServiceJsonLd
-          lang="uz"
+          lang={lang}
           path="/xizmatlar/neyming"
-          name="Neyming — brend nomini ishlab chiqish"
-          description={NAMING_PAGE.hero.lead}
+          name={page.hero.title}
+          description={page.hero.lead}
           faqs={content.faqs}
+          faqLang={lang}
         />
-        <ServiceLanding content={content} works={works} />
+        <ServiceLanding content={content} works={works} lang={lang} />
       </>
     );
   }

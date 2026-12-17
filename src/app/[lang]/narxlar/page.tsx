@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   };
 }
 
-const breadcrumbLabels = { home: 'Bosh sahifa', prices: 'Narxlar' };
+const breadcrumbLabels = { uz: { home: 'Bosh sahifa', prices: 'Narxlar' }, ru: { home: 'Главная', prices: 'Цены' } };
 
 const TariflarPage = async (props: { params: Promise<{ lang: Locale }> }) => {
   const { lang } = await props.params;
@@ -87,12 +87,13 @@ const TariflarPage = async (props: { params: Promise<{ lang: Locale }> }) => {
     .slice(0, 3)
     .map((item) => ({ name: item.name, company: item.company, quote: item.quote }));
 
+  const crumbs = breadcrumbLabels[safeLang === 'ru' ? 'ru' : 'uz'];
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: breadcrumbLabels.home, item: getLocalizedAbsoluteUrl(BASE_URL, safeLang) },
-      { '@type': 'ListItem', position: 2, name: breadcrumbLabels.prices, item: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/narxlar') },
+      { '@type': 'ListItem', position: 1, name: crumbs.home, item: getLocalizedAbsoluteUrl(BASE_URL, safeLang) },
+      { '@type': 'ListItem', position: 2, name: crumbs.prices, item: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/narxlar') },
     ],
   };
 
