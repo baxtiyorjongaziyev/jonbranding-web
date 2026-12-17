@@ -2,7 +2,7 @@
 
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
-import { Loader2, Send, X } from 'lucide-react';
+import { Loader2, Send } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -160,11 +160,10 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
     const text = proactiveMsg;
     setProactiveMsg(null);
     triggerTalking();
-    setMessages((prev) =>
-      prev.some((message) => message.role === 'model' && message.text === text)
-        ? prev
-        : [...prev, { id: `proactive-${Date.now()}`, text, role: 'model', timestamp: new Date().toISOString() }],
-    );
+    setMessages((prev) => {
+      if (prev.some((message) => message.id !== 'welcome')) return prev;
+      return [{ id: 'proactive', text, role: 'model', timestamp: new Date().toISOString() }];
+    });
   }, [proactiveMsg, triggerTalking]);
 
   const handleSendMessage = async (button?: string) => {
@@ -312,7 +311,10 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
                   aria-expanded={isOpen}
                   aria-controls="oisha-chat-window"
                 >
-                  <X className="w-5 h-5" />
+                  <span aria-hidden="true" className="relative block size-5">
+                    <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 rotate-45 rounded bg-current" />
+                    <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 -rotate-45 rounded bg-current" />
+                  </span>
                 </button>
               </CardHeader>
 
