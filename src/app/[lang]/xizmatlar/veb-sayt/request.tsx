@@ -4,12 +4,67 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpRight, Check, Plus, Monitor, Smartphone, PanelsTopLeft, Layers, HelpCircle } from 'lucide-react';
+import { openOishaDraft } from '@/lib/oisha-draft';
+import { MousePointerClick, Images, MessagesSquare, ArrowRight } from 'lucide-react';
 import { StudioHero, Concepts } from './showcase';
 import { Consultation, type Labels } from './consultation';
 import type uz from '@/locales/uz.json';
 import { cn } from '@/lib/utils';
 
 type Copy = typeof uz.websiteDevelopment;
+
+function WebsiteCheck({ c }: { c: Copy }) {
+  const [active, setActive] = useState(0);
+  const items = [
+    { icon: MousePointerClick, label: c.auditBounce, title: c.auditFirst, tips: [c.auditA1, c.auditA2, c.auditA3] },
+    { icon: Images, label: c.auditSilent, title: c.auditTrust, tips: [c.auditB1, c.auditB2, c.auditB3] },
+    { icon: MessagesSquare, label: c.auditLost, title: c.auditReply, tips: [c.auditC1, c.auditC2, c.auditC3] },
+  ];
+  const item = items[active];
+  return (
+    <section id="website-check" className="grid scroll-mt-24 items-center gap-6 border-b border-gray-200 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20">
+      <div>
+        <p className="mb-4 text-sm font-semibold text-[#2554FF]">{c.auditFreeCheck}</p>
+        <h2 id="check-title" className="max-w-[19ch] text-4xl font-bold leading-[1.05] tracking-[-0.045em] sm:text-5xl">{c.auditCheckTitle}</h2>
+        <p className="my-5 max-w-lg leading-relaxed text-gray-600">{c.auditCheckIntro}</p>
+        <div role="group" aria-labelledby="check-title">
+          {items.map(({ icon: Icon, label }, i) => (
+            <button key={label} type="button" aria-pressed={active === i} aria-controls="check-tips"
+              onClick={() => {
+                setActive(i);
+                if (window.matchMedia?.('(max-width: 1023px)').matches) {
+                  requestAnimationFrame(() => document.getElementById('check-result')?.scrollIntoView({ block: 'nearest' }));
+                }
+              }}
+              className="flex w-full items-center gap-3 border-t border-gray-200 py-4 text-left font-medium aria-pressed:text-[#2554FF]">
+              <Icon aria-hidden className="size-5 shrink-0" />{label}
+              {i === active && <ArrowRight aria-hidden className="ml-auto size-5 shrink-0 rotate-90 lg:rotate-0" />}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div id="check-result" className="scroll-mb-48 rounded-3xl lg:scroll-mb-24 bg-[#0A0B0E] p-6 text-white sm:p-10">
+        <div id="check-tips" aria-live="polite" aria-atomic="true">
+          <div aria-hidden className="mb-7 flex items-center">
+            {items.map(({ icon: Icon, title }, i) => (
+              <div key={title} className="flex items-center last:flex-none [&:not(:last-child)]:flex-1 [&:not(:last-child)]:after:h-px [&:not(:last-child)]:after:flex-1 [&:not(:last-child)]:after:bg-white/30">
+                <span className={cn('grid size-12 place-items-center rounded-full sm:size-16', active === i ? 'bg-[#2554FF] ring-8 ring-[#2554FF]/20' : 'border border-white/30 text-white/60')}><Icon /></span>
+              </div>
+            ))}
+          </div>
+          <h3 className="text-3xl font-semibold tracking-tight"><span className="text-white">{item.title}</span></h3>
+          <ul className="my-6 space-y-4">
+            {item.tips.map(tip => <li key={tip} className="flex gap-3 leading-relaxed"><Check aria-hidden className="mt-1 size-5 shrink-0 text-blue-300" />{tip}</li>)}
+          </ul>
+        </div>
+        <button type="button" onClick={() => openOishaDraft([c.auditIssue, item.label + '.', c.auditStart].join(' '))}
+          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black">
+          {c.auditDiscuss}<ArrowUpRight aria-hidden className="size-4 shrink-0" />
+        </button>
+      </div>
+    </section>
+  );
+}
 
 export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: { copy: Copy; exampleHref: string; lang: string; labels: Labels }) {
   const [filter, setFilter] = useState(0);
@@ -40,6 +95,7 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
     <div className="bg-zinc-100 pt-16 text-[#0A0B0E] md:pt-20">
       <StudioHero c={c} onContact={() => request('hero', c.ask)} />
       <div className="mx-auto max-w-[1500px] px-4 pb-14 sm:px-8 lg:px-14">
+        <WebsiteCheck c={c} />
         <section id="website-examples" className="scroll-mt-24 py-14 lg:py-24">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
             <div>
