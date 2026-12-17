@@ -43,7 +43,7 @@ const RECOMMENDED_TIER = 'targeting-premium';
 function openContactModal(service: string) {
   window.dispatchEvent(
     new CustomEvent('openContactModal', {
-      detail: { via: 'oisha', service, source: 'targeting_page', section: 'targeting_page' },
+      detail: { intent: 'project', service, source: 'targeting_page', section: 'targeting_page' },
     })
   );
 }
@@ -79,7 +79,7 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="button"
-                  data-oisha-callback=""
+
                   onClick={() => openContactModal(t.hero.eyebrow)}
                   className={primaryButtonClass}
                 >
@@ -190,7 +190,7 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
                   </ul>
                   <button
                     type="button"
-                    data-oisha-callback=""
+
                     onClick={() =>
                       openContactModal(`${t.hero.eyebrow} — ${tierNames.get(tier.id) ?? tier.id}`)
                     }
@@ -329,7 +329,7 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
             </div>
             <button
               type="button"
-              data-oisha-callback=""
+
               onClick={() => openContactModal(t.hero.eyebrow)}
               className={primaryButtonClass}
             >

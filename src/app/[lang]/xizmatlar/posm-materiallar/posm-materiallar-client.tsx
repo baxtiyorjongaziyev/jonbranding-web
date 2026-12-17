@@ -83,20 +83,20 @@ type PosmPageTranslations = {
 const includedIcons = [Sparkles, Tag, Printer, Layers, Megaphone, Paintbrush, FileCheck2, Wrench];
 const benefitIcons = [Eye, BadgeCheck, TrendingUp, ShoppingBag, ClipboardCheck, Star, Sparkles, CheckCircle2];
 
-function openContactModal() {
-  window.dispatchEvent(new CustomEvent('openContactModal', { detail: { via: 'oisha' } }));
+function openContactModal(service: string) {
+  window.dispatchEvent(new CustomEvent('openContactModal', { detail: { service, source: 'posm-materiallar_page', intent: 'project' } }));
 }
 
 const PosmMateriallarClient: FC<{ translations: PosmPageTranslations }> = ({ translations: t }) => {
   return (
     <div className="min-h-screen bg-slate-50 pt-20 text-slate-900">
       <HeroSection t={t} />
-      <PricingSection pricing={t.pricing} primaryCta={t.hero.primaryCta} />
+      <PricingSection service={t.hero.title} pricing={t.pricing} primaryCta={t.hero.primaryCta} />
       <ProblemSolutionSection problem={t.problem} solution={t.solution} />
       <IncludedSection included={t.included} />
       <BenefitsAudienceSection benefits={t.benefits} audience={t.audience} />
       <ProcessSection process={t.process} />
-      <FinalCta cta={t.cta} />
+      <FinalCta service={t.hero.title} cta={t.cta} />
       <FaqSection faq={t.faq} />
     </div>
   );
@@ -123,7 +123,7 @@ function HeroSection({ t }: { t: PosmPageTranslations }) {
           <Button
             type="button"
             size="lg"
-            data-oisha-callback="" onClick={openContactModal}
+             onClick={() => openContactModal(t.hero.title)}
             className="group h-14 rounded-full bg-[#0A0B0E] px-7 text-base font-black text-white shadow-[0_18px_46px_-22px_rgba(15,23,42,0.85)] hover:bg-[#1D4ED8] sm:h-16"
           >
             {t.hero.primaryCta}
@@ -143,7 +143,7 @@ function HeroSection({ t }: { t: PosmPageTranslations }) {
   );
 }
 
-function PricingSection({ pricing, primaryCta }: { pricing: PosmPageTranslations['pricing']; primaryCta: string }) {
+function PricingSection({ service, pricing, primaryCta }: { service: string; pricing: PosmPageTranslations['pricing']; primaryCta: string }) {
   return (
     <section id="posm-tariffs" className="scroll-mt-24 py-16 sm:py-20">
       <div className="container mx-auto max-w-7xl px-4">
@@ -180,7 +180,7 @@ function PricingSection({ pricing, primaryCta }: { pricing: PosmPageTranslations
               </ul>
               <Button
                 type="button"
-                data-oisha-callback="" onClick={openContactModal}
+                 onClick={() => openContactModal(`${service} — ${tier.name}`)}
                 className={index === 1 ? 'mt-8 h-12 rounded-full bg-white text-[#0A0B0E] hover:bg-[#1D4ED8] hover:text-white' : 'mt-8 h-12 rounded-full bg-[#0A0B0E] text-white hover:bg-[#1D4ED8]'}
               >
                 {primaryCta}
@@ -300,7 +300,7 @@ function ProcessSection({ process }: { process: PosmPageTranslations['process'] 
   );
 }
 
-function FinalCta({ cta }: { cta: PosmPageTranslations['cta'] }) {
+function FinalCta({ service, cta }: { service: string; cta: PosmPageTranslations['cta'] }) {
   return (
     <section className="py-16">
       <div className="container mx-auto px-4">
@@ -314,7 +314,7 @@ function FinalCta({ cta }: { cta: PosmPageTranslations['cta'] }) {
               <h2 className="max-w-4xl text-balance text-3xl font-black tracking-normal text-white sm:text-5xl">{cta.title}</h2>
               <p className="mt-5 max-w-2xl text-pretty text-base leading-8 text-blue-100 sm:text-lg">{cta.description}</p>
             </div>
-            <Button type="button" size="lg" data-oisha-callback="" onClick={openContactModal} className="group h-14 rounded-full bg-white px-8 text-base font-black text-[#0A0B0E] hover:bg-[#1D4ED8] hover:text-white sm:h-16">
+            <Button type="button" size="lg"  onClick={() => openContactModal(service)} className="group h-14 rounded-full bg-white px-8 text-base font-black text-[#0A0B0E] hover:bg-[#1D4ED8] hover:text-white sm:h-16">
               {cta.button}
               <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </Button>

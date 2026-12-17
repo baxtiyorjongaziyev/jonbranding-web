@@ -1,5 +1,8 @@
 'use client';
 
+import uzGoals from '@/locales/service-goals-uz.json';
+import ruGoals from '@/locales/service-goals-ru.json';
+
 import { getLeadAttribution } from '@/lib/lead-attribution';
 import React, { FC, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
@@ -20,6 +23,9 @@ export const ServiceLeadForm: FC<{
   const { source, serviceKey, serviceName, price, priceValue } = content;
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [goal, setGoal] = useState('');
+  const goals = lang === 'ru' ? ruGoals : uzGoals;
+  const options: Record<string, string[]> = goals.options;
   const [company, setCompany] = useState('');
   const [comment, setComment] = useState('');
   const [honeypot, setHoneypot] = useState('');
@@ -45,15 +51,16 @@ export const ServiceLeadForm: FC<{
     setSending(true);
     const eventId = generateEventId('lead');
     const gaClientId = getGaClientId();
-    const summary = [`Xizmat: ${serviceName} (${price} so‘m)`, company && `Kompaniya: ${company}`, comment && `Izoh: ${comment}`]
+    const summary = [`Xizmat: ${serviceName} (${price} so‘m)`, goal, company && `Kompaniya: ${company}`, comment && `Izoh: ${comment}`]
       .filter(Boolean)
       .join(' | ');
 
     trackEvent({ action: 'service_form_submit', category: 'Service Form', label: serviceKey, event_id: eventId, source, value: priceValue });
 
-    let result: { eventId?: string } = {};
+    let result: { ok?: boolean; eventId?: string } = {};
     try {
       const res = await fetch('/api/submit-form', {
+        signal: AbortSignal.timeout(15000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -74,7 +81,7 @@ export const ServiceLeadForm: FC<{
         }),
       });
       result = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error('submit failed');
+      if (!res.ok || result.ok !== true) throw new Error('submit failed');
     } catch {
       setErrors({ submit: (lang === 'ru' ? 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.' : 'Xatolik yuz berdi. Qayta urinib ko‘ring yoki to‘g‘ridan-to‘g‘ri qo‘ng‘iroq qiling.') });
       setSending(false);
@@ -138,8 +145,22 @@ export const ServiceLeadForm: FC<{
           {errors.phone ? <p className="mt-1 text-xs text-red-600">{errors.phone}</p> : null}
         </div>
         <input className={inputCls} placeholder={lang === 'ru' ? 'Компания или бренд (необязательно)' : 'Kompaniya yoki brend (ixtiyoriy)'} value={company} onChange={(e) => setCompany(e.target.value)} />
+        {options[serviceKey] && (
+          <fieldset>
+            <legend className="mb-2 text-sm font-medium">{goals.label}</legend>
+            <div className="flex flex-wrap gap-2">
+              {options[serviceKey].map((option) => (
+                <button type="button" key={option} aria-pressed={goal === option}
+                  className="min-h-11 rounded-xl border border-gray-200 px-3 py-2 text-left text-sm aria-pressed:border-[#2554FF] aria-pressed:bg-blue-50 aria-pressed:text-[#1D4ED8]"
+                  onClick={() => { onStart(); setGoal(goal === option ? '' : option); }}>
+                  {option}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        )}
         <textarea className={`${inputCls} min-h-[96px] resize-y`} placeholder={lang === 'ru' ? 'Кратко опишите вашу задачу (необязательно)' : 'Qisqacha: nima qilmoqchisiz? (ixtiyoriy)'} value={comment} onChange={(e) => setComment(e.target.value)} />
-        {errors.submit ? <p className="text-xs text-red-600">{errors.submit}</p> : null}
+        {errors.submit ? <p role="alert" className="text-xs text-red-600">{errors.submit}</p> : null}
         <button
           type="submit"
           disabled={sending}
