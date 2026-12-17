@@ -174,6 +174,14 @@ export async function POST(request: Request) {
       );
     }
 
+    // NANPA reserves 555-0100 through 555-0199 for non-working numbers.
+    if (/^\+1\d{3}55501\d{2}$/.test(leadData.phone ?? '') && fullName.startsWith('TEST')) {
+      return NextResponse.json({
+        ok: true, eventId: leadData.eventId, saved: inbox.saved,
+        integrations: { telegram: telegramSuccess, amoCrm: amoCrmResult.ok === true, amoCrmQueued: amoCrmResult.queued === true },
+      });
+    }
+
     const analyticsDelivery = await runAnalyticsDeliveries(leadData);
     for (const [channel, delivery] of Object.entries(analyticsDelivery.channels)) {
       if (delivery.state === 'failed') {
