@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpRight, Check, Plus, Monitor, Smartphone, PanelsTopLeft, Layers, HelpCircle } from 'lucide-react';
+import { StudioHero, Concepts } from './showcase';
 import { Consultation, type Labels } from './consultation';
 import type uz from '@/locales/uz.json';
 import { cn } from '@/lib/utils';
@@ -11,6 +12,7 @@ import { cn } from '@/lib/utils';
 type Copy = typeof uz.websiteDevelopment;
 
 export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: { copy: Copy; exampleHref: string; lang: string; labels: Labels }) {
+  const [filter, setFilter] = useState(0);
   const [choice, setChoice] = useState<number | null>(null);
   const [preview, setPreview] = useState<'landing' | 'company'>('company');
   const [mobile, setMobile] = useState(false);
@@ -21,13 +23,13 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
     [c.unsure, c.unsure, c.unsureWhy],
   ];
   const selected = choice === null ? null : choices[choice];
+  const service = selected ? [c.title, selected[1]].join(' — ') : c.title;
   const request = (section: string, label: string, variant?: string) => {
-    const service = variant ? [c.title, variant].join(' — ') : selected ? [c.title, selected[1]].join(' — ') : c.title;
+    const requested = variant ? [c.title, variant].join(' — ') : service;
     window.dispatchEvent(new CustomEvent('openContactModal', {
-      detail: { service, source: 'website_development', intent: 'project', section, ctaText: label },
+      detail: { service: requested, source: 'website_development', intent: 'project', section, ctaText: label },
     }));
   };
-  const service = selected ? [c.title, selected[1]].join(' — ') : c.title;
   const form = { labels, lang, service, received: c.received, invalid: c.invalid };
   const steps = [[c.meeting, c.meetingText], [c.plan, c.planText], [c.design, c.designText], [c.launch, c.launchText]];
   const portrait = (
@@ -35,26 +37,24 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
       className="h-auto w-full grayscale" style={{ clipPath: 'polygon(34.22% 20.47%, 34.14% 17.48%, 34.85% 14.48%, 36.10% 12.62%, 38.41% 10.98%, 41.27% 9.42%, 44.74% 8.56%, 48.22% 8.35%, 52.32% 8.84%, 55.35% 9.91%, 57.04% 11.63%, 57.66% 14.12%, 57.40% 16.76%, 56.86% 18.62%, 57.13% 20.47%, 56.77% 22.40%, 55.88% 25.25%, 54.81% 28.17%, 52.85% 31.31%, 51.34% 33.24%, 50.53% 33.88%, 51.69% 35.24%, 56.15% 37.87%, 60.07% 40.73%, 63.28% 43.37%, 67.56% 45.65%, 69.34% 47.22%, 71.30% 50.64%, 74.96% 54.64%, 78.43% 57.13%, 78.79% 59.13%, 81.46% 60.98%, 82.98% 63.48%, 82.98% 66.26%, 81.82% 68.83%, 79.86% 70.33%, 78.52% 70.97%, 75.94% 74.04%, 73.71% 75.18%, 72.19% 77.46%, 70.05% 78.67%, 68.36% 80.60%, 69.16% 84.95%, 69.70% 89.44%, 69.88% 93.37%, 69.07% 96.79%, 67.11% 100.00%, 24.87% 100.00%, 26.20% 92.23%, 27.36% 85.02%, 28.52% 78.60%, 28.43% 72.90%, 27.36% 68.83%, 24.60% 60.84%, 22.37% 55.28%, 21.48% 51.43%, 21.48% 45.44%, 22.37% 42.15%, 24.24% 39.87%, 26.83% 38.73%, 30.57% 36.95%, 34.31% 35.31%, 36.81% 33.52%, 38.32% 31.03%, 37.88% 28.32%, 35.65% 27.67%, 34.05% 25.61%, 32.89% 23.75%, 32.44% 21.61%, 33.07% 20.47%)' }} />
   );
   return (
-    <div className="bg-zinc-100 px-3 pb-14 pt-24 text-[#0A0B0E] sm:px-6 lg:px-10">
-      <div className="mx-auto max-w-[1440px]">
-        <section className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-b from-white to-zinc-200 lg:grid lg:min-h-[630px] lg:grid-cols-[1fr_34%] lg:items-end lg:gap-6 lg:p-12 xl:p-16">
-          <div className="relative self-start px-5 pb-0 pt-8 sm:px-10 lg:static lg:p-0">
-            <div className="relative z-10 lg:max-w-[58%]">
-              <h1 className="mb-5 text-sm font-semibold text-[#1D4ED8]">{c.title}</h1>
-              <p className="max-w-[16ch] text-balance text-[clamp(2rem,7.8vw,3.6rem)] font-medium leading-[1.02] tracking-[-0.05em] lg:text-[clamp(2.75rem,4.5vw,4.5rem)]">{c.pitch}</p>
-              <p className="mt-5 max-w-[41ch] sm:max-lg:max-w-[58%] text-base leading-snug text-gray-600 sm:text-lg">{c.reason}</p>
-              <div className="mt-7 mb-4 min-h-[132px] max-w-[54%] border-l-2 border-[#2554FF] pl-3 sm:max-w-[16rem] lg:mb-0 lg:min-h-0">
-                <p className="font-semibold leading-tight sm:text-xl">{labels.consultation}</p>
-                <a href="#website-examples" className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm text-[#1D4ED8]">{c.browse}<ArrowUpRight size={16} aria-hidden className="shrink-0" /></a>
-              </div>
+    <div className="bg-zinc-100 pt-16 text-[#0A0B0E] md:pt-20">
+      <StudioHero c={c} onContact={() => request('hero', c.ask)} />
+      <div className="mx-auto max-w-[1500px] px-4 pb-14 sm:px-8 lg:px-14">
+        <section id="website-examples" className="scroll-mt-24 py-14 lg:py-24">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <h2 className="text-4xl font-bold tracking-[-0.045em] sm:text-6xl">{c.showcase}</h2>
+              <p className="mt-4 max-w-lg leading-relaxed text-gray-600">{c.compareWork}</p>
             </div>
-            <div className="pointer-events-none absolute -bottom-[88px] -right-[8%] w-[65%] max-w-[220px] sm:-bottom-24 sm:-right-4 sm:max-w-[330px] lg:-bottom-[15%] lg:left-[49%] lg:w-[54%] lg:max-w-[550px] lg:-translate-x-[38%]">{portrait}</div>
+            <div className="flex flex-wrap gap-2">
+              {[c.all, c.live, c.concepts].map((label, i) => (
+                <button type="button" key={label} aria-pressed={filter === i}
+                  className="min-h-11 rounded-full border border-gray-300 px-4 py-2 text-sm font-medium aria-pressed:border-black aria-pressed:bg-black aria-pressed:text-white"
+                  onClick={() => setFilter(i)}>{label}</button>
+              ))}
+            </div>
           </div>
-          <div className="relative z-10 lg:-ml-8"><Consultation {...form} position="hero" /></div>
-        </section>
-
-        <section id="website-examples" className="scroll-mt-24 pt-4">
-          <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+          {filter !== 2 && <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
         <figure className="flex min-w-0 flex-col justify-center rounded-[28px] bg-white p-3">
           <div className="relative flex aspect-[5/3] items-center justify-center overflow-hidden rounded-3xl bg-[#2554FF]">
             <div className={cn('overflow-hidden bg-white shadow-2xl ring-1 ring-black/10 transition-transform motion-reduce:transition-none',
@@ -69,7 +69,7 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
             </div>
           </div>
           <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2">
-            <Link href={exampleHref} className="inline-flex min-h-11 items-center gap-2 pl-2 text-sm font-medium text-[#1D4ED8]">{c.example}<ArrowUpRight size={16} aria-hidden /></Link>
+            <Link href={preview === 'company' ? exampleHref.split('/xizmatlar/')[0] || '/' : exampleHref} className="inline-flex min-h-11 items-center gap-2 pl-2 text-sm font-medium text-[#1D4ED8]">{c.visit}<ArrowUpRight size={16} aria-hidden /></Link>
             <div className="flex">
               <button type="button" aria-label={c.desktopView} aria-pressed={!mobile} onClick={() => setMobile(false)}
                 className="grid size-11 place-items-center rounded-full text-gray-500 aria-pressed:bg-[#0A0B0E] aria-pressed:text-white"><Monitor size={19} /></button>
@@ -80,7 +80,7 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
         </figure>
             <div className="flex flex-col justify-between rounded-[28px] bg-white p-6 sm:p-10">
               <div>
-                <h2 className="text-4xl font-medium leading-none tracking-tight sm:text-5xl">{c.gallery}</h2>
+                <h2 className="text-4xl font-medium leading-none tracking-tight sm:text-5xl">{title}</h2>
                 <p className="mt-4 text-gray-600">{c.compare}</p>
               </div>
               <div className="mt-8">
@@ -97,10 +97,13 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
                 <button type="button" onClick={() => request('example', c.cta, title)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0A0B0E] px-5 py-3 font-medium text-white">{c.cta}<ArrowUpRight size={18} aria-hidden /></button>
               </div>
             </div>
-          </div>
-          <div className="mt-4 rounded-[28px] bg-white p-6 sm:p-10">
-          <h2 id="website-goal" className="text-2xl font-semibold">{c.question}</h2>
-          <div role="group" aria-labelledby="website-goal" className="my-6 grid gap-3 md:grid-cols-3">
+          </div>}
+          {filter !== 1 && <Concepts c={c} request={name => request('concept', c.cta, c.concept + ' · ' + name)} />}
+        </section>
+        <section className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div className="rounded-[28px] bg-white p-6 sm:p-10">
+          <h2 id="website-goal" className="text-3xl font-bold tracking-tight sm:text-4xl">{c.question}</h2>
+          <div role="group" aria-labelledby="website-goal" className="my-6 grid gap-3">
             {choices.map(([goal], index) => (
               <button key={goal} type="button" aria-pressed={index === choice} onClick={() => {
                   setChoice(index);
@@ -126,13 +129,17 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
             ) : <p className="leading-relaxed text-gray-600">{c.description} {c.note}</p>}
           </div>
         </div>
-      </section>
+          <div>
+            <p className="mb-4 text-xl font-semibold">{labels.consultation}</p>
+            <Consultation {...form} position="hero" />
+          </div>
+        </section>
         <section className="py-14 lg:py-20">
-          <h2 className="mb-7 text-4xl font-medium tracking-tight sm:text-5xl">{c.process}</h2>
+          <h2 className="mb-9 text-4xl font-bold tracking-[-0.045em] sm:text-6xl">{c.process}</h2>
           <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(([heading, body], i) => (
-              <li key={heading} className={cn('rounded-[28px] p-6', i === 3 ? 'bg-[#0A0B0E] text-white' : 'bg-white')}>
-                <span aria-hidden className={cn('text-6xl tracking-tighter', i === 3 ? 'text-blue-400' : 'text-zinc-200')}>0{i + 1}</span>
+              <li key={heading} className={cn('border-t-2 py-6 pr-4', i === 3 ? 'border-[#2554FF]' : 'border-black')}>
+                <span aria-hidden className={cn('text-6xl tracking-tighter', i === 3 ? 'text-[#2554FF]' : 'text-zinc-400')}>0{i + 1}</span>
                 <h3 className="mb-2 mt-10 text-2xl font-medium">{heading}</h3>
                 <p className="leading-snug opacity-80">{body}</p>
               </li>
@@ -140,7 +147,7 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
           </ol>
         </section>
         <section className="mb-14 grid gap-6 lg:grid-cols-[2fr_3fr]">
-          <h2 className="max-w-[14ch] text-4xl font-medium leading-none tracking-tight sm:text-5xl">{labels.faq}</h2>
+          <h2 className="max-w-[14ch] text-4xl font-bold leading-none tracking-tight sm:text-5xl">{labels.faq}</h2>
           <div className="space-y-2">
             {[[c.cost,c.note],[c.start,c.startBody],[c.update,c.updateBody],[c.hosting,c.hostingBody]].map(([q,a], i) => (
               <details key={q} open={i === 0} className="group rounded-2xl bg-white px-6">
