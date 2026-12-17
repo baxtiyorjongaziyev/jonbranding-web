@@ -1,4 +1,16 @@
 {
+  "websiteDevelopment": {
+    "title": "Veb-sayt ishlab chiqish",
+    "description": "Lending va korporativ saytlar yaratamiz.",
+    "quote": "Loyiha bo‘yicha",
+    "intro": "Mijoz saytingizga kirganda nima taklif qilayotganingizni tushunishi, ishlaringizni ko‘rishi va siz bilan oson bog‘lanishi kerak.",
+    "landing": "Lending",
+    "landingText": "Bitta mahsulot yoki xizmatni tanishtirish va ariza yig‘ish uchun bir sahifali sayt.",
+    "corporate": "Korporativ sayt",
+    "corporateText": "Kompaniya, xizmatlar, loyihalar va aloqa uchun alohida sahifalar.",
+    "note": "Narx va muddatni sahifalar soni hamda kerakli funksiyalarni aniqlagach aytamiz.",
+    "cta": "Saytni muhokama qilish"
+  },
   "header": {
     "portfolio": "Portfolio",
     "founder": "Asoschi",
@@ -21,7 +33,9 @@
     "corporate_style_simple": "Logo, ranglar va shriftlarning vizitkada, saytda, sotsialda bir xil ko'rinishi.",
     "packaging_design": "Qadoq dizayni",
     "packaging_design_desc": "Mahsulotni javonda ajratib turadigan jozibali dizayn.",
+    "webDevelopment": "Veb-sayt ishlab chiqish",
     "targeting": "Targeting reklama",
+    "webDevelopment_desc": "Lending va korporativ saytlar yaratamiz.",
     "targeting_desc": "Instagram, Telegram, Google va TikTok reklamasini sozlash va boshqarish.",
     "patent": "Patent",
     "patent_desc": "Brend nomingizni tovar belgisi sifatida ro‘yxatdan o‘tkazamiz.",
@@ -115,6 +129,7 @@
     "logo_design": "Logotip dizayni",
     "corporate_style": "Firma uslubi",
     "packaging_design": "Qadoq dizayni",
+    "webDevelopment": "Veb-sayt ishlab chiqish",
     "targeting": "Targeting reklama",
     "additional": "Qo'shimcha",
     "service_prices": "Xizmatlar va narxlar",
@@ -255,6 +270,7 @@
       "brandbook": "Brendbuk",
       "corporate_style": "Firma uslubi",
       "packaging_design": "Qadoq dizayni",
+      "webDevelopment": "Veb-sayt ishlab chiqish",
       "targeting": "Targeting reklama",
       "car_wrap_design": "Creative Car Wrap Design",
       "logo_design": "Logotip dizayni",

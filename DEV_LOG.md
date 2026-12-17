@@ -92,3 +92,5 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
 
 ## 2026-12-05 - Claude: dompurify zaifligi yopildi (PR #433)
 - `dompurify` 3.4.17 -> 3.5.1 (GHSA-hrxw-jjj6-2g2j, high). `main` dagi Security Audit ham shu sabab qizil edi. `check-audit.mjs`: 0 ta zaiflik.
+
+2026-12-17 — Veb-sayt ishlab chiqish: /xizmatlar/veb-sayt, UZ/RU/EN/ZH, menyu, sitemap, SEO, loyiha arizasi. Lokal verify va verify:fast o‘tdi.

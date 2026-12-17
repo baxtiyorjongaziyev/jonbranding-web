@@ -47,7 +47,7 @@ const copyByLang: Record<string, { eyebrow: string; title: string; titleEm: stri
   },
 };
 
-export function XizmatlarHero({ lang }: { lang: string; dictionary?: any }) {
+export function XizmatlarHero({ lang, dictionary }: { lang: string; dictionary: { title: string; description: string; quote: string } }) {
   const content = getSalesContent(lang);
   const copy = copyByLang[lang] || copyByLang.uz;
   const services = content.serviceGroups.flatMap((g) => g.items);
@@ -65,10 +65,14 @@ export function XizmatlarHero({ lang }: { lang: string; dictionary?: any }) {
     brandbook: '/xizmatlar/brandbook',
     packaging: '/xizmatlar/qadoq-dizayni',
     'trademark-search': '/xizmatlar/patent',
+    website: '/xizmatlar/veb-sayt',
     'targeting-standard': '/xizmatlar/targeting',
   };
   /** Kartochkalar tartibi: har xizmat sahifasi bitta kartochka (targeting uchun eng arzon tarif narxi). */
-  const cards = Object.keys(serviceSubpageMap).flatMap((id) => services.filter((service) => service.id === id));
+  const cards = [
+    ...Object.keys(serviceSubpageMap).flatMap((id) => services.filter((service) => service.id === id)),
+    { id: 'website', name: dictionary.title, lead: dictionary.description, duration: '', price: dictionary.quote },
+  ];
 
   return (
     <section className="atelier-theme jon-home bg-white pt-24 pb-16 md:pt-32 md:pb-24 border-b border-[var(--at-line)] relative overflow-hidden">
@@ -140,7 +144,7 @@ export function XizmatlarHero({ lang }: { lang: string; dictionary?: any }) {
                     {content.ui.services.price}:
                   </span>
                   <span className="text-base font-bold text-[#0A0B0E]">
-                    {service.price} {content.ui.currency}
+                    {service.price} {service.id !== 'website' && content.ui.currency}
                   </span>
                 </div>
               </Link>

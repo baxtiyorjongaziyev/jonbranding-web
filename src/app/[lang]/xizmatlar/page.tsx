@@ -81,7 +81,7 @@ const ServicesPage = async (props: { params: Promise<{ lang: Locale }> }) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbSchema) }}
       />
-      <XizmatlarHero lang={safeLang} dictionary={dictionary.atelier} />
+      <XizmatlarHero lang={safeLang} dictionary={dictionary.websiteDevelopment} />
       <AtMarquee lang={safeLang} />
       <AtManifesto lang={safeLang} />
       <XizmatlarServices lang={safeLang} />

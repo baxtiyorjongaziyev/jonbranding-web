@@ -1,4 +1,16 @@
 {
+  "websiteDevelopment": {
+    "title": "Website development",
+    "description": "We build landing pages and company websites.",
+    "quote": "On request",
+    "intro": "Visitors should be able to understand your offer, explore your work and get in touch easily.",
+    "landing": "Landing page",
+    "landingText": "One page to present a product or service and collect enquiries.",
+    "corporate": "Company website",
+    "corporateText": "Dedicated pages for your company, services, projects and contact details.",
+    "note": "We quote a price and timeline once we know how many pages and which features you need.",
+    "cta": "Discuss your website"
+  },
   "header": {
     "portfolio": "Portfolio",
     "founder": "Founder",
@@ -21,7 +33,9 @@
     "corporate_style_simple": "Consistent look of logo, colors, and fonts across all touchpoints.",
     "packaging_design": "Packaging Design",
     "packaging_design_desc": "Attractive design making you stand out.",
+    "webDevelopment": "Website development",
     "targeting": "Targeted advertising",
+    "webDevelopment_desc": "We build landing pages and company websites.",
     "targeting_desc": "Ad setup and management on Instagram, Telegram, Google and TikTok.",
     "patent": "Trademark",
     "patent_desc": "We register your brand name as a trademark.",
@@ -115,6 +129,7 @@
     "logo_design": "Logo Design",
     "corporate_style": "Corporate Style",
     "packaging_design": "Packaging Design",
+    "webDevelopment": "Website development",
     "targeting": "Targeted advertising",
     "additional": "Additional",
     "service_prices": "Services & Prices",
@@ -255,6 +270,7 @@
       "brandbook": "Brandbook",
       "corporate_style": "Corporate identity",
       "packaging_design": "Packaging design",
+      "webDevelopment": "Website development",
       "targeting": "Targeted advertising",
       "logo_design": "Logo design",
       "patent_calculator": "Patent calculator",
