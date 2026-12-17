@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { Locale } from '@/lib/dictionaries';
 import { matchOffers, offersFor, type Offer } from '@/lib/oisha-offers';
-import { isValidPhone, normalizePhone } from '@/lib/lead-contact';
+import { intakePhone, validIntakeName } from '@/lib/intake-validation';
 import { getLeadAttribution } from '@/lib/lead-attribution';
 import type uz from '@/locales/uz.json';
 
@@ -51,7 +51,7 @@ export function useOishaOrder(lang: Locale, c: Copy, say: (text: string) => void
           ...getLeadAttribution(), fullName: name, phone, role: offer.name, lang, eventId,
           source: 'oisha_web_order', ctaSource: 'oisha_confirm', pageLocation: window.location.href,
           serviceKeys: offer.serviceKey ? [offer.serviceKey] : undefined,
-          packageSummary: [offer.summary, c.method + ' — ' + payment, c.task + ' — ' + brief].join(' | ').slice(0, 900),
+          packageSummary: [c.method + ' — ' + payment, c.task + ' — ' + brief, offer.summary].join(' | ').slice(0, 500),
           turnstileToken: token, companyWebsite: honeypot,
         }),
       });
@@ -79,12 +79,12 @@ export function useOishaOrder(lang: Locale, c: Copy, say: (text: string) => void
       else if (text === c.change) move('payment', c.payment, { ...draft, payment: undefined, eventId: undefined });
       else say(c.review);
     } else if (step === 'phone') {
-      const phone = normalizePhone(text);
-      if (!/^[+()0-9 .-]+$/.test(text) || !isValidPhone(phone)) say(c.invalid);
+      const phone = intakePhone(text);
+      if (!phone) say(c.invalid);
       else move('review', [draft.offer?.summary, draft.brief, c.method + ' — ' + draft.payment,
         draft.name, phone, c.review].join('\n'), { ...draft, phone, eventId: 'oisha_' + crypto.randomUUID() });
     } else if (step === 'name') {
-      if (text.length < 2 || text.length > 100 || !/\p{L}/u.test(text)) say(c.name);
+      if (!validIntakeName(text)) say(c.name);
       else move('phone', c.phone, { ...draft, name: text });
     } else if (step === 'payment') {
       if (text.length > 80 || /\d{6}/.test(text.replace(/\s/g, ''))) say(c.payment);
