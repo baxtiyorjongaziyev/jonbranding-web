@@ -73,3 +73,7 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Sabab:** til `usePathname().split('/')[1]` dan olingan; o'zbekcha URL'da prefiks yo'q, shuning uchun til `xizmatlar` bo'lib, API'dagi `z.enum` so'rovni 400 bilan rad etgan. Patent kalkulyatorida "Tavsiya hozir ishlamadi" shu sababdan edi (model ishlab turgan).
 - ✅ **Yechim:** birinchi bo'lak `uz/ru/en/zh` dan biri bo'lmasa — `uz`; API til maydonini qat'iy rad etmaydi.
 - ➡️ **Qoida:** pathname'dan til olinganda doim ro'yxat bilan tekshiring; xatoni ham o'zbekcha, ham /ru sahifada sinab ko'ring.
+
+### React #418 — 2026-12-17
+- **Belgi:** /, /narxlar, /xizmatlar va /xizmatlar/veb-sayt yuklanganda davriy HTML hydration xatosi.
+- **Dalil:** Playwright React r4 trace: style → head → html, DOM tuguni google_tags_first_party skripti. Fon qoidasini globals.css ga ko‘chiring, head ichida pozitsiyaga bog‘liq style qoldirmang.

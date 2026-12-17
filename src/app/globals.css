@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keep the document background outside head so injected tags cannot shift hydration. */
+html, body {
+  background: #F4F5F7;
+}
+
 /* Jon Branding Design System: 60% White (Canvas), 30% Black (Structure/Typography), 10% Electric Blue (Action/Accent) */
 .jon-home,
 .jon-home .atelier-theme {
