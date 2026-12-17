@@ -38,7 +38,7 @@ export default function WebsiteLanding({ copy: c, exampleHref }: { copy: Copy; e
           <button type="button" onClick={() => request('hero', c.cta)} className={action}>{c.cta}<ArrowUpRight aria-hidden /></button>
         </div>
         <figure className="min-w-0">
-          <div className="relative flex aspect-[5/4] items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#2554FF] to-[#102798]">
+          <div className="relative flex aspect-[5/4] items-center justify-center overflow-hidden rounded-3xl bg-[#2554FF]">
             <div className={cn('overflow-hidden bg-white shadow-2xl ring-1 ring-black/10 transition-transform motion-reduce:transition-none',
               mobile ? 'w-[34%] rounded-[12%/6%] border-[5px] border-[#0A0B0E]' : 'w-[89%] rounded-xl')}>
               {!mobile && <div aria-hidden className="flex items-center gap-1 border-b bg-gray-100 px-3 py-2">
