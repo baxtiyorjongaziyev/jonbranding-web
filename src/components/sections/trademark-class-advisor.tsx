@@ -29,6 +29,7 @@ const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }
   const suggest = async () => {
     setLoading(true);
     setError(false);
+    setClasses(null);
     try {
       const res = await fetch('/api/trademark-classes', {
         method: 'POST',
@@ -44,7 +45,7 @@ const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }
     }
   };
 
-  const core = classes?.filter((c) => c.role !== 'qoshimcha').length ?? 0;
+  const core = classes?.filter((c) => c.role === 'asosiy').length ?? 0;
 
   return (
     <div className="space-y-3">
@@ -75,6 +76,7 @@ const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }
                       {(c.reason || t?.[`advisorLocalReason_${c.role}`]) && (
                         <p className="mt-0.5 text-muted-foreground">{c.reason || t?.[`advisorLocalReason_${c.role}`]}</p>
                       )}
+                      {c.condition && <p className="mt-0.5 text-xs text-muted-foreground">{t?.advisorCondition ?? 'Faqat ushbu holatda:'} {c.condition}</p>}
                       {c.items.length > 0 && (
                         <p className="mt-0.5 text-xs text-muted-foreground">{c.items.map((item) => item.name).join(' · ')}</p>
                       )}
@@ -84,9 +86,12 @@ const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }
               </div>
             );
           })}
-          <Button type="button" size="sm" className="w-full" onClick={() => onApply(Math.max(1, core))}>
-            {(t?.advisorApply ?? 'Asosiy va yordamchi sinflarni hisobga qo\'shish ({{count}} ta)').replace('{{count}}', String(Math.max(1, core)))}
-          </Button>
+          {core > 0 && <Button type="button" size="sm" className="w-full" onClick={() => onApply(core)}>
+            {(t?.advisorApply ?? 'Faqat asosiy sinflarni hisobga qo\'shish ({{count}} ta)').replace('{{count}}', String(core))}
+          </Button>}
+          {classes.some((c) => c.role !== 'asosiy') && (
+            <p className="text-xs text-muted-foreground">{t?.advisorOptional ?? 'Shartli sinflar hisobga kirmaydi.'}</p>
+          )}
           <p className="text-xs text-muted-foreground">
             {t?.advisorDisclaimer ?? "Bu dastlabki tavsiya, yuridik xulosa emas. Yakuniy sinflarni patent mutaxassisimiz tasdiqlaydi."}
           </p>
