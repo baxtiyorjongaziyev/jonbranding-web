@@ -97,5 +97,8 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
 
 2026-12-17 — 11 jonli xizmat sahifasi ko‘rildi. Veb-sayt tanlovi, xizmat va tarifni arizaga uzatish, oltita xizmat uchun ixtiyoriy maqsad va forma tasdig‘i yangilandi.
 
+2026-12-17 — Oisha web: katalog, loyiha vazifasi, mijoz tanlagan to‘lov usuli, tasdiqdan so‘ng submit-form va amoCRM. To‘lov avtomatik olinmaydi.
+POSM va car wrap tariflari umumiy komponentga ajratildi. Sinov uchun ajratilgan NANPA raqamli TEST so‘rovlari reklama analitikasiga uzatilmaydi.
+
 ## 2026-12-17 Oisha widget
 - Replace initial welcome on proactive open, preserve conversations and draw the accessible close icon with CSS. Widget tests 6/6 and verify:fast passed.
