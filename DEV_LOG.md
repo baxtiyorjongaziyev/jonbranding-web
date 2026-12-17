@@ -109,3 +109,5 @@ POSM va car wrap tariflari umumiy komponentga ajratildi. Sinov uchun ajratilgan 
 
 2026-12-17 — Veb-sayt xizmati: qurilmalarda almashuvchi 2 jonli sahifa va 2 dizayn konsepti, filtrlar, taklif va maslahat formasi.
 Ko‘rik: ko‘rinishdagi ekranlar kesishuvi, kichik telefon CTA va reduced-motion hydration tuzatildi. Konsept kattalashtirish, telefon/desktop ko‘rinishi va arizaga tanlov uzatilishi brauzerda tekshirildi.
+
+2026-12-17 — Veb-sayt landingining studio.module.css fayli global animatsiya nomlari testiga qo‘shildi.

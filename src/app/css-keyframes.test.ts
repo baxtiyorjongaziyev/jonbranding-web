@@ -13,6 +13,7 @@ const STYLESHEETS: Record<string, string> = {
   'app/globals.css': readFileSync('src/app/globals.css', 'utf8'),
   'app/atelier.css': readFileSync('src/app/atelier.css', 'utf8'),
   'app/[lang]/pro-preview/pro-preview.module.css': readFileSync('src/app/[lang]/pro-preview/pro-preview.module.css', 'utf8'),
+  'app/[lang]/xizmatlar/veb-sayt/studio.module.css': readFileSync('src/app/[lang]/xizmatlar/veb-sayt/studio.module.css', 'utf8'),
 };
 
 const TAILWIND_ANIMATIONS = new Set(['spin', 'ping', 'pulse', 'bounce']);
