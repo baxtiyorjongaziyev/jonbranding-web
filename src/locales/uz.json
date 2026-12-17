@@ -1,5 +1,7 @@
 {
   "websiteDevelopment": {
+    "phoneView": "Telefonda ko‘rish",
+    "desktopView": "Kompyuterda ko‘rish",
     "title": "Veb-sayt ishlab chiqish",
     "description": "Lending va korporativ saytlar yaratamiz.",
     "quote": "Loyiha bo‘yicha",

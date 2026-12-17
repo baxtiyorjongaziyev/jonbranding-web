@@ -9,6 +9,12 @@ it.each(['uz', 'ru', 'en', 'zh'] as const)('requests website development in %s',
   const { websiteDevelopment: copy } = await getDictionary(lang);
   render(await WebsitePage({ params: Promise.resolve({ lang }) }));
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(copy.title);
+  fireEvent.click(screen.getByRole('button', { name: copy.phoneView }));
+  expect(screen.getByRole('img').getAttribute('src')).toContain('company390.jpg');
+  fireEvent.click(screen.getByRole('button', { name: copy.landing }));
+  expect(screen.getByRole('img').getAttribute('src')).toContain('landing390.jpg');
+  fireEvent.click(screen.getByRole('button', { name: copy.desktopView }));
+  expect(screen.getByRole('img').getAttribute('src')).toContain('landing1280.jpg');
   fireEvent.click(screen.getByRole('button', { name: copy.multiple }));
   expect(screen.getByText(copy.multipleMap)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: copy.single }));
