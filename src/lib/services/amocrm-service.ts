@@ -1,3 +1,4 @@
+import { deliverWebsiteOrder, type WebsiteOrder } from '@/lib/website-crm';
 import { logger } from '@/lib/logger';
 import { getValidAccessToken, forceRefresh } from '@/lib/amocrm-token';
 import {
@@ -136,32 +137,29 @@ export async function sendToAmoCrm(data: LeadData): Promise<AmoCrmLeadResult> {
 
   // Cloudflare can delegate phone leads to Oisha, the single OAuth owner.
   // Do not retry via a second writer after an ambiguous response.
-  const endpoint = cleanSecret(process.env.OISHA_API_URL);
-  const secret = cleanSecret(process.env.OISHA_SECRET_KEY);
-  if (phone && endpoint && secret) {
-    const url = new URL('/api/leads', endpoint);
-    if (url.protocol !== 'https:') throw new Error('Oisha lead delivery requires HTTPS');
-    const result = await fetch(url, {
-      method: 'POST',
-      redirect: 'error',
-      signal: AbortSignal.timeout(15000),
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Secret-Key': secret,
-        Authorization: 'Bearer ' + secret,
-      },
-      body: JSON.stringify({
-        name: fullName,
-        phone,
-        note: [details, data.pageLocation, data.eventId].filter(Boolean).join('\n'),
-      }),
-    });
-    if (!result.ok) throw new Error('Oisha lead delivery HTTP ' + result.status);
-    const receipt = await result.json() as { status?: string; lead_id?: number };
-    if (receipt?.status !== 'success' || !Number.isSafeInteger(receipt.lead_id) || !(Number(receipt.lead_id) > 0)) {
-      throw new Error('Oisha did not confirm an amoCRM lead ID');
+  const secret = cleanSecret(process.env.OISHA_WEBSITE_LEAD_SECRET);
+  if (phone && secret) {
+    const order = {
+      name: fullName, phone,
+      note: [details, data.pageLocation, data.eventId].filter(Boolean).join('\n'),
+    };
+    try {
+      return { ok: true, leadId: await deliverWebsiteOrder(order, secret) };
+    } catch (error) {
+      try {
+        const { getCloudflareContext } = await import('@opennextjs/cloudflare');
+        const env = getCloudflareContext().env as unknown as {
+          WEBSITE_CRM_QUEUE?: { send(value: WebsiteOrder): Promise<void> };
+        };
+        if (env.WEBSITE_CRM_QUEUE) {
+          await env.WEBSITE_CRM_QUEUE.send(order);
+          return { ok: false, queued: true, error: 'Oisha CRM retry queued' };
+        }
+      } catch {
+        logger.error('Website CRM queue unavailable');
+      }
+      throw error;
     }
-    return { ok: true, leadId: receipt.lead_id };
   }
 
   let accessToken: string;

@@ -44,6 +44,13 @@
     "html_handling": "none",
     "not_found_handling": "none"
   },
+  "queues": {
+    "producers": [{ "binding": "WEBSITE_CRM_QUEUE", "queue": "jb-website-crm" }],
+    "consumers": [{
+      "queue": "jb-website-crm", "max_batch_size": 1, "max_retries": 8,
+      "retry_delay": 300, "dead_letter_queue": "jb-website-crm-failed"
+    }]
+  },
   "kv_namespaces": [
     {
       "binding": "NEXT_INC_CACHE_KV",
