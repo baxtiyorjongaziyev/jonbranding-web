@@ -95,6 +95,30 @@ describe('TrademarkCalculator form submission', () => {
     expect(screen.getByText(/Ekspert\+/i)).toBeInTheDocument();
   });
 
+  it('waits for a successful phone form before requesting advice, and never forwards the phone to AI', async () => {
+    vi.mocked(global.fetch)
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ success: true }) } as Response)
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ classes: [] }) } as Response);
+    render(<TrademarkCalculator translations={mockTranslations} />);
+    fireEvent.change(screen.getByRole('textbox', { name: /Faoliyat turlari/i }), { target: { value: 'Non ishlab chiqaramiz' } });
+    expect(screen.queryByRole('button', { name: /Mos sinflarni tavsiya qilish/ })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/Brend nomi/i), { target: { value: 'Sinov' } });
+    fireEvent.change(screen.getByLabelText(/Ismingiz/i), { target: { value: 'Test Mijoz' } });
+    fireEvent.change(screen.getByLabelText(/Telefon raqamingiz/i), { target: { value: '+998xx1234567' } });
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /Patentga buyurtma berish/i }));
+    await screen.findByText(mockTranslations.error_phone);
+    expect(global.fetch).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText(/Telefon raqamingiz/i), { target: { value: '+998901234567' } });
+    fireEvent.click(screen.getByRole('button', { name: /Patentga buyurtma berish/i }));
+    await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(2));
+    expect(vi.mocked(global.fetch).mock.calls.map(([url]) => url)).toEqual(['/api/submit-form', '/api/trademark-classes']);
+    expect(JSON.parse(String(vi.mocked(global.fetch).mock.calls[1][1]?.body))).toEqual({
+      industry: 'Non ishlab chiqaramiz', lang: 'uz',
+    });
+  });
+
   it('allows form submission when all required fields including brand name are filled', async () => {
     render(<TrademarkCalculator translations={mockTranslations} />);
 

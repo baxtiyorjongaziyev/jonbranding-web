@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FC } from 'react';
+import { useCallback, useEffect, useState, type FC } from 'react';
 import { usePathname } from 'next/navigation';
 import { Loader2, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,7 @@ import type { ClassRecommendation, ClassRole } from '@/lib/txxt/recommend';
 interface Props {
   /** Mijoz yozgan faoliyat matni. */
   activity: string;
+  autoStart?: boolean;
   translations: Record<string, string> | undefined;
   /** Tavsiya etilgan asosiy + yordamchi sinflar sonini kalkulyatorga qo'llaydi. */
   onApply: (classCount: number) => void;
@@ -17,7 +18,7 @@ interface Props {
 const ROLES: ClassRole[] = ['asosiy', 'yordamchi', 'qoshimcha'];
 const LANGS = ['uz', 'ru', 'en', 'zh'] as const;
 
-const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }) => {
+const TrademarkClassAdvisor: FC<Props> = ({ activity, autoStart = false, translations: t, onApply }) => {
   // O'zbekcha sahifada til prefiksi yo'q (/xizmatlar/...): birinchi bo'lak til bo'lmasa — 'uz'.
   const segment = usePathname()?.split('/')[1] ?? '';
   const lang = (LANGS as readonly string[]).includes(segment) ? segment : 'uz';
@@ -26,30 +27,39 @@ const TrademarkClassAdvisor: FC<Props> = ({ activity, translations: t, onApply }
   const [classes, setClasses] = useState<ClassRecommendation[] | null>(null);
   const ready = activity.trim().length >= 3;
 
-  const suggest = async () => {
+  const suggest = useCallback(async (signal?: AbortSignal) => {
     setLoading(true);
     setError(false);
     setClasses(null);
     try {
       const res = await fetch('/api/trademark-classes', {
         method: 'POST',
+        signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ industry: activity.trim().slice(0, 300), lang }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      setClasses(((await res.json()) as { classes: ClassRecommendation[] }).classes);
+      const data = (await res.json()) as { classes: ClassRecommendation[] };
+      if (!signal?.aborted) setClasses(data.classes);
     } catch {
-      setError(true);
+      if (!signal?.aborted) setError(true);
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
-  };
+  }, [activity, lang]);
+
+  useEffect(() => {
+    if (!autoStart || !ready) return;
+    const controller = new AbortController();
+    void suggest(controller.signal);
+    return () => controller.abort();
+  }, [autoStart, ready, suggest]);
 
   const core = classes?.filter((c) => c.role === 'asosiy').length ?? 0;
 
   return (
     <div className="space-y-3">
-      <Button type="button" variant="outline" className="w-full" disabled={!ready || loading} onClick={suggest}>
+      <Button type="button" variant="outline" className="w-full" disabled={!ready || loading} onClick={() => void suggest()}>
         {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
         {loading ? (t?.advisorLoading ?? 'Sinflar tanlanmoqda...') : (t?.advisorButton ?? 'Mos sinflarni tavsiya qilish')}
       </Button>
