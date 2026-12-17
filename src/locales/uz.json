@@ -502,6 +502,36 @@
     "iframeTitle": "Jon.Branding ish jarayoni videosi"
   },
   "oishaWidget": {
+    "sales": {
+      "menu": "Xizmat va narxlar",
+      "choose": "Qaysi xizmat kerak? Tanlang yoki nomini yozing.",
+      "details": "Nimalar kiradi?",
+      "order": "Buyurtma berish",
+      "other": "Boshqa xizmat",
+      "brief": "Loyihangiz haqida qisqacha yozing. Qaysi biznes uchun va qanday natija kerak?",
+      "payment": "Qaysi to‘lov usuli sizga qulay? Tanlang yoki yozing. Bu hozircha sizning xohishingiz.",
+      "card": "Karta orqali",
+      "bank": "Bank o‘tkazmasi",
+      "later": "Keyin kelishamiz",
+      "name": "Ismingizni yozing.",
+      "phone": "Bog‘lanish uchun telefon raqamingizni xalqaro formatda yozing.",
+      "review": "Buyurtma so‘rovini tekshiring. Tasdiqlasangiz, ma’lumotlaringiz jamoamizga yuboriladi. Hozir pul yechilmaydi.",
+      "confirm": "Tasdiqlash va yuborish",
+      "edit": "O‘zgartirish",
+      "cancel": "Bekor qilish",
+      "done": "So‘rovingiz qabul qilindi. Jamoamiz tafsilotlar va to‘lov tartibini siz bilan kelishadi.",
+      "error": "Yuborilganini tasdiqlay olmadim. Qayta urinib ko‘ring.",
+      "cancelled": "So‘rov bekor qilindi.",
+      "invalid": "Telefon raqamini tekshiring.",
+      "quote": "Narx loyiha hajmiga qarab aniqlanadi.",
+      "method": "To‘lov usuli",
+      "task": "Vazifa",
+      "discount": "Xizmat narxidan 5% chegirma faqat 100% oldindan to‘lovda. Paketga qo‘shimcha chegirma yo‘q.",
+      "again": "Yangi so‘rov",
+      "question": "Savolingizni jamoaga yuborish uchun so‘rov qoldirishingiz mumkin.",
+      "clarify": "Batafsil yozing yoki quyidagi variantlardan birini tanlang.",
+      "change": "To‘lov usulini o‘zgartirish"
+    },
     "title": "Oisha Intelligence",
     "subtitle": "Avtonom Biznes-Konsyerj",
     "placeholder": "Xabar yozing...",
@@ -1614,6 +1644,7 @@
       ]
     },
     "pricing": {
+        "recommended": "Tavsiya etiladi",
       "eyebrow": "Tariflar",
       "title": "Mashina reklama dizayni tariflari",
       "tiers": [

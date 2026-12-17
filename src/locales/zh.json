@@ -508,6 +508,36 @@
     "iframeTitle": "Jon.Branding 工作流程视频"
   },
   "oishaWidget": {
+    "sales": {
+      "menu": "服务与价格",
+      "choose": "您需要什么服务？请选择或输入名称。",
+      "details": "包含哪些内容？",
+      "order": "提交需求",
+      "other": "其他服务",
+      "brief": "请简述您的业务和期望的结果。",
+      "payment": "您希望如何付款？请选择或输入方式。这里只记录您的偏好。",
+      "card": "银行卡",
+      "bank": "银行转账",
+      "later": "稍后商定",
+      "name": "请问如何称呼您？",
+      "phone": "请输入含国家区号的电话号码。",
+      "review": "请核对需求。确认后资料将发送给团队，现在不会扣款。",
+      "confirm": "确认并发送",
+      "edit": "修改",
+      "cancel": "取消",
+      "done": "已收到需求。团队将与您确认细节及付款方式。",
+      "error": "暂时无法确认是否收到，请重试。",
+      "cancelled": "已取消需求。",
+      "invalid": "请检查电话号码。",
+      "quote": "价格取决于项目范围。",
+      "method": "付款偏好",
+      "task": "项目需求",
+      "discount": "单项服务全额预付可享九五折，套餐无额外折扣。",
+      "again": "新需求",
+      "question": "您可以提交需求并附上问题。",
+      "clarify": "请详细说明或选择下方选项。",
+      "change": "修改付款方式"
+    },
     "title": "Oisha Intelligence",
     "subtitle": "智能业务助理",
     "placeholder": "写一条信息...",
@@ -2484,6 +2514,7 @@
       ]
     },
     "pricing": {
+        "recommended": "推荐",
       "eyebrow": "价格",
       "title": "汽车广告设计价格",
       "tiers": [

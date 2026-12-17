@@ -500,6 +500,36 @@
     "iframeTitle": "Jon.Branding process video"
   },
   "oishaWidget": {
+    "sales": {
+      "menu": "Services and prices",
+      "choose": "Which service do you need? Pick one or type its name.",
+      "details": "What’s included?",
+      "order": "Start an enquiry",
+      "other": "Another service",
+      "brief": "Tell me about your business and what you want to achieve.",
+      "payment": "How would you prefer to pay? Choose or type a method. This is a preference only.",
+      "card": "Card",
+      "bank": "Bank transfer",
+      "later": "Decide later",
+      "name": "What’s your name?",
+      "phone": "Enter your phone number with country code.",
+      "review": "Check your request. Confirm to share these details with our team. You won’t be charged now.",
+      "confirm": "Confirm and send",
+      "edit": "Edit",
+      "cancel": "Cancel",
+      "done": "Request received. Our team will contact you to agree on details and payment.",
+      "error": "I couldn’t confirm receipt. Please try again.",
+      "cancelled": "Request cancelled.",
+      "invalid": "Check your phone number.",
+      "quote": "Price depends on project scope.",
+      "method": "Payment preference",
+      "task": "Brief",
+      "discount": "Individual services qualify for 5% off with full prepayment. No extra discount on packages.",
+      "again": "New enquiry",
+      "question": "You can include your question in a request to the team.",
+      "clarify": "Please clarify or choose an option below.",
+      "change": "Change payment method"
+    },
     "title": "Oisha Intelligence",
     "subtitle": "Autonomous Business Concierge",
     "placeholder": "Write a message...",
@@ -2476,6 +2506,7 @@
       ]
     },
     "pricing": {
+        "recommended": "Recommended",
       "eyebrow": "Rates",
       "title": "Car advertising design rates",
       "tiers": [
