@@ -3115,7 +3115,8 @@
     }
   },
   "pricingPolicy": {
-    "title": "Brending paketlari",
+    "shortIdentity": "Identity",
+    "title": "Brending",
     "payment": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin.",
     "terms": "Alohida xizmatga 100% oldindan to‘lovda 5% chegirma. Paketlarga qo‘shimcha chegirma yo‘q. Davlat boji alohida.",
     "compare": "Paketlarni solishtirish",
@@ -3123,7 +3124,12 @@
     "fromLabel": "Alohida olinsa",
     "save": "Tejam",
     "payLabel": "To‘lov",
-    "priceList": "Alohida xizmatlar"
+    "priceList": "Alohida xizmatlar",
+    "accent": "narxlari",
+    "unit": "mln",
+    "selection": "Ish namunasi",
+    "included": "Paket tarkibi",
+    "ask": "Loyihani muhokama qilish"
   },
   "productBook": {
     "examples": {
