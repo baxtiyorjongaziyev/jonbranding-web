@@ -27,13 +27,17 @@ it('requires a confirmation click, keeps the payment choice and retries with the
   const send = (text: string, click = false) => act(() => {
     result.current.handle(text, click, 'token', '');
   });
-  for (const value of ['logo narxi', c.details, c.order, 'TEST', c.bank, 'TEST', '+12025550186', c.change, c.card, c.confirm]) send(value);
+  for (const value of ['logo narxi', c.details, c.order, 'TEST'.repeat(100), c.bank, 'TEST — Oisha, test', 'TEST', '+12025550', '+12025550186', c.change, c.card, c.confirm]) send(value);
   expect(post).not.toHaveBeenCalled();
   send(c.confirm, true);
   await waitFor(() => expect(say).toHaveBeenLastCalledWith(c.error));
   send(c.confirm, true);
   await waitFor(() => expect(say).toHaveBeenLastCalledWith(c.done));
   const [a,b] = post.mock.calls.map(call => JSON.parse(String(call[1].body)));
+  expect(a.fullName).toBe('TEST');
+  expect(a.phone).toBe('+12025550186');
+  expect(a.packageSummary.length).toBeLessThanOrEqual(500);
+  expect(a.packageSummary).toContain('TEST'.repeat(100));
   expect(a.eventId).toBe(b.eventId);
   expect(a.packageSummary).toContain(c.card);
   expect(a.packageSummary).not.toContain(c.bank);
