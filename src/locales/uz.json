@@ -3129,7 +3129,13 @@
     "unit": "mln",
     "selection": "Ish namunasi",
     "included": "Paket tarkibi",
-    "ask": "Loyihani muhokama qilish"
+    "ask": "Buyurtma berish",
+    "summary": {
+      "standard": "Yangi biznesingiz uchun nom, logotip va tezkor patent.",
+      "identity": "Mavjud brendingizga yagona vizual uslub beramiz.",
+      "premium": "Nomdan brendbukkacha — yangi brendingizni yaratamiz.",
+      "vip": "Brendingizni va uch turdagi mahsulot qadog‘ini yaratamiz."
+    }
   },
   "productBook": {
     "examples": {

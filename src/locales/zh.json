@@ -3123,7 +3123,13 @@
     "unit": "百万",
     "selection": "项目案例",
     "included": "套餐内容",
-    "ask": "项目咨询"
+    "ask": "预约项目",
+    "summary": {
+      "standard": "为新业务提供命名、标志和商标加急申请。",
+      "identity": "为现有品牌打造统一的视觉形象。",
+      "premium": "从命名到品牌手册，全面打造新品牌。",
+      "vip": "打造品牌与三款产品包装。"
+    }
   },
   "productBook": {
     "examples": {

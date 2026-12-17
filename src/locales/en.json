@@ -3115,7 +3115,13 @@
     "unit": "M",
     "selection": "Selected work",
     "included": "What’s included",
-    "ask": "Discuss a project"
+    "ask": "Request a project",
+    "summary": {
+      "standard": "A name, logo and expedited trademark filing for your new business.",
+      "identity": "A consistent visual identity for your existing brand.",
+      "premium": "Build your brand from the name to the brand guidelines.",
+      "vip": "Branding and packaging for three product variants."
+    }
   },
   "productBook": {
     "examples": {
