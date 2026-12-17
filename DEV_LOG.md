@@ -120,3 +120,5 @@ Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashu
 2026-12-17 — Production Oisha review accepted punctuation rejected by lead guard. Shared name and phone checks, 500-character summary limit, regression test. No CRM record on rejected test.
 
 2026-12-17 — Oisha website test accepted by Telegram but CRM unconfirmed. Route phone leads via configured Oisha /api/leads with verified ID, no second writer.
+
+2026-12-17 — Cloudflare rejected redirect:error before Oisha. Use manual fail-closed redirect, scoped bearer and Cloudflare queue with isolated retries and dead-letter queue.

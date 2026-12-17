@@ -77,3 +77,5 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 ### React #418 — 2026-12-17
 - **Belgi:** /, /narxlar, /xizmatlar va /xizmatlar/veb-sayt yuklanganda davriy HTML hydration xatosi.
 - **Dalil:** Playwright React r4 trace: style → head → html, DOM tuguni google_tags_first_party skripti. Fon qoidasini globals.css ga ko‘chiring, head ichida pozitsiyaga bog‘liq style qoldirmang.
+
+- **Belgi:** Invalid redirect value (2026-12-17, production Telegram failure alert). Cloudflare Workers rejected redirect:error before network. Use manual, check response.ok, never follow credentials across origins.
