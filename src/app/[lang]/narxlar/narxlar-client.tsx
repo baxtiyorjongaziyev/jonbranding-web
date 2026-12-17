@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { ArrowDown, ArrowUpRight, ArrowRight, Plus, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
@@ -79,18 +80,9 @@ const mono = { fontFamily: 'var(--font-mono), "JetBrains Mono", monospace' } as 
 const numerals = { fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' } as const;
 const h2Style = { fontSize: 'clamp(28px, 3.8vw, 44px)', letterSpacing: '-0.03em', lineHeight: 1.08 } as const;
 
-function Eyebrow({ label }: { label: string }) {
-  return (
-    <div className="mb-5 inline-flex items-center justify-center gap-2 rounded-full border border-blue-500/20 bg-blue-50/80 px-3.5 py-1.5 font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2554FF]">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#2554FF] animate-pulse" />
-      <span>{label}</span>
-    </div>
-  );
-}
-
 function Label({ children }: { children: string }) {
   return (
-    <p className="mb-4 text-[10px] uppercase text-neutral-400" style={{ ...mono, letterSpacing: '0.12em' }}>
+    <p className="mb-4 text-[10px] uppercase text-neutral-600" style={{ ...mono, letterSpacing: '0.12em' }}>
       {children}
     </p>
   );
@@ -145,7 +137,7 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
       }}
     >
       <summary className="flex cursor-pointer list-none items-center gap-4 py-5 marker:hidden sm:gap-6 sm:py-6 [&::-webkit-details-marker]:hidden">
-        <span className="w-6 shrink-0 text-[11px] text-neutral-400" style={mono}>
+        <span className="w-6 shrink-0 text-[11px] text-neutral-600" style={mono}>
           {String(number).padStart(2, '0')}
         </span>
         <span className="min-w-0 flex-1">
@@ -155,18 +147,18 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
           >
             {service.name}
           </span>
-          <span className="mt-1 block text-sm text-neutral-500 sm:hidden" style={numerals}>
+          <span className="mt-1 block text-sm text-neutral-600 sm:hidden" style={numerals}>
             {service.price} {ui.currency}
             {service.duration ? ` · ${service.duration}` : ''}
           </span>
         </span>
         <span className="hidden shrink-0 text-right sm:block">
           <span className="block text-xl font-bold" style={numerals}>
-            {service.price} <span className="text-sm font-medium text-neutral-400">{ui.currency}</span>
+            {service.price} <span className="text-sm font-medium text-neutral-600">{ui.currency}</span>
           </span>
           {service.duration && (
             <span
-              className="mt-0.5 block text-[11px] uppercase text-neutral-400"
+              className="mt-0.5 block text-[11px] uppercase text-neutral-600"
               style={{ ...mono, letterSpacing: '0.06em' }}
             >
               {service.duration}
@@ -174,14 +166,14 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
           )}
         </span>
         <span
-          className="hidden text-[11px] uppercase text-neutral-400 md:inline"
+          className="hidden text-[11px] uppercase text-neutral-600 md:inline"
           style={{ ...mono, letterSpacing: '0.08em' }}
         >
           {ui.services.details}
         </span>
         <span
           aria-hidden="true"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-neutral-300 text-lg text-neutral-500 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-neutral-300 text-lg text-neutral-600 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
         >
           +
         </span>
@@ -207,7 +199,7 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
 
           <div className="mt-6 rounded-2xl bg-neutral-50 p-5 sm:p-6">
             <p
-              className="mb-2 text-[10px] uppercase text-neutral-400"
+              className="mb-2 text-[10px] uppercase text-neutral-600"
               style={{ ...mono, letterSpacing: '0.12em' }}
             >
               {ui.services.benefit}
@@ -217,14 +209,14 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
             </p>
           </div>
 
-          <p className="mt-6 text-sm text-neutral-500" style={{ lineHeight: 1.55 }}>
-            <span className="text-[10px] uppercase text-neutral-400" style={{ ...mono, letterSpacing: '0.12em' }}>
+          <p className="mt-6 text-sm text-neutral-600" style={{ lineHeight: 1.55 }}>
+            <span className="text-[10px] uppercase text-neutral-600" style={{ ...mono, letterSpacing: '0.12em' }}>
               {ui.services.audience}{' '}
             </span>
             {service.audience}
           </p>
           {service.note && (
-            <p className="mt-3 text-xs text-neutral-400" style={{ lineHeight: 1.6 }}>
+            <p className="mt-3 text-xs text-neutral-600" style={{ lineHeight: 1.6 }}>
               {service.note}
             </p>
           )}
@@ -299,14 +291,14 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
                   <div className="flex items-center justify-between gap-4 px-4 py-3.5">
                     <div>
                       <p className="text-sm font-medium">{item.client}</p>
-                      <p className="text-xs text-neutral-400">{item.categoryLabel}</p>
+                      <p className="text-xs text-neutral-600">{item.categoryLabel}</p>
                     </div>
                     {item.result && (
                       <p className="shrink-0 text-right">
                         <span className="block text-sm font-bold" style={numerals}>
                           {item.result.value}
                         </span>
-                        <span className="block text-[10px] text-neutral-400">{item.result.metric}</span>
+                        <span className="block text-[10px] text-neutral-600">{item.result.metric}</span>
                       </p>
                     )}
                   </div>
@@ -363,125 +355,180 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
     SERVICE_GROUPS.flatMap((group) => group.items).map((service, i) => [service.id, i + 1])
   );
 
-  const example = casesFor(
-    current.id === 'vip'
-      ? 'packaging'
-      : current.id === 'standard'
-        ? 'logo'
-        : current.id === 'identity'
-          ? 'visual-identity'
-          : 'brandbook'
-  )[0];
+  // Curated public work. Keep category fallback when a case is unavailable in this locale.
+  const covers = { standard: 'beyaz', identity: 'diletta', premium: 'doctor-fresh-katalog', vip: 'esviro-spa' };
+  const example =
+    cases.find((item) => item.slug === covers[current.id]) ??
+    casesFor(
+      current.id === 'vip'
+        ? 'packaging'
+        : current.id === 'standard'
+          ? 'logo'
+          : current.id === 'identity'
+            ? 'visual-identity'
+            : 'brandbook'
+    )[0] ??
+    cases[0];
+  const position = offers.indexOf(current) + 1;
+  const displayName = (name: string) =>
+    name.length > 8 || name === 'VIP' ? name : name.slice(0, 1) + name.slice(1).toLowerCase();
   const rows = Array.from(new Set(offers.flatMap((pkg) => pkg.features)));
   return (
     <div className="bg-white text-black">
-      <section id="packages" className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-9 md:pt-32">
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-3 md:mb-10">
-          <h1 className="text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[1.04] tracking-[-0.045em]">
-            {policy.title}
+      <section id="packages" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 pt-20 sm:px-9 md:pt-28 xl:px-14">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3 md:mb-10">
+          <h1 className="text-[clamp(2.5rem,6vw,5.5rem)] font-semibold leading-[1.06] tracking-[-0.055em]">
+            {policy.title} <em className="serif-highlight text-[#2554FF]">{policy.accent}</em>
           </h1>
           <a
-            className="inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-[#2554FF] underline underline-offset-4"
+            className="hidden min-h-11 items-center gap-4 border-b border-black text-sm font-medium hover:text-[#2554FF] md:inline-flex"
             href="#services"
           >
-            {policy.priceList} ↓
+            {policy.priceList}
+            <ArrowDown size={17} />
           </a>
         </div>
-        <div
-          className="grid grid-cols-2 gap-px border border-neutral-200 bg-neutral-200 md:grid-cols-4"
-          role="group"
-          aria-label={policy.title}
-        >
-          {offers.map((pkg) => (
-            <button
-              id={'offer-' + pkg.id}
-              key={pkg.id}
-              type="button"
-              aria-pressed={choice === pkg.id}
-              aria-controls="offer-details"
-              onClick={() => setChoice(pkg.id)}
-              className={cn(
-                'relative flex scroll-mt-24 min-h-20 flex-col items-start justify-between gap-2 p-3 text-left transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5',
-                choice === pkg.id ? 'bg-[#2554FF] text-white' : 'bg-white hover:bg-neutral-50'
-              )}
-            >
-              <span className="text-[13px] font-semibold sm:text-base">{pkg.name}</span>
-              <span className="text-lg font-semibold tracking-tight sm:text-2xl">
-                {pkg.price} <small className="text-xs font-normal">{ui.currency}</small>
-              </span>
-            </button>
-          ))}
-        </div>
-        <div id="offer-details" className="grid items-stretch gap-6 py-5 md:grid-cols-2 md:gap-14 md:py-12">
-          <div aria-live="polite" aria-atomic="true">
-            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">{current.name}</h2>
-            <p className="mt-3 max-w-md text-base leading-relaxed text-neutral-700">{current.audience}</p>
-            <ul className="my-4 grid grid-cols-2 gap-2">
-              {current.features.map((f) => (
-                <li className="flex gap-2 text-sm" key={f}>
-                  <span aria-hidden="true" className="text-[#2554FF]">
-                    ✓
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <div className="space-y-1 border-t border-neutral-200 py-4 text-sm text-neutral-700">
-              <p>
-                {ui.services.duration} · {current.duration}
-              </p>
-              <p>
-                {policy.payLabel} · {current.id === 'standard' ? '50/50' : '50/30/20'}
-              </p>
-              <p>
-                {policy.fromLabel} · {current.separate} {ui.currency}
-              </p>
-              <p className="font-semibold text-[#2554FF]">
-                {policy.save} · {current.saving} {ui.currency}
-              </p>
-            </div>
-            <button
-              type="button"
-              id="package-cta"
-              onClick={() => openModal(current.name + ' ' + ui.modal.packageSuffix)}
-              className="flex min-h-14 w-full items-center justify-between gap-3 rounded-md bg-black px-5 py-3 text-left text-base font-semibold text-white hover:bg-[#2554FF]"
-            >
-              {ui.packages.cta}
-              <span aria-hidden="true">↗</span>
-            </button>
-          </div>
+        <div className="grid gap-x-[5%] gap-y-4 pb-8 lg:grid-cols-[1.07fr_1fr] lg:pb-14">
           {example && (
             <a
               key={example.slug}
+              className="group relative block aspect-[1.72] overflow-hidden rounded-[4px] bg-neutral-100 lg:aspect-auto lg:min-h-[520px]"
               href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
-              className="group flex flex-col"
+              aria-label={policy.selection + ' · ' + example.title}
             >
-              <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden rounded-md bg-neutral-100">
-                <Image
-                  fill
-                  sizes="(min-width: 768px) 50vw, 94vw"
-                  className="object-cover"
-                  src={example.coverImage}
-                  alt={example.title}
-                  priority
-                />
+              <Image
+                className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"
+                src={example.coverImage}
+                alt={example.title}
+                fill
+                priority
+                sizes="(min-width: 1360px) 620px, (min-width: 1024px) 49vw, 94vw"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pb-4 pt-16 text-white sm:px-7 sm:pb-7">
+                <span className="flex flex-col gap-1">
+                  <span className="text-xs text-white/90">{policy.selection}</span>
+                  <strong className="text-lg font-medium tracking-tight sm:text-2xl">{example.title}</strong>
+                </span>
+                <span className="grid size-11 place-items-center rounded-full border border-white/70">
+                  <ArrowUpRight size={22} />
+                </span>
               </div>
-              <span className="mt-3 flex justify-between gap-3 text-sm">
-                <span className="text-neutral-600">{policy.sample}</span>
-                <strong>{example.title} ↗</strong>
-              </span>
             </a>
           )}
+          <div className={cn('min-w-0', !example && 'lg:col-span-2')}>
+            <div
+              role="group"
+              aria-label={policy.title + ' ' + policy.accent}
+              className="flex justify-between gap-1 border-b border-neutral-200"
+            >
+              {offers.map((pkg) => (
+                <button
+                  type="button"
+                  id={'offer-' + pkg.id}
+                  key={pkg.id}
+                  aria-pressed={choice === pkg.id}
+                  aria-controls="offer-details"
+                  aria-label={pkg.name + ' ' + pkg.price + ' ' + ui.currency}
+                  onClick={() => setChoice(pkg.id)}
+                  className={cn(
+                    'relative -mb-px flex min-h-14 scroll-mt-24 flex-col items-start gap-1 border-b-2 pb-3 text-left hover:text-[#2554FF] sm:pb-4',
+                    choice === pkg.id ? 'border-[#2554FF] text-[#2554FF]' : 'border-transparent text-neutral-600'
+                  )}
+                >
+                  <span className="text-sm font-semibold sm:text-base">
+                    {pkg.id === 'identity' ? policy.shortIdentity : displayName(pkg.name)}
+                  </span>
+                  <span className="text-[13px] tabular-nums sm:text-sm">
+                    {Number(pkg.price.replace(/\s/g, '')) / 1_000_000} {policy.unit}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div id="offer-details" aria-live="polite" aria-atomic="true" className="pt-3 sm:pt-8">
+              <div className="flex items-baseline justify-between gap-3">
+                <h2
+                  className={cn(
+                    'font-semibold leading-[1.08] tracking-[-0.045em]',
+                    current.id === 'identity' ? 'text-3xl sm:text-4xl' : 'text-[38px] sm:text-[56px]'
+                  )}
+                >
+                  {displayName(current.name)}
+                </h2>
+                <span aria-hidden="true" className="whitespace-nowrap font-mono text-xs text-neutral-600">
+                  0{position} / 0{offers.length}
+                </span>
+              </div>
+              <p className="mt-2 max-w-md text-[15px] leading-relaxed text-neutral-600 sm:text-base">
+                {current.audience}
+              </p>
+              <ul className="my-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:my-7" aria-label={policy.included}>
+                {current.features.map((f) => (
+                  <li className="flex gap-2 text-[14px] leading-5 sm:text-[15px]" key={f}>
+                    <Check
+                      className="mt-0.5 shrink-0 text-[#2554FF]"
+                      size={16}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-y border-neutral-200 py-3 text-[13px] text-neutral-600 sm:py-4 sm:text-sm">
+                <span>
+                  {ui.services.duration} · <strong className="font-medium text-black">{current.duration}</strong>
+                </span>
+                <span>
+                  {policy.payLabel} ·{' '}
+                  <strong className="font-medium text-black">
+                    {current.id === 'standard' ? '50/50' : '50/30/20'}
+                  </strong>
+                </span>
+              </div>
+              <div className="my-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 sm:my-6">
+                <p className="text-[28px] font-semibold tracking-[-0.04em] tabular-nums sm:text-4xl">
+                  {current.price} <span className="text-base font-normal tracking-normal">{ui.currency}</span>
+                </p>
+                <div className="text-xs leading-5 sm:text-sm">
+                  <p className="text-neutral-600">
+                    {policy.fromLabel} {current.separate}
+                  </p>
+                  <p className="font-medium text-[#2554FF]">
+                    {policy.save} {current.saving} {ui.currency}
+                  </p>
+                </div>
+              </div>
+              <button
+                id="package-cta"
+                type="button"
+                onClick={() => openModal(current.name + ' ' + ui.modal.packageSuffix)}
+                className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[4px] bg-[#2554FF] px-5 text-left font-semibold text-white hover:bg-[#1D4ED8]"
+              >
+                {policy.ask}
+                <ArrowRight size={22} />
+              </button>
+            </div>
+            <a
+              href="#services"
+              className="mt-3 flex min-h-11 items-center justify-between text-sm font-medium md:hidden"
+            >
+              {policy.priceList}
+              <ArrowDown size={17} />
+            </a>
+          </div>
         </div>
-        <details className="border-y border-neutral-300">
-          <summary className="cursor-pointer py-5 text-lg font-semibold">{policy.compare}</summary>
+        <details className="group border-y border-neutral-300">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-6 text-xl font-semibold tracking-tight md:text-2xl">
+            {policy.compare}
+            <Plus className="group-open:rotate-45" aria-hidden="true" />
+          </summary>
           <div className="overflow-x-auto pb-5">
-            <table className="w-full min-w-[620px] text-center text-sm">
+            <table className="w-full min-w-[460px] text-center text-xs sm:text-sm">
               <thead>
                 <tr>
-                  <th className="text-left">{ui.eyebrows.services}</th>
+                  <th className="sticky left-0 bg-white text-left">{ui.eyebrows.services}</th>
                   {offers.map((p) => (
-                    <th scope="col" className="p-3" key={p.id}>
+                    <th scope="col" className="p-2" key={p.id}>
                       {p.name}
                     </th>
                   ))}
@@ -490,7 +537,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
               <tbody>
                 {rows.map((f) => (
                   <tr className="border-t border-neutral-200" key={f}>
-                    <th scope="row" className="py-3 text-left font-normal">
+                    <th scope="row" className="sticky left-0 bg-white py-3 pr-2 text-left font-normal">
                       {f}
                     </th>
                     {offers.map((p) => (
@@ -511,23 +558,19 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
         </div>
       </section>
       {/* ALOHIDA XIZMATLAR — YIG'ILADIGAN RO'YXAT */}
-      <section id="services" className="scroll-mt-16 border-t border-neutral-200 px-5 py-20 sm:px-8 md:py-28">
+      <section id="services" className="scroll-mt-16 border-t border-neutral-200 px-5 py-14 sm:px-8 md:py-20">
         <div className="mx-auto max-w-5xl">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
-            className="text-center max-w-2xl mx-auto mb-14"
+            className="max-w-2xl mb-10"
           >
-            <Eyebrow label={ui.eyebrows.services} />
             <h2 className="font-bold" style={h2Style}>
-              {ui.services.pre} <span className="serif-highlight">{ui.services.hi}</span>
+              {policy.priceList}
             </h2>
-            <p
-              className="mx-auto mt-5 text-neutral-600"
-              style={{ fontSize: 17, lineHeight: 1.65, maxWidth: '46ch' }}
-            >
+            <p className="mt-4 text-neutral-600" style={{ fontSize: 17, lineHeight: 1.65, maxWidth: '46ch' }}>
               {ui.services.sub}
             </p>
           </motion.div>
@@ -558,7 +601,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
           </div>
 
           <p
-            className="mt-10 text-center text-[11px] uppercase text-neutral-400"
+            className="mt-10 text-center text-[11px] uppercase text-neutral-600"
             style={{ ...mono, letterSpacing: '0.06em' }}
           >
             {ui.services.note}
@@ -566,7 +609,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
         </div>
       </section>
       {/* FAQ */}
-      <section className="border-t border-neutral-200 px-5 py-20 sm:px-8 md:py-28">
+      <section className="border-t border-neutral-200 px-5 py-14 sm:px-8 md:py-20">
         <div className="mx-auto max-w-3xl">
           <motion.div
             initial="hidden"
@@ -575,7 +618,6 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
             variants={fadeUp}
             className="mb-12 text-center"
           >
-            <Eyebrow label={ui.eyebrows.faq} />
             <h2 className="font-bold" style={h2Style}>
               {ui.faq.pre} <span className="serif-highlight">{ui.faq.hi}</span>
             </h2>
@@ -595,7 +637,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
                   {faq.q}
                   <span
                     aria-hidden="true"
-                    className="mt-1 shrink-0 text-neutral-400 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                    className="mt-1 shrink-0 text-neutral-600 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
                   >
                     +
                   </span>
@@ -611,9 +653,6 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
 
       {/* CTA BLOK */}
       <section className="px-5 sm:px-8 py-20 md:py-28 bg-black text-white text-center">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-          <Eyebrow label={ui.eyebrows.talk} />
-        </motion.div>
         <motion.h2
           initial="hidden"
           whileInView="visible"
@@ -641,7 +680,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
           viewport={{ once: true }}
           variants={fadeUp}
           onClick={() => openModal(ui.notSure)}
-          className="mt-8 rounded-full bg-white text-black font-semibold px-8 py-4 text-sm hover:opacity-90 transition-opacity"
+          className="mt-8 rounded-md bg-white text-black font-semibold px-8 py-4 text-sm hover:opacity-90 transition-opacity"
         >
           {ui.cta.button}
         </motion.button>
@@ -649,7 +688,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
 
       {/* FOOTER ABOVE */}
       <p
-        className="px-5 py-10 text-center text-[11px] uppercase text-neutral-400"
+        className="px-5 py-10 text-center text-[11px] uppercase text-neutral-600"
         style={{ ...mono, letterSpacing: '0.06em', lineHeight: 1.7 }}
       >
         {ui.footnote}

@@ -133,3 +133,7 @@ Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashu
 ### 2026-12-17 — Narxlar tekshiruvi (#498)
 - verify, verify:fast 1074/1074, lint va TypeScript o‘tdi. #497 bilan jurnal qo‘shildi.
 - 4 tilda 16 paket tanlovi va forma qiymatlari mahalliy Chromium brauzerida tekshirildi. Mobil portfolio rasmining qisqarishi tuzatildi, 375 px da rasm 335 × 223 px. Jonli CRM yozuvi yuborilmadi.
+
+## 2026-12-17 — Narxlar, vizual kompozitsiya
+- Birinchi ekranda portfolio namunasi, to‘rtta narx va ixcham tanlov. Har paketga alohida mavjud loyiha, tarjima yoki keys mavjud bo‘lmasa kategoriya bo‘yicha zaxira.
+- Mobil va desktop vizual tekshiruv. 22/42/55/72 mln, hisob, ariza va to‘lov shartlari o‘zgarmadi.

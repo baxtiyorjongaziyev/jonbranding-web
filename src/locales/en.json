@@ -3101,7 +3101,8 @@
     }
   },
   "pricingPolicy": {
-    "title": "Branding packages",
+    "shortIdentity": "Identity",
+    "title": "Branding",
     "payment": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery.",
     "terms": "Save 5% on an individual service paid in full upfront. No extra discounts on packages. State fees are separate.",
     "compare": "Compare packages",
@@ -3109,7 +3110,12 @@
     "fromLabel": "Separately",
     "save": "You save",
     "payLabel": "Payment",
-    "priceList": "Individual services"
+    "priceList": "Individual services",
+    "accent": "prices",
+    "unit": "M",
+    "selection": "Selected work",
+    "included": "What’s included",
+    "ask": "Discuss a project"
   },
   "productBook": {
     "examples": {
