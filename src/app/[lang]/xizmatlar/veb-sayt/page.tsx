@@ -19,5 +19,11 @@ export async function generateMetadata({ params }: Props) {
 export default async function WebsitePage({ params }: Props) {
   const { lang } = await params;
   const { websiteDevelopment: copy } = await getDictionary(lang);
-  return <WebsiteLanding copy={copy} exampleHref={getLocalizedPath(lang, '/xizmatlar/logo-dizayni')} />;
+  const { salesFlow, contactModal, faq, oishaWidget } = await getDictionary(lang);
+  const labels = {
+    name: contactModal.fields.name.label, phone: contactModal.fields.phone.label,
+    consultation: salesFlow.consultation, submit: salesFlow.cta, privacy: salesFlow.privacy,
+    faq: faq.title, error: oishaWidget.sales.error,
+  };
+  return <WebsiteLanding labels={labels} lang={lang} copy={copy} exampleHref={getLocalizedPath(lang, '/xizmatlar/logo-dizayni')} />;
 }

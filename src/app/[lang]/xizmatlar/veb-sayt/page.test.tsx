@@ -1,9 +1,9 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getDictionary } from '@/lib/dictionaries';
 import WebsitePage from './page';
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 it.each(['uz', 'ru', 'en', 'zh'] as const)('requests website development in %s', async (lang) => {
   const { websiteDevelopment: copy } = await getDictionary(lang);
@@ -25,4 +25,28 @@ it.each(['uz', 'ru', 'en', 'zh'] as const)('requests website development in %s',
   expect(listener).toHaveBeenCalledWith(expect.objectContaining({
     detail: expect.objectContaining({ service: [copy.title, copy.landing].join(' — '), intent: 'project' }),
   }));
+});
+
+it.each([0, 1])('submits the inline website form %i with the selected service', async index => {
+  const lang = 'uz';
+  const dict = await getDictionary(lang);
+  const post = vi.fn(async (_url: string, init: RequestInit) => {
+    const body = JSON.parse(String(init.body));
+    return Response.json({ ok: true, eventId: body.eventId });
+  });
+  vi.stubGlobal('fetch', post);
+  render(await WebsitePage({ params: Promise.resolve({ lang }) }));
+  fireEvent.click(screen.getByRole('button', { name: dict.websiteDevelopment.single }));
+  const form = screen.getAllByRole('form')[index];
+  const [name, phone] = within(form).getAllByRole('textbox').filter(el => el.getAttribute('name') !== 'companyWebsite');
+  fireEvent.change(name, { target: { value: 'TEST' } });
+  fireEvent.change(phone, { target: { value: '+12025550186' } });
+  fireEvent.submit(form);
+  await waitFor(() => expect(screen.getByText(dict.websiteDevelopment.received)).toBeTruthy());
+  expect(post).toHaveBeenCalledOnce();
+  expect(post.mock.calls[0][0]).toBe('/api/submit-form');
+  expect(JSON.parse(String(post.mock.calls[0][1].body))).toMatchObject({
+    role: [dict.websiteDevelopment.title, dict.websiteDevelopment.landing].join(' — '),
+    ctaSource: index ? 'website_development_final' : 'website_development_hero',
+  });
 });
