@@ -129,3 +129,7 @@ Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashu
 - Mobil panel o‘rniga sahifadagi tanlov, taqqoslash jadvali, portfolio va xizmatlar havolasi. 375, 768, 1440 px mahalliy ko‘rik. Real ariza yuborilmadi.
 
 2026-12-17 — Website closing consultation redesigned across four locales. Original portrait with hand-traced SVG silhouette, blue portrait panel and integrated white form. Local visual QA 320/375/768/1024/1366: balanced heading, lightened face on mobile, fixed clipped rings. Website tests 11/11.
+
+### 2026-12-17 — Narxlar tekshiruvi (#498)
+- verify, verify:fast 1074/1074, lint va TypeScript o‘tdi. #497 bilan jurnal qo‘shildi.
+- 4 tilda 16 paket tanlovi va forma qiymatlari mahalliy Chromium brauzerida tekshirildi. Mobil portfolio rasmining qisqarishi tuzatildi, 375 px da rasm 335 × 223 px. Jonli CRM yozuvi yuborilmadi.

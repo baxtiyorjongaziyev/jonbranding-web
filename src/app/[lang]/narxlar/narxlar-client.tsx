@@ -456,7 +456,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
               href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
               className="group flex flex-col"
             >
-              <div className="relative aspect-[3/2] flex-1 overflow-hidden rounded-md bg-neutral-100">
+              <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden rounded-md bg-neutral-100">
                 <Image
                   fill
                   sizes="(min-width: 768px) 50vw, 94vw"
