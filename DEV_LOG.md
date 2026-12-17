@@ -114,3 +114,5 @@ Ko‘rik: ko‘rinishdagi ekranlar kesishuvi, kichik telefon CTA va reduced-moti
 
 2026-12-17 — Wesley, Amit, Jaberi, Matthew Lee va Suhyin tahlili. Veb-sayt sahifasi: 3 holat, 9 tavsiya, Oisha uchun mijoz tahrirlaydigan qoralama. 4 tilda test.
 Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashuvi va mobil cookie paneli uchun bo‘shliq tuzatildi. Oisha qoralamasi yuborilmasdan tekshirildi.
+
+2026-12-17 — React #418: Playwright traced the root head style to a collision with a first-party Google tag. Moved background to globals.css. Oisha CRM test pending.
