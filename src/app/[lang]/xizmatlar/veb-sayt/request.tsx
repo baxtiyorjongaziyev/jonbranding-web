@@ -212,20 +212,20 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
         <section id="website-consultation" aria-labelledby="consultation-title"
           className="grid scroll-mt-24 scroll-mb-28 overflow-hidden rounded-3xl bg-white text-[#0A0B0E] lg:grid-cols-[46fr_54fr] lg:rounded-[36px]">
           <figure className="relative isolate h-48 overflow-hidden bg-[#2554FF] sm:h-64 lg:h-auto lg:min-h-[550px]">
-            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_32%,#729AFF_0%,#2554FF_48%,#122C93_100%)]" />
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_32%,color-mix(in_srgb,#2554FF_64%,white)_0%,#2554FF_48%,#1D4ED8_100%)]" />
             <svg aria-hidden viewBox="0 0 500 560" className="absolute left-[73%] top-[52%] h-[150%] overflow-visible -translate-x-1/2 -translate-y-1/2 lg:left-1/2 lg:h-full" fill="none">
               {[175,200,225,250,275,300].map(r => <circle key={r} cx="250" cy="265" r={r} stroke="white" strokeOpacity=".22" />)}
             </svg>
             <Image unoptimized src="/images/cms/founder-portrait.webp" alt="" width={1122} height={1402}
               className="absolute left-[74%] top-[-4%] h-[164%] w-auto max-w-none -translate-x-1/2 lg:left-1/2 lg:top-[-2%] lg:h-[123%]"
               style={{ maskImage: 'url(/images/founder-silhouette.svg)', maskSize: '100% 100%', maskRepeat: 'no-repeat' }} />
-            <figcaption className="absolute inset-x-0 bottom-0 flex h-full flex-col justify-end lg:h-auto bg-gradient-to-r from-[#07143c]/75 via-[#07143c]/25 to-transparent p-5 pt-16 lg:bg-gradient-to-t lg:from-[#07143c]/95 lg:via-[#07143c]/50 text-white sm:p-8 sm:pt-24 lg:p-10 lg:pt-32">
+            <figcaption className="absolute inset-x-0 bottom-0 flex h-full flex-col justify-end lg:h-auto bg-gradient-to-r from-[#0A0B0E]/75 via-[#0A0B0E]/25 to-transparent p-5 pt-16 lg:bg-gradient-to-t lg:from-[#0A0B0E]/95 lg:via-[#0A0B0E]/50 text-white sm:p-8 sm:pt-24 lg:p-10 lg:pt-32">
               <strong className="block max-w-[10ch] text-2xl font-medium leading-none tracking-tight sm:max-w-none sm:text-3xl">{c.founderName}</strong>
               <span className="mt-2 block max-w-[46%] text-xs text-white/90 sm:max-w-none sm:text-sm">{c.founderRole}</span>
             </figcaption>
           </figure>
           <div className="my-auto px-5 py-7 sm:p-10 lg:p-[clamp(2.5rem,4vw,4.5rem)]">
-            <p className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#2049df]"><Clock3 aria-hidden size={18} />{labels.consultation}</p>
+            <p className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]"><Clock3 aria-hidden size={18} />{labels.consultation}</p>
             <h2 id="consultation-title" className="max-w-[16ch] text-balance text-[clamp(2rem,4vw,3.75rem)] font-semibold leading-[1.03] tracking-[-0.05em]">{c.close}</h2>
             <p className="mb-7 mt-4 max-w-md leading-relaxed text-gray-600">{c.follow}</p>
             <Consultation {...form} position="final" />
