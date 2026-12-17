@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getDictionary } from '@/lib/dictionaries';
+import { takeOishaDraft } from '@/lib/oisha-draft';
 import WebsitePage from './page';
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -63,4 +64,20 @@ it('cycles examples manually and keeps the concept label separate from live work
   fireEvent.click(screen.getByRole('button', { name: c.live }));
   expect(screen.queryByText('Diletta')).toBeNull();
   expect(screen.getByRole('link', { name: c.visit }).getAttribute('href')).toBe('/');
+});
+
+it.each(['uz', 'ru', 'en', 'zh'] as const)('offers three relevant checks and an editable draft in %s', async lang => {
+  const { websiteDevelopment: c } = await getDictionary(lang);
+  render(await WebsitePage({ params: Promise.resolve({ lang }) }));
+  const toggle = vi.fn();
+  window.addEventListener('toggleOisha', toggle, { once: true });
+  for (const [option, tip] of [[c.auditBounce, c.auditA1], [c.auditSilent, c.auditB2], [c.auditLost, c.auditC3]]) {
+    fireEvent.click(screen.getByRole('button', { name: option }));
+    expect(screen.getByText(tip)).toBeTruthy();
+  }
+  expect(toggle).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: c.auditDiscuss }));
+  expect(toggle).toHaveBeenCalledOnce();
+  expect(takeOishaDraft()).toContain(c.auditLost);
+  expect(takeOishaDraft()).toBe('');
 });

@@ -1,5 +1,6 @@
 'use client';
 
+import { takeOishaDraft } from '@/lib/oisha-draft';
 import Image from 'next/image';
 import { CreditCard, Landmark, Clock3, Layers, ArrowUpRight, Check, Pencil, CircleHelp } from 'lucide-react';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
@@ -144,9 +145,14 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
     return () => window.removeEventListener('toggleOisha', handleToggle);
   }, [chatRequest]);
 
+  const lastRequest = useRef(0);
   useEffect(() => {
-    if (chatRequest) setIsOpen(true);
-  }, [chatRequest]);
+    if (!chatRequest || lastRequest.current === chatRequest) return;
+    lastRequest.current = chatRequest;
+    setIsOpen(true);
+    const draft = takeOishaDraft();
+    if (draft && order.step === 'idle') setInputValue(current => current || draft);
+  }, [chatRequest, order.step]);
 
   useEffect(() => {
     const handler = (e: CustomEvent) => {

@@ -111,3 +111,6 @@ POSM va car wrap tariflari umumiy komponentga ajratildi. Sinov uchun ajratilgan 
 Ko‘rik: ko‘rinishdagi ekranlar kesishuvi, kichik telefon CTA va reduced-motion hydration tuzatildi. Konsept kattalashtirish, telefon/desktop ko‘rinishi va arizaga tanlov uzatilishi brauzerda tekshirildi.
 
 2026-12-17 — Veb-sayt landingining studio.module.css fayli global animatsiya nomlari testiga qo‘shildi.
+
+2026-12-17 — Wesley, Amit, Jaberi, Matthew Lee va Suhyin tahlili. Veb-sayt sahifasi: 3 holat, 9 tavsiya, Oisha uchun mijoz tahrirlaydigan qoralama. 4 tilda test.
+Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashuvi va mobil cookie paneli uchun bo‘shliq tuzatildi. Oisha qoralamasi yuborilmasdan tekshirildi.
