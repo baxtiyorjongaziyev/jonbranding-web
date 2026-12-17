@@ -148,11 +148,11 @@ export async function sendToAmoCrm(data: LeadData): Promise<AmoCrmLeadResult> {
     } catch (error) {
       try {
         const { getCloudflareContext } = await import('@opennextjs/cloudflare');
-        const env = getCloudflareContext().env as unknown as {
+        const bindings = getCloudflareContext().env as unknown as {
           WEBSITE_CRM_QUEUE?: { send(value: WebsiteOrder): Promise<void> };
         };
-        if (env.WEBSITE_CRM_QUEUE) {
-          await env.WEBSITE_CRM_QUEUE.send(order);
+        if (bindings.WEBSITE_CRM_QUEUE) {
+          await bindings.WEBSITE_CRM_QUEUE.send(order);
           return { ok: false, queued: true, error: 'Oisha CRM retry queued' };
         }
       } catch {
