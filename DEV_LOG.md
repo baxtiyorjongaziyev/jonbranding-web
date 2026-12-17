@@ -137,3 +137,7 @@ Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashu
 ## 2026-12-17 — Narxlar, vizual kompozitsiya
 - Birinchi ekranda portfolio namunasi, to‘rtta narx va ixcham tanlov. Har paketga alohida mavjud loyiha, tarjima yoki keys mavjud bo‘lmasa kategoriya bo‘yicha zaxira.
 - Mobil va desktop vizual tekshiruv. 22/42/55/72 mln, hisob, ariza va to‘lov shartlari o‘zgarmadi.
+
+## 2026-12-18 — /narxlar
+
+Paket muqovasi kattalashtirildi, portfolio galereyasi qo‘shildi. Paket tarkibi va shartlari Batafsil ichida. Alohida xizmatlar va FAQ yig‘iladi. Narxlar o‘zgarmadi. To‘rt til va paket tanlash testi yangilandi.

@@ -144,3 +144,14 @@ describe('/narxlar layout (conversion audit K-5)', () => {
     );
   });
 });
+
+it('keeps package details collapsed until requested and resets them on selection', () => {
+  const { container } = renderPage();
+  const details = () => el<HTMLDetailsElement>(container, '#package-details');
+  expect(details().open).toBe(false);
+  fireEvent.click(el(details(), 'summary'));
+  expect(details().open).toBe(true);
+  fireEvent.click(el(container, '#offer-vip'));
+  expect(details().open).toBe(false);
+  expect(el(container, '#offer-details').textContent).toContain(uz.pricingPolicy.summary.vip);
+});

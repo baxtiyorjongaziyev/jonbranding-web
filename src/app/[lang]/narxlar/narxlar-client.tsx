@@ -3,8 +3,6 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { ArrowDown, ArrowUpRight, ArrowRight, Plus, Check } from 'lucide-react';
-import { motion } from 'framer-motion';
-import type { Variants } from 'framer-motion';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { trackEvent } from '@/lib/analytics';
 import { getSalesContent, serviceCategories } from '@/lib/sales-content';
@@ -12,11 +10,6 @@ import type { SalesUi, Service, ServiceId } from '@/lib/sales-content';
 import { cn } from '@/lib/utils';
 import LeadModal from '@/components/sales/lead-modal';
 import type uz from '@/locales/uz.json';
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-};
 
 export type ServiceCase = {
   slug: string;
@@ -78,7 +71,6 @@ function ShowcaseReel({ images }: { images: string[] }) {
 
 const mono = { fontFamily: 'var(--font-mono), "JetBrains Mono", monospace' } as const;
 const numerals = { fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' } as const;
-const h2Style = { fontSize: 'clamp(28px, 3.8vw, 44px)', letterSpacing: '-0.03em', lineHeight: 1.08 } as const;
 
 function Label({ children }: { children: string }) {
   return (
@@ -88,15 +80,25 @@ function Label({ children }: { children: string }) {
   );
 }
 
+function openServices() {
+  const list = document.getElementById('services');
+  if (list instanceof HTMLDetailsElement) list.open = true;
+}
+
 /** Havola `#service-logo` kabi bo'lsa, shu xizmat qatorini ochadi (bosh sahifa va tez tanlovdan keladi). */
 function useOpenServiceFromHash() {
   useEffect(() => {
     const openFromHash = () => {
       // Xizmat id'lari ASCII: dekodlash shart emas (noto'g'ri `%` URIError tashlardi).
       const id = window.location.hash.slice(1);
-      if (!id.startsWith('service-')) return;
+
+      if (id !== 'services' && !id.startsWith('service-')) return;
       const target = document.getElementById(id);
-      if (target instanceof HTMLDetailsElement) target.open = true;
+      if (target instanceof HTMLDetailsElement) {
+        openServices();
+        target.open = true;
+        target.scrollIntoView?.({ block: 'start' });
+      }
     };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
@@ -369,7 +371,10 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
             : 'brandbook'
     )[0] ??
     cases[0];
-  const position = offers.indexOf(current) + 1;
+
+  const gallery = cases
+    .filter((item) => !Object.values(covers).includes(item.slug) && item.slug !== example?.slug)
+    .slice(0, 4);
   const displayName = (name: string) =>
     name.length > 8 || name === 'VIP' ? name : name.slice(0, 1) + name.slice(1).toLowerCase();
   const rows = Array.from(new Set(offers.flatMap((pkg) => pkg.features)));
@@ -383,16 +388,17 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
           <a
             className="hidden min-h-11 items-center gap-4 border-b border-black text-sm font-medium hover:text-[#2554FF] md:inline-flex"
             href="#services"
+            onClick={openServices}
           >
             {policy.priceList}
             <ArrowDown size={17} />
           </a>
         </div>
-        <div className="grid gap-x-[5%] gap-y-4 pb-8 lg:grid-cols-[1.07fr_1fr] lg:pb-14">
+        <div className="grid gap-x-[4%] gap-y-4 pb-8 lg:grid-cols-[1.55fr_1fr] lg:pb-14">
           {example && (
             <a
               key={example.slug}
-              className="group relative block aspect-[1.72] overflow-hidden rounded-[4px] bg-neutral-100 lg:aspect-auto lg:min-h-[520px]"
+              className="group relative block aspect-[1.1] sm:aspect-[1.75] overflow-hidden rounded-[4px] bg-neutral-100 lg:aspect-[1.3] lg:self-start lg:sticky lg:top-24"
               href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
               aria-label={policy.selection + ' · ' + example.title}
             >
@@ -402,20 +408,17 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
                 alt={example.title}
                 fill
                 priority
-                sizes="(min-width: 1360px) 620px, (min-width: 1024px) 49vw, 94vw"
+                sizes="(min-width: 1360px) 760px, (min-width: 1024px) 59vw, 94vw"
               />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pb-4 pt-16 text-white sm:px-7 sm:pb-7">
-                <span className="flex flex-col gap-1">
-                  <span className="text-xs text-white/90">{policy.selection}</span>
-                  <strong className="text-lg font-medium tracking-tight sm:text-2xl">{example.title}</strong>
-                </span>
+                <strong className="text-lg font-medium tracking-tight sm:text-2xl">{example.title}</strong>
                 <span className="grid size-11 place-items-center rounded-full border border-white/70">
                   <ArrowUpRight size={22} />
                 </span>
               </div>
             </a>
           )}
-          <div className={cn('min-w-0', !example && 'lg:col-span-2')}>
+          <div className={cn('min-w-0 lg:self-center', !example && 'lg:col-span-2')}>
             <div
               role="group"
               aria-label={policy.title + ' ' + policy.accent}
@@ -445,22 +448,36 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
               ))}
             </div>
             <div id="offer-details" aria-live="polite" aria-atomic="true" className="pt-3 sm:pt-8">
-              <div className="flex items-baseline justify-between gap-3">
-                <h2
-                  className={cn(
-                    'font-semibold leading-[1.08] tracking-[-0.045em]',
-                    current.id === 'identity' ? 'text-3xl sm:text-4xl' : 'text-[38px] sm:text-[56px]'
-                  )}
-                >
-                  {displayName(current.name)}
-                </h2>
-                <span aria-hidden="true" className="whitespace-nowrap font-mono text-xs text-neutral-600">
-                  0{position} / 0{offers.length}
-                </span>
-              </div>
+              <h2
+                className={cn(
+                  'font-semibold leading-[1.08] tracking-[-0.045em]',
+                  current.id === 'identity' ? 'text-3xl sm:text-4xl' : 'text-[38px] sm:text-[56px]'
+                )}
+              >
+                {displayName(current.name)}
+              </h2>
               <p className="mt-2 max-w-md text-[15px] leading-relaxed text-neutral-600 sm:text-base">
-                {current.audience}
+                {policy.summary[current.id]}
               </p>
+              <p className="my-4 sm:my-7 text-[28px] font-semibold tracking-[-0.04em] tabular-nums sm:text-4xl">
+                {current.price} <span className="text-base font-normal tracking-normal">{ui.currency}</span>
+              </p>
+              <button
+                id="package-cta"
+                type="button"
+                onClick={() => openModal(current.name + ' ' + ui.modal.packageSuffix)}
+                className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[4px] bg-[#2554FF] px-5 text-left font-semibold text-white hover:bg-[#1D4ED8]"
+              >
+                {policy.ask}
+                <ArrowRight size={22} />
+              </button>
+            </div>
+
+            <details key={current.id} id="package-details" className="group mt-2">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-medium">
+                {ui.services.details}
+                <Plus size={19} className="group-open:rotate-45" aria-hidden="true" />
+              </summary>
               <ul className="my-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:my-7" aria-label={policy.included}>
                 {current.features.map((f) => (
                   <li className="flex gap-2 text-[14px] leading-5 sm:text-[15px]" key={f}>
@@ -485,31 +502,22 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
                   </strong>
                 </span>
               </div>
-              <div className="my-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 sm:my-6">
-                <p className="text-[28px] font-semibold tracking-[-0.04em] tabular-nums sm:text-4xl">
-                  {current.price} <span className="text-base font-normal tracking-normal">{ui.currency}</span>
+              <div className="my-4 text-xs leading-5 sm:text-sm">
+                <p className="text-neutral-600">
+                  {policy.fromLabel} {current.separate}
                 </p>
-                <div className="text-xs leading-5 sm:text-sm">
-                  <p className="text-neutral-600">
-                    {policy.fromLabel} {current.separate}
-                  </p>
-                  <p className="font-medium text-[#2554FF]">
-                    {policy.save} {current.saving} {ui.currency}
-                  </p>
-                </div>
+                <p className="font-medium text-[#2554FF]">
+                  {policy.save} {current.saving} {ui.currency}
+                </p>
               </div>
-              <button
-                id="package-cta"
-                type="button"
-                onClick={() => openModal(current.name + ' ' + ui.modal.packageSuffix)}
-                className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[4px] bg-[#2554FF] px-5 text-left font-semibold text-white hover:bg-[#1D4ED8]"
-              >
-                {policy.ask}
-                <ArrowRight size={22} />
-              </button>
-            </div>
+
+              <p className="text-sm leading-relaxed text-neutral-600">
+                {policy.payment} {policy.terms} {current.id !== 'identity' && ui.packages.note}
+              </p>
+            </details>
             <a
               href="#services"
+              onClick={openServices}
               className="mt-3 flex min-h-11 items-center justify-between text-sm font-medium md:hidden"
             >
               {policy.priceList}
@@ -549,152 +557,92 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
             </table>
           </div>
         </details>
-        <div className="grid gap-4 py-9 md:grid-cols-3">
-          <h2 className="text-2xl font-semibold">{ui.process.paymentTitle}</h2>
-          <p className="leading-relaxed">{policy.payment}</p>
-          <p className="leading-relaxed">
-            {policy.terms} {ui.packages.note}
-          </p>
-        </div>
-      </section>
-      {/* ALOHIDA XIZMATLAR — YIG'ILADIGAN RO'YXAT */}
-      <section id="services" className="scroll-mt-16 border-t border-neutral-200 px-5 py-14 sm:px-8 md:py-20">
-        <div className="mx-auto max-w-5xl">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="max-w-2xl mb-10"
-          >
-            <h2 className="font-bold" style={h2Style}>
-              {policy.priceList}
-            </h2>
-            <p className="mt-4 text-neutral-600" style={{ fontSize: 17, lineHeight: 1.65, maxWidth: '46ch' }}>
-              {ui.services.sub}
-            </p>
-          </motion.div>
 
-          <div className="flex flex-col gap-12">
-            {SERVICE_GROUPS.map((group) => (
-              <div key={group.title}>
-                <h3
-                  className="border-b border-neutral-900 pb-3 text-[11px] uppercase text-neutral-900"
-                  style={{ ...mono, letterSpacing: '0.12em' }}
+        {gallery.length > 0 && (
+          <section className="py-12 sm:py-20">
+            <h2 className="mb-6 text-3xl font-semibold tracking-tight sm:text-5xl">{policy.sample}</h2>
+            <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2">
+              {gallery.map((item) => (
+                <a
+                  className="group block"
+                  key={item.slug}
+                  href={getLocalizedPath(lang, '/portfolio/' + item.slug)}
                 >
-                  {group.title}
-                </h3>
-                {group.items.map((service) => (
-                  <ServiceRow
-                    lang={lang}
-                    key={service.id}
-                    service={service}
-                    number={serviceNumbers.get(service.id) ?? 0}
-                    ui={ui}
-                    cases={casesFor(service.id)}
-                    showcase={showcase}
-                    onCta={openModal}
-                  />
-                ))}
-              </div>
-            ))}
-          </div>
-
-          <p
-            className="mt-10 text-center text-[11px] uppercase text-neutral-600"
-            style={{ ...mono, letterSpacing: '0.06em' }}
-          >
-            {ui.services.note}
-          </p>
-        </div>
-      </section>
-      {/* FAQ */}
-      <section className="border-t border-neutral-200 px-5 py-14 sm:px-8 md:py-20">
-        <div className="mx-auto max-w-3xl">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="mb-12 text-center"
-          >
-            <h2 className="font-bold" style={h2Style}>
-              {ui.faq.pre} <span className="serif-highlight">{ui.faq.hi}</span>
-            </h2>
-          </motion.div>
-
-          <div className="flex flex-col">
-            {FAQS.map((faq) => (
-              <motion.details
-                key={faq.q}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                className="group border-b border-neutral-200 py-5"
-              >
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-[17px] font-medium marker:hidden">
-                  {faq.q}
-                  <span
-                    aria-hidden="true"
-                    className="mt-1 shrink-0 text-neutral-600 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
-                  >
-                    +
+                  <div className="relative aspect-[1.55] overflow-hidden rounded-[4px] bg-neutral-100">
+                    <Image
+                      src={item.coverImage}
+                      alt=""
+                      fill
+                      sizes="(min-width:1360px) 630px,(min-width:640px) 47vw,94vw"
+                      className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                    />
+                  </div>
+                  <span className="flex min-h-11 items-center justify-between font-medium sm:text-xl">
+                    {item.title}
+                    <ArrowUpRight aria-hidden="true" size={20} />
                   </span>
-                </summary>
-                <p className="mt-4 text-[15px] text-neutral-600" style={{ lineHeight: 1.65, maxWidth: '60ch' }}>
-                  {faq.a}
-                </p>
-              </motion.details>
-            ))}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+        <details id="services" className="group/list scroll-mt-24 border-y border-neutral-300">
+          <summary className="flex cursor-pointer list-none items-center justify-between py-6 text-xl font-semibold">
+            {policy.priceList}
+            <Plus aria-hidden="true" className="group-open/list:rotate-45" />
+          </summary>
+          <div className="py-8">
+            <div className="flex flex-col gap-12">
+              {SERVICE_GROUPS.map((group) => (
+                <div key={group.title}>
+                  <h3
+                    className="border-b border-neutral-900 pb-3 text-[11px] uppercase text-neutral-900"
+                    style={{ ...mono, letterSpacing: '0.12em' }}
+                  >
+                    {group.title}
+                  </h3>
+                  {group.items.map((service) => (
+                    <ServiceRow
+                      lang={lang}
+                      key={service.id}
+                      service={service}
+                      number={serviceNumbers.get(service.id) ?? 0}
+                      ui={ui}
+                      cases={casesFor(service.id)}
+                      showcase={showcase}
+                      onCta={openModal}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            <p
+              className="mt-10 text-center text-[11px] uppercase text-neutral-600"
+              style={{ ...mono, letterSpacing: '0.06em' }}
+            >
+              {ui.services.note}
+            </p>
           </div>
-        </div>
+        </details>
+        <details className="group/list mb-16 border-b border-neutral-300">
+          <summary className="flex cursor-pointer list-none items-center justify-between py-6 text-xl font-semibold">
+            <span>
+              {ui.faq.pre} {ui.faq.hi}
+            </span>
+            <Plus aria-hidden="true" className="group-open/list:rotate-45" />
+          </summary>
+          {FAQS.map((faq) => (
+            <details key={faq.q} className="group border-t border-neutral-200">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-5 font-medium">
+                {faq.q}
+                <Plus aria-hidden="true" className="shrink-0 group-open:rotate-45" />
+              </summary>
+              <p className="max-w-3xl pb-6 leading-relaxed text-neutral-600">{faq.a}</p>
+            </details>
+          ))}
+        </details>
       </section>
-
-      {/* CTA BLOK */}
-      <section className="px-5 sm:px-8 py-20 md:py-28 bg-black text-white text-center">
-        <motion.h2
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="mx-auto max-w-2xl font-bold"
-          style={{ fontSize: 'clamp(28px, 4vw, 46px)', letterSpacing: '-0.03em', lineHeight: 1.08, color: '#fff' }}
-        >
-          {ui.cta.pre} <span className="serif-highlight">{ui.cta.hi}</span>
-        </motion.h2>
-        <motion.p
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="mx-auto mt-5 text-neutral-300"
-          style={{ fontSize: 17, lineHeight: 1.65, maxWidth: '42ch' }}
-        >
-          {ui.cta.sub}
-        </motion.p>
-        <motion.button
-          type="button"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          onClick={() => openModal(ui.notSure)}
-          className="mt-8 rounded-md bg-white text-black font-semibold px-8 py-4 text-sm hover:opacity-90 transition-opacity"
-        >
-          {ui.cta.button}
-        </motion.button>
-      </section>
-
-      {/* FOOTER ABOVE */}
-      <p
-        className="px-5 py-10 text-center text-[11px] uppercase text-neutral-600"
-        style={{ ...mono, letterSpacing: '0.06em', lineHeight: 1.7 }}
-      >
-        {ui.footnote}
-      </p>
-
-      {/* Har tugma "... bo'yicha maslahat" — shuning uchun oyna ham maslahat oynasi, xizmat oldindan belgilangan. */}
       <LeadModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
