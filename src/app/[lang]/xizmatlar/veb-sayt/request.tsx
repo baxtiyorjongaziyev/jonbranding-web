@@ -3,13 +3,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowUpRight, Check, Plus, Monitor, Smartphone, PanelsTopLeft, Layers, HelpCircle, MousePointerClick, ShieldCheck, Inbox } from 'lucide-react';
+import { ArrowUpRight, Check, Plus, Monitor, Smartphone, PanelsTopLeft, Layers, HelpCircle } from 'lucide-react';
+import { Consultation, type Labels } from './consultation';
 import type uz from '@/locales/uz.json';
 import { cn } from '@/lib/utils';
 
 type Copy = typeof uz.websiteDevelopment;
 
-export default function WebsiteLanding({ copy: c, exampleHref }: { copy: Copy; exampleHref: string }) {
+export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: { copy: Copy; exampleHref: string; lang: string; labels: Labels }) {
   const [choice, setChoice] = useState<number | null>(null);
   const [preview, setPreview] = useState<'landing' | 'company'>('company');
   const [mobile, setMobile] = useState(false);
@@ -20,27 +21,44 @@ export default function WebsiteLanding({ copy: c, exampleHref }: { copy: Copy; e
     [c.unsure, c.unsure, c.unsureWhy],
   ];
   const selected = choice === null ? null : choices[choice];
-  const request = (section: string, label: string) => {
-    const service = selected ? [c.title, selected[1]].join(' — ') : c.title;
+  const request = (section: string, label: string, variant?: string) => {
+    const service = variant ? [c.title, variant].join(' — ') : selected ? [c.title, selected[1]].join(' — ') : c.title;
     window.dispatchEvent(new CustomEvent('openContactModal', {
       detail: { service, source: 'website_development', intent: 'project', section, ctaText: label },
     }));
   };
-  const action = 'inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#2554FF] px-6 py-4 font-semibold text-white hover:bg-[#1D4ED8]';
-  const wrap = 'mx-auto max-w-[1320px] px-5 md:px-10';
+  const service = selected ? [c.title, selected[1]].join(' — ') : c.title;
+  const form = { labels, lang, service, received: c.received, invalid: c.invalid };
+  const steps = [[c.meeting, c.meetingText], [c.plan, c.planText], [c.design, c.designText], [c.launch, c.launchText]];
+  const portrait = (
+    <Image unoptimized priority src="/images/cms/founder-portrait.webp" alt="" width={1122} height={1402}
+      className="h-auto w-full grayscale" style={{ clipPath: 'polygon(34.22% 20.47%, 34.14% 17.48%, 34.85% 14.48%, 36.10% 12.62%, 38.41% 10.98%, 41.27% 9.42%, 44.74% 8.56%, 48.22% 8.35%, 52.32% 8.84%, 55.35% 9.91%, 57.04% 11.63%, 57.66% 14.12%, 57.40% 16.76%, 56.86% 18.62%, 57.13% 20.47%, 56.77% 22.40%, 55.88% 25.25%, 54.81% 28.17%, 52.85% 31.31%, 51.34% 33.24%, 50.53% 33.88%, 51.69% 35.24%, 56.15% 37.87%, 60.07% 40.73%, 63.28% 43.37%, 67.56% 45.65%, 69.34% 47.22%, 71.30% 50.64%, 74.96% 54.64%, 78.43% 57.13%, 78.79% 59.13%, 81.46% 60.98%, 82.98% 63.48%, 82.98% 66.26%, 81.82% 68.83%, 79.86% 70.33%, 78.52% 70.97%, 75.94% 74.04%, 73.71% 75.18%, 72.19% 77.46%, 70.05% 78.67%, 68.36% 80.60%, 69.16% 84.95%, 69.70% 89.44%, 69.88% 93.37%, 69.07% 96.79%, 67.11% 100.00%, 24.87% 100.00%, 26.20% 92.23%, 27.36% 85.02%, 28.52% 78.60%, 28.43% 72.90%, 27.36% 68.83%, 24.60% 60.84%, 22.37% 55.28%, 21.48% 51.43%, 21.48% 45.44%, 22.37% 42.15%, 24.24% 39.87%, 26.83% 38.73%, 30.57% 36.95%, 34.31% 35.31%, 36.81% 33.52%, 38.32% 31.03%, 37.88% 28.32%, 35.65% 27.67%, 34.05% 25.61%, 32.89% 23.75%, 32.44% 21.61%, 33.07% 20.47%)' }} />
+  );
   return (
-    <div className="bg-white text-[#0A0B0E]">
-      <section className={cn(wrap, 'grid items-center gap-12 pb-12 pt-24 md:pt-32 lg:grid-cols-[0.95fr_1.05fr]')}>
-        <div>
-          <h1 className="text-sm font-semibold uppercase tracking-widest text-[#2554FF]">{c.title}</h1>
-          <p className="mt-6 text-balance text-4xl font-semibold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">{c.headline}</p>
-          <p className="my-8 max-w-xl text-lg leading-relaxed text-gray-600">{c.lead}</p>
-          <button type="button" onClick={() => request('hero', c.cta)} className={action}>{c.cta}<ArrowUpRight aria-hidden /></button>
-        </div>
-        <figure className="min-w-0">
-          <div className="relative flex aspect-[5/4] items-center justify-center overflow-hidden rounded-3xl bg-[#2554FF]">
+    <div className="bg-zinc-100 px-3 pb-14 pt-24 text-[#0A0B0E] sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1440px]">
+        <section className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-b from-white to-zinc-200 lg:grid lg:min-h-[630px] lg:grid-cols-[1fr_34%] lg:items-end lg:gap-6 lg:p-12 xl:p-16">
+          <div className="relative self-start px-5 pb-0 pt-8 sm:px-10 lg:static lg:p-0">
+            <div className="relative z-10 lg:max-w-[58%]">
+              <h1 className="mb-5 text-sm font-semibold text-[#1D4ED8]">{c.title}</h1>
+              <p className="max-w-[16ch] text-balance text-[clamp(2rem,7.8vw,3.6rem)] font-medium leading-[1.02] tracking-[-0.05em] lg:text-[clamp(2.75rem,4.5vw,4.5rem)]">{c.pitch}</p>
+              <p className="mt-5 max-w-[41ch] sm:max-lg:max-w-[58%] text-base leading-snug text-gray-600 sm:text-lg">{c.reason}</p>
+              <div className="mt-7 mb-4 min-h-[132px] max-w-[54%] border-l-2 border-[#2554FF] pl-3 sm:max-w-[16rem] lg:mb-0 lg:min-h-0">
+                <p className="font-semibold leading-tight sm:text-xl">{labels.consultation}</p>
+                <a href="#website-examples" className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm text-[#1D4ED8]">{c.browse}<ArrowUpRight size={16} aria-hidden className="shrink-0" /></a>
+              </div>
+            </div>
+            <div className="pointer-events-none absolute -bottom-[88px] -right-[8%] w-[65%] max-w-[220px] sm:-bottom-24 sm:-right-4 sm:max-w-[330px] lg:-bottom-[15%] lg:left-[49%] lg:w-[54%] lg:max-w-[550px] lg:-translate-x-[38%]">{portrait}</div>
+          </div>
+          <div className="relative z-10 lg:-ml-8"><Consultation {...form} position="hero" /></div>
+        </section>
+
+        <section id="website-examples" className="scroll-mt-24 pt-4">
+          <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+        <figure className="flex min-w-0 flex-col justify-center rounded-[28px] bg-white p-3">
+          <div className="relative flex aspect-[5/3] items-center justify-center overflow-hidden rounded-3xl bg-[#2554FF]">
             <div className={cn('overflow-hidden bg-white shadow-2xl ring-1 ring-black/10 transition-transform motion-reduce:transition-none',
-              mobile ? 'w-[34%] rounded-[12%/6%] border-[5px] border-[#0A0B0E]' : 'w-[89%] rounded-xl')}>
+              mobile ? 'w-[27%] rounded-[12%/6%] border-[5px] border-[#0A0B0E]' : 'w-[82%] rounded-xl')}>
               {!mobile && <div aria-hidden className="flex items-center gap-1 border-b bg-gray-100 px-3 py-2">
                 {[1,2,3].map(n => <span key={n} className="size-1.5 rounded-full bg-gray-400" />)}
                 <span className="mx-auto pr-6 font-mono text-[10px] text-gray-600">jonbranding.uz</span>
@@ -51,14 +69,7 @@ export default function WebsiteLanding({ copy: c, exampleHref }: { copy: Copy; e
             </div>
           </div>
           <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap gap-1">
-              {(['company','landing'] as const).map(key => (
-                <button key={key} type="button" aria-pressed={preview === key} onClick={() => setPreview(key)}
-                  className="min-h-11 rounded-full px-3 text-sm font-medium text-gray-600 aria-pressed:bg-blue-50 aria-pressed:text-[#1D4ED8]">
-                  {key === 'company' ? c.corporate : c.landing}
-                </button>
-              ))}
-            </div>
+            <Link href={exampleHref} className="inline-flex min-h-11 items-center gap-2 pl-2 text-sm font-medium text-[#1D4ED8]">{c.example}<ArrowUpRight size={16} aria-hidden /></Link>
             <div className="flex">
               <button type="button" aria-label={c.desktopView} aria-pressed={!mobile} onClick={() => setMobile(false)}
                 className="grid size-11 place-items-center rounded-full text-gray-500 aria-pressed:bg-[#0A0B0E] aria-pressed:text-white"><Monitor size={19} /></button>
@@ -67,9 +78,27 @@ export default function WebsiteLanding({ copy: c, exampleHref }: { copy: Copy; e
             </div>
           </figcaption>
         </figure>
-      </section>
-      <section className={cn(wrap, 'pb-16')}>
-        <div className="rounded-3xl bg-slate-50 p-5 sm:p-9">
+            <div className="flex flex-col justify-between rounded-[28px] bg-white p-6 sm:p-10">
+              <div>
+                <h2 className="text-4xl font-medium leading-none tracking-tight sm:text-5xl">{c.gallery}</h2>
+                <p className="mt-4 text-gray-600">{c.compare}</p>
+              </div>
+              <div className="mt-8">
+                <div className="grid grid-cols-2 gap-3">
+                  {(['company','landing'] as const).map(key => (
+                    <button key={key} type="button" aria-pressed={preview === key} onClick={() => { setPreview(key); setChoice(null); }}
+                      className="overflow-hidden rounded-2xl border-2 border-gray-100 p-1 text-left aria-pressed:border-[#2554FF]">
+                      <Image unoptimized src={`/images/${key}1280.jpg`} width={1088} height={697} alt="" className="w-full rounded-xl" />
+                      <span className="block px-2 py-3 text-sm font-medium">{key === 'company' ? c.corporate : c.landing}</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="my-5 text-gray-600">{preview === 'company' ? c.corporateText : c.landingText}</p>
+                <button type="button" onClick={() => request('example', c.cta, title)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0A0B0E] px-5 py-3 font-medium text-white">{c.cta}<ArrowUpRight size={18} aria-hidden /></button>
+              </div>
+            </div>
+          </div>
+          <div className="mt-4 rounded-[28px] bg-white p-6 sm:p-10">
           <h2 id="website-goal" className="text-2xl font-semibold">{c.question}</h2>
           <div role="group" aria-labelledby="website-goal" className="my-6 grid gap-3 md:grid-cols-3">
             {choices.map(([goal], index) => (
@@ -98,43 +127,38 @@ export default function WebsiteLanding({ copy: c, exampleHref }: { copy: Copy; e
           </div>
         </div>
       </section>
-      <section className={cn(wrap, 'pb-20')}>
-        <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">{c.benefits}</h2>
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
-          {[[c.explain, c.explainBody], [c.trust, c.trustBody], [c.capture, c.captureBody]].map(([title, body], i) => (
-            <div key={title} className="border-t border-gray-200 pt-5">
-              <span aria-hidden className="inline-flex text-[#2554FF]">
-                {i === 0 ? <MousePointerClick size={36} /> : i === 1 ? <ShieldCheck size={36} /> : <Inbox size={36} />}
-              </span>
-              <h3 className="mb-3 mt-6 text-2xl font-semibold">{title}</h3>
-              <p className="leading-relaxed text-gray-600">{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="bg-[#0A0B0E] py-16 text-white">
-        <div className={cn(wrap, 'grid gap-6 md:grid-cols-2')}>
-          <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">{c.demo}</h2>
-          <div><p className="max-w-lg text-lg leading-relaxed">{c.demoBody}</p>
-            <Link className="mt-4 inline-flex min-h-12 items-center gap-2 underline underline-offset-4" href={exampleHref} target="_blank" rel="noopener">{c.example}<ArrowUpRight aria-hidden /></Link>
+        <section className="py-14 lg:py-20">
+          <h2 className="mb-7 text-4xl font-medium tracking-tight sm:text-5xl">{c.process}</h2>
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map(([heading, body], i) => (
+              <li key={heading} className={cn('rounded-[28px] p-6', i === 3 ? 'bg-[#0A0B0E] text-white' : 'bg-white')}>
+                <span aria-hidden className={cn('text-6xl tracking-tighter', i === 3 ? 'text-blue-400' : 'text-zinc-200')}>0{i + 1}</span>
+                <h3 className="mb-2 mt-10 text-2xl font-medium">{heading}</h3>
+                <p className="leading-snug opacity-80">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section className="mb-14 grid gap-6 lg:grid-cols-[2fr_3fr]">
+          <h2 className="max-w-[14ch] text-4xl font-medium leading-none tracking-tight sm:text-5xl">{labels.faq}</h2>
+          <div className="space-y-2">
+            {[[c.cost,c.note],[c.start,c.startBody],[c.update,c.updateBody],[c.hosting,c.hostingBody]].map(([q,a], i) => (
+              <details key={q} open={i === 0} className="group rounded-2xl bg-white px-6">
+                <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 font-medium">{q}<Plus aria-hidden className="shrink-0 group-open:rotate-45" /></summary>
+                <p className="pb-6 text-gray-600">{a}</p>
+              </details>
+            ))}
           </div>
-        </div>
-      </section>
-      <section className={cn(wrap, 'grid gap-12 py-20 lg:grid-cols-2')}>
-        <div>
-          {[[c.start,c.startBody],[c.cost,c.note],[c.update,c.updateBody],[c.hosting,c.hostingBody]].map(([q,a]) => (
-            <details key={q} className="group border-b border-gray-200">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 py-6 text-lg font-semibold">{q}<Plus aria-hidden className="shrink-0 group-open:rotate-45" /></summary>
-              <p className="pb-6 leading-relaxed text-gray-600">{a}</p>
-            </details>
-          ))}
-        </div>
-        <div className="lg:pl-12">
-          <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">{c.close}</h2>
-          <p className="my-6 text-lg text-gray-600">{c.follow}</p>
-          <button type="button" onClick={() => request('footer', c.ask)} className={action}>{c.ask}<ArrowUpRight aria-hidden /></button>
-        </div>
-      </section>
+        </section>
+        <section className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-r from-[#0A0B0E] via-[#0A0B0E] to-[#2554FF] text-white sm:p-10 lg:p-14">
+          <div className="relative z-10 sm:max-w-[60%]">
+            <h2 className="p-6 text-4xl font-medium leading-none tracking-tight sm:p-0 sm:text-5xl"><span className="text-white">{c.close}</span></h2>
+            <p className="mb-5 max-w-md px-6 text-white/80 sm:mt-5 sm:px-0">{c.follow}</p>
+            <Consultation {...form} position="final" />
+          </div>
+          <div className="absolute -bottom-20 right-0 hidden w-[46%] max-w-[510px] sm:block">{portrait}</div>
+        </section>
+      </div>
     </div>
   );
 }
