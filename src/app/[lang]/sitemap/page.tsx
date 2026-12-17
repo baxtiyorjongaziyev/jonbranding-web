@@ -90,6 +90,7 @@ const SitemapPage = async (props: Props) => {
         { href: '/xizmatlar/brandbook', label: t.links?.brandbook || 'Brendbuk', icon: Book },
         { href: '/xizmatlar/qadoq-dizayni', label: t.links?.packaging_design || 'Qadoq dizayni', icon: Package },
         { href: '/xizmatlar/car-wrap-design', label: t.links?.car_wrap_design || 'Creative Car Wrap Design', icon: Truck },
+        { href: '/xizmatlar/veb-sayt', label: dictionary.websiteDevelopment.title, icon: Target },
         { href: '/xizmatlar/targeting', label: t.links?.targeting || 'Targeting reklama', icon: Target },
         { href: '/xizmatlar', label: t.links?.services_prices || 'Xizmatlar va narxlar', icon: List },
         { href: '/brand-strategy', label: t.links?.brand_strategy || 'Brend strategiyasi', icon: BrainCircuit },

@@ -1,4 +1,16 @@
 {
+  "websiteDevelopment": {
+    "title": "网站开发",
+    "description": "我们设计并开发落地页和企业网站。",
+    "quote": "按项目报价",
+    "intro": "访客进入网站后，应能快速了解您的产品或服务、查看作品并轻松联系您。",
+    "landing": "落地页",
+    "landingText": "用一个页面介绍一款产品或一项服务，并收集客户咨询。",
+    "corporate": "企业网站",
+    "corporateText": "分别展示公司介绍、服务、项目案例和联系方式。",
+    "note": "确认页面数量和所需功能后，我们会提供报价和工期。",
+    "cta": "洽谈网站项目"
+  },
   "header": {
     "portfolio": "作品集",
     "founder": "创始人",
@@ -21,7 +33,9 @@
     "corporate_style_simple": "所有接触点上的标志、颜色和字体的统一外观。",
     "packaging_design": "包装设计",
     "packaging_design_desc": "吸引人的设计，使您的产品在货架上脱颖而出。",
+    "webDevelopment": "网站开发",
     "targeting": "定向广告",
+    "webDevelopment_desc": "我们设计并开发落地页和企业网站。",
     "targeting_desc": "Instagram、Telegram、Google 和 TikTok 广告的设置与管理。",
     "patent": "商标注册",
     "patent_desc": "将您的品牌名称注册为商标。",
@@ -115,6 +129,7 @@
     "logo_design": "标志设计",
     "corporate_style": "企业形象",
     "packaging_design": "包装设计",
+    "webDevelopment": "网站开发",
     "targeting": "定向广告",
     "additional": "附加",
     "service_prices": "服务与价格",
@@ -255,6 +270,7 @@
       "brandbook": "品牌手册",
       "corporate_style": "企业形象",
       "packaging_design": "包装设计",
+      "webDevelopment": "网站开发",
       "targeting": "定向广告",
       "logo_design": "标志设计",
       "patent_calculator": "专利计算器",
