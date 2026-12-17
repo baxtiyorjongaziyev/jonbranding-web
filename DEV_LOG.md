@@ -122,3 +122,5 @@ Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashu
 2026-12-17 — Oisha website test accepted by Telegram but CRM unconfirmed. Route phone leads via configured Oisha /api/leads with verified ID, no second writer.
 
 2026-12-17 — Cloudflare rejected redirect:error before Oisha. Use manual fail-closed redirect, scoped bearer and Cloudflare queue with isolated retries and dead-letter queue.
+
+2026-12-17 — Website closing consultation redesigned across four locales. Original portrait with hand-traced SVG silhouette, blue portrait panel and integrated white form. Local visual QA 320/375/768/1024/1366: balanced heading, lightened face on mobile, fixed clipped rings. Website tests 11/11.

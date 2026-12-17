@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpRight, Check, Plus, Monitor, Smartphone, PanelsTopLeft, Layers, HelpCircle } from 'lucide-react';
 import { openOishaDraft } from '@/lib/oisha-draft';
-import { MousePointerClick, Images, MessagesSquare, ArrowRight } from 'lucide-react';
+import { Clock3, MousePointerClick, Images, MessagesSquare, ArrowRight } from 'lucide-react';
 import { StudioHero, Concepts } from './showcase';
 import { Consultation, type Labels } from './consultation';
 import type uz from '@/locales/uz.json';
@@ -87,10 +87,6 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
   };
   const form = { labels, lang, service, received: c.received, invalid: c.invalid };
   const steps = [[c.meeting, c.meetingText], [c.plan, c.planText], [c.design, c.designText], [c.launch, c.launchText]];
-  const portrait = (
-    <Image unoptimized priority src="/images/cms/founder-portrait.webp" alt="" width={1122} height={1402}
-      className="h-auto w-full grayscale" style={{ clipPath: 'polygon(34.22% 20.47%, 34.14% 17.48%, 34.85% 14.48%, 36.10% 12.62%, 38.41% 10.98%, 41.27% 9.42%, 44.74% 8.56%, 48.22% 8.35%, 52.32% 8.84%, 55.35% 9.91%, 57.04% 11.63%, 57.66% 14.12%, 57.40% 16.76%, 56.86% 18.62%, 57.13% 20.47%, 56.77% 22.40%, 55.88% 25.25%, 54.81% 28.17%, 52.85% 31.31%, 51.34% 33.24%, 50.53% 33.88%, 51.69% 35.24%, 56.15% 37.87%, 60.07% 40.73%, 63.28% 43.37%, 67.56% 45.65%, 69.34% 47.22%, 71.30% 50.64%, 74.96% 54.64%, 78.43% 57.13%, 78.79% 59.13%, 81.46% 60.98%, 82.98% 63.48%, 82.98% 66.26%, 81.82% 68.83%, 79.86% 70.33%, 78.52% 70.97%, 75.94% 74.04%, 73.71% 75.18%, 72.19% 77.46%, 70.05% 78.67%, 68.36% 80.60%, 69.16% 84.95%, 69.70% 89.44%, 69.88% 93.37%, 69.07% 96.79%, 67.11% 100.00%, 24.87% 100.00%, 26.20% 92.23%, 27.36% 85.02%, 28.52% 78.60%, 28.43% 72.90%, 27.36% 68.83%, 24.60% 60.84%, 22.37% 55.28%, 21.48% 51.43%, 21.48% 45.44%, 22.37% 42.15%, 24.24% 39.87%, 26.83% 38.73%, 30.57% 36.95%, 34.31% 35.31%, 36.81% 33.52%, 38.32% 31.03%, 37.88% 28.32%, 35.65% 27.67%, 34.05% 25.61%, 32.89% 23.75%, 32.44% 21.61%, 33.07% 20.47%)' }} />
-  );
   return (
     <div className="bg-zinc-100 pt-16 text-[#0A0B0E] md:pt-20">
       <StudioHero c={c} onContact={() => request('hero', c.ask)} />
@@ -213,13 +209,27 @@ export default function WebsiteLanding({ copy: c, exampleHref, lang, labels }: {
             ))}
           </div>
         </section>
-        <section className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-r from-[#0A0B0E] via-[#0A0B0E] to-[#2554FF] text-white sm:p-10 lg:p-14">
-          <div className="relative z-10 sm:max-w-[60%]">
-            <h2 className="p-6 text-4xl font-medium leading-none tracking-tight sm:p-0 sm:text-5xl"><span className="text-white">{c.close}</span></h2>
-            <p className="mb-5 max-w-md px-6 text-white/80 sm:mt-5 sm:px-0">{c.follow}</p>
+        <section id="website-consultation" aria-labelledby="consultation-title"
+          className="grid scroll-mt-24 scroll-mb-28 overflow-hidden rounded-3xl bg-white text-[#0A0B0E] lg:grid-cols-[46fr_54fr] lg:rounded-[36px]">
+          <figure className="relative isolate h-48 overflow-hidden bg-[#2554FF] sm:h-64 lg:h-auto lg:min-h-[550px]">
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_32%,#729AFF_0%,#2554FF_48%,#122C93_100%)]" />
+            <svg aria-hidden viewBox="0 0 500 560" className="absolute left-[73%] top-[52%] h-[150%] overflow-visible -translate-x-1/2 -translate-y-1/2 lg:left-1/2 lg:h-full" fill="none">
+              {[175,200,225,250,275,300].map(r => <circle key={r} cx="250" cy="265" r={r} stroke="white" strokeOpacity=".22" />)}
+            </svg>
+            <Image unoptimized src="/images/cms/founder-portrait.webp" alt="" width={1122} height={1402}
+              className="absolute left-[74%] top-[-4%] h-[164%] w-auto max-w-none -translate-x-1/2 lg:left-1/2 lg:top-[-2%] lg:h-[123%]"
+              style={{ maskImage: 'url(/images/founder-silhouette.svg)', maskSize: '100% 100%', maskRepeat: 'no-repeat' }} />
+            <figcaption className="absolute inset-x-0 bottom-0 flex h-full flex-col justify-end lg:h-auto bg-gradient-to-r from-[#07143c]/75 via-[#07143c]/25 to-transparent p-5 pt-16 lg:bg-gradient-to-t lg:from-[#07143c]/95 lg:via-[#07143c]/50 text-white sm:p-8 sm:pt-24 lg:p-10 lg:pt-32">
+              <strong className="block max-w-[10ch] text-2xl font-medium leading-none tracking-tight sm:max-w-none sm:text-3xl">{c.founderName}</strong>
+              <span className="mt-2 block max-w-[46%] text-xs text-white/90 sm:max-w-none sm:text-sm">{c.founderRole}</span>
+            </figcaption>
+          </figure>
+          <div className="my-auto px-5 py-7 sm:p-10 lg:p-[clamp(2.5rem,4vw,4.5rem)]">
+            <p className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#2049df]"><Clock3 aria-hidden size={18} />{labels.consultation}</p>
+            <h2 id="consultation-title" className="max-w-[16ch] text-balance text-[clamp(2rem,4vw,3.75rem)] font-semibold leading-[1.03] tracking-[-0.05em]">{c.close}</h2>
+            <p className="mb-7 mt-4 max-w-md leading-relaxed text-gray-600">{c.follow}</p>
             <Consultation {...form} position="final" />
           </div>
-          <div className="absolute -bottom-20 right-0 hidden w-[46%] max-w-[510px] sm:block">{portrait}</div>
         </section>
       </div>
     </div>
