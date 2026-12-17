@@ -159,7 +159,7 @@ export default function TrademarkCalculator({
   const formSchema = z.object({
     brand: z.string().min(1, { message: translations?.error_brand }),
     name: z.string().min(2, { message: translations?.error_name }),
-    phone: z.string().refine(phone => phone.startsWith('+998') && phone.length === 13, {
+    phone: z.string().refine(phone => /^\+998\d{9}$/.test(phone), {
       message: translations?.error_phone,
     }),
     activity: z.string().optional(),
@@ -191,6 +191,7 @@ export default function TrademarkCalculator({
   
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [submittedActivity, setSubmittedActivity] = useState('');
   const [honeypot, setHoneypot] = useState('');
 
   // alwaysUnlocked = menejer rejimi: lead formasi yo'q, hisobni rasm qilib mijozga yuboradi.
@@ -256,6 +257,7 @@ export default function TrademarkCalculator({
         description: translations?.success_toast_desc,
         variant: 'default',
       });
+      setSubmittedActivity(data.activity ?? '');
       setSuccess(true);
     } catch (e: any) {
        toast({
@@ -319,6 +321,7 @@ export default function TrademarkCalculator({
 
   const resetForm = () => {
     setSuccess(false);
+    setSubmittedActivity('');
     form.reset();
   };
   
@@ -345,12 +348,15 @@ export default function TrademarkCalculator({
                         <FormMessage />
                     </FormItem>
                 )} />
-                <TrademarkClassAdvisor
-                  key={watchFields.activity ?? ''}
-                  activity={watchFields.activity ?? ''}
-                  translations={translations}
-                  onApply={(count) => form.setValue('classCount', clampClassCount(count))}
-                />
+                {isUnlocked && (
+                  <TrademarkClassAdvisor
+                    key={isManager ? (watchFields.activity ?? '') : submittedActivity}
+                    activity={isManager ? (watchFields.activity ?? '') : submittedActivity}
+                    translations={translations}
+                    autoStart={!isManager}
+                    onApply={(count) => form.setValue('classCount', clampClassCount(count))}
+                  />
+                )}
 
                 <FormField control={form.control} name="classCount" render={({ field }) => (
                     <FormItem>
@@ -458,7 +464,7 @@ export default function TrademarkCalculator({
                 ) : (
                     <div className="text-center text-green-700 bg-green-50 border border-green-200 p-3 rounded-xl flex items-center justify-center gap-4">
                         <span>{translations.successMessage}</span>
-                        <Button variant="outline" size="sm" onClick={resetForm}>{translations.tryAgainButton}</Button>
+                        <Button type="button" variant="outline" size="sm" onClick={resetForm}>{translations.tryAgainButton}</Button>
                     </div>
                 )}
                 </>
