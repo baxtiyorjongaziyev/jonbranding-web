@@ -40,11 +40,11 @@ export async function POST(request: Request) {
     const keywords = [...candidates.keywords, industry];
     const offered: Record<number, TxxtItem[]> = {};
     for (const n of numbers) offered[n] = searchItems((items as unknown as TxxtItems)[String(n)] ?? [], keywords);
-    const classes = validateRecommendation(await txxtLlm(buildRolesPrompt(industry, offered, lang)), offered, lang);
+    const classes = validateRecommendation(await txxtLlm(buildRolesPrompt(industry, offered, lang)), offered, lang, candidates.classes);
     return NextResponse.json({ classes });
   } catch (error) {
     // Model ishlamasa (Oisha endpoint yo'q, Gemini kaliti yo'q yoki limit) — ro'yxat bo'yicha zaxira tavsiya.
-    const classes = localRecommendation(industry, items as unknown as TxxtItems, lang);
+    const classes = localRecommendation(industry, items as unknown as TxxtItems, lang).filter((entry) => entry.role === 'asosiy');
     logger.error('TXXT tavsiyasi: model ishlamadi', {
       reason: error instanceof Error ? error.message : String(error),
       fallback: classes.length ? 'local' : 'none',

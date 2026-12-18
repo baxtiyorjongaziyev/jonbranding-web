@@ -349,6 +349,7 @@ export default function TrademarkCalculator({
                     </FormItem>
                 )} />
                 <TrademarkClassAdvisor
+                  key={watchFields.activity ?? ''}
                   activity={watchFields.activity ?? ''}
                   translations={translations}
                   onApply={(count) => form.setValue('classCount', clampClassCount(count))}
