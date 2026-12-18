@@ -289,6 +289,7 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
               id={'offer-' + current.id}
               className={cn(
                 'flex min-h-[calc(100svh-4rem)] scroll-mt-16 flex-col justify-center py-2 sm:py-5',
+                lang === 'ru' && current.id === 'vip' && 'md:max-lg:py-2',
                 index > 0 && 'border-t border-neutral-200'
               )}
             >
@@ -307,7 +308,12 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-2 lg:grid-cols-12 lg:gap-3">
+              <div
+                className={cn(
+                  'grid grid-cols-2 gap-2 lg:grid-cols-12 lg:gap-3',
+                  lang === 'ru' && current.id === 'vip' && 'md:max-lg:gap-y-1.5'
+                )}
+              >
                 <div
                   className={cn(
                     'col-span-2 grid content-center gap-2 lg:gap-3',
