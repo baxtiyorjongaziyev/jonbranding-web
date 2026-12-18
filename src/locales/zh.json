@@ -3109,6 +3109,13 @@
     }
   },
   "pricingPolicy": {
+    "report": {
+      "title": "报告内容",
+      "spend": "广告支出",
+      "leads": "线索数量",
+      "cost": "单条线索成本"
+    },
+    "certificates": "证书示例",
     "miroSirok": "Miro 奶酪棒",
     "shortIdentity": "视觉识别",
     "title": "品牌",

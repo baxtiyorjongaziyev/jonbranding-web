@@ -3101,6 +3101,13 @@
     }
   },
   "pricingPolicy": {
+    "report": {
+      "title": "What’s in your report?",
+      "spend": "Ad spend",
+      "leads": "Leads",
+      "cost": "Cost per lead"
+    },
+    "certificates": "Sample certificates",
     "miroSirok": "Miro Sirok",
     "shortIdentity": "Identity",
     "title": "Branding",

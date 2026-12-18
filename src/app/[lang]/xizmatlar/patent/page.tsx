@@ -37,7 +37,7 @@ export default async function PatentPage(props: Props) {
     <>
       <ServiceJsonLd lang={lang as Locale} path="/xizmatlar/patent" name={ru ? 'Регистрация товарного знака' : 'Patent: tovar belgisini ro‘yxatdan o‘tkazish'} description={ru ? DESCRIPTION_RU : DESCRIPTION} faqs={content.faqs} faqLang={ru ? 'ru' : 'uz'} />
       <ServiceLanding content={content} lang={ru ? 'ru' : 'uz'}>
-        <section className="border-b border-neutral-200/80 bg-neutral-50 px-5 py-20 sm:px-8 md:py-28">
+        <section id="certificates" className="scroll-mt-20 border-b border-neutral-200/80 bg-neutral-50 px-5 py-20 sm:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
             <p className="mb-4 text-[11px] font-medium uppercase text-blue-700" style={{ fontFamily: 'var(--font-mono), monospace', letterSpacing: '0.12em' }}>
               {ru ? 'Свидетельства' : 'Ma’lumotnomalar'}

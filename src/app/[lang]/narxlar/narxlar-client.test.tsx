@@ -1,4 +1,4 @@
-import { isPricingWork, pricingWork } from './pricing-work';
+import { instagramWork, isPricingWork, pricingWork } from './pricing-work';
 import { cleanup, fireEvent, render, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Locale } from '@/lib/i18n/locale';
@@ -20,7 +20,7 @@ vi.mock('@/components/sales/lead-modal', () => ({
 
 import uz from '@/locales/uz.json';
 const renderPage = (lang: Locale = 'uz', cases: ServiceCase[] = []) =>
-  render(<NarxlarClient lang={lang} cases={cases} policy={uz.pricingPolicy} showcase={[]} />);
+  render(<NarxlarClient lang={lang} cases={cases} policy={uz.pricingPolicy} />);
 
 const servicesOf = (lang: string): Service[] =>
   getSalesContent(lang).serviceGroups.flatMap((group) => group.items);
@@ -103,7 +103,7 @@ describe('/narxlar layout (conversion audit K-5)', () => {
   it('keeps a portfolio proof link in the current Russian locale', () => {
     const { container } = renderPage('ru', [
       {
-        slug: 'sample',
+        slug: 'shirona',
         title: 'Пример',
         client: 'Sample',
         category: serviceCategories('naming')[0],
@@ -111,7 +111,7 @@ describe('/narxlar layout (conversion audit K-5)', () => {
         coverImage: '/sample.jpg',
       },
     ]);
-    expect(el(container, '#service-naming a[href="/ru/portfolio/sample"]')).toBeInTheDocument();
+    expect(el(container, '#service-naming a[href="/ru/portfolio/shirona"]')).toBeInTheDocument();
   });
 
   it('opens the consultation form with the chosen service preselected', () => {
@@ -126,10 +126,10 @@ describe('/narxlar layout (conversion audit K-5)', () => {
 
 it('restricts pricing examples and services to the selected work', () => {
   expect(pricingWork).toEqual({
-    standard: ['beyaz'],
-    identity: [],
-    premium: ['shirona'],
-    vip: ['esviro-spa', 'rashmilk'],
+    standard: ['unvan', 'belif'],
+    identity: ['arfadel', 'prime-fit-brend-identikasi'],
+    premium: ['shirona', 'arfadel'],
+    vip: ['rashmilk', 'esviro-spa', 'boyarin'],
   });
   expect(isPricingWork({ slug: 'diletta' })).toBe(false);
   const cases = Object.values(pricingWork)
@@ -168,4 +168,15 @@ it('keeps the milk carton and Miro sirok together in VIP', () => {
   const vip = el(container, '#offer-vip');
   expect(vip.querySelectorAll('a[href="/portfolio/rashmilk"]')).toHaveLength(2);
   expect(vip.textContent).toContain(uz.pricingPolicy.miroSirok);
+});
+
+it('links the two Instagram covers and shows only verified reporting fields on targeting tiers', () => {
+  const { container } = renderPage('uz', instagramWork);
+  for (const item of instagramWork) {
+    expect(el(container, '#offer-standard a[href="' + item.href + '"]')).toHaveTextContent(item.title);
+    expect(el(container, '#service-naming a[href="' + item.href + '"]')).toHaveTextContent(item.title);
+  }
+  for (const tier of ['standard', 'premium', 'vip']) {
+    expect(el(container, '#service-targeting-' + tier)).toHaveTextContent(uz.pricingPolicy.report.cost);
+  }
 });

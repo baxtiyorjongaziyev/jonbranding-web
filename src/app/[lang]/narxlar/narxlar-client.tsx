@@ -1,11 +1,11 @@
 'use client';
 
-import { pricingWork } from './pricing-work';
-import { useState, useEffect } from 'react';
+import { pricingWork, serviceWork } from './pricing-work';
+import { useState } from 'react';
 import Image from 'next/image';
 import { ArrowDown, ArrowUpRight, ArrowRight, Plus, Check } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
-import { getSalesContent, serviceCategories } from '@/lib/sales-content';
+import { getSalesContent } from '@/lib/sales-content';
 import type { SalesUi, Service, ServiceId } from '@/lib/sales-content';
 import { cn } from '@/lib/utils';
 import LeadModal from '@/components/sales/lead-modal';
@@ -19,56 +19,33 @@ export type ServiceCase = {
   categoryLabel: string;
   coverImage: string;
   sirokImage?: string;
-  result?: { metric: string; value: string };
+  gallery?: string[];
+  href?: string;
 };
 
 type Props = {
   lang: Locale;
   cases: ServiceCase[];
   policy: typeof uz.pricingPolicy;
-  showcase: string[];
 };
 
-function ShowcaseReel({ images }: { images: string[] }) {
-  const [index, setIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => {
-    if (images.length < 2 || isPaused) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % images.length);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, [images.length, isPaused]);
-
-  return (
-    <div onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
-      <div className="relative h-[12svh] lg:h-[23svh] overflow-hidden rounded-2xl bg-neutral-100">
-        {images.map((src, i) => (
-          <Image
-            key={src}
-            src={src}
-            alt="Jon.Branding keys lavhasi"
-            fill
-            sizes="(max-width: 768px) 100vw, 45vw"
-            className="object-cover transition-opacity duration-500 motion-reduce:transition-none"
-            style={{ opacity: i === index ? 1 : 0 }}
-          />
-        ))}
-      </div>
-      <div className="mt-3 flex gap-1.5" aria-hidden="true">
-        {images.map((src, i) => (
-          <span
-            key={src}
-            className="h-0.5 flex-1 rounded-full transition-colors duration-300 motion-reduce:transition-none"
-            style={{ background: i === index ? '#2554FF' : 'var(--color-neutral-200)' }}
-          />
-        ))}
-      </div>
-    </div>
-  );
+function workLink(item: ServiceCase, lang: Locale) {
+  return item.href ?? getLocalizedPath(lang, '/portfolio/' + item.slug);
 }
+
+function frame(item: ServiceCase, key?: string) {
+  return { ...item, coverImage: item.gallery?.find((src) => key && src.includes('/' + key)) ?? item.coverImage };
+}
+
+const serviceFrames: Partial<Record<ServiceId, string[]>> = {
+  'brand-strategy': ['8349a0ae5b'],
+  naming: ['', '', '0ab20c35c7', 'b600c4dbd8'],
+  logo: ['f3668112c2', 'e8c5ce8293', '309f735bd3'],
+  'visual-identity': ['2a17ba5011', '64549e0882'],
+  brandbook: ['23252a9100', '5536c7e6a8'],
+  packaging: ['bd594c476a', '074f84a334'],
+  'packaging-extra': ['c31e687a27', 'fa168a8489'],
+};
 
 const mono = { fontFamily: 'var(--font-mono), "JetBrains Mono", monospace' } as const;
 const numerals = { fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' } as const;
@@ -87,26 +64,33 @@ type ServiceRowProps = {
   number: number;
   ui: SalesUi;
   cases: ServiceCase[];
-  showcase: string[];
+  certificates: string;
+  report: typeof uz.pricingPolicy.report;
   onCta: (service: string) => void;
 };
 
-function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: ServiceRowProps) {
-  const showReel = service.id === 'brandbook' && showcase.length > 0;
+function ServiceRow({ lang, service, number, ui, cases, certificates, report, onCta }: ServiceRowProps) {
   return (
     <article
       id={'service-' + service.id}
 
       className="grid min-h-[calc(100svh-4rem)] scroll-mt-16 content-center gap-2 py-4 lg:grid-cols-[5fr_7fr] lg:gap-3 lg:py-8"
     >
-      <div className="rounded-2xl bg-[#F4F5F7] p-4 lg:flex lg:min-h-[28svh] lg:flex-col lg:justify-center lg:p-8">
+      <div className="rounded-2xl bg-[#F4F5F7] p-3 lg:flex lg:min-h-[28svh] lg:flex-col lg:justify-center lg:p-8">
         <div className="mb-2 text-sm font-medium text-[#2554FF]" style={mono}>
           {String(number).padStart(2, '0')} / {ui.eyebrows.services}
         </div>
         <h3 className="text-[clamp(2rem,4vw,4rem)] font-semibold leading-[1.06] tracking-[-0.04em]">
           {service.name}
         </h3>
-        <p className="mt-3 max-w-md text-sm leading-snug text-neutral-600 sm:text-lg">{service.lead}</p>
+        <p
+          className={cn(
+            'mt-2 max-w-md text-sm leading-snug text-neutral-600 sm:text-lg',
+            service.id === 'brand-strategy' && cases.length > 0 && 'max-sm:sr-only'
+          )}
+        >
+          {service.id.startsWith('targeting-') ? service.audience : service.lead}
+        </p>
       </div>
       <div className="rounded-2xl bg-[#2554FF] px-4 py-3 text-white lg:col-start-1 lg:row-start-2 lg:p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -130,50 +114,61 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
         )}
       </div>
       <div className="grid gap-2 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:gap-3">
-        {showReel && (
-          <div className="min-w-0">
-            <ShowcaseReel images={showcase} />
-          </div>
-        )}
-
-        {!showReel && cases.length > 0 && (
-          <div className="min-w-0">
-            <div className={cn('grid gap-3', cases.length > 1 && 'grid-cols-2')}>
-              {cases.map((item) => (
-                <a
-                  key={item.slug}
-                  href={getLocalizedPath(lang, '/portfolio/' + item.slug)}
-                  className="group/case block overflow-hidden rounded-2xl border border-neutral-200 transition-colors hover:border-neutral-400"
-                >
-                  <div className="relative h-[12svh] lg:h-[29svh] overflow-hidden bg-neutral-100">
-                    <Image
-                      src={item.coverImage}
-                      alt={[item.client || item.title, item.categoryLabel].filter(Boolean).join(' — ')}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 45vw"
-                      className="object-cover transition-transform duration-500 group-hover/case:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover/case:scale-100"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-4 px-2 py-2">
-                    <div>
-                      <p className="text-sm font-medium">{item.client}</p>
-                      <p className="text-xs text-neutral-600">{item.categoryLabel}</p>
-                    </div>
-                    {item.result && (
-                      <p className="shrink-0 text-right">
-                        <span className="block text-sm font-bold" style={numerals}>
-                          {item.result.value}
-                        </span>
-                        <span className="block text-[10px] text-neutral-600">{item.result.metric}</span>
-                      </p>
-                    )}
-                  </div>
-                </a>
+        {service.id.startsWith('targeting-') && (
+          <section className="rounded-2xl bg-[#F4F5F7] p-4 lg:p-7">
+            <h4 className="mb-3 font-semibold">{report.title}</h4>
+            <ul className="grid grid-cols-3 gap-2 text-xs sm:text-base">
+              {[report.spend, report.leads, report.cost].map((label) => (
+                <li key={label} className="border-t-2 border-[#2554FF] pt-2">
+                  {label}
+                </li>
               ))}
-            </div>
+            </ul>
+          </section>
+        )}
+        {cases.length > 0 && (
+          <div
+            className={cn(
+              'grid min-w-0 gap-1.5',
+              cases.length === 4
+                ? 'grid-cols-4'
+                : cases.length === 3
+                  ? 'grid-cols-3'
+                  : cases.length === 2
+                    ? 'grid-cols-2'
+                    : 'grid-cols-1'
+            )}
+          >
+            {cases.map((item) => (
+              <a
+                key={item.slug + item.coverImage}
+                href={workLink(item, lang)}
+                className="flex min-w-0 flex-col justify-center gap-1 rounded-xl bg-[#F4F5F7] p-1.5 text-center hover:text-[#2554FF]"
+              >
+                <span className="relative block w-full h-[8svh] lg:h-[19svh]">
+                  <Image
+                    src={item.coverImage}
+                    unoptimized={item.coverImage.startsWith('/')}
+                    alt={item.title}
+                    fill
+                    sizes="(min-width:1024px) 28vw, 40vw"
+                    className="object-contain"
+                  />
+                </span>
+                <span className="text-xs font-medium sm:text-sm">{item.title.split(' Café')[0]}</span>
+              </a>
+            ))}
           </div>
         )}
-
+        {(service.id === 'trademark-standard' || service.id === 'trademark-express') && (
+          <a
+            className="flex min-h-12 items-center justify-between rounded-xl bg-[#F4F5F7] px-4 text-sm font-medium hover:text-[#2554FF]"
+            href={getLocalizedPath(lang, '/xizmatlar/patent') + '#certificates'}
+          >
+            {certificates}
+            <ArrowUpRight size={18} />
+          </a>
+        )}
         <div className="flex flex-col justify-center rounded-2xl border border-[#e5e7eb] px-4 py-3 lg:min-h-[28svh] lg:p-8">
           <Label>{ui.services.deliverables}</Label>
           <ul className="flex flex-col gap-0.5 lg:gap-3">
@@ -204,7 +199,7 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
 }
 
 /** Narxlar, tarkib va to‘lov tartibi, keyin alohida xizmatlar. */
-export default function NarxlarClient({ lang, cases, policy, showcase }: Props) {
+export default function NarxlarClient({ lang, cases, policy }: Props) {
   const { serviceGroups: SERVICE_GROUPS, packages, faqs: FAQS, ui } = getSalesContent(lang);
   const offers = ['premium', 'standard', 'identity', 'vip'].flatMap((id) =>
     packages.filter((pkg) => pkg.id === id)
@@ -217,18 +212,15 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
     setModalOpen(true);
   };
 
-  const casesFor = (serviceId: ServiceId) => {
-    const seen = new Set<string>();
-    return serviceCategories(serviceId)
-      .flatMap((category) => cases.filter((item) => item.category === category))
-      .filter((item) => {
-        if (seen.has(item.slug)) return false;
-        seen.add(item.slug);
-        return true;
-      })
-      .slice(0, 2);
-  };
-
+  const casesFor = (id: ServiceId) =>
+    (serviceWork[id] ?? []).flatMap((slug, i) => {
+      const item = cases.find((c) => c.slug === slug);
+      if (!item) return [];
+      const list = [frame(item, serviceFrames[id]?.[i])];
+      if (id === 'packaging-extra' && item.sirokImage)
+        list.push({ ...item, title: policy.miroSirok, coverImage: item.sirokImage });
+      return list;
+    });
   // Raqamlash guruhlar bo'ylab davom etadi: 01…10.
   const serviceNumbers = new Map(
     SERVICE_GROUPS.flatMap((group) => group.items).map((service, i) => [service.id, i + 1])
@@ -245,6 +237,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
             cases.filter((item) => item.slug === slug).slice(0, 1)
           );
 
+          if (current.id === 'premium' && examples[1]) examples[1] = frame(examples[1], 'b9680b3369');
           const sirok = current.id === 'vip' && examples.find((item) => item.sirokImage);
           if (sirok && sirok.sirokImage)
             examples.push({ ...sirok, title: policy.miroSirok, coverImage: sirok.sirokImage });
@@ -276,67 +269,48 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
                 <div
                   className={cn(
                     'col-span-2 grid gap-2 lg:col-span-7 lg:row-span-3 lg:min-h-[52svh] lg:gap-3',
-                    current.id === 'vip' &&
-                      (examples.length === 3
-                        ? 'grid-cols-[1.4fr_1fr_1.4fr] lg:grid-cols-[1.65fr_1fr] lg:grid-rows-2'
-                        : 'grid-cols-[3fr_2fr] sm:gap-3')
+
+                    current.id === 'vip'
+                      ? 'grid-cols-2 lg:grid-rows-2'
+                      : current.id === 'standard'
+                        ? 'grid-cols-[1.8fr_1fr]'
+                        : 'grid-cols-2'
                   )}
                 >
                   {examples.length ? (
-                    examples.map((example) =>
-                      current.id === 'vip' ? (
-                        <a
-                          key={example.slug + example.coverImage}
-                          className={cn(
-                            'grid min-w-0 grid-rows-[1fr_auto] gap-1 rounded-xl bg-[#F4F5F7] p-1.5 hover:text-[#2554FF] sm:p-2',
-                            examples.length === 3 && example.slug === 'esviro-spa' && 'lg:row-span-2'
-                          )}
-                          href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
-                        >
-                          <span className="relative block min-h-[min(29vw,22svh)] lg:min-h-[16svh]">
-                            <Image
-                              src={example.coverImage}
-                              alt={example.title}
-                              fill
-                              sizes="(min-width: 1360px) 440px, (min-width: 1024px) 36vw, 56vw"
-                              className="object-contain"
-                            />
-                          </span>
-                          <span className="flex items-center justify-between gap-1 text-xs font-medium sm:text-sm lg:p-1 lg:text-lg">
-                            {example.title}
-                            <ArrowUpRight className="hidden sm:block" size={18} aria-hidden="true" />
-                          </span>
-                        </a>
-                      ) : (
-                        <a
-                          key={example.slug}
+                    examples.map((example) => (
+                      <a
+                        key={example.slug + example.coverImage}
+                        className={cn(
+                          'grid min-w-0 grid-rows-[1fr_auto] gap-1 rounded-xl bg-[#F4F5F7] p-1.5 hover:text-[#2554FF] sm:p-2'
+                        )}
 
+                        href={workLink(example, lang)}
+                      >
+                        <span
                           className={cn(
-                            'group relative block overflow-hidden rounded-2xl bg-neutral-100',
-                            'h-[26svh] lg:h-auto'
+                            'relative block',
+                            current.id === 'vip'
+                              ? 'min-h-[10svh] lg:min-h-[16svh]'
+                              : 'min-h-[22svh] lg:min-h-[30svh]'
                           )}
-                          href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
-                          aria-label={policy.selection + ' · ' + example.title}
                         >
                           <Image
-                            className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"
                             src={example.coverImage}
+                            unoptimized={example.coverImage.startsWith('/')}
                             alt={example.title}
                             fill
                             priority={index === 0}
-                            sizes="(min-width: 1360px) 760px, (min-width: 1024px) 59vw, 94vw"
+                            sizes="(min-width: 1360px) 440px, (min-width: 1024px) 36vw, 56vw"
+                            className="object-contain"
                           />
-                          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pb-2 pt-10 text-white sm:px-7 sm:pb-7">
-                            <strong className="text-lg font-medium tracking-tight sm:text-2xl">
-                              {example.title}
-                            </strong>
-                            <span className="grid size-9 sm:size-11 place-items-center rounded-full border border-white/70">
-                              <ArrowUpRight size={22} />
-                            </span>
-                          </div>
-                        </a>
-                      )
-                    )
+                        </span>
+                        <span className="flex items-center justify-between gap-1 text-xs font-medium sm:text-sm lg:p-1 lg:text-lg">
+                          {example.title}
+                          <ArrowUpRight className="hidden sm:block" size={18} aria-hidden="true" />
+                        </span>
+                      </a>
+                    ))
                   ) : (
                     <div className="flex flex-col justify-center rounded-2xl bg-[#0A0B0E] p-5 text-white sm:p-10">
                       <h3 className="mb-4 text-sm text-white">{policy.included}</h3>
@@ -470,7 +444,8 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
               number={serviceNumbers.get(service.id) ?? 0}
               ui={ui}
               cases={casesFor(service.id)}
-              showcase={showcase}
+              certificates={policy.certificates}
+              report={policy.report}
               onCta={openModal}
             />
           ))}

@@ -3101,6 +3101,13 @@
     }
   },
   "pricingPolicy": {
+    "report": {
+      "title": "Что в отчёте?",
+      "spend": "Расходы на рекламу",
+      "leads": "Количество заявок",
+      "cost": "Цена заявки"
+    },
+    "certificates": "Примеры свидетельств",
     "miroSirok": "Сырок Miro",
     "shortIdentity": "Айдентика",
     "title": "Стоимость",
