@@ -1,4 +1,4 @@
-import { isPricingWork } from './pricing-work';
+import { instagramWork, isPricingWork } from './pricing-work';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { getDictionary, type Locale } from '@/lib/dictionaries';
@@ -61,7 +61,13 @@ const TariflarPage = async (props: { params: Promise<{ lang: Locale }> }) => {
 
   const projects = portfolio.filter(isPricingWork);
   // Pin the storefront and milk carton even if the CMS gallery is reordered.
-  const frames: Record<string, string> = { shirona: '72d13e2a83', rashmilk: '1b016ca00c' };
+  const frames: Record<string, string> = {
+    shirona: '72d13e2a83',
+    rashmilk: '1b016ca00c',
+    arfadel: '8192571826',
+    'prime-fit-brend-identikasi': 'ceef8486b9',
+    boyarin: '95a3998e20',
+  };
   const cases: ServiceCase[] = projects
     .filter((project) => project.coverImage)
     .map((project) => ({
@@ -76,18 +82,28 @@ const TariflarPage = async (props: { params: Promise<{ lang: Locale }> }) => {
         project.slug === 'rashmilk'
           ? project.galleryImages?.find((url) => url?.includes('/f11cf7d2f4'))
           : undefined,
-      result: project.results?.[0],
+      gallery: project.galleryImages?.filter((url) =>
+        [
+          '309f735bd3',
+          '8349a0ae5b',
+          'b600c4dbd8',
+          '23252a9100',
+          '0ab20c35c7',
+          'b9680b3369',
+          'e8c5ce8293',
+          '5536c7e6a8',
+          '2a17ba5011',
+          '64549e0882',
+          'f3668112c2',
+          'bd594c476a',
+          '074f84a334',
+          'fa168a8489',
+          'c31e687a27',
+        ].some((key) => url.includes('/' + key))
+      ),
     }));
 
-  const showcaseCategories = ['brandbook', 'brand-strategy', 'corporate-style'];
-  const showcase: string[] = Array.from(
-    new Set(
-      projects
-        .filter((project) => showcaseCategories.includes(project.category))
-        .flatMap((project) => [...(project.galleryImages ?? []), project.afterImage, project.coverImage])
-        .filter((src): src is string => Boolean(src))
-    )
-  ).slice(0, 8);
+  cases.push(...instagramWork);
 
   const crumbs = breadcrumbLabels[safeLang === 'ru' ? 'ru' : 'uz'];
   const breadcrumbSchema = {
@@ -111,7 +127,7 @@ const TariflarPage = async (props: { params: Promise<{ lang: Locale }> }) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbSchema) }}
       />
-      <NarxlarClient lang={safeLang} cases={cases} policy={dictionary.pricingPolicy} showcase={showcase} />
+      <NarxlarClient lang={safeLang} cases={cases} policy={dictionary.pricingPolicy} />
     </div>
   );
 };

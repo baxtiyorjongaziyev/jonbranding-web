@@ -3115,6 +3115,13 @@
     }
   },
   "pricingPolicy": {
+    "report": {
+      "title": "Hisobotda nimalarni ko‘rasiz?",
+      "spend": "Reklama sarfi",
+      "leads": "Arizalar soni",
+      "cost": "Bitta ariza narxi"
+    },
+    "certificates": "Guvohnoma namunalari",
     "miroSirok": "Miro sirok",
     "shortIdentity": "Identity",
     "title": "Brending",
