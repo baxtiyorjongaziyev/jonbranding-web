@@ -3115,6 +3115,7 @@
     }
   },
   "pricingPolicy": {
+    "miroSirok": "Miro sirok",
     "shortIdentity": "Identity",
     "title": "Brending",
     "payment": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin.",

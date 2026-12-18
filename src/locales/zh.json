@@ -3109,6 +3109,7 @@
     }
   },
   "pricingPolicy": {
+    "miroSirok": "Miro 奶酪棒",
     "shortIdentity": "视觉识别",
     "title": "品牌",
     "payment": "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。",

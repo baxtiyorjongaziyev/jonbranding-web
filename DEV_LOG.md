@@ -155,3 +155,8 @@ Paket tanlash va xizmatlarni ochish olib tashlandi. Har bir taklif kamida bitta 
 
 4 paket va 13 xizmat uchun moslashuvchan bloklar. Narx, muddat, portfolio va xizmat tarkibi ochiq. Mobil va katta ekranda tekshiruv.
 375/768/1280/1440 px tekshirildi. Strategiya qatorlari ixchamlandi. Palitra testi bo‘yicha fon #F4F5F7 ga moslandi.
+
+## VIP — to‘liq rasmlar
+
+ESVIRO Spa va Rash Milk kadrlarini kesmasdan ko‘rsatish, nomlarini rasmdan tashqariga olish. Mobil va desktop uchun alohida joylashuv.
+VIP uchun Rash Milk galereyasidan Miro sirok qo‘shildi. 13 xizmat va 4 paket ekran balandligida tekshiriladi.

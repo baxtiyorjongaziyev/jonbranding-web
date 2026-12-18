@@ -152,3 +152,20 @@ it('restricts pricing examples and services to the selected work', () => {
     ).toEqual(slugs.map((slug) => '/portfolio/' + slug));
   }
 });
+
+it('keeps the milk carton and Miro sirok together in VIP', () => {
+  const { container } = renderPage('uz', [
+    {
+      slug: 'rashmilk',
+      title: 'Rash Milk',
+      client: 'Rash Milk',
+      category: 'packaging',
+      categoryLabel: '',
+      coverImage: '/milk.jpg',
+      sirokImage: '/sirok.jpg',
+    },
+  ]);
+  const vip = el(container, '#offer-vip');
+  expect(vip.querySelectorAll('a[href="/portfolio/rashmilk"]')).toHaveLength(2);
+  expect(vip.textContent).toContain(uz.pricingPolicy.miroSirok);
+});

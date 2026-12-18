@@ -18,6 +18,7 @@ export type ServiceCase = {
   category: string;
   categoryLabel: string;
   coverImage: string;
+  sirokImage?: string;
   result?: { metric: string; value: string };
 };
 
@@ -244,6 +245,9 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
             cases.filter((item) => item.slug === slug).slice(0, 1)
           );
 
+          const sirok = current.id === 'vip' && examples.find((item) => item.sirokImage);
+          if (sirok && sirok.sirokImage)
+            examples.push({ ...sirok, title: policy.miroSirok, coverImage: sirok.sirokImage });
           return (
             <article
               key={current.id}
@@ -269,37 +273,70 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
               )}
 
               <div className="grid grid-cols-2 gap-2 lg:grid-cols-12 lg:gap-3">
-                <div className="col-span-2 grid gap-2 lg:col-span-7 lg:row-span-3 lg:min-h-[52svh] lg:gap-3">
+                <div
+                  className={cn(
+                    'col-span-2 grid gap-2 lg:col-span-7 lg:row-span-3 lg:min-h-[52svh] lg:gap-3',
+                    current.id === 'vip' &&
+                      (examples.length === 3
+                        ? 'grid-cols-[1.4fr_1fr_1.4fr] lg:grid-cols-[1.65fr_1fr] lg:grid-rows-2'
+                        : 'grid-cols-[3fr_2fr] sm:gap-3')
+                  )}
+                >
                   {examples.length ? (
-                    examples.map((example) => (
-                      <a
-                        key={example.slug}
-
-                        className={cn(
-                          'group relative block overflow-hidden rounded-2xl bg-neutral-100',
-                          examples.length > 1 ? 'h-[13svh] lg:h-auto' : 'h-[26svh] lg:h-auto'
-                        )}
-                        href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
-                        aria-label={policy.selection + ' · ' + example.title}
-                      >
-                        <Image
-                          className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"
-                          src={example.coverImage}
-                          alt={example.title}
-                          fill
-                          priority={index === 0}
-                          sizes="(min-width: 1360px) 760px, (min-width: 1024px) 59vw, 94vw"
-                        />
-                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pb-2 pt-10 text-white sm:px-7 sm:pb-7">
-                          <strong className="text-lg font-medium tracking-tight sm:text-2xl">
-                            {example.title}
-                          </strong>
-                          <span className="grid size-9 sm:size-11 place-items-center rounded-full border border-white/70">
-                            <ArrowUpRight size={22} />
+                    examples.map((example) =>
+                      current.id === 'vip' ? (
+                        <a
+                          key={example.slug + example.coverImage}
+                          className={cn(
+                            'grid min-w-0 grid-rows-[1fr_auto] gap-1 rounded-xl bg-[#F4F5F7] p-1.5 hover:text-[#2554FF] sm:p-2',
+                            examples.length === 3 && example.slug === 'esviro-spa' && 'lg:row-span-2'
+                          )}
+                          href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
+                        >
+                          <span className="relative block min-h-[min(29vw,22svh)] lg:min-h-[16svh]">
+                            <Image
+                              src={example.coverImage}
+                              alt={example.title}
+                              fill
+                              sizes="(min-width: 1360px) 440px, (min-width: 1024px) 36vw, 56vw"
+                              className="object-contain"
+                            />
                           </span>
-                        </div>
-                      </a>
-                    ))
+                          <span className="flex items-center justify-between gap-1 text-xs font-medium sm:text-sm lg:p-1 lg:text-lg">
+                            {example.title}
+                            <ArrowUpRight className="hidden sm:block" size={18} aria-hidden="true" />
+                          </span>
+                        </a>
+                      ) : (
+                        <a
+                          key={example.slug}
+
+                          className={cn(
+                            'group relative block overflow-hidden rounded-2xl bg-neutral-100',
+                            'h-[26svh] lg:h-auto'
+                          )}
+                          href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
+                          aria-label={policy.selection + ' · ' + example.title}
+                        >
+                          <Image
+                            className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"
+                            src={example.coverImage}
+                            alt={example.title}
+                            fill
+                            priority={index === 0}
+                            sizes="(min-width: 1360px) 760px, (min-width: 1024px) 59vw, 94vw"
+                          />
+                          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pb-2 pt-10 text-white sm:px-7 sm:pb-7">
+                            <strong className="text-lg font-medium tracking-tight sm:text-2xl">
+                              {example.title}
+                            </strong>
+                            <span className="grid size-9 sm:size-11 place-items-center rounded-full border border-white/70">
+                              <ArrowUpRight size={22} />
+                            </span>
+                          </div>
+                        </a>
+                      )
+                    )
                   ) : (
                     <div className="flex flex-col justify-center rounded-2xl bg-[#0A0B0E] p-5 text-white sm:p-10">
                       <h3 className="mb-4 text-sm text-white">{policy.included}</h3>
