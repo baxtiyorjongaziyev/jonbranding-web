@@ -98,7 +98,7 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
 
       className="grid min-h-[calc(100svh-4rem)] scroll-mt-16 content-center gap-2 py-4 lg:grid-cols-[5fr_7fr] lg:gap-3 lg:py-8"
     >
-      <div className="rounded-2xl bg-[#f3f5f8] p-4 lg:flex lg:min-h-[28svh] lg:flex-col lg:justify-center lg:p-8">
+      <div className="rounded-2xl bg-[#F4F5F7] p-4 lg:flex lg:min-h-[28svh] lg:flex-col lg:justify-center lg:p-8">
         <div className="mb-2 text-sm font-medium text-[#2554FF]" style={mono}>
           {String(number).padStart(2, '0')} / {ui.eyebrows.services}
         </div>
@@ -319,7 +319,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
 
                 <div
                   className={cn(
-                    'col-span-2 flex flex-col justify-center rounded-2xl bg-[#f3f5f8] px-4 py-3 lg:col-span-5 lg:p-7',
+                    'col-span-2 flex flex-col justify-center rounded-2xl bg-[#F4F5F7] px-4 py-3 lg:col-span-5 lg:p-7',
                     !examples.length && 'lg:row-span-2'
                   )}
                 >
@@ -361,11 +361,11 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
                     {policy.save} {current.saving} {ui.currency}
                   </p>
                 </div>
-                <div className="flex flex-col justify-center rounded-2xl bg-[#f3f5f8] px-4 py-2 lg:col-span-4 lg:px-7 lg:py-5">
+                <div className="flex flex-col justify-center rounded-2xl bg-[#F4F5F7] px-4 py-2 lg:col-span-4 lg:px-7 lg:py-5">
                   <span className="text-xs text-neutral-600 sm:text-sm">{ui.services.duration}</span>
                   <strong className="font-semibold tracking-tight sm:text-2xl">{current.duration}</strong>
                 </div>
-                <div className="flex flex-col justify-center rounded-2xl bg-[#f3f5f8] px-4 py-2 lg:col-span-3 lg:px-7 lg:py-5">
+                <div className="flex flex-col justify-center rounded-2xl bg-[#F4F5F7] px-4 py-2 lg:col-span-3 lg:px-7 lg:py-5">
                   <span className="text-xs text-neutral-600 sm:text-sm">{policy.payLabel}</span>
                   <strong className="font-semibold tracking-tight sm:text-2xl">
                     {current.id === 'standard' ? '50/50' : '50/30/20'}

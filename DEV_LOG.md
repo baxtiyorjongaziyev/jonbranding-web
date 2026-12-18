@@ -154,3 +154,4 @@ Paket tanlash va xizmatlarni ochish olib tashlandi. Har bir taklif kamida bitta 
 ## Narxlar — Bento Grid
 
 4 paket va 13 xizmat uchun moslashuvchan bloklar. Narx, muddat, portfolio va xizmat tarkibi ochiq. Mobil va katta ekranda tekshiruv.
+375/768/1280/1440 px tekshirildi. Strategiya qatorlari ixchamlandi. Palitra testi bo‘yicha fon #F4F5F7 ga moslandi.
