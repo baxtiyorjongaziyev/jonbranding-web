@@ -79,3 +79,8 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Dalil:** Playwright React r4 trace: style → head → html, DOM tuguni google_tags_first_party skripti. Fon qoidasini globals.css ga ko‘chiring, head ichida pozitsiyaga bog‘liq style qoldirmang.
 
 - **Belgi:** Invalid redirect value (2026-12-17, production Telegram failure alert). Cloudflare Workers rejected redirect:error before network. Use manual, check response.ok, never follow credentials across origins.
+
+### Workers fetch redirect
+- **Belgi:** Node OAuth works but Workers returns Portfolio queue failed before the request. Run 50280252781.
+- **Sabab:** workerd rejects redirect error. Reproduced with Miniflare and the portfolio queue module.
+- **Yechim:** Use manual and check response.ok before processing OAuth and Firestore responses. Never follow redirects with credentials.
