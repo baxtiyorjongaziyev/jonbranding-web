@@ -29,6 +29,78 @@ type Props = {
   policy: typeof uz.pricingPolicy;
 };
 
+// Sanity embeds the original pixel dimensions in the asset filename.
+function photoRatio(item: ServiceCase) {
+  if (item.slug === 'belif') return 640 / 1136;
+  if (item.slug === 'unvan') return 640 / 359;
+  const size = item.coverImage.match(/-(\d+)x(\d+)\.[a-z]+/i);
+  return size && Number(size[2]) > 0 ? Number(size[1]) / Number(size[2]) : 1.5;
+}
+
+function WorkRow({
+  items,
+  lang,
+  compact = false,
+  priority = false,
+  limit,
+}: {
+  items: ServiceCase[];
+  lang: Locale;
+  compact?: boolean;
+  priority?: boolean;
+  limit: number;
+}) {
+  const ratios = items.map(photoRatio);
+  const sum = ratios.reduce((a, b) => a + b, 0);
+  return (
+    <div
+      className={cn('mx-auto grid w-full items-start gap-2 self-center', compact ? 'lg:gap-3' : 'sm:gap-3')}
+      style={{
+        gridTemplateColumns: ratios.map((r) => (items.length === 1 ? 1 : r) + 'fr').join(' '),
+        maxWidth: 'calc(' + sum + ' * ' + limit + 'svh + ' + (items.length - 1) * 8 + 'px)',
+      }}
+    >
+      {items.map((item, i) => (
+        <a
+          key={item.slug + item.coverImage}
+          href={workLink(item, lang)}
+          className="block min-w-0 hover:text-[#2554FF]"
+        >
+          <span
+            className={cn(
+              'relative block w-full overflow-hidden bg-[#F4F5F7]',
+              compact ? 'rounded-lg' : 'rounded-xl sm:rounded-2xl'
+            )}
+            style={{ aspectRatio: ratios[i] }}
+          >
+            <Image
+              src={item.coverImage}
+              unoptimized={item.coverImage.startsWith('/')}
+              alt={item.title}
+              fill
+              priority={priority}
+              sizes={
+                compact
+                  ? '(min-width:1024px) 32vw, 48vw'
+                  : '(min-width:1360px) 680px, (min-width:1024px) 52vw, 75vw'
+              }
+              className="object-contain"
+            />
+          </span>
+          <span
+            className={cn(
+              'mt-1 flex items-center justify-between gap-1 text-xs font-medium',
+              compact ? 'sm:text-sm' : 'sm:mt-2 sm:text-base'
+            )}
+          >
+            {item.title.split(' Café')[0]}
+            {!compact && <ArrowUpRight className="hidden shrink-0 sm:block" size={18} aria-hidden="true" />}
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}
 function workLink(item: ServiceCase, lang: Locale) {
   return item.href ?? getLocalizedPath(lang, '/portfolio/' + item.slug);
 }
@@ -126,40 +198,7 @@ function ServiceRow({ lang, service, number, ui, cases, certificates, report, on
             </ul>
           </section>
         )}
-        {cases.length > 0 && (
-          <div
-            className={cn(
-              'grid min-w-0 gap-1.5',
-              cases.length === 4
-                ? 'grid-cols-4'
-                : cases.length === 3
-                  ? 'grid-cols-3'
-                  : cases.length === 2
-                    ? 'grid-cols-2'
-                    : 'grid-cols-1'
-            )}
-          >
-            {cases.map((item) => (
-              <a
-                key={item.slug + item.coverImage}
-                href={workLink(item, lang)}
-                className="flex min-w-0 flex-col justify-center gap-1 rounded-xl bg-[#F4F5F7] p-1.5 text-center hover:text-[#2554FF]"
-              >
-                <span className="relative block w-full h-[8svh] lg:h-[19svh]">
-                  <Image
-                    src={item.coverImage}
-                    unoptimized={item.coverImage.startsWith('/')}
-                    alt={item.title}
-                    fill
-                    sizes="(min-width:1024px) 28vw, 40vw"
-                    className="object-contain"
-                  />
-                </span>
-                <span className="text-xs font-medium sm:text-sm">{item.title.split(' Café')[0]}</span>
-              </a>
-            ))}
-          </div>
-        )}
+        {cases.length > 0 && <WorkRow lang={lang} items={cases} compact limit={cases.length === 1 ? 9 : 19} />}
         {(service.id === 'trademark-standard' || service.id === 'trademark-express') && (
           <a
             className="flex min-h-12 items-center justify-between rounded-xl bg-[#F4F5F7] px-4 text-sm font-medium hover:text-[#2554FF]"
@@ -241,12 +280,15 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
           const sirok = current.id === 'vip' && examples.find((item) => item.sirokImage);
           if (sirok && sirok.sirokImage)
             examples.push({ ...sirok, title: policy.miroSirok, coverImage: sirok.sirokImage });
+
+          const wide = examples.length === 2 && current.id !== 'standard';
+          const infoWidth = wide ? 'lg:col-span-4' : 'lg:col-span-5';
           return (
             <article
               key={current.id}
               id={'offer-' + current.id}
               className={cn(
-                'flex min-h-[calc(100svh-4rem)] scroll-mt-16 flex-col justify-center py-4 sm:py-6',
+                'flex min-h-[calc(100svh-4rem)] scroll-mt-16 flex-col justify-center py-2 sm:py-5',
                 index > 0 && 'border-t border-neutral-200'
               )}
             >
@@ -268,49 +310,19 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
               <div className="grid grid-cols-2 gap-2 lg:grid-cols-12 lg:gap-3">
                 <div
                   className={cn(
-                    'col-span-2 grid gap-2 lg:col-span-7 lg:row-span-3 lg:min-h-[52svh] lg:gap-3',
-
-                    current.id === 'vip'
-                      ? 'grid-cols-2 lg:grid-rows-2'
-                      : current.id === 'standard'
-                        ? 'grid-cols-[1.8fr_1fr]'
-                        : 'grid-cols-2'
+                    'col-span-2 grid content-center gap-2 lg:gap-3',
+                    wide ? 'lg:col-span-12' : 'lg:col-span-7 lg:row-span-3'
                   )}
                 >
                   {examples.length ? (
-                    examples.map((example) => (
-                      <a
-                        key={example.slug + example.coverImage}
-                        className={cn(
-                          'grid min-w-0 grid-rows-[1fr_auto] gap-1 rounded-xl bg-[#F4F5F7] p-1.5 hover:text-[#2554FF] sm:p-2'
-                        )}
-
-                        href={workLink(example, lang)}
-                      >
-                        <span
-                          className={cn(
-                            'relative block',
-                            current.id === 'vip'
-                              ? 'min-h-[10svh] lg:min-h-[16svh]'
-                              : 'min-h-[22svh] lg:min-h-[30svh]'
-                          )}
-                        >
-                          <Image
-                            src={example.coverImage}
-                            unoptimized={example.coverImage.startsWith('/')}
-                            alt={example.title}
-                            fill
-                            priority={index === 0}
-                            sizes="(min-width: 1360px) 440px, (min-width: 1024px) 36vw, 56vw"
-                            className="object-contain"
-                          />
-                        </span>
-                        <span className="flex items-center justify-between gap-1 text-xs font-medium sm:text-sm lg:p-1 lg:text-lg">
-                          {example.title}
-                          <ArrowUpRight className="hidden sm:block" size={18} aria-hidden="true" />
-                        </span>
-                      </a>
-                    ))
+                    current.id === 'vip' ? (
+                      <>
+                        <WorkRow lang={lang} items={examples.slice(0, 2)} limit={19} />
+                        {examples.length > 2 && <WorkRow lang={lang} items={examples.slice(2)} limit={19} />}
+                      </>
+                    ) : (
+                      <WorkRow lang={lang} items={examples} priority={index === 0} limit={wide ? 36 : 47} />
+                    )
                   ) : (
                     <div className="flex flex-col justify-center rounded-2xl bg-[#0A0B0E] p-5 text-white sm:p-10">
                       <h3 className="mb-4 text-sm text-white">{policy.included}</h3>
@@ -330,7 +342,8 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
 
                 <div
                   className={cn(
-                    'col-span-2 flex flex-col justify-center rounded-2xl bg-[#F4F5F7] px-4 py-3 lg:col-span-5 lg:p-7',
+                    'col-span-2 flex flex-col justify-center rounded-2xl bg-[#F4F5F7] px-4 py-3 lg:p-7',
+                    infoWidth,
                     !examples.length && 'lg:row-span-2'
                   )}
                 >
@@ -346,7 +359,10 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
                 </div>
                 {examples.length > 0 && (
                   <ul
-                    className="col-span-2 grid grid-cols-2 content-center gap-x-2 gap-y-1 rounded-2xl border border-[#e5e7eb] px-3 py-3 sm:gap-y-3 lg:col-span-5 lg:px-6 lg:py-5"
+                    className={cn(
+                      infoWidth,
+                      'col-span-2 grid grid-cols-2 content-center gap-x-2 gap-y-1 rounded-2xl border border-[#e5e7eb] px-3 py-3 sm:gap-y-3 lg:px-6 lg:py-5'
+                    )}
                     aria-label={policy.included}
                   >
                     {current.features.map((f) => (
@@ -363,7 +379,12 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
                   </ul>
                 )}
 
-                <div className="col-span-2 flex flex-col justify-center rounded-2xl bg-[#2554FF] px-4 py-3 text-white lg:col-span-5 lg:px-7 lg:py-5">
+                <div
+                  className={cn(
+                    infoWidth,
+                    'col-span-2 flex flex-col justify-center rounded-2xl bg-[#2554FF] px-4 py-3 text-white lg:px-7 lg:py-5'
+                  )}
+                >
                   <p className="text-[27px] font-semibold leading-tight tracking-tight tabular-nums sm:text-4xl">
                     {current.price} <span className="text-base font-normal tracking-normal">{ui.currency}</span>
                   </p>
