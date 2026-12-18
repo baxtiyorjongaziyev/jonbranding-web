@@ -91,48 +91,24 @@ Run `47091112005` (`6d0f482`) da asosiy domen 403 qaytargach, ayni
 `jonbranding-web` Worker'ning `workers.dev` manzili 500 va
 `Sozlanmagan: SANITY_TOKEN` qaytargan. Bu Cloudflare challenge'dan alohida
 runtime konfiguratsiya xatosi. `src/app/api/portfolio-telegram/route.ts` ichida
-Sanity client ham, `missingConfig()` ham aynan `process.env.SANITY_TOKEN` o'qiydi.
-Tekshiruv auth va queue'dan oldin: bu javob cron auth muvaffaqiyatini isbotlamaydi.
+Sanity client aynan SANITY_TOKEN o‘qiydi. Yangi versiya avval auth tekshiradi.
 
-**Egasi bajaradi (maxfiy qiymatni chatga yoki repo'ga yozmang):**
+### Portfolio queue, 2026-12-18
 
-Secretni yoqishdan **oldin** pending queue kontentini tekshiring/tasdiqlang:
-keyingi scheduled run ham avtomatik ishlov berishi mumkin. Hozirgi route yangi
-hujjatni `drafts.` prefiksisiz yaratadi va mavjud portfolio'ni patch qiladi;
-root AGENTS.md'dagi owner tasdig'i/draft talabi bajarilgan bo'lishi kerak.
-
-1. Sanity Manage → `h6ymmj0v` loyiha → API → Tokens orqali `production`
-   datasetga hujjat yaratish/patch va image asset upload huquqi bor server tokenini
-   oling. Oddiy Viewer tokeni yetmaydi; mavjud mos Editor tokenini parol menejeridan
-   ishlating yoki yangisini yarating.
-2. Cloudflare hisob `e29fda2e66e08927a6423c2d8d7320ce` → Workers & Pages →
-   **jonbranding-web** → Settings → Variables and Secrets → Add → **Secret**,
-   nomi **SANITY_TOKEN**. Qiymatini kiriting va Deploy/Save and deploy qiling.
-   Staging Worker yoki GitHub Actions secret'iga qo'yish production binding yaratmaydi.
-   CLI muqobili (repo ildizida, to'g'ri Cloudflare hisob bilan):
-   ```bash
-   npx wrangler secret put SANITY_TOKEN --name jonbranding-web
-   npx wrangler secret list --name jonbranding-web
-   ```
-   Birinchi buyruq qiymatni interaktiv so'raydi; ikkinchisi faqat nomlarni ko'rsatadi.
-   `secret put` production Worker versiyasini yangilaydi; alohida app build kerak emas.
-3. `SANITY_WRITE_TOKEN` (`services/case-reels`) yoki `SANITY_API_WRITE_TOKEN`
-   (`src/lib/sanity-write.ts`) bu endpointning o'rnini bosmaydi. `NEXT_PUBLIC_*`
-   nomida token saqlamang. `.github/workflows/deploy-cloudflare.yml` Sanity
-   secret'ini Worker'ga uzatmaydi; undagi project/dataset qiymatlari ommaviy build
-   konfiguratsiyasi. `wrangler.jsonc`dagi `keep_vars` secret yaratmaydi.
-4. **Kontentni tekshirib/tasdiqlagach**, GitHub Actions →
-   **Cron — Universal production endpoints** → Run workflow →
-   endpoint **portfolio-telegram** tanlang (selector o'zgarishi main'ga kirgach).
-   Default `none` hech narsa chaqirmaydi; eski workflow'da oddiy Run workflow ham
-   endpoint chaqirmagan. Mavjud failed job'ni Re-run qilish ham queue'ni ishlatadi.
-   Bu read-only health check emas: GET/POST queue'dan 5 tagacha yozuvni ko'radi,
-   asset yuklashi va portfolio hujjatlarini yaratishi/yangilashi mumkin.
-   Yangi kontent uchun root AGENTS.md'dagi owner tasdig'i/draft talabi amal qiladi.
-5. Natija 2xx, JSON `success:true` bo'lishini **va har bir `results` yozuvini**
-   tekshiring: ichki `failed` natija ham umumiy 200 ichida qaytishi mumkin.
-   Keyingi Firebase/Gemini/Telegram yoki Sanity permission xatosi alohida tuzatiladi;
-   secret nomi mavjudligi tokenning haqiqiyligi/huquqini isbotlamaydi.
-
-403 uchun mavjud workers.dev fallback saqlanadi. Secret qo'shilmaguncha 500'ni
-success/skip qilib yashirmang. Production secret qiymati bu tekshiruvda olinmadi.
+- Worker uchun alohida PORTFOLIO_FIREBASE_JSON secret ishlatiladi.
+  Unda portfolio-queue-worker akkauntining client_email va private_key maydonlari bor.
+  Umumiy FIREBASE_SERVICE_ACCOUNT_JSON ni bu maqsadda yoqmang.
+- Firestore REST uchun loyiha va baza src/lib/portfolio-queue.ts ichida belgilangan.
+  PortfolioQueueWorker roli faqat shu bazada get/list/create/update huquqlariga ega.
+  Kalit almashganda yangi kalitni tekshiring va eski kalitni bekor qiling.
+- Auth o'tgach SANITY_TOKEN, GEMINI_API_KEY, TELEGRAM_BOT_TOKEN va
+  PORTFOLIO_FIREBASE_JSON talab qilinadi. Webhook uchun TELEGRAM_WEBHOOK_SECRET kerak.
+- Sweep oldidan processed=false yozuvlarini tekshiring. Tasdiqlanmagan navbat bilan
+  diagnostika sweep'ini ishlatmang. GitHub cron workflow'da portfolio-telegram
+  tanlansa GET beshtagacha yozuvni qayta ishlaydi. 403 uchun workers.dev fallback bor.
+- Sanity hujjatlari faqat drafts. prefiksi bilan yaratiladi. Mavjud ochiq hujjat
+  o'zgarishsiz qoladi. Muharrir drafti bilan konflikt bo'lsa uni qo'lda ko'rib chiqing.
+  Rasm assetlari yuklanadi. Nashr qilishdan oldin egasi tasdiqlashi kerak.
+- HTTP 500 yoki failed natijani tekshiring. Bo'sh queue bilan 200 javobi
+  Sanity yozish huquqini tasdiqlamaydi. Eski versiyaga qaytsangiz umumiy Firebase
+  kalitini ulamang, chunki eski kod ochiq hujjatga yozishi mumkin.

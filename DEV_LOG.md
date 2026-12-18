@@ -160,3 +160,6 @@ Paket tanlash va xizmatlarni ochish olib tashlandi. Har bir taklif kamida bitta 
 
 ESVIRO Spa va Rash Milk kadrlarini kesmasdan ko‘rsatish, nomlarini rasmdan tashqariga olish. Mobil va desktop uchun alohida joylashuv.
 VIP uchun Rash Milk galereyasidan Miro sirok qo‘shildi. 13 xizmat va 4 paket ekran balandligida tekshiriladi.
+
+
+- 2026-12-18 Portfolio cron recovery. Verified named Firestore database and zero pending rows. Dedicated Worker credential and database-scoped role, REST queue with conditional writes, draft-only Sanity creates and explicit failures. Local draft/auth tests passed. No manual production sweep before deployment.
