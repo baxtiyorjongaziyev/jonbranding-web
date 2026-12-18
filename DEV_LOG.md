@@ -146,3 +146,7 @@ Paket muqovasi kattalashtirildi, portfolio galereyasi qo‘shildi. Paket tarkibi
 
 Serverda faqat Beyaz, Shirona, ESVIRO Spa va Rash Milk qoldi. Identity tarkib bilan ko‘rsatiladi. Paketlar qisqacha taqqoslanadi. Avtomatik almashtirish va umumiy galereya olib tashlandi. Tanlov uchun test qo‘shildi.
 Mobil tekshiruvdan keyin Shirona fasadi va Rash Milk sut qadog‘i tanlandi. To‘rt tilda paketlar va xizmat havolalari tekshirildi.
+
+## 2026-12-18 — Narxlarni aylantirib ko‘rish
+
+Paket tanlash va xizmatlarni ochish olib tashlandi. Har bir taklif kamida bitta ekran, mavjud havolalar oddiy HTML anchor bo‘lib qoldi. Narxlar va portfolio tanlovi saqlandi.
