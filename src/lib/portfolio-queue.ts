@@ -66,7 +66,7 @@ async function accessToken() {
   const signature = createSign('RSA-SHA256').update(input).sign(account.private_key, 'base64url');
   const response = await fetch(tokenUrl, {
     method: 'POST',
-    redirect: 'error',
+    redirect: 'manual',
     cache: 'no-store',
     body: new URLSearchParams({
       grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
@@ -85,7 +85,7 @@ export async function portfolioQueue() {
     return fetch(root + path, {
       method,
       cache: 'no-store',
-      redirect: 'error',
+      redirect: 'manual',
       headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });

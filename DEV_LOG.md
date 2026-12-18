@@ -163,3 +163,5 @@ VIP uchun Rash Milk galereyasidan Miro sirok qo‘shildi. 13 xizmat va 4 paket e
 
 
 - 2026-12-18 Portfolio cron recovery. Verified named Firestore database and zero pending rows. Dedicated Worker credential and database-scoped role, REST queue with conditional writes, draft-only Sanity creates and explicit failures. Local draft/auth tests passed. No manual production sweep before deployment.
+
+- 2026-12-18 PR 505 deployed ec4f4105. Empty queue run 50280252781 returned 500. Miniflare reproduced unsupported redirect error before OAuth. Both requests now use manual and reject non-2xx. Worker Request test reached OAuth and accepted both manual requests with mock responses.
