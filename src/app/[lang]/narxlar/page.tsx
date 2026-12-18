@@ -48,16 +48,16 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   };
 }
 
-const breadcrumbLabels = { uz: { home: 'Bosh sahifa', prices: 'Narxlar' }, ru: { home: 'Главная', prices: 'Цены' } };
+const breadcrumbLabels = {
+  uz: { home: 'Bosh sahifa', prices: 'Narxlar' },
+  ru: { home: 'Главная', prices: 'Цены' },
+};
 
 const TariflarPage = async (props: { params: Promise<{ lang: Locale }> }) => {
   const { lang } = await props.params;
   const safeLang = VALID_LOCALES.includes(lang) ? lang : 'uz';
 
-  const [portfolio, dictionary] = await Promise.all([
-    fetchPortfolioList(safeLang),
-    getDictionary(safeLang),
-  ]);
+  const [portfolio, dictionary] = await Promise.all([fetchPortfolioList(safeLang), getDictionary(safeLang)]);
 
   const projects = portfolio.filter(isPricingWork);
   // Pin the storefront and milk carton even if the CMS gallery is reordered.
@@ -72,6 +72,10 @@ const TariflarPage = async (props: { params: Promise<{ lang: Locale }> }) => {
       categoryLabel: project.categoryLabel || '',
       coverImage:
         project.galleryImages?.find((url) => url?.includes('/' + frames[project.slug])) ?? project.coverImage,
+      sirokImage:
+        project.slug === 'rashmilk'
+          ? project.galleryImages?.find((url) => url?.includes('/f11cf7d2f4'))
+          : undefined,
       result: project.results?.[0],
     }));
 
@@ -91,7 +95,12 @@ const TariflarPage = async (props: { params: Promise<{ lang: Locale }> }) => {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: crumbs.home, item: getLocalizedAbsoluteUrl(BASE_URL, safeLang) },
-      { '@type': 'ListItem', position: 2, name: crumbs.prices, item: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/narxlar') },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: crumbs.prices,
+        item: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/narxlar'),
+      },
     ],
   };
 

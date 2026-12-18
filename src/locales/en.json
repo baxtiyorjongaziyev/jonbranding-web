@@ -3101,6 +3101,7 @@
     }
   },
   "pricingPolicy": {
+    "miroSirok": "Miro Sirok",
     "shortIdentity": "Identity",
     "title": "Branding",
     "payment": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery.",

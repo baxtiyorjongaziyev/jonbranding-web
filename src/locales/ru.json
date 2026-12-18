@@ -3101,6 +3101,7 @@
     }
   },
   "pricingPolicy": {
+    "miroSirok": "Сырок Miro",
     "shortIdentity": "Айдентика",
     "title": "Стоимость",
     "payment": "Проверка и регистрация — 100% аванс. Нейминг, логотип и START — 50/50. Visual Identity System, PREMIUM и VIP — 50% в начале, 30% при утверждении концепции, 20% до передачи файлов.",
