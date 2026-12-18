@@ -249,14 +249,14 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
     const observeBottomEdge = () => {
       observer?.disconnect();
       overlapping.clear();
-      // Reserve the bottom 104px for the contact launchers and their shadows.
+      // Reserve the bottom 128px for contact launchers and the cookie prompt.
       observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (entry.isIntersecting) overlapping.add(entry.target);
           else overlapping.delete(entry.target);
         }
         document.body.toggleAttribute('data-order-at-bottom', overlapping.size > 0);
-      }, { rootMargin: `-${Math.max(0, document.documentElement.clientHeight - 104)}px 0px 0px` });
+      }, { rootMargin: `-${Math.max(0, document.documentElement.clientHeight - 128)}px 0px 0px` });
       buttons.forEach(button => observer.observe(button));
     };
     observeBottomEdge();
