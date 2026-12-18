@@ -163,6 +163,11 @@ body:has(.jon-home) {
   }
 }
 
+body[data-order-at-bottom] [data-oisha-launcher],
+body[data-order-at-bottom]:not([data-callback-open="true"]) [data-oisha-callback-host] {
+  visibility: hidden;
+}
+
 /* Prevent floating callback widget from covering Hero stats above the fold */
 body:not([data-scrolled-past-hero="true"]):not([data-callback-open="true"]) [data-oisha-callback-host] {
   opacity: 0;

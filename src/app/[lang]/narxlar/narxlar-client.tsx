@@ -1,7 +1,7 @@
 'use client';
 
 import { pricingWork, serviceWork } from './pricing-work';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ArrowDown, ArrowUpRight, ArrowRight, Plus, Check } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
@@ -225,6 +225,7 @@ function ServiceRow({ lang, service, number, ui, cases, certificates, report, on
         </div>
       </div>
       <button
+        data-pricing-order=""
         type="button"
         onClick={() => onCta(service.name)}
 
@@ -239,6 +240,34 @@ function ServiceRow({ lang, service, number, ui, cases, certificates, report, on
 
 /** Narxlar, tarkib va to‘lov tartibi, keyin alohida xizmatlar. */
 export default function NarxlarClient({ lang, cases, policy }: Props) {
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const buttons = document.querySelectorAll('[data-pricing-order]');
+    const overlapping = new Set<Element>();
+    let observer: IntersectionObserver;
+    const observeBottomEdge = () => {
+      observer?.disconnect();
+      overlapping.clear();
+      // Reserve the bottom 104px for the contact launchers and their shadows.
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) overlapping.add(entry.target);
+          else overlapping.delete(entry.target);
+        }
+        document.body.toggleAttribute('data-order-at-bottom', overlapping.size > 0);
+      }, { rootMargin: `-${Math.max(0, document.documentElement.clientHeight - 104)}px 0px 0px` });
+      buttons.forEach(button => observer.observe(button));
+    };
+    observeBottomEdge();
+    window.addEventListener('resize', observeBottomEdge);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', observeBottomEdge);
+      document.body.removeAttribute('data-order-at-bottom');
+    };
+  }, []);
+
   const { serviceGroups: SERVICE_GROUPS, packages, faqs: FAQS, ui } = getSalesContent(lang);
   const offers = ['premium', 'standard', 'identity', 'vip'].flatMap((id) =>
     packages.filter((pkg) => pkg.id === id)
@@ -410,6 +439,7 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
                   </strong>
                 </div>
                 <button
+                  data-pricing-order=""
                   type="button"
                   onClick={() => openModal(current.name + ' ' + ui.modal.packageSuffix)}
 
