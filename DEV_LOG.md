@@ -170,3 +170,7 @@ VIP uchun Rash Milk galereyasidan Miro sirok qo‘shildi. 13 xizmat va 4 paket e
 
 Paketlar va xizmatlar uchun aniq taqsimot. Instagram @jon.branding hamkorlik postlari DdJexlbDWiR (Unvan), Dfh-SBitW6K (Belif). Guvohnomalar saytdagi tasdiqlangan patent sahifasida.
 Target tariflarida auditoriya va hisobot ko‘rsatkichlari. Manbalar — targeting-labels, targeting-uz FAQ, Marq va RankingCo. Instagram rasmlari mahalliy, xizmat kartalarida rasm kengligi aniq berildi.
+
+## Narxlar — portfolio rasmlari
+
+Kartalar rasmning asl nisbatidan hisoblanadi. Kulrang bo‘sh joy olib tashlandi, nomlar pastda. Barcha xizmat va paketlarga bitta komponent ishlatildi.
