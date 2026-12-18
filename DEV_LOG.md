@@ -174,3 +174,7 @@ Target tariflarida auditoriya va hisobot ko‘rsatkichlari. Manbalar — targeti
 ## Narxlar — portfolio rasmlari
 
 Kartalar rasmning asl nisbatidan hisoblanadi. Kulrang bo‘sh joy olib tashlandi, nomlar pastda. Barcha xizmat va paketlarga bitta komponent ishlatildi.
+
+## 2026-12-18 — RU VIP planshet
+
+768×1024 da 8 px va 800×1000 da 23 px ortiqcha balandlik o‘lchandi. Faqat ruscha VIP uchun md–lg oralig‘ida vertikal bo‘shliq ixchamlandi.
