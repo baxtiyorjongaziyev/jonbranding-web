@@ -1,3 +1,4 @@
+import { isPricingWork, pricingWork } from './pricing-work';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Locale } from '@/lib/i18n/locale';
@@ -154,4 +155,33 @@ it('keeps package details collapsed until requested and resets them on selection
   fireEvent.click(el(container, '#offer-vip'));
   expect(details().open).toBe(false);
   expect(el(container, '#offer-details').textContent).toContain(uz.pricingPolicy.summary.vip);
+});
+
+it('restricts pricing examples and services to the selected work', () => {
+  expect(pricingWork).toEqual({
+    standard: ['beyaz'],
+    identity: [],
+    premium: ['shirona'],
+    vip: ['esviro-spa', 'rashmilk'],
+  });
+  expect(isPricingWork({ slug: 'diletta' })).toBe(false);
+  const cases = Object.values(pricingWork)
+    .flat()
+    .map((slug) => ({
+      slug,
+      title: slug,
+      client: slug,
+      category: 'packaging',
+      categoryLabel: '',
+      coverImage: '/sample.jpg',
+    }));
+  const { container } = renderPage('uz', cases);
+  for (const [id, slugs] of Object.entries(pricingWork)) {
+    fireEvent.click(el(container, '#offer-' + id));
+    expect(
+      Array.from(container.querySelectorAll('a[href*="/portfolio/"]'))
+        .filter((link) => !link.closest('#services'))
+        .map((link) => link.getAttribute('href'))
+    ).toEqual(slugs.map((slug) => '/portfolio/' + slug));
+  }
 });

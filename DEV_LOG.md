@@ -141,3 +141,8 @@ Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashu
 ## 2026-12-18 — /narxlar
 
 Paket muqovasi kattalashtirildi, portfolio galereyasi qo‘shildi. Paket tarkibi va shartlari Batafsil ichida. Alohida xizmatlar va FAQ yig‘iladi. Narxlar o‘zgarmadi. To‘rt til va paket tanlash testi yangilandi.
+
+## 2026-12-18 — Narxlar portfolio tanlovi
+
+Serverda faqat Beyaz, Shirona, ESVIRO Spa va Rash Milk qoldi. Identity tarkib bilan ko‘rsatiladi. Paketlar qisqacha taqqoslanadi. Avtomatik almashtirish va umumiy galereya olib tashlandi. Tanlov uchun test qo‘shildi.
+Mobil tekshiruvdan keyin Shirona fasadi va Rash Milk sut qadog‘i tanlandi. To‘rt tilda paketlar va xizmat havolalari tekshirildi.

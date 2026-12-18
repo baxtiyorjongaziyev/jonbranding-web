@@ -1,5 +1,6 @@
 'use client';
 
+import { pricingWork } from './pricing-work';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { ArrowDown, ArrowUpRight, ArrowRight, Plus, Check } from 'lucide-react';
@@ -357,24 +358,9 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
     SERVICE_GROUPS.flatMap((group) => group.items).map((service, i) => [service.id, i + 1])
   );
 
-  // Curated public work. Keep category fallback when a case is unavailable in this locale.
-  const covers = { standard: 'beyaz', identity: 'diletta', premium: 'doctor-fresh-katalog', vip: 'esviro-spa' };
-  const example =
-    cases.find((item) => item.slug === covers[current.id]) ??
-    casesFor(
-      current.id === 'vip'
-        ? 'packaging'
-        : current.id === 'standard'
-          ? 'logo'
-          : current.id === 'identity'
-            ? 'visual-identity'
-            : 'brandbook'
-    )[0] ??
-    cases[0];
-
-  const gallery = cases
-    .filter((item) => !Object.values(covers).includes(item.slug) && item.slug !== example?.slug)
-    .slice(0, 4);
+  const examples = pricingWork[current.id].flatMap((slug) =>
+    cases.filter((item) => item.slug === slug).slice(0, 1)
+  );
   const displayName = (name: string) =>
     name.length > 8 || name === 'VIP' ? name : name.slice(0, 1) + name.slice(1).toLowerCase();
   const rows = Array.from(new Set(offers.flatMap((pkg) => pkg.features)));
@@ -394,59 +380,84 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
             <ArrowDown size={17} />
           </a>
         </div>
-        <div className="grid gap-x-[4%] gap-y-4 pb-8 lg:grid-cols-[1.55fr_1fr] lg:pb-14">
-          {example && (
-            <a
-              key={example.slug}
-              className="group relative block aspect-[1.1] sm:aspect-[1.75] overflow-hidden rounded-[4px] bg-neutral-100 lg:aspect-[1.3] lg:self-start lg:sticky lg:top-24"
-              href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
-              aria-label={policy.selection + ' · ' + example.title}
+        <div
+          role="group"
+          aria-label={policy.title + ' ' + policy.accent}
+
+          className="mb-6 grid grid-cols-2 gap-x-4 gap-y-3 sm:mb-10 md:grid-cols-4 md:gap-x-7"
+        >
+          {offers.map((pkg) => (
+            <button
+              type="button"
+              id={'offer-' + pkg.id}
+              key={pkg.id}
+              aria-pressed={choice === pkg.id}
+              aria-controls="offer-details"
+              onClick={() => setChoice(pkg.id)}
+              className={cn(
+                'flex scroll-mt-24 flex-col gap-1 border-t-2 py-2 text-left hover:text-[#2554FF] sm:py-4',
+                choice === pkg.id ? 'border-[#2554FF] text-[#2554FF]' : 'border-neutral-200 text-black'
+              )}
             >
-              <Image
-                className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"
-                src={example.coverImage}
-                alt={example.title}
-                fill
-                priority
-                sizes="(min-width: 1360px) 760px, (min-width: 1024px) 59vw, 94vw"
-              />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pb-4 pt-16 text-white sm:px-7 sm:pb-7">
-                <strong className="text-lg font-medium tracking-tight sm:text-2xl">{example.title}</strong>
-                <span className="grid size-11 place-items-center rounded-full border border-white/70">
-                  <ArrowUpRight size={22} />
+              <span className="flex w-full flex-wrap items-baseline justify-between gap-x-1">
+                <span className="text-base font-semibold tracking-tight sm:text-xl">
+                  {pkg.id === 'identity' ? policy.shortIdentity : displayName(pkg.name)}
                 </span>
-              </div>
-            </a>
-          )}
-          <div className={cn('min-w-0 lg:self-center', !example && 'lg:col-span-2')}>
-            <div
-              role="group"
-              aria-label={policy.title + ' ' + policy.accent}
-              className="flex justify-between gap-1 border-b border-neutral-200"
-            >
-              {offers.map((pkg) => (
-                <button
-                  type="button"
-                  id={'offer-' + pkg.id}
-                  key={pkg.id}
-                  aria-pressed={choice === pkg.id}
-                  aria-controls="offer-details"
-                  aria-label={pkg.name + ' ' + pkg.price + ' ' + ui.currency}
-                  onClick={() => setChoice(pkg.id)}
+                <span className="text-[13px] tabular-nums sm:text-sm">
+                  {Number(pkg.price.replace(/\s/g, '')) / 1_000_000} {policy.unit}
+                </span>
+              </span>
+              <span className="text-xs leading-4 text-neutral-600 sm:text-sm">{policy.summary[pkg.id]}</span>
+            </button>
+          ))}
+        </div>
+        <div className="grid gap-x-[4%] gap-y-4 pb-8 lg:grid-cols-[1.55fr_1fr] lg:pb-14">
+          <div className="grid content-center gap-2 lg:sticky lg:top-24 lg:self-start">
+            {examples.length ? (
+              examples.map((example) => (
+                <a
+                  key={example.slug}
+
                   className={cn(
-                    'relative -mb-px flex min-h-14 scroll-mt-24 flex-col items-start gap-1 border-b-2 pb-3 text-left hover:text-[#2554FF] sm:pb-4',
-                    choice === pkg.id ? 'border-[#2554FF] text-[#2554FF]' : 'border-transparent text-neutral-600'
+                    'group relative block overflow-hidden rounded-[4px] bg-neutral-100',
+                    examples.length > 1 ? 'aspect-[2.6]' : 'aspect-[1.45] lg:aspect-[1.4]'
                   )}
+                  href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
+                  aria-label={policy.selection + ' · ' + example.title}
                 >
-                  <span className="text-sm font-semibold sm:text-base">
-                    {pkg.id === 'identity' ? policy.shortIdentity : displayName(pkg.name)}
-                  </span>
-                  <span className="text-[13px] tabular-nums sm:text-sm">
-                    {Number(pkg.price.replace(/\s/g, '')) / 1_000_000} {policy.unit}
-                  </span>
-                </button>
-              ))}
-            </div>
+                  <Image
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"
+                    src={example.coverImage}
+                    alt={example.title}
+                    fill
+                    priority
+                    sizes="(min-width: 1360px) 760px, (min-width: 1024px) 59vw, 94vw"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pb-4 pt-16 text-white sm:px-7 sm:pb-7">
+                    <strong className="text-lg font-medium tracking-tight sm:text-2xl">{example.title}</strong>
+                    <span className="grid size-11 place-items-center rounded-full border border-white/70">
+                      <ArrowUpRight size={22} />
+                    </span>
+                  </div>
+                </a>
+              ))
+            ) : (
+              <div className="bg-[#2554FF] p-6 text-white sm:p-12">
+                <h3 className="mb-4 text-sm">{policy.included}</h3>
+                <ul>
+                  {current.features.map((f) => (
+                    <li
+                      key={f}
+                      className="border-t border-white/40 py-2 text-xl font-medium tracking-tight sm:py-4 sm:text-3xl"
+                    >
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          <div className="min-w-0 lg:self-center">
             <div id="offer-details" aria-live="polite" aria-atomic="true" className="pt-3 sm:pt-8">
               <h2
                 className={cn(
@@ -456,9 +467,25 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
               >
                 {displayName(current.name)}
               </h2>
-              <p className="mt-2 max-w-md text-[15px] leading-relaxed text-neutral-600 sm:text-base">
+              <p className="sr-only">
                 {policy.summary[current.id]}
               </p>
+
+              {examples.length > 0 && (
+                <ul className="my-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:my-5" aria-label={policy.included}>
+                  {current.features.map((f) => (
+                    <li className="flex gap-2 text-[14px] leading-5 sm:text-[15px]" key={f}>
+                      <Check
+                        className="mt-0.5 shrink-0 text-[#2554FF]"
+                        size={16}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <p className="my-4 sm:my-7 text-[28px] font-semibold tracking-[-0.04em] tabular-nums sm:text-4xl">
                 {current.price} <span className="text-base font-normal tracking-normal">{ui.currency}</span>
               </p>
@@ -478,19 +505,6 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
                 {ui.services.details}
                 <Plus size={19} className="group-open:rotate-45" aria-hidden="true" />
               </summary>
-              <ul className="my-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:my-7" aria-label={policy.included}>
-                {current.features.map((f) => (
-                  <li className="flex gap-2 text-[14px] leading-5 sm:text-[15px]" key={f}>
-                    <Check
-                      className="mt-0.5 shrink-0 text-[#2554FF]"
-                      size={16}
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
-                    {f}
-                  </li>
-                ))}
-              </ul>
               <div className="flex flex-wrap items-center justify-between gap-2 border-y border-neutral-200 py-3 text-[13px] text-neutral-600 sm:py-4 sm:text-sm">
                 <span>
                   {ui.services.duration} · <strong className="font-medium text-black">{current.duration}</strong>
@@ -558,35 +572,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
           </div>
         </details>
 
-        {gallery.length > 0 && (
-          <section className="py-12 sm:py-20">
-            <h2 className="mb-6 text-3xl font-semibold tracking-tight sm:text-5xl">{policy.sample}</h2>
-            <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2">
-              {gallery.map((item) => (
-                <a
-                  className="group block"
-                  key={item.slug}
-                  href={getLocalizedPath(lang, '/portfolio/' + item.slug)}
-                >
-                  <div className="relative aspect-[1.55] overflow-hidden rounded-[4px] bg-neutral-100">
-                    <Image
-                      src={item.coverImage}
-                      alt=""
-                      fill
-                      sizes="(min-width:1360px) 630px,(min-width:640px) 47vw,94vw"
-                      className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
-                    />
-                  </div>
-                  <span className="flex min-h-11 items-center justify-between font-medium sm:text-xl">
-                    {item.title}
-                    <ArrowUpRight aria-hidden="true" size={20} />
-                  </span>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
-        <details id="services" className="group/list scroll-mt-24 border-y border-neutral-300">
+        <details id="services" className="group/list scroll-mt-24 border-b border-neutral-300">
           <summary className="flex cursor-pointer list-none items-center justify-between py-6 text-xl font-semibold">
             {policy.priceList}
             <Plus aria-hidden="true" className="group-open/list:rotate-45" />
