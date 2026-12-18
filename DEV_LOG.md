@@ -180,3 +180,5 @@ Kartalar rasmning asl nisbatidan hisoblanadi. Kulrang bo‘sh joy olib tashlandi
 768×1024 da 8 px va 800×1000 da 23 px ortiqcha balandlik o‘lchandi. Faqat ruscha VIP uchun md–lg oralig‘ida vertikal bo‘shliq ixchamlandi.
 
 - 2026-12-18 /narxlar — Paket va xizmat buyurtma tugmalari pastki 104px hududda bo‘lganda aloqa tugmalarini vaqtincha yashirish. Ochiq chat va qo‘ng‘iroq formasi saqlanadi.
+
+- 2026-12-18 /narxlar — Cookie so‘rovi ixchamlashtirildi. Buyurtma tugmasi pastki 128px hududga kirganda so‘rov menyu ostiga o‘tadi. Rozilik mantig‘i saqlandi.
