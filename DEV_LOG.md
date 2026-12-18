@@ -150,3 +150,8 @@ Mobil tekshiruvdan keyin Shirona fasadi va Rash Milk sut qadog‘i tanlandi. To�
 ## 2026-12-18 — Narxlarni aylantirib ko‘rish
 
 Paket tanlash va xizmatlarni ochish olib tashlandi. Har bir taklif kamida bitta ekran, mavjud havolalar oddiy HTML anchor bo‘lib qoldi. Narxlar va portfolio tanlovi saqlandi.
+
+## Narxlar — Bento Grid
+
+4 paket va 13 xizmat uchun moslashuvchan bloklar. Narx, muddat, portfolio va xizmat tarkibi ochiq. Mobil va katta ekranda tekshiruv.
+375/768/1280/1440 px tekshirildi. Strategiya qatorlari ixchamlandi. Palitra testi bo‘yicha fon #F4F5F7 ga moslandi.

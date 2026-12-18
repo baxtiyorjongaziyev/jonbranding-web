@@ -74,7 +74,7 @@ const numerals = { fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' 
 
 function Label({ children }: { children: string }) {
   return (
-    <p className="mb-4 text-[10px] uppercase text-neutral-600" style={{ ...mono, letterSpacing: '0.12em' }}>
+    <p className="mb-2 text-[10px] uppercase text-neutral-600" style={{ ...mono, letterSpacing: '0.12em' }}>
       {children}
     </p>
   );
@@ -95,51 +95,56 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
   return (
     <article
       id={'service-' + service.id}
-      className="grid min-h-[calc(100svh-4rem)] scroll-mt-16 content-center items-center gap-3 border-t border-neutral-200 py-4 sm:py-7 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-6"
+
+      className="grid min-h-[calc(100svh-4rem)] scroll-mt-16 content-center gap-2 py-4 lg:grid-cols-[5fr_7fr] lg:gap-3 lg:py-8"
     >
-      <div>
+      <div className="rounded-2xl bg-[#F4F5F7] p-4 lg:flex lg:min-h-[28svh] lg:flex-col lg:justify-center lg:p-8">
         <div className="mb-2 text-sm font-medium text-[#2554FF]" style={mono}>
           {String(number).padStart(2, '0')} / {ui.eyebrows.services}
         </div>
         <h3 className="text-[clamp(2rem,4vw,4rem)] font-semibold leading-[1.06] tracking-[-0.04em]">
           {service.name}
         </h3>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-neutral-600 sm:text-lg">{service.lead}</p>
-        <p className="mt-3 text-2xl font-semibold sm:text-4xl" style={numerals}>
-          {service.price} <span className="text-base font-normal">{ui.currency}</span>
-        </p>
-        {service.duration && <p className="mt-1 text-sm text-neutral-600">{service.duration}</p>}
+        <p className="mt-3 max-w-md text-sm leading-snug text-neutral-600 sm:text-lg">{service.lead}</p>
+      </div>
+      <div className="rounded-2xl bg-[#2554FF] px-4 py-3 text-white lg:col-start-1 lg:row-start-2 lg:p-7">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+          <p className="text-2xl font-semibold sm:text-4xl" style={numerals}>
+            {service.price} <span className="text-base font-normal">{ui.currency}</span>
+          </p>
+          {service.duration && <p className="mt-1 text-sm text-white">{service.duration}</p>}
+        </div>
         {service.addon && (
-          <p className="mt-6 flex items-center justify-between gap-3 border-t border-neutral-200 pt-4 text-sm">
-            <span className="text-neutral-600">{service.addon.label}</span>
+          <p className="mt-2 flex items-center justify-between gap-3 border-t border-neutral-200 pt-2 text-sm">
+            <span className="text-white">{service.addon.label}</span>
             <span className="whitespace-nowrap font-medium" style={numerals}>
               {service.addon.price}
             </span>
           </p>
         )}
         {service.note && (
-          <p className="mt-3 text-xs text-neutral-600" style={{ lineHeight: 1.6 }}>
+          <p className="mt-3 text-xs text-white" style={{ lineHeight: 1.6 }}>
             {service.note}
           </p>
         )}
       </div>
-      <div className="lg:row-span-2">
+      <div className="grid gap-2 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:gap-3">
         {showReel && (
-          <div className="mb-3">
+          <div className="min-w-0">
             <ShowcaseReel images={showcase} />
           </div>
         )}
 
         {!showReel && cases.length > 0 && (
-          <div className="mb-3">
+          <div className="min-w-0">
             <div className={cn('grid gap-3', cases.length > 1 && 'grid-cols-2')}>
               {cases.map((item) => (
                 <a
                   key={item.slug}
                   href={getLocalizedPath(lang, '/portfolio/' + item.slug)}
-                  className="group/case block overflow-hidden rounded-[4px] border border-neutral-200 transition-colors hover:border-neutral-400"
+                  className="group/case block overflow-hidden rounded-2xl border border-neutral-200 transition-colors hover:border-neutral-400"
                 >
-                  <div className="relative h-[14svh] lg:h-[26svh] overflow-hidden bg-neutral-100">
+                  <div className="relative h-[12svh] lg:h-[29svh] overflow-hidden bg-neutral-100">
                     <Image
                       src={item.coverImage}
                       alt={[item.client || item.title, item.categoryLabel].filter(Boolean).join(' — ')}
@@ -167,29 +172,32 @@ function ServiceRow({ lang, service, number, ui, cases, showcase, onCta }: Servi
             </div>
           </div>
         )}
-        <Label>{ui.services.deliverables}</Label>
-        <ul className="flex flex-col gap-1.5">
-          {service.deliverables.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-3 border-b border-neutral-100 pb-1 text-sm text-neutral-700 last:border-b-0"
-              style={{ lineHeight: 1.35 }}
-            >
-              <span className="mt-[3px] shrink-0 text-xs text-neutral-900">✓</span>
-              {item}
-            </li>
-          ))}
-        </ul>
+
+        <div className="flex flex-col justify-center rounded-2xl border border-[#e5e7eb] px-4 py-3 lg:min-h-[28svh] lg:p-8">
+          <Label>{ui.services.deliverables}</Label>
+          <ul className="flex flex-col gap-0.5 lg:gap-3">
+            {service.deliverables.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 border-b border-neutral-100 pb-0 text-sm lg:pb-2 lg:text-base text-neutral-700 last:border-b-0"
+                style={{ lineHeight: 1.35 }}
+              >
+                <span className="mt-[3px] shrink-0 text-xs text-neutral-900">✓</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <div className="lg:self-start">
-        <button
-          type="button"
-          onClick={() => onCta(service.name)}
-          className="inline-flex w-full items-center justify-center rounded-[4px] bg-black px-8 py-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto"
-        >
-          {service.cta}
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => onCta(service.name)}
+
+        className="flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-[#0A0B0E] px-5 py-3 text-left text-sm font-semibold text-white hover:bg-[#1D4ED8] lg:min-h-20 lg:px-8 lg:text-lg"
+      >
+        {service.cta}
+        <ArrowRight className="shrink-0" size={20} />
+      </button>
     </article>
   );
 }
@@ -230,7 +238,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
   const rows = Array.from(new Set(offers.flatMap((pkg) => pkg.features)));
   return (
     <div className="bg-white text-black">
-      <section id="packages" className="mx-auto max-w-[1360px] scroll-mt-20 px-5 pt-16 sm:px-9 xl:px-14">
+      <section id="packages" className="mx-auto max-w-[1360px] scroll-mt-20 px-4 pt-16 sm:px-9 xl:px-14">
         {offers.map((current, index) => {
           const examples = pricingWork[current.id].flatMap((slug) =>
             cases.filter((item) => item.slug === slug).slice(0, 1)
@@ -241,7 +249,7 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
               key={current.id}
               id={'offer-' + current.id}
               className={cn(
-                'flex min-h-[calc(100svh-4rem)] scroll-mt-16 flex-col justify-center py-6 sm:py-9',
+                'flex min-h-[calc(100svh-4rem)] scroll-mt-16 flex-col justify-center py-4 sm:py-6',
                 index > 0 && 'border-t border-neutral-200'
               )}
             >
@@ -259,16 +267,17 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
                   </a>
                 </div>
               )}
-              <div className="grid items-center gap-y-5 lg:grid-cols-[1.45fr_1fr] lg:gap-x-[5%]">
-                <div className="grid gap-2">
+
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-12 lg:gap-3">
+                <div className="col-span-2 grid gap-2 lg:col-span-7 lg:row-span-3 lg:min-h-[52svh] lg:gap-3">
                   {examples.length ? (
                     examples.map((example) => (
                       <a
                         key={example.slug}
 
                         className={cn(
-                          'group relative block overflow-hidden rounded-[4px] bg-neutral-100',
-                          examples.length > 1 ? 'h-[15svh] lg:h-[32svh]' : 'h-[28svh] lg:h-[65svh]'
+                          'group relative block overflow-hidden rounded-2xl bg-neutral-100',
+                          examples.length > 1 ? 'h-[13svh] lg:h-auto' : 'h-[26svh] lg:h-auto'
                         )}
                         href={getLocalizedPath(lang, '/portfolio/' + example.slug)}
                         aria-label={policy.selection + ' · ' + example.title}
@@ -281,24 +290,24 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
                           priority={index === 0}
                           sizes="(min-width: 1360px) 760px, (min-width: 1024px) 59vw, 94vw"
                         />
-                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pb-4 pt-16 text-white sm:px-7 sm:pb-7">
+                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pb-2 pt-10 text-white sm:px-7 sm:pb-7">
                           <strong className="text-lg font-medium tracking-tight sm:text-2xl">
                             {example.title}
                           </strong>
-                          <span className="grid size-11 place-items-center rounded-full border border-white/70">
+                          <span className="grid size-9 sm:size-11 place-items-center rounded-full border border-white/70">
                             <ArrowUpRight size={22} />
                           </span>
                         </div>
                       </a>
                     ))
                   ) : (
-                    <div className="bg-[#2554FF] p-6 text-white sm:p-10">
+                    <div className="flex flex-col justify-center rounded-2xl bg-[#0A0B0E] p-5 text-white sm:p-10">
                       <h3 className="mb-4 text-sm text-white">{policy.included}</h3>
                       <ul>
                         {current.features.map((f) => (
                           <li
                             key={f}
-                            className="border-t border-white/40 py-1 text-lg font-medium tracking-tight sm:py-4 sm:text-3xl"
+                            className="border-t border-white/40 py-1 text-lg font-medium tracking-tight sm:py-4 sm:text-4xl lg:py-5"
                           >
                             {f}
                           </li>
@@ -307,59 +316,70 @@ export default function NarxlarClient({ lang, cases, policy, showcase }: Props) 
                     </div>
                   )}
                 </div>
-                <div className="min-w-0 lg:self-center">
+
+                <div
+                  className={cn(
+                    'col-span-2 flex flex-col justify-center rounded-2xl bg-[#F4F5F7] px-4 py-3 lg:col-span-5 lg:p-7',
+                    !examples.length && 'lg:row-span-2'
+                  )}
+                >
                   <h2
                     className={cn(
                       'font-semibold leading-[1.08] tracking-[-0.045em]',
-                      current.id === 'identity' ? 'text-3xl sm:text-4xl' : 'text-[38px] sm:text-[56px]'
+                      current.id === 'identity' ? 'text-3xl sm:text-4xl' : 'text-[32px] sm:text-[56px]'
                     )}
                   >
                     {displayName(current.name)}
                   </h2>
-                  <p className="mt-2 text-sm text-neutral-600 sm:text-base">{policy.summary[current.id]}</p>
+                  <p className="mt-1 text-sm text-neutral-600 sm:text-base">{policy.summary[current.id]}</p>
+                </div>
+                {examples.length > 0 && (
+                  <ul
+                    className="col-span-2 grid grid-cols-2 content-center gap-x-2 gap-y-1 rounded-2xl border border-[#e5e7eb] px-3 py-3 sm:gap-y-3 lg:col-span-5 lg:px-6 lg:py-5"
+                    aria-label={policy.included}
+                  >
+                    {current.features.map((f) => (
+                      <li className="flex gap-1 sm:gap-2 text-[14px] leading-5 sm:text-[15px]" key={f}>
+                        <Check
+                          className="mt-0.5 shrink-0 text-[#2554FF]"
+                          size={16}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
-                  {examples.length > 0 && (
-                    <ul className="my-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:my-5" aria-label={policy.included}>
-                      {current.features.map((f) => (
-                        <li className="flex gap-2 text-[14px] leading-5 sm:text-[15px]" key={f}>
-                          <Check
-                            className="mt-0.5 shrink-0 text-[#2554FF]"
-                            size={16}
-                            strokeWidth={1.8}
-                            aria-hidden="true"
-                          />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-y border-neutral-200 py-3 text-[13px] text-neutral-600 sm:py-4 sm:text-sm">
-                    <span>
-                      {ui.services.duration} ·{' '}
-                      <strong className="font-medium text-black">{current.duration}</strong>
-                    </span>
-                    <span>
-                      {policy.payLabel} ·{' '}
-                      <strong className="font-medium text-black">
-                        {current.id === 'standard' ? '50/50' : '50/30/20'}
-                      </strong>
-                    </span>
-                  </div>
-                  <p className="my-4 sm:my-4 text-[28px] font-semibold tracking-[-0.04em] tabular-nums sm:text-4xl">
+                <div className="col-span-2 flex flex-col justify-center rounded-2xl bg-[#2554FF] px-4 py-3 text-white lg:col-span-5 lg:px-7 lg:py-5">
+                  <p className="text-[27px] font-semibold leading-tight tracking-tight tabular-nums sm:text-4xl">
                     {current.price} <span className="text-base font-normal tracking-normal">{ui.currency}</span>
                   </p>
-                  <p className="mb-4 -mt-2 text-sm text-[#2554FF]">
+
+                  <p className="mt-1 text-xs text-white sm:text-sm">
                     {policy.save} {current.saving} {ui.currency}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => openModal(current.name + ' ' + ui.modal.packageSuffix)}
-                    className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[4px] bg-[#2554FF] px-5 text-left font-semibold text-white hover:bg-[#1D4ED8]"
-                  >
-                    {policy.ask}
-                    <ArrowRight size={22} />
-                  </button>
                 </div>
+                <div className="flex flex-col justify-center rounded-2xl bg-[#F4F5F7] px-4 py-2 lg:col-span-4 lg:px-7 lg:py-5">
+                  <span className="text-xs text-neutral-600 sm:text-sm">{ui.services.duration}</span>
+                  <strong className="font-semibold tracking-tight sm:text-2xl">{current.duration}</strong>
+                </div>
+                <div className="flex flex-col justify-center rounded-2xl bg-[#F4F5F7] px-4 py-2 lg:col-span-3 lg:px-7 lg:py-5">
+                  <span className="text-xs text-neutral-600 sm:text-sm">{policy.payLabel}</span>
+                  <strong className="font-semibold tracking-tight sm:text-2xl">
+                    {current.id === 'standard' ? '50/50' : '50/30/20'}
+                  </strong>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openModal(current.name + ' ' + ui.modal.packageSuffix)}
+
+                  className="col-span-2 flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-[#0A0B0E] px-5 py-3 text-left font-semibold text-white hover:bg-[#1D4ED8] lg:col-span-5 lg:px-7 lg:text-xl"
+                >
+                  {policy.ask}
+                  <ArrowRight size={22} />
+                </button>
               </div>
             </article>
           );
