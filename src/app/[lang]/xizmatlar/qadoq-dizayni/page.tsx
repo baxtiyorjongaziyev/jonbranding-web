@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import PackagingClient from './packaging-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
+import RelatedSolutions from '@/components/service-landing/related-solutions';
 import { PACKAGING_PAGE } from '@/lib/service-pages/packaging';
 import { PACKAGING_PAGE_RU } from '@/lib/service-pages/ru/packaging';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
@@ -56,10 +57,13 @@ export default async function Page(props: Props) {
       />
       {/* Uzbek-first: zamonaviy ServiceLanding sahifasi */}
       {isRich ? (
-        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'} />
+        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'}>
+          <RelatedSolutions lang={lang as Locale} topic="packaging" />
+        </ServiceLanding>
       ) : (
         <>
           <PackagingClient lang={lang as Locale} translations={dictionary.packagingPage} />
+          <RelatedSolutions lang={lang as Locale} topic="packaging" />
           {facts && labels && (
             <LocalizedServiceFacts lang={lang as Locale} serviceId="packaging" copy={facts} labels={labels} />
           )}

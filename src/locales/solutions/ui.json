@@ -1,0 +1,42 @@
+{
+  "uz": {
+    "solutions": "Loyihangizga mos xizmatlar",
+    "prices": "Narx va tarkib",
+    "viewPrice": "Narxlarni ko‘rish",
+    "more": "Barcha xizmatlar va narxlar",
+    "questions": "Ko‘p beriladigan savollar",
+    "shop": "Do‘konga qanday nom tanlash kerak?",
+    "separate": "Ikkala xizmat alohida olinganda",
+    "compare": "Paketlarni solishtirish"
+  },
+  "ru": {
+    "solutions": "Услуги под вашу задачу",
+    "prices": "Состав и стоимость",
+    "viewPrice": "Посмотреть цены",
+    "more": "Все услуги и цены",
+    "questions": "Частые вопросы",
+    "shop": "Как выбрать название для магазина?",
+    "separate": "Две услуги по отдельности",
+    "compare": "Сравнить пакеты"
+  },
+  "en": {
+    "solutions": "Services for your project",
+    "prices": "Scope and pricing",
+    "viewPrice": "See pricing",
+    "more": "All services and prices",
+    "questions": "Frequently asked questions",
+    "shop": "How do you name a shop?",
+    "separate": "Both services ordered separately",
+    "compare": "Compare packages"
+  },
+  "zh": {
+    "solutions": "按项目需求选择服务",
+    "prices": "服务内容与费用",
+    "viewPrice": "查看价格",
+    "more": "全部服务及价格",
+    "questions": "常见问题",
+    "shop": "如何给店铺取名？",
+    "separate": "单独订购两项服务的总价",
+    "compare": "比较套餐"
+  }
+}

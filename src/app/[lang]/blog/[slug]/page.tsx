@@ -9,6 +9,7 @@ import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { PortableText } from '@portabletext/react';
 import { safeJsonStringify } from '@/lib/security';
 import { translatedBlogSlug } from '@/lib/i18n/blog-slugs';
+import solutionLabels from '@/locales/solutions/ui.json';
 import {
   defaultLocale,
   getLocalizedAbsoluteUrl,
@@ -294,10 +295,19 @@ export default async function BlogPostPage(props: Props) {
         )}
 
         {post.htmlContent && (
+          <div className={slug === 'dokonga-nom-tanlash' ? '[&_table]:my-6 [&_table]:w-full [&_table]:table-fixed [&_th:first-child]:w-[64%] [&_th]:text-left [&_td]:border [&_th]:border [&_td]:p-2 [&_th]:p-2 [&_table]:text-base [&_table]:[overflow-wrap:anywhere]' : undefined}>
           <div
             className="prose prose-lg max-w-none [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#0A0B0E] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0A0B0E] [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]"
             dangerouslySetInnerHTML={{ __html: post.htmlContent }}
           />
+          </div>
+        )}
+
+        {slug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida' && (
+          <Link href={getLocalizedPath(safeLang, '/blog/dokonga-nom-tanlash')}
+            className="mt-6 flex min-h-12 items-center border-y border-neutral-200 py-4 text-lg font-semibold text-[var(--at-accent)] underline underline-offset-4">
+            {solutionLabels[safeLang].shop}
+          </Link>
         )}
 
         {faqItems.length > 0 && (

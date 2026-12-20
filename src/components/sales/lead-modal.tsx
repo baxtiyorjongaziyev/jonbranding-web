@@ -16,6 +16,8 @@ type LeadModalProps = {
   open: boolean;
   onClose: () => void;
   presetService: string;
+  /** Project-specific enquiry with fixed scope, separate from a pre-priced package. */
+  projectScope?: { title: string; serviceKeys: string[] };
   /** Analitikada arizani qaysi sahifa keltirganini ajratish uchun. */
   source?: string;
   /** Xizmatlar ro'yxati va CRM yozuvi shu tilda bo'ladi. */
@@ -138,6 +140,7 @@ export default function LeadModal({
   open,
   onClose,
   presetService,
+  projectScope,
   source = 'narxlar',
   lang = 'uz',
   intent = 'project',
@@ -219,7 +222,7 @@ export default function LeadModal({
   };
 
   const selectedPackage = content.packages.find(pkg => presetService === pkg.name + ' ' + t.packageSuffix);
-  const finalServiceString = selectedPackage
+  const finalServiceString = projectScope ? projectScope.title : selectedPackage
     ? [presetService, ...selectedPackage.features].join(', ')
     :
     selectedServices.length > 0 ? selectedServices.join(', ') : content.ui.notSure;
@@ -270,6 +273,7 @@ export default function LeadModal({
           fullName: name || 'Mijoz',
           phone: normalizedPhone,
           role: intent === 'consultation' ? `${flow.consultation} — ${finalServiceString}` : finalServiceString,
+          ...(projectScope && { serviceKeys: projectScope.serviceKeys, packageSummary: projectScope.title }),
           source: `${source}_modal`,
           lang,
           eventId,
@@ -374,7 +378,9 @@ export default function LeadModal({
                 {phoneErr && <span role="alert" className="text-xs text-red-600">{phoneErr}</span>}
               </div>
 
-              {selectedPackage ? <section className="mt-4 border-y border-neutral-200 py-4">
+              {projectScope ? <p className="mt-4 border-y border-neutral-200 py-4 font-semibold">
+                {projectScope.title}
+              </p> : selectedPackage ? <section className="mt-4 border-y border-neutral-200 py-4">
                 <p className="font-semibold">{selectedPackage.name} · {selectedPackage.price} {content.ui.currency}</p>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-700">{selectedPackage.features.join(' · ')}</p>
                 <p className="mt-2 text-xs">{content.ui.services.note}</p>

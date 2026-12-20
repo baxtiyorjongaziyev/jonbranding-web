@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import NamingClient from './naming-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
+import RelatedSolutions from '@/components/service-landing/related-solutions';
 import { NAMING_PAGE } from '@/lib/service-pages/naming';
 import { NAMING_PAGE_RU } from '@/lib/service-pages/ru/naming';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
@@ -50,7 +51,9 @@ export default async function Page(props: Props) {
           faqs={content.faqs}
           faqLang={lang}
         />
-        <ServiceLanding content={content} works={works} lang={lang} />
+        <ServiceLanding content={content} works={works} lang={lang}>
+          <RelatedSolutions lang={lang} topic="naming" />
+        </ServiceLanding>
       </>
     );
   }
@@ -72,6 +75,7 @@ export default async function Page(props: Props) {
         faqLang={lang as Locale}
       />
       <NamingClient lang={lang as Locale} translations={dictionary.namingPage} />
+      <RelatedSolutions lang={lang as Locale} topic="naming" />
       {facts && labels && (
         <LocalizedServiceFacts lang={lang as Locale} serviceId="naming" copy={facts} labels={labels} />
       )}

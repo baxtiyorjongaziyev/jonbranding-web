@@ -65,6 +65,7 @@ export function normalizeBlogImage(image?: string | null): string | null {
 }
 
 export type BlogCoverInput = {
+  image?: string | null;
   /** Avtomat generatsiya qilgan muqova (Sanity CDN URL). */
   generatedCover?: string | null;
   slug?: string | null;
@@ -101,6 +102,8 @@ const SANITY_IMAGE = /^https:\/\/cdn\.sanity\.io\/images\//i;
 export function getBlogCoverImage(post: BlogCoverInput): string {
   const generated = (post.generatedCover || '').trim();
   if (SANITY_IMAGE.test(generated)) return generated;
+  // The shop guide uses the published Zayyan project shown in the article.
+  if (post.slug === 'dokonga-nom-tanlash' && post.image && SANITY_IMAGE.test(post.image)) return post.image;
   const seed = (post.slug || post.title || '').trim().toLowerCase();
   const variant = (stableHash(seed) % BLOG_COVER_VARIANTS) + 1;
   return `${BLOG_COVER_DIR}/${getBlogCoverKey(post)}-${variant}.png`;

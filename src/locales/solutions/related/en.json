@@ -1,0 +1,31 @@
+{
+  "naming": {
+    "title": "Opening a shop?",
+    "body": "How will your name read on a sign? Can someone type it into a phone after hearing it once? See how we approached naming for Zayyan and Enros."
+  },
+  "logo": {
+    "title": "What else do you need with your logo?",
+    "body": "Start with a name for your business or give your team a brand book that explains how to use your logo."
+  },
+  "brandbook": {
+    "title": "Still need a logo?",
+    "body": "The Visual Identity System package brings together a logo, a visual identity and a guide to using both."
+  },
+  "identity": {
+    "title": "Where will people see your brand?",
+    "body": "At Belif Café, the same colours tie together the shop sign, coffee cups and pastry boxes. See how an identity carries across different materials."
+  },
+  "packaging": {
+    "title": "How much does packaging for several flavours cost?",
+    "body": "We design the first pack, then adapt the layout for each additional flavour. For Rash Milk, we used one design system across four varieties of MIRO curd bars."
+  },
+  "links": {
+    "shop": "How to choose a name for your shop",
+    "nameLogo": "Naming and logo design",
+    "identity": "Logo, visual identity and brand book",
+    "logoPrice": "Logo pricing and deliverables",
+    "cafe": "Café and restaurant branding",
+    "food": "Food packaging design",
+    "rashMilk": "View the Rash Milk project"
+  }
+}

@@ -1,8 +1,11 @@
 import type { ServicePageContent } from '@/components/service-landing/types';
+import { servicePrice } from '@/lib/solutions/price';
+import { getServiceFact } from '../localized-facts';
 import { PACKAGING_PAGE } from '../packaging';
 import { russianQuotes, russianService, russianSales } from './shared';
 
 const packaging = russianService('packaging');
+const extra = getServiceFact('ru', 'packaging-extra');
 
 export const PACKAGING_PAGE_RU: ServicePageContent = {
   ...PACKAGING_PAGE,
@@ -14,7 +17,7 @@ export const PACKAGING_PAGE_RU: ServicePageContent = {
     lead: 'Даже качественный продукт покупатель сначала оценивает по упаковке. Мы разрабатываем дизайн, который выделяется на полке, и передаём комплект с технической развёрткой и 3D-визуализациями.',
     format: 'Анализ конкурентов · дизайн для полки · 3D-визуализация · развёртка · файлы к печати',
     note: 'У полки у покупателя всего 3–5 секунд. Дизайн помогает за это время заметить продукт и понять, чем он отличается.',
-    primaryCta: 'Получить консультацию по упаковке',
+    primaryCta: 'Узнать стоимость для моих продуктов',
   },
   problem: {
     title: 'Сколько продаж теряется из-за неудачной упаковки?',
@@ -83,7 +86,7 @@ export const PACKAGING_PAGE_RU: ServicePageContent = {
     { title: 'Товарный знак', desc: 'Защита названия и знака бренда.', href: '/xizmatlar/patent', price: 'от 880 000 сум' },
   ],
   faqs: [
-    { q: 'Сколько стоит дизайн упаковки?', a: `Дизайн упаковки для одного вида продукта стоит ${PACKAGING_PAGE.price} сум. Дополнительный вкус или вариант в той же системе — от 4 000 000 сум за каждый.` },
+    { q: 'Сколько стоит дизайн упаковки?', a: `Дизайн упаковки для одного вида продукта стоит ${servicePrice('ru', packaging)}. Адаптация макета для каждого дополнительного вкуса или варианта — ${servicePrice('ru', extra)}.` },
     { q: 'Сколько времени занимает работа?', a: `Срок разработки одного дизайна упаковки: ${packaging.duration}.` },
     { q: 'Подойдёт ли дизайн для моей типографии?', a: 'Да. Уточняем параметры развёртки, вырубки, лака и цветового профиля у вашей типографии и готовим файлы по её требованиям.' },
     { q: 'Где можно использовать 3D-изображения?', a: 'В Instagram и Telegram, на сайте, в каталоге и карточках товаров на маркетплейсах, например Uzum и Wildberries.' },

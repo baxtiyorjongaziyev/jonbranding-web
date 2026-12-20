@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import LogoClient from './logo-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
+import RelatedSolutions from '@/components/service-landing/related-solutions';
 import { LOGO_PAGE } from '@/lib/service-pages/logo';
 import { LOGO_PAGE_RU } from '@/lib/service-pages/ru/logo';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
@@ -56,10 +57,13 @@ export default async function Page(props: Props) {
       />
       {/* Uzbek-first: batafsil sahifa avval o'zbekchada. */}
       {isRich ? (
-        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'} />
+        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'}>
+          <RelatedSolutions lang={lang as Locale} topic="logo" />
+        </ServiceLanding>
       ) : (
         <>
           <LogoClient lang={lang as Locale} translations={dictionary.logoDesignPage} />
+          <RelatedSolutions lang={lang as Locale} topic="logo" />
           {facts && labels && (
             <LocalizedServiceFacts lang={lang as Locale} serviceId="logo" copy={facts} labels={labels} />
           )}

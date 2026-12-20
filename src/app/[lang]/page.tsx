@@ -1,5 +1,6 @@
 
 import HomeComponent from '@/components/home-component';
+import SolutionDirectory from '@/components/solutions/solution-directory';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { Metadata } from 'next';
 import Script from 'next/script';
@@ -147,6 +148,7 @@ export default async function Page(props: Props) {
         comparisons={comparisons}
         testimonials={testimonials}
         portfolioProjects={portfolioProjects}
+        solutions={<SolutionDirectory lang={safeLang} />}
       />
     </>
   );

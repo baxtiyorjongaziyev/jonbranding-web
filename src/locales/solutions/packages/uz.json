@@ -1,0 +1,86 @@
+{
+  "logotip-va-brendbuk": {
+    "title": "Logotip, firma uslubi va brendbuk narxlari",
+    "description": "Logotip va brendbukni alohida buyurtma qilish yoki firma uslubi bilan birga olish narxini solishtiring. Arfadel va Prime Fit ishlarini ko‘ring.",
+    "heading": "Logotip va brendbuk",
+    "lead": "Peshlavha, sayt va reklamada brendingiz bir xil ko‘rinsin. Logotipni ishlab chiqamiz, rang va shriftlarni tanlaymiz, ularni qanday ishlatishni brendbukda ko‘rsatamiz.",
+    "link": "Logotip va brendbuk",
+    "cta": "Brendim uchun uslub tanlash",
+    "cases": [
+      "Arfadel brendbukida logotipni qo‘llash qoidalari, ranglar va shriftlarni bir joyga jamladik.",
+      "Prime Fit uchun logotip va firma uslubini ishlab chiqdik. Sport brendining materiallarida shu uslub qanday ishlashini ko‘ring."
+    ],
+    "guideTitle": "Sizga qaysi xizmatlar kerak?",
+    "steps": [
+      {
+        "title": "Logotip",
+        "text": "Belgini qayerda ishlatasiz? Telefon ekranida ham, katta peshlavhada ham o‘qilishini hisobga olamiz."
+      },
+      {
+        "title": "Firma uslubi",
+        "text": "Bir xil logotip qo‘yilgan ikki reklama har xil ko‘rinishi mumkin. Rang, shrift va grafik elementlarni tanlab, maketlarda ko‘rsatamiz."
+      },
+      {
+        "title": "Brendbuk",
+        "text": "Yangi dizayner ish boshlaganda unga qaysi faylni berasiz? Brendbukdan u logotipni qayerga qo‘yish va qaysi ranglarni ishlatishni bilib oladi."
+      }
+    ],
+    "priceIntro": "Faqat logotip va brendbuk kerak bo‘lsa, ikkalasini alohida buyurtma qilishingiz mumkin. Visual Identity System paketiga firma uslubi ham kiradi.",
+    "faqs": [
+      {
+        "q": "Logotipim bor. Uni saqlab qolsam bo‘ladimi?",
+        "a": "Ha. Mavjud logotip fayllari va maketlaringizni ko‘rib, firma uslubi yoki brendbukdan qaysi biri kerakligini aniqlaymiz."
+      },
+      {
+        "q": "Brend nomi ham paketga kiradimi?",
+        "a": "Visual Identity System tayyor nomi bor biznesga mo‘ljallangan. Nom ishlab chiqish uchun neyming xizmatini alohida tanlashingiz mumkin."
+      },
+      {
+        "q": "Loyiha muddatini qachon bilaman?",
+        "a": "Brifda qaysi materiallar kerakligini aniqlaymiz. Ish hajmi, muddat va topshiriladigan fayllarni shartnomada ko‘rsatamiz."
+      }
+    ]
+  },
+  "neyming-va-logotip": {
+    "title": "Neyming va logotip narxi, Start paketi tarkibi",
+    "description": "Biznesingiz uchun nom va logotip buyurtma qiling. Ikki xizmat narxini tezkor patent ham kiradigan Start paketi bilan solishtiring.",
+    "heading": "Neyming va logotip",
+    "lead": "Xaridor nomingizni bir eshitishda eslab qolsin, peshlavhada ko‘rganda tanisin. Avval nom variantlarini taklif qilamiz, so‘ng siz tanlagan nomga mos logotip ishlab chiqamiz.",
+    "link": "Neyming va logotip",
+    "cta": "Nom va logotipni muhokama qilish",
+    "cases": [
+      "Bekmarket supermarketi uchun Zayyan nomini tanladik va yangi nomga mos logotip ishlab chiqdik.",
+      "Shirona yozuvidagi «n» harfi va uning ustidagi chiziq Samarqanddagi Registon madrasalari peshtoqini eslatadi."
+    ],
+    "guideTitle": "Nomdan logotipgacha qanday ishlaymiz?",
+    "steps": [
+      {
+        "title": "Xaridorni tushunamiz",
+        "text": "Kimga nima sotasiz? Raqobatchilaringiz qanday nomlardan foydalanadi? Nom variantlarini shu savollardan boshlaymiz."
+      },
+      {
+        "title": "Nomni tekshiramiz",
+        "text": "Variantlarning ma’nosi va talaffuzini tushuntiramiz. Domen va o‘xshash tovar belgilarini tekshiramiz."
+      },
+      {
+        "title": "Nomni belgiga aylantiramiz",
+        "text": "Nomni tasdiqlaganingizdan keyin logotip uchun uchta yo‘nalish taklif qilamiz. Siz tanlagan variantni ishlab, fayllarni topshiramiz."
+      }
+    ],
+    "priceIntro": "Neyming va logotipni alohida buyurtma qilish mumkin. Start paketiga tezkor patent xizmati ham kiradi. Davlat boji alohida to‘lanadi.",
+    "faqs": [
+      {
+        "q": "Nomim tayyor bo‘lsa, nimadan boshlayman?",
+        "a": "Logotip dizaynini alohida tanlang. Nomni avval tekshirtirmoqchi bo‘lsangiz, ekspert tekshiruviga buyurtma berishingiz mumkin."
+      },
+      {
+        "q": "Nomni tekshirish va ro‘yxatdan o‘tkazish qanday farq qiladi?",
+        "a": "Tekshiruvda o‘xshash tovar belgilarini izlaymiz. Ro‘yxatdan o‘tkazish uchun alohida ariza topshiriladi. Start paketiga shu jarayonni tezkor tartibda yuritish kiradi."
+      },
+      {
+        "q": "Start muddati ichida guvohnomani ham olamanmi?",
+        "a": "Paketda ko‘rsatilgan muddat dizayn ishlariga tegishli. Tovar belgisi guvohnomasi alohida rasmiy tartibda beriladi."
+      }
+    ]
+  }
+}

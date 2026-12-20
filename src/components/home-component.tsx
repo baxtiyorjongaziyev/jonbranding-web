@@ -73,7 +73,8 @@ const HomeComponent: FC<{
   comparisons?: any[];
   testimonials?: any[];
   portfolioProjects?: any[];
-}> = ({ lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [] }) => {
+  solutions?: React.ReactNode;
+}> = ({ lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [], solutions }) => {
   // Bosh sahifadagi barcha tugmalar bitta taklifga olib boradi — "20 daqiqalik bepul
   // maslahat" (konversiya auditi, K-3). Avval "Maslahatga yozilish" tugmasi
   // "Ariza qoldirish" (loyiha) formasini ochardi.
@@ -123,6 +124,7 @@ const HomeComponent: FC<{
       <AtManifesto lang={lang} />
       <AtServices onOpen={open} lang={lang} dictionary={dictionary.atelier} />
       <AtPriceStrip lang={lang} dictionary={dictionary.priceStrip} />
+      {solutions}
       <AtPatentCta lang={lang} dictionary={dictionary.patentCta} />
 
       {/* ── Below-the-fold (lazy) ── */}

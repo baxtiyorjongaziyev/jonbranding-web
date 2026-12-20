@@ -1,0 +1,31 @@
+{
+  "naming": {
+    "title": "Do‘kon ochyapsizmi?",
+    "body": "Nomni peshlavhada qanday o‘qishadi? Xaridor uni eshitib, telefonda to‘g‘ri yoza oladimi? Zayyan va Enros misolida nom tanlash mezonlarini ko‘ring."
+  },
+  "logo": {
+    "title": "Logotip bilan yana nima kerak?",
+    "body": "Nom tanlashdan boshlashingiz yoki tayyor logotipni jamoangiz qanday ishlatishini brendbukda belgilashingiz mumkin."
+  },
+  "brandbook": {
+    "title": "Logotipingiz hali tayyor emasmi?",
+    "body": "Visual Identity System paketida logotip, firma uslubi va ularni qo‘llash qoidalarini birgalikda ishlab chiqamiz."
+  },
+  "identity": {
+    "title": "Mijoz brendingizni qayerda ko‘radi?",
+    "body": "Belif kafesida peshtoq, stakan va pishiriq qutisini bir xil ranglar bog‘laydi. Uslub turli buyumlarda qanday ko‘rinishini loyihalarimizda ko‘ring."
+  },
+  "packaging": {
+    "title": "Bir nechta ta’m uchun qadoq qancha turadi?",
+    "body": "Birinchi mahsulot uchun dizayn ishlab chiqamiz. Keyingi ta’mlar uchun shu maketni moslaymiz. Rash Milk uchun MIRO siroklarining to‘rt turini bir uslubda tayyorladik."
+  },
+  "links": {
+    "shop": "Do‘konga nom tanlash bo‘yicha qo‘llanma",
+    "nameLogo": "Neyming va logotip",
+    "identity": "Logotip, firma uslubi va brendbuk",
+    "logoPrice": "Logotip narxi va xizmat tarkibi",
+    "cafe": "Kafe va restoranlar uchun brending",
+    "food": "Oziq-ovqat mahsulotlari uchun qadoq",
+    "rashMilk": "Rash Milk loyihasini ko‘rish"
+  }
+}

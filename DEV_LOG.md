@@ -1,3 +1,10 @@
+## 2026-12-20 — Qidiruv niyatiga mos sahifalar
+
+- Alohida ishchi nusxa main ed1192a9 dan ochildi. Mavjud xizmatlar, mahsulot katalogi, maqolalar va ochiq portfolio sahifalari tekshirildi.
+- Do‘konga nom tanlash qo‘llanmasi, kafe brendingi, oziq-ovqat qadog‘i, logotip va brendbuk hamda neyming va logotip sahifalari to‘rt tilda tayyorlandi.
+- Xizmatlar, bosh sahifa, sayt xaritalari va “7 qoida” maqolasidan ichki havolalar qo‘shildi. Narxlar umumiy katalogdan olinadi. Ariza tanlangan yo‘nalish va xizmat kalitlarini uzatadi. Blog indeksi va Worker uchun maqolalar qayta yig‘ildi.
+- 16 ta xizmat manzili uchun render, SEO va narx testlari o‘tdi. Mahalliy umumiy testda vaqt chegarasi kuzatildi. Muammoli testlar, ariza shakli, maqola va xizmatlar bir jarayonda qayta tekshirildi. 7 fayldagi 52 test o‘tdi. Nashr CI va jonli tekshiruvdan keyin baholanadi.
+
 ## 2026-12-06 — CSP nonce, 1-bosqich (Report-Only)
 - Maqsad: `script-src` dan `'unsafe-inline'` ni olib tashlash. Bu bosqichda majburiy CSP o'zgarmaydi.
 - `src/lib/website-response-security.ts`: edge worker har HTML javobga yangi nonce yaratadi, `HTMLRewriter` bilan `<script>` va skript preload teglariga qo'yadi va qat'iy siyosatni (`'nonce-…' 'strict-dynamic'`, `'unsafe-inline'`siz) `Content-Security-Policy-Report-Only` sifatida yuboradi. Nonce keshdan keyin qo'yiladi, ISR keshiga tushmaydi. 304, HEAD va HTML bo'lmagan javoblar o'tkazib yuboriladi. `HTMLRewriter` yo'q muhitda (Vitest, Vercel) javob o'zgarmaydi.
