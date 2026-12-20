@@ -34,18 +34,18 @@ export default function PosmShelf({ lang }: { lang: Locale }) {
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[11%] border-t-2 border-white bg-gradient-to-b from-zinc-200 via-zinc-100 to-zinc-300 shadow-md" />
               <div aria-hidden="true" className="absolute inset-0 font-semibold">
                 {format === 0 && (
-                  <div className="absolute inset-x-0 bottom-[1.5%] flex h-[8.5%] items-center justify-around bg-[#2b1747] text-[3.2cqw] text-white">
+                  <div className="absolute inset-x-0 bottom-[1.5%] flex h-[8.5%] items-center justify-around bg-[#0A0B0E] text-[3.2cqw] text-white">
                     <span className="tracking-widest">ESVIRO</span><span>{t.label}</span><span className="tracking-widest">ESVIRO</span>
                   </div>
                 )}
                 {format === 1 && (
                   <div className="absolute bottom-[5%] left-[51%] h-[30%] w-[25%] origin-bottom -rotate-6">
                     <div className="absolute bottom-0 left-1/2 h-[46%] w-[6%] bg-white/80 shadow-md" />
-                    <div className="absolute inset-0 grid place-items-center rounded-full border-[0.7cqw] border-white bg-[#2b1747] text-[3.6cqw] text-white shadow-xl">{t.label}</div>
+                    <div className="absolute inset-0 grid place-items-center rounded-full border-[0.7cqw] border-white bg-[#0A0B0E] text-[3.6cqw] text-white shadow-xl">{t.label}</div>
                   </div>
                 )}
                 {format === 2 && (
-                  <div className="absolute bottom-[5%] left-[3%] flex h-[68%] w-[14%] items-center justify-center border-r-[0.8cqw] border-white bg-[#2b1747] text-white shadow-xl [transform:perspective(55cqw)_rotateY(30deg)]">
+                  <div className="absolute bottom-[5%] left-[3%] flex h-[68%] w-[14%] items-center justify-center border-r-[0.8cqw] border-white bg-[#0A0B0E] text-white shadow-xl [transform:perspective(55cqw)_rotateY(30deg)]">
                     <span className="rotate-180 text-[5.2cqw] tracking-widest [writing-mode:vertical-rl]">ESVIRO</span>
                   </div>
                 )}

@@ -5,6 +5,7 @@
 - ESVIRO qadog‘ida javon tasmasi, vobler va stoper joylashuvlarini almashtirish mumkin. Bu namoyish maketlari. Targeting hisobotida faqat yaxlitlangan nisbiy farqlar berildi. Kalkulyator foydalanuvchi qiymatlarini qurilmada hisoblaydi.
 - Yetti sinovli chek-list va to‘ldiriladigan to‘rtta bir betlik PDF qo‘shildi. Har bir PDFda 9 maydon, bitta lokal xizmat havolasi va belgilash funksiyasi tekshirildi. O‘zbek va xitoy nusxalari ko‘zdan kechirildi.
 - TypeScript va o‘zgarishga tegishli 65 test o‘tdi. Umumiy sinovlar va nashr holati GitHub tekshiruvlarida qayd etiladi.
+- Umumiy testda javon belgilaridagi palitradan tashqari rang aniqlandi. Uchala maket ham saytdagi siyoh rangiga o‘tkazildi.
 
 ## 2026-12-20 — Qidiruv niyatiga mos sahifalar
 
