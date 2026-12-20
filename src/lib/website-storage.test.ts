@@ -47,11 +47,20 @@ describe('website storage with synthetic responses', () => {
     const result = await websiteStorage('payout.list', ['unpaid']);
     expect(result.rows).toEqual([{ ok: 1 }]);
     expect(transport).toHaveBeenCalledWith('https://oisha.jonbranding.uz/api/website/storage', {
-      method: 'POST', redirect: 'error', cache: 'no-store',
+      method: 'POST', redirect: 'manual', cache: 'no-store',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer synthetic-storage-test' },
       body: JSON.stringify({ action: 'payout.list', args: ['unpaid'] }),
       signal: expect.any(AbortSignal),
     });
+  });
+
+  it('never follows redirects or retries a write at another host', async () => {
+    transport.mockResolvedValueOnce(new Response(null, {
+      status: 307, headers: { Location: 'https://synthetic.invalid/redirect' },
+    }));
+    await expect(websiteStorage('referral.lost', ['synthetic'])).rejects.toThrow();
+    expect(transport).toHaveBeenCalledTimes(1);
+    expect(transport.mock.calls[0][1].redirect).toBe('manual');
   });
 
   it('supports Vercel production without Cloudflare bindings', async () => {

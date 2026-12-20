@@ -64,7 +64,7 @@ export async function websiteStorage(action: Operation, args: Value[] = []): Pro
         Authorization: 'Bearer ' + process.env.OISHA_SECRET_KEY?.trim(),
       },
       cache: 'no-store',
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(6000),
       body: JSON.stringify({ action, args }),
     });
