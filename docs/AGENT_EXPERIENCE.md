@@ -20,6 +20,11 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Sabab:** /downloads/ yo‘li src/middleware.ts dagi lokalizatsiya qoidasiga tushadi. /assets/ Next va Cloudflare tomonidan statik fayl sifatida beriladi.
 - **Dalil:** PR #517, src/proxy.test.ts dagi to‘rt til va cookie holatlari, wrangler.jsonc dagi run_worker_first ro‘yxati.
 
+- **Belgi:** blog yoki LinkedIn avtomati `SyntaxError: Bad control character in string literal in JSON` bilan to‘xtaydi (2026-12-20).
+- **Sabab:** Gemini `responseMimeType: application/json` bilan ham satr ichida xom yangi qator yoki tab qoldirishi mumkin; `JSON.parse` buni rad etadi.
+- **Yechim:** LLM javobini to‘g‘ridan-to‘g‘ri `JSON.parse` qilmang — `parseLlmJson` (`src/lib/llm-json.ts`) ishlating, u satr ichidagi boshqaruv belgilarini qochirib qayta o‘qiydi.
+- **Dalil:** `src/lib/llm-json.test.ts`.
+
 - **Belgi:** blog avtomati avval qo‘llanma yozilgan savolni yana tanlaydi (2026-12-20).
 - **Saboq:** blog ikki manbadan yig‘iladi. Avtomat faqat Sanity’ni tekshirgan. Endi `src/app/api/blog-agent/route.ts` Markdown indeksini ham tekshiradi. Avvalgi qo‘llanmalar `GUIDE_BY_TOPIC` orqali mavzuga bog‘langan.
 - **Dalil:** `src/lib/blog-autopilot/blog-autopilot.test.ts` va `src/app/api/blog-agent/route.test.ts` mavjud mavzu, takroriy sarlavha va manzil to‘qnashuvini tekshiradi.

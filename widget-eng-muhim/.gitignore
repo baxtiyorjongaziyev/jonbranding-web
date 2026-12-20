@@ -1,6 +1,6 @@
-# Tekshiruvchi har safar qaytadan yozadigan fayllar
 *.svg
 index.html
 preview.json
 start.js
 kept
+.rounds.json
