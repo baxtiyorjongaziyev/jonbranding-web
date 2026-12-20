@@ -94,8 +94,7 @@ async function runCheck() {
     'TELEGRAM_BOT_TOKEN',
     'TELEGRAM_CHAT_ID',
     'AMOCRM_SUBDOMAIN',
-    'TURSO_DATABASE_URL',
-    'TURSO_AUTH_TOKEN',
+    'OISHA_SECRET_KEY',
     'OISHA_API_URL'
   ];
 
@@ -104,7 +103,7 @@ async function runCheck() {
   for (const key of critical) {
     const val = currentEnv[key] || process.env[key];
     if (val && val.length > 0 && !val.includes('placeholder')) {
-      console.log(`  ✓ ${key}: Mavjud (${val.slice(0, 4)}...${val.slice(-2)})`);
+      console.log(`  ✓ ${key}: Mavjud`);
     } else {
       console.log(`  ❌ ${key}: YETISHMAYAPTI YOKI BO'SH`);
       missingCritical++;
