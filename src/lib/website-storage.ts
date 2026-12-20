@@ -27,8 +27,8 @@ type Value = string | number | null;
 type Result = { rows: Record<string, unknown>[]; rowsAffected: number };
 
 export function isWebsiteStorageConfigured(): boolean {
-  if (process.env.NODE_ENV !== 'production' || !process.env.OISHA_SECRET_KEY?.trim()) return false;
-  if (process.env.VERCEL_ENV || process.env.VERCEL) return process.env.VERCEL_ENV === 'production';
+  if (process.env.NODE_ENV !== 'production' || !process.env.OISHA_WEBSITE_STORAGE_KEY?.trim()) return false;
+  if (process.env.VERCEL_ENV || process.env.VERCEL) return false;
   if (process.env.TRUSTED_PROXY !== 'cloudflare') return false;
   try {
     return new URL(process.env.OISHA_API_URL?.trim() ?? '').origin === ORIGIN;
@@ -54,14 +54,14 @@ export async function websiteStorage(action: Operation, args: Value[] = []): Pro
 
   try {
     // Also reject preview Worker URLs and local wrangler sessions with production-like bindings.
-    if (!process.env.VERCEL_ENV && !PRODUCTION_HOSTS.has((await headers()).get('host') ?? '')) {
+    if (!PRODUCTION_HOSTS.has((await headers()).get('host') ?? '')) {
       throw new Error('Unexpected request host');
     }
     const response = await fetch(ORIGIN + '/api/website/storage', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + process.env.OISHA_SECRET_KEY?.trim(),
+        Authorization: 'Bearer ' + process.env.OISHA_WEBSITE_STORAGE_KEY?.trim(),
       },
       cache: 'no-store',
       redirect: 'manual',
