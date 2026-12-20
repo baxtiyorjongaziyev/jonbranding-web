@@ -1,3 +1,10 @@
+## 2026-12-20 — Blog Google manba bloki dizayni va Cookie banner to‘qnashuvi tuzatildi
+
+- Blog va maqola sahifalaridagi `PreferredSourcesCard` (`src/components/blog/preferred-sources-card.tsx`) 60-30-10 dizayn tizimiga moslab qayta yig‘ildi: tor maqola ustunida (`max-w-3xl`) matnni 115 px ga siqib qo‘yadigan `sm:flex-row` + `shrink-0` maketi vertikal editorial tarkibga o‘tkazildi, takroriy `GOOGLE SEARCH` ustki yorlig‘i va ko‘zga tashlanuvchi ortiqcha ko‘k CTA foni olib tashlandi (`#F8F9FB` neytral yuza + `#E5E7EB` chiziq).
+- Google `publisher.js` tugmasi yuklanganda dublikat zaxira havola (`[data-preferred-fallback]`) avtomatik yashiriladi; yuklanmaguncha SDK joyi bo‘sh oraliq olmaydi (`src/app/globals.css`).
+- Desktop sahifalarda pastki chapdagi `CookieConsentBanner` (`[data-cookie-consent-banner]`) ochiq payti «Qo‘ng‘iroq qiling» vidjeti (`[data-oisha-callback-host]`) ustma-ust tushmasligi ta’minlandi (`src/components/cookie-consent-banner.tsx`, `src/app/globals.css`).
+- Tekshiruv: `typecheck` — 0 xato, `eslint` — 0 xato, `security:secrets` — 0 sizish, Impeccable `detect.mjs` — 0 qoidabuzarlik, `verify:fast` — 136 fayl / 1 145 test yashil, Chromium `1366px` / `768px` / `375px` skrinshot va geometriya o‘lchovlari tasdiqlandi.
+
 ## 2026-12-20 — SEO xaritasidagi to‘rtta material va bepul neyming chek-listi
 
 - #516 dan keyingi holat tekshirildi. Yangi taqqoslashlar blogga, javon namunalari va hisobot tegishli xizmat sahifalariga, bepul chek-list esa neyming sahifasi va “7 qoida” maqolasiga mo‘ljallandi.
