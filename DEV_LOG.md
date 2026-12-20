@@ -1,5 +1,7 @@
 ## 2026-12-20 — Qidiruv niyatiga mos sahifalar
 
+- Do‘kon qo‘llanmasidan neyming xizmatiga o‘tish (`cta_clicked`, `shop_guide_to_naming`) va maslahat shaklini ochish (`blog_shop_naming`) alohida kuzatiladi. Ularning hech biri tasdiqlangan arizaga tenglashtirilmaydi.
+
 - Alohida ishchi nusxa main ed1192a9 dan ochildi. Mavjud xizmatlar, mahsulot katalogi, maqolalar va ochiq portfolio sahifalari tekshirildi.
 - Do‘konga nom tanlash qo‘llanmasi, kafe brendingi, oziq-ovqat qadog‘i, logotip va brendbuk hamda neyming va logotip sahifalari to‘rt tilda tayyorlandi.
 - Xizmatlar, bosh sahifa, sayt xaritalari va “7 qoida” maqolasidan ichki havolalar qo‘shildi. Narxlar umumiy katalogdan olinadi. Ariza tanlangan yo‘nalish va xizmat kalitlarini uzatadi. Blog indeksi va Worker uchun maqolalar qayta yig‘ildi.

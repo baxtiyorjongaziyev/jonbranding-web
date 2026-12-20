@@ -6,6 +6,7 @@
     "more": "Barcha xizmatlar va narxlar",
     "questions": "Ko‘p beriladigan savollar",
     "shop": "Do‘konga qanday nom tanlash kerak?",
+    "shopAction": "Do‘konim uchun nom ishlab chiqish",
     "separate": "Ikkala xizmat alohida olinganda",
     "compare": "Paketlarni solishtirish"
   },
@@ -16,6 +17,7 @@
     "more": "Все услуги и цены",
     "questions": "Частые вопросы",
     "shop": "Как выбрать название для магазина?",
+    "shopAction": "Заказать название для моего магазина",
     "separate": "Две услуги по отдельности",
     "compare": "Сравнить пакеты"
   },
@@ -26,6 +28,7 @@
     "more": "All services and prices",
     "questions": "Frequently asked questions",
     "shop": "How do you name a shop?",
+    "shopAction": "Get a name for my shop",
     "separate": "Both services ordered separately",
     "compare": "Compare packages"
   },
@@ -36,6 +39,7 @@
     "more": "全部服务及价格",
     "questions": "常见问题",
     "shop": "如何给店铺取名？",
+    "shopAction": "为我的店铺取名",
     "separate": "单独订购两项服务的总价",
     "compare": "比较套餐"
   }
