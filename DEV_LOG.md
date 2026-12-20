@@ -193,3 +193,4 @@ Kartalar rasmning asl nisbatidan hisoblanadi. Kulrang bo‘sh joy olib tashlandi
 ## 2026-12-20 — Codex — Isolate the production website credential
 - The owner uses the Cloudflare production website. The original chat credential was rejected by the storage route. Require a dedicated server-side binding. Block previews, the alternate host and local clients. Chat and lead secrets cannot authorize storage.
 - Verified 131 tests, TypeScript and a synthetic Miniflare transport check for success and rejected redirects. Wait for the matching Hetzner identity check before live verification. No production customer or payment test.
+- Added the blank Worker binding to the tracked public configuration template. Verified the variable inventory, Worker identity and edge guard in synthetic tests. No credential value in the repository.
