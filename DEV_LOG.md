@@ -182,3 +182,9 @@ Kartalar rasmning asl nisbatidan hisoblanadi. Kulrang bo‘sh joy olib tashlandi
 - 2026-12-18 /narxlar — Paket va xizmat buyurtma tugmalari pastki 104px hududda bo‘lganda aloqa tugmalarini vaqtincha yashirish. Ochiq chat va qo‘ng‘iroq formasi saqlanadi.
 
 - 2026-12-18 /narxlar — Cookie so‘rovi ixchamlashtirildi. Buyurtma tugmasi pastki 128px hududga kirganda so‘rov menyu ostiga o‘tadi. Rozilik mantig‘i saqlandi.
+
+## 2026-12-20 — Codex — Website storage via Oisha on Hetzner
+- Moved 28 site operations to the fixed Oisha HTTPS endpoint. No client-provided SQL, redirects or retries of ambiguous writes. Restricted live access to the production website and server-side credentials.
+- Replaced the hosted database client in affiliate, lead queue, amoCRM, rate-limit and Instagram flows. Disabled scheduled access to the old provider. The public Sanity backup remains separate and the site database uses the Oisha snapshot.
+- Added a minimal no-store availability endpoint and tests for host selection, response handling, storage isolation and duplicate prevention. No lead submission or payout created in live systems.
+- Local verification passed 1,098 Vitest tests across 130 files with two workers and an extended timeout, TypeScript and four off-site backup checks. Verify the Oisha route first, followed by each production website and storage availability.
