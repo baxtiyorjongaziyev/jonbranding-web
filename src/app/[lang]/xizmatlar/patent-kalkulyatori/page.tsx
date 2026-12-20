@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import TopicLinks from '@/components/sections/topic-links';
 import TrademarkCalculator from '@/components/sections/trademark-calculator';
 import Script from 'next/script';
 import { getDictionary, Locale } from '@/lib/dictionaries';
@@ -123,6 +124,7 @@ export default async function PatentCalculatorPage({ params }: Props) {
           </div>
         </section>
       )}
+      <TopicLinks lang={safeLang} topic="patent" calculator />
     </div>
   );
 }

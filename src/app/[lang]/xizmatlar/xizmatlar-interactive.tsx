@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import AtServices from '@/components/sections/at-services';
 import AtFinalCta from '@/components/sections/at-final-cta';
 import { getSalesContent } from '@/lib/sales-content';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 
 function openContactModal() {
   window.dispatchEvent(
@@ -47,31 +48,41 @@ const copyByLang: Record<string, { eyebrow: string; title: string; titleEm: stri
   },
 };
 
-export function XizmatlarHero({ lang, dictionary }: { lang: string; dictionary: { title: string; description: string; quote: string } }) {
+type HeroProps = {
+  lang: Locale;
+  dictionary: { title: string; description: string; quote: string };
+  designServices: {
+    id: 'car-wrap-design' | 'posm-materiallar';
+    name: string;
+    lead: string;
+    tier: string;
+    price: string;
+  }[];
+};
+
+export function XizmatlarHero({ lang, dictionary, designServices }: HeroProps) {
   const content = getSalesContent(lang);
   const copy = copyByLang[lang] || copyByLang.uz;
   const services = content.serviceGroups.flatMap((g) => g.items);
 
-  const getLocalizedPath = (path: string) => {
-    if (lang === 'uz') return path;
-    return `/${lang}${path === '/' ? '' : path}`;
-  };
-
   const serviceSubpageMap: Record<string, string> = {
-    'brand-strategy': '/brand-strategy',
+    'brand-strategy': lang === 'uz' || lang === 'ru' ? '/brand-strategy' : '/narxlar#service-brand-strategy',
     naming: '/xizmatlar/neyming',
     logo: '/xizmatlar/logo-dizayni',
     'visual-identity': '/xizmatlar/firmenniy-stil',
     brandbook: '/xizmatlar/brandbook',
     packaging: '/xizmatlar/qadoq-dizayni',
-    'trademark-search': '/xizmatlar/patent',
+    'trademark-search': lang === 'uz' || lang === 'ru' ? '/xizmatlar/patent' : '/narxlar#service-trademark-search',
     website: '/xizmatlar/veb-sayt',
     'targeting-standard': '/xizmatlar/targeting',
+    'car-wrap-design': '/xizmatlar/car-wrap-design',
+    'posm-materiallar': '/xizmatlar/posm-materiallar',
   };
   /** Kartochkalar tartibi: har xizmat sahifasi bitta kartochka (targeting uchun eng arzon tarif narxi). */
   const cards = [
     ...Object.keys(serviceSubpageMap).flatMap((id) => services.filter((service) => service.id === id)),
     { id: 'website', name: dictionary.title, lead: dictionary.description, duration: '', price: dictionary.quote },
+    ...designServices,
   ];
 
   return (
@@ -97,7 +108,7 @@ export function XizmatlarHero({ lang, dictionary }: { lang: string; dictionary: 
 
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              href={getLocalizedPath('/narxlar')}
+              href={getLocalizedPath(lang, '/narxlar')}
               className="inline-flex items-center justify-center gap-2 bg-[#2554FF] hover:bg-[#1D4ED8] text-white rounded-full px-8 py-4 font-semibold text-sm shadow-[0_12px_32px_-8px_rgba(37,84,255,0.4)] hover:-translate-y-0.5 transition-[background-color,transform,box-shadow]"
             >
               {copy.viewPrices}
@@ -116,7 +127,8 @@ export function XizmatlarHero({ lang, dictionary }: { lang: string; dictionary: 
         {/* Xizmatlar kartochkalari */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {cards.map((service) => {
-            const href = getLocalizedPath(serviceSubpageMap[service.id] || '/narxlar');
+            const href = getLocalizedPath(lang, serviceSubpageMap[service.id]);
+            const hasTier = 'tier' in service;
             return (
               <Link
                 key={service.id}
@@ -126,7 +138,7 @@ export function XizmatlarHero({ lang, dictionary }: { lang: string; dictionary: 
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-[family-name:var(--font-mono)] uppercase tracking-wider text-slate-500">
-                      {service.duration || 'Jon.Branding'}
+                      {hasTier ? service.tier : service.duration || 'Jon.Branding'}
                     </span>
                     <span className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 group-hover:bg-[#2554FF] group-hover:border-[#2554FF] group-hover:text-white transition">
                       <ArrowUpRight className="w-4 h-4" />
@@ -139,12 +151,12 @@ export function XizmatlarHero({ lang, dictionary }: { lang: string; dictionary: 
                     {service.lead}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between tabular-nums">
+                <div className="pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 tabular-nums">
                   <span className="text-xs text-slate-500 font-medium">
                     {content.ui.services.price}:
                   </span>
                   <span className="text-base font-bold text-[#0A0B0E]">
-                    {service.price} {service.id !== 'website' && content.ui.currency}
+                    {service.price} {!hasTier && service.id !== 'website' && content.ui.currency}
                   </span>
                 </div>
               </Link>
@@ -156,7 +168,7 @@ export function XizmatlarHero({ lang, dictionary }: { lang: string; dictionary: 
   );
 }
 
-export function XizmatlarServices({ lang }: { lang: string }) {
+export function XizmatlarServices({ lang }: { lang: Locale }) {
   return <AtServices onOpen={openContactModal} lang={lang} />;
 }
 

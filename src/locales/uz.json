@@ -179,6 +179,30 @@
       "brending agentligi O'zbekiston"
     ]
   },
+  "topicLinks": {
+    "articles": "Mavzuga oid maqolalar",
+    "actions": "Xizmat va narxlar",
+    "hub": "Barcha xizmatlar",
+    "examples": "Loyihalarimiz",
+    "contact": "Aloqa ma’lumotlari",
+    "wrap": "Avtomobil brendlash",
+    "posm": "Savdo nuqtasi uchun dizayn",
+    "strategyPrice": "Brend strategiyasi narxi",
+    "namingPrice": "Neyming narxi",
+    "logoPrice": "Logotip narxi",
+    "identityPrice": "Firma uslubi narxi",
+    "brandbookPrice": "Brendbuk narxi",
+    "packagingPrice": "Qadoq dizayni narxi",
+    "patentPrice": "Ro‘yxatdan o‘tkazish xarajatini hisoblash",
+    "posmPrice": "POSM tariflari",
+    "wrapPrice": "Avtomobil brendlash tariflari",
+    "targetingPrice": "Reklama tariflarini solishtirish",
+    "websitePrice": "Sayt narxini so‘rash",
+    "patent": "Tovar belgisini ro‘yxatdan o‘tkazish",
+    "more": "Shu mavzuda yana",
+    "websiteExamples": "Sayt namunalari",
+    "websiteType": "Sayt turini tanlash"
+  },
   "answerHub": {
     "eyebrow": "Ekspert javoblari",
     "title": "Brending bo'yicha aniq javoblar.",

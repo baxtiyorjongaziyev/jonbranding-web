@@ -27,19 +27,20 @@ interface BlogPostCtaProps {
   title: string;
   keywords?: string[];
   copy: BlogPostCtaCopy;
+  service?: { topic: string; href: string; label: string };
 }
 
-export function BlogPostCta({ lang, slug, title, keywords, copy }: BlogPostCtaProps) {
+export function BlogPostCta({ lang, slug, title, keywords, copy, service }: BlogPostCtaProps) {
   const target = resolveBlogCtaTarget({ slug, title, keywords });
-  const serviceLabel = copy[target.serviceKey];
-  const secondaryLabel = copy[target.secondaryKey];
+  const serviceLabel = service?.label ?? copy[target.serviceKey];
+  const secondaryLabel = service?.label ?? copy[target.secondaryKey];
 
   const handleConsultClick = () => {
     window.dispatchEvent(
       new CustomEvent('openContactModal', {
         detail: {
           section: 'blog_post_cta',
-          source: `blog_${target.cluster}`,
+          source: `blog_${service?.topic ?? target.cluster}`,
           service: serviceLabel,
           intent: 'consultation',
         },
@@ -78,10 +79,12 @@ export function BlogPostCta({ lang, slug, title, keywords, copy }: BlogPostCtaPr
         </button>
 
         <Link
-          href={getLocalizedPath(lang, target.href)}
+          href={getLocalizedPath(lang, service?.href ?? target.href)}
           className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-white transition-colors duration-200 hover:border-white/40 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
-          <Calculator className="h-4 w-4 text-[#8FA8FF]" aria-hidden="true" />
+          {service
+            ? <ArrowRight className="h-4 w-4 text-[#8FA8FF]" aria-hidden="true" />
+            : <Calculator className="h-4 w-4 text-[#8FA8FF]" aria-hidden="true" />}
           <span>{secondaryLabel}</span>
         </Link>
       </div>

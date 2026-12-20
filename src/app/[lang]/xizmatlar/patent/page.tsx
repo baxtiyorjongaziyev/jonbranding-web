@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import TopicLinks from '@/components/sections/topic-links';
 import CertificateCard from '@/components/credentials/certificate-card';
 import ServiceLanding from '@/components/service-landing/service-landing';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
@@ -53,6 +54,7 @@ export default async function PatentPage(props: Props) {
           </div>
         </section>
       </ServiceLanding>
+      <TopicLinks lang={lang} topic="patent" />
     </>
   );
 }

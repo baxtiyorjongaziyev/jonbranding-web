@@ -1,4 +1,5 @@
 import { getDictionary, type Locale } from '@/lib/dictionaries';
+import TopicLinks from '@/components/sections/topic-links';
 import { getLocalizedPath, getLocalizedAbsoluteUrl, getLocaleAlternates } from '@/lib/i18n/locale';
 import WebsiteLanding from './request';
 
@@ -25,5 +26,10 @@ export default async function WebsitePage({ params }: Props) {
     consultation: salesFlow.consultation, submit: salesFlow.cta, privacy: salesFlow.privacy,
     faq: faq.title, error: oishaWidget.sales.error,
   };
-  return <WebsiteLanding labels={labels} lang={lang} copy={copy} exampleHref={getLocalizedPath(lang, '/xizmatlar/logo-dizayni')} />;
+  return (
+    <>
+      <WebsiteLanding labels={labels} lang={lang} copy={copy} exampleHref={getLocalizedPath(lang, '/xizmatlar/logo-dizayni')} />
+      <TopicLinks lang={lang} topic="website" />
+    </>
+  );
 }
