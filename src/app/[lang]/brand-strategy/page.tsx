@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import TopicLinks from '@/components/sections/topic-links';
 import Script from 'next/script';
 import { Locale } from '@/lib/dictionaries';
 import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
@@ -92,6 +93,7 @@ const BrandStrategyPage = async (props: { params: Promise<{ lang: Locale }> }) =
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(serviceSchema) }}
       />
       <BrandStrategyClient language={safeLang} />
+      <TopicLinks lang={safeLang} topic="strategy" />
     </div>
   );
 };

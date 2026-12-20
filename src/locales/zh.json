@@ -179,6 +179,30 @@
       "乌兹别克斯坦品牌机构"
     ]
   },
+  "topicLinks": {
+    "articles": "相关文章",
+    "actions": "服务与价格",
+    "hub": "全部服务",
+    "examples": "项目案例",
+    "contact": "联系方式",
+    "wrap": "车身广告设计",
+    "posm": "销售点物料设计",
+    "strategyPrice": "品牌策略费用",
+    "namingPrice": "品牌命名费用",
+    "logoPrice": "标志设计费用",
+    "identityPrice": "视觉识别设计费用",
+    "brandbookPrice": "品牌手册费用",
+    "packagingPrice": "包装设计费用",
+    "patentPrice": "估算商标注册费用",
+    "posmPrice": "销售点物料设计报价",
+    "wrapPrice": "车身广告设计报价",
+    "targetingPrice": "比较广告服务套餐",
+    "websitePrice": "咨询网站报价",
+    "patent": "商标注册",
+    "more": "延伸阅读",
+    "websiteExamples": "网站案例",
+    "websiteType": "选择网站类型"
+  },
   "answerHub": {
     "eyebrow": "专家解答",
     "title": "关于品牌的明确答案。",
@@ -2490,7 +2514,7 @@
   },
   "carWrapPage": {
     "metadata": {
-      "title": "���意汽车贴膜设计服务",
+      "title": "创意汽车贴膜设计服务",
       "description": "商务车辆的专业汽车贴膜设计：徽标、标语、联系方式和符合品牌风格的创意广告设计。",
       "keywords": [
         "汽车贴膜设计",

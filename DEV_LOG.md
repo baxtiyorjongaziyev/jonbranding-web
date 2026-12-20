@@ -6,6 +6,16 @@
 - Do‘konga nom tanlash qo‘llanmasi, kafe brendingi, oziq-ovqat qadog‘i, logotip va brendbuk hamda neyming va logotip sahifalari to‘rt tilda tayyorlandi.
 - Xizmatlar, bosh sahifa, sayt xaritalari va “7 qoida” maqolasidan ichki havolalar qo‘shildi. Narxlar umumiy katalogdan olinadi. Ariza tanlangan yo‘nalish va xizmat kalitlarini uzatadi. Blog indeksi va Worker uchun maqolalar qayta yig‘ildi.
 - 16 ta xizmat manzili uchun render, SEO va narx testlari o‘tdi. Mahalliy umumiy testda vaqt chegarasi kuzatildi. Muammoli testlar, ariza shakli, maqola va xizmatlar bir jarayonda qayta tekshirildi. 7 fayldagi 52 test o‘tdi. Nashr CI va jonli tekshiruvdan keyin baholanadi.
+- Asosiy tarmoqqa birlashgan #515 dagi mavzu havolalari, xizmat tanlovi va jurnal saqlandi. Yangi maqola neyming mavzusiga biriktirildi.
+
+## 2026-12-20 — Xizmatlar va maqolalar orasidagi havolalar
+
+- Jonli o‘zbekcha sitemap va 68 ta sahifa tekshirildi. 40 maqola oxirida bir xil to‘rtta havola bor edi. So‘rov va sahifa kesimi Search Console orqali alohida tekshirildi.
+- Ish main asosidagi alohida papkada boshlandi. Maqsad — bosh sahifa, xizmatlar, maqola va mos narx orasida to‘g‘ridan-to‘g‘ri yo‘l ochish. Mavjud manzillar va tariflar saqlanadi.
+- `docs/SEO_TOPIC_MAP.md` 11 yo‘nalish va 5 xil savolni ko‘rsatadi. Bosh sahifa va xizmatlar ro‘yxati, xizmat sahifalari, patent kalkulyatori va blog o‘zaro bog‘landi. Mavzular `src/lib/service-topics.ts` da, havolalar `topic-links.tsx` da. Til va nashr holati hisobga olinadi.
+- Blog avtomatiga Markdown indeksi va takroriy sarlavha tekshiruvi qo‘shildi. CMS kontenti o‘zgarmadi. Ko‘rikdan so‘ng inglizcha va xitoycha patent havolalari shu tillardagi tariflarga, blogdan murojaat manbasi tanlangan xizmatga moslandi.
+- Mahalliy tekshiruvlar — TypeScript, mavzu navigatsiyasi, xizmatlar ro‘yxati va maqola takrori sinovlari. Impeccable ishlab chiqarish kodida muammo topmadi, ikki eski testdagi rasm o‘rinbosarlarini belgiladi. Yakuniy CI va nashr natijasi GitHub Actions’da tekshiriladi.
+- Birinchi `verify:fast` da Windows ishchi jarayonlari vaqt chegarasiga yetdi va veb-sayt sahifasining 11 testi kontentni topa olmadi. Veb-sayt uchun ichki bo‘lim havolalari endi CMS so‘rovini kutmaydi. Tegishli to‘rtta fayldagi 23 test bir oqimda o‘tdi.
 
 ## 2026-12-06 — CSP nonce, 1-bosqich (Report-Only)
 - Maqsad: `script-src` dan `'unsafe-inline'` ni olib tashlash. Bu bosqichda majburiy CSP o'zgarmaydi.

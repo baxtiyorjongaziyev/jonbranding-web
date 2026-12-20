@@ -15,7 +15,6 @@ const destinations = {
   shop: '/blog/dokonga-nom-tanlash',
   nameLogo: '/xizmatlar/neyming-va-logotip',
   identity: '/xizmatlar/logotip-va-brendbuk',
-  logoPrice: '/narxlar#service-logo',
   cafe: '/xizmatlar/kafe-va-restoran-brendingi',
   food: '/xizmatlar/oziq-ovqat-qadoqlari',
   rashMilk: '/portfolio/rashmilk',
@@ -23,7 +22,7 @@ const destinations = {
 
 const options = {
   naming: ['shop', 'nameLogo'],
-  logo: ['logoPrice', 'nameLogo', 'identity'],
+  logo: ['nameLogo', 'identity'],
   identity: ['cafe', 'identity'],
   brandbook: ['identity'],
   packaging: ['food', 'rashMilk'],
@@ -32,8 +31,6 @@ const options = {
 const RelatedSolutions: FC<{ lang: Locale; topic: keyof typeof options }> = ({ lang, topic }) => {
   const dictionary = copy[lang];
   const { title, body } = dictionary[topic];
-  // The English and Chinese service facts already include a direct price link.
-  const showPriceLink = lang === 'uz' || lang === 'ru';
 
   return (
     <section aria-labelledby="related-solutions" className="border-b border-neutral-200 bg-white px-5 py-12 sm:px-8 md:py-16">
@@ -60,7 +57,6 @@ const RelatedSolutions: FC<{ lang: Locale; topic: keyof typeof options }> = ({ l
           )}
           <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
             {options[topic].map((key) => {
-              if (key === 'logoPrice' && !showPriceLink) return null;
               return (
                 <li key={key}>
                   <Link

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import TopicLinks from '@/components/sections/topic-links';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import BrandbookClient from './brandbook-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
@@ -69,6 +70,7 @@ export default async function Page(props: Props) {
           )}
         </>
       )}
+      <TopicLinks lang={lang} topic="brandbook" />
     </>
   );
 }

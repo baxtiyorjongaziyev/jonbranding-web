@@ -179,6 +179,30 @@
       "branding agency Uzbekistan"
     ]
   },
+  "topicLinks": {
+    "articles": "Related articles",
+    "actions": "Services and pricing",
+    "hub": "All services",
+    "examples": "Our projects",
+    "contact": "Contact details",
+    "wrap": "Vehicle branding",
+    "posm": "Point-of-sale design",
+    "strategyPrice": "Brand strategy pricing",
+    "namingPrice": "Naming fees",
+    "logoPrice": "Logo design pricing",
+    "identityPrice": "Visual identity pricing",
+    "brandbookPrice": "Brand guidelines pricing",
+    "packagingPrice": "Packaging design pricing",
+    "patentPrice": "Estimate trademark registration costs",
+    "posmPrice": "Point-of-sale design rates",
+    "wrapPrice": "Vehicle branding rates",
+    "targetingPrice": "Compare advertising plans",
+    "websitePrice": "Request a website quote",
+    "patent": "Trademark registration",
+    "more": "Further reading",
+    "websiteExamples": "Website examples",
+    "websiteType": "Choose a website type"
+  },
   "answerHub": {
     "eyebrow": "Expert answers",
     "title": "Clear answers about branding.",

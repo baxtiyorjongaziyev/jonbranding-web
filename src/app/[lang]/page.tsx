@@ -81,7 +81,10 @@ export default async function Page(props: Props) {
   // ishlatadigan bo'limlar beriladi.
   const homeDictionary = {
     trustedBy: { eyebrow: dictionary.trustedBy.eyebrow, pause: dictionary.trustedBy.pause, resume: dictionary.trustedBy.resume },
-    atelier: dictionary.atelier,
+    atelier: {
+      ...dictionary.atelier,
+      services_overview_link: dictionary.sitemapPage.links.services_prices,
+    },
     patentCta: dictionary.patentCta,
     beforeAfter: dictionary.beforeAfter,
     processVideo: dictionary.processVideo,
