@@ -26,10 +26,11 @@ export default function NamingChecklist({ lang }: { lang: Locale }) {
         </button>
       </div>
       <ul className="divide-y divide-gray-200 border-y border-gray-300">
-        {t.items.map(([title, test]) => (
+        {t.items.map(([title, test], index) => (
           <li key={title}>
-            <label className="flex min-h-12 cursor-pointer items-start gap-4 py-4">
-              <input type="checkbox" checked={checked.includes(title)}
+            <label htmlFor={`name-check-${index}`} aria-label={`${title}. ${test}`}
+              className="flex min-h-12 cursor-pointer items-start gap-4 py-4">
+              <input id={`name-check-${index}`} type="checkbox" checked={checked.includes(title)}
                 onChange={() => setChecked(previous => previous.includes(title)
                   ? previous.filter(item => item !== title) : [...previous, title])}
                 className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[#2554FF] focus-visible:outline-2 focus-visible:outline-offset-4" />

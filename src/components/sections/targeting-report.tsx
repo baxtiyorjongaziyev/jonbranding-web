@@ -10,11 +10,11 @@ function readNumber(raw: string, index: number) {
   const value = raw.trim().replace(',', '.');
   if (!value) return null;
   const valid = index === 0 ? /^\d{1,13}(\.\d{1,2})?$/ : /^\d{1,10}$/;
-  return valid.test(value) ? Number(value) : NaN;
+  return valid.test(value) ? Number(value) : Number.NaN;
 }
 
 export function evaluateCampaign(fields: string[]) {
-  const parsed = fields.map(readNumber);
+  const parsed = fields.map((value, index) => readNumber(value, index));
   const [spend, leads, qualified, buyers] = parsed;
   const counts = parsed.slice(1).filter(value => value !== null);
   if (parsed.some(Number.isNaN) || counts.some((value, i) => i > 0 && value > counts[i - 1])) return null;

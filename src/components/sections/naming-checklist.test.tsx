@@ -19,6 +19,9 @@ describe('Free naming checklist', () => {
     expect(reset).toBeDisabled();
     const boxes = screen.getAllByRole('checkbox');
     expect(boxes).toHaveLength(7);
+    t.items.forEach(([title, test], index) => {
+      expect(screen.getByRole('checkbox', { name: `${title}. ${test}` })).toBe(boxes[index]);
+    });
     boxes.forEach(box => fireEvent.click(box));
     expect(screen.getByRole('status')).toHaveTextContent(t.done);
     fireEvent.click(boxes[1]);
