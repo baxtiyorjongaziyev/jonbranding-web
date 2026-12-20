@@ -200,6 +200,8 @@ export type ExistingPost = { title?: string; slug?: string; autopilotTopicId?: s
 const GUIDE_BY_TOPIC: Record<string, string> = {
   'neyming-1': 'kuchli-brend-nomini-tanlash-uchun-7-qoida',
   'neyming-2': 'naming-jarayoni',
+  'neyming-8': 'kompaniya-va-mahsulot-nomi',
+  'car-wrap-4': 'avtomobilni-toliq-yoki-qisman-brendlash',
   'brendbuk-1': 'brendbuk-nima',
   'firma-uslubi-1': 'brend-identifikatsiyasi-nima',
   'firma-uslubi-3': 'brend-uchun-ranglar-palitrasi',

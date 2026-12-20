@@ -76,6 +76,8 @@ export type BlogCoverInput = {
 
 /** Maqola qaysi belgi bilan chiqadi: xizmat bo'yicha → sarlavha bo'yicha → umumiy. */
 export function getBlogCoverKey(post: BlogCoverInput): string {
+  if (post.slug === 'kompaniya-va-mahsulot-nomi') return 'neyming';
+  if (post.slug === 'avtomobilni-toliq-yoki-qisman-brendlash') return 'car-wrap-design';
   const byService = post.relatedService ? COVER_KEY_BY_SERVICE[post.relatedService] : undefined;
   if (byService) return byService;
   const keywords = Array.isArray(post.keywords) ? post.keywords : [];

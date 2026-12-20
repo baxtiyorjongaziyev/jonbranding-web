@@ -1,0 +1,102 @@
+{
+  "uz": {
+    "title": "Javonda qaysi belgi yaxshiroq ko‘rinadi?",
+    "intro": "Bir xil qadoq ustida uchta variantni almashtirib ko‘ring. Xaridor javonga qaysi tomondan yaqinlashishini hisobga oling.",
+    "caption": "ESVIRO shampuni qadog‘i asosida tayyorlangan namoyish maketlari. Do‘kondagi o‘rnatish surati emas.",
+    "alt": "Javonda yonma-yon turgan uchta ESVIRO shampuni",
+    "label": "Lavanda",
+    "more": "POSM turlarini solishtirish",
+    "variants": [
+      [
+        "Javon tasmasi",
+        "Bir turkum mahsulotni birlashtirish",
+        "Tasma qator bo‘ylab ketadi. Uni mahsulotlar egallagan joy bilan teng qiling va narx yorliqlari uchun joy qoldiring."
+      ],
+      [
+        "Vobler",
+        "Bitta xususiyatga e’tibor qaratish",
+        "Dumaloq belgi javon chetidan chiqib turadi. Bu yerda u shampunning hidini ko‘rsatadi. Yozuvni qisqa qiling va qadoq nomini to‘sib qo‘ymang."
+      ],
+      [
+        "Stoper",
+        "Yo‘lakdan ko‘rinish",
+        "Belgi javonga ko‘ndalang turadi. Xaridor yo‘lak bo‘ylab yurganda brend nomini ko‘radi. Maketni yo‘lakning ikki tomonidan tekshiring."
+      ]
+    ]
+  },
+  "ru": {
+    "title": "Как заметить товар на полке?",
+    "intro": "Переключайте три макета для одной линейки. Учитывайте, с какой стороны покупатель подходит к полке.",
+    "caption": "Демонстрационные макеты на основе упаковки шампуня ESVIRO. Это визуализация, а не фотография оформления магазина.",
+    "alt": "Три флакона шампуня ESVIRO на полке",
+    "label": "Лаванда",
+    "more": "Сравнить форматы POSM",
+    "variants": [
+      [
+        "Полочная лента",
+        "Объединить линейку",
+        "Протяните ленту вдоль ряда на ширину выкладки. Оставьте место для ценников."
+      ],
+      [
+        "Воблер",
+        "Выделить одну особенность",
+        "Круглый указатель выступает за край полки. Здесь он обозначает аромат шампуня. Короткая надпись должна оставлять название на упаковке открытым."
+      ],
+      [
+        "Стоппер",
+        "Быть заметным из прохода",
+        "Указатель стоит поперёк полки. Покупатель видит бренд, идя вдоль ряда. Проверьте, читается ли название с обеих сторон."
+      ]
+    ]
+  },
+  "en": {
+    "title": "Which sign works on your shelf?",
+    "intro": "Switch between three layouts for the same packaging. Consider which direction shoppers approach from.",
+    "caption": "Concept mockups using ESVIRO shampoo packaging. These illustrate placement and are not photographs of a store installation.",
+    "alt": "Three ESVIRO shampoo bottles side by side on a shelf",
+    "label": "Lavender",
+    "more": "Compare point-of-sale formats",
+    "variants": [
+      [
+        "Shelf strip",
+        "Group a product range",
+        "Run a strip along the shelf edge for the width of the display. Leave space for price labels."
+      ],
+      [
+        "Wobbler",
+        "Highlight one detail",
+        "The round sign projects from the shelf edge. Here it identifies the shampoo scent. Keep the message short and the product name visible."
+      ],
+      [
+        "Shelf stopper",
+        "Catch the eye from the aisle",
+        "The sign sits at a right angle to the shelf so shoppers can see the brand as they walk past. Check visibility from both ends of the aisle."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "哪种货架标识更醒目？",
+    "intro": "切换三种陈列方案，看看同一组包装的不同效果。想一想顾客从哪个方向走近货架。",
+    "caption": "以 ESVIRO 洗发水包装为基础制作的陈列效果图，供演示使用，并非门店实拍。",
+    "alt": "货架上并排摆放的三瓶 ESVIRO 洗发水",
+    "label": "薰衣草",
+    "more": "比较不同的售点广告形式",
+    "variants": [
+      [
+        "货架条",
+        "突出整个系列",
+        "沿货架边缘布置，长度与这组产品的陈列宽度一致。记得给价签留出空间。"
+      ],
+      [
+        "摇摇牌",
+        "突出一个卖点",
+        "圆形标牌从货架边缘伸出，这里展示的是洗发水的香型。文字要简短，避免遮住包装上的品名。"
+      ],
+      [
+        "侧挂牌",
+        "让路过的顾客看到品牌",
+        "标牌与货架垂直，顾客沿过道行走时就能看到品牌名。从过道两端分别检查文字是否清楚。"
+      ]
+    ]
+  }
+}
