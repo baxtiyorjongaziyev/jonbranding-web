@@ -100,6 +100,7 @@ const HomeComponent: FC<{
         .filter((p: any) => p.coverImage)
         .map((p: any) => ({
           src: p.coverImage,
+          slug: p.slug,
           name: p.title?.split(':')[0] || p.client,
           year: portfolioYear(p.publishedAt),
         })),
