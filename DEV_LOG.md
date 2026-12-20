@@ -1,3 +1,11 @@
+## 2026-12-20 — Jon Branding xizmatlari uchun beshta bepul taklif
+
+- Bosh sahifada 20 daqiqalik maslahat shartlari, logotip, nom va qadoq xizmatlarida alohida tahlil takliflari ko‘rsatildi. Narxlar va xizmatlar sahifalaridagi diagnostika mavjud savolnomani tegishli til va manba bilan ochadi.
+- To‘rt tilda matn va tugmalar tayyorlandi. Nom tahlilida bitta nom so‘raladi. Logotip va qadoq uchun HTTPS havolasi ixtiyoriy, suratni ariza qabul qilingach Telegram orqali yuborish mumkin. Nom va havola analitika yorlig‘iga kirmaydi.
+- Mavjud ariza shakli taklif va xizmat kalitini uzatadi. Pulli xizmatlarning narxlari, paketlari va patent tekshiruvi o‘zgarmadi.
+- `npm run verify:fast`, `npm run verify`, TypeScript, ESLint va Next.js yig‘ilishi muvaffaqiyatli yakunlandi. 138 ta fayldagi 1 183 ta test o‘tdi, 520 ta statik sahifa yaratildi. Impeccable CLI o‘zgargan komponentlarda muammo topmadi.
+- Chromium’da 4 tilda 6 tadan sahifa tekshirildi. Ariza API javobi sinovda taqlid qilindi. CRM va Telegram’ga haqiqiy ariza yuborilmadi.
+
 ## 2026-12-20 — SEO xaritasidagi to‘rtta material va bepul neyming chek-listi
 
 - #516 dan keyingi holat tekshirildi. Yangi taqqoslashlar blogga, javon namunalari va hisobot tegishli xizmat sahifalariga, bepul chek-list esa neyming sahifasi va “7 qoida” maqolasiga mo‘ljallandi.

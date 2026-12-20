@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { locales } from '@/lib/i18n/locale';
+import { getDictionary } from '@/lib/dictionaries';
 import AtHero from './at-hero';
 
 vi.mock('next/image', () => ({
@@ -7,6 +9,17 @@ vi.mock('next/image', () => ({
     <img alt={alt} {...props} data-priority={String(Boolean(priority))} data-quality={String(quality)} />
   ),
 }));
+
+it.each(locales)('describes the free consultation and opens it from the hero in %s', async lang => {
+  const dict = await getDictionary(lang);
+  const open = vi.fn();
+  render(<AtHero lang={lang} dictionary={dict.atelier} onOpen={open} />);
+  const trigger = screen.getByRole('button', { name: dict.atelier.hero_primary_cta });
+  expect(trigger).toHaveAccessibleDescription(dict.salesFlow.freeOffers.consultationNote);
+  expect(dict.salesFlow.freeOffers.consultationNote).toContain(dict.salesFlow.freeOffers.price);
+  fireEvent.click(trigger);
+  expect(open).toHaveBeenCalledOnce();
+});
 
 describe('AtHero LCP media', () => {
   it('renders one stable preloaded hero image at optimized quality', () => {

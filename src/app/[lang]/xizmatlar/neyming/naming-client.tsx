@@ -1,3 +1,5 @@
+import FreeOffer from '@/components/sections/free-offer';
+import type { Locale } from '@/lib/i18n/locale';
 import { FC } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Lightbulb, Search, ShieldCheck, CheckCircle, ArrowRight } from 'lucide-react';
@@ -13,7 +15,7 @@ const ServiceSections = dynamic(() => import('@/components/sections/service-sect
 });
 
 interface NamingClientProps {
-  lang: string;
+  lang: Locale;
   translations: any;
 }
 
@@ -43,6 +45,10 @@ const NamingClient: FC<NamingClientProps> = ({ lang, translations }) => {
                 </p>
             </div>
             </section>
+
+        <div className="bg-white px-5 pb-16 sm:px-8">
+            <FreeOffer kind="naming" lang={lang} />
+        </div>
 
         <section className="py-16 sm:py-24">
             <div className="container mx-auto px-4">

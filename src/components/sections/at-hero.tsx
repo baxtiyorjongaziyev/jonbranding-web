@@ -1,4 +1,5 @@
 'use client';
+import { ArrowUpRight, Clock3 } from 'lucide-react';
 import { getSalesFlow } from '@/lib/sales-flow';
 import { type FC, useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -43,7 +44,6 @@ const translations = {
       text: "Noto'g'ri qadoq, eskirgan logotip va ishonchsiz sayt orqali yuzlab mijozlarni yo'qotyapsiz. ",
       bold: 'Bepul Brand Audit orqali buni qanday tuzatishni bilib oling.',
     },
-    cta1: 'Bepul Brand Audit olish ↗',
     cta2: "Xizmatlarni ko'rish →",
     stats: [
       { label: 'Yillar', value: `${FOUNDED_YEAR}+` },
@@ -62,7 +62,6 @@ const translations = {
       text: 'Плохая упаковка, устаревший логотип и ненадежный сайт лишают вас сотен клиентов. ',
       bold: 'Узнайте, как это исправить с помощью бесплатного бренд-аудита.',
     },
-    cta1: 'Получить Бесплатный Аудит ↗',
     cta2: 'Посмотреть услуги →',
     stats: [
       { label: 'Годы', value: `${FOUNDED_YEAR}+` },
@@ -81,7 +80,6 @@ const translations = {
       text: 'Poor packaging, an outdated logo, and an unreliable website are costing you hundreds of clients. ',
       bold: 'Find out how to fix it with a Free Brand Audit.',
     },
-    cta1: 'Get Free Brand Audit ↗',
     cta2: 'View services →',
     stats: [
       { label: 'Years', value: `${FOUNDED_YEAR}+` },
@@ -100,7 +98,6 @@ const translations = {
       text: '糟糕的包装、过时的标志和不可靠的网站让您失去了数百名客户。',
       bold: '通过免费品牌诊断了解如何修复它。',
     },
-    cta1: '获取免费品牌诊断 ↗',
     cta2: '查看服务 →',
     stats: [
       { label: '年份', value: `${FOUNDED_YEAR}+` },
@@ -127,10 +124,11 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
 
   const locale = Object.hasOwn(translations, lang) ? (lang as Lang) : 'uz';
   const fallback = translations[locale];
+  const flow = getSalesFlow(locale);
   const l = {
     ...fallback,
     tagline: dictionary?.hero_tagline ?? fallback.tagline,
-    badge: getSalesFlow(lang).consultation,
+    consultationNote: flow.freeOffers.consultationNote,
     h1a: dictionary?.hero_title ?? fallback.h1a,
     h1b: dictionary?.hero_title_accent ?? fallback.h1b,
     h1c: dictionary?.hero_title_end ?? fallback.h1c,
@@ -138,7 +136,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
       text: dictionary?.hero_description ?? fallback.desc.text,
       bold: dictionary?.hero_description_bold ?? fallback.desc.bold,
     },
-    cta1: dictionary?.hero_primary_cta ?? fallback.cta1,
+    cta1: dictionary?.hero_primary_cta ?? flow.final.cta,
     cta2: dictionary?.hero_secondary_cta ?? fallback.cta2,
   };
 
@@ -208,15 +206,21 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
               <strong className="text-[#0A0B0E] font-semibold">{l.desc.bold}</strong>
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-10">
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <button
                 data-testid="hero-audit-trigger"
+                aria-describedby="consultation-terms"
                 data-oisha-callback=""
                 onClick={onOpen}
                 className="inline-flex items-center justify-center gap-2 bg-[#2554FF] hover:bg-[#1D4ED8] text-white rounded-full px-8 py-4 font-semibold text-sm shadow-[0_12px_32px_-8px_rgba(37,84,255,0.4)] hover:-translate-y-0.5 transition-[background-color,transform,box-shadow]"
               >
                 {l.cta1}
+                <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
               </button>
+              <p id="consultation-terms" className="mb-1 flex items-center justify-center gap-2 text-sm leading-snug text-[#4B5563] sm:order-last sm:mb-0 sm:basis-full sm:justify-start">
+                <Clock3 aria-hidden="true" className="size-4 shrink-0 text-[#2554FF]" />
+                {l.consultationNote}
+              </p>
               <button
                 onClick={() =>
                   document.getElementById('ishlar')?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' })
