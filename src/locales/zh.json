@@ -1,4 +1,118 @@
 {
+  "websiteDevelopment": {
+    "founderName": "Baxtiyorjon Gaziyev",
+    "founderRole": "Jon.Branding 创始人",
+    "auditCheckTitle": "广告有点击，咨询却很少？",
+    "auditCheckIntro": "选择客户流失的环节，获取三条网站自查建议。",
+    "auditFreeCheck": "免费自查",
+    "auditBounce": "访客打开页面就离开",
+    "auditSilent": "看过作品却没有咨询",
+    "auditLost": "提交咨询后没了回应",
+    "auditFirst": "第一印象",
+    "auditTrust": "信任",
+    "auditReply": "响应速度",
+    "auditA1": "让页面标题与广告中的承诺保持一致。",
+    "auditA2": "用手机打开页面，一眼就能看出您卖什么吗？",
+    "auditA3": "在首屏突出一个主要操作。",
+    "auditB1": "优先展示类似行业的项目。",
+    "auditB2": "在图片旁说明客户需求和您的解决方案。",
+    "auditB3": "在每个项目旁添加咨询按钮。",
+    "auditC1": "提交后说明谁会在什么时候回复。",
+    "auditC2": "确认每条咨询都能送达负责人。",
+    "auditC3": "询问客户方便的联系方式和时间。",
+    "auditDiscuss": "与 Oisha 讨论",
+    "auditIssue": "我的网站遇到了问题。",
+    "auditStart": "应该从哪里开始？",
+    "expand": "放大",
+    "dismiss": "关闭",
+    "hero": "让网站",
+    "sell": "带来订单。",
+    "subhead": "我们为您打造网站，向从广告进入的访客说明服务、展示作品，方便他们提交咨询。",
+    "showcase": "网站展示",
+    "live": "已上线页面",
+    "concepts": "设计概念",
+    "home": "Jon.Branding 首页",
+    "logo": "标志设计",
+    "conceptNote": "项目设计稿，尚未上线。",
+    "concept": "网站设计概念",
+    "scent": "香水",
+    "fashion": "时装",
+    "fragrance": "香水系列",
+    "collection": "全新系列",
+    "look": "浏览",
+    "previous": "上一个示例",
+    "next": "下一个示例",
+    "pause": "暂停播放",
+    "play": "开始播放",
+    "visit": "打开页面",
+    "all": "全部",
+    "pick": "选择网站",
+    "journey": "客户旅程",
+    "pathHeadline": "从了解产品到提交咨询",
+    "compareWork": "对比我们已上线的页面与根据品牌项目设计的网站概念。",
+    "discover": "客户在寻找什么？",
+    "planJourney": "一起规划从首屏到提交咨询的路径。",
+    "pitch": "让访客主动咨询的网站",
+    "reason": "落地页还是企业网站？我们将与您讨论适合业务的结构、预算和工期。",
+    "gallery": "选择网站，比较效果。",
+    "compare": "对比 Jon.Branding 两个页面在手机和电脑上的显示效果。",
+    "process": "网站如何制作？",
+    "meeting": "沟通",
+    "meetingText": "明确受众和网站的核心目标。",
+    "plan": "结构",
+    "planText": "规划每页内容和咨询入口。",
+    "design": "设计",
+    "designText": "让品牌风格适配手机与电脑。",
+    "launch": "上线",
+    "launchText": "开发网站，检查链接并测试表单。",
+    "received": "已收到需求，我们将与您联系。",
+    "invalid": "请检查姓名和电话号码。",
+    "browse": "查看示例",
+    "phoneView": "手机预览",
+    "desktopView": "电脑预览",
+    "title": "网站开发",
+    "description": "我们设计并开发落地页和企业网站。",
+    "quote": "按项目报价",
+    "intro": "访客进入网站后，应能快速了解您的产品或服务、查看作品并轻松联系您。",
+    "landing": "落地页",
+    "landingText": "用一个页面介绍一款产品或一项服务，并收集客户咨询。",
+    "corporate": "企业网站",
+    "corporateText": "分别展示公司介绍、服务、项目案例和联系方式。",
+    "note": "确认页面数量和所需功能后，我们会提供报价和工期。",
+    "cta": "洽谈网站项目",
+    "headline": "让网站帮助客户做出决定。",
+    "lead": "客户点击广告后，可以直接了解您的服务、查看案例并提交需求，无需等待回复。",
+    "question": "网站最重要的目标是什么？",
+    "single": "为单一产品或服务收集咨询",
+    "multiple": "介绍公司及各项服务",
+    "unsure": "暂时不确定",
+    "singleWhy": "将产品介绍、优势、案例和咨询表单集中在同一页面，方便广告访客浏览。",
+    "multipleWhy": "为每项服务建立单独页面，客户可查看相关案例并直接提交对应需求。",
+    "unsureWhy": "单个推广活动可以从落地页开始。如果各项服务面向不同人群，企业网站更合适。",
+    "structure": "建议结构",
+    "singleMap": "产品介绍 → 优势 → 案例 → 常见问题 → 咨询",
+    "multipleMap": "首页 → 服务 → 项目 → 联系方式",
+    "ask": "获取项目报价",
+    "benefits": "网站如何发挥作用？",
+    "explain": "说清服务内容",
+    "explainBody": "首屏说明您提供什么、适合谁以及下一步如何操作。",
+    "trust": "建立信任",
+    "trustBody": "真实项目、工作流程和常见问题解答帮助客户消除疑虑。",
+    "capture": "收集咨询",
+    "captureBody": "客户选择服务并留下电话，您的团队随后联系。",
+    "demo": "体验本站实例",
+    "demoBody": "Jon.Branding 的标志设计页面包含案例、价格和咨询表单。您可以亲自体验客户的操作流程。",
+    "example": "查看标志设计页面",
+    "start": "项目如何开始？",
+    "startBody": "先明确目标和受众，商定页面、文案、设计及功能，随后开发并在手机和电脑上测试。",
+    "cost": "价格和工期取决于什么？",
+    "update": "可以改版现有网站吗？",
+    "updateBody": "请留下电话。通话时提供网站链接并说明需要调整的内容。",
+    "hosting": "报价包含域名和托管吗？",
+    "hostingBody": "请在方案中分别确认域名、托管、文案和系统对接的费用。",
+    "close": "哪种网站适合您？",
+    "follow": "请留下电话号码。我们将致电您，讨论网站类型、费用和时间安排。"
+  },
   "header": {
     "portfolio": "作品集",
     "founder": "创始人",
@@ -21,7 +135,9 @@
     "corporate_style_simple": "所有接触点上的标志、颜色和字体的统一外观。",
     "packaging_design": "包装设计",
     "packaging_design_desc": "吸引人的设计，使您的产品在货架上脱颖而出。",
+    "webDevelopment": "网站开发",
     "targeting": "定向广告",
+    "webDevelopment_desc": "我们设计并开发落地页和企业网站。",
     "targeting_desc": "Instagram、Telegram、Google 和 TikTok 广告的设置与管理。",
     "patent": "商标注册",
     "patent_desc": "将您的品牌名称注册为商标。",
@@ -62,6 +178,30 @@
       "包装设计",
       "乌兹别克斯坦品牌机构"
     ]
+  },
+  "topicLinks": {
+    "articles": "相关文章",
+    "actions": "服务与价格",
+    "hub": "全部服务",
+    "examples": "项目案例",
+    "contact": "联系方式",
+    "wrap": "车身广告设计",
+    "posm": "销售点物料设计",
+    "strategyPrice": "品牌策略费用",
+    "namingPrice": "品牌命名费用",
+    "logoPrice": "标志设计费用",
+    "identityPrice": "视觉识别设计费用",
+    "brandbookPrice": "品牌手册费用",
+    "packagingPrice": "包装设计费用",
+    "patentPrice": "估算商标注册费用",
+    "posmPrice": "销售点物料设计报价",
+    "wrapPrice": "车身广告设计报价",
+    "targetingPrice": "比较广告服务套餐",
+    "websitePrice": "咨询网站报价",
+    "patent": "商标注册",
+    "more": "延伸阅读",
+    "websiteExamples": "网站案例",
+    "websiteType": "选择网站类型"
   },
   "answerHub": {
     "eyebrow": "专家解答",
@@ -115,6 +255,7 @@
     "logo_design": "标志设计",
     "corporate_style": "企业形象",
     "packaging_design": "包装设计",
+    "webDevelopment": "网站开发",
     "targeting": "定向广告",
     "additional": "附加",
     "service_prices": "服务与价格",
@@ -255,6 +396,7 @@
       "brandbook": "品牌手册",
       "corporate_style": "企业形象",
       "packaging_design": "包装设计",
+      "webDevelopment": "网站开发",
       "targeting": "定向广告",
       "logo_design": "标志设计",
       "patent_calculator": "专利计算器",
@@ -460,6 +602,36 @@
     "iframeTitle": "Jon.Branding 工作流程视频"
   },
   "oishaWidget": {
+    "sales": {
+      "menu": "服务与价格",
+      "choose": "您需要什么服务？请选择或输入名称。",
+      "details": "包含哪些内容？",
+      "order": "提交需求",
+      "other": "其他服务",
+      "brief": "请简述您的业务和期望的结果。",
+      "payment": "您希望如何付款？请选择或输入方式。这里只记录您的偏好。",
+      "card": "银行卡",
+      "bank": "银行转账",
+      "later": "稍后商定",
+      "name": "请问如何称呼您？",
+      "phone": "请输入含国家区号的电话号码。",
+      "review": "请核对需求。确认后资料将发送给团队，现在不会扣款。",
+      "confirm": "确认并发送",
+      "edit": "修改",
+      "cancel": "取消",
+      "done": "已收到需求。团队将与您确认细节及付款方式。",
+      "error": "暂时无法确认是否收到，请重试。",
+      "cancelled": "已取消需求。",
+      "invalid": "请检查电话号码。",
+      "quote": "价格取决于项目范围。",
+      "method": "付款偏好",
+      "task": "项目需求",
+      "discount": "单项服务全额预付可享九五折，套餐无额外折扣。",
+      "again": "新需求",
+      "question": "您可以提交需求并附上问题。",
+      "clarify": "请详细说明或选择下方选项。",
+      "change": "修改付款方式"
+    },
     "title": "Oisha Intelligence",
     "subtitle": "智能业务助理",
     "placeholder": "写一条信息...",
@@ -892,7 +1064,7 @@
       },
       {
         "question": "有任何保证吗？",
-        "answer": "是的，我们有“100% 满意保证”。如果您完全不喜欢初始概念，我们准备退还您的款项。您的结果是我们的首要任务。"
+        "answer": "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。 单项服务全额预付享 5% 优惠。套餐不叠加优惠，政府规费另付。"
       }
     ],
     "ctaTitle": "不要留下疑虑的空间！",
@@ -1408,10 +1580,12 @@
       "advisorLocalReason_qoshimcha": "建议注册，以防竞争对手在该领域抢注您的名称。",
       "advisorEmpty": "未找到合适的类别。请更具体地描述您的业务。",
       "advisorRole_asosiy": "核心类别",
-      "advisorRole_yordamchi": "辅助类别",
-      "advisorRole_qoshimcha": "额外保护",
+      "advisorRole_yordamchi": "有条件的辅助类别",
+      "advisorRole_qoshimcha": "有条件的附加类别",
       "advisorClassWord": "类",
-      "advisorApply": "将核心和辅助类别计入估算（{{count}} 个）",
+      "advisorCondition": "仅在以下情况下：",
+      "advisorOptional": "有条件的类别不计入估算。如条件适用，请手动调整类别数量。",
+      "advisorApply": "仅将核心类别计入估算（{{count}} 个）",
       "advisorDisclaimer": "这是初步建议，不构成法律意见。最终类别由我们的专利专员确认。",
       "submitButton": "查看准确价格",
       "contactStepTitle": "我们将估算发送到哪里？",
@@ -1527,7 +1701,7 @@
     },
     "seo": {
       "title": "塔什干品牌设计：服务、价格与周期",
-      "description": "塔什干品牌代理公司：命名、标志、品牌识别、品牌手册、包装与商标注册。套餐 {fromPrice} {currency}起。先展示3个方向，付款50/50。",
+      "description": "塔什干品牌代理公司：命名、标志、品牌识别、品牌手册、包装与商标注册。套餐 {fromPrice} {currency}起。",
       "keywords": "塔什干品牌设计, 塔什干品牌代理, 乌兹别克斯坦品牌, 品牌设计价格, 命名, 标志设计, 品牌手册"
     },
     "overview": {
@@ -1543,15 +1717,15 @@
       "faqs": [
         {
           "q": "在塔什干做品牌设计多少钱？",
-          "a": "单项服务：标志 {logoPrice} {currency}，品牌识别 {identityPrice} {currency}，品牌手册 {brandbookPrice} {currency}。套餐：{standardName} — {standardPrice} {currency}，{premiumName} — {premiumPrice} {currency}，{vipName} — {vipPrice} {currency}。最终价格取决于产品类型数量、商标类别和工期。"
+          "a": "单项服务：标志 {logoPrice} {currency}，品牌识别 {identityPrice} {currency}，品牌手册 {brandbookPrice} {currency}。套餐：{standardName} — {standardPrice} {currency}，{visName} — {visPrice} {currency}, {premiumName} — {premiumPrice} {currency}，{vipName} — {vipPrice} {currency}。最终价格取决于产品类型数量、商标类别和工期。"
         },
         {
           "q": "品牌设计需要多长时间？",
-          "a": "各套餐的设计周期：{standardName} — {standardDuration}，{premiumName} — {premiumDuration}，{vipName} — {vipDuration}。商标证书单独办理：普通流程7个月，加急流程20–40天。"
+          "a": "各套餐的设计周期：{standardName} — {standardDuration}，{visName} — {visDuration}, {premiumName} — {premiumDuration}，{vipName} — {vipDuration}。商标证书单独办理：普通流程7个月，加急流程20–40天。"
         },
         {
           "q": "品牌套餐包含什么？",
-          "a": "{standardName}：{standardFeatures}。{premiumName}：{premiumFeatures}。{vipName}：{vipFeatures}。"
+          "a": "{standardName}：{standardFeatures}。{visName}：{visFeatures}, {premiumName}：{premiumFeatures}。{vipName}：{vipFeatures}。"
         },
         {
           "q": "品牌设计分哪几个阶段？",
@@ -1559,7 +1733,7 @@
         },
         {
           "q": "可以分期付款吗？",
-          "a": "可以，分两次付款：签订合同时 50%，交付项目时 50%。"
+          "a": "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。"
         },
         {
           "q": "可以只购买单项服务吗？",
@@ -2342,7 +2516,7 @@
   },
   "carWrapPage": {
     "metadata": {
-      "title": "���意汽车贴膜设计服务",
+      "title": "创意汽车贴膜设计服务",
       "description": "商务车辆的专业汽车贴膜设计：徽标、标语、联系方式和符合品牌风格的创意广告设计。",
       "keywords": [
         "汽车贴膜设计",
@@ -2436,6 +2610,7 @@
       ]
     },
     "pricing": {
+        "recommended": "推荐",
       "eyebrow": "价格",
       "title": "汽车广告设计价格",
       "tiers": [
@@ -2791,7 +2966,7 @@
       "subtitle": "合同中确认范围、时间和交付内容。",
       "exampleLabel": "阶段成果",
       "cta": "20分钟免费咨询",
-      "note": "签约支付50% · 交付支付50%",
+      "note": "START · 50/50   /   PREMIUM · 50/30/20",
       "steps": [
         {
           "n": "01",
@@ -2876,7 +3051,7 @@
         },
         {
           "q": "付款和交付如何进行？",
-          "a": "签约支付50%，交付支付50%。提供约定的源文件和使用规则。责任写入合同。"
+          "a": "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。"
         }
       ]
     },
@@ -2895,7 +3070,7 @@
         },
         {
           "k": "付款",
-          "v": "50/50",
+          "v": "50/30/20",
           "s": ""
         },
         {
@@ -2957,6 +3132,37 @@
         }
       ],
       "unavailable": "视频暂时无法播放。您可以通过下方的图片和说明了解每一步。"
+    }
+  },
+  "pricingPolicy": {
+    "report": {
+      "title": "报告内容",
+      "spend": "广告支出",
+      "leads": "线索数量",
+      "cost": "单条线索成本"
+    },
+    "certificates": "证书示例",
+    "miroSirok": "Miro 奶酪棒",
+    "shortIdentity": "视觉识别",
+    "title": "品牌",
+    "payment": "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。",
+    "terms": "单项服务全额预付享 5% 优惠。套餐不叠加优惠，政府规费另付。",
+    "compare": "比较套餐",
+    "sample": "精选案例",
+    "fromLabel": "单项合计",
+    "save": "节省",
+    "payLabel": "付款方式",
+    "priceList": "单项服务",
+    "accent": "服务价格",
+    "unit": "百万",
+    "selection": "项目案例",
+    "included": "套餐内容",
+    "ask": "预约项目",
+    "summary": {
+      "standard": "为新业务提供命名、标志和商标加急申请。",
+      "identity": "为现有品牌打造统一的视觉形象。",
+      "premium": "从命名到品牌手册，全面打造新品牌。",
+      "vip": "打造品牌与三款产品包装。"
     }
   },
   "productBook": {
@@ -3030,7 +3236,7 @@
     "packageSuggestion": "涵盖所选服务且价格更低，请向客户推荐此套餐。",
     "cascade": "阶梯折扣（24小时内付款）",
     "exception": "1. Istisno 折扣 −10%",
-    "prepay": "2. 全额预付 −10%",
+    "prepay": "全额预付 −5%",
     "promo": "3. 优惠码 −10%",
     "total": "最终金额",
     "installments": "付款：签约时支付50%（{amount}），交付时支付50%。",

@@ -2,10 +2,31 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import uz from '@/locales/uz.json';
 import ru from '@/locales/ru.json';
+import solutionLabels from '@/locales/solutions/ui.json';
+import { trackCtaClick } from '@/lib/analytics';
 import { BlogPostCta } from './blog-post-cta';
 import { PREFERRED_SOURCES_URL, PreferredSourcesCard } from './preferred-sources-card';
 
+vi.mock('@/lib/analytics', () => ({ trackCtaClick: vi.fn() }));
+
 describe('Blog PreferredSourcesCard & BlogPostCta', () => {
+  it('distinguishes a shop guide service click from a consultation request', () => {
+    const listener = vi.fn();
+    window.addEventListener('openContactModal', listener, { once: true });
+    render(<BlogPostCta lang="uz" slug="dokonga-nom-tanlash" title={solutionLabels.uz.shop} copy={uz.blogPost} />);
+    const link = screen.getByRole('link', { name: solutionLabels.uz.shopAction });
+    expect(link).toHaveAttribute('href', '/xizmatlar/neyming');
+    link.addEventListener('click', event => event.preventDefault());
+    fireEvent.click(link);
+    expect(trackCtaClick).toHaveBeenCalledExactlyOnceWith({
+      ctaText: solutionLabels.uz.shopAction, section: 'blog_post_cta',
+      source: 'shop_guide_to_naming', page: '/blog/dokonga-nom-tanlash',
+    });
+    expect(listener).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: uz.blogPost.ctaButton }));
+    expect(listener.mock.calls[0][0].detail.source).toBe('blog_shop_naming');
+  });
+
   it('renders Google Preferred Sources button container, deeplink fallback, and localized RSS feed link', () => {
     const { container } = render(<PreferredSourcesCard lang="uz" copy={uz.blog} />);
 

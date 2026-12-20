@@ -150,9 +150,11 @@ const DynamicToggle = ({ id, options, selected, onSelect }: {
 export default function TrademarkCalculator({
   translations,
   alwaysUnlocked = false,
+  lang = 'uz',
 }: {
   translations: any;
   alwaysUnlocked?: boolean;
+  lang?: 'uz' | 'ru' | 'en' | 'zh';
 }) {
   const { toast } = useToast();
 
@@ -231,6 +233,7 @@ export default function TrademarkCalculator({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...getLeadAttribution(),
+            ...(lang === 'ru' ? { lang } : {}),
             fullName: data.name,
             phone: data.phone,
             packageSummary: telegramMessage,
@@ -346,6 +349,7 @@ export default function TrademarkCalculator({
                     </FormItem>
                 )} />
                 <TrademarkClassAdvisor
+                  key={watchFields.activity ?? ''}
                   activity={watchFields.activity ?? ''}
                   translations={translations}
                   onApply={(count) => form.setValue('classCount', clampClassCount(count))}
@@ -532,7 +536,7 @@ export default function TrademarkCalculator({
                 <Row label={translations?.expediteBaseFee ?? 'Tezlashtirish boji'} value={fees?.expediteBase ?? 0} currency={translations?.currency ?? 'UZS'} masked={!isUnlocked} />
                 {fees.expediteExtra > 0 && (
                    <Row
-                    label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1} ta)`}
+                    label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1}${lang === 'ru' ? '' : ' ta'})`}
                     value={fees.expediteExtra} currency={translations?.currency ?? 'UZS'} masked={!isUnlocked}
                   />
                 )}
@@ -549,7 +553,7 @@ export default function TrademarkCalculator({
               />
               {fees?.step2Extra > 0 && (
                 <Row
-                  label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1} ta)`}
+                  label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1}${lang === 'ru' ? '' : ' ta'})`}
                   value={fees?.step2Extra ?? 0} currency={translations?.currency ?? 'UZS'} masked={!isUnlocked}
                 />
               )}

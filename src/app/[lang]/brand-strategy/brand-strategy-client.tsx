@@ -11,8 +11,9 @@ import { ProblemSection } from './components/problem-section';
 import { ProcessAndAudienceSection } from './components/process-and-audience-section';
 import { WhatIsSection } from './components/what-is-section';
 import { SOURCE } from './data';
+import { BrandStrategyLocale } from './brand-strategy-locale';
 
-export const BrandStrategyClient: FC = () => {
+export const BrandStrategyClient: FC<{ language?: string }> = ({ language }) => {
   const formRef = useRef<HTMLDivElement | null>(null);
   const phoneRef = useRef<HTMLInputElement | null>(null);
 
@@ -47,6 +48,7 @@ export const BrandStrategyClient: FC = () => {
   };
 
   return (
+    <BrandStrategyLocale.Provider value={language === 'ru'}>
     <div className="bg-white text-neutral-950">
       <HeroSection
         onMeetingClick={() => scrollToForm('hero_primary')}
@@ -65,6 +67,7 @@ export const BrandStrategyClient: FC = () => {
         onQuestionClick={() => scrollToForm('final_secondary')}
       />
     </div>
+    </BrandStrategyLocale.Provider>
   );
 };
 

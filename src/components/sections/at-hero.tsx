@@ -2,11 +2,13 @@
 import { getSalesFlow } from '@/lib/sales-flow';
 import { type FC, useState, useEffect } from 'react';
 import Image from 'next/image';
+import { getLocalizedPath } from '@/lib/i18n/locale';
 import { useReducedMotion } from 'framer-motion';
 import { FOUNDED_YEAR, clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
 
 interface PortfolioImage {
   src: string;
+  slug?: string;
   name: string;
   year: string;
 }
@@ -123,7 +125,8 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
   const [isPaused, setIsPaused] = useState(false);
   const reducedMotion = useReducedMotion();
 
-  const fallback = translations[(lang as Lang) in translations ? (lang as Lang) : 'uz'];
+  const locale = Object.hasOwn(translations, lang) ? (lang as Lang) : 'uz';
+  const fallback = translations[locale];
   const l = {
     ...fallback,
     tagline: dictionary?.hero_tagline ?? fallback.tagline,
@@ -163,6 +166,9 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
   }, [pool, index, reducedMotion, isPaused]);
 
   const activeItem = pool[index % pool.length] || DEFAULT_IMAGES[0];
+  const activeCaseHref = activeItem.slug
+    ? getLocalizedPath(locale, `/portfolio/${encodeURIComponent(activeItem.slug)}`)
+    : '#ishlar';
 
   return (
     <section
@@ -262,7 +268,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
             onMouseLeave={() => setIsPaused(false)}
           >
             <a
-              href="#ishlar"
+              href={activeCaseHref}
               aria-label={`${l.portfolioBadge}: ${activeItem.name}`}
               className="home-hero-project relative block w-full aspect-[4/3] lg:aspect-[4/3] xl:aspect-[5/4] overflow-hidden rounded-3xl bg-[#0A0B0E] border border-slate-200 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.14)] group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2554FF] focus-visible:ring-offset-4"
             >

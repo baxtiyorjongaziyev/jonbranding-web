@@ -16,6 +16,8 @@ type LeadModalProps = {
   open: boolean;
   onClose: () => void;
   presetService: string;
+  /** Project-specific enquiry with fixed scope, separate from a pre-priced package. */
+  projectScope?: { title: string; serviceKeys: string[] };
   /** Analitikada arizani qaysi sahifa keltirganini ajratish uchun. */
   source?: string;
   /** Xizmatlar ro'yxati va CRM yozuvi shu tilda bo'ladi. */
@@ -83,8 +85,9 @@ function getCoreOptions(lang: string = 'uz'): { primary: ServiceOption[]; second
   };
 }
 
-function parseInitialServices(preset: string, allOptions: ServiceOption[], notSureValue: string): string[] {
+function parseInitialServices(preset: string, allOptions: ServiceOption[], notSureValue: string, source?: string): string[] {
   if (!preset) return ['Naming'];
+  if (source && ['posm-materiallar_page', 'car-wrap-design_page', 'website_development', 'targeting_page'].includes(source)) return [preset];
   const pLower = preset.toLowerCase();
 
   if (
@@ -101,14 +104,6 @@ function parseInitialServices(preset: string, allOptions: ServiceOption[], notSu
 
   // Targeting tariflari ham "Standart/Premium/VIP" deb nomlanadi: brending paketi bilan adashmasin.
   if (['target', 'таргет', '定向'].some((word) => pLower.includes(word))) return [preset];
-
-  // Package presets
-  if (pLower.includes('standart')) {
-    return allOptions.filter((o) => ['naming', 'logo', 'patent'].includes(o.id)).map((o) => o.label);
-  }
-  if (pLower.includes('premium') || pLower.includes('vip')) {
-    return allOptions.filter((o) => ['naming', 'logo', 'patent', 'packaging'].includes(o.id)).map((o) => o.label);
-  }
 
   // Check if preset matches one of our options
   if (pLower.includes('logo')) return [preset];
@@ -145,6 +140,7 @@ export default function LeadModal({
   open,
   onClose,
   presetService,
+  projectScope,
   source = 'narxlar',
   lang = 'uz',
   intent = 'project',
@@ -161,7 +157,7 @@ export default function LeadModal({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [selectedServices, setSelectedServices] = useState<string[]>(() =>
-    parseInitialServices(presetService, allCoreOptions, content.ui.notSure)
+    parseInitialServices(presetService, allCoreOptions, content.ui.notSure, source)
   );
   const [phoneErr, setPhoneErr] = useState('');
   const [submitErr, setSubmitErr] = useState('');
@@ -174,7 +170,7 @@ export default function LeadModal({
     if (open) {
       setName('');
       setPhone('');
-      setSelectedServices(parseInitialServices(presetService, allCoreOptions, content.ui.notSure));
+      setSelectedServices(parseInitialServices(presetService, allCoreOptions, content.ui.notSure, source));
       setPhoneErr('');
       setSubmitErr('');
       setSending(false);
@@ -225,7 +221,10 @@ export default function LeadModal({
     });
   };
 
-  const finalServiceString =
+  const selectedPackage = content.packages.find(pkg => presetService === pkg.name + ' ' + t.packageSuffix);
+  const finalServiceString = projectScope ? projectScope.title : selectedPackage
+    ? [presetService, ...selectedPackage.features].join(', ')
+    :
     selectedServices.length > 0 ? selectedServices.join(', ') : content.ui.notSure;
 
   // Check if preset is a custom service not covered in core options
@@ -274,6 +273,7 @@ export default function LeadModal({
           fullName: name || 'Mijoz',
           phone: normalizedPhone,
           role: intent === 'consultation' ? `${flow.consultation} — ${finalServiceString}` : finalServiceString,
+          ...(projectScope && { serviceKeys: projectScope.serviceKeys, packageSummary: projectScope.title }),
           source: `${source}_modal`,
           lang,
           eventId,
@@ -378,7 +378,13 @@ export default function LeadModal({
                 {phoneErr && <span role="alert" className="text-xs text-red-600">{phoneErr}</span>}
               </div>
 
-              {/* MODERN MULTI-SELECT CHECKBOXES */}
+              {projectScope ? <p className="mt-4 border-y border-neutral-200 py-4 font-semibold">
+                {projectScope.title}
+              </p> : selectedPackage ? <section className="mt-4 border-y border-neutral-200 py-4">
+                <p className="font-semibold">{selectedPackage.name} · {selectedPackage.price} {content.ui.currency}</p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-700">{selectedPackage.features.join(' · ')}</p>
+                <p className="mt-2 text-xs">{content.ui.services.note}</p>
+              </section> : <>
               <div className="flex flex-col gap-2 pt-1">
                 <div className="flex items-center justify-between">
                   <label id="tariflar-service-label" className="text-sm font-medium text-neutral-700">
@@ -464,6 +470,7 @@ export default function LeadModal({
                   })}
                 </div>
 
+              </div></>}
                 {/* Hidden input to maintain accessible name and compatibility for forms and tests */}
                 <input
                   type="hidden"
@@ -472,7 +479,6 @@ export default function LeadModal({
                   value={finalServiceString}
                   readOnly
                 />
-              </div>
 
               {submitErr && <p role="alert" className="text-xs text-red-600 text-center">{submitErr}</p>}
               <button

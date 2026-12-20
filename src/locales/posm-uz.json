@@ -79,6 +79,7 @@
         ]
     },
     "pricing": {
+        "recommended": "Tavsiya etiladi",
         "eyebrow": "Tariflar",
         "title": "POSM materiallar dizayni tariflari",
         "tiers": [

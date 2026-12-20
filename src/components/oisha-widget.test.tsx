@@ -20,6 +20,10 @@ describe('OishaWidget proactive message', () => {
   it('renders the FoxUI Orb on launcher and chat header', async () => {
     const { container } = render(<OishaWidget lang="uz" chatRequest={1} />);
     const orbs = container.querySelectorAll('.fx-orb');
+    expect(screen.getByText(/Men Oisha/)).toBeTruthy();
+    const close = screen.getByRole('button', { name: 'Oisha chatini yopish' });
+    expect(close.querySelector('svg')).toBeNull();
+    expect(close.textContent).toBe('');
     expect(orbs.length).toBeGreaterThanOrEqual(2);
     expect(orbs[0]?.querySelectorAll('.fx-orb__wave').length).toBe(3);
   });
@@ -48,6 +52,8 @@ describe('OishaWidget proactive message', () => {
     });
 
     expect(await screen.findByText(greeting)).toBeTruthy();
+    expect(screen.queryByText(/Men Oisha/)).toBeNull();
+    expect(screen.getAllByText(/Assalomu alaykum/)).toHaveLength(1);
     const posts = fetchMock.mock.calls.filter(
       (call) => (call as unknown as [string, RequestInit?])[1]?.method === 'POST',
     );

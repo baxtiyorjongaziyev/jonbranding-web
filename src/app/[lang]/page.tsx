@@ -1,5 +1,6 @@
 
 import HomeComponent from '@/components/home-component';
+import SolutionDirectory from '@/components/solutions/solution-directory';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { Metadata } from 'next';
 import Script from 'next/script';
@@ -80,7 +81,10 @@ export default async function Page(props: Props) {
   // ishlatadigan bo'limlar beriladi.
   const homeDictionary = {
     trustedBy: { eyebrow: dictionary.trustedBy.eyebrow, pause: dictionary.trustedBy.pause, resume: dictionary.trustedBy.resume },
-    atelier: dictionary.atelier,
+    atelier: {
+      ...dictionary.atelier,
+      services_overview_link: dictionary.sitemapPage.links.services_prices,
+    },
     patentCta: dictionary.patentCta,
     beforeAfter: dictionary.beforeAfter,
     processVideo: dictionary.processVideo,
@@ -147,6 +151,7 @@ export default async function Page(props: Props) {
         comparisons={comparisons}
         testimonials={testimonials}
         portfolioProjects={portfolioProjects}
+        solutions={<SolutionDirectory lang={safeLang} />}
       />
     </>
   );

@@ -1,4 +1,118 @@
 {
+  "websiteDevelopment": {
+    "founderName": "Baxtiyorjon Gaziyev",
+    "founderRole": "Jon.Branding asoschisi",
+    "auditCheckTitle": "Reklama ishlayapti, arizalar kammi?",
+    "auditCheckIntro": "Mijoz qayerda to‘xtab qolayotganini tanlang. Saytingizda tekshirish uchun uchta tavsiya oling.",
+    "auditFreeCheck": "Bepul tekshiruv",
+    "auditBounce": "Saytga kirib, tez chiqib ketadi",
+    "auditSilent": "Ishlarimni ko‘radi, lekin yozmaydi",
+    "auditLost": "Ariza qoldiradi, keyin yo‘qoladi",
+    "auditFirst": "Birinchi ekran",
+    "auditTrust": "Ishonch",
+    "auditReply": "Javob tezligi",
+    "auditA1": "Reklamadagi taklifni sahifa sarlavhasida ham ayting.",
+    "auditA2": "Telefonda sahifani oching. Nima sotayotganingiz darrov tushuniladimi?",
+    "auditA3": "Birinchi ekranda bitta asosiy harakatni ajrating.",
+    "auditB1": "Mijozga o‘xshash biznesning loyihasini birinchi ko‘rsating.",
+    "auditB2": "Rasm yonida vazifa va qanday yechim berganingizni yozing.",
+    "auditB3": "Har bir ish yoniga shu loyiha bo‘yicha savol berish tugmasini qo‘ying.",
+    "auditC1": "Ariza yuborilgach, kim va qachon bog‘lanishini ko‘rsating.",
+    "auditC2": "Har bir ariza mas’ul xodimga yetib borishini tekshiring.",
+    "auditC3": "Mijozga qulay aloqa usuli va vaqtini so‘rang.",
+    "auditDiscuss": "Oisha bilan muhokama qilish",
+    "auditIssue": "Saytimda shunday muammo bor.",
+    "auditStart": "Nimadan boshlaymiz?",
+    "expand": "Kattalashtirish",
+    "dismiss": "Yopish",
+    "hero": "Saytingiz",
+    "sell": "sotsin.",
+    "subhead": "Reklamadan kelgan mijozga taklifingizni tushuntiradigan, ishlaringizni ko‘rsatadigan va ariza olishga yordam beradigan sayt yaratamiz.",
+    "showcase": "Saytlar amalda",
+    "live": "Ishlayotgan sahifalar",
+    "concepts": "Dizayn konseptlari",
+    "home": "Jon.Branding bosh sahifasi",
+    "logo": "Logotip xizmati",
+    "conceptNote": "Loyiha uchun sayt maketi. Ishga tushirilgan sayt emas.",
+    "concept": "Sayt dizayni konsepti",
+    "scent": "Parfyumeriya",
+    "fashion": "Moda",
+    "fragrance": "Atirlar to‘plami",
+    "collection": "Yangi kolleksiya",
+    "look": "Ko‘rish",
+    "previous": "Oldingi namuna",
+    "next": "Keyingi namuna",
+    "pause": "Almashishni to‘xtatish",
+    "play": "Almashishni boshlash",
+    "visit": "Sahifani ochish",
+    "all": "Barchasi",
+    "pick": "Saytni tanlash",
+    "journey": "Mijoz yo‘li",
+    "pathHeadline": "Taklifdan arizagacha",
+    "compareWork": "Haqiqiy sahifalarimiz va brend loyihalarimiz asosida tayyorlangan konseptlarni solishtiring.",
+    "discover": "Mijozingiz nima izlaydi?",
+    "planJourney": "Birinchi ekrandan arizagacha bo‘lgan yo‘lni birga rejalaymiz.",
+    "pitch": "Mijozni arizagacha olib boradigan sayt yaratamiz.",
+    "reason": "Biznesingizga lending kerakmi yoki korporativ sayt? Suhbatda tuzilma, narx va muddatni aniqlaymiz.",
+    "gallery": "Saytni tanlang. Farqini ko‘ring.",
+    "compare": "Jon.Branding saytining ikki sahifasini telefon va kompyuterda solishtiring.",
+    "process": "Sayt qanday yaratiladi?",
+    "meeting": "Suhbat",
+    "meetingText": "Mijozingiz va saytning asosiy vazifasini aniqlaymiz.",
+    "plan": "Tuzilma",
+    "planText": "Har bir sahifada nima deyish va qayerda ariza olishni rejalaymiz.",
+    "design": "Dizayn",
+    "designText": "Telefon va kompyuter uchun ko‘rinishni brendingizga moslaymiz.",
+    "launch": "Ishga tushirish",
+    "launchText": "Saytni ishlab chiqamiz, havolalar va arizalar ishlashini tekshiramiz.",
+    "received": "Arizangiz qabul qilindi. Jamoamiz siz bilan bog‘lanadi.",
+    "invalid": "Ism va telefon raqamingizni tekshiring.",
+    "browse": "Namunalarni ko‘rish",
+    "phoneView": "Telefonda ko‘rish",
+    "desktopView": "Kompyuterda ko‘rish",
+    "title": "Veb-sayt ishlab chiqish",
+    "description": "Lending va korporativ saytlar yaratamiz.",
+    "quote": "Loyiha bo‘yicha",
+    "intro": "Mijoz saytingizga kirganda nima taklif qilayotganingizni tushunishi, ishlaringizni ko‘rishi va siz bilan oson bog‘lanishi kerak.",
+    "landing": "Lending",
+    "landingText": "Bitta mahsulot yoki xizmatni tanishtirish va ariza yig‘ish uchun bir sahifali sayt.",
+    "corporate": "Korporativ sayt",
+    "corporateText": "Kompaniya, xizmatlar, loyihalar va aloqa uchun alohida sahifalar.",
+    "note": "Narx va muddatni sahifalar soni hamda kerakli funksiyalarni aniqlagach aytamiz.",
+    "cta": "Saytni muhokama qilish",
+    "headline": "Saytingiz mijozga qaror qilishda yordam bersin.",
+    "lead": "Mijoz reklamangizni bosdi. Endi u taklifingizni tushunishi, ishlaringizni ko‘rishi va sizdan javob kutmasdan ariza qoldirishi kerak.",
+    "question": "Saytning asosiy vazifasi nima?",
+    "single": "Bitta taklifga ariza yig‘ish",
+    "multiple": "Kompaniya va xizmatlarni tanishtirish",
+    "unsure": "Hali bilmayman",
+    "singleWhy": "Reklamadan kelgan odamga bir sahifada taklif, uning foydasi, dalillar va ariza shaklini ko‘rsating.",
+    "multipleWhy": "Har bir xizmat uchun alohida sahifa ajrating. Mijoz kerakli xizmatga kirib, mos ishlarni ko‘radi va aynan shu xizmatga ariza beradi.",
+    "unsureWhy": "Bitta reklama yo‘nalishi uchun lendingdan boshlash mumkin. Xizmatlaringiz turli mijozlarga mo‘ljallangan bo‘lsa, korporativ sayt qulayroq.",
+    "structure": "Tavsiya etilgan tuzilma",
+    "singleMap": "Taklif → Afzalliklar → Ish namunalari → Savollar → Ariza",
+    "multipleMap": "Bosh sahifa → Xizmatlar → Loyihalar → Aloqa",
+    "ask": "Loyiha narxini so‘rash",
+    "benefits": "Saytingiz qanday ishlaydi?",
+    "explain": "Taklifni tushuntiradi",
+    "explainBody": "Birinchi ekranda nimani, kimga taklif qilishingiz va keyingi qadam ko‘rinadi.",
+    "trust": "Ishonch uyg‘otadi",
+    "trustBody": "Haqiqiy loyihalar, ish jarayoni va tez-tez beriladigan savollarga javoblar mijozning ikkilanishini kamaytiradi.",
+    "capture": "Ariza qabul qiladi",
+    "captureBody": "Mijoz xizmatni tanlaydi va telefon raqamini qoldiradi. Jamoangiz keyin bog‘lanadi.",
+    "demo": "Shu saytda sinab ko‘ring",
+    "demoBody": "Jon.Branding’ning logotip sahifasida ish namunalari, narx va ariza bir joyda. Mijoz qanday yo‘l bosishini ko‘ring.",
+    "example": "Logotip sahifasini ko‘rish",
+    "start": "Loyihani qanday boshlaymiz?",
+    "startBody": "Maqsad va auditoriyani aniqlaymiz. Sahifalar, matn, dizayn va texnik vazifalarni kelishamiz. Saytni ishlab chiqib, telefonda va kompyuterda tekshiramiz.",
+    "cost": "Narx va muddat nimaga bog‘liq?",
+    "update": "Saytim bor. Yangilash mumkinmi?",
+    "updateBody": "Arizada telefon raqamingizni qoldiring. Suhbatda mavjud sayt havolasini va nimani o‘zgartirmoqchi ekaningizni ayting.",
+    "hosting": "Domen va hosting narxga kiradimi?",
+    "hostingBody": "Domen, hosting, matn va tashqi tizimlarga ulanish xarajatlarini taklifda alohida aniqlashtiring.",
+    "close": "Sizga qanday sayt kerak?",
+    "follow": "Raqamingizni qoldiring. Sizga qo‘ng‘iroq qilib, sayt turi, narxi va muddatini birga aniqlaymiz."
+  },
   "header": {
     "portfolio": "Portfolio",
     "founder": "Asoschi",
@@ -21,7 +135,9 @@
     "corporate_style_simple": "Logo, ranglar va shriftlarning vizitkada, saytda, sotsialda bir xil ko'rinishi.",
     "packaging_design": "Qadoq dizayni",
     "packaging_design_desc": "Mahsulotni javonda ajratib turadigan jozibali dizayn.",
+    "webDevelopment": "Veb-sayt ishlab chiqish",
     "targeting": "Targeting reklama",
+    "webDevelopment_desc": "Lending va korporativ saytlar yaratamiz.",
     "targeting_desc": "Instagram, Telegram, Google va TikTok reklamasini sozlash va boshqarish.",
     "patent": "Patent",
     "patent_desc": "Brend nomingizni tovar belgisi sifatida ro‘yxatdan o‘tkazamiz.",
@@ -62,6 +178,30 @@
       "qadoq dizayni",
       "brending agentligi O'zbekiston"
     ]
+  },
+  "topicLinks": {
+    "articles": "Mavzuga oid maqolalar",
+    "actions": "Xizmat va narxlar",
+    "hub": "Barcha xizmatlar",
+    "examples": "Loyihalarimiz",
+    "contact": "Aloqa ma’lumotlari",
+    "wrap": "Avtomobil brendlash",
+    "posm": "Savdo nuqtasi uchun dizayn",
+    "strategyPrice": "Brend strategiyasi narxi",
+    "namingPrice": "Neyming narxi",
+    "logoPrice": "Logotip narxi",
+    "identityPrice": "Firma uslubi narxi",
+    "brandbookPrice": "Brendbuk narxi",
+    "packagingPrice": "Qadoq dizayni narxi",
+    "patentPrice": "Ro‘yxatdan o‘tkazish xarajatini hisoblash",
+    "posmPrice": "POSM tariflari",
+    "wrapPrice": "Avtomobil brendlash tariflari",
+    "targetingPrice": "Reklama tariflarini solishtirish",
+    "websitePrice": "Sayt narxini so‘rash",
+    "patent": "Tovar belgisini ro‘yxatdan o‘tkazish",
+    "more": "Shu mavzuda yana",
+    "websiteExamples": "Sayt namunalari",
+    "websiteType": "Sayt turini tanlash"
   },
   "answerHub": {
     "eyebrow": "Ekspert javoblari",
@@ -115,6 +255,7 @@
     "logo_design": "Logotip dizayni",
     "corporate_style": "Firma uslubi",
     "packaging_design": "Qadoq dizayni",
+    "webDevelopment": "Veb-sayt ishlab chiqish",
     "targeting": "Targeting reklama",
     "additional": "Qo'shimcha",
     "service_prices": "Xizmatlar va narxlar",
@@ -255,6 +396,7 @@
       "brandbook": "Brendbuk",
       "corporate_style": "Firma uslubi",
       "packaging_design": "Qadoq dizayni",
+      "webDevelopment": "Veb-sayt ishlab chiqish",
       "targeting": "Targeting reklama",
       "car_wrap_design": "Creative Car Wrap Design",
       "logo_design": "Logotip dizayni",
@@ -454,6 +596,36 @@
     "iframeTitle": "Jon.Branding ish jarayoni videosi"
   },
   "oishaWidget": {
+    "sales": {
+      "menu": "Xizmat va narxlar",
+      "choose": "Qaysi xizmat kerak? Tanlang yoki nomini yozing.",
+      "details": "Nimalar kiradi?",
+      "order": "Buyurtma berish",
+      "other": "Boshqa xizmat",
+      "brief": "Loyihangiz haqida qisqacha yozing. Qaysi biznes uchun va qanday natija kerak?",
+      "payment": "Qaysi to‘lov usuli sizga qulay? Tanlang yoki yozing. Bu hozircha sizning xohishingiz.",
+      "card": "Karta orqali",
+      "bank": "Bank o‘tkazmasi",
+      "later": "Keyin kelishamiz",
+      "name": "Ismingizni yozing.",
+      "phone": "Bog‘lanish uchun telefon raqamingizni xalqaro formatda yozing.",
+      "review": "Buyurtma so‘rovini tekshiring. Tasdiqlasangiz, ma’lumotlaringiz jamoamizga yuboriladi. Hozir pul yechilmaydi.",
+      "confirm": "Tasdiqlash va yuborish",
+      "edit": "O‘zgartirish",
+      "cancel": "Bekor qilish",
+      "done": "So‘rovingiz qabul qilindi. Jamoamiz tafsilotlar va to‘lov tartibini siz bilan kelishadi.",
+      "error": "Yuborilganini tasdiqlay olmadim. Qayta urinib ko‘ring.",
+      "cancelled": "So‘rov bekor qilindi.",
+      "invalid": "Telefon raqamini tekshiring.",
+      "quote": "Narx loyiha hajmiga qarab aniqlanadi.",
+      "method": "To‘lov usuli",
+      "task": "Vazifa",
+      "discount": "Xizmat narxidan 5% chegirma faqat 100% oldindan to‘lovda. Paketga qo‘shimcha chegirma yo‘q.",
+      "again": "Yangi so‘rov",
+      "question": "Savolingizni jamoaga yuborish uchun so‘rov qoldirishingiz mumkin.",
+      "clarify": "Batafsil yozing yoki quyidagi variantlardan birini tanlang.",
+      "change": "To‘lov usulini o‘zgartirish"
+    },
     "title": "Oisha Intelligence",
     "subtitle": "Avtonom Biznes-Konsyerj",
     "placeholder": "Xabar yozing...",
@@ -886,7 +1058,7 @@
       },
       {
         "question": "To'lov shartlari qanday?",
-        "answer": "Standart shartlar: 50% oldindan to'lov va 50% loyiha topshirilgandan so'ng. Agar 100% oldindan to'lov amalga oshirilsa, maxsus chegirmalar taqdim etiladi."
+        "answer": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin. Alohida xizmatga 100% oldindan to‘lovda 5% chegirma. Paketlarga qo‘shimcha chegirma yo‘q. Davlat boji alohida."
       },
       {
         "question": "Natijaga kafolat bormi?",
@@ -1410,10 +1582,12 @@
       "advisorLocalReason_qoshimcha": "Raqobatchi shu yo'nalishda nomingizni egallab olmasligi uchun tavsiya etiladi.",
       "advisorEmpty": "Mos sinf topilmadi. Faoliyatni aniqroq yozib ko'ring.",
       "advisorRole_asosiy": "Asosiy sinflar",
-      "advisorRole_yordamchi": "Yordamchi sinflar",
-      "advisorRole_qoshimcha": "Qo'shimcha himoya uchun",
+      "advisorRole_yordamchi": "Shartli yordamchi sinflar",
+      "advisorRole_qoshimcha": "Shartli qo‘shimcha sinflar",
       "advisorClassWord": "sinf",
-      "advisorApply": "Asosiy va yordamchi sinflarni hisobga qo'shish ({{count}} ta)",
+      "advisorCondition": "Faqat quyidagi holatda:",
+      "advisorOptional": "Shartli sinflar hisobga kirmaydi. Shart sizga mos bo‘lsa, sonini qo‘lda oshiring.",
+      "advisorApply": "Faqat asosiy sinflarni hisobga qo‘shish ({{count}} ta)",
       "advisorDisclaimer": "Bu dastlabki tavsiya, yuridik xulosa emas. Yakuniy sinflarni patent mutaxassisimiz tasdiqlaydi.",
       "managerClientLabel": "Mijoz ismi (ixtiyoriy)",
       "managerBrandLabel": "Brend nomi (ixtiyoriy)",
@@ -1566,6 +1740,7 @@
       ]
     },
     "pricing": {
+        "recommended": "Tavsiya etiladi",
       "eyebrow": "Tariflar",
       "title": "Mashina reklama dizayni tariflari",
       "tiers": [
@@ -1702,7 +1877,7 @@
     },
     "seo": {
       "title": "Brending Toshkentda — xizmatlar, narxlar va muddatlar",
-      "description": "Toshkentdagi brending agentligi: neyming, logotip, firma uslubi, brendbuk, qadoq dizayni va patent. Paketlar {fromPrice} {currency}dan. 3 ta yo‘nalish ko‘rsatamiz, to‘lov 50/50.",
+      "description": "Toshkentdagi brending agentligi: neyming, logotip, firma uslubi, brendbuk, qadoq dizayni va patent. Paketlar {fromPrice} {currency}dan.",
       "keywords": "brending Toshkent, brending agentligi Toshkent, brending buyurtma, brending narxi, brend yaratish, neyming, logotip, firma uslubi, brendbuk"
     },
     "overview": {
@@ -1718,15 +1893,15 @@
       "faqs": [
         {
           "q": "Toshkentda brending qancha turadi?",
-          "a": "Alohida xizmatlar narxi: logotip {logoPrice} {currency}, firma uslubi {identityPrice} {currency}, brendbuk {brandbookPrice} {currency}. Paketlar: {standardName} — {standardPrice} {currency}, {premiumName} — {premiumPrice} {currency}, {vipName} — {vipPrice} {currency}. Narx mahsulot turlari soni, patent sinflari va muddatga qarab o‘zgaradi."
+          "a": "Alohida xizmatlar narxi: logotip {logoPrice} {currency}, firma uslubi {identityPrice} {currency}, brendbuk {brandbookPrice} {currency}. Paketlar: {standardName} — {standardPrice} {currency}, {visName} — {visPrice} {currency}, {premiumName} — {premiumPrice} {currency}, {vipName} — {vipPrice} {currency}. Narx mahsulot turlari soni, patent sinflari va muddatga qarab o‘zgaradi."
         },
         {
           "q": "Brending necha kunda tayyor bo‘ladi?",
-          "a": "Paket bo‘yicha dizayn ishlari: {standardName} — {standardDuration}, {premiumName} — {premiumDuration}, {vipName} — {vipDuration}. Patent guvohnomasi alohida: oddiy tartibda 7 oy, tezkor tartibda 20–40 kun."
+          "a": "Paket bo‘yicha dizayn ishlari: {standardName} — {standardDuration}, {visName} — {visDuration}, {premiumName} — {premiumDuration}, {vipName} — {vipDuration}. Patent guvohnomasi alohida: oddiy tartibda 7 oy, tezkor tartibda 20–40 kun."
         },
         {
           "q": "Brending paketiga nimalar kiradi?",
-          "a": "{standardName}: {standardFeatures}. {premiumName}: {premiumFeatures}. {vipName}: {vipFeatures}."
+          "a": "{standardName}: {standardFeatures}. {visName}: {visFeatures}, {premiumName}: {premiumFeatures}. {vipName}: {vipFeatures}."
         },
         {
           "q": "Brending qanday bosqichlarda o‘tadi?",
@@ -1734,7 +1909,7 @@
         },
         {
           "q": "To‘lovni qismlarga bo‘lish mumkinmi?",
-          "a": "Ha, to‘lov ikki bosqichda: shartnoma imzolanganda 50% va loyiha topshirilganda 50%."
+          "a": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin."
         },
         {
           "q": "Brendni alohida xizmatlar bilan buyurtma qilsa bo‘ladimi?",
@@ -2797,7 +2972,7 @@
       "subtitle": "Hajm, muddat va topshiriladigan materiallar shartnomada kelishiladi.",
       "exampleLabel": "Topshiriladigan natija",
       "cta": "20 daqiqalik bepul maslahat",
-      "note": "50% shartnomada · 50% topshirilganda",
+      "note": "START · 50/50   /   PREMIUM · 50/30/20",
       "steps": [
         {
           "n": "01",
@@ -2882,7 +3057,7 @@
         },
         {
           "q": "To‘lov va fayllar topshirilishi qanday?",
-          "a": "50% shartnoma imzolanganda, 50% loyiha topshirilganda. Kelishilgan manba fayllari va qo‘llash qoidalari sizga beriladi. Majburiyatlar shartnomada belgilanadi."
+          "a": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin."
         }
       ]
     },
@@ -2901,7 +3076,7 @@
         },
         {
           "k": "To‘lov",
-          "v": "50/50",
+          "v": "50/30/20",
           "s": ""
         },
         {
@@ -2963,6 +3138,37 @@
         }
       ],
       "unavailable": "Video ochilmadi. Har bir qadamni pastdagi rasmlar va izohlar orqali ko‘rishingiz mumkin."
+    }
+  },
+  "pricingPolicy": {
+    "report": {
+      "title": "Hisobotda nimalarni ko‘rasiz?",
+      "spend": "Reklama sarfi",
+      "leads": "Arizalar soni",
+      "cost": "Bitta ariza narxi"
+    },
+    "certificates": "Guvohnoma namunalari",
+    "miroSirok": "Miro sirok",
+    "shortIdentity": "Identity",
+    "title": "Brending",
+    "payment": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin.",
+    "terms": "Alohida xizmatga 100% oldindan to‘lovda 5% chegirma. Paketlarga qo‘shimcha chegirma yo‘q. Davlat boji alohida.",
+    "compare": "Paketlarni solishtirish",
+    "sample": "Ishlarimizdan namunalar",
+    "fromLabel": "Alohida olinsa",
+    "save": "Tejam",
+    "payLabel": "To‘lov",
+    "priceList": "Alohida xizmatlar",
+    "accent": "narxlari",
+    "unit": "mln",
+    "selection": "Ish namunasi",
+    "included": "Paket tarkibi",
+    "ask": "Buyurtma berish",
+    "summary": {
+      "standard": "Yangi biznesingiz uchun nom, logotip va tezkor patent.",
+      "identity": "Mavjud brendingizga yagona vizual uslub beramiz.",
+      "premium": "Nomdan brendbukkacha — yangi brendingizni yaratamiz.",
+      "vip": "Brendingizni va uch turdagi mahsulot qadog‘ini yaratamiz."
     }
   },
   "productBook": {
@@ -3036,7 +3242,7 @@
     "packageSuggestion": "paketi tanlangan xizmatlarni qamraydi va arzonroq. Mijozga paketni taklif qiling.",
     "cascade": "Chegirma kaskadi (24 soat ichida to‘lov)",
     "exception": "1. Istisno chegirmasi −10%",
-    "prepay": "2. 100% oldindan to‘lov −10%",
+    "prepay": "100% oldindan to‘lov −5%",
     "promo": "3. Promokod −10%",
     "total": "Yakuniy summa",
     "installments": "To‘lov: 50% shartnomada ({amount}), 50% topshirishda.",

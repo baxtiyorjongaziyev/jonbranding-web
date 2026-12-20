@@ -65,9 +65,24 @@ jobs:
             echo "::notice::www.jonbranding.uz$path HTTP 403 qaytardi (Cloudflare challenge) — workers.dev orqali chaqirilmoqda."
             status=$(curl -sS -o /tmp/cron-body.txt -w "%{http_code}" -H "Authorization: Bearer $CRON_SECRET" "https://jonbranding-web.baxtiyorjongaziyev.workers.dev$path")
           fi
-          cat /tmp/cron-body.txt
-          echo ""
           if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            if [ "$path" = "/api/portfolio-telegram" ] && [ "$status" = "500" ] &&
+              jq -e '.error == "Sozlanmagan: SANITY_TOKEN"' /tmp/cron-body.txt >/dev/null 2>&1; then
+              echo "::error::Portfolio cron is missing SANITY_TOKEN in the Worker runtime. See docs/KOCHISH.md; queue review is required before restoring this binding."
+            fi
             echo "::error::Cron $path failed with HTTP $status"
             exit 1
           fi
+
+          if [ "$path" = "/api/portfolio-telegram" ]; then
+            if ! jq -e '(type == "object") and (.success == true) and ((.results | type) == "array")' /tmp/cron-body.txt >/dev/null 2>&1; then
+              echo "::error::Portfolio cron did not return a successful sweep report."
+              exit 1
+            fi
+            failed=$(jq '[.results[] | select(.status == "failed")] | length' /tmp/cron-body.txt)
+            if [ "$failed" -gt 0 ]; then
+              echo "::error::Portfolio cron reported $failed failed item(s); inspect the authorized Worker logs."
+              exit 1
+            fi
+          fi
+          echo "Cron $path returned HTTP $status."

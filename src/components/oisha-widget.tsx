@@ -1,13 +1,17 @@
 'use client';
 
+import { takeOishaDraft } from '@/lib/oisha-draft';
+import Image from 'next/image';
+import { CreditCard, Landmark, Clock3, Layers, ArrowUpRight, Check, Pencil, CircleHelp } from 'lucide-react';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
-import { Loader2, Send, X } from 'lucide-react';
+import { Loader2, Send } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { OishaOrb, type OishaOrbState } from '@/components/ui/oisha-orb';
+import { useOishaOrder } from './use-oisha-order';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { isOishaWebUserId } from '@/lib/oisha';
@@ -58,6 +62,16 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
   const safeLang = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as Locale;
   const translations = widgetTranslations[safeLang];
 
+  const sales = translations.sales;
+  const order = useOishaOrder(safeLang, sales, (text) => {
+    setMessages(prev => [...prev, { id: crypto.randomUUID(), text, role: 'model', timestamp: new Date().toISOString() }]);
+  });
+
+  const actionIcons = new Map<string, typeof CreditCard>([
+    [sales.card, CreditCard], [sales.bank, Landmark], [sales.later, Clock3],
+    [sales.menu, Layers], [sales.order, ArrowUpRight], [sales.confirm, Check],
+    [sales.edit, Pencil], [sales.details, CircleHelp],
+  ] as const);
   const triggerTalking = useCallback(() => {
     if (talkingTimeoutRef.current) clearTimeout(talkingTimeoutRef.current);
     setIsTalking(true);
@@ -131,9 +145,14 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
     return () => window.removeEventListener('toggleOisha', handleToggle);
   }, [chatRequest]);
 
+  const lastRequest = useRef(0);
   useEffect(() => {
-    if (chatRequest) setIsOpen(true);
-  }, [chatRequest]);
+    if (!chatRequest || lastRequest.current === chatRequest) return;
+    lastRequest.current = chatRequest;
+    setIsOpen(true);
+    const draft = takeOishaDraft();
+    if (draft && order.step === 'idle') setInputValue(current => current || draft);
+  }, [chatRequest, order.step]);
 
   useEffect(() => {
     const handler = (e: CustomEvent) => {
@@ -154,28 +173,33 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
     const text = proactiveMsg;
     setProactiveMsg(null);
     triggerTalking();
-    setMessages((prev) =>
-      prev.some((message) => message.role === 'model' && message.text === text)
-        ? prev
-        : [...prev, { id: `proactive-${Date.now()}`, text, role: 'model', timestamp: new Date().toISOString() }],
-    );
+    setMessages((prev) => {
+      if (prev.some((message) => message.id !== 'welcome')) return prev;
+      return [{ id: 'proactive', text, role: 'model', timestamp: new Date().toISOString() }];
+    });
   }, [proactiveMsg, triggerTalking]);
 
-  const handleSendMessage = async () => {
-    if (!inputValue.trim() || !userId || isLoading) return;
-    // Token tayyor bo'lmasa yubormaymiz — input saqlanadi, xabar yo'qolmaydi.
-    if (!turnstileTokenRef.current) return;
-
-    const userText = inputValue.trim();
-    const newUserMsg: OishaMessage = {
-      id: Date.now().toString(),
-      text: userText,
-      role: 'user',
-      timestamp: new Date().toISOString(),
+  const handleSendMessage = async (button?: string) => {
+    const userText = button ?? inputValue.trim();
+    if (!userText || !userId || isLoading || order.busy) return;
+    const confirming = button === sales.confirm && order.step === 'review';
+    if (confirming && !turnstileTokenRef.current) return;
+    const msg: OishaMessage = {
+      id: crypto.randomUUID(), text: userText, role: 'user', timestamp: new Date().toISOString(),
     };
-
-    setMessages((prev) => [...prev, newUserMsg]);
+    const local = button || order.step !== 'idle' || turnstileTokenRef.current;
+    if (!local) return;
+    setMessages(prev => [...prev, msg]);
     setInputValue('');
+    if (order.handle(userText, confirming, turnstileTokenRef.current || '', honeypotRef.current)) {
+      if (confirming) {
+        turnstileTokenRef.current = null;
+        setTurnstileReady(false);
+        turnstileRef.current?.reset();
+      }
+      return;
+    }
+    if (!turnstileTokenRef.current) return;
     setIsLoading(true);
 
     // Turnstile token bir martalik: har xabardan keyin qayta olinadi.
@@ -201,7 +225,9 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
       if (!res.ok) throw new Error('API Error');
 
       const data = await res.json();
-      if (data && data.response) {
+      if (data?.response === sales.choose) {
+        order.handle(sales.other, false, '', '');
+      } else if (data && data.response) {
         triggerTalking();
         setMessages((prev) => [
           ...prev,
@@ -249,6 +275,7 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
   return (
     <>
       <div
+        data-oisha-launcher=""
         className={cn(
           'fixed bottom-24 right-6 z-50 transition duration-500 md:bottom-6 hidden md:block',
           isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100',
@@ -298,7 +325,10 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
                   aria-expanded={isOpen}
                   aria-controls="oisha-chat-window"
                 >
-                  <X className="w-5 h-5" />
+                  <span aria-hidden="true" className="relative block size-5">
+                    <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 rotate-45 rounded bg-current" />
+                    <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 -rotate-45 rounded bg-current" />
+                  </span>
                 </button>
               </CardHeader>
 
@@ -315,7 +345,7 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
                       >
                         <div
                           className={cn(
-                            'max-w-[85%] p-3 rounded-2xl text-sm shadow-sm',
+                            'max-w-[85%] whitespace-pre-line break-words p-3 rounded-2xl text-sm shadow-sm',
                             msg.role === 'model'
                               ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 rounded-tl-none'
                               : 'bg-[#2554FF] text-white rounded-tr-none',
@@ -325,7 +355,25 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
                         </div>
                       </div>
                     ))}
-                    {isLoading && (
+                    {!isLoading && !order.busy && (
+                      <div className="flex max-h-44 flex-wrap gap-2 overflow-y-auto">
+                        {order.buttons.map(label => {
+                          const Icon = actionIcons.get(label);
+                          const preview = order.previews.get(label);
+                          return (
+                          <button type="button" key={label}
+                            disabled={label === sales.confirm && !turnstileReady}
+                            onClick={() => handleSendMessage(label)}
+                            className="inline-flex items-center gap-2 min-h-11 rounded-xl border border-blue-200 px-3 py-2 text-left text-sm font-medium text-blue-700 hover:bg-blue-50 disabled:opacity-50 dark:text-blue-200">
+                            {preview && <Image unoptimized src={preview} width={88} height={56} alt="" className="rounded-md border" />}
+                            {Icon && <Icon size={18} aria-hidden className="shrink-0" />}
+                            {label}
+                          </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                    {(isLoading || order.busy) && (
                       <div className="flex items-center gap-2 text-zinc-400 text-xs italic ml-2">
                         <Loader2 className="w-3 h-3 animate-spin" />
                         {translations.thinking}
@@ -376,8 +424,8 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
                     />
                   </div>
                   <button
-                    onClick={handleSendMessage}
-                    disabled={isLoading || !inputValue.trim() || !turnstileReady}
+                    onClick={() => handleSendMessage()}
+                    disabled={isLoading || order.busy || !inputValue.trim() || (!turnstileReady && order.step === 'idle')}
                     className="p-3 bg-[#2554FF] text-white rounded-xl hover:bg-[#1D4ED8] disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-1"
                     aria-label={translations.sendButtonAriaLabel}
                   >
