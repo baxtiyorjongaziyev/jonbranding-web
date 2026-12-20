@@ -1,8 +1,11 @@
 import { Metadata } from 'next';
+import TopicLinks from '@/components/sections/topic-links';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import CorporateClient from './corporate-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
+import RelatedSolutions from '@/components/service-landing/related-solutions';
 import { VISUAL_IDENTITY_PAGE } from '@/lib/service-pages/visual-identity';
+import { VISUAL_IDENTITY_PAGE_RU } from '@/lib/service-pages/ru/visual-identity';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
 import { fetchServiceWorks } from '@/lib/service-pages/works';
 import { pageTitle } from '@/lib/seo';
@@ -31,16 +34,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Page(props: Props) {
   const { lang } = await props.params;
+  const isRich = lang === 'uz' || lang === 'ru';
+  const content = lang === 'ru' ? VISUAL_IDENTITY_PAGE_RU : VISUAL_IDENTITY_PAGE;
   const [dictionary, works] = await Promise.all([
     getDictionary(lang as Locale),
-    lang === 'uz' ? fetchServiceWorks(VISUAL_IDENTITY_PAGE.serviceKey, lang) : Promise.resolve([]),
+    isRich ? fetchServiceWorks(content.serviceKey, lang) : Promise.resolve([]),
   ]);
 
   const fillPage = (v: string) => fillServiceTokens(v, lang, 'visual-identity', dictionary.serviceFacts?.currency ?? '');
   const facts = dictionary.corporateStylePage.facts;
   const labels = dictionary.serviceFacts;
-  const isUz = lang === 'uz';
-  const localizedFaqs = !isUz && facts && labels ? buildServiceFaqs(lang as Locale, 'visual-identity', facts, labels) : undefined;
+  const localizedFaqs = !isRich && facts && labels ? buildServiceFaqs(lang as Locale, 'visual-identity', facts, labels) : undefined;
 
   return (
     <>
@@ -49,20 +53,24 @@ export default async function Page(props: Props) {
         path="/xizmatlar/firmenniy-stil"
         name={dictionary.header.corporate_style}
         description={fillPage(dictionary.corporateStylePage.metadata.description)}
-        faqs={isUz ? VISUAL_IDENTITY_PAGE.faqs : localizedFaqs}
+        faqs={isRich ? content.faqs : localizedFaqs}
         faqLang={lang as Locale}
       />
       {/* Uzbek-first: zamonaviy ServiceLanding sahifasi */}
-      {isUz ? (
-        <ServiceLanding content={VISUAL_IDENTITY_PAGE} works={works} />
+      {isRich ? (
+        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'}>
+          <RelatedSolutions lang={lang as Locale} topic="identity" />
+        </ServiceLanding>
       ) : (
         <>
           <CorporateClient lang={lang as Locale} translations={dictionary.corporateStylePage} />
+          <RelatedSolutions lang={lang as Locale} topic="identity" />
           {facts && labels && (
             <LocalizedServiceFacts lang={lang as Locale} serviceId="visual-identity" copy={facts} labels={labels} />
           )}
         </>
       )}
+      <TopicLinks lang={lang} topic="identity" />
     </>
   );
 }

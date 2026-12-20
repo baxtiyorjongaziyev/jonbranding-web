@@ -34,7 +34,9 @@ type Dictionary = {
   corporate_style_desc: string;
   packaging_design: string;
   packaging_design_desc: string;
+  webDevelopment?: string;
   targeting?: string;
+  webDevelopment_desc?: string;
   targeting_desc?: string;
   services_and_prices: string;
   services_and_prices_desc: string;
@@ -125,6 +127,9 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
     { title: dictionary.corporate_style, href: getLocalizedPath('/xizmatlar/firmenniy-stil'), description: dictionary.corporate_style_desc },
     { title: dictionary.brandbook, href: getLocalizedPath('/xizmatlar/brandbook'), description: dictionary.brandbook_desc },
     { title: dictionary.packaging_design, href: getLocalizedPath('/xizmatlar/qadoq-dizayni'), description: dictionary.packaging_design_desc },
+    ...(dictionary.webDevelopment
+      ? [{ title: dictionary.webDevelopment, href: getLocalizedPath('/xizmatlar/veb-sayt'), description: dictionary.webDevelopment_desc ?? '' }]
+      : []),
     ...(dictionary.targeting
       ? [{ title: dictionary.targeting, href: getLocalizedPath('/xizmatlar/targeting'), description: dictionary.targeting_desc ?? '' }]
       : []),

@@ -1,5 +1,5 @@
 import { getDb } from './firebase';
-import { getTursoClient, isTursoConfigured } from '@/lib/turso';
+import { websiteStorage, isWebsiteStorageConfigured } from '@/lib/website-storage';
 import { logger } from '@/lib/logger';
 
 const TOKENS_DOC = 'amocrm/website_tokens';
@@ -16,19 +16,9 @@ let memoryToken: TokenData | null = null;
 // Mutex: prevents concurrent token refreshes within one instance
 let refreshInFlight: Promise<TokenData> | null = null;
 
-async function readTokensFromTurso(): Promise<TokenData | null> {
-  const client = getTursoClient();
-  if (!client) return null;
-
+async function readTokensFromWebsiteStorage(): Promise<TokenData | null> {
   try {
-    const res = await client.execute({
-      sql: `SELECT access_token, refresh_token, expires_at 
-            FROM oauth_tokens 
-            WHERE service_name IN ('website_tokens', 'amocrm') 
-            ORDER BY CASE WHEN service_name = 'website_tokens' THEN 0 ELSE 1 END, expires_at DESC 
-            LIMIT 1`,
-      args: [],
-    });
+    const res = await websiteStorage('oauth.websiteRead');
 
     if (res.rows.length === 0) return null;
     const row = res.rows[0];
@@ -46,36 +36,24 @@ async function readTokensFromTurso(): Promise<TokenData | null> {
       refresh_token: String(row.refresh_token || '').trim(),
       expires_at: expiresAt,
     };
-  } catch (error) {
-    logger.error('[Turso] Error reading AmoCRM token:', error);
+  } catch {
+    logger.error('[Storage] Error reading AmoCRM token');
     return null;
   }
 }
 
-async function writeTokensToTurso(data: TokenData): Promise<void> {
-  const client = getTursoClient();
-  if (!client) return;
-
+async function writeTokensToWebsiteStorage(data: TokenData): Promise<void> {
   try {
-    await client.execute({
-      sql: `INSERT INTO oauth_tokens (service_name, access_token, refresh_token, expires_at, updated_at, extra_data)
-            VALUES (?, ?, ?, ?, ?, ?)
-            ON CONFLICT(service_name) DO UPDATE SET
-              access_token = excluded.access_token,
-              refresh_token = excluded.refresh_token,
-              expires_at = excluded.expires_at,
-              updated_at = excluded.updated_at`,
-      args: [
-        'website_tokens',
-        data.access_token,
-        data.refresh_token || '',
-        new Date(data.expires_at).toISOString(),
-        new Date().toISOString(),
-        JSON.stringify({ source: 'website' }),
-      ],
-    });
-  } catch (error) {
-    logger.error('[Turso] Error writing AmoCRM token:', error);
+    await websiteStorage('oauth.websiteWrite', [
+      'website_tokens',
+      data.access_token,
+      data.refresh_token || '',
+      new Date(data.expires_at).toISOString(),
+      new Date().toISOString(),
+      JSON.stringify({ source: 'website' }),
+    ]);
+  } catch {
+    logger.error('[Storage] Error writing AmoCRM token');
   }
 }
 
@@ -100,17 +78,17 @@ async function writeTokensToFirestore(data: TokenData): Promise<void> {
 }
 
 async function readStoredTokens(): Promise<TokenData | null> {
-  if (isTursoConfigured()) {
-    const fromTurso = await readTokensFromTurso();
-    if (fromTurso) return fromTurso;
+  if (isWebsiteStorageConfigured()) {
+    const fromWebsiteStorage = await readTokensFromWebsiteStorage();
+    if (fromWebsiteStorage) return fromWebsiteStorage;
   }
   return await readTokensFromFirestore();
 }
 
 async function writeStoredTokens(data: TokenData): Promise<void> {
   memoryToken = data;
-  if (isTursoConfigured()) {
-    await writeTokensToTurso(data);
+  if (isWebsiteStorageConfigured()) {
+    await writeTokensToWebsiteStorage(data);
   }
   await writeTokensToFirestore(data);
 }

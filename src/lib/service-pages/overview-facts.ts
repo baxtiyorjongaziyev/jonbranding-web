@@ -23,8 +23,8 @@ export type ServicesSeoCopy = { title: string; description: string; keywords: st
  */
 export function fillOverviewTokens(text: string, lang: string, currency: string): string {
   const c = getSalesContent(lang);
-  // packages: [VIP, PREMIUM, STANDART] tartibida (docs/NARXLAR.md §3)
-  const [vip, premium, standard] = c.packages;
+  // packages: [VIP, PREMIUM, START, Visual Identity System] tartibida (docs/NARXLAR.md §3)
+  const [vip, premium, standard, identity] = c.packages;
   const steps = c.processSteps.map((s, i) => `${i + 1}) ${s.title}`).join('; ');
   const values: Record<string, string> = {
     currency,
@@ -33,6 +33,10 @@ export function fillOverviewTokens(text: string, lang: string, currency: string)
     standardPrice: standard.price,
     standardDuration: standard.duration,
     standardFeatures: standard.features.join(', '),
+    visName: identity.name,
+    visFeatures: identity.features.join(', '),
+    visPrice: identity.price,
+    visDuration: identity.duration,
     premiumName: premium.name,
     premiumPrice: premium.price,
     premiumDuration: premium.duration,

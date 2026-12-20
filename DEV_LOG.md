@@ -1,3 +1,33 @@
+## 2026-12-20 — SEO xaritasidagi to‘rtta material va bepul neyming chek-listi
+
+- #516 dan keyingi holat tekshirildi. Yangi taqqoslashlar blogga, javon namunalari va hisobot tegishli xizmat sahifalariga, bepul chek-list esa neyming sahifasi va “7 qoida” maqolasiga mo‘ljallandi.
+- Ikki qo‘llanma to‘rt tilda yozildi, Cloudflare indekslari yangilandi. Blog avtomati neyming-8 va car-wrap-4 savollarini mavjud qo‘llanmalarga bog‘laydi.
+- ESVIRO qadog‘ida javon tasmasi, vobler va stoper joylashuvlarini almashtirish mumkin. Bu namoyish maketlari. Targeting hisobotida faqat yaxlitlangan nisbiy farqlar berildi. Kalkulyator foydalanuvchi qiymatlarini qurilmada hisoblaydi.
+- Yetti sinovli chek-list va to‘ldiriladigan to‘rtta bir betlik PDF qo‘shildi. Har bir PDFda 9 maydon, bitta lokal xizmat havolasi va belgilash funksiyasi tekshirildi. O‘zbek va xitoy nusxalari ko‘zdan kechirildi.
+- TypeScript va o‘zgarishga tegishli 65 test o‘tdi. Umumiy sinovlar va nashr holati GitHub tekshiruvlarida qayd etiladi.
+- Umumiy testda javon belgilaridagi palitradan tashqari rang aniqlandi. Uchala maket ham saytdagi siyoh rangiga o‘tkazildi.
+- SonarCloud izohlaridan keyin chek-list kataklari matnga aniq bog‘landi. To‘rt tilda katak nomlarini tekshiruvchi test qo‘shildi va hisobot qiymatlarini o‘qish funksiyasi aniqlashtirildi.
+- PDF fayllar tilga yo‘naltirishdan xoli bo‘lgan /assets/ katalogiga joylandi. Har bir til fayli cookie bilan va usiz tekshiriladi.
+
+## 2026-12-20 — Qidiruv niyatiga mos sahifalar
+
+- Do‘kon qo‘llanmasidan neyming xizmatiga o‘tish (`cta_clicked`, `shop_guide_to_naming`) va maslahat shaklini ochish (`blog_shop_naming`) alohida kuzatiladi. Ularning hech biri tasdiqlangan arizaga tenglashtirilmaydi.
+
+- Alohida ishchi nusxa main ed1192a9 dan ochildi. Mavjud xizmatlar, mahsulot katalogi, maqolalar va ochiq portfolio sahifalari tekshirildi.
+- Do‘konga nom tanlash qo‘llanmasi, kafe brendingi, oziq-ovqat qadog‘i, logotip va brendbuk hamda neyming va logotip sahifalari to‘rt tilda tayyorlandi.
+- Xizmatlar, bosh sahifa, sayt xaritalari va “7 qoida” maqolasidan ichki havolalar qo‘shildi. Narxlar umumiy katalogdan olinadi. Ariza tanlangan yo‘nalish va xizmat kalitlarini uzatadi. Blog indeksi va Worker uchun maqolalar qayta yig‘ildi.
+- 16 ta xizmat manzili uchun render, SEO va narx testlari o‘tdi. Mahalliy umumiy testda vaqt chegarasi kuzatildi. Muammoli testlar, ariza shakli, maqola va xizmatlar bir jarayonda qayta tekshirildi. 7 fayldagi 52 test o‘tdi. Nashr CI va jonli tekshiruvdan keyin baholanadi.
+- Asosiy tarmoqqa birlashgan #515 dagi mavzu havolalari, xizmat tanlovi va jurnal saqlandi. Yangi maqola neyming mavzusiga biriktirildi.
+
+## 2026-12-20 — Xizmatlar va maqolalar orasidagi havolalar
+
+- Jonli o‘zbekcha sitemap va 68 ta sahifa tekshirildi. 40 maqola oxirida bir xil to‘rtta havola bor edi. So‘rov va sahifa kesimi Search Console orqali alohida tekshirildi.
+- Ish main asosidagi alohida papkada boshlandi. Maqsad — bosh sahifa, xizmatlar, maqola va mos narx orasida to‘g‘ridan-to‘g‘ri yo‘l ochish. Mavjud manzillar va tariflar saqlanadi.
+- `docs/SEO_TOPIC_MAP.md` 11 yo‘nalish va 5 xil savolni ko‘rsatadi. Bosh sahifa va xizmatlar ro‘yxati, xizmat sahifalari, patent kalkulyatori va blog o‘zaro bog‘landi. Mavzular `src/lib/service-topics.ts` da, havolalar `topic-links.tsx` da. Til va nashr holati hisobga olinadi.
+- Blog avtomatiga Markdown indeksi va takroriy sarlavha tekshiruvi qo‘shildi. CMS kontenti o‘zgarmadi. Ko‘rikdan so‘ng inglizcha va xitoycha patent havolalari shu tillardagi tariflarga, blogdan murojaat manbasi tanlangan xizmatga moslandi.
+- Mahalliy tekshiruvlar — TypeScript, mavzu navigatsiyasi, xizmatlar ro‘yxati va maqola takrori sinovlari. Impeccable ishlab chiqarish kodida muammo topmadi, ikki eski testdagi rasm o‘rinbosarlarini belgiladi. Yakuniy CI va nashr natijasi GitHub Actions’da tekshiriladi.
+- Birinchi `verify:fast` da Windows ishchi jarayonlari vaqt chegarasiga yetdi va veb-sayt sahifasining 11 testi kontentni topa olmadi. Veb-sayt uchun ichki bo‘lim havolalari endi CMS so‘rovini kutmaydi. Tegishli to‘rtta fayldagi 23 test bir oqimda o‘tdi.
+
 ## 2026-12-06 — CSP nonce, 1-bosqich (Report-Only)
 - Maqsad: `script-src` dan `'unsafe-inline'` ni olib tashlash. Bu bosqichda majburiy CSP o'zgarmaydi.
 - `src/lib/website-response-security.ts`: edge worker har HTML javobga yangi nonce yaratadi, `HTMLRewriter` bilan `<script>` va skript preload teglariga qo'yadi va qat'iy siyosatni (`'nonce-…' 'strict-dynamic'`, `'unsafe-inline'`siz) `Content-Security-Policy-Report-Only` sifatida yuboradi. Nonce keshdan keyin qo'yiladi, ISR keshiga tushmaydi. 304, HEAD va HTML bo'lmagan javoblar o'tkazib yuboriladi. `HTMLRewriter` yo'q muhitda (Vitest, Vercel) javob o'zgarmaydi.
@@ -92,3 +122,105 @@ Added a chaptered SAVOD visual identity lesson to the product book and a four-qu
 
 ## 2026-12-05 - Claude: dompurify zaifligi yopildi (PR #433)
 - `dompurify` 3.4.17 -> 3.5.1 (GHSA-hrxw-jjj6-2g2j, high). `main` dagi Security Audit ham shu sabab qizil edi. `check-audit.mjs`: 0 ta zaiflik.
+
+2026-12-17 — Veb-sayt ishlab chiqish: /xizmatlar/veb-sayt, UZ/RU/EN/ZH, menyu, sitemap, SEO, loyiha arizasi. Lokal verify va verify:fast o‘tdi.
+
+2026-12-17 — 11 jonli xizmat sahifasi ko‘rildi. Veb-sayt tanlovi, xizmat va tarifni arizaga uzatish, oltita xizmat uchun ixtiyoriy maqsad va forma tasdig‘i yangilandi.
+
+2026-12-17 — Oisha web: katalog, loyiha vazifasi, mijoz tanlagan to‘lov usuli, tasdiqdan so‘ng submit-form va amoCRM. To‘lov avtomatik olinmaydi.
+POSM va car wrap tariflari umumiy komponentga ajratildi. Sinov uchun ajratilgan NANPA raqamli TEST so‘rovlari reklama analitikasiga uzatilmaydi.
+
+## 2026-12-17 Oisha widget
+- Replace initial welcome on proactive open, preserve conversations and draw the accessible close icon with CSS. Widget tests 6/6 and verify:fast passed.
+
+2026-12-17 — Jon.Branding jonli bosh sahifa va logo landing namunalari, mobil/desktop tanlovi, Oisha chatida xizmat rasmlari va to‘lov ikonkalari.
+
+2026-12-17 — Veb-sayt xizmati: asoschi portreti, ikki qisqa ariza, interaktiv namuna, 4 bosqich va FAQ. Mahalliy brauzerda 340, 390, 768, 1024, 1366px tekshirildi.
+
+2026-12-17 — Veb-sayt xizmati: qurilmalarda almashuvchi 2 jonli sahifa va 2 dizayn konsepti, filtrlar, taklif va maslahat formasi.
+Ko‘rik: ko‘rinishdagi ekranlar kesishuvi, kichik telefon CTA va reduced-motion hydration tuzatildi. Konsept kattalashtirish, telefon/desktop ko‘rinishi va arizaga tanlov uzatilishi brauzerda tekshirildi.
+
+2026-12-17 — Veb-sayt landingining studio.module.css fayli global animatsiya nomlari testiga qo‘shildi.
+
+2026-12-17 — Wesley, Amit, Jaberi, Matthew Lee va Suhyin tahlili. Veb-sayt sahifasi: 3 holat, 9 tavsiya, Oisha uchun mijoz tahrirlaydigan qoralama. 4 tilda test.
+Visual QA 1366/375: qora fonda sarlavha kontrasti, tarjima kalitlari to‘qnashuvi va mobil cookie paneli uchun bo‘shliq tuzatildi. Oisha qoralamasi yuborilmasdan tekshirildi.
+
+2026-12-17 — React #418: Playwright traced the root head style to a collision with a first-party Google tag. Moved background to globals.css. Oisha CRM test pending.
+
+2026-12-17 — Production Oisha review accepted punctuation rejected by lead guard. Shared name and phone checks, 500-character summary limit, regression test. No CRM record on rejected test.
+
+2026-12-17 — Oisha website test accepted by Telegram but CRM unconfirmed. Route phone leads via configured Oisha /api/leads with verified ID, no second writer.
+
+2026-12-17 — Cloudflare rejected redirect:error before Oisha. Use manual fail-closed redirect, scoped bearer and Cloudflare queue with isolated retries and dead-letter queue.
+
+## 2026-12-17 — Narx siyosati va narxlar UX
+- Owner tasdig‘i. Start 22, Visual Identity System 42, Premium 55, VIP 72 mln. Patentli paketlarda tezkor tartib, boj alohida.
+- Katalog, 4 til, narxlar, taqdimot, kitob va tijorat taklifi hisoblari sinxronlandi. Ariza tanlangan tarkibni oladi.
+- Mobil panel o‘rniga sahifadagi tanlov, taqqoslash jadvali, portfolio va xizmatlar havolasi. 375, 768, 1440 px mahalliy ko‘rik. Real ariza yuborilmadi.
+
+2026-12-17 — Website closing consultation redesigned across four locales. Original portrait with hand-traced SVG silhouette, blue portrait panel and integrated white form. Local visual QA 320/375/768/1024/1366: balanced heading, lightened face on mobile, fixed clipped rings. Website tests 11/11.
+
+### 2026-12-17 — Narxlar tekshiruvi (#498)
+- verify, verify:fast 1074/1074, lint va TypeScript o‘tdi. #497 bilan jurnal qo‘shildi.
+- 4 tilda 16 paket tanlovi va forma qiymatlari mahalliy Chromium brauzerida tekshirildi. Mobil portfolio rasmining qisqarishi tuzatildi, 375 px da rasm 335 × 223 px. Jonli CRM yozuvi yuborilmadi.
+
+## 2026-12-17 — Narxlar, vizual kompozitsiya
+- Birinchi ekranda portfolio namunasi, to‘rtta narx va ixcham tanlov. Har paketga alohida mavjud loyiha, tarjima yoki keys mavjud bo‘lmasa kategoriya bo‘yicha zaxira.
+- Mobil va desktop vizual tekshiruv. 22/42/55/72 mln, hisob, ariza va to‘lov shartlari o‘zgarmadi.
+
+## 2026-12-18 — /narxlar
+
+Paket muqovasi kattalashtirildi, portfolio galereyasi qo‘shildi. Paket tarkibi va shartlari Batafsil ichida. Alohida xizmatlar va FAQ yig‘iladi. Narxlar o‘zgarmadi. To‘rt til va paket tanlash testi yangilandi.
+
+## 2026-12-18 — Narxlar portfolio tanlovi
+
+Serverda faqat Beyaz, Shirona, ESVIRO Spa va Rash Milk qoldi. Identity tarkib bilan ko‘rsatiladi. Paketlar qisqacha taqqoslanadi. Avtomatik almashtirish va umumiy galereya olib tashlandi. Tanlov uchun test qo‘shildi.
+Mobil tekshiruvdan keyin Shirona fasadi va Rash Milk sut qadog‘i tanlandi. To‘rt tilda paketlar va xizmat havolalari tekshirildi.
+
+## 2026-12-18 — Narxlarni aylantirib ko‘rish
+
+Paket tanlash va xizmatlarni ochish olib tashlandi. Har bir taklif kamida bitta ekran, mavjud havolalar oddiy HTML anchor bo‘lib qoldi. Narxlar va portfolio tanlovi saqlandi.
+
+## Narxlar — Bento Grid
+
+4 paket va 13 xizmat uchun moslashuvchan bloklar. Narx, muddat, portfolio va xizmat tarkibi ochiq. Mobil va katta ekranda tekshiruv.
+375/768/1280/1440 px tekshirildi. Strategiya qatorlari ixchamlandi. Palitra testi bo‘yicha fon #F4F5F7 ga moslandi.
+
+## VIP — to‘liq rasmlar
+
+ESVIRO Spa va Rash Milk kadrlarini kesmasdan ko‘rsatish, nomlarini rasmdan tashqariga olish. Mobil va desktop uchun alohida joylashuv.
+VIP uchun Rash Milk galereyasidan Miro sirok qo‘shildi. 13 xizmat va 4 paket ekran balandligida tekshiriladi.
+
+
+- 2026-12-18 Portfolio cron recovery. Verified named Firestore database and zero pending rows. Dedicated Worker credential and database-scoped role, REST queue with conditional writes, draft-only Sanity creates and explicit failures. Local draft/auth tests passed. No manual production sweep before deployment.
+
+- 2026-12-18 PR 505 deployed ec4f4105. Empty queue run 50280252781 returned 500. Miniflare reproduced unsupported redirect error before OAuth. Both requests now use manual and reject non-2xx. Worker Request test reached OAuth and accepted both manual requests with mock responses.
+
+## 2026-12-18 — Tanlangan 8 keys
+
+Paketlar va xizmatlar uchun aniq taqsimot. Instagram @jon.branding hamkorlik postlari DdJexlbDWiR (Unvan), Dfh-SBitW6K (Belif). Guvohnomalar saytdagi tasdiqlangan patent sahifasida.
+Target tariflarida auditoriya va hisobot ko‘rsatkichlari. Manbalar — targeting-labels, targeting-uz FAQ, Marq va RankingCo. Instagram rasmlari mahalliy, xizmat kartalarida rasm kengligi aniq berildi.
+
+## Narxlar — portfolio rasmlari
+
+Kartalar rasmning asl nisbatidan hisoblanadi. Kulrang bo‘sh joy olib tashlandi, nomlar pastda. Barcha xizmat va paketlarga bitta komponent ishlatildi.
+
+## 2026-12-18 — RU VIP planshet
+
+768×1024 da 8 px va 800×1000 da 23 px ortiqcha balandlik o‘lchandi. Faqat ruscha VIP uchun md–lg oralig‘ida vertikal bo‘shliq ixchamlandi.
+
+- 2026-12-18 /narxlar — Paket va xizmat buyurtma tugmalari pastki 104px hududda bo‘lganda aloqa tugmalarini vaqtincha yashirish. Ochiq chat va qo‘ng‘iroq formasi saqlanadi.
+
+- 2026-12-18 /narxlar — Cookie so‘rovi ixchamlashtirildi. Buyurtma tugmasi pastki 128px hududga kirganda so‘rov menyu ostiga o‘tadi. Rozilik mantig‘i saqlandi.
+
+## 2026-12-20 — Codex — Website storage via Oisha on Hetzner
+- Moved 28 site operations to the fixed Oisha HTTPS endpoint. No client-provided SQL, redirects or retries of ambiguous writes. Restricted live access to the production website and server-side credentials.
+- Replaced the hosted database client in affiliate, lead queue, amoCRM, rate-limit and Instagram flows. Disabled scheduled access to the old provider. The public Sanity backup remains separate and the site database uses the Oisha snapshot.
+- Added a minimal no-store availability endpoint and tests for host selection, response handling, storage isolation and duplicate prevention. No lead submission or payout created in live systems.
+- Local verification passed 1,098 Vitest tests across 130 files with two workers and an extended timeout, TypeScript and four off-site backup checks. Verify the Oisha route first, followed by each production website and storage availability.
+- Cloudflare follow-up changed the fetch redirect mode to manual. Local Miniflare with a synthetic outbound service accepted a normal reply and rejected a 307 without a second network hop. 130 focused tests and TypeScript passed after the change.
+
+## 2026-12-20 — Codex — Isolate the production website credential
+- The owner uses the Cloudflare production website. The original chat credential was rejected by the storage route. Require a dedicated server-side binding. Block previews, the alternate host and local clients. Chat and lead secrets cannot authorize storage.
+- Verified 131 tests, TypeScript and a synthetic Miniflare transport check for success and rejected redirects. Wait for the matching Hetzner identity check before live verification. No production customer or payment test.
+- Added the blank Worker binding to the tracked public configuration template. Verified the variable inventory, Worker identity and edge guard in synthetic tests. No credential value in the repository.

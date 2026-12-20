@@ -1,5 +1,6 @@
 'use client';
 import type { FC } from 'react';
+import type { Locale } from '@/lib/i18n/locale';
 import dynamic from 'next/dynamic';
 import { useMemo, useCallback } from 'react';
 import { selectHomePortfolioProjects, portfolioYear } from '@/lib/portfolio-presentation';
@@ -65,7 +66,7 @@ const AtStickyCta = dynamic(() => import('@/components/sections/at-sticky-cta'),
 // ─────────────────────────────────────────────────────────────────────────────
 
 const HomeComponent: FC<{
-  lang: string;
+  lang: Locale;
   dictionary: {
     trustedBy: { eyebrow: string; pause: string; resume: string };
     [section: string]: any;
@@ -73,7 +74,8 @@ const HomeComponent: FC<{
   comparisons?: any[];
   testimonials?: any[];
   portfolioProjects?: any[];
-}> = ({ lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [] }) => {
+  solutions?: React.ReactNode;
+}> = ({ lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [], solutions }) => {
   // Bosh sahifadagi barcha tugmalar bitta taklifga olib boradi — "20 daqiqalik bepul
   // maslahat" (konversiya auditi, K-3). Avval "Maslahatga yozilish" tugmasi
   // "Ariza qoldirish" (loyiha) formasini ochardi.
@@ -123,6 +125,7 @@ const HomeComponent: FC<{
       <AtManifesto lang={lang} />
       <AtServices onOpen={open} lang={lang} dictionary={dictionary.atelier} />
       <AtPriceStrip lang={lang} dictionary={dictionary.priceStrip} />
+      {solutions}
       <AtPatentCta lang={lang} dictionary={dictionary.patentCta} />
 
       {/* ── Below-the-fold (lazy) ── */}

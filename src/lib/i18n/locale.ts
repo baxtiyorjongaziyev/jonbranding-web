@@ -1,6 +1,7 @@
 import { match } from '@formatjs/intl-localematcher';
 import Negotiator from 'negotiator';
 import type { NextRequest } from 'next/server';
+import { translatedBlogSlug } from './blog-slugs';
 
 export const locales = ['uz', 'ru', 'en', 'zh'] as const;
 export type Locale = typeof locales[number];
@@ -22,6 +23,16 @@ export function getLocalizedPath(locale: Locale, path = '') {
   const localizedPath = `${getLocalePrefix(locale)}${normalizedPath}`;
 
   return localizedPath || '/';
+}
+
+/** Switch language without dropping the current page, filters or in-page destination. */
+export function switchLocalePath(locale: Locale, pathname: string, search = '', hash = '') {
+  const segments = pathname.split('/');
+  const first = segments[1];
+  const path = locales.includes(first as Locale) ? '/' + segments.slice(2).join('/') : pathname;
+  const blog = /^\/blog\/([^/]+)\/?$/.exec(path);
+  const localizedPath = blog ? `/blog/${translatedBlogSlug(locale, blog[1])}` : path;
+  return getLocalizedPath(locale, localizedPath) + search + hash;
 }
 
 export function getLocalizedAbsoluteUrl(baseUrl: string, locale: Locale, path = '') {

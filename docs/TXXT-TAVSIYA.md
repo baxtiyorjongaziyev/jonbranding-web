@@ -8,4 +8,6 @@ Mijoz faoliyatini yozadi → `/api/trademark-classes` sinflarni **asosiy / yorda
 - **Qoida jadvali:** `RELATED_CLASSES` — sinflararo bog'liqlik. **Qoralama, patent mutaxassisi tasdiqlashi kerak.**
 - **LLM:** `src/lib/txxt/llm.ts`. Avval Oisha backend `POST {OISHA_API_URL}/api/llm/json` (`X-Secret-Key`, `{prompt}` → `{text}`) — u yerda Claude `claude setup-token` bilan ishlaydi. Endpoint hali Oisha'da yo'q; yo'q bo'lsa yoki xato bersa — Gemini (`GEMINI_API_KEY`).
   Setup-token saytga (Workers) qo'yilmaydi: u yerda Claude CLI ishlamaydi.
+- **Zaxira (model ishlamasa):** `src/lib/txxt/local.ts`. Ro'yxat va sinf sarlavhalari bo'yicha kalit so'z qidiruvi: lotin/kirill va `parfumeriya`/`parfyumeriya` bir xil solishtiriladi, umumiy so'zlar ("kompaniya", "ishlab chiqarish") tashlanadi, asosiy sinfga `RELATED_CLASSES` qo'shiladi. Javobda `source: 'local'`. Hech narsa topilmasa — 503.
+  2026-12-15: production'da Oisha'da `/api/llm/json` yo'q va Cloudflare'da `GEMINI_API_KEY` yo'q (DEV_LOG 2026-11-16) — shuning uchun hozir faqat zaxira ishlaydi.
 - **Cheklov:** IP'ga 5 so'rov/daqiqa. Natija ostida "yuridik xulosa emas" eslatmasi.

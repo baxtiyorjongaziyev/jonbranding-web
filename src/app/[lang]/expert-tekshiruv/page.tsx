@@ -13,19 +13,29 @@ const ROUTE = '/expert-tekshiruv';
 const TITLE = 'Ekspert tekshiruv — brend nomining patent riski';
 const DESCRIPTION = `Brend nomini patentga topshirishdan oldin professional risk tahlili va yozma ekspert xulosa. ${EXPERT_CHECK_SERVICE.price} so‘m, ${EXPERT_CHECK_SERVICE.duration}.`;
 
+const RU_TITLE = 'Экспертная проверка названия бренда';
+const RU_DESCRIPTION = `Проверка рисков регистрации товарного знака до подачи заявки. Письменное экспертное заключение: ${EXPERT_CHECK_SERVICE.price} сумов за один класс, 1 рабочий день.`;
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
-  // Sahifa hozircha faqat o'zbekcha: boshqa tillar uz versiyaga canonical va noindex.
-  const isUz = lang === 'uz';
-  const url = getLocalizedAbsoluteUrl(BASE_URL, 'uz', ROUTE);
+  const isRu = lang === 'ru';
+  const title = isRu ? RU_TITLE : TITLE;
+  const description = isRu ? RU_DESCRIPTION : DESCRIPTION;
+  const url = getLocalizedAbsoluteUrl(BASE_URL, isRu ? 'ru' : 'uz', ROUTE);
   return {
-    title: TITLE,
-    description: DESCRIPTION,
-    robots: { index: isUz, follow: true },
-    alternates: { canonical: url },
+    title,
+    description,
+    robots: { index: lang === 'uz' || isRu, follow: true },
+    alternates: {
+      canonical: url,
+      ...((lang === 'uz' || isRu) && { languages: {
+        uz: getLocalizedAbsoluteUrl(BASE_URL, 'uz', ROUTE),
+        ru: getLocalizedAbsoluteUrl(BASE_URL, 'ru', ROUTE),
+      } }),
+    },
     openGraph: {
-      title: TITLE,
-      description: DESCRIPTION,
+      title,
+      description,
       url,
       siteName: 'Jon.Branding',
       type: 'website',
@@ -41,9 +51,9 @@ const ExpertCheckPage = async (props: { params: Promise<{ lang: Locale }> }) => 
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Bosh sahifa', item: getLocalizedAbsoluteUrl(BASE_URL, safeLang) },
-      { '@type': 'ListItem', position: 2, name: 'Narxlar', item: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/narxlar') },
-      { '@type': 'ListItem', position: 3, name: 'Ekspert tekshiruv', item: getLocalizedAbsoluteUrl(BASE_URL, safeLang, ROUTE) },
+      { '@type': 'ListItem', position: 1, name: safeLang === 'ru' ? 'Главная' : 'Bosh sahifa', item: getLocalizedAbsoluteUrl(BASE_URL, safeLang) },
+      { '@type': 'ListItem', position: 2, name: safeLang === 'ru' ? 'Цены' : 'Narxlar', item: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/narxlar') },
+      { '@type': 'ListItem', position: 3, name: safeLang === 'ru' ? 'Экспертная проверка' : 'Ekspert tekshiruv', item: getLocalizedAbsoluteUrl(BASE_URL, safeLang, ROUTE) },
     ],
   };
 
@@ -54,7 +64,7 @@ const ExpertCheckPage = async (props: { params: Promise<{ lang: Locale }> }) => 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbSchema) }}
       />
-      <ExpertCheckClient />
+      <ExpertCheckClient language={safeLang} />
     </div>
   );
 };

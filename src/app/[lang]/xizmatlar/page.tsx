@@ -1,17 +1,21 @@
 import type { Metadata } from 'next';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { getLocalizedAbsoluteUrl, getLocaleAlternates } from '@/lib/i18n/locale';
-import { safeJsonStringify } from '@/lib/security';
-import Script from 'next/script';
+import posmUz from '@/locales/posm-uz.json';
+import posmRu from '@/locales/posm-ru.json';
+import posmEn from '@/locales/posm-en.json';
+import posmZh from '@/locales/posm-zh.json';
 import AtMarquee from '@/components/sections/at-marquee';
 import AtManifesto from '@/components/sections/at-manifesto';
 import ServicesOverview from '@/components/service-landing/services-overview';
+import SolutionDirectory from '@/components/solutions/solution-directory';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
 import { buildOverviewFaqs, fillOverviewTokens } from '@/lib/service-pages/overview-facts';
 import { XizmatlarHero, XizmatlarServices, XizmatlarFinalCta } from './xizmatlar-interactive';
 
 const BASE_URL = 'https://www.jonbranding.uz';
 const VALID_LOCALES: Locale[] = ['uz', 'ru', 'en', 'zh'];
+const posmByLang = { uz: posmUz, ru: posmRu, en: posmEn, zh: posmZh };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -53,14 +57,8 @@ const ServicesPage = async (props: { params: Promise<{ lang: Locale }> }) => {
   const safeLang = VALID_LOCALES.includes(lang) ? lang : 'uz';
   const dictionary = await getDictionary(safeLang);
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: safeLang === 'ru' ? 'Главная' : safeLang === 'en' ? 'Home' : safeLang === 'zh' ? '首页' : 'Bosh sahifa', item: getLocalizedAbsoluteUrl(BASE_URL, safeLang) },
-      { '@type': 'ListItem', position: 2, name: safeLang === 'ru' ? 'Услуги' : safeLang === 'en' ? 'Services' : safeLang === 'zh' ? '服务' : 'Xizmatlar', item: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/xizmatlar') },
-    ],
-  };
+  const carWrap = dictionary.carWrapPage;
+  const posm = dictionary.posmPage ?? posmByLang[safeLang];
 
   const currency = dictionary.serviceFacts?.currency ?? '';
   const overview = dictionary.servicesPage.overview;
@@ -76,15 +74,30 @@ const ServicesPage = async (props: { params: Promise<{ lang: Locale }> }) => {
         faqs={buildOverviewFaqs(safeLang, overview, currency)}
         faqLang={safeLang}
       />
-      <Script
-        id="json-ld-breadcrumb-xizmatlar"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbSchema) }}
+      <XizmatlarHero
+        lang={safeLang}
+        dictionary={dictionary.websiteDevelopment}
+        designServices={[
+          {
+            id: 'car-wrap-design',
+            name: carWrap.hero.eyebrow,
+            lead: carWrap.hero.subtitle,
+            tier: carWrap.pricing.tiers[0].name,
+            price: carWrap.pricing.tiers[0].price,
+          },
+          {
+            id: 'posm-materiallar',
+            name: posm.hero.title,
+            lead: posm.hero.subtitle,
+            tier: posm.pricing.tiers[0].name,
+            price: posm.pricing.tiers[0].price,
+          },
+        ]}
       />
-      <XizmatlarHero lang={safeLang} dictionary={dictionary.atelier} />
       <AtMarquee lang={safeLang} />
       <AtManifesto lang={safeLang} />
       <XizmatlarServices lang={safeLang} />
+      <SolutionDirectory lang={safeLang} />
       <ServicesOverview lang={safeLang} copy={overview} currency={currency} />
       <XizmatlarFinalCta lang={safeLang} />
     </div>

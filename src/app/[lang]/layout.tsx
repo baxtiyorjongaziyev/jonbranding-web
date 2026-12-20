@@ -144,16 +144,11 @@ export default async function LocalizedLayout({ children, params }: Props) {
     dictionary = await getDictionary('uz');
   }
 
-  const tabNotificationMessage =
-    lang === 'ru' ? '(1) Novoe soobshchenie! | Jon Branding' :
-    lang === 'en' ? '(1) New message! | Jon Branding' :
-    lang === 'zh' ? '(1) New message! | Jon Branding' :
-    '(1) Yangi xabar! | Jon Branding';
+  const tabNotificationMessage = dictionary.layout?.tabNotificationMessage;
 
   return (
     <html lang={lang} className={`${hankenGrotesk.variable} ${instrumentSerif.variable} ${cormorantGaramond.variable} ${jetbrainsMono.variable} ${interTight.variable}`} suppressHydrationWarning>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: 'html,body{background:#F4F5F7}' }} />
         <link rel="preconnect" href="https://cdn.sanity.io" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
@@ -182,7 +177,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
       <body className={`${hankenGrotesk.variable} font-body bg-brand-paper antialiased`} suppressHydrationWarning>
         <LeadAttributionCapture />
         <a href="#main-content" className="skip-link">
-          {lang === 'uz' ? "Asosiy kontentga o'tish" : 'Skip to main content'}
+          {dictionary.layout?.skipToMainContent ?? 'Skip to main content'}
         </a>
         <NoncedScript id="analytics-delayed-load" strategy="lazyOnload">
           {getAnalyticsLoaderScript({
