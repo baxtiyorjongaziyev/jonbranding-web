@@ -16,6 +16,10 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+- **Belgi:** blog avtomati avval qo‘llanma yozilgan savolni yana tanlaydi (2026-12-20).
+- **Saboq:** blog ikki manbadan yig‘iladi. Avtomat faqat Sanity’ni tekshirgan. Endi `src/app/api/blog-agent/route.ts` Markdown indeksini ham tekshiradi. Avvalgi qo‘llanmalar `GUIDE_BY_TOPIC` orqali mavzuga bog‘langan.
+- **Dalil:** `src/lib/blog-autopilot/blog-autopilot.test.ts` va `src/app/api/blog-agent/route.test.ts` mavjud mavzu, takroriy sarlavha va manzil to‘qnashuvini tekshiradi.
+
 ### Gemini modeli yopilishi
 - **Belgi:** kodda Gemini chaqiruvi bor yoki `Gemini API 404` / `503` chiqdi.
 - **Saboq:** bitta modelga tayanmang. 404, 429 va 5xx da keyingi modelga o'ting, xatoda har model statusini ko'rsating. Namuna: `src/lib/blog-autopilot/generate.ts`.

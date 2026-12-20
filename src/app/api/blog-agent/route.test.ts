@@ -118,6 +118,33 @@ describe('/api/blog-agent autopilot', () => {
     expect(mocks.create).not.toHaveBeenCalled();
   });
 
+  it('rejects Markdown and Sanity duplicates before generation', async () => {
+    const manual = (title: string) => call(`?dryRun=1&topic=${encodeURIComponent(title)}`);
+    expect((await manual('Kuchli brend nomini tanlash uchun 7 qoida')).status).toBe(409);
+    const title = 'Brendbuk va guideline farqi: biznesga qaysi biri kerak';
+    mocks.fetchSanity.mockResolvedValueOnce([{ title }]);
+    expect((await manual(title)).status).toBe(409);
+    expect(mocks.generate).not.toHaveBeenCalled();
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it('allows an explicit override without shadowing the original Markdown URL', async () => {
+    const title = 'Kuchli brend nomini tanlash uchun 7 qoida';
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => ({ ...article('', topic.serviceHref), title }));
+    const json = await (await call(`?force=1&topic=${encodeURIComponent(title)}`)).json();
+    expect(json).toMatchObject({ published: true, slug: 'kuchli-brend-nomini-tanlash-uchun-7-qoida-2' });
+  });
+
+  it('retries when a new topic produces a previously published title', async () => {
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => ({
+      ...article('', topic.serviceHref), title: 'Kuchli brend nomini tanlash uchun 7 qoida!',
+    }));
+    const json = await (await call('?dryRun=1')).json();
+    expect(mocks.generate).toHaveBeenCalledTimes(2);
+    expect(json).toMatchObject({ passed: false, issues: [{ code: 'DUPLICATE_TITLE' }] });
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
   it('dry run generates and checks without writing', async () => {
     mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('', topic.serviceHref));
     const json = await (await call('?dryRun=1')).json();

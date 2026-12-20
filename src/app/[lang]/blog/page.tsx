@@ -7,6 +7,7 @@ import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { safeJsonStringify } from '@/lib/security';
 import {
   getLocalizedAbsoluteUrl,
+  getLocalizedPath,
   getLocaleAlternates,
 } from '@/lib/i18n/locale';
 import { ORGANIZATION_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo';
@@ -161,14 +162,14 @@ export default async function BlogPage(props: Props) {
         {posts.length === 0 ? (
           <div className="text-center py-20 text-slate-400">
             <p>{l.empty}</p>
-            <Link href={`/${safeLang}`} className="mt-4 inline-block text-[#2554FF] hover:underline text-sm font-semibold">
+            <Link href={getLocalizedPath(safeLang)} className="mt-4 inline-block text-[#2554FF] hover:underline text-sm font-semibold">
               {l.back} →
             </Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             {posts.map((post) => (
-              <Link key={post.slug} href={`/${safeLang}/blog/${post.slug}`} className="group block">
+              <Link key={post.slug} href={getLocalizedPath(safeLang, `/blog/${post.slug}`)} className="group block">
                 <div className="relative h-56 rounded-2xl overflow-hidden mb-4 border border-slate-200 shadow-sm group-hover:shadow-md transition-shadow">
                   {post.image ? (
                     <Image src={post.image} alt={post.title} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />

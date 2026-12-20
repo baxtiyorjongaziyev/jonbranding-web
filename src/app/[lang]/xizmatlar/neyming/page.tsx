@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import TopicLinks from '@/components/sections/topic-links';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import NamingClient from './naming-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
@@ -51,6 +52,7 @@ export default async function Page(props: Props) {
           faqLang={lang}
         />
         <ServiceLanding content={content} works={works} lang={lang} />
+        <TopicLinks lang={lang} topic="naming" />
       </>
     );
   }
@@ -75,6 +77,7 @@ export default async function Page(props: Props) {
       {facts && labels && (
         <LocalizedServiceFacts lang={lang as Locale} serviceId="naming" copy={facts} labels={labels} />
       )}
+      <TopicLinks lang={lang} topic="naming" />
     </>
   );
 }

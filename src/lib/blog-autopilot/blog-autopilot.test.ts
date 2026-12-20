@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CLIENTS_COUNT, PROJECTS_COUNT } from '@/lib/company-facts';
 import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
+import markdownIndex from '@/lib/blog-markdown-index.json';
 import { buildPrompt, generateArticle, parseArticle } from './generate';
 import { pingIndexNow } from './indexing';
 import { markdownToPortableText } from './portable-text';
@@ -70,6 +71,24 @@ describe('topics', () => {
     expect(isDuplicateTopic(first, [{ title: first.title }])).toBe(true);
     const next = pickTopic([{ autopilotTopicId: first.id }], new Date('2026-12-01T04:00:00Z'))!;
     expect(next.id).not.toBe(first.id);
+  });
+
+  it('recognizes the intent of older Uzbek guides despite different titles', () => {
+    const topics = allTopics();
+    for (const id of ['neyming-1', 'neyming-2', 'brendbuk-1', 'firma-uslubi-1', 'firma-uslubi-3', 'patent-1', 'patent-8']) {
+      const topic = topics.find((item) => item.id === id)!;
+      expect(isDuplicateTopic(topic, markdownIndex.uz), id).toBe(true);
+      expect(isDuplicateTopic(topic, []), id).toBe(false);
+      expect(isDuplicateTopic(topicFromTitle(topic.title), markdownIndex.uz), id).toBe(true);
+    }
+  });
+
+  it('keeps separate questions and industry-specific guides available', () => {
+    const topics = allTopics();
+    for (const id of ['neyming-3', 'brendbuk-2', 'brendbuk-4', 'patent-2', 'patent-soha-3']) {
+      expect(isDuplicateTopic(topics.find((item) => item.id === id)!, markdownIndex.uz), id).toBe(false);
+    }
+    expect(isDuplicateTopic(topicFromTitle('Brendbuk narxi'), markdownIndex.uz)).toBe(false);
   });
 
   it('does not treat the same industry angle of another service as a duplicate', () => {

@@ -24,7 +24,8 @@ import {
   getAllPostSlugs,
   getPostData,
 } from '@/lib/blog-posts';
-import { TOPIC_CLUSTERS } from '@/lib/blog-autopilot/topics';
+import { articleTopic, serviceTopics, topicDestination } from '@/lib/service-topics';
+import TopicLinks from '@/components/sections/topic-links';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
 import { absoluteBlogImage, BLOG_COVER_HEIGHT, BLOG_COVER_WIDTH, getBlogCoverImage } from '@/lib/blog-cover';
@@ -235,8 +236,13 @@ export default async function BlogPostPage(props: Props) {
         })),
       }
     : null;
-  // Faqat ma'lum xizmat yo'llari (CMS qiymati to'g'ridan-to'g'ri href'ga tushmaydi).
-  const relatedService = TOPIC_CLUSTERS.find((cluster) => cluster.serviceHref === post.relatedService)?.serviceHref ?? null;
+  const topic = articleTopic(slug, post.relatedService);
+  const serviceLabel = topic ? serviceTopics[topic].label : null;
+  const service = topic && serviceLabel ? {
+    topic,
+    href: topicDestination(topic, safeLang),
+    label: dictionary.topicLinks[serviceLabel] ?? dictionary.header[serviceLabel],
+  } : undefined;
   const structuredData = faqJsonLd
     ? { '@context': 'https://schema.org', '@graph': [articleJsonLd, faqJsonLd] }
     : articleJsonLd;
@@ -248,7 +254,7 @@ export default async function BlogPostPage(props: Props) {
       <Script id="json-ld-article" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(structuredData) }} />
 
       <article className="container mx-auto px-4 max-w-3xl relative z-10">
-        <Link href={`/${safeLang}/blog`} className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#0A0B0E] transition-colors mb-8 font-medium">
+        <Link href={getLocalizedPath(safeLang, '/blog')} className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#0A0B0E] transition-colors mb-8 font-medium">
           ← {safeLang === 'uz' ? 'Blogga qaytish' : safeLang === 'ru' ? 'Назад к блогу' : safeLang === 'zh' ? '返回博客' : 'Back to blog'}
         </Link>
 
@@ -259,7 +265,7 @@ export default async function BlogPostPage(props: Props) {
             </time>
           )}
           <span aria-hidden="true">·</span>
-          <Link href={`/${safeLang}/haqimizda`} rel="author" className="hover:text-[#0A0B0E] transition-colors">
+          <Link href={getLocalizedPath(safeLang, '/haqimizda')} rel="author" className="hover:text-[#0A0B0E] transition-colors">
             {post.author || 'Baxtiyorjon Gaziyev'}
           </Link>
           {post.updatedAt && post.updatedAt !== post.publishedAt && (
@@ -316,14 +322,6 @@ export default async function BlogPostPage(props: Props) {
           </section>
         )}
 
-        {relatedService && (
-          <p className="mt-10 text-base">
-            <Link href={getLocalizedPath(safeLang, relatedService)} className="font-semibold text-[#2554FF] underline underline-offset-4 hover:text-[#1D4ED8]">
-              {dictionary.blogPost.relatedService}
-            </Link>
-          </p>
-        )}
-
         {post.sources?.length > 0 && (
           <aside className="mt-14 border-t border-slate-200 pt-8" aria-labelledby="article-sources">
             <h2 id="article-sources" className="text-xl font-bold text-[#0A0B0E]">
@@ -348,24 +346,11 @@ export default async function BlogPostPage(props: Props) {
           title={post.title}
           keywords={post.keywords}
           copy={dictionary.blogPost}
+          service={service}
         />
 
+        {topic && <TopicLinks lang={safeLang} topic={topic} currentSlug={slug} />}
         <PreferredSourcesCard lang={safeLang} copy={dictionary.blog} />
-
-        <aside className="mt-14 border-t border-slate-200 pt-8" aria-labelledby="related-services">
-          <h2 id="related-services" className="text-xl font-bold text-[#0A0B0E]">
-            {dictionary.answerHub.title}
-          </h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {dictionary.answerHub.items.slice(0, 4).map((item: { question: string; href: string }) => (
-              <li key={item.href}>
-                <Link href={getLocalizedPath(safeLang, item.href)} className="text-sm text-[#2554FF] underline underline-offset-4 hover:opacity-80">
-                  {item.question}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </aside>
       </article>
     </div>
   );

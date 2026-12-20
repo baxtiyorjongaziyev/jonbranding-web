@@ -5,6 +5,7 @@ import { client, SANITY_TAGS } from '@/sanity/lib/client';
 import { safeCompare } from '@/lib/security';
 import { logger } from '@/lib/logger';
 import { slugify } from '@/lib/slug';
+import markdownIndex from '@/lib/blog-markdown-index.json';
 import { SITE_URL } from '@/lib/seo';
 import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
 import { escapeTelegramHtml, opsChatId, sendTelegramIfConfigured } from '@/lib/services/telegram-service';
@@ -19,7 +20,7 @@ import { generateArticle } from '@/lib/blog-autopilot/generate';
 import { pingIndexNow, resubmitGoogleSitemap } from '@/lib/blog-autopilot/indexing';
 import { markdownToPortableText } from '@/lib/blog-autopilot/portable-text';
 import { checkArticleQuality, type GeneratedArticle, type QualityIssue } from '@/lib/blog-autopilot/quality';
-import { isDuplicateTopic, pickTopic, topicFromTitle, type BlogTopic, type ExistingPost } from '@/lib/blog-autopilot/topics';
+import { isDuplicateTopic, normalizeTitle, pickTopic, topicFromTitle, type BlogTopic, type ExistingPost } from '@/lib/blog-autopilot/topics';
 
 // Kunlik blog avtomati (docs/BLOG-AVTOMAT.md). Cloudflare cron har kuni 09:00 (Toshkent)
 // shu yo'lni Bearer CRON_SECRET bilan chaqiradi. Bitta chuqur o'zbekcha maqola:
@@ -124,6 +125,7 @@ async function notifyOwner(text: string) {
 async function uniqueSlug(writer: SanityWriter, base: string): Promise<string> {
   for (let attempt = 1; attempt <= 20; attempt += 1) {
     const candidate = attempt === 1 ? base : `${base}-${attempt}`;
+    if (markdownIndex.uz.some((post) => post.slug === candidate)) continue;
     const taken = await writer.fetch<number>('count(*[_type == "post" && slug.current == $slug])', { slug: candidate });
     if (!taken) return candidate;
   }
@@ -186,9 +188,10 @@ export async function GET(req: NextRequest) {
     }
 
     // Qoralamalar ham hisobga olinadi — rad etilgan mavzu qayta-qayta chiqmasin.
-    const existing = await writer.fetch<ExistingPost[]>(
+    const sanityPosts = await writer.fetch<ExistingPost[]>(
       '*[_type == "post" && language == "uz"]{ title, "slug": slug.current, autopilotTopicId }',
     );
+    const existing = [...sanityPosts, ...markdownIndex.uz];
     const manual = params.get('topic')?.trim().slice(0, 160);
     const topic: BlogTopic | null = manual ? topicFromTitle(manual) : pickTopic(existing, now);
     if (manual && topic && !force && isDuplicateTopic(topic, existing)) {
@@ -201,10 +204,14 @@ export async function GET(req: NextRequest) {
 
     let article: GeneratedArticle | null = null;
     let issues: QualityIssue[] = [];
+    const existingTitles = new Set(existing.map((post) => normalizeTitle(post.title ?? '')).filter(Boolean));
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
       logger.info('[blog-agent] generating', { topic: topic.id, attempt });
       article = await generateArticle(topic, issues);
       issues = checkArticleQuality(article, { serviceHref: topic.serviceHref, now });
+      if (!force && existingTitles.has(normalizeTitle(article.title))) {
+        issues.push({ code: 'DUPLICATE_TITLE', message: 'Bu sarlavha allaqachon bor. Tanlangan savolga qayting.' });
+      }
       if (!issues.length) break;
     }
     if (!article) throw new Error('Maqola yozilmadi');

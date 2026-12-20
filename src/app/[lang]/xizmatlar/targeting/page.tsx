@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import TopicLinks from '@/components/sections/topic-links';
 import { LandingServiceJsonLd } from '@/components/structured-data/service-json-ld';
 import TargetingClient from './targeting-client';
 import targetingUz from '@/locales/targeting-uz.json';
@@ -38,6 +39,7 @@ export default async function Page(props: Props) {
     <>
       <LandingServiceJsonLd lang={lang} path={PATH} copy={copy} />
       <TargetingClient copy={copy} tiers={tiers} currency={currency} />
+      <TopicLinks lang={lang} topic="targeting" />
     </>
   );
 }

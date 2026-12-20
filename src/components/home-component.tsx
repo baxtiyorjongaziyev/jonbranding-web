@@ -1,5 +1,6 @@
 'use client';
 import type { FC } from 'react';
+import type { Locale } from '@/lib/i18n/locale';
 import dynamic from 'next/dynamic';
 import { useMemo, useCallback } from 'react';
 import { selectHomePortfolioProjects, portfolioYear } from '@/lib/portfolio-presentation';
@@ -65,7 +66,7 @@ const AtStickyCta = dynamic(() => import('@/components/sections/at-sticky-cta'),
 // ─────────────────────────────────────────────────────────────────────────────
 
 const HomeComponent: FC<{
-  lang: string;
+  lang: Locale;
   dictionary: {
     trustedBy: { eyebrow: string; pause: string; resume: string };
     [section: string]: any;
