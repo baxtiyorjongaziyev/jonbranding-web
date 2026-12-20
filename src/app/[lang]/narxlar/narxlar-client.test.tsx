@@ -1,8 +1,10 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { instagramWork, isPricingWork, pricingWork } from './pricing-work';
+import { cleanup, fireEvent, render, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getSalesContent } from '@/lib/sales-content';
+import type { Locale } from '@/lib/i18n/locale';
+import { getSalesContent, serviceCategories } from '@/lib/sales-content';
 import type { Service } from '@/lib/sales-content';
-import NarxlarClient from './narxlar-client';
+import NarxlarClient, { type ServiceCase } from './narxlar-client';
 
 const leadModal = vi.hoisted(() => vi.fn());
 
@@ -16,11 +18,12 @@ vi.mock('@/components/sales/lead-modal', () => ({
   },
 }));
 
-const labels = { title: 'Mijozlar', pauseLabel: 'Pauza', resumeLabel: 'Davom' };
-const renderPage = (lang = 'uz') =>
-  render(<NarxlarClient lang={lang} cases={[]} quotes={[]} clientLogoLabels={labels} showcase={[]} />);
+import uz from '@/locales/uz.json';
+const renderPage = (lang: Locale = 'uz', cases: ServiceCase[] = []) =>
+  render(<NarxlarClient lang={lang} cases={cases} policy={uz.pricingPolicy} />);
 
-const servicesOf = (lang: string): Service[] => getSalesContent(lang).serviceGroups.flatMap((group) => group.items);
+const servicesOf = (lang: string): Service[] =>
+  getSalesContent(lang).serviceGroups.flatMap((group) => group.items);
 
 /** Topilmasa aniq xato beradi — `!` bilan jim o'tib ketmaydi. */
 function el<T extends Element = HTMLElement>(root: ParentNode, selector: string): T {
@@ -36,7 +39,14 @@ function serviceById(lang: string, id: string): Service {
 }
 
 beforeEach(() => {
-  vi.stubGlobal('IntersectionObserver', class { observe = vi.fn(); unobserve = vi.fn(); disconnect = vi.fn(); });
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    }
+  );
 });
 
 afterEach(() => {
@@ -46,29 +56,33 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
 });
 
-const precedes = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+const precedes = (a: Element, b: Element) =>
+  Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
 describe('/narxlar layout (conversion audit K-5)', () => {
-  it('shows packages and the "why not a cheap designer" answer before the service list', () => {
-    const { difference } = getSalesContent('uz').ui;
+  it('prioritizes packages and opens the exact offer selected', () => {
     const { container } = renderPage();
-    const packages = el(container, '#packages');
-    const differenceHeading = screen.getByRole('heading', { level: 2, name: (name) => name.startsWith(difference.pre) });
-    const firstService = el(container, 'details[id^="service-"]');
-    expect(precedes(packages, differenceHeading)).toBe(true);
-    expect(precedes(differenceHeading, firstService)).toBe(true);
+    expect(precedes(el(container, '#packages'), el(container, '#services'))).toBe(true);
+    for (const pkg of getSalesContent('uz').packages) {
+      fireEvent.click(el(container, '#offer-' + pkg.id + ' button'));
+      expect(leadModal).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          open: true,
+          presetService: pkg.name + ' ' + getSalesContent('uz').ui.modal.packageSuffix,
+        })
+      );
+    }
   });
 
-  it('lists every service as a collapsed row with its price visible', () => {
-    const services = servicesOf('uz');
+  it('shows each package and service without selection or disclosure', () => {
     const { container } = renderPage();
-    const rows = Array.from(container.querySelectorAll<HTMLDetailsElement>('details[id^="service-"]'));
-    expect(rows.map((row) => row.id)).toEqual(services.map((service) => `service-${service.id}`));
-    expect(rows.filter((row) => row.open)).toHaveLength(0);
-    for (const service of services) {
-      const summary = el(el(container, `#service-${service.id}`), 'summary');
-      expect(within(summary).getAllByText((text) => text.includes(service.price)).length).toBeGreaterThan(0);
+    expect(container.querySelectorAll('article[id^="offer-"]')).toHaveLength(4);
+    for (const item of [...getSalesContent('uz').packages, ...servicesOf('uz')]) {
+      const section = el(container, '#offer-' + item.id + ', #service-' + item.id);
+      expect(section.closest('details')).toBeNull();
+      expect(section.textContent).toContain(item.price);
     }
+    expect(container.querySelectorAll('#services article')).toHaveLength(servicesOf('uz').length);
   });
 
   it.each(['uz', 'ru', 'en', 'zh'] as const)('gives each service its own call to action (%s)', (lang) => {
@@ -86,30 +100,83 @@ describe('/narxlar layout (conversion audit K-5)', () => {
     }
   });
 
-  it('opens the row a home-page price link points to', () => {
-    window.history.replaceState(null, '', '/narxlar#service-logo');
-    const { container } = renderPage();
-    expect(el<HTMLDetailsElement>(container, '#service-logo').open).toBe(true);
-    expect(el<HTMLDetailsElement>(container, '#service-naming').open).toBe(false);
-  });
-
-  it('opens a row when an in-page quick-choice link changes the hash', () => {
-    const { container } = renderPage();
-    window.history.replaceState(null, '', '/narxlar#service-packaging');
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-    expect(el<HTMLDetailsElement>(container, '#service-packaging').open).toBe(true);
-  });
-
-  it('ignores a malformed hash instead of crashing', () => {
-    window.history.replaceState(null, '', '/narxlar#%E0%A4%A');
-    const { container } = renderPage();
-    expect(container.querySelectorAll('details[open]')).toHaveLength(0);
+  it('keeps a portfolio proof link in the current Russian locale', () => {
+    const { container } = renderPage('ru', [
+      {
+        slug: 'shirona',
+        title: 'Пример',
+        client: 'Sample',
+        category: serviceCategories('naming')[0],
+        categoryLabel: 'Нейминг',
+        coverImage: '/sample.jpg',
+      },
+    ]);
+    expect(el(container, '#service-naming a[href="/ru/portfolio/shirona"]')).toBeInTheDocument();
   });
 
   it('opens the consultation form with the chosen service preselected', () => {
     const logo = serviceById('uz', 'logo');
     const { container } = renderPage();
     fireEvent.click(within(el(container, '#service-logo')).getByRole('button', { name: logo.cta, hidden: true }));
-    expect(leadModal).toHaveBeenLastCalledWith(expect.objectContaining({ open: true, presetService: logo.name, intent: 'consultation' }));
+    expect(leadModal).toHaveBeenLastCalledWith(
+      expect.objectContaining({ open: true, presetService: logo.name, intent: 'consultation' })
+    );
   });
+});
+
+it('restricts pricing examples and services to the selected work', () => {
+  expect(pricingWork).toEqual({
+    standard: ['unvan', 'belif'],
+    identity: ['arfadel', 'prime-fit-brend-identikasi'],
+    premium: ['shirona', 'arfadel'],
+    vip: ['rashmilk', 'esviro-spa', 'boyarin'],
+  });
+  expect(isPricingWork({ slug: 'diletta' })).toBe(false);
+  const cases = Object.values(pricingWork)
+    .flat()
+    .map((slug) => ({
+      slug,
+      title: slug,
+      client: slug,
+      category: 'packaging',
+      categoryLabel: '',
+      coverImage: '/sample.jpg',
+    }));
+  const { container } = renderPage('uz', cases);
+  for (const [id, slugs] of Object.entries(pricingWork)) {
+    const section = el(container, '#offer-' + id);
+    expect(
+      Array.from(section.querySelectorAll('a[href*="/portfolio/"]'))
+        .filter((link) => !link.closest('#services'))
+        .map((link) => link.getAttribute('href'))
+    ).toEqual(slugs.map((slug) => '/portfolio/' + slug));
+  }
+});
+
+it('keeps the milk carton and Miro sirok together in VIP', () => {
+  const { container } = renderPage('uz', [
+    {
+      slug: 'rashmilk',
+      title: 'Rash Milk',
+      client: 'Rash Milk',
+      category: 'packaging',
+      categoryLabel: '',
+      coverImage: '/milk.jpg',
+      sirokImage: '/sirok.jpg',
+    },
+  ]);
+  const vip = el(container, '#offer-vip');
+  expect(vip.querySelectorAll('a[href="/portfolio/rashmilk"]')).toHaveLength(2);
+  expect(vip.textContent).toContain(uz.pricingPolicy.miroSirok);
+});
+
+it('links the two Instagram covers and shows only verified reporting fields on targeting tiers', () => {
+  const { container } = renderPage('uz', instagramWork);
+  for (const item of instagramWork) {
+    expect(el(container, '#offer-standard a[href="' + item.href + '"]')).toHaveTextContent(item.title);
+    expect(el(container, '#service-naming a[href="' + item.href + '"]')).toHaveTextContent(item.title);
+  }
+  for (const tier of ['standard', 'premium', 'vip']) {
+    expect(el(container, '#service-targeting-' + tier)).toHaveTextContent(uz.pricingPolicy.report.cost);
+  }
 });

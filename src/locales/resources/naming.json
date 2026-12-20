@@ -1,0 +1,174 @@
+{
+  "uz": {
+    "kicker": "Bepul neyming chek-listi",
+    "title": "Nomni 7 qadamda sinang",
+    "lead": "Bitta nom tanlang. Har bir sinovni o‘tkazib, natija sizni qoniqtirsa, yoniga belgi qo‘ying.",
+    "field": "Tanlangan nom",
+    "notes": "Nimani qayta tekshirish kerak?",
+    "reset": "Belgilarni tozalash",
+    "download": "Chek-listni yuklab olish",
+    "next": "Keyingi sinov",
+    "done": "Yetti sinovdan o‘tdingiz. Endi ikkinchi nomni ham shu tartibda tekshirib, natijalarni solishtiring.",
+    "more": "Neyming xizmati",
+    "notice": "Chek-list tovar belgisini rasmiy tekshirish o‘rnini bosmaydi.",
+    "items": [
+      [
+        "Talaffuz",
+        "Nomni ko‘rsating. Xaridor uni siz aytmoqchi bo‘lganingizdek o‘qiy oldimi?"
+      ],
+      [
+        "Yozilish",
+        "Boshqa odamga nomni telefonda bir marta ayting. U nomni xatosiz yozdimi?"
+      ],
+      [
+        "Esda qolishi",
+        "Ertasi kuni o‘sha odamdan qayta so‘rang. U nomni yordamsiz esladimi?"
+      ],
+      [
+        "Ma’no",
+        "Xaridor nomni eshitganda nimani tasavvur qildi? Bu siz istagan taassurotga mosmi?"
+      ],
+      [
+        "Farqlanish",
+        "Nomni raqobatchilar nomlari bilan yonma-yon yozing. Ularni bir-biridan ajratish osonmi?"
+      ],
+      [
+        "Amalda ko‘rinishi",
+        "Nomni kichik yorliqda va telefon ekranida sinang. Harflari aniq o‘qiladimi?"
+      ],
+      [
+        "Internetda topish",
+        "Domen va ijtimoiy tarmoqlardagi nomlarni tekshiring. Xaridor sizni oson topa oladimi?"
+      ]
+    ]
+  },
+  "ru": {
+    "kicker": "Бесплатный чек-лист по неймингу",
+    "title": "Проверьте название за 7 шагов",
+    "lead": "Выберите одно название. Выполните каждую проверку и поставьте отметку, если результат вас устраивает.",
+    "field": "Название",
+    "notes": "Что стоит проверить ещё раз?",
+    "reset": "Сбросить отметки",
+    "download": "Скачать чек-лист",
+    "next": "Следующая проверка",
+    "done": "Все семь проверок пройдены. Проверьте второе название и сравните результаты.",
+    "more": "Услуга нейминга",
+    "notice": "Чек-лист не заменяет официальную проверку товарного знака.",
+    "items": [
+      [
+        "Произношение",
+        "Покажите название покупателю. Он прочитал его так, как вы задумали?"
+      ],
+      [
+        "Написание",
+        "Один раз произнесите название по телефону другому человеку. Он записал его без ошибок?"
+      ],
+      [
+        "Запоминаемость",
+        "На следующий день спросите того же человека. Он вспомнил название без подсказки?"
+      ],
+      [
+        "Ассоциации",
+        "Что представил покупатель, услышав название? Такое ли впечатление вы хотели создать?"
+      ],
+      [
+        "Отличие от конкурентов",
+        "Напишите рядом названия конкурентов. Легко ли отличить ваше?"
+      ],
+      [
+        "Читаемость",
+        "Посмотрите на название на небольшой этикетке и экране телефона. Хорошо ли видны буквы?"
+      ],
+      [
+        "Поиск в интернете",
+        "Проверьте домен и имена в соцсетях. Легко ли покупателю будет вас найти?"
+      ]
+    ]
+  },
+  "en": {
+    "kicker": "Free naming checklist",
+    "title": "Test a name in 7 steps",
+    "lead": "Pick one name. Try each test and tick the box if you’re happy with the result.",
+    "field": "Name to test",
+    "notes": "What needs another look?",
+    "reset": "Clear checks",
+    "download": "Download checklist",
+    "next": "Next test",
+    "done": "You’ve completed all seven checks. Try a second name and compare the results.",
+    "more": "Naming services",
+    "notice": "This checklist does not replace a formal trademark search.",
+    "items": [
+      [
+        "Pronunciation",
+        "Show the name to a customer. Did they say it the way you intended?"
+      ],
+      [
+        "Spelling",
+        "Say the name once to someone else over the phone. Did they write it down correctly?"
+      ],
+      [
+        "Recall",
+        "Ask the same person the next day. Could they remember the name without a hint?"
+      ],
+      [
+        "Meaning",
+        "What did the customer picture when they heard the name? Does it fit the impression you want to make?"
+      ],
+      [
+        "Distinctiveness",
+        "Write the name alongside your competitors’ names. Is it easy to tell them apart?"
+      ],
+      [
+        "Legibility",
+        "Try the name on a small label and a phone screen. Can you read every letter?"
+      ],
+      [
+        "Online search",
+        "Check the domain name and social media handles. Would customers find you easily?"
+      ]
+    ]
+  },
+  "zh": {
+    "kicker": "免费品牌命名清单",
+    "title": "用七步测试品牌名称",
+    "lead": "每次选择一个名称。逐项测试，如果结果符合预期，就在相应的方框里打勾。",
+    "field": "待测名称",
+    "notes": "哪些地方需要再确认？",
+    "reset": "清除勾选",
+    "download": "下载清单",
+    "next": "下一项",
+    "done": "七项测试已完成。请用同样的方法测试另一个名称，再比较结果。",
+    "more": "品牌命名服务",
+    "notice": "这份清单不能替代正式的商标检索。",
+    "items": [
+      [
+        "读音",
+        "把名称写给顾客看。对方的读法和你的预期一致吗？"
+      ],
+      [
+        "拼写",
+        "在电话里向另一个人说一遍名称。对方能准确写下来吗？"
+      ],
+      [
+        "记忆",
+        "第二天再问同一个人。没有提示，对方还能想起这个名称吗？"
+      ],
+      [
+        "联想",
+        "顾客听到这个名称会想到什么？这和你希望传达的印象相符吗？"
+      ],
+      [
+        "辨识度",
+        "把名称和竞争品牌的名称排在一起。顾客容易区分吗？"
+      ],
+      [
+        "可读性",
+        "试着把名称放在小标签和手机屏幕上。每个字都能看清吗？"
+      ],
+      [
+        "线上搜索",
+        "查看域名和社交平台的账号名称。顾客能轻松找到你吗？"
+      ]
+    ]
+  }
+}

@@ -89,9 +89,10 @@ Natija (sotuv soni) kafolati YO'Q, uni o'zingizdan qo'shmang.
 
 | Paket | Narx | Alohida olinsa | Tejaladi | Tarkibi | Muddat |
 |---|---|---|---|---|---|
-| VIP | 70 000 000 | 85 000 000 | 15 000 000 | Neyming, Logotip, Firma uslubi, Brendbuk, Patent, Qadoq dizayni (3 mahsulot turi) | 35–45 kun |
-| **PREMIUM** *(ko'p tanlanadi)* | 55 000 000 | 65 000 000 | 10 000 000 | Neyming, Logotip, Firma uslubi, Brendbuk, Patent | 30–35 kun |
-| STANDART | 20 000 000 | 23 000 000 | 3 000 000 | Neyming, Logotip, Patent | 20–25 kun |
+| VIP | 72 000 000 | 87 000 000 | 15 000 000 | Neyming, Logotip, Firma uslubi, Brendbuk, Tezkor patent, Qadoq dizayni va 2 ta moslashtirish | 35–45 kun |
+| PREMIUM | 55 000 000 | 67 000 000 | 12 000 000 | Neyming, Logotip, Firma uslubi, Brendbuk, Tezkor patent | 30–35 kun |
+| START | 22 000 000 | 25 000 000 | 3 000 000 | Neyming, Logotip, Tezkor patent | 20–25 kun |
+| Visual Identity System | 42 000 000 | 50 000 000 | 8 000 000 | Logotip, Firma uslubi, Brendbuk | Brifdan so‘ng |
 
 **Diqqat — ziddiyatga o'xshaydi, lekin to'g'ri:** paket muddatlari (20–45 kun) faqat
 dizayn ishlariga tegishli. Patent guvohnomasi alohida chiqadi: oddiy tartibda 7 oy,
@@ -106,7 +107,7 @@ tezkorda 20–40 kun. Sahifada shu izoh bor, uni olib tashlamang.
 3. **Ishlab chiqish** — tanlangan yo'nalish sayqallanadi
 4. **Topshirish** — barcha fayllar va hujjatlar mijozda
 
-To'lov ikki bosqichda: **50%** shartnoma imzolanganda, **50%** loyiha topshirilganda.
+Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin. Alohida xizmatga 100% oldindan to‘lovda 5% chegirma. Paketlarga qo‘shimcha chegirma yo‘q. Davlat boji alohida.
 
 ---
 

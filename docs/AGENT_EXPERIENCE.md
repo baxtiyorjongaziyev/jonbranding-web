@@ -16,6 +16,14 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+- **Belgi:** public ichidagi PDF ochilganda til prefiksi qo‘shilib, manzil topilmaydi (2026-12-20).
+- **Sabab:** /downloads/ yo‘li src/middleware.ts dagi lokalizatsiya qoidasiga tushadi. /assets/ Next va Cloudflare tomonidan statik fayl sifatida beriladi.
+- **Dalil:** PR #517, src/proxy.test.ts dagi to‘rt til va cookie holatlari, wrangler.jsonc dagi run_worker_first ro‘yxati.
+
+- **Belgi:** blog avtomati avval qo‘llanma yozilgan savolni yana tanlaydi (2026-12-20).
+- **Saboq:** blog ikki manbadan yig‘iladi. Avtomat faqat Sanity’ni tekshirgan. Endi `src/app/api/blog-agent/route.ts` Markdown indeksini ham tekshiradi. Avvalgi qo‘llanmalar `GUIDE_BY_TOPIC` orqali mavzuga bog‘langan.
+- **Dalil:** `src/lib/blog-autopilot/blog-autopilot.test.ts` va `src/app/api/blog-agent/route.test.ts` mavjud mavzu, takroriy sarlavha va manzil to‘qnashuvini tekshiradi.
+
 ### Gemini modeli yopilishi
 - **Belgi:** kodda Gemini chaqiruvi bor yoki `Gemini API 404` / `503` chiqdi.
 - **Saboq:** bitta modelga tayanmang. 404, 429 va 5xx da keyingi modelga o'ting, xatoda har model statusini ko'rsating. Namuna: `src/lib/blog-autopilot/generate.ts`.
@@ -66,3 +74,21 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Sabab:** `src/lib/website-edge-guard.ts` dagi ruxsat ro'yxati (`knownRoutes` / `browserPosts`). Ro'yxatda yo'q yo'l Next'ga yetib bormaydi. `/api/trademark-classes` (PR #466) shunday tushib qolgan, patent kalkulyatorida "Tavsiya hozir ishlamadi" chiqqan.
 - ✅ **Yechim:** yo'lni ro'yxatga qo'shish (brauzer POST bo'lsa `browserPosts` + kirish tekshiruvi).
 - ➡️ **Qoida:** `website-edge-guard.test.ts` endi `src/app/api/**/route.ts` ni aylanib chiqadi — ro'yxatga qo'shilmagan yo'l CI'ni yiqitadi.
+
+## 2026-12-15 — O'zbekcha sahifada til `xizmatlar` bo'lib ketdi
+
+- **Belgi:** funksiya /ru/... sahifada ishlaydi, o'zbekcha (prefikssiz) sahifada darhol xato beradi.
+- **Sabab:** til `usePathname().split('/')[1]` dan olingan; o'zbekcha URL'da prefiks yo'q, shuning uchun til `xizmatlar` bo'lib, API'dagi `z.enum` so'rovni 400 bilan rad etgan. Patent kalkulyatorida "Tavsiya hozir ishlamadi" shu sababdan edi (model ishlab turgan).
+- ✅ **Yechim:** birinchi bo'lak `uz/ru/en/zh` dan biri bo'lmasa — `uz`; API til maydonini qat'iy rad etmaydi.
+- ➡️ **Qoida:** pathname'dan til olinganda doim ro'yxat bilan tekshiring; xatoni ham o'zbekcha, ham /ru sahifada sinab ko'ring.
+
+### React #418 — 2026-12-17
+- **Belgi:** /, /narxlar, /xizmatlar va /xizmatlar/veb-sayt yuklanganda davriy HTML hydration xatosi.
+- **Dalil:** Playwright React r4 trace: style → head → html, DOM tuguni google_tags_first_party skripti. Fon qoidasini globals.css ga ko‘chiring, head ichida pozitsiyaga bog‘liq style qoldirmang.
+
+- **Belgi:** Invalid redirect value (2026-12-17, production Telegram failure alert). Cloudflare Workers rejected redirect:error before network. Use manual, check response.ok, never follow credentials across origins.
+
+### Workers fetch redirect
+- **Belgi:** Node OAuth works but Workers returns Portfolio queue failed before the request. Run 50280252781.
+- **Sabab:** workerd rejects redirect error. Reproduced with Miniflare and the portfolio queue module.
+- **Yechim:** Use manual and check response.ok before processing OAuth and Firestore responses. Never follow redirects with credentials.

@@ -239,7 +239,7 @@ export const FAQS = [
   },
   {
     q: 'To‘lovni bo‘lib to‘lasam bo‘ladimi?',
-    a: 'Ha, to‘lov ikki bosqichda: 50% shartnoma imzolanganda, 50% loyiha topshirilganda. Ya‘ni yarmini oldindan, yarmini natijani ko‘rgach to‘laysiz.',
+    a: "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin.",
   },
   {
     q: 'Patent chiqmay qolsa-chi?',
@@ -363,7 +363,7 @@ export const uz: SalesContent = {
       sub: '20 daqiqalik bepul suhbatda aytamiz. Sotmaymiz — maslahat beramiz.',
       button: 'Suhbatga yozilish',
     },
-    footnote: 'Narxlar 2026 yil sentyabr holatiga. Yakuniy narx loyiha hajmiga qarab aniqlanadi.',
+    footnote: 'Narxlar 2026 yil dekabr holatiga. Yakuniy narx loyiha hajmiga qarab aniqlanadi.',
     modal: {
       title: 'Ariza qoldirish',
       titleDone: 'Rahmat!',

@@ -232,7 +232,7 @@ export const zh: SalesContent = {
     },
     {
       q: '可以分期付款吗？',
-      a: '可以，分两期：签订合同时付 50%，项目交付时付 50%。即一半预付，一半在看到成果后支付。',
+      a: "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。",
     },
     {
       q: '如果商标没通过呢？',
@@ -341,7 +341,7 @@ export const zh: SalesContent = {
       sub: '20 分钟免费沟通即可告知。我们不推销——只给建议。',
       button: '预约沟通',
     },
-    footnote: '价格截至 2026 年 9 月。最终价格根据项目规模确定。',
+    footnote: '价格截至 2026 年 12 月。最终价格根据项目规模确定。',
     modal: {
       title: '提交需求',
       titleDone: '谢谢',

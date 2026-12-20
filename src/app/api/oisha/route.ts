@@ -191,6 +191,11 @@ export async function POST(request: Request) {
         });
         if (!res.ok) throw new Error(`Oisha backend ${res.status}`);
         const data = await res.json();
+        // Prices and discounts must come from the published service catalog.
+        if (typeof data?.response === 'string' && /(?:%|chegirma|скидк|discount|折扣|mln|million|млн|миллион|so[‘’'ʻ`]?m\b|сум\b|\buzs\b|\$\s*\d)/iu.test(data.response)) {
+            const sales = (await getDictionary(lang)).oishaWidget.sales;
+            return session.attach(NextResponse.json({ response: sales.choose }));
+        }
         return session.attach(NextResponse.json(data, { status: res.ok ? 200 : res.status }));
     } catch (err) {
         backendDownUntil = Date.now() + BACKEND_COOLDOWN_MS;

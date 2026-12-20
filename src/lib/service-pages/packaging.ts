@@ -1,8 +1,11 @@
 import type { ServicePageContent } from '@/components/service-landing/types';
-import { ALL_SERVICES, GUARANTEES } from '@/lib/sales-content';
+import { GUARANTEES } from '@/lib/sales-content';
+import { servicePrice } from '@/lib/solutions/price';
+import { getServiceFact } from './localized-facts';
 import { quoteFrom } from './quotes';
 
-const packaging = ALL_SERVICES.find((s) => s.id === 'packaging')!;
+const packaging = getServiceFact('uz', 'packaging');
+const extra = getServiceFact('uz', 'packaging-extra');
 
 export const PACKAGING_PAGE: ServicePageContent = {
   source: 'packaging_page',
@@ -18,7 +21,7 @@ export const PACKAGING_PAGE: ServicePageContent = {
     lead: 'Mahsulotingiz qanchalik sifatli bo‘lmasin, xaridor avval uning qadog‘iga qarab baholaydi. Javonda raqobatchilardan ajralib turadigan, texnik chizmasi (dieline) va 3D renderlari bilan to‘liq qadoq tizimi.',
     format: 'Raqobat tahlili → javon ergonomikasi → 3D vizualizatsiya → dieline chizma → bosmaga tayyor fayl',
     note: 'Xaridor javon oldida 3–5 soniya to‘xtaydi. Biz shu soniyalarda mahsulotingizni tanlashga undaydigan vizual yechim qilamiz.',
-    primaryCta: 'Qadoq bo‘yicha maslahat',
+    primaryCta: 'Mahsulotlarim uchun narx olish',
   },
 
   problem: {
@@ -118,7 +121,7 @@ export const PACKAGING_PAGE: ServicePageContent = {
   ],
 
   faqs: [
-    { q: 'Qadoq dizayni narxi qancha?', a: `Bitta mahsulot turi uchun qadoq dizayni ${packaging.price} so‘m. Agar bir xil tizimda qo‘shimcha ta’m yoki turlar bo‘lsa, har biri uchun 4 000 000 so‘mdan qo‘shiladi.` },
+    { q: 'Qadoq dizayni narxi qancha?', a: `Bitta mahsulot turi uchun qadoq dizayni ${servicePrice('uz', packaging)} turadi. Shu dizaynni har bir qo‘shimcha ta’m yoki mahsulot turiga moslash narxi ${servicePrice('uz', extra)} boshlanadi.` },
     { q: 'Qancha vaqtda tayyor bo‘ladi?', a: `Bitta qadoq dizayni ${packaging.duration} ichida tayyorlab topshiriladi.` },
     { q: 'Bosmaxona talablariga mos keladimi?', a: 'Albatta. Biz bevosita bosmaxonangizning texnik talablarini (dieline, pichoq, lak, rang profili) olib, fayllarni ularning standartiga 100% moslab beramiz.' },
     { q: '3D rasmlar qayerda ishlatiladi?', a: '3D fotorealistik renderlar Instagram, Telegram, veb-sayt, katalog va marketplace (Uzum, Wildberries) kartochkalarida mahsulotni chiroyli ko‘rsatish uchun ishlatiladi.' },

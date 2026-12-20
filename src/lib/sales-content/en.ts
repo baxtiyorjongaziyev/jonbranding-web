@@ -232,7 +232,7 @@ export const en: SalesContent = {
     },
     {
       q: 'Can I pay in instalments?',
-      a: 'Yes, in two stages: 50% on signing the contract, 50% on delivery of the project. Half upfront, half once you have seen the result.',
+      a: "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery.",
     },
     {
       q: 'What if the trademark is refused?',
@@ -341,7 +341,7 @@ export const en: SalesContent = {
       sub: 'We will tell you in a free 20-minute call. We do not sell — we advise.',
       button: 'Book a call',
     },
-    footnote: 'Prices as of September 2026. The final price depends on the scope of the project.',
+    footnote: 'Prices as of December 2026. The final price depends on the scope of the project.',
     modal: {
       title: 'Send a request',
       titleDone: 'Thank you',

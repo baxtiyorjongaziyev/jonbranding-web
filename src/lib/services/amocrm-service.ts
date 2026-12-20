@@ -1,3 +1,4 @@
+import { deliverWebsiteOrder, type WebsiteOrder } from '@/lib/website-crm';
 import { logger } from '@/lib/logger';
 import { getValidAccessToken, forceRefresh } from '@/lib/amocrm-token';
 import {
@@ -101,20 +102,6 @@ export async function sendToAmoCrm(data: LeadData): Promise<AmoCrmLeadResult> {
     };
   }
 
-  let accessToken: string;
-  try {
-    accessToken = await getValidAccessToken();
-  } catch (error) {
-    logger.error('Firestore token fetch failed, falling back to static env token', error);
-    accessToken = parseAmoCrmAccessToken(process.env.AMOCRM_ACCESS_TOKEN);
-  }
-
-  let baseUrl = getAmoCrmBaseUrl(accessToken);
-
-  if (!accessToken || !baseUrl) {
-    return { ok: false, skipped: true, error: 'AmoCRM configuration is missing' };
-  }
-
   const fullName = String(data.fullName || 'Website lead').trim();
   const phone = normalizePhone(data.phone);
   const telegram = normalizeTelegramUsername(data.telegram);
@@ -147,6 +134,47 @@ export async function sendToAmoCrm(data: LeadData): Promise<AmoCrmLeadResult> {
   ]
     .filter(Boolean)
     .join('\n');
+
+  // Cloudflare can delegate phone leads to Oisha, the single OAuth owner.
+  // Do not retry via a second writer after an ambiguous response.
+  const secret = cleanSecret(process.env.OISHA_WEBSITE_LEAD_SECRET);
+  if (phone && secret) {
+    const order = {
+      name: fullName, phone,
+      note: [details, data.pageLocation, data.eventId].filter(Boolean).join('\n'),
+    };
+    try {
+      return { ok: true, leadId: await deliverWebsiteOrder(order, secret) };
+    } catch (error) {
+      try {
+        const { getCloudflareContext } = await import('@opennextjs/cloudflare');
+        const bindings = getCloudflareContext().env as unknown as {
+          WEBSITE_CRM_QUEUE?: { send(value: WebsiteOrder): Promise<void> };
+        };
+        if (bindings.WEBSITE_CRM_QUEUE) {
+          await bindings.WEBSITE_CRM_QUEUE.send(order);
+          return { ok: false, queued: true, error: 'Oisha CRM retry queued' };
+        }
+      } catch {
+        logger.error('Website CRM queue unavailable');
+      }
+      throw error;
+    }
+  }
+
+  let accessToken: string;
+  try {
+    accessToken = await getValidAccessToken();
+  } catch (error) {
+    logger.error('Firestore token fetch failed, falling back to static env token', error);
+    accessToken = parseAmoCrmAccessToken(process.env.AMOCRM_ACCESS_TOKEN);
+  }
+
+  let baseUrl = getAmoCrmBaseUrl(accessToken);
+
+  if (!accessToken || !baseUrl) {
+    return { ok: false, skipped: true, error: 'AmoCRM configuration is missing' };
+  }
 
   const contactFields = buildAmoCrmContactFields({
     phone,

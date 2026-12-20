@@ -79,6 +79,7 @@
         ]
     },
     "pricing": {
+        "recommended": "Recommended",
         "eyebrow": "Pricing",
         "title": "POSM materials design pricing",
         "tiers": [

@@ -15,6 +15,7 @@ export type BlogTopic = {
   /** Barqaror identifikator: Sanity'dagi `autopilotTopicId` bilan solishtiriladi. */
   id: string;
   clusterId: string;
+  industry?: string;
   title: string;
   serviceHref: string;
   serviceName: string;
@@ -184,6 +185,7 @@ export function allTopics(): BlogTopic[] {
     const seeded = cluster.seeds.map((title, index) => ({ ...base, id: `${cluster.id}-${index + 1}`, title }));
     const angled = INDUSTRY_ANGLES.map((industry, index) => ({
       ...base,
+      industry,
       id: `${cluster.id}-soha-${index + 1}`,
       title: `${industry} uchun ${cluster.serviceName.toLowerCase()}: amaliy yo‘riqnoma`,
     }));
@@ -193,23 +195,42 @@ export function allTopics(): BlogTopic[] {
 
 export type ExistingPost = { title?: string; slug?: string; autopilotTopicId?: string };
 
-/**
- * Soha burchagi sarlavhalari bir xil qolipda ("{soha} uchun {xizmat}: amaliy yo‘riqnoma"), shuning uchun
- * boshqa xizmatning shu sohadagi maqolasi ham o'xshash chiqadi. Ular takror sanalmasligi uchun
- * solishtirilayotgan matnda xizmat nomi ham bo'lishi shart.
- */
+// Avtomatdan oldingi qo‘llanmalar shu savollarga boshqa sarlavha bilan javob beradi.
+// Faqat tegishli maqola mavjud bo‘lsa, rejaning shu bandini o‘tkazib yuboramiz.
+const GUIDE_BY_TOPIC: Record<string, string> = {
+  'neyming-1': 'kuchli-brend-nomini-tanlash-uchun-7-qoida',
+  'neyming-2': 'naming-jarayoni',
+  'neyming-8': 'kompaniya-va-mahsulot-nomi',
+  'car-wrap-4': 'avtomobilni-toliq-yoki-qisman-brendlash',
+  'brendbuk-1': 'brendbuk-nima',
+  'firma-uslubi-1': 'brend-identifikatsiyasi-nima',
+  'firma-uslubi-3': 'brend-uchun-ranglar-palitrasi',
+  'patent-1': 'tovar-belgisini-royxatdan-otkazish-qollanma',
+  'patent-8': 'xalqaro-patentlash-madrid-tizimi-2026',
+};
+
 function sameSubject(topic: BlogTopic, text: string): boolean {
+  const normalized = normalizeTitle(text);
+  if (normalized === normalizeTitle(topic.title)) return true;
   if (titleSimilarity(topic.title, text) < DUPLICATE_THRESHOLD) return false;
-  if (!topic.id.includes('-soha-')) return true;
-  return normalizeTitle(text).includes(normalizeTitle(topic.serviceName));
+  // Bitta umumiy so‘z yetmaydi, masalan, «brendbuk nima» va «brendbuk narxi».
+  if (tokens(text).size < 2 || tokens(topic.title).size < 2) return false;
+  if (!topic.industry) return true;
+  return normalized.includes(normalizeTitle(topic.industry)) && normalized.includes(normalizeTitle(topic.serviceName));
 }
 
 export function isDuplicateTopic(topic: BlogTopic, existing: ExistingPost[]): boolean {
+  const planned = topic.id.startsWith('manual-')
+    ? allTopics().find((item) => normalizeTitle(item.title) === normalizeTitle(topic.title))
+    : undefined;
+  const intent = planned ?? topic;
   return existing.some(
     (post) =>
       post.autopilotTopicId === topic.id ||
-      (post.title ? sameSubject(topic, post.title) : false) ||
-      (post.slug ? sameSubject(topic, post.slug.replace(/-/g, ' ')) : false),
+      post.autopilotTopicId === intent.id ||
+      (post.slug && post.slug === GUIDE_BY_TOPIC[intent.id]) ||
+      (post.title ? sameSubject(intent, post.title) : false) ||
+      (post.slug ? sameSubject(intent, post.slug.replace(/-/g, ' ')) : false),
   );
 }
 

@@ -1,6 +1,36 @@
 {
   "uz": [
     {
+      "slug": "avtomobilni-toliq-yoki-qisman-brendlash",
+      "title": "Avtomobilga reklama joylashda to‘liq yoki qisman qoplashni qanday tanlash kerak?",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "Kuzov rangi brendga mos bo‘lsa, qisman qoplash yetishi mumkin. Mashinaning qaysi qismlariga dizayn kerakligini va smetada nimalarni tekshirishni bilib oling.",
+      "image": "/images/blog-covers/car-wrap-design-1.png",
+      "imageHint": "Yoniga ko‘k chiziq tushirilgan qora furgon",
+      "source": "markdown"
+    },
+    {
+      "slug": "dokonga-nom-tanlash",
+      "title": "Do‘konga qanday nom tanlash kerak? Zayyan va Enros misolida",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "Do‘kon uchun uchta nomni talaffuz, yozilish, peshlavha va assortiment bo‘yicha solishtiring. Zayyan va Enros loyihalari hamda to‘ldirish uchun jadval.",
+      "image": "https://cdn.sanity.io/images/h6ymmj0v/production/54b562f0d229635efc81045e999998ea16eafc5f-1376x768.jpg?w=1200&auto=format",
+      "imageHint": "Zayyan supermarketi",
+      "source": "markdown"
+    },
+    {
+      "slug": "kompaniya-va-mahsulot-nomi",
+      "title": "Kompaniya va mahsulot nomi qachon farq qilishi kerak?",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "Kompaniya nomi xaridorda mahsulot haqida noto‘g‘ri tasavvur uyg‘otsa, alohida nomni sinab ko‘ring. Buni qadoqning ikki varianti bilan tekshirish mumkin.",
+      "image": "/images/blog-covers/neyming-1.png",
+      "imageHint": "Nom yozish maydoni va ko‘k kursor",
+      "source": "markdown"
+    },
+    {
       "slug": "xalqaro-patentlash-madrid-tizimi-2026",
       "title": "Xalqaro Patentlash: Madrid Tizimi Orqali Brendni Chet Elda Ham Himoya Qilish (2026)",
       "date": "2026-04-10",
@@ -253,6 +283,36 @@
   ],
   "ru": [
     {
+      "slug": "avtomobilni-toliq-yoki-qisman-brendlash",
+      "title": "Полная или частичная оклейка автомобиля рекламой? Как выбрать",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "Если цвет кузова подходит к логотипу, может хватить частичной оклейки. Как выбрать поверхности для рекламы и сравнить сметы на дизайн, печать и монтаж.",
+      "image": "/images/blog-covers/car-wrap-design-1.png",
+      "imageHint": "Чёрный фургон с синей полосой на боку",
+      "source": "markdown"
+    },
+    {
+      "slug": "dokonga-nom-tanlash",
+      "title": "Как назвать магазин? Примеры Zayyan и Enros",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "Сравните три названия магазина по звучанию, написанию и читаемости на вывеске. Два проекта и таблица для проверки.",
+      "image": "https://cdn.sanity.io/images/h6ymmj0v/production/54b562f0d229635efc81045e999998ea16eafc5f-1376x768.jpg?w=1200&auto=format",
+      "imageHint": "Супермаркет Zayyan",
+      "source": "markdown"
+    },
+    {
+      "slug": "kompaniya-va-mahsulot-nomi",
+      "title": "Когда компании и продукту нужны разные названия?",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "Если название компании вводит покупателя в заблуждение о содержимом упаковки, попробуйте отдельное название для продукта. Сравните два варианта этикетки.",
+      "image": "/images/blog-covers/neyming-1.png",
+      "imageHint": "Поле для ввода названия с синим курсором",
+      "source": "markdown"
+    },
+    {
       "slug": "mezhdunarodnaya-registraciya-madrid-2026",
       "title": "Международная Регистрация Товарного Знака: Мадридская Система (2026)",
       "date": "2026-04-10",
@@ -495,6 +555,36 @@
   ],
   "en": [
     {
+      "slug": "avtomobilni-toliq-yoki-qisman-brendlash",
+      "title": "Full or partial car wrap? How to choose for your business",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "A partial wrap may be enough if your logo works against the paint colour. Decide which panels to brand and compare design, printing and installation costs.",
+      "image": "/images/blog-covers/car-wrap-design-1.png",
+      "imageHint": "Black van with a blue stripe along the side",
+      "source": "markdown"
+    },
+    {
+      "slug": "dokonga-nom-tanlash",
+      "title": "How to name a shop with examples from Zayyan and Enros",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "Compare three shop names for spelling, recall and readability on a sign. Use a practical checklist and two retail branding examples.",
+      "image": "https://cdn.sanity.io/images/h6ymmj0v/production/54b562f0d229635efc81045e999998ea16eafc5f-1376x768.jpg?w=1200&auto=format",
+      "imageHint": "Zayyan supermarket",
+      "source": "markdown"
+    },
+    {
+      "slug": "kompaniya-va-mahsulot-nomi",
+      "title": "When should a product have a different name from the company?",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "If your company name makes customers expect a different product, try a separate product name. Compare two labels to see which works better.",
+      "image": "/images/blog-covers/neyming-1.png",
+      "imageHint": "Name field with a blue cursor",
+      "source": "markdown"
+    },
+    {
       "slug": "international-trademark-madrid-system-2026",
       "title": "International Trademark Registration: The Madrid System Explained (2026)",
       "date": "2026-04-10",
@@ -736,6 +826,36 @@
     }
   ],
   "zh": [
+    {
+      "slug": "avtomobilni-toliq-yoki-qisman-brendlash",
+      "title": "车身广告选全车贴还是局部贴？",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "如果车漆适合做标志的背景，局部贴就可能够用。了解哪些位置值得做广告，以及怎样比较设计、印刷和施工的费用。",
+      "image": "/images/blog-covers/car-wrap-design-1.png",
+      "imageHint": "车身侧面带蓝色斜条纹的黑色厢式货车",
+      "source": "markdown"
+    },
+    {
+      "slug": "dokonga-nom-tanlash",
+      "title": "店铺怎么取名？从 Zayyan 和 Enros 看选名方法",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "用一张对照表，从读音、拼写、招牌辨识度和经营范围等方面比较三个店名。参考超市和电器商店的实际案例。",
+      "image": "https://cdn.sanity.io/images/h6ymmj0v/production/54b562f0d229635efc81045e999998ea16eafc5f-1376x768.jpg?w=1200&auto=format",
+      "imageHint": "Zayyan 超市",
+      "source": "markdown"
+    },
+    {
+      "slug": "kompaniya-va-mahsulot-nomi",
+      "title": "什么时候该给产品取一个和公司不同的名字？",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "如果公司名容易让顾客误解包装里装的是什么，可以试着给产品单独取名。用两版标签就能初步判断哪个名字更合适。",
+      "image": "/images/blog-covers/neyming-1.png",
+      "imageHint": "带蓝色光标的名称输入框",
+      "source": "markdown"
+    },
     {
       "slug": "international-trademark-madrid-system-2026",
       "title": "国际商标注册：马德里体系详解（2026年）",
