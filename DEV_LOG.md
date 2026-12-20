@@ -7,6 +7,7 @@
 - TypeScript va o‘zgarishga tegishli 65 test o‘tdi. Umumiy sinovlar va nashr holati GitHub tekshiruvlarida qayd etiladi.
 - Umumiy testda javon belgilaridagi palitradan tashqari rang aniqlandi. Uchala maket ham saytdagi siyoh rangiga o‘tkazildi.
 - SonarCloud izohlaridan keyin chek-list kataklari matnga aniq bog‘landi. To‘rt tilda katak nomlarini tekshiruvchi test qo‘shildi va hisobot qiymatlarini o‘qish funksiyasi aniqlashtirildi.
+- PDF fayllar tilga yo‘naltirishdan xoli bo‘lgan /assets/ katalogiga joylandi. Har bir til fayli cookie bilan va usiz tekshiriladi.
 
 ## 2026-12-20 — Qidiruv niyatiga mos sahifalar
 

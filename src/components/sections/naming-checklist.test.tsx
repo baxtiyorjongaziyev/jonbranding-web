@@ -11,7 +11,7 @@ describe('Free naming checklist', () => {
     const { container } = render(<NamingChecklist lang={lang} />);
     expect(container.querySelector('#neyming-chek-list')).toBeTruthy();
     const link = screen.getByRole('link');
-    const href = '/downloads/neyming-' + lang + '.pdf';
+    const href = '/assets/neyming-' + lang + '.pdf';
     expect(link).toHaveAttribute('href', href);
     expect(link).toHaveAttribute('download');
     expect(readFileSync('public' + href).subarray(0, 5).toString()).toBe('%PDF-');
