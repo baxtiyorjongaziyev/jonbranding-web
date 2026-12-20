@@ -1,0 +1,29 @@
+{
+  "label": "Sizga nima kerak? (ixtiyoriy)",
+  "options": {
+    "naming": [
+      "Yangi brendga nom",
+      "Nomni almashtirish"
+    ],
+    "logo": [
+      "Yangi logotip",
+      "Logotipni yangilash"
+    ],
+    "visual-identity": [
+      "Yangi firma uslubi",
+      "Dizaynlarni bir uslubga keltirish"
+    ],
+    "brandbook": [
+      "Brend qoidalarini yozish",
+      "Brendbukni yangilash"
+    ],
+    "packaging": [
+      "Yangi mahsulot qadog‘i",
+      "Qadoqni yangilash"
+    ],
+    "trademark-standard": [
+      "Nomni tekshirish",
+      "Ro‘yxatdan o‘tkazish"
+    ]
+  }
+}

@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keep the document background outside head so injected tags cannot shift hydration. */
+html, body {
+  background: #F4F5F7;
+}
+
 /* Jon Branding Design System: 60% White (Canvas), 30% Black (Structure/Typography), 10% Electric Blue (Action/Accent) */
 .jon-home,
 .jon-home .atelier-theme {
@@ -156,6 +161,49 @@ body:has(.jon-home) {
   body[data-callback-open="true"] [data-pwa-install] {
     display: none;
   }
+}
+
+/* Keep the pricing prompt inside the 128px strip observed by NarxlarClient. */
+body [data-pricing-cookie] {
+  inset: auto 12px 8px;
+  gap: 6px;
+  margin-inline: auto;
+  max-width: 36rem;
+  max-height: 112px;
+  overflow-y: auto;
+  display: flex;
+  padding: 6px 10px;
+}
+
+[data-pricing-cookie] p span:first-child { display: inline; }
+[data-pricing-cookie] p span:last-of-type { display: none; }
+[data-pricing-cookie] > div { margin-top: 0; }
+[data-pricing-cookie] button { min-height: 44px; }
+
+body[data-order-at-bottom] [data-pricing-cookie] {
+  top: 4.5rem;
+  bottom: auto;
+}
+
+@media (min-width: 768px) and (max-width: 1040px) {
+  body:not([data-order-at-bottom]) [data-pricing-cookie] {
+    left: 232px;
+    right: 96px;
+  }
+}
+
+@media (max-width: 420px) {
+  body [data-pricing-cookie] {
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    text-align: center;
+  }
+}
+
+body[data-order-at-bottom] [data-oisha-launcher],
+body[data-order-at-bottom]:not([data-callback-open="true"]) [data-oisha-callback-host] {
+  visibility: hidden;
 }
 
 /* Prevent floating callback widget from covering Hero stats above the fold */

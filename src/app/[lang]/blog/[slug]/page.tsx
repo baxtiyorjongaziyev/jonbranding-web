@@ -8,6 +8,8 @@ import { getDictionary, Locale } from '@/lib/dictionaries';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { PortableText } from '@portabletext/react';
 import { safeJsonStringify } from '@/lib/security';
+import { translatedBlogSlug } from '@/lib/i18n/blog-slugs';
+import solutionLabels from '@/locales/solutions/ui.json';
 import {
   defaultLocale,
   getLocalizedAbsoluteUrl,
@@ -23,7 +25,9 @@ import {
   getAllPostSlugs,
   getPostData,
 } from '@/lib/blog-posts';
-import { TOPIC_CLUSTERS } from '@/lib/blog-autopilot/topics';
+import { articleTopic, serviceTopics, topicDestination } from '@/lib/service-topics';
+import TopicLinks from '@/components/sections/topic-links';
+import NamingChecklist from '@/components/sections/naming-checklist';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
 import { absoluteBlogImage, BLOG_COVER_HEIGHT, BLOG_COVER_WIDTH, getBlogCoverImage } from '@/lib/blog-cover';
@@ -87,7 +91,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!post) return { title: 'Maqola topilmadi' };
 
   const markdownLocales = getAllPostSlugs()
-    .filter((item) => item.slug === slug && locales.includes(item.lang as Locale))
+    .filter((item) => locales.includes(item.lang as Locale) && item.slug === translatedBlogSlug(item.lang, slug))
     .map((item) => item.lang as Locale);
   let sanityLocales: Locale[] = [];
   try {
@@ -115,9 +119,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       languages: Object.fromEntries([
         ...availableLocales.map((locale) => [
           locale,
-          getLocalizedAbsoluteUrl(SITE_URL, locale, `/blog/${slug}`),
+          getLocalizedAbsoluteUrl(SITE_URL, locale, `/blog/${translatedBlogSlug(locale, slug)}`),
         ]),
-        ['x-default', getLocalizedAbsoluteUrl(SITE_URL, xDefault, `/blog/${slug}`)],
+        ['x-default', getLocalizedAbsoluteUrl(SITE_URL, xDefault, `/blog/${translatedBlogSlug(xDefault, slug)}`)],
       ]),
     },
     openGraph: {
@@ -234,8 +238,13 @@ export default async function BlogPostPage(props: Props) {
         })),
       }
     : null;
-  // Faqat ma'lum xizmat yo'llari (CMS qiymati to'g'ridan-to'g'ri href'ga tushmaydi).
-  const relatedService = TOPIC_CLUSTERS.find((cluster) => cluster.serviceHref === post.relatedService)?.serviceHref ?? null;
+  const topic = articleTopic(slug, post.relatedService);
+  const serviceLabel = topic ? serviceTopics[topic].label : null;
+  const service = topic && serviceLabel ? {
+    topic,
+    href: topicDestination(topic, safeLang),
+    label: dictionary.topicLinks[serviceLabel] ?? dictionary.header[serviceLabel],
+  } : undefined;
   const structuredData = faqJsonLd
     ? { '@context': 'https://schema.org', '@graph': [articleJsonLd, faqJsonLd] }
     : articleJsonLd;
@@ -247,7 +256,7 @@ export default async function BlogPostPage(props: Props) {
       <Script id="json-ld-article" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(structuredData) }} />
 
       <article className="container mx-auto px-4 max-w-3xl relative z-10">
-        <Link href={`/${safeLang}/blog`} className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#0A0B0E] transition-colors mb-8 font-medium">
+        <Link href={getLocalizedPath(safeLang, '/blog')} className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#0A0B0E] transition-colors mb-8 font-medium">
           ← {safeLang === 'uz' ? 'Blogga qaytish' : safeLang === 'ru' ? 'Назад к блогу' : safeLang === 'zh' ? '返回博客' : 'Back to blog'}
         </Link>
 
@@ -258,7 +267,7 @@ export default async function BlogPostPage(props: Props) {
             </time>
           )}
           <span aria-hidden="true">·</span>
-          <Link href={`/${safeLang}/haqimizda`} rel="author" className="hover:text-[#0A0B0E] transition-colors">
+          <Link href={getLocalizedPath(safeLang, '/haqimizda')} rel="author" className="hover:text-[#0A0B0E] transition-colors">
             {post.author || 'Baxtiyorjon Gaziyev'}
           </Link>
           {post.updatedAt && post.updatedAt !== post.publishedAt && (
@@ -293,10 +302,22 @@ export default async function BlogPostPage(props: Props) {
         )}
 
         {post.htmlContent && (
+          <div className={slug === 'dokonga-nom-tanlash' ? '[&_table]:my-6 [&_table]:w-full [&_table]:table-fixed [&_th:first-child]:w-[64%] [&_th]:text-left [&_td]:border [&_th]:border [&_td]:p-2 [&_th]:p-2 [&_table]:text-base [&_table]:[overflow-wrap:anywhere]' : undefined}>
           <div
             className="prose prose-lg max-w-none [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#0A0B0E] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0A0B0E] [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]"
             dangerouslySetInnerHTML={{ __html: post.htmlContent }}
           />
+          </div>
+        )}
+
+        {slug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida' && (
+          <>
+            <NamingChecklist lang={safeLang} />
+            <Link href={getLocalizedPath(safeLang, '/blog/dokonga-nom-tanlash')}
+              className="mt-6 flex min-h-12 items-center border-y border-neutral-200 py-4 text-lg font-semibold text-[var(--at-accent)] underline underline-offset-4">
+              {solutionLabels[safeLang].shop}
+            </Link>
+          </>
         )}
 
         {faqItems.length > 0 && (
@@ -313,14 +334,6 @@ export default async function BlogPostPage(props: Props) {
               ))}
             </dl>
           </section>
-        )}
-
-        {relatedService && (
-          <p className="mt-10 text-base">
-            <Link href={getLocalizedPath(safeLang, relatedService)} className="font-semibold text-[#2554FF] underline underline-offset-4 hover:text-[#1D4ED8]">
-              {dictionary.blogPost.relatedService}
-            </Link>
-          </p>
         )}
 
         {post.sources?.length > 0 && (
@@ -347,24 +360,11 @@ export default async function BlogPostPage(props: Props) {
           title={post.title}
           keywords={post.keywords}
           copy={dictionary.blogPost}
+          service={service}
         />
 
+        {topic && <TopicLinks lang={safeLang} topic={topic} currentSlug={slug} />}
         <PreferredSourcesCard lang={safeLang} copy={dictionary.blog} />
-
-        <aside className="mt-14 border-t border-slate-200 pt-8" aria-labelledby="related-services">
-          <h2 id="related-services" className="text-xl font-bold text-[#0A0B0E]">
-            {dictionary.answerHub.title}
-          </h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {dictionary.answerHub.items.slice(0, 4).map((item: { question: string; href: string }) => (
-              <li key={item.href}>
-                <Link href={getLocalizedPath(safeLang, item.href)} className="text-sm text-[#2554FF] underline underline-offset-4 hover:opacity-80">
-                  {item.question}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </aside>
       </article>
     </div>
   );

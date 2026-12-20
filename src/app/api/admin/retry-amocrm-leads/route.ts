@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { ADMIN_COOKIE, verifyAdminSession } from '@/lib/admin/auth';
 import { getDb } from '@/lib/firebase-admin';
-import { getTursoClient, isTursoConfigured } from '@/lib/turso';
+import { websiteStorage, isWebsiteStorageConfigured } from '@/lib/website-storage';
 import { createAmoCrmLead } from '@/lib/integrations/amocrm-lead';
 import { safeCompare } from '@/lib/security';
 import { logger } from '@/lib/logger';
@@ -52,71 +52,52 @@ export async function POST(request: Request) {
 
   const body = await request.json().catch(() => ({}));
   const requestedLimit = Number((body as { limit?: number }).limit) || 10;
-  const limit = Math.min(Math.max(requestedLimit, 1), 25);
+  const limit = Math.min(Math.max(Math.trunc(requestedLimit), 1), 25);
 
   let sent = 0;
   let failed = 0;
   let attempted = 0;
 
-  // 1. Process from Turso failed_leads
-  if (isTursoConfigured()) {
+  // The host claims pending rows before returning them.
+  if (isWebsiteStorageConfigured()) {
     try {
-      const client = getTursoClient();
-      if (client) {
-        const res = await client.execute({
-          sql: `SELECT event_id, lead_data, retry_count 
-                FROM failed_leads 
-                WHERE status = 'pending' 
-                ORDER BY created_at ASC 
-                LIMIT ?`,
-          args: [limit],
+      const res = await websiteStorage('failed.pending', [limit]);
+
+      for (const row of res.rows) {
+        attempted += 1;
+        const eventId = String(row.event_id);
+        const lead = JSON.parse(String(row.lead_data || '{}')) as Record<string, unknown>;
+        const fullName = String(lead.fullName || 'Website lead');
+
+        const result = await createAmoCrmLead({
+          name: `Jon.Branding site: ${fullName}`,
+          contactName: fullName,
+          phone: lead.phone ? String(lead.phone) : undefined,
+          telegram: lead.telegram ? String(lead.telegram) : undefined,
+          price: Number(lead.totalPrice) || 0,
+          tags: ['jonbranding.uz', 'website', 'website-retry', String(lead.source || 'website')],
+          note: buildNote(lead, 'Website'),
         });
 
-        for (const row of res.rows) {
-          attempted += 1;
-          const eventId = String(row.event_id);
-          const lead = JSON.parse(String(row.lead_data || '{}')) as Record<string, unknown>;
-          const fullName = String(lead.fullName || 'Website lead');
-
-          const result = await createAmoCrmLead({
-            name: `Jon.Branding site: ${fullName}`,
-            contactName: fullName,
-            phone: lead.phone ? String(lead.phone) : undefined,
-            telegram: lead.telegram ? String(lead.telegram) : undefined,
-            price: Number(lead.totalPrice) || 0,
-            tags: ['jonbranding.uz', 'website', 'turso-retry', String(lead.source || 'website')],
-            note: buildNote(lead, 'Turso'),
-          });
-
-          const now = new Date().toISOString();
-          if (result.ok) {
-            sent += 1;
-            await client.execute({
-              sql: `UPDATE failed_leads 
-                    SET status = 'sent', amocrm_lead_id = ?, retried_at = ?, updated_at = ? 
-                    WHERE event_id = ?`,
-              args: [result.leadId || null, now, now, eventId],
-            });
-          } else {
-            failed += 1;
-            const currentRetries = Number(row.retry_count || 0);
-            await client.execute({
-              sql: `UPDATE failed_leads 
-                    SET status = 'pending', retry_count = ?, error_message = ?, updated_at = ? 
-                    WHERE event_id = ?`,
-              args: [currentRetries + 1, result.error || 'Retry failed', now, eventId],
-            });
-          }
+        const now = new Date().toISOString();
+        if (result.ok) {
+          sent += 1;
+          await websiteStorage('failed.sent', [result.leadId || null, now, now, eventId]);
+        } else {
+          failed += 1;
+          const currentRetries = Number(row.retry_count || 0);
+          await websiteStorage('failed.retry', [currentRetries + 1, result.error || 'Retry failed', now, eventId]);
         }
       }
-    } catch (tursoErr) {
-      logger.error('[Turso] Error retrying leads from Turso:', tursoErr);
+    } catch {
+      logger.error('Failed to retry website leads');
+      return NextResponse.json({ ok: false, attempted, sent, failed }, { status: 502 });
     }
   }
 
-  // 2. Process legacy pending leads from Firestore if capacity remains
+  // Only installations without Oisha storage use the legacy queue.
   const remainingLimit = limit - attempted;
-  if (remainingLimit > 0 && process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim()) {
+  if (!isWebsiteStorageConfigured() && remainingLimit > 0 && process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim()) {
     try {
       const snapshot = await getDb()
         .collection(FIRESTORE_COLLECTION)

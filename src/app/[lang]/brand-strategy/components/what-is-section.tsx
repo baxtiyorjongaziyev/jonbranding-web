@@ -1,45 +1,47 @@
+import { useBrandStrategyLocale } from '../brand-strategy-locale';
 import { FC } from 'react';
 import { Compass, Layers, Sparkles, Target } from 'lucide-react';
 import { h2Style } from '../data';
 import { Eyebrow, Section } from './ui';
 
 export const WhatIsSection: FC = () => {
+  const { t } = useBrandStrategyLocale();
   return (
     <Section labelledBy="bs-what-heading">
       <div className="text-center max-w-3xl mx-auto">
-        <Eyebrow>Ta’rif</Eyebrow>
+        <Eyebrow>{t('Ta’rif')}</Eyebrow>
         <h2 id="bs-what-heading" className="font-bold tracking-tight text-neutral-950" style={h2Style}>
-          Brand Strategy — biznesning bozor uchun strategik kompasidir
+          {t('Brand Strategy — biznesning bozor uchun strategik kompasidir')}
         </h2>
         <p className="mt-4 text-neutral-600" style={{ fontSize: 17, lineHeight: 1.6 }}>
-          U biznes qarorlarini bozor tili va mijoz qabul qiladigan qiymatga tarjima qiladi.
+          {t('U biznes qarorlarini bozor tili va mijoz qabul qiladigan qiymatga tarjima qiladi.')}
         </p>
       </div>
 
       <div className="mt-14 grid gap-6 sm:grid-cols-2">
         {[
           {
-            q: 'KIM UCHUN?',
-            desc: 'Eng muhim auditoriyani aniqlaymiz.',
-            detail: 'Barcha odamlarga birdek sotishga urinmaymiz. Eng yuqori qiymat keltiradigan aniq segmentni belgilaymiz.',
+            q: t('KIM UCHUN?'),
+            desc: t('Eng muhim auditoriyani aniqlaymiz.'),
+            detail: t('Barcha odamlarga birdek sotishga urinmaymiz. Eng yuqori qiymat keltiradigan aniq segmentni belgilaymiz.'),
             icon: Target,
           },
           {
-            q: 'QANDAY MUAMMONI HAL QILAMIZ?',
-            desc: 'Mijoz biznesni nima uchun tanlashini aniqlaymiz.',
-            detail: 'Mijozning haqiqiy muammosi, xarid konteksti va qanday natijaga erishmoqchiligini ochib beramiz.',
+            q: t('QANDAY MUAMMONI HAL QILAMIZ?'),
+            desc: t('Mijoz biznesni nima uchun tanlashini aniqlaymiz.'),
+            detail: t('Mijozning haqiqiy muammosi, xarid konteksti va qanday natijaga erishmoqchiligini ochib beramiz.'),
             icon: Compass,
           },
           {
-            q: 'NIMASI BILAN FARQLANAMIZ?',
-            desc: 'Raqobatchilar takrorlay olmaydigan yoki ishonchli asosga ega farqni topamiz.',
-            detail: 'Quruq so‘zlar emas, biznesning real imkoniyatlariga tayangan haqiqiy afzallikni shakllantiramiz.',
+            q: t('NIMASI BILAN FARQLANAMIZ?'),
+            desc: t('Raqobatchilar takrorlay olmaydigan yoki ishonchli asosga ega farqni topamiz.'),
+            detail: t('Quruq so‘zlar emas, biznesning real imkoniyatlariga tayangan haqiqiy afzallikni shakllantiramiz.'),
             icon: Sparkles,
           },
           {
-            q: 'BOZORDA KIM BO‘LAMIZ?',
-            desc: 'Mijoz ongida qaysi pozitsiyani egallash kerakligini belgilaymiz.',
-            detail: 'Qaysi kategoriya vakili bo‘lishimiz va qanday assotsiatsiyalar uyg‘otishimiz kerakligini poydevor qilib qo‘yamiz.',
+            q: t('BOZORDA KIM BO‘LAMIZ?'),
+            desc: t('Mijoz ongida qaysi pozitsiyani egallash kerakligini belgilaymiz.'),
+            detail: t('Qaysi kategoriya vakili bo‘lishimiz va qanday assotsiatsiyalar uyg‘otishimiz kerakligini poydevor qilib qo‘yamiz.'),
             icon: Layers,
           },
         ].map((card) => {
@@ -64,7 +66,7 @@ export const WhatIsSection: FC = () => {
 
       <div className="mt-10 rounded-2xl border border-blue-200 bg-blue-50/60 p-6 text-center">
         <p className="text-base font-bold text-blue-950 sm:text-lg">
-          Brand Strategy → barcha keyingi brend qarorlarining filtri
+          {t('Brand Strategy → barcha keyingi brend qarorlarining filtri')}
         </p>
       </div>
     </Section>

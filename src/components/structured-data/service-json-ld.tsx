@@ -84,12 +84,9 @@ export default function ServiceJsonLd({
             name: servicesLabel,
             item: getLocalizedAbsoluteUrl(SITE_URL, lang, '/xizmatlar'),
           },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name,
-            item: url,
-          },
+          ...(path === '/xizmatlar' ? [] : [
+            { '@type': 'ListItem', position: 3, name, item: url },
+          ]),
         ],
       },
       ...(howToSteps?.length

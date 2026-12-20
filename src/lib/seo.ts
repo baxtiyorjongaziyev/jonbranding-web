@@ -157,6 +157,7 @@ const SERVICE_CATALOG: readonly ServiceCatalogEntry[] = [
       zh: '车身广告设计',
     },
   },
+  { path: '/xizmatlar/veb-sayt', names: { uz: 'Veb-sayt ishlab chiqish', ru: 'Разработка сайтов', en: 'Website development', zh: '网站开发' } },
   { path: '/xizmatlar/targeting', names: { uz: 'Targeting reklama', ru: 'Таргетированная реклама', en: 'Targeted advertising', zh: '定向广告' } },
 ];
 
