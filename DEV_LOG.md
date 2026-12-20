@@ -1,3 +1,13 @@
+## 2026-12-20 — Qidiruv niyatiga mos sahifalar
+
+- Do‘kon qo‘llanmasidan neyming xizmatiga o‘tish (`cta_clicked`, `shop_guide_to_naming`) va maslahat shaklini ochish (`blog_shop_naming`) alohida kuzatiladi. Ularning hech biri tasdiqlangan arizaga tenglashtirilmaydi.
+
+- Alohida ishchi nusxa main ed1192a9 dan ochildi. Mavjud xizmatlar, mahsulot katalogi, maqolalar va ochiq portfolio sahifalari tekshirildi.
+- Do‘konga nom tanlash qo‘llanmasi, kafe brendingi, oziq-ovqat qadog‘i, logotip va brendbuk hamda neyming va logotip sahifalari to‘rt tilda tayyorlandi.
+- Xizmatlar, bosh sahifa, sayt xaritalari va “7 qoida” maqolasidan ichki havolalar qo‘shildi. Narxlar umumiy katalogdan olinadi. Ariza tanlangan yo‘nalish va xizmat kalitlarini uzatadi. Blog indeksi va Worker uchun maqolalar qayta yig‘ildi.
+- 16 ta xizmat manzili uchun render, SEO va narx testlari o‘tdi. Mahalliy umumiy testda vaqt chegarasi kuzatildi. Muammoli testlar, ariza shakli, maqola va xizmatlar bir jarayonda qayta tekshirildi. 7 fayldagi 52 test o‘tdi. Nashr CI va jonli tekshiruvdan keyin baholanadi.
+- Asosiy tarmoqqa birlashgan #515 dagi mavzu havolalari, xizmat tanlovi va jurnal saqlandi. Yangi maqola neyming mavzusiga biriktirildi.
+
 ## 2026-12-20 — Xizmatlar va maqolalar orasidagi havolalar
 
 - Jonli o‘zbekcha sitemap va 68 ta sahifa tekshirildi. 40 maqola oxirida bir xil to‘rtta havola bor edi. So‘rov va sahifa kesimi Search Console orqali alohida tekshirildi.

@@ -1,6 +1,16 @@
 {
   "uz": [
     {
+      "slug": "dokonga-nom-tanlash",
+      "title": "Do‘konga qanday nom tanlash kerak? Zayyan va Enros misolida",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "Do‘kon uchun uchta nomni talaffuz, yozilish, peshlavha va assortiment bo‘yicha solishtiring. Zayyan va Enros loyihalari hamda to‘ldirish uchun jadval.",
+      "image": "https://cdn.sanity.io/images/h6ymmj0v/production/54b562f0d229635efc81045e999998ea16eafc5f-1376x768.jpg?w=1200&auto=format",
+      "imageHint": "Zayyan supermarketi",
+      "source": "markdown"
+    },
+    {
       "slug": "xalqaro-patentlash-madrid-tizimi-2026",
       "title": "Xalqaro Patentlash: Madrid Tizimi Orqali Brendni Chet Elda Ham Himoya Qilish (2026)",
       "date": "2026-04-10",
@@ -253,6 +263,16 @@
   ],
   "ru": [
     {
+      "slug": "dokonga-nom-tanlash",
+      "title": "Как назвать магазин? Примеры Zayyan и Enros",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "Сравните три названия магазина по звучанию, написанию и читаемости на вывеске. Два проекта и таблица для проверки.",
+      "image": "https://cdn.sanity.io/images/h6ymmj0v/production/54b562f0d229635efc81045e999998ea16eafc5f-1376x768.jpg?w=1200&auto=format",
+      "imageHint": "Супермаркет Zayyan",
+      "source": "markdown"
+    },
+    {
       "slug": "mezhdunarodnaya-registraciya-madrid-2026",
       "title": "Международная Регистрация Товарного Знака: Мадридская Система (2026)",
       "date": "2026-04-10",
@@ -495,6 +515,16 @@
   ],
   "en": [
     {
+      "slug": "dokonga-nom-tanlash",
+      "title": "How to name a shop with examples from Zayyan and Enros",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "Compare three shop names for spelling, recall and readability on a sign. Use a practical checklist and two retail branding examples.",
+      "image": "https://cdn.sanity.io/images/h6ymmj0v/production/54b562f0d229635efc81045e999998ea16eafc5f-1376x768.jpg?w=1200&auto=format",
+      "imageHint": "Zayyan supermarket",
+      "source": "markdown"
+    },
+    {
       "slug": "international-trademark-madrid-system-2026",
       "title": "International Trademark Registration: The Madrid System Explained (2026)",
       "date": "2026-04-10",
@@ -736,6 +766,16 @@
     }
   ],
   "zh": [
+    {
+      "slug": "dokonga-nom-tanlash",
+      "title": "店铺怎么取名？从 Zayyan 和 Enros 看选名方法",
+      "date": "2026-12-20",
+      "author": "Jon Branding",
+      "description": "用一张对照表，从读音、拼写、招牌辨识度和经营范围等方面比较三个店名。参考超市和电器商店的实际案例。",
+      "image": "https://cdn.sanity.io/images/h6ymmj0v/production/54b562f0d229635efc81045e999998ea16eafc5f-1376x768.jpg?w=1200&auto=format",
+      "imageHint": "Zayyan 超市",
+      "source": "markdown"
+    },
     {
       "slug": "international-trademark-madrid-system-2026",
       "title": "国际商标注册：马德里体系详解（2026年）",

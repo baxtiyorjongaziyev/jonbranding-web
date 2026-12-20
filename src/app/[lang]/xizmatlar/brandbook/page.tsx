@@ -3,6 +3,7 @@ import TopicLinks from '@/components/sections/topic-links';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import BrandbookClient from './brandbook-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
+import RelatedSolutions from '@/components/service-landing/related-solutions';
 import { BRANDBOOK_PAGE } from '@/lib/service-pages/brandbook';
 import { BRANDBOOK_PAGE_RU } from '@/lib/service-pages/ru/brandbook';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
@@ -57,10 +58,13 @@ export default async function Page(props: Props) {
       />
       {/* Uzbek-first: batafsil sahifa avval o'zbekchada. */}
       {isRich ? (
-        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'} />
+        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'}>
+          <RelatedSolutions lang={lang as Locale} topic="brandbook" />
+        </ServiceLanding>
       ) : (
         <>
           <BrandbookClient lang={lang as Locale} translations={dictionary.brandbookPage} />
+          <RelatedSolutions lang={lang as Locale} topic="brandbook" />
           {facts && labels && (
             <LocalizedServiceFacts lang={lang as Locale} serviceId="brandbook" copy={facts} labels={labels} />
           )}

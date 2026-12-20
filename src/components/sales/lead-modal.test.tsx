@@ -8,6 +8,25 @@ import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 vi.mock('@/lib/analytics', () => ({ trackEvent: vi.fn(), trackLead: vi.fn(), trackContactClick: vi.fn(), generateEventId: () => 'test-event', getGaClientId: () => undefined }));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 describe('contextual lead form', () => {
+  it('keeps the project scope and its source without assuming a package or amount', async () => {
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    vi.stubGlobal('fetch', fetch);
+    const projectScope = { title: 'Neyming va logotip', serviceKeys: ['naming', 'logo'] };
+    render(<LeadModal open onClose={() => {}} presetService={projectScope.title}
+      projectScope={projectScope} source="solution_neyming-va-logotip" />);
+    expect(screen.getByText(projectScope.title)).toBeVisible();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Telefon *'), { target: { value: '+998901234567' } });
+    fireEvent.click(screen.getByRole('button', { name: getSalesFlow('uz').submit }));
+    await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    expect(fetch.mock.calls[0][0]).toBe('/api/submit-form');
+    const body = JSON.parse(fetch.mock.calls[0][1].body);
+    expect(body).toMatchObject({
+      role: projectScope.title, packageSummary: projectScope.title, serviceKeys: projectScope.serviceKeys,
+      source: 'solution_neyming-va-logotip_modal', lang: 'uz',
+    });
+    expect(body.totalPrice).toBeUndefined();
+  });
   it.each(['posm-materiallar_page', 'car-wrap-design_page', 'website_development', 'targeting_page'])(
     'preserves a service-specific choice from %s', (source) => {
       const name = source + ' — Premium';

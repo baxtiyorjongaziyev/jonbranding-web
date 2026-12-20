@@ -11,6 +11,7 @@ export const serviceTopics = {
       'naming-jarayoni',
       'neyming-jarayoni-brend-nomi-tanlash-bosqichlari',
       'brend-nomi-tanlash-mukammal-nomning-6-ta-belgisi',
+      'dokonga-nom-tanlash',
     ],
   },
   logo: {
@@ -149,6 +150,13 @@ export function relatedArticles(
   for (const slug of new Set(order)) {
     const post = bySlug.get(slug);
     if (!post || slug === currentSlug) continue;
+    if (topic === 'naming') {
+      // These pages already link directly to one another in their main content.
+      const shop = 'dokonga-nom-tanlash';
+      const rules = 'kuchli-brend-nomini-tanlash-uchun-7-qoida';
+      if (slug === shop && (!currentSlug || currentSlug === rules)) continue;
+      if (currentSlug === shop && slug === rules) continue;
+    }
     links.push({ href: getLocalizedPath(lang, '/blog/' + slug), label: post.title });
     if (links.length === (currentSlug ? 2 : 3)) break;
   }

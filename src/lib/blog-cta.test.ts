@@ -25,6 +25,7 @@ describe('resolveBlogCtaTarget', () => {
   });
 
   it('routes packaging, naming, and brandbook posts to their matching service pages', () => {
+    expect(resolveBlogCtaTarget({ slug: 'dokonga-nom-tanlash' }).href).toBe('/xizmatlar/neyming');
     expect(resolveBlogCtaTarget({ slug: 'packaging-dizayni-sirlari' }).href).toBe(
       '/xizmatlar/qadoq-dizayni',
     );

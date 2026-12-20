@@ -18,6 +18,7 @@ describe('Service topic navigation', () => {
       }
     }
     expect(articleTopic('naming-jarayoni')).toBe('naming');
+    expect(articleTopic('dokonga-nom-tanlash')).toBe('naming');
     expect(articleTopic('brend-identifikatsiyasi-nima')).toBe('identity');
     expect(articleTopic('skolko-stoit-patent-2026')).toBe('patent');
     expect(articleTopic('other', 'https://example.org')).toBeUndefined();
@@ -36,6 +37,15 @@ describe('Service topic navigation', () => {
     expect(results).toEqual([{ label: 'Нейминг', href: '/ru/blog/naming-jarayoni' }]);
     expect(relatedArticles('patent', 'ru', markdown.ru)[0].href)
       .toBe('/ru/blog/rukovodstvo-po-registratsii-tovarnogo-znaka');
+  });
+
+  it('avoids repeating the shop guide links already present in the page body', () => {
+    const shop = 'dokonga-nom-tanlash';
+    const rules = 'kuchli-brend-nomini-tanlash-uchun-7-qoida';
+    const posts = [shop, rules].map(slug => ({ slug, title: slug }));
+    expect(relatedArticles('naming', 'uz', posts).map(a => a.href)).toEqual(['/blog/' + rules]);
+    expect(relatedArticles('naming', 'uz', posts, shop)).toEqual([]);
+    expect(relatedArticles('naming', 'uz', posts, rules)).toEqual([]);
   });
 
   it('makes the service hub and the appropriate price or quote reachable', async () => {

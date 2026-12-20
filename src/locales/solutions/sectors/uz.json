@@ -1,0 +1,86 @@
+{
+  "kafe-va-restoran-brendingi": {
+    "title": "Kafe va restoranlar uchun logotip va firma uslubi",
+    "description": "Kafe yoki restoraningiz uchun logotip va firma uslubi tanlang. Belif va Shirona misolida peshlavha, stakan va qutidagi dizaynni ko‘ring, narxlarni solishtiring.",
+    "heading": "Kafe va restoranlar uchun brending",
+    "lead": "Mehmon ko‘chada ko‘rgan qahvaxonasini stakandagi belgidan ham tanisin. Peshlavha, menyu va olib ketiladigan taom qadoqlari uchun rang, shrift va naqshlarni bir uslubga keltiramiz.",
+    "link": "Kafe va restoran brendingi",
+    "cta": "Firma uslubini muhokama qilish",
+    "cases": [
+      "Belif peshtoqi, qahva stakani va pishiriq qutisida bir xil terrakota va qaymoqrang tuslarni ishlatdik.",
+      "Shirona Café & Bakery uchun nom va logotip ishlab chiqdik. Firma uslubini qanday qo‘llashni brendbukda ko‘rsatdik."
+    ],
+    "guideTitle": "Ochilishgacha qaysi ishlarni bajarish kerak?",
+    "steps": [
+      {
+        "title": "Ko‘chadan ko‘rinadigan nom",
+        "text": "Peshlavha suratini yuboring. Nom qayerdan o‘qilishi kerakligini va logotip uchun qancha joy borligini ko‘rib chiqamiz."
+      },
+      {
+        "title": "Mehmon qo‘liga oladigan narsalar",
+        "text": "Qahvaxonaga stakan va pishiriq qutisi, restoranga esa menyu va xodimlar formasi muhim bo‘lishi mumkin. Avval kerak bo‘ladigan maketlarni birga tanlaymiz."
+      },
+      {
+        "title": "Keyingi filial uchun qoidalar",
+        "text": "Filiallar ochishni rejalashtirsangiz, ranglar, shriftlar va logotipdan foydalanish qoidalarini brendbukda jamlashni tavsiya qilamiz."
+      }
+    ],
+    "priceIntro": "Logotipingiz tayyor bo‘lsa, firma uslubidan boshlang. Yangi logotip va brendbuk alohida hisoblanadi.",
+    "faqs": [
+      {
+        "q": "Hozirgi logotipimizni saqlab qolsak bo‘ladimi?",
+        "a": "Ha. Logotip faylini yuboring. Unga mos ranglar, shriftlar va grafik elementlarni tanlaymiz."
+      },
+      {
+        "q": "Menyu va stakan dizayni narxga kiradimi?",
+        "a": "Kerakli maketlarni oldindan kelishib, ro‘yxatini shartnomaga kiritamiz. Menyu sahifalari soni va stakan o‘lchamlarini aytsangiz, ish hajmini aniqlaymiz."
+      },
+      {
+        "q": "Kafe hali ochilmagan bo‘lsa, nimani yuboray?",
+        "a": "Manzil, bino surati yoki chizmasi, menyu qoralamasi va rejalashtirilgan ochilish sanasini yuboring. Bor ma’lumotingizdan boshlaymiz."
+      }
+    ]
+  },
+  "oziq-ovqat-qadoqlari": {
+    "title": "Oziq-ovqat mahsulotlari uchun qadoq dizayni va narxlari",
+    "description": "Bitta mahsulot yoki butun turkum uchun qadoq dizayni. Ta’m va hajmni ajratish, bosmaga tayyor fayllar va qo‘shimcha turlarga moslashtirish narxlarini ko‘ring.",
+    "heading": "Oziq-ovqat uchun qadoq dizayni",
+    "lead": "Xaridor javonda brendingizni tanib, kerakli ta’mni tez topishi uchun qadoqni loyihalaymiz. Avval bitta mahsulot dizaynini tayyorlaymiz, keyin uni boshqa ta’m va hajmlarga moslaymiz.",
+    "link": "Oziq-ovqat qadog‘i",
+    "cta": "Qadoq dizayni narxini bilish",
+    "cases": [
+      "Rash Milk uchun MIRO siroklarining to‘rt xil ta’mini rang va meva tasviri bilan ajratdik. Logotip har bir qadoqning markazida turadi.",
+      "Sarmilk saryog‘i qadog‘ida ham, yetkazib berish mashinalarida ham bir xil ko‘k va oq ranglar hamda to‘lqinli «S» belgisini qo‘lladik."
+    ],
+    "guideTitle": "Mahsulot turlarini javonda qanday ajratamiz?",
+    "steps": [
+      {
+        "title": "Birinchi qadoq",
+        "text": "Old tomonda mahsulot nomi, ta’mi va vazni qaysi tartibda ko‘rinishini belgilaymiz. Dizaynni 3D tasvirda ko‘rib chiqasiz."
+      },
+      {
+        "title": "Har bir ta’mning o‘z belgisi",
+        "text": "Logotip va asosiy yozuvlar joyini saqlab, ta’mlarni rang, nom va tasvir bilan ajratamiz. Hajm o‘zgarsa, maketni yangi o‘lchamga moslaymiz."
+      },
+      {
+        "title": "Bosmaga tayyorgarlik",
+        "text": "Har bir maketga siz bergan tarkib, saqlash muddati va shtrix-kodni joylaymiz. Texnik chizma va bosmaxona uchun fayllarni tayyorlaymiz."
+      }
+    ],
+    "priceIntro": "Asosiy narx bir turdagi mahsulot uchun. Har bir qo‘shimcha turga moslashtirish narxi qadoq shakli va ish hajmiga bog‘liq.",
+    "faqs": [
+      {
+        "q": "Bir mahsulotning to‘rtta ta’mi bor. Narx qanday hisoblanadi?",
+        "a": "Qadoq shakli va uslubi bir xil bo‘lsa, bitta asosiy dizayn va uchta moslashtirishni hisoblaymiz."
+      },
+      {
+        "q": "Narxni aniqlash uchun nima yuboray?",
+        "a": "Mahsulotlar ro‘yxati, ta’mlari, vazni va qadoq o‘lchamlarini yuboring. Bosmaxona chizmasi yoki mavjud qadoq surati bo‘lsa, ilova qiling."
+      },
+      {
+        "q": "Bosmaxonaga nima topshiraman?",
+        "a": "Har bir kelishilgan mahsulot turi uchun texnik chizma va bosmaga tayyor maket olasiz. Asosiy dizaynning 3D tasviridan taqdimotda ham foydalana olasiz."
+      }
+    ]
+  }
+}

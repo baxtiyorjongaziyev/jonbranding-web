@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { fetchPortfolioList } from '@/lib/data/portfolio';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { getAllPostSlugs } from '@/lib/blog-posts';
+import { solutionPath, solutionSlugs } from '@/lib/solutions/catalog';
 import {
   defaultLocale,
   getLocalizedAbsoluteUrl,
@@ -38,6 +39,7 @@ const staticRoutes = [
   '/xizmatlar/brandbook',
   '/xizmatlar/patent',
   '/xizmatlar/patent-kalkulyatori',
+  ...solutionSlugs.map(solutionPath),
 ] as const;
 
 function localizedUrl(lang: Locale, route: string) {

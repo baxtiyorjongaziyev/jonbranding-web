@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { ArrowRight, Calculator, Sparkles } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { resolveBlogCtaTarget } from '@/lib/blog-cta';
+import { trackCtaClick } from '@/lib/analytics';
+import solutionLabels from '@/locales/solutions/ui.json';
 
 export interface BlogPostCtaCopy {
   ctaTitle: string;
@@ -33,14 +35,16 @@ interface BlogPostCtaProps {
 export function BlogPostCta({ lang, slug, title, keywords, copy, service }: BlogPostCtaProps) {
   const target = resolveBlogCtaTarget({ slug, title, keywords });
   const serviceLabel = service?.label ?? copy[target.serviceKey];
-  const secondaryLabel = service?.label ?? copy[target.secondaryKey];
+  const servicePath = service?.href ?? target.href;
+  const shopGuide = slug === 'dokonga-nom-tanlash' && servicePath === '/xizmatlar/neyming';
+  const secondaryLabel = shopGuide ? solutionLabels[lang].shopAction : (service?.label ?? copy[target.secondaryKey]);
 
   const handleConsultClick = () => {
     window.dispatchEvent(
       new CustomEvent('openContactModal', {
         detail: {
           section: 'blog_post_cta',
-          source: `blog_${service?.topic ?? target.cluster}`,
+          source: shopGuide ? 'blog_shop_naming' : `blog_${service?.topic ?? target.cluster}`,
           service: serviceLabel,
           intent: 'consultation',
         },
@@ -79,7 +83,13 @@ export function BlogPostCta({ lang, slug, title, keywords, copy, service }: Blog
         </button>
 
         <Link
-          href={getLocalizedPath(lang, service?.href ?? target.href)}
+          href={getLocalizedPath(lang, servicePath)}
+          onClick={shopGuide ? () => trackCtaClick({
+            ctaText: secondaryLabel,
+            section: 'blog_post_cta',
+            source: 'shop_guide_to_naming',
+            page: getLocalizedPath(lang, `/blog/${slug}`),
+          }) : undefined}
           className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-white transition-colors duration-200 hover:border-white/40 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
           {service

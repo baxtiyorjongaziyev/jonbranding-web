@@ -3,6 +3,7 @@ import TopicLinks from '@/components/sections/topic-links';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import CorporateClient from './corporate-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
+import RelatedSolutions from '@/components/service-landing/related-solutions';
 import { VISUAL_IDENTITY_PAGE } from '@/lib/service-pages/visual-identity';
 import { VISUAL_IDENTITY_PAGE_RU } from '@/lib/service-pages/ru/visual-identity';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
@@ -57,10 +58,13 @@ export default async function Page(props: Props) {
       />
       {/* Uzbek-first: zamonaviy ServiceLanding sahifasi */}
       {isRich ? (
-        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'} />
+        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'}>
+          <RelatedSolutions lang={lang as Locale} topic="identity" />
+        </ServiceLanding>
       ) : (
         <>
           <CorporateClient lang={lang as Locale} translations={dictionary.corporateStylePage} />
+          <RelatedSolutions lang={lang as Locale} topic="identity" />
           {facts && labels && (
             <LocalizedServiceFacts lang={lang as Locale} serviceId="visual-identity" copy={facts} labels={labels} />
           )}
