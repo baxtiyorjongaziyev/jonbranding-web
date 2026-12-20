@@ -60,11 +60,14 @@ function LinkList({ links, heading }: { links: Destination[]; heading: string })
   );
 }
 
-const TopicLinks: FC<Props> = async ({ lang, topic, currentSlug, calculator }) => {
-  const locale = locales.find(item => item === lang) ?? 'uz';
-  const [{ topicLinks: copy, header }, posts] = await Promise.all([
-    getDictionary(locale), publishedArticles(locale),
-  ]);
+type NavigationProps = Omit<Props, 'lang'> & {
+  locale: Locale;
+  dictionary: Awaited<ReturnType<typeof getDictionary>>;
+  posts?: ArticleReference[];
+};
+
+export function TopicNavigation({ locale, dictionary, posts = [], topic, currentSlug, calculator }: NavigationProps) {
+  const { topicLinks: copy, header } = dictionary;
   const { price, label } = serviceTopics[topic];
   const service = topicDestination(topic, locale);
   const link = (path: string, text: string) => ({ href: getLocalizedPath(locale, path), label: text });
@@ -100,6 +103,12 @@ const TopicLinks: FC<Props> = async ({ lang, topic, currentSlug, calculator }) =
       </div>
     </aside>
   );
+}
+
+const TopicLinks: FC<Props> = async ({ lang, ...props }) => {
+  const locale = locales.find(item => item === lang) ?? 'uz';
+  const [dictionary, posts] = await Promise.all([getDictionary(locale), publishedArticles(locale)]);
+  return <TopicNavigation {...props} locale={locale} dictionary={dictionary} posts={posts} />;
 };
 
 export default TopicLinks;

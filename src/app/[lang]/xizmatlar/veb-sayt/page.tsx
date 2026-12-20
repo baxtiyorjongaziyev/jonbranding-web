@@ -1,5 +1,5 @@
 import { getDictionary, type Locale } from '@/lib/dictionaries';
-import TopicLinks from '@/components/sections/topic-links';
+import { TopicNavigation } from '@/components/sections/topic-links';
 import { getLocalizedPath, getLocalizedAbsoluteUrl, getLocaleAlternates } from '@/lib/i18n/locale';
 import WebsiteLanding from './request';
 
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function WebsitePage({ params }: Props) {
   const { lang } = await params;
-  const { websiteDevelopment: copy } = await getDictionary(lang);
-  const { salesFlow, contactModal, faq, oishaWidget } = await getDictionary(lang);
+  const dictionary = await getDictionary(lang);
+  const { websiteDevelopment: copy, salesFlow, contactModal, faq, oishaWidget } = dictionary;
   const labels = {
     name: contactModal.fields.name.label, phone: contactModal.fields.phone.label,
     consultation: salesFlow.consultation, submit: salesFlow.cta, privacy: salesFlow.privacy,
@@ -29,7 +29,7 @@ export default async function WebsitePage({ params }: Props) {
   return (
     <>
       <WebsiteLanding labels={labels} lang={lang} copy={copy} exampleHref={getLocalizedPath(lang, '/xizmatlar/logo-dizayni')} />
-      <TopicLinks lang={lang} topic="website" />
+      <TopicNavigation locale={lang} dictionary={dictionary} topic="website" />
     </>
   );
 }

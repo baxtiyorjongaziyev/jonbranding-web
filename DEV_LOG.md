@@ -5,6 +5,7 @@
 - `docs/SEO_TOPIC_MAP.md` 11 yo‘nalish va 5 xil savolni ko‘rsatadi. Bosh sahifa va xizmatlar ro‘yxati, xizmat sahifalari, patent kalkulyatori va blog o‘zaro bog‘landi. Mavzular `src/lib/service-topics.ts` da, havolalar `topic-links.tsx` da. Til va nashr holati hisobga olinadi.
 - Blog avtomatiga Markdown indeksi va takroriy sarlavha tekshiruvi qo‘shildi. CMS kontenti o‘zgarmadi. Ko‘rikdan so‘ng inglizcha va xitoycha patent havolalari shu tillardagi tariflarga, blogdan murojaat manbasi tanlangan xizmatga moslandi.
 - Mahalliy tekshiruvlar — TypeScript, mavzu navigatsiyasi, xizmatlar ro‘yxati va maqola takrori sinovlari. Impeccable ishlab chiqarish kodida muammo topmadi, ikki eski testdagi rasm o‘rinbosarlarini belgiladi. Yakuniy CI va nashr natijasi GitHub Actions’da tekshiriladi.
+- Birinchi `verify:fast` da Windows ishchi jarayonlari vaqt chegarasiga yetdi va veb-sayt sahifasining 11 testi kontentni topa olmadi. Veb-sayt uchun ichki bo‘lim havolalari endi CMS so‘rovini kutmaydi. Tegishli to‘rtta fayldagi 23 test bir oqimda o‘tdi.
 
 ## 2026-12-06 — CSP nonce, 1-bosqich (Report-Only)
 - Maqsad: `script-src` dan `'unsafe-inline'` ni olib tashlash. Bu bosqichda majburiy CSP o'zgarmaydi.
