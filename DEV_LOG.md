@@ -1,3 +1,11 @@
+## 2026-12-20 — SEO xaritasidagi to‘rtta material va bepul neyming chek-listi
+
+- #516 dan keyingi holat tekshirildi. Yangi taqqoslashlar blogga, javon namunalari va hisobot tegishli xizmat sahifalariga, bepul chek-list esa neyming sahifasi va “7 qoida” maqolasiga mo‘ljallandi.
+- Ikki qo‘llanma to‘rt tilda yozildi, Cloudflare indekslari yangilandi. Blog avtomati neyming-8 va car-wrap-4 savollarini mavjud qo‘llanmalarga bog‘laydi.
+- ESVIRO qadog‘ida javon tasmasi, vobler va stoper joylashuvlarini almashtirish mumkin. Bu namoyish maketlari. Targeting hisobotida faqat yaxlitlangan nisbiy farqlar berildi. Kalkulyator foydalanuvchi qiymatlarini qurilmada hisoblaydi.
+- Yetti sinovli chek-list va to‘ldiriladigan to‘rtta bir betlik PDF qo‘shildi. Har bir PDFda 9 maydon, bitta lokal xizmat havolasi va belgilash funksiyasi tekshirildi. O‘zbek va xitoy nusxalari ko‘zdan kechirildi.
+- TypeScript va o‘zgarishga tegishli 65 test o‘tdi. Umumiy sinovlar va nashr holati GitHub tekshiruvlarida qayd etiladi.
+
 ## 2026-12-20 — Qidiruv niyatiga mos sahifalar
 
 - Do‘kon qo‘llanmasidan neyming xizmatiga o‘tish (`cta_clicked`, `shop_guide_to_naming`) va maslahat shaklini ochish (`blog_shop_naming`) alohida kuzatiladi. Ularning hech biri tasdiqlangan arizaga tenglashtirilmaydi.

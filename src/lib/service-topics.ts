@@ -8,6 +8,7 @@ export const serviceTopics = {
     href: '/xizmatlar/neyming', price: '/narxlar#service-naming', label: 'naming',
     articles: [
       'kuchli-brend-nomini-tanlash-uchun-7-qoida',
+      'kompaniya-va-mahsulot-nomi',
       'naming-jarayoni',
       'neyming-jarayoni-brend-nomi-tanlash-bosqichlari',
       'brend-nomi-tanlash-mukammal-nomning-6-ta-belgisi',
@@ -97,6 +98,7 @@ export const serviceTopics = {
     href: '/xizmatlar/car-wrap-design', price: '/xizmatlar/car-wrap-design#car-wrap-tariffs', label: 'wrap',
     articles: [
       'avtomobil-brendlash-toshkentda-harakatlanuvchi-reklama',
+      'avtomobilni-toliq-yoki-qisman-brendlash',
       'car-wrap-dizaynida-oqiladigan-masofa-va-kontrast-qoidalari',
       'mashinaga-reklama-yetkazib-berish-xizmati-uchun-car-wrap',
       'brend-identifikatsiyasi-nima',
@@ -145,7 +147,8 @@ export function relatedArticles(
   const preferred = articles.map(slug => translatedBlogSlug(lang, slug));
   const recent = published.filter(post => post?.relatedService === href).map(post => post.slug);
   // Keep two editorial picks up front and leave room for the latest article.
-  const order = [...preferred.slice(0, 2), ...recent, ...preferred.slice(2)];
+  const picks = currentSlug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida' ? 3 : 2;
+  const order = [...preferred.slice(0, picks), ...recent, ...preferred.slice(picks)];
   const links = [];
   for (const slug of new Set(order)) {
     const post = bySlug.get(slug);
@@ -155,7 +158,7 @@ export function relatedArticles(
       const shop = 'dokonga-nom-tanlash';
       const rules = 'kuchli-brend-nomini-tanlash-uchun-7-qoida';
       if (slug === shop && (!currentSlug || currentSlug === rules)) continue;
-      if (currentSlug === shop && slug === rules) continue;
+      if ((currentSlug === shop || currentSlug === 'kompaniya-va-mahsulot-nomi') && slug === rules) continue;
     }
     links.push({ href: getLocalizedPath(lang, '/blog/' + slug), label: post.title });
     if (links.length === (currentSlug ? 2 : 3)) break;

@@ -27,6 +27,7 @@ import {
 } from '@/lib/blog-posts';
 import { articleTopic, serviceTopics, topicDestination } from '@/lib/service-topics';
 import TopicLinks from '@/components/sections/topic-links';
+import NamingChecklist from '@/components/sections/naming-checklist';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
 import { absoluteBlogImage, BLOG_COVER_HEIGHT, BLOG_COVER_WIDTH, getBlogCoverImage } from '@/lib/blog-cover';
@@ -310,10 +311,13 @@ export default async function BlogPostPage(props: Props) {
         )}
 
         {slug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida' && (
-          <Link href={getLocalizedPath(safeLang, '/blog/dokonga-nom-tanlash')}
-            className="mt-6 flex min-h-12 items-center border-y border-neutral-200 py-4 text-lg font-semibold text-[var(--at-accent)] underline underline-offset-4">
-            {solutionLabels[safeLang].shop}
-          </Link>
+          <>
+            <NamingChecklist lang={safeLang} />
+            <Link href={getLocalizedPath(safeLang, '/blog/dokonga-nom-tanlash')}
+              className="mt-6 flex min-h-12 items-center border-y border-neutral-200 py-4 text-lg font-semibold text-[var(--at-accent)] underline underline-offset-4">
+              {solutionLabels[safeLang].shop}
+            </Link>
+          </>
         )}
 
         {faqItems.length > 0 && (

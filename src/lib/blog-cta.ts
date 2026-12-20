@@ -60,7 +60,7 @@ const CLUSTER_PATTERNS: Array<{ cluster: Exclude<BlogCtaCluster, 'branding'>; pa
   },
   {
     cluster: 'naming',
-    pattern: /naming|neyming|brend[- ]nom|dokonga-nom-tanlash|нейминг|命名/i,
+    pattern: /naming|neyming|brend[- ]nom|dokonga-nom-tanlash|kompaniya-va-mahsulot-nomi|нейминг|命名/i,
   },
   {
     cluster: 'brandbook',

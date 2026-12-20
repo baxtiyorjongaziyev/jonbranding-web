@@ -1,7 +1,7 @@
 'use client';
 
 import PricingSection from '@/components/service-landing/design-pricing';
-import type { FC } from 'react';
+import type { FC, ReactNode } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -88,10 +88,11 @@ function openContactModal(service: string) {
   window.dispatchEvent(new CustomEvent('openContactModal', { detail: { service, source: 'posm-materiallar_page', intent: 'project' } }));
 }
 
-const PosmMateriallarClient: FC<{ translations: PosmPageTranslations }> = ({ translations: t }) => {
+const PosmMateriallarClient: FC<{ translations: PosmPageTranslations; children?: ReactNode }> = ({ translations: t, children }) => {
   return (
     <div className="min-h-screen bg-slate-50 pt-20 text-slate-900">
       <HeroSection t={t} />
+      {children}
       <PricingSection anchor="posm-tariffs" openContactModal={openContactModal} service={t.hero.title} pricing={t.pricing} primaryCta={t.hero.primaryCta} />
       <ProblemSolutionSection problem={t.problem} solution={t.solution} />
       <IncludedSection included={t.included} />

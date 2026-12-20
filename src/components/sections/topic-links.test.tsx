@@ -34,7 +34,10 @@ describe('Service topic navigation', () => {
       { slug: 'naming-jarayoni', title: 'Нейминг', relatedService: '/xizmatlar/neyming' },
       { slug: '../draft', title: 'Hidden', relatedService: '/xizmatlar/neyming' },
     ], 'kuchli-brend-nomini-tanlash-uchun-7-qoida');
-    expect(results).toEqual([{ label: 'Нейминг', href: '/ru/blog/naming-jarayoni' }]);
+    expect(results).toEqual([
+      { label: markdown.ru.find(post => post.slug === 'kompaniya-va-mahsulot-nomi')?.title, href: '/ru/blog/kompaniya-va-mahsulot-nomi' },
+      { label: 'Нейминг', href: '/ru/blog/naming-jarayoni' },
+    ]);
     expect(relatedArticles('patent', 'ru', markdown.ru)[0].href)
       .toBe('/ru/blog/rukovodstvo-po-registratsii-tovarnogo-znaka');
   });

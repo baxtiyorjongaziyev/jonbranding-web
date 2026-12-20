@@ -75,7 +75,7 @@ describe('topics', () => {
 
   it('recognizes the intent of older Uzbek guides despite different titles', () => {
     const topics = allTopics();
-    for (const id of ['neyming-1', 'neyming-2', 'brendbuk-1', 'firma-uslubi-1', 'firma-uslubi-3', 'patent-1', 'patent-8']) {
+    for (const id of ['neyming-1', 'neyming-2', 'neyming-8', 'car-wrap-4', 'brendbuk-1', 'firma-uslubi-1', 'firma-uslubi-3', 'patent-1', 'patent-8']) {
       const topic = topics.find((item) => item.id === id)!;
       expect(isDuplicateTopic(topic, markdownIndex.uz), id).toBe(true);
       expect(isDuplicateTopic(topic, []), id).toBe(false);

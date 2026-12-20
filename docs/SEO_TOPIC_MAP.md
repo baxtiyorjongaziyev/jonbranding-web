@@ -27,20 +27,20 @@ flowchart TD
 
 ## 11 xizmat va 5 xil savol
 
-Birinchi ustundagi sahifa xizmat buyurtmasi uchun asosiy manzil. **Toshkentda kim bajaradi?** degan savolga ham shu sahifa javob beradi. Manzil va bog‘lanish usullari uchun umumiy [Aloqa](https://www.jonbranding.uz/aloqa) sahifasi bor. Jadvaldagi mahalliy iboralar qidiruv niyatini tushuntiruvchi misollar. **Reja** belgisi yangi material taklifini bildiradi.
+Birinchi ustundagi sahifa xizmat buyurtmasi uchun asosiy manzil. **Toshkentda kim bajaradi?** degan savolga ham shu sahifa javob beradi. Manzil va bog‘lanish usullari uchun umumiy [Aloqa](https://www.jonbranding.uz/aloqa) sahifasi bor. Jadvaldagi mahalliy iboralar qidiruv niyatini tushuntiruvchi misollar.
 
 | Xizmat | Qanday? | Toshkentda kimga murojaat qilaman? | Qancha turadi? | Qanday farqi bor? | Qaysi namuna mos? |
 | --- | --- | --- | --- | --- | --- |
 | [Brend strategiyasi][strategy] | [Strategiya asoslari][strategy-guide] | Brend bo‘yicha maslahatchi | [Strategiya narxi][strategy-price] | [Strategiyadan oldin va keyin][strategy-compare] | [Den Aroma][den] |
-| [Neyming][naming] | [Nom tanlashning 7 qoidasi][rules] | Nom ishlab chiqadigan agentlik | [Neyming narxi][naming-price] | Reja · kompaniya va mahsulot nomi qachon farqlanadi? | [Bekmarketdan Zayyanga][zayyan] |
+| [Neyming][naming] | [Nom tanlashning 7 qoidasi][rules] | Nom ishlab chiqadigan agentlik | [Neyming narxi][naming-price] | [Kompaniya va mahsulot nomi][company-product] | [Bekmarketdan Zayyanga][zayyan] |
 | [Logotip][logo] | [5 ta xatodan saqlanish][logo-guide] | Logotip dizayneri | [Logotip narxi][logo-price] | [Logotip yoki firma uslubi][logo-compare] | [Feel It][feel] |
 | [Firma uslubi][identity] | [Uslubning 7 elementi][identity-guide] | Firma uslubini ishlab chiqadigan studiya | [Firma uslubi narxi][identity-price] | [Qachon logotipning o‘zi yetmaydi?][logo-compare] | [Jafiko Light][jafiko] |
 | [Brendbuk][book] | [Brendbuk kimga kerak?][book-guide] | Brendbuk tayyorlaydigan agentlik | [Brendbuk narxi][book-price] | [Brendbuk yoki qisqa qo‘llanma][book-compare] | [Shirona][shirona] |
 | [Qadoq dizayni][pack] | [Javonda qanday ajralib turish mumkin?][pack-guide] | Qadoq dizayneri | [Bitta mahsulot][pack-price] | [Qo‘shimcha turga moslashtirish][extra-price] | [Rash Milk][rash] |
 | [Tovar belgisi][trademark] | [Ro‘yxatdan o‘tkazish bosqichlari][trademark-guide] | Tovar belgisi bo‘yicha mutaxassis | [Xarajatni hisoblash][calc] | [Oddiy va tezkor tartib][trademark-compare] | [Guvohnoma namunalari][certs] |
-| [POSM materiallari][posm] | [Savdo nuqtasi dizayni][posm-guide] | Do‘kon reklama materiallari dizayneri | [POSM tariflari][posm-price] | [Vobler, stoper va shelf-talker][posm-compare] | Reja · javondagi haqiqiy maketlar |
-| [Avtomobil reklamasi][car] | [Yozuv masofadan qanday o‘qiladi?][car-guide] | Mashina reklamasi dizayneri | [Dizayn tariflari][car-price] | Reja · to‘liq yoki qisman qoplash | [Yetkazib berish xizmati misoli][car-example] |
-| [Targeting][ads] | [Reklamani yo‘lga qo‘yish bosqichlari][ads] | Targetolog | [Oylik xizmat haqi][ads-price] | [Tariflar va platformalar][ads-price] | Reja · ma’lumotlari yashirilgan hisobot namunasi |
+| [POSM materiallari][posm] | [Savdo nuqtasi dizayni][posm-guide] | Do‘kon reklama materiallari dizayneri | [POSM tariflari][posm-price] | [Vobler, stoper va shelf-talker][posm-compare] | [Javondagi uchta POSM maketi][shelf] |
+| [Avtomobil reklamasi][car] | [Yozuv masofadan qanday o‘qiladi?][car-guide] | Mashina reklamasi dizayneri | [Dizayn tariflari][car-price] | [To‘liq yoki qisman qoplash][wrap-compare] | [Yetkazib berish xizmati misoli][car-example] |
+| [Targeting][ads] | [Reklamani yo‘lga qo‘yish bosqichlari][ads] | Targetolog | [Oylik xizmat haqi][ads-price] | [Tariflar va platformalar][ads-price] | [Video va suratli reklama hisoboti][report] |
 | [Veb-sayt][web] | [Saytni tekshirish][web-check] | Sayt ishlab chiqadigan jamoa | [Loyihaga narx so‘rash][web-quote] | [Lending yoki korporativ sayt][web-compare] | [Sayt namunalari][web-example] |
 
 ## Qaysi sahifani kuchaytiramiz?
@@ -48,7 +48,7 @@ Birinchi ustundagi sahifa xizmat buyurtmasi uchun asosiy manzil. **Toshkentda ki
 1. **Nom tanlash.** [7 qoida][rules] tanlash mezonlarini, [neyming jarayoni][process] esa agentlikning ish bosqichlarini tushuntirsin. [Yaxshi nomning 6 belgisi][signs] va [neyming bosqichlari][stages] shu savollarni qanchalik takrorlashini tekshirish kerak.
 2. **Logotip.** [Byudjetga ta’sir qiluvchi omillar][logo-cost] maqolasi xarajat sababini tushuntiradi. Amaldagi summani [narxlar sahifasidan][logo-price] ko‘rsatamiz. Logotip va firma uslubi uchun [bitta taqqoslash][logo-compare] kifoya.
 3. **Brendbuk.** [Brendbuk nima?][book-guide] sahifasi tushuncha va ehtiyojni tushuntirsin. [Tarkib][book-content] sahifasi xaridorga topshiriladigan bo‘limlarni tekshirishga yordam bersin.
-4. **Yangi materiallar.** Jadvaldagi rejalarni avval tegishli xizmat sahifasidagi savol-javob yoki namuna sifatida sinaymiz. Alohida sahifaga yetarli mustaqil mazmun va talab bo‘lsa, yangi maqola tayyorlaymiz. Mijoz ishlarini faqat ruxsat bilan ko‘rsatamiz.
+4. **Amaliy vositalar.** [Neyming chek-listi][checks] yettita sinovdan iborat. Mazkur [bepul PDF][checks-pdf]da ham nomni yozish va natijalarni belgilash mumkin. [POSM maketlari][shelf] bir xil qadoqda uchta joylashuvni namoyish qiladi. [Reklama hisobotida][report] tarixiy natijalar nisbati va alohida hisoblash vositasi bor.
 
 ## Tekshirish tartibi
 
@@ -58,6 +58,12 @@ Birinchi ustundagi sahifa xizmat buyurtmasi uchun asosiy manzil. **Toshkentda ki
 
 Xarita qidiruvdagi o‘rinni kafolatlamaydi. Har bir hudud yoki kalit so‘z varianti uchun bir xil sahifalarni ko‘paytirishdan saqlanamiz.
 
+[company-product]: https://www.jonbranding.uz/blog/kompaniya-va-mahsulot-nomi
+[wrap-compare]: https://www.jonbranding.uz/blog/avtomobilni-toliq-yoki-qisman-brendlash
+[shelf]: https://www.jonbranding.uz/xizmatlar/posm-materiallar#posm-javon
+[report]: https://www.jonbranding.uz/xizmatlar/targeting#targeting-report
+[checks]: https://www.jonbranding.uz/xizmatlar/neyming#neyming-chek-list
+[checks-pdf]: https://www.jonbranding.uz/downloads/neyming-uz.pdf
 [strategy]: https://www.jonbranding.uz/brand-strategy
 [strategy-guide]: https://www.jonbranding.uz/blog/brend-strategiyasi-muvaffaqiyat-poydevori
 [strategy-price]: https://www.jonbranding.uz/narxlar#service-brand-strategy
