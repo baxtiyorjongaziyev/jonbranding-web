@@ -19,7 +19,7 @@ describe('website storage with synthetic responses', () => {
     vi.stubEnv('VERCEL_ENV', undefined);
     vi.stubEnv('TRUSTED_PROXY', 'cloudflare');
     vi.stubEnv('OISHA_API_URL', 'https://oisha.jonbranding.uz/api/chat');
-    vi.stubEnv('OISHA_SECRET_KEY', 'synthetic-storage-test');
+    vi.stubEnv('OISHA_WEBSITE_STORAGE_KEY', 'synthetic-storage-test');
     requestHeaders.mockResolvedValue(new Headers({ host: 'www.jonbranding.uz' }));
     transport.mockResolvedValue(Response.json({ rows: [{ ok: 1 }], rowsAffected: 0 }));
     vi.stubGlobal('fetch', transport);
@@ -63,19 +63,22 @@ describe('website storage with synthetic responses', () => {
     expect(transport.mock.calls[0][1].redirect).toBe('manual');
   });
 
-  it('supports Vercel production without Cloudflare bindings', async () => {
-    vi.stubEnv('VERCEL_ENV', 'production');
-    vi.stubEnv('TRUSTED_PROXY', undefined);
-    expect((await websiteStorage('health.ping')).rows[0].ok).toBe(1);
-    expect(requestHeaders).not.toHaveBeenCalled();
+  it('does not use the chat or lead credential for storage', async () => {
+    vi.stubEnv('OISHA_WEBSITE_STORAGE_KEY', undefined);
+    vi.stubEnv('OISHA_SECRET_KEY', 'synthetic-chat');
+    vi.stubEnv('OISHA_WEBSITE_LEAD_SECRET', 'synthetic-lead');
+    expect(isWebsiteStorageConfigured()).toBe(false);
+    await expect(websiteStorage('health.ping')).rejects.toThrow('unavailable');
+    expect(transport).not.toHaveBeenCalled();
   });
 
   it.each([
+    ['VERCEL_ENV', 'production'],
     ['VERCEL_ENV', 'preview'],
     ['VERCEL_ENV', 'development'],
     ['NODE_ENV', 'development'],
     ['NODE_ENV', 'test'],
-    ['OISHA_SECRET_KEY', ' '],
+    ['OISHA_WEBSITE_STORAGE_KEY', ' '],
     ['OISHA_API_URL', 'https://oisha.jonbranding.uz.invalid/'],
     ['OISHA_API_URL', 'invalid'],
     ['TRUSTED_PROXY', ''],

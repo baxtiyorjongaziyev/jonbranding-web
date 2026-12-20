@@ -189,3 +189,7 @@ Kartalar rasmning asl nisbatidan hisoblanadi. Kulrang bo‘sh joy olib tashlandi
 - Added a minimal no-store availability endpoint and tests for host selection, response handling, storage isolation and duplicate prevention. No lead submission or payout created in live systems.
 - Local verification passed 1,098 Vitest tests across 130 files with two workers and an extended timeout, TypeScript and four off-site backup checks. Verify the Oisha route first, followed by each production website and storage availability.
 - Cloudflare follow-up changed the fetch redirect mode to manual. Local Miniflare with a synthetic outbound service accepted a normal reply and rejected a 307 without a second network hop. 130 focused tests and TypeScript passed after the change.
+
+## 2026-12-20 — Codex — Isolate the production website credential
+- The owner uses the Cloudflare production website. The original chat credential was rejected by the storage route. Require a dedicated server-side binding. Block previews, the alternate host and local clients. Chat and lead secrets cannot authorize storage.
+- Verified 131 tests, TypeScript and a synthetic Miniflare transport check for success and rejected redirects. Wait for the matching Hetzner identity check before live verification. No production customer or payment test.
