@@ -48,7 +48,7 @@ export const uz: CredentialsCopy = {
     eyebrow: 'Neyming · Nom ishlab chiqish',
     title: 'Bozorga kiritgan va patentlangan nomlarimiz',
     intro:
-      'Nom — brendning bir umrlik poydevori. Biz ishlab chiqqan har bir nom 100% patentdan o‘tadi, xaridor ongida esda qoladi va sotuvga xizmat qiladi.',
+      'Nom variantlarini tovar belgilari bazasida dastlabki tekshiruvdan o‘tkazamiz, domen va ijtimoiy tarmoqlardagi nomlar band yoki bo‘shligini ko‘ramiz. Bu tekshiruv tovar belgisi ro‘yxatdan o‘tishini kafolatlamaydi.',
     fields: {
       SAVOD: 'Ta’lim & O‘quv markazi',
       SHIRONA: 'Kafe & Novvoyxona',
@@ -71,7 +71,7 @@ export const uz: CredentialsCopy = {
       VITON: 'Farmatsevtika',
     },
     facts: [
-      { value: '100%', label: 'Patentga toza tekshiruv (IMA bazasi)' },
+      { value: 'IMA', label: 'Tovar belgilari bo‘yicha dastlabki tekshiruv' },
       { value: '.uz / .com', label: 'Domen va username mavjudligi' },
       { value: '10 kun', label: 'Nom ishlab chiqish va taqdimot muddati' },
     ],
