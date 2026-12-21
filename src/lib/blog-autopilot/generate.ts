@@ -1,6 +1,7 @@
 // Gemini orqali bitta chuqur o'zbekcha maqola yozish.
 import { clientsLabel, FOUNDED_YEAR, projectsLabel, yearsLabel } from '@/lib/company-facts';
 import { geminiGenerateContent } from '@/lib/integrations/gemini-api';
+import { parseLlmJson } from '@/lib/llm-json';
 import { MIN_FAQ, MIN_WORDS, type GeneratedArticle, type QualityIssue } from './quality';
 import type { BlogTopic } from './topics';
 
@@ -42,9 +43,7 @@ FAQ kamida ${MIN_FAQ + 1} ta savoldan iborat bo'lsin va matnni so'zma-so'z takro
 }
 
 export function parseArticle(reply: string): GeneratedArticle {
-  const json = reply.match(/\{[\s\S]*\}/)?.[0];
-  if (!json) throw new Error('Gemini javobi JSON emas');
-  const data = JSON.parse(json) as Partial<GeneratedArticle>;
+  const data = parseLlmJson<Partial<GeneratedArticle>>(reply);
   return {
     title: String(data.title ?? '').trim(),
     description: String(data.description ?? '').trim(),
