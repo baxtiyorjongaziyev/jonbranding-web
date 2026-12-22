@@ -54,7 +54,7 @@ describe('canonical ownership', () => {
 
   it('portfolio case pages declare their own canonical', () => {
     expect(ownMetadataSource('portfolio/[slug]')).toMatch(
-      /getPageAlternates\(\s*\w+\s*,\s*`\/portfolio\/\$\{slug\}`\s*\)/,
+      /getPageAlternates\(\s*\w+\s*,\s*`\/portfolio\/\$\{slug\}`\s*[,)]/,
     );
   });
 });

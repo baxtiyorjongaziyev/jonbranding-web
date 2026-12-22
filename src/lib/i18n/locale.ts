@@ -39,13 +39,18 @@ export function getLocalizedAbsoluteUrl(baseUrl: string, locale: Locale, path = 
   return `${baseUrl}${getLocalizedPath(locale, path)}`;
 }
 
+/** Stable alternate set for the locales that are actually indexable at a route. */
+export function getAvailableLocaleAlternates(baseUrl: string, path: string, availableLocales: readonly Locale[]) {
+  const ordered = locales.filter(locale => availableLocales.includes(locale));
+  const xDefaultLocale = ordered[0];
+  return Object.fromEntries([
+    ...ordered.map(locale => [locale, getLocalizedAbsoluteUrl(baseUrl, locale, path)]),
+    ...(xDefaultLocale ? [['x-default', getLocalizedAbsoluteUrl(baseUrl, xDefaultLocale, path)]] : []),
+  ]) as Record<string, string>;
+}
+
 export function getLocaleAlternates(baseUrl: string, path = '') {
-  return Object.fromEntries(
-    [
-      ...locales.map((locale) => [locale, getLocalizedAbsoluteUrl(baseUrl, locale, path)]),
-      ['x-default', getLocalizedAbsoluteUrl(baseUrl, defaultLocale, path)],
-    ],
-  ) as Record<Locale | 'x-default', string>;
+  return getAvailableLocaleAlternates(baseUrl, path, locales) as Record<Locale | 'x-default', string>;
 }
 
 export function getLocale(request: NextRequest): Locale {

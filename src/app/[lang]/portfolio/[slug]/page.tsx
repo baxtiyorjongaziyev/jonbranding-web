@@ -23,7 +23,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { lang, slug } = await props.params;
   const safeLang = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as 'uz' | 'ru' | 'en' | 'zh';
 
-  const project = (await fetchPortfolioBySlug(slug)) ?? (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
+  const sanityProject = await fetchPortfolioBySlug(slug);
+  const project = sanityProject ?? (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
 
   if (!project) {
     return { title: 'Keys topilmadi' };
@@ -35,7 +36,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     keywords: project.seoKeywords?.length
       ? project.seoKeywords.join(', ')
       : `${project.client}, brending, keys, dizayn, case study, premium branding`,
-    alternates: getPageAlternates(safeLang, `/portfolio/${slug}`),
+    alternates: getPageAlternates(safeLang, `/portfolio/${slug}`, sanityProject ? locales : locales.filter(locale => Boolean(getPortfolioFallback(locale, slug)))),
   };
 }
 

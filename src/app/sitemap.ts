@@ -2,9 +2,10 @@ import type { MetadataRoute } from 'next';
 import { fetchPortfolioList } from '@/lib/data/portfolio';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { getAllPostSlugs } from '@/lib/blog-posts';
+import { blogAlternateLanguages } from '@/lib/i18n/blog-alternates';
 import { solutionPath, solutionSlugs } from '@/lib/solutions/catalog';
 import {
-  defaultLocale,
+  getAvailableLocaleAlternates,
   getLocalizedAbsoluteUrl,
   locales,
   type Locale,
@@ -47,16 +48,7 @@ function localizedUrl(lang: Locale, route: string) {
 }
 
 function getAlternates(route: string, availableLocales: readonly Locale[] = locales) {
-  const xDefaultLocale = availableLocales.includes(defaultLocale)
-    ? defaultLocale
-    : availableLocales[0];
-
-  return {
-    languages: Object.fromEntries([
-      ...availableLocales.map((lang) => [lang, localizedUrl(lang, route)]),
-      ['x-default', localizedUrl(xDefaultLocale, route)],
-    ]),
-  };
+  return { languages: getAvailableLocaleAlternates(BASE_URL, route || '/', availableLocales) };
 }
 
 type SanityPostSitemapRecord = {
@@ -66,7 +58,7 @@ type SanityPostSitemapRecord = {
   updatedAt?: string;
 };
 
-async function getSanityBlogEntries(): Promise<MetadataRoute.Sitemap> {
+async function getBlogEntries(): Promise<MetadataRoute.Sitemap> {
   let posts: SanityPostSitemapRecord[] = [];
   try {
     posts = await sanityFetch<SanityPostSitemapRecord[]>(
@@ -78,66 +70,34 @@ async function getSanityBlogEntries(): Promise<MetadataRoute.Sitemap> {
     }`,
       {},
       { tags: [SANITY_TAGS.all, SANITY_TAGS.post] },
-    );
+    ) ?? [];
   } catch (error) {
     console.error('[sitemap] Failed to fetch Sanity posts:', error);
-    return [];
   }
 
-  const postsBySlug = new Map<string, Set<Locale>>();
-  const lastModifiedBySlug = new Map<string, Date>();
-
-  posts.forEach(({ slug, lang, publishedAt, updatedAt }) => {
-    if (!slug) return;
-    if (!locales.includes(lang as Locale)) return;
-    const translatedLocales = postsBySlug.get(slug) ?? new Set<Locale>();
-    translatedLocales.add(lang as Locale);
-    postsBySlug.set(slug, translatedLocales);
-
-    const timestamp = updatedAt || publishedAt;
-    if (timestamp) {
-      const parsed = new Date(timestamp);
-      if (!Number.isNaN(parsed.getTime())) {
-        const current = lastModifiedBySlug.get(slug);
-        if (!current || parsed > current) lastModifiedBySlug.set(slug, parsed);
-      }
-    }
-  });
-
-  return Array.from(postsBySlug.entries()).flatMap(([slug, translatedLocales]) => {
-    const availableLocales = locales.filter((lang) => translatedLocales.has(lang));
-    const route = `/blog/${slug}`;
-
-    return availableLocales.map((lang) => ({
-      url: localizedUrl(lang, route),
-      lastModified: lastModifiedBySlug.get(slug),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-      alternates: getAlternates(route, availableLocales),
-    }));
-  });
-}
-
-function getMarkdownBlogEntries(): MetadataRoute.Sitemap {
-  const postsBySlug = new Map<string, Set<Locale>>();
-
-  getAllPostSlugs().forEach(({ slug, lang }) => {
-    if (!locales.includes(lang as Locale)) return;
-    const translatedLocales = postsBySlug.get(slug) ?? new Set<Locale>();
-    translatedLocales.add(lang as Locale);
-    postsBySlug.set(slug, translatedLocales);
-  });
-
-  return Array.from(postsBySlug.entries()).flatMap(([slug, translatedLocales]) => {
-    const availableLocales = locales.filter((lang) => translatedLocales.has(lang));
-    const route = `/blog/${slug}`;
-    return availableLocales.map((lang) => ({
-      url: localizedUrl(lang, route),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-      alternates: getAlternates(route, availableLocales),
-    }));
-  });
+  const records = new Map<string, { slug: string; lang: Locale; lastModified?: Date }>();
+  for (const { slug, lang, publishedAt, updatedAt } of [
+    ...getAllPostSlugs().map(record => ({ ...record, publishedAt: undefined, updatedAt: undefined })),
+    ...posts,
+  ]) {
+    if (!slug || !locales.includes(lang as Locale)) continue;
+    const locale = lang as Locale;
+    const key = localizedUrl(locale, '/blog/' + slug);
+    const date = new Date(updatedAt || publishedAt || '');
+    const lastModified = records.get(key)?.lastModified;
+    records.set(key, {
+      slug, lang: locale,
+      lastModified: !Number.isNaN(date.getTime()) && (!lastModified || date > lastModified) ? date : lastModified,
+    });
+  }
+  const available = Array.from(records.values());
+  return available.map(record => ({
+    url: localizedUrl(record.lang, '/blog/' + record.slug),
+    lastModified: record.lastModified,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+    alternates: { languages: blogAlternateLanguages(BASE_URL, available, record) },
+  }));
 }
 
 async function getPortfolioEntries(): Promise<MetadataRoute.Sitemap> {
@@ -201,13 +161,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     alternates: getAlternates(route, ['uz']),
   }));
 
-  const blogEntries = [
-    ...getMarkdownBlogEntries(),
-    ...(await getSanityBlogEntries()),
-  ];
-  const uniqueBlogEntries = Array.from(
-    new Map(blogEntries.map((entry) => [entry.url, entry])).values(),
-  );
+  const uniqueBlogEntries = await getBlogEntries();
 
   return [...staticPages, ...localizedStandalonePages, ...uzOnlyPages, ...uniqueBlogEntries, ...(await getPortfolioEntries())];
 }

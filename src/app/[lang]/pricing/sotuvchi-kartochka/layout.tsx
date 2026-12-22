@@ -1,3 +1,4 @@
+import { getAvailableLocaleAlternates } from '@/lib/i18n/locale';
 import type { Metadata } from 'next';
 import { FC, ReactNode } from 'react';
 
@@ -63,6 +64,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     },
     alternates: {
       canonical: canonicalUrl,
+      ...(isUz && { languages: getAvailableLocaleAlternates('https://www.jonbranding.uz', '/pricing/sotuvchi-kartochka', ['uz']) }),
     },
   };
 }

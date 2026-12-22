@@ -8,10 +8,9 @@ import { getDictionary, Locale } from '@/lib/dictionaries';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { PortableText } from '@portabletext/react';
 import { safeJsonStringify } from '@/lib/security';
-import { translatedBlogSlug } from '@/lib/i18n/blog-slugs';
+import { blogAlternateLanguages, blogCandidateSlugs, type BlogVariant } from '@/lib/i18n/blog-alternates';
 import solutionLabels from '@/locales/solutions/ui.json';
 import {
-  defaultLocale,
   getLocalizedAbsoluteUrl,
   getLocalizedPath,
   locales,
@@ -90,25 +89,20 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
   if (!post) return { title: 'Maqola topilmadi' };
 
-  const markdownLocales = getAllPostSlugs()
-    .filter((item) => locales.includes(item.lang as Locale) && item.slug === translatedBlogSlug(item.lang, slug))
-    .map((item) => item.lang as Locale);
-  let sanityLocales: Locale[] = [];
+  let sanityVariants: BlogVariant[] = [];
   try {
-    sanityLocales = await sanityFetch<Locale[]>(
-      `*[_type == "post" && !(_id in path("drafts.**")) && slug.current == $slug && language in $locales].language`,
-      { slug, locales },
+    sanityVariants = await sanityFetch<BlogVariant[]>(
+      `*[_type == "post" && !(_id in path("drafts.**")) && slug.current in $slugs && language in $locales] {
+        "slug": slug.current, "lang": language
+      }`,
+      { slugs: blogCandidateSlugs(slug), locales },
       { tags: [SANITY_TAGS.all, SANITY_TAGS.post] },
-    );
+    ) ?? [];
   } catch (error) {
     console.error('[blog] Failed to fetch translated locales:', error);
   }
-  const translatedLocales = Array.from(new Set([...markdownLocales, ...sanityLocales]));
-  const availableLocales = locales.filter((locale) => translatedLocales.includes(locale));
   const canonical = getLocalizedAbsoluteUrl(SITE_URL, safeLang, `/blog/${slug}`);
-  const xDefault = availableLocales.includes(defaultLocale)
-    ? defaultLocale
-    : safeLang;
+  const languages = blogAlternateLanguages(SITE_URL, [...getAllPostSlugs(), ...sanityVariants], { lang: safeLang, slug });
 
   return {
     title: { absolute: `${post.title} | Jon.Branding` },
@@ -116,13 +110,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     authors: [{ name: post.author || 'Baxtiyorjon Gaziyev', url: `${SITE_URL}/haqimizda` }],
     alternates: {
       canonical,
-      languages: Object.fromEntries([
-        ...availableLocales.map((locale) => [
-          locale,
-          getLocalizedAbsoluteUrl(SITE_URL, locale, `/blog/${translatedBlogSlug(locale, slug)}`),
-        ]),
-        ['x-default', getLocalizedAbsoluteUrl(SITE_URL, xDefault, `/blog/${translatedBlogSlug(xDefault, slug)}`)],
-      ]),
+      languages,
     },
     openGraph: {
       type: 'article',

@@ -1,3 +1,4 @@
+import { getLocaleAlternates } from '@/lib/i18n/locale';
 
 import type { Metadata } from 'next';
 import { FC, ReactNode } from 'react';
@@ -52,12 +53,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     },
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        'uz': 'https://www.jonbranding.uz/xizmatlar/logo-dizayni',
-        'ru': 'https://www.jonbranding.uz/ru/xizmatlar/logo-dizayni',
-        'en': 'https://www.jonbranding.uz/en/xizmatlar/logo-dizayni',
-        'zh': 'https://www.jonbranding.uz/zh/xizmatlar/logo-dizayni',
-      },
+      languages: getLocaleAlternates('https://www.jonbranding.uz', '/xizmatlar/logo-dizayni'),
     },
   };
 }

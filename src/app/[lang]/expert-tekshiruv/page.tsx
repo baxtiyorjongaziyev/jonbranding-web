@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { Locale } from '@/lib/dictionaries';
-import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
+import { getAvailableLocaleAlternates, getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
 import { safeJsonStringify } from '@/lib/security';
 import { EXPERT_CHECK_SERVICE } from '@/lib/sales-content';
 import ExpertCheckClient from './expert-check-client';
@@ -28,10 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
     robots: { index: lang === 'uz' || isRu, follow: true },
     alternates: {
       canonical: url,
-      ...((lang === 'uz' || isRu) && { languages: {
-        uz: getLocalizedAbsoluteUrl(BASE_URL, 'uz', ROUTE),
-        ru: getLocalizedAbsoluteUrl(BASE_URL, 'ru', ROUTE),
-      } }),
+      ...((lang === 'uz' || isRu) && { languages: getAvailableLocaleAlternates(BASE_URL, ROUTE, ['uz', 'ru']) }),
     },
     openGraph: {
       title,

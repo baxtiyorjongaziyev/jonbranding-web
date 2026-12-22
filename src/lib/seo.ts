@@ -1,6 +1,7 @@
 import { INSTAGRAM_URL, PHONE_E164 } from '@/lib/contacts';
 import {
-  getLocaleAlternates,
+  getAvailableLocaleAlternates,
+  locales,
   getLocalizedAbsoluteUrl,
   type Locale,
 } from '@/lib/i18n/locale';
@@ -39,10 +40,10 @@ export function pageTitle(title: string): string | { absolute: string } {
   return BRAND_MENTION.test(clean) ? { absolute: clean } : clean;
 }
 
-export function getPageAlternates(locale: Locale, path = '') {
+export function getPageAlternates(locale: Locale, path = '', availableLocales: readonly Locale[] = locales) {
   return {
     canonical: getLocalizedAbsoluteUrl(SITE_URL, locale, path),
-    languages: getLocaleAlternates(SITE_URL, path),
+    languages: getAvailableLocaleAlternates(SITE_URL, path, availableLocales),
   };
 }
 

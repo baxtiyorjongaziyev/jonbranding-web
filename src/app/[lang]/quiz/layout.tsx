@@ -1,3 +1,4 @@
+import { getLocaleAlternates } from '@/lib/i18n/locale';
 
 import type { Metadata } from 'next';
 import { FC, ReactNode } from 'react';
@@ -42,12 +43,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
     },
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        'uz': 'https://www.jonbranding.uz/quiz',
-        'ru': 'https://www.jonbranding.uz/ru/quiz',
-        'en': 'https://www.jonbranding.uz/en/quiz',
-        'zh': 'https://www.jonbranding.uz/zh/quiz',
-      },
+      languages: getLocaleAlternates('https://www.jonbranding.uz', '/quiz'),
     },
   };
 }

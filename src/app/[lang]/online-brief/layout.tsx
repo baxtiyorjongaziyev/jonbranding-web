@@ -1,3 +1,4 @@
+import { getLocaleAlternates } from '@/lib/i18n/locale';
 import type { Metadata } from 'next';
 import { FC, ReactNode } from 'react';
 import { getDictionary, Locale } from '@/lib/dictionaries';
@@ -41,12 +42,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
     },
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        'uz': 'https://www.jonbranding.uz/online-brief',
-        'ru': 'https://www.jonbranding.uz/ru/online-brief',
-        'en': 'https://www.jonbranding.uz/en/online-brief',
-        'zh': 'https://www.jonbranding.uz/zh/online-brief',
-      },
+      languages: getLocaleAlternates('https://www.jonbranding.uz', '/online-brief'),
     },
   };
 }

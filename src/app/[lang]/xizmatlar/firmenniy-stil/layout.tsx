@@ -1,3 +1,4 @@
+import { getLocaleAlternates } from '@/lib/i18n/locale';
 
 import type { Metadata } from 'next';
 import { FC, ReactNode } from 'react';
@@ -52,11 +53,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     },
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        'uz': 'https://www.jonbranding.uz/xizmatlar/firmenniy-stil',
-        'ru': 'https://www.jonbranding.uz/ru/xizmatlar/firmenniy-stil',
-        'en': 'https://www.jonbranding.uz/en/xizmatlar/firmenniy-stil',
-      },
+      languages: getLocaleAlternates('https://www.jonbranding.uz', '/xizmatlar/firmenniy-stil'),
     },
   };
 }

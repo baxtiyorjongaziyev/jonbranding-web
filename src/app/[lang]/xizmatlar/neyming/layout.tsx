@@ -1,3 +1,4 @@
+import { getLocaleAlternates } from '@/lib/i18n/locale';
 import type { Metadata } from 'next';
 import { FC, ReactNode } from 'react';
 import { getDictionary, Locale } from '@/lib/dictionaries';
@@ -52,12 +53,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     },
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        'uz': 'https://www.jonbranding.uz/xizmatlar/neyming',
-        'ru': 'https://www.jonbranding.uz/ru/xizmatlar/neyming',
-        'en': 'https://www.jonbranding.uz/en/xizmatlar/neyming',
-        'zh': 'https://www.jonbranding.uz/zh/xizmatlar/neyming',
-      },
+      languages: getLocaleAlternates('https://www.jonbranding.uz', '/xizmatlar/neyming'),
     },
   };
 }
