@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { pageview } from '@/lib/analytics/gtag';
 import { Toaster } from '@/components/ui/toaster';
-import { trackCtaClick, trackEvent } from '@/lib/analytics';
+import { trackCtaClick, trackEvent, trackMetaPageView } from '@/lib/analytics';
 import LeadModal from '@/components/sales/lead-modal';
 import { getSalesContent } from '@/lib/sales-content';
 
@@ -47,6 +47,8 @@ function AnalyticsTracker() {
   useEffect(() => {
     // Birinchi yuklanishdagi page_view'ni GA loader'ining `config` chaqiruvi yuboradi;
     // bu yerda faqat client-side navigatsiyalar — aks holda page_view ikki marta.
+    // Loader initial PageView and route updates share the same deduplication state.
+    trackMetaPageView();
     const isInitialLoad = isFirstRunRef.current;
     isFirstRunRef.current = false;
     const run = () => {

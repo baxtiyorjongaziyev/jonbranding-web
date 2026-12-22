@@ -7,6 +7,8 @@ declare global {
     };
     gtag?: (...args: any[]) => void;
     fbq?: (...args: any[]) => void;
+    jonMetaPageView?: () => void;
+    jonMetaLeadIds?: Set<string>;
     dataLayer?: any[];
     amplitude?: {
       track: (eventName: string, eventProperties?: Record<string, any>) => void;
