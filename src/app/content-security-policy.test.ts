@@ -52,6 +52,14 @@ describe('Content-Security-Policy', () => {
     }
   });
 
+
+  it('allows the Meta Pixel beacon via image and connect transports', async () => {
+    const csp = await readCsp();
+    const url = 'https://www.facebook.com/tr/?id=synthetic&ev=PageView';
+    expect(allows(csp.get('img-src'), url)).toBe(true);
+    expect(allows(csp.get('connect-src'), url)).toBe(true);
+  });
+
   it('allows Google Ads conversion and remarketing endpoints', async () => {
     const csp = await readCsp();
     expect(allows(csp.get('script-src'), 'https://www.googleadservices.com/pagead/conversion_async.js')).toBe(true);

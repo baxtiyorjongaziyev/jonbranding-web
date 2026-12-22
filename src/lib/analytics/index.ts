@@ -34,6 +34,18 @@ export const getGaClientId = () => {
   return `${parts[parts.length - 2]}.${parts[parts.length - 1]}`;
 };
 
+// Browser Meta events still require current consent, even if the SDK is already loaded.
+const canTrackMeta = () =>
+  typeof window !== 'undefined' &&
+  typeof document !== 'undefined' &&
+  /^(www\.)?jonbranding\.uz$/i.test(window.location.hostname) &&
+  /(?:^|;\s*)cookie_consent_accepted=true(?:;|$)/.test(document.cookie) &&
+  typeof window.fbq === 'function';
+
+export const trackMetaPageView = () => {
+  if (canTrackMeta()) window.jonMetaPageView?.();
+};
+
 const trackAmplitudeEvent = (eventName: string, eventProperties?: Record<string, any>) => {
   if (typeof window === 'undefined' || !window.amplitude) return;
 
@@ -77,8 +89,8 @@ export const trackEvent = ({ action, category, label, value, ...rest }: Analytic
   }
 
   try {
-    if (typeof window.fbq === 'function' && action !== 'generate_lead' && action !== 'lead_confirmed') {
-      window.fbq('trackCustom', action, {
+    if (canTrackMeta() && action !== 'generate_lead' && action !== 'lead_confirmed') {
+      window.fbq!('trackCustom', action, {
         content_category: category,
         content_name: label,
         value,
@@ -139,8 +151,8 @@ export const trackLead = (data: {
       });
     }
 
-    if (typeof window.fbq === 'function') {
-      window.fbq(
+    if (canTrackMeta() && !window.jonMetaLeadIds?.has(leadEventId)) {
+      window.fbq!(
         'track',
         'Lead',
         {
@@ -151,6 +163,7 @@ export const trackLead = (data: {
         },
         { eventID: leadEventId }
       );
+      (window.jonMetaLeadIds ??= new Set()).add(leadEventId);
     }
 
     trackAmplitudeEvent('Lead Generated', {

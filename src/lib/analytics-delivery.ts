@@ -105,6 +105,7 @@ export async function describeMetaError(response: Response, secret = ''): Promis
 async function deliver(
   request: () => Promise<Response>,
   describeError?: (response: Response) => Promise<string>,
+  confirmSuccess?: (response: Response) => Promise<boolean>,
 ): Promise<ChannelDelivery> {
   const startedAt = Date.now();
   try {
@@ -117,6 +118,9 @@ async function deliver(
         reason: describeError ? await describeError(response) : `http_${response.status}`,
         durationMs,
       };
+    }
+    if (confirmSuccess && !await confirmSuccess(response)) {
+      return { state: 'failed', statusCode: response.status, reason: 'meta_acceptance_unconfirmed', durationMs };
     }
     return { state: 'delivered', statusCode: response.status, durationMs };
   } catch (error) {
@@ -151,7 +155,11 @@ export async function runAnalyticsDeliveries(
   const metaPromise = env.OISHA_CAPI_URL || env.OISHA_CAPI_INGEST_SECRET
     ? deliverOishaCapi(data, env, fetcher)
     : metaAccessToken && metaPixelId
-    ? deliver(() => fetcher(`https://graph.facebook.com/v20.0/${metaPixelId}/events`, {
+    ? data.analyticsConsent !== true
+      ? Promise.resolve(skipped('consent_required'))
+      : typeof data.eventId !== 'string' || !data.eventId.trim()
+        ? Promise.resolve(skipped('missing_event_id'))
+        : deliver(() => fetcher(`https://graph.facebook.com/v25.0/${metaPixelId}/events`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -178,7 +186,10 @@ export async function runAnalyticsDeliveries(
           ...(testEventCode ? { test_event_code: testEventCode } : {}),
           access_token: metaAccessToken,
         }),
-      }), (response) => describeMetaError(response, metaAccessToken))
+      }), (response) => describeMetaError(response, metaAccessToken), async (response) => {
+        try { return (await response.json())?.events_received === 1; }
+        catch { return false; }
+      })
     : Promise.resolve(skipped());
 
   const ga4Promise = gaApiSecret
