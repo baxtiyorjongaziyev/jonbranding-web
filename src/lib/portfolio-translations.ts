@@ -144,8 +144,8 @@ export const CASE_DESCRIPTIONS: Readonly<Record<string, Record<TranslatedLang, s
     zh: '企业家俱乐部 Muborak Club 的标志与企业形象：由字母“M”组成的太阳，从会员证到花帽和旗帜。',
   },
   parfino: {
-    ru: 'Парфюмерный магазин работал под именем чужого бренда. Мы создали имя PARFINO, логотип и айдентику и зарегистрировали товарный знак.',
-    en: 'A perfume store was trading under another maker’s brand name. We created the name PARFINO, a logo and identity, and registered the trademark.',
+    ru: 'Парфюмерный магазин работал под именем чужого бренда. Мы придумали имя PARFINO, разработали логотип и айдентику и зарегистрировали товарный знак.',
+    en: 'A perfume store was trading under another maker’s brand name. We named it PARFINO, designed the logo and identity, and registered the trademark.',
     zh: '这家香水店此前使用其他厂商的品牌名。我们为其创建了 PARFINO 名称、标志与视觉形象，并完成商标注册。',
   },
   'perfona-logotip-va-brending': {
