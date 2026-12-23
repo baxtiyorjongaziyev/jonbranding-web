@@ -63,6 +63,17 @@ Ish turi kartochkada alohida yorliq bo'lib chiqadi, shuning uchun takrorlanmaydi
 - Bo'sh qolsa, kod o'zi yasaydi (`caseSeoTitle`): o'zbekchada Sanity'dagi to'liq `title`, ru/en/zh'da
   `{Brend} — {kategoriya nomi}`. Shuning uchun bitta brendning ikki keysi har xil kategoriyada bo'lsin.
 
+- Bir nechta eski keysning sarlavhasi kodda almashtirilgan: `src/data/case-meta-titles.json`.
+  Sanity'da `metaTitle` o'zgartirilsa, Sanity'dagi matn ustun bo'ladi.
+- `metaTitle` faqat o'zbekcha sahifada ishlaydi. ru/en/zh sarlavhasi kategoriyadan yasaladi.
+
+### Tavsif tarjimasi (ru, en, zh)
+
+- Sanity'da tavsif faqat o'zbekcha. Tarjimalar: `src/lib/portfolio-translations.ts` (`CASE_DESCRIPTIONS`), slug bo'yicha.
+- **Yangi keys qo'shilsa**, shu faylga uchta tarjimasini qo'shing. Aks holda ru/en/zh sahifada tavsif o'zbekcha chiqadi.
+- Sanity'da tavsif mazmuni o'zgarsa, tarjimani ham yangilang.
+- Uzunligi: ru/en 160, zh 90 belgigacha. Keys matnida yo'q natija yoki raqam yozilmaydi.
+
 ## 7. Qayerda tekshiriladi
 
 - `npm test` — `case-naming.test.ts` saytdagi zaxira keyslarni (`portfolio-fallbacks.ts`) shu standartga tekshiradi.

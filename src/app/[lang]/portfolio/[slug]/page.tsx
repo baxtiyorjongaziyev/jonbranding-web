@@ -24,7 +24,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { lang, slug } = await props.params;
   const safeLang = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as 'uz' | 'ru' | 'en' | 'zh';
 
-  const project = (await fetchPortfolioBySlug(slug)) ?? (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
+  const project = (await fetchPortfolioBySlug(slug, safeLang)) ?? (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
 
   if (!project) {
     return { title: 'Keys topilmadi' };
@@ -57,7 +57,7 @@ export default async function PortfolioDetailPage(props: Props) {
 
   const [dictionary, sanityProject] = await Promise.all([
     getDictionarySafe(safeLang),
-    fetchPortfolioBySlug(slug),
+    fetchPortfolioBySlug(slug, safeLang),
   ]);
 
   // Shablon keys Sanity'dagi to'liq keys bilan almashtirilgan bo'lsa — eski URL

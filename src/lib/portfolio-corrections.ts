@@ -1,3 +1,4 @@
+import caseMetaTitles from '@/data/case-meta-titles.json';
 import type { PortfolioProject } from '@/lib/portfolio-fallbacks';
 
 /**
@@ -12,6 +13,8 @@ export const DUPLICATE_PORTFOLIO_IDS = [
   '2aWf3QCMOiMohdaXTauWx1', // sarmilk-brend-identikasini-yaratish
   'V2a6kRsf39b2Ai1A2vNenW', // feel-it-sat-uchun-logo
   'v2QPAS0EbzGFgyFjtc1BJR', // savod-rebrending-keys
+  'Ev2lTaexZt4bJi6UGbKYpA', // arfadel (shablon matn, to'liq keys: portfolio-arfadel)
+  '67DdE3aKx6xHZlkgkBGaUC', // geonest (shablon matn, to'liq keys: portfolio-geonest)
 ];
 
 const CANONICAL_PORTFOLIO_SLUGS: Readonly<Record<string, string>> = {
@@ -110,7 +113,20 @@ const CORRECTIONS: Readonly<Record<string, Correction>> = {
   },
 };
 
+/**
+ * Standartga mos bo'lmagan Google sarlavhalari (docs/KEYS-NOMLARI.md, 6-bo'lim). `from` — CMS'dagi
+ * eski qiymat: CMS'da sarlavha o'zgartirilsa, bu yozuv ishlamaydi va CMS matni ustun.
+ */
+export const CASE_META_TITLES: Readonly<Record<string, { from: string; to: string }>> = caseMetaTitles;
+
 export function correctPortfolioProject<T extends PortfolioProject>(project: T): T {
+  const metaTitle = CASE_META_TITLES[project.slug];
+  return correctStaleText(
+    metaTitle && project.metaTitle === metaTitle.from ? { ...project, metaTitle: metaTitle.to } : project,
+  );
+}
+
+function correctStaleText<T extends PortfolioProject>(project: T): T {
   const correction = CORRECTIONS[project.slug];
   if (!correction) return project;
 
