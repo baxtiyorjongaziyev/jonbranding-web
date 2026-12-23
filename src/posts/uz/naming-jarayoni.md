@@ -21,10 +21,10 @@ Bu eng muhim bosqich. Bu yerda biz "shunchaki chiroyli nomlar ro'yxati"ni tuzmay
 *   **Neyming brifi:** Barcha ma'lumotlar asosida biz nomga qo'yiladigan talablar (masalan, "o'zbekcha bo'lishi kerak", "texnologik eshitilishi kerak", "qisqa bo'lishi kerak") ro'yxatini o'z ichiga olgan hujjatni tuzamiz.
 
 ### 2-bosqich: G'oyalar generatsiyasi (Brainstorm)
-Bu eng ijodiy qism. Biz neyming brifiga asoslanib, turli xil nomlash usullaridan foydalangan holda yuzlab variantlarni yaratamiz:
+Bu eng ijodiy qism. Biz neyming brifiga asoslanib, turli xil nomlash usullaridan foydalangan holda yuzlab variant o'ylab topamiz:
 *   **Metafora:** Brendning xususiyatini obrazli ifodalash (masalan, *Jaguar* — tezlik).
 *   **Tarkibiy:** Ikki so'zni birlashtirish (masalan, *FedEx* — Federal Express).
-*   **Ixtiro:** Mutlaqo yangi so'z yaratish (masalan, *Kodak*).
+*   **Ixtiro:** Mutlaqo yangi so'z o'ylab topish (masalan, *Kodak*).
 *   **Tavsifiy:** Brendning faoliyatini to'g'ridan-to'g'ri tavsiflash (masalan, *Uzbekistan Airways*).
 *   ...va boshqa ko'plab usullar.
 
@@ -54,4 +54,4 @@ Biz mijozga 3-5 ta eng kuchli, barcha tekshiruvlardan o'tgan nomlarni taqdim eta
 
 **MELAMUS.** Pardalar yo'nalishida ishlaydigan biznes uchun nom va logotip ishlab chiqildi.
 
-**Xulosa:** Ko'rib turganingizdek, neyming murakkab va ko'p qirrali jarayon. Brendingizga to'g'ri nom tanlash orqali siz uning kelajakdagi muvaffaqiyatiga mustahkam zamin yaratasiz. Bu ishni professionallarga ishonib topshirish — bu xarajat emas, balki oqilona sarmoyadir.
+**Xulosa:** Ko'rib turganingizdek, neyming murakkab va ko'p qirrali jarayon. Brendingizga to'g'ri nom tanlash orqali siz uning kelajakdagi muvaffaqiyatiga mustahkam zamin tayyorlaysiz. Bu ishni professionallarga ishonib topshirish — bu xarajat emas, balki oqilona sarmoyadir.

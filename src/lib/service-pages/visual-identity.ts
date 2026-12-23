@@ -95,7 +95,7 @@ export const VISUAL_IDENTITY_PAGE: ServicePageContent = {
   },
 
   process: {
-    title: `Firma uslubi qanday yaratiladi — ${visualIdentity.duration}`,
+    title: `Firma uslubi qanday ishlab chiqiladi — ${visualIdentity.duration}`,
     steps: [
       { title: 'Brif va tahlil', desc: 'Biznes maqsadlari, raqobatchilar va auditoriyani o‘rganamiz.' },
       { title: 'Vizual konsepsiya', desc: 'Ranglar palitrasi, shrift juftliklari va grafik elementlar taklif qilinadi.' },

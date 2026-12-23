@@ -27,7 +27,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   return {
     title: pageTitle(metadata?.title ? fill(metadata.title) : "Qadoq Dizayni | Professional Mahsulot Dizayni"),
-    description: metadata?.description ? fill(metadata.description) : "Mahsulotingizni javonda ajratib turadigan professional qadoq dizaynlari yaratamiz.",
+    description: metadata?.description ? fill(metadata.description) : "Mahsulotingizni rastada ajratib turadigan professional qadoq dizaynlarini tayyorlaymiz.",
     keywords: metadata?.keywords ? fill(metadata.keywords) : "qadoq dizayn, qadoqlash, mahsulot dizayni, brending, packaging design",
   };
 }

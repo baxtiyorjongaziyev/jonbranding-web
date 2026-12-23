@@ -17,7 +17,7 @@ Tanish holatmi?
 
 Muammo sizning mahsulotingizda emas. Muammo **brendingizda**.
 
-Men sizga haqiqiy hikoyani aytib beraman - qanday qilib bir biznesmen "3 atirchi" nomli oddiy do'konidan to'liq premium Den Aroma brendini yaratdi. Va bu faqat dizayn haqida emas.
+Men sizga haqiqiy hikoyani aytib beraman - qanday qilib bir biznesmen "3 atirchi" nomli oddiy do'konidan to'liq premium Den Aroma brendini qurdi. Va bu faqat dizayn haqida emas.
 
 ---
 
@@ -112,7 +112,7 @@ Oddiy ko'rinadi? Ha. Lekin bu birinchi qadam edi.
 
 Keyingi qadam - vizual identifikatsiya.
 
-Biz yaratdik:
+Biz ishlab chiqdik:
 - **Logo:** Oddiy, elegant, zamonaviy. Yulduzcha motivi - uniqueness va sehrli his.
 - **Rang palitrasi:** To'q yashil (premium, natural) va oltin (luxury, sifat)
 - **Tipografiya:** "den" - bold, kuchli. "aroma" - elegant, oqim
@@ -124,24 +124,24 @@ Lekin asosiy ish hali boshlanmagan edi.
 
 Mana eng muhim qism:
 
-**Premium brend - bu faqat logo emas. Bu har bir nuqtada yaratilgan tajriba.**
+**Premium brend - bu faqat logo emas. Bu har bir nuqtada o'ylangan tajriba.**
 
 Biz har bir "touch point"ni qayta ishladik:
 
 #### **Do'kon fasadi**
-Birinchi taassurot. Mijoz do'konni ko'rib, ichkariga kirishdan oldin - taassurot allaqachon yaratiladi.
+Birinchi taassurot. Mijoz do'konni ko'rib, ichkariga kirishdan oldin - taassurot allaqachon shakllanadi.
 
 Yangi fasad: Zamonaviy, minimal, premium. Den Aroma logotipi - aniq va professional.
 
 #### **Interer dizayni**
 Ichkariga kirgan mijoz nima his qilishi kerak? **"Bu oddiy do'kon emas, bu boutique."**
 
-Mebel, yoritish, ranglar, hatto musiqa - hamma narsa premium hisni yaratishi kerak.
+Mebel, yoritish, ranglar, hatto musiqa - hamma narsa premium hissini berishi kerak.
 
 #### **Qadoq - eng muhim element**
 Mijoz atirni uyiga olib ketganda nima ko'radi? Qadoq.
 
-Biz yaratdik:
+Biz ishlab chiqdik:
 - Premium atir idishlari (shisha sifati, qopqoq dizayni)
 - Etiketkalar (har bir detalni o'ylangan)
 - Qadoq qutilari (yashil rangda, embossed yulduzchalar)
@@ -170,7 +170,7 @@ Biz jamoani o'rgatdik:
 - Qanday qadoqlash (marosimli)
 - Qanday xayrlashish
 
-**Har bir detal premium tajriba yaratishi kerak.**
+**Har bir detal premium tajriba berishi kerak.**
 
 ---
 
@@ -237,7 +237,7 @@ Yoki u generik, unutiladigan?
 
 **Test:** Mijoz sovg'a berishni xohlaydimi?
 
-### 4. Sizning do'koningiz (yoki ofis, yoki website) premium tajriba yaratadimi?
+### 4. Sizning do'koningiz (yoki ofis, yoki website) premium tajriba beradimi?
 
 Yoki u oddiy, qiziq emas?
 
@@ -255,7 +255,7 @@ Va bu muammo sizning savdolaringizni, narxlaringizni, o'sishingizni cheklayapti.
 
 ---
 
-## Premium brend yaratishning 3 ta bosqichi
+## Premium brend qurishning 3 ta bosqichi
 
 Agar siz haqiqatan ham premium narx olmoqchi bo'lsangiz, mana aniq yo'l:
 
@@ -266,7 +266,7 @@ Agar siz haqiqatan ham premium narx olmoqchi bo'lsangiz, mana aniq yo'l:
 - Qiymat taklifi: Nega mijoz sizni tanlashi kerak?
 - Neyming (agar kerak bo'lsa): To'g'ri nom - to'g'ri boshlanish
 
-### Bosqich 2: Vizual identifikatsiya yaratish (2-4 hafta)
+### Bosqich 2: Vizual identifikatsiyani ishlab chiqish (2-4 hafta)
 
 - Logo dizayni
 - Rang palitrasi
@@ -338,7 +338,7 @@ Faqat qadoq emas.
 
 ## Jon Branding bilan ishlash: To'liq brending xizmatlari
 
-Biz Jon Branding'da **to'liq brend identifikatsiyasi** yaratamiz:
+Biz Jon Branding'da **to'liq brend identifikatsiyasini** ishlab chiqamiz:
 
 ✓ Brend strategiyasi
 ✓ Neyming (agar kerak bo'lsa)
@@ -352,7 +352,7 @@ Biz Jon Branding'da **to'liq brend identifikatsiyasi** yaratamiz:
 
 **9+ yillik tajriba. 500+ mijoz. 1000+ loyiha.**
 
-Va eng muhimi - biz faqat dizayn qilmaymiz. Biz **biznes natijalarini** yaratamiz.
+Va eng muhimi - biz faqat dizayn qilmaymiz. Biz **biznes natijasi** uchun ishlaymiz.
 
 Den Aroma kabi.
 

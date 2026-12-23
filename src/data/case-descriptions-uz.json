@@ -1,7 +1,43 @@
 {
+  "bekmarket-zayyan-naming-branding": {
+    "from": "hamda nomni patentlashda yordam berildi",
+    "to": "Bekmarket supermarketi yangi nom oldi: Zayyan. Nom, logotip va vizual uslubni ishlab chiqdik, nomni patentlashda ham yordam berdik."
+  },
+  "den-aroma-brend-transformatsiyasi": {
+    "from": "premium atir brendi yaratildi",
+    "to": "“3 atirchi” do'koni Den Aroma brendiga aylandi: yangi nom, logotip, to'q yashil va oltin rangdagi firma uslubi, qadoq va sovg'a sertifikati."
+  },
+  "fidda-by-sevara-kumush-brendi": {
+    "from": "korporativ uslubni yaratdik",
+    "to": "Sevara Silver yangi nom oldi: FIDDA, arabcha “kumush”. Nom, yulduzsimon belgi va yalpiz-yashil rangdagi firma uslubini ishlab chiqdik."
+  },
   "geonest": {
     "from": "Murakkab sohalar uchun sodda",
     "to": "Muhandislik, geologiya va landshaft loyihalash kompaniyasi Geonest Engineering uchun nom, logotip va firma uslubi. “G” harfida yer relyefi chiziqlari bor."
+  },
+  "jafiko-light-brend-identifikatsiyasi": {
+    "from": "identifikatsiya tizimi yaratildi",
+    "to": "Jafiko Light yoritish brendi uchun logotip va firma uslubi. Belgida lyustra va “J” harfi birlashgan, ranglari to'q ko'k va oltin."
+  },
+  "parfino": {
+    "from": "vizual aydentika yaratdi",
+    "to": "Boshqa brend nomi bilan ishlagan parfyumeriya do'koni uchun PARFINO nomi, logotip va firma uslubini ishlab chiqdik, tovar belgisini ro'yxatdan o'tkazdik."
+  },
+  "perfona-logotip-va-brending": {
+    "from": "vizual tizim yaratildi",
+    "to": "IT startap Perfona uchun minimalistik logotip, ko'k gradientlar, shrift va ikonkalar to'plami. Belgi kichik ekranda ham o'qiladi."
+  },
+  "petron-polymer-brendini-yaratish": {
+    "from": "identifikatsiyasini yaratish",
+    "to": "Polimer xomashyosi kompaniyasi uchun nom, logotip va firma uslubi: PETRON POLYMER. Belgi polimer zanjirini eslatadi."
+  },
+  "prime-fit-brend-identikasi": {
+    "from": "korporativ uslub yaratildi",
+    "to": "Prime Fit fitnes brendi uchun logotip va firma uslubi. Belgida yuguruvchi, zinapoya va “P” harfi birlashgan. Shiori: Push. Power. Peak."
+  },
+  "r-studio-brend-logotipi": {
+    "from": "event kompaniya uchun minimal",
+    "to": "To'y va tadbirlar kompaniyasi R Studio uchun logotip: qo'lda yozilgandek “R” harfi, oq va qora rang, sodda kompozitsiya."
   },
   "savod": {
     "from": "bizga murojaat qildi",

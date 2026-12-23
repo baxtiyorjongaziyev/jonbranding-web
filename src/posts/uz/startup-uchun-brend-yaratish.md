@@ -1,6 +1,6 @@
 ---
-title: "Startup uchun brend qanday yaratish kerak? 7 muhim qadam"
-description: "Sizda ajoyib g'oya bor, lekin uni bozorda qanday taqdim etishni bilmayapsizmi? Ushbu qo'llanma noldan boshlab kuchli va esda qolarli brend yaratishda sizga yordam beradi."
+title: "Startup uchun brendni qanday qurish kerak? 7 muhim qadam"
+description: "Sizda ajoyib g'oya bor, lekin uni bozorda qanday taqdim etishni bilmayapsizmi? Ushbu qo'llanma noldan boshlab kuchli va esda qolarli brend qurishda sizga yordam beradi."
 date: '2024-08-01'
 author: 'Baxtiyorjon Gaziyev'
 image: 'https://picsum.photos/seed/startup-branding/1200/630'
@@ -9,11 +9,11 @@ imageHint: 'startup rocket launch'
 
 ## Nega startapga brending kerak? Bu shunchaki yirik kompaniyalar uchun emasmi?
 
-Ko'plab startap asoschilari "avval mahsulotni yarataylik, keyin brending haqida o'ylaymiz" degan xatoga yo'l qo'yishadi. Aslida esa, brending sizning startapingiz poydevoridir. U sizga nafaqat dastlabki mijozlarni jalb qilishga, balki investorlar ishonchini qozonishga va eng yaxshi xodimlarni yollashga ham yordam beradi.
+Ko'plab startap asoschilari "avval mahsulotni tayyorlaylik, keyin brending haqida o'ylaymiz" degan xatoga yo'l qo'yishadi. Aslida esa, brending sizning startapingiz poydevoridir. U sizga nafaqat dastlabki mijozlarni jalb qilishga, balki investorlar ishonchini qozonishga va eng yaxshi xodimlarni yollashga ham yordam beradi.
 
 Brending — bu sizning startapingizni raqobatchilardan ajratib turadigan, uning maqsadini va qadriyatlarini ifodalaydigan kuchdir.
 
-## Startap uchun kuchli brend yaratishning 7 qadami:
+## Startap uchun kuchli brend qurishning 7 qadami:
 
 ### 1-qadam: Strategik poydevorni aniqlang
 
@@ -46,7 +46,7 @@ Nom tanlash — o'ta mas'uliyatli jarayon. Yaxshi nom:
 *   Bo'sh domen (`.uz`, `.com`) va ijtimoiy tarmoq nomlariga ega.
 *   Huquqiy jihatdan toza (boshqa brend tomonidan band qilinmagan).
 
-### 5-qadam: Brend identifikatsiyasini (aydentika) yarating
+### 5-qadam: Brend identifikatsiyasini (aydentika) ishlab chiqing
 
 Bu — sizning strategiyangizning vizual ifodasidir.
 *   **Logotip:** Brendingizning asosiy vizual belgisi.

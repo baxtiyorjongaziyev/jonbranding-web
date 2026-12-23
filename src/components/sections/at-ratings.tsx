@@ -16,7 +16,7 @@ const t = {
       { nm: "Runet Rating",      pos: "eng yaxshilar" },
       { nm: "Jon Top 100",       pos: "№1 brending" },
     ],
-    num1: { n: '514', l: 'yaratilgan brend' },
+    num1: { n: '514', l: 'biz qurgan brend' },
     num2: { n: '37',  l: 'bozor sohasi' },
     clientRating: 'Mijozlar baholashi',
   },

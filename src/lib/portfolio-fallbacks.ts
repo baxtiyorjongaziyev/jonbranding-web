@@ -46,11 +46,11 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
         },
         {
                 "heading": "Dizayn Konsepsiyasi va Yechim",
-                "paragraph": "Jon Branding jamoasi tomonidan mahsulot liniyalari uchun maxsus ranglar va tipografiya uyg'unligi yaratildi. 110 gr va 200 gr o'lchamdagi choklar va shtrixkodlar to'liq ishlab chiqarish talablariga moslandi."
+                "paragraph": "Jon Branding jamoasi tomonidan mahsulot liniyalari uchun maxsus ranglar va tipografiya uyg'unligi ishlab chiqildi. 110 gr va 200 gr o'lchamdagi choklar va shtrixkodlar to'liq ishlab chiqarish talablariga moslandi."
         },
         {
                 "heading": "Natija va FMCG Muvaffaqiyati",
-                "paragraph": "Tayyorlangan qadoq dizaynlari xaridorlarda ishonch uyg'otuvchi va do'kon javonlarida raqobatchilardan yaqqol ajralib turuvchi professional ko'rinishga ega bo'ldi."
+                "paragraph": "Tayyorlangan qadoq dizaynlari xaridorlarda ishonch uyg'otuvchi va do'kon rastalarida raqobatchilardan yaqqol ajralib turuvchi professional ko'rinishga ega bo'ldi."
         }
 ],
       galleryImages: ["/images/cms/portfolio/rashmilk/rashmilk-sut-2.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-3.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-4.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-5.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-6.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-7.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-8.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-9.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-1.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-2.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-3.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-4.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-5.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-6.jpg"],
@@ -114,7 +114,7 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
       categoryLabel: "Firma uslubi",
       tags: ["Samarqand", "Kafe", "Shirinliklar uyi", "Brending", "Firma uslubi", "Brandbook", "Qadoq dizayni", "Logo dizayn", "Patent"],
       coverImage: '/images/cms/portfolio/shirona/Brandbook_Page_44_Outdoor_advertisement.jpeg',
-      description: "Shirona Café & Bakery uchun Jon Branding Samarqand ruhini aks ettiruvchi noyob nom, logo, toʻliq firma uslubi va brendbook yaratdi. Loyiha brendning oʻziga xosligini taʼminlab, isteʼmolchilarning qalbidan joy olishga yordam beruvchi hissiy va esda qolarli identikani taqdim etdi. Natijada, Shirona nafaqat shirinliklar uyi, balki madaniy meʼros aksini topgan, tan olinadigan brendga aylandi.",
+      description: "Shirona Café & Bakery uchun Jon Branding Samarqand ruhini aks ettiruvchi noyob nom, logo, toʻliq firma uslubi va brendbook ishlab chiqdi. Loyiha brendning oʻziga xosligini taʼminlab, isteʼmolchilarning qalbidan joy olishga yordam beruvchi hissiy va esda qolarli identikani taqdim etdi. Natijada, Shirona nafaqat shirinliklar uyi, balki madaniy meʼros aksini topgan, tan olinadigan brendga aylandi.",
       body: [
         {
                 "heading": "Vazifa va Muammo",
@@ -122,7 +122,7 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
         },
         {
                 "heading": "Konseptsiya va Yechim",
-                "paragraph": "Ushbu vazifani hal qilish maqsadida, Jon Branding jamoasi Shirona brendining asosiga Samarqandning madaniy merosi, xususan, Registon me'morchiligini yashirdi. Logotipdagi 'n' harfi va ustidagi chiziq Registon madrasasining peshtoqini eslatib, brendga chuqur ma'no bag'ishladi. Milliy naqshlar piksel uslubida qayta chizilib, zamonaviy va milliy uyg'unlik yaratildi. Kruassan, shokolad, qaymoq ranglari brendga ishtahani ochuvchi joziba berdi. 'Har bir shirinlikda mehr bor!' shiori esa brendning asosiy falsafasiga aylandi."
+                "paragraph": "Ushbu vazifani hal qilish maqsadida, Jon Branding jamoasi Shirona brendining asosiga Samarqandning madaniy merosi, xususan, Registon me'morchiligini yashirdi. Logotipdagi 'n' harfi va ustidagi chiziq Registon madrasasining peshtoqini eslatib, brendga chuqur ma'no bag'ishladi. Milliy naqshlar piksel uslubida qayta chizilib, zamonaviylik va milliylik uyg'unlashdi. Kruassan, shokolad, qaymoq ranglari brendga ishtahani ochuvchi joziba berdi. 'Har bir shirinlikda mehr bor!' shiori esa brendning asosiy falsafasiga aylandi."
         },
         {
                 "heading": "Natija va Tatbiq",
@@ -146,7 +146,7 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
       afterImage: '/images/cms/denaroma-hozir.webp',
       oldHint: '3 Atirchi (Eski brending)',
       newHint: 'Den Aroma (Yangi premium brending)',
-      description: 'Selective parfyumeriya tarmog\'i uchun yaratilgan global brend strategiyasi, nafis vizual aydentika va mukammal brendbuk loyihasi.',
+      description: 'Selective parfyumeriya tarmog\'i uchun ishlab chiqilgan global brend strategiyasi, nafis vizual aydentika va mukammal brendbuk loyihasi.',
       body: [
         {
           heading: "Vazifa va Muammo",
@@ -185,7 +185,7 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
         },
         {
           heading: "Strategik Yechim",
-          paragraph: "Biz kumush va zargarlik san'atining nafisligini aks ettiruvchi ingichka, nafis chiziqli logotip tizimi, unikal naqshlar va premium qadoqlash vizualizatsiyasini yaratdik. Vizual til o'ziga xoslik, go'zallik va ishonch tuyg'usini beradi."
+          paragraph: "Biz kumush va zargarlik san'atining nafisligini aks ettiruvchi ingichka, nafis chiziqli logotip tizimi, unikal naqshlar va premium qadoqlash vizualizatsiyasini ishlab chiqdik. Vizual til o'ziga xoslik, go'zallik va ishonch tuyg'usini beradi."
         }
       ],
       galleryImages: [
@@ -206,11 +206,11 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
       afterImage: '/images/cms/boyarin-hozir.webp',
       oldHint: 'Eski mahsulot uslubi',
       newHint: 'Boyarin (Premium qadoq)',
-      description: 'Saryog\' va sut mahsulotlari uchun supermarket javonlarida darhol ajralib turadigan, premium vizual til va qadoqlar.',
+      description: 'Saryog\' va sut mahsulotlari uchun supermarket rastalarida darhol ajralib turadigan, premium vizual til va qadoqlar.',
       body: [
         {
           heading: "Vazifa va Muammo",
-          paragraph: "Boyarin saryog' va sut mahsulotlari juda yuqori ta'm va sifatga ega bo'lishiga qaramay, uning qadog'i juda oddiy va bozordagi boshqa yuzlab brendlardan farq qilmas edi. Bu javonda mijoz e'tiborini tortish va sotuvni ko'paytirishga to'sqinlik qilardi."
+          paragraph: "Boyarin saryog' va sut mahsulotlari juda yuqori ta'm va sifatga ega bo'lishiga qaramay, uning qadog'i juda oddiy va bozordagi boshqa yuzlab brendlardan farq qilmas edi. Bu rastada mijoz e'tiborini tortish va sotuvni ko'paytirishga to'sqinlik qilardi."
         },
         {
           heading: "Strategik Yechim",
@@ -279,7 +279,7 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
       description: "Moda atelyesi uchun nafis \"D\" monogrammasi asosidagi premium aydentika — bordo va oltin uyg'unligida.",
       body: [
         { heading: "Vazifa va Muammo", paragraph: "Moda atelyesiga ayollarcha nafislik va premium hissni beruvchi, esda qoladigan brend qiyofasi kerak edi." },
-        { heading: "Strategik Yechim", paragraph: "Qo'lda yozilgan uslubdagi nafis \"D\" monogrammasini yaratdik. Bordo va oltin palitra; logotip, vizitka, paket, do'kon belgisi, yorliq va ijtimoiy tarmoq shablonlari — barchasi yagona uslubda ishlandi." },
+        { heading: "Strategik Yechim", paragraph: "Qo'lda yozilgan uslubdagi nafis \"D\" monogrammasini chizdik. Bordo va oltin palitra; logotip, vizitka, paket, do'kon belgisi, yorliq va ijtimoiy tarmoq shablonlari — barchasi yagona uslubda ishlandi." },
         { heading: "Yakuniy Natija", paragraph: "Brend nafis, qimmatbaho va o'ziga xos ko'rinish oldi. Har bir detal — yorliqdan paketgacha — bitta Diletta tilida gapiradi." }
       ],
       galleryImages: [

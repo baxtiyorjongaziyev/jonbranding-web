@@ -11,7 +11,7 @@ imageHint: "chess strategy board"
 
 Tasavvur qiling, siz qimmatbaho, zamonaviy kema qurdingiz. Unda barcha qulayliklar bor. Ammo sizda na xarita, na kompas, na boradigan manzil bor. Kema suzishni boshlaydi, lekin qayerga? U shunchaki okeanda adashib yuradi.
 
-Brend strategiyasisiz yaratilgan brend ham xuddi shu kemaga o'xshaydi. Sizda chiroyli logotip, zamonaviy veb-sayt va yorqin qadoq bo'lishi mumkin. Ammo aniq strategiya bo'lmasa, bu elementlarning barchasi birgalikda ishlamaydi va biznesingizni belgilangan maqsadga olib bora olmaydi.
+Brend strategiyasisiz qurilgan brend ham xuddi shu kemaga o'xshaydi. Sizda chiroyli logotip, zamonaviy veb-sayt va yorqin qadoq bo'lishi mumkin. Ammo aniq strategiya bo'lmasa, bu elementlarning barchasi birgalikda ishlamaydi va biznesingizni belgilangan maqsadga olib bora olmaydi.
 
 ## Brend strategiyasi o'zi nima?
 

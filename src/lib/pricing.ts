@@ -243,7 +243,7 @@ export const getServiceDetails = (lang: string = 'uz') => {
             features: isUz ? ["Vizual konsepsiya", "3D namoyish", "Chop etish fayllari"] : ["Visual concept", "3D Visualization", "Print files"],
             benefits: isUz ? [
                 { icon: "Gift", title: "Joziba", description: "Mijoz sotib olgisi keladi." },
-                { icon: "Building2", title: "Farqlanish", description: "Javonda ajralib turasiz." }
+                { icon: "Building2", title: "Farqlanish", description: "Rastada ajralib turasiz." }
             ] : [
                 { icon: "Gift", title: "Attractive", description: "Customer magnet." },
                 { icon: "Building2", title: "Difference", description: "Shelf standout." }

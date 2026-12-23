@@ -64,7 +64,7 @@ const PackagingClient: FC<PackagingClientProps> = ({ lang, translations }) => {
                                 width={800}
                                 height={600}
                                 data-ai-hint="product packaging shelf"
-                                alt="Mahsulot qadoq dizayni va javondagi ko'rinishi"
+                                alt="Mahsulot qadoq dizayni va rastadagi ko'rinishi"
                                 className="w-full h-auto object-cover"
                                 priority
                             />

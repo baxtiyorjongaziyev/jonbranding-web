@@ -27,7 +27,7 @@
     "dismiss": "Yopish",
     "hero": "Saytingiz",
     "sell": "sotsin.",
-    "subhead": "Reklamadan kelgan mijozga taklifingizni tushuntiradigan, ishlaringizni ko‘rsatadigan va ariza olishga yordam beradigan sayt yaratamiz.",
+    "subhead": "Reklamadan kelgan mijozga taklifingizni tushuntiradigan, ishlaringizni ko‘rsatadigan va ariza olishga yordam beradigan sayt qilamiz.",
     "showcase": "Saytlar amalda",
     "live": "Ishlayotgan sahifalar",
     "concepts": "Dizayn konseptlari",
@@ -52,11 +52,11 @@
     "compareWork": "Haqiqiy sahifalarimiz va brend loyihalarimiz asosida tayyorlangan konseptlarni solishtiring.",
     "discover": "Mijozingiz nima izlaydi?",
     "planJourney": "Birinchi ekrandan arizagacha bo‘lgan yo‘lni birga rejalaymiz.",
-    "pitch": "Mijozni arizagacha olib boradigan sayt yaratamiz.",
+    "pitch": "Mijozni arizagacha olib boradigan sayt qilamiz.",
     "reason": "Biznesingizga lending kerakmi yoki korporativ sayt? Suhbatda tuzilma, narx va muddatni aniqlaymiz.",
     "gallery": "Saytni tanlang. Farqini ko‘ring.",
     "compare": "Jon.Branding saytining ikki sahifasini telefon va kompyuterda solishtiring.",
-    "process": "Sayt qanday yaratiladi?",
+    "process": "Sayt qanday tayyorlanadi?",
     "meeting": "Suhbat",
     "meetingText": "Mijozingiz va saytning asosiy vazifasini aniqlaymiz.",
     "plan": "Tuzilma",
@@ -71,7 +71,7 @@
     "phoneView": "Telefonda ko‘rish",
     "desktopView": "Kompyuterda ko‘rish",
     "title": "Veb-sayt ishlab chiqish",
-    "description": "Lending va korporativ saytlar yaratamiz.",
+    "description": "Lending va korporativ saytlar qilamiz.",
     "quote": "Loyiha bo‘yicha",
     "intro": "Mijoz saytingizga kirganda nima taklif qilayotganingizni tushunishi, ishlaringizni ko‘rishi va siz bilan oson bog‘lanishi kerak.",
     "landing": "Lending",
@@ -125,7 +125,7 @@
     "naming_desc": "Brendingiz uchun esda qolarli, kuchli va yuridik toza nom tanlash.",
     "naming_simple": "Biznesingizga to'g'ri nom berish — sodda, esda qolarli, tez.",
     "logo_design": "Logotip dizayni",
-    "logo_design_desc": "Biznes mohiyatini aks ettiruvchi unikal belgi yaratish.",
+    "logo_design_desc": "Biznes mohiyatini aks ettiradigan o'ziga xos belgi.",
     "logo_design_simple": "Biznesingizni ifodalovchi chiroyli belgisini (logotip) yasash.",
     "brandbook": "Brendbuk",
     "brandbook_desc": "Aydentikadan foydalanish qoidalarini tavsiflovchi hujjat.",
@@ -134,10 +134,10 @@
     "corporate_style_desc": "Brendni tanitadigan logotiplar, ranglar va shriftlar tizimi.",
     "corporate_style_simple": "Logo, ranglar va shriftlarning vizitkada, saytda, sotsialda bir xil ko'rinishi.",
     "packaging_design": "Qadoq dizayni",
-    "packaging_design_desc": "Mahsulotni javonda ajratib turadigan jozibali dizayn.",
+    "packaging_design_desc": "Mahsulotni rastada ajratib turadigan jozibali dizayn.",
     "webDevelopment": "Veb-sayt ishlab chiqish",
     "targeting": "Targeting reklama",
-    "webDevelopment_desc": "Lending va korporativ saytlar yaratamiz.",
+    "webDevelopment_desc": "Lending va korporativ saytlar qilamiz.",
     "targeting_desc": "Instagram, Telegram, Google va TikTok reklamasini sozlash va boshqarish.",
     "patent": "Patent",
     "patent_desc": "Brend nomingizni tovar belgisi sifatida ro‘yxatdan o‘tkazamiz.",
@@ -211,7 +211,7 @@
       {
         "question": "Yaxshi logotip qanday bo'ladi?",
         "answer": "Yaxshi logotip o'xshashlardan ajraladi, kichik o'lchamda ham o'qiladi, sodda va esda qolarli bo'ladi. Uni qo'lda chizish mumkin, turli joylarda ishlaydi va har bir shaklining sababi bor. Biz logotipni aynan shu olti mezon bo'yicha tekshiramiz.",
-        "linkLabel": "Logotip yaratish jarayonini ko'rish",
+        "linkLabel": "Logotip dizayni jarayonini ko'rish",
         "href": "/xizmatlar/logo-dizayni"
       },
       {
@@ -228,7 +228,7 @@
       },
       {
         "question": "Qadoq dizayni nimani hal qiladi?",
-        "answer": "Qadoq mahsulotni himoya qilish bilan birga uni javonda tanitadi, foydasini tez tushuntiradi va boshqa SKUlar bilan yagona tizim yaratadi. Kuchli qadoq dizayni kategoriya kodlarini saqlaydi, raqiblardan ajraladi va bosmaxona talablariga tayyor fayl bilan topshiriladi.",
+        "answer": "Qadoq mahsulotni himoya qilish bilan birga uni rastada tanitadi, foydasini tez tushuntiradi va boshqa SKUlar bilan yagona tizim hosil qiladi. Kuchli qadoq dizayni kategoriya kodlarini saqlaydi, raqiblardan ajraladi va bosmaxona talablariga tayyor fayl bilan topshiriladi.",
         "linkLabel": "Qadoq dizayni xizmatini ko'rish",
         "href": "/xizmatlar/qadoq-dizayni"
       }
@@ -418,7 +418,7 @@
       },
       {
         "title": "2. Intellektual mulk",
-        "text": "Barcha yaratilgan ma'lumotlar va dizayn loyihalari to'liq to'lovdan so'ng buyurtmachiga topshiriladi. Agentlik o'z ishlarini portfolio sifatida ko'rsatish huquqini o'zida saqlab qoladi."
+        "text": "Barcha tayyorlangan ma'lumotlar va dizayn loyihalari to'liq to'lovdan so'ng buyurtmachiga topshiriladi. Agentlik o'z ishlarini portfolio sifatida ko'rsatish huquqini o'zida saqlab qoladi."
       },
       {
         "title": "3. Mijoz mas'uliyati",
@@ -738,7 +738,7 @@
       {
         "id": "qadoq-dizayni",
         "title": "Qadoq dizayni",
-        "description": "Mahsulotni javonda ajratib turadigan jozibali dizayn.",
+        "description": "Mahsulotni rastada ajratib turadigan jozibali dizayn.",
         "buttonText": "Batafsil"
       }
     ]
@@ -782,7 +782,7 @@
   },
   "whyUs": {
     "title": "Nega aynan biz?",
-    "subtitle": "Biz shunchaki va'da bermaymiz. Biz tizimli yondashuv orqali biznesingiz uchun qiymat yaratamiz.",
+    "subtitle": "Biz shunchaki va'da bermaymiz. Tizimli yondashuv bilan biznesingizga qiymat qo'shamiz.",
     "values": [
       {
         "title": "Strategik yondashuv",
@@ -848,7 +848,7 @@
   },
   "gallery": {
     "title": "Ishlarimizdan namunalar",
-    "subtitle": "Biz yaratgan brendlar o'z sohasida qanday ajralib turishini ko'ring."
+    "subtitle": "Biz ishlagan brendlar o'z sohasida qanday ajralib turishini ko'ring."
   },
   "founder": {
     "title": "Men dizaynni emas, biznes uchun ishonch tizimini quraman.",
@@ -987,12 +987,12 @@
         {
           "title": "1. Strategiyasiz ishlash",
           "description": "Eng katta xato — rejasiz dizaynni boshlash. Mijozingiz kim? Raqobatchilardan nimangiz bilan ajralib turasiz? Asosiy xabaringiz nima? Ushbu savollarga javob bermaydigan logotip yoki sayt — shunchaki chiroyli rasm xolos.",
-          "solution": "Yechim: 'Biz kimmiz?', 'Kim uchunmiz?' va 'Nima uchun tanlashlari kerak?' savollariga javob toping. Bu brendingiz uchun mustahkam poydevor yaratadi."
+          "solution": "Yechim: 'Biz kimmiz?', 'Kim uchunmiz?' va 'Nima uchun tanlashlari kerak?' savollariga javob toping. Bu brendingiz uchun mustahkam poydevor bo'ladi."
         },
         {
           "title": "2. Hamma uchun yoqishga urinish",
           "description": "Hamma uchun bo'lishga harakat qilgan brend, oxir-oqibat hech kim uchun bo'lmay qoladi. Jamiyatning barcha qatlami uchun ideal bo'lishga urinish brendni kuchsiz va tushunarsiz qiladi.",
-          "solution": "Yechim: Maqsadli auditoriyangizni aniq belgilang. 'Ideal mijoz' portretini yarating va barcha harakatlaringizni aynan o'sha toifaga qarating."
+          "solution": "Yechim: Maqsadli auditoriyangizni aniq belgilang. 'Ideal mijoz' portretini tuzing va barcha harakatlaringizni aynan o'sha toifaga qarating."
         },
         {
           "title": "3. Raqobatchilardan nusxa olish",
@@ -1002,7 +1002,7 @@
         {
           "title": "4. Izchillikning yo'qligi (Inconsistency)",
           "description": "Logotip saytda bir xil, Instagram'da boshqacha, qadoqda esa butunlay boshqa uslubda bo'lishi xaridorda shubha uyg'otadi va brendning tanilish darajasini pasaytiradi.",
-          "solution": "Yechim: Logotip, ranglar va shriftlardan foydalanish qoidalari yozilgan 'brendbuk' yarating va unga hamma joyda amal qiling."
+          "solution": "Yechim: Logotip, ranglar va shriftlardan foydalanish qoidalari yozilgan 'brendbuk' tayyorlang va unga hamma joyda amal qiling."
         },
         {
           "title": "5. Haddan tashqari murakkab logotip",
@@ -1046,7 +1046,7 @@
       },
       {
         "question": "Brending jarayonida kimlar ishtirok etadi?",
-        "answer": "Yuqori konversiyali brend yaratish uchun bir kishi yetarli emas. Bizda brend-strateg, UX/UI dizayner, professional kopirayter va marketing tahlilchisi jamoa bo'lib ishlaydi. Bu kompleks yondashuv har bir detalning natija uchun ishlashini kafolatlaydi."
+        "answer": "Yuqori konversiyali brend qurish uchun bir kishi yetarli emas. Bizda brend-strateg, UX/UI dizayner, professional kopirayter va marketing tahlilchisi jamoa bo'lib ishlaydi. Bu kompleks yondashuv har bir detalning natija uchun ishlashini kafolatlaydi."
       },
       {
         "question": "Nega xizmatlaringiz narxi bozor o'rtachasidan yuqori?",
@@ -1054,7 +1054,7 @@
       },
       {
         "question": "Loyiha qancha muddatda tayyor bo'ladi?",
-        "answer": "O'rtacha 4 haftadan 8 haftagacha. Bu vaqt chuqur tahlil, noyob konsepsiya yaratish va har bir detalni ideal holatga keltirish uchun zarur. Biz sifatga e'tibor qaratamiz, shuning uchun natijalarimiz bozorda ajralib turadi."
+        "answer": "O'rtacha 4 haftadan 8 haftagacha. Bu vaqt chuqur tahlil, noyob konsepsiya ishlab chiqish va har bir detalni ideal holatga keltirish uchun zarur. Biz sifatga e'tibor qaratamiz, shuning uchun natijalarimiz bozorda ajralib turadi."
       },
       {
         "question": "To'lov shartlari qanday?",
@@ -1066,7 +1066,7 @@
       },
       {
         "question": "Faqatgina logotip buyurtma qilsa bo'ladimi?",
-        "answer": "Biz butun aydentika tizimini yaratishni tavsiya qilamiz, chunki faqat logotip brend yaxlitligini ta'minlamaydi. Biroq, kichik loyihalar uchun bizda 'Logo + Minimal firma uslubi' paketlari mavjud."
+        "answer": "Biz butun aydentika tizimini ishlab chiqishni tavsiya qilamiz, chunki faqat logotip brend yaxlitligini ta'minlamaydi. Biroq, kichik loyihalar uchun bizda 'Logo + Minimal firma uslubi' paketlari mavjud."
       }
     ],
     "ctaTitle": "Shubhalarga o'rin yo'q!",
@@ -1233,7 +1233,7 @@
     "title": "Brend-strategiya",
     "subtitle": "Biznesingizning bozordagi o'rnini aniqlaydigan va uzoq muddatli o'sishni ta'minlaydigan asosiy vosita.",
     "section1_title": "Strategiya — o'sish va daromadning poydevori",
-    "section1_p1": "Ko'p tadbirkorlar shunchaki chiroyli logotip yoki sayt yaratib, muvaffaqiyatga erishamiz deb o'ylashadi. Aslida, bozorda ajralib turish uchun chuqur strategiya kerak.",
+    "section1_p1": "Ko'p tadbirkorlar shunchaki chiroyli logotip yoki sayt qildirib, muvaffaqiyatga erishamiz deb o'ylashadi. Aslida, bozorda ajralib turish uchun chuqur strategiya kerak.",
     "section1_p2": "Biz brendingizni bozor tahlili, raqobat tadqiqoti va maqsadli auditoriya xaritalash asosida quramiz. Bu sizga nafaqat tanilish, balki haqiqiy sotuvlar beradi.",
     "section1_p3": "Har bir qaror ma'lumotlarga va biznes maqsadlaringizga asoslanadi.",
     "section2_title": "Brend strategiyasi nimalar qamradi?",
@@ -1252,7 +1252,7 @@
       },
       {
         "title": "Maqsadli auditoriya",
-        "description": "Ideal mijozingizning portretini yaratamiz va ularning ehtiyojlarini aniqlaymiz."
+        "description": "Ideal mijozingizning portretini tuzamiz va ularning ehtiyojlarini aniqlaymiz."
       },
       {
         "title": "Pozitsiyalash",
@@ -1302,10 +1302,10 @@
     "section1_p1": "Firma uslubi — bu brendingizning vizual 'tili'. Logotip, ranglar, shriftlar, ikonalar — bularning barchasi birgalikda ish qilib, brendingizni darhol tanilishini ta'minlaydi.",
     "section1_p2": "Yaxlit firma uslubisiz brendingiz har xil platformalarda har xil ko'rinadi va professionalligi yo'qoladi.",
     "section2_title": "Firma uslubi — bu tizim",
-    "section2_p1": "Bu nafaqat go'zallik, balki samaradorlik, ma'no va nazorat haqida. Brendning ko'p qirrali bo'lishi va shu bilan birga vizual qiyofasini rivojlantirishda izchil bo'lishi uchun grafik elementlar to'plamini yaratish kerak.",
+    "section2_p1": "Bu nafaqat go'zallik, balki samaradorlik, ma'no va nazorat haqida. Brendning ko'p qirrali bo'lishi va shu bilan birga vizual qiyofasini rivojlantirishda izchil bo'lishi uchun grafik elementlar to'plamini ishlab chiqish kerak.",
     "section2_p2": "Bunday to'plam biznesning vazifalari va imkoniyatlariga qarab har doim alohida tanlanadi. Minimal to'plam logotip, ranglar, shriftlar, fotosuratlar uslubi, reklama tashuvchilarining uslubi va yaxlit tasvirni shakllantiruvchi boshqa elementlarni o'z ichiga oladi.",
     "section2_p3": "Vizual uslub aniq va izchil qurilganda, u brend qiyofasini va uning muloqotini boshqarishning kuchli vositasiga aylanadi. Agar uning barcha elementlari muvofiqlashtirilgan bo'lsa, brend professional, ishonchli va taniqli sifatida qabul qilinadi.",
-    "process_title": "Firma uslubini qanday yaratamiz?",
+    "process_title": "Firma uslubini qanday ishlab chiqamiz?",
     "process_subtitle": "Ijodkorlik va strategiyani birlashtirgan 4 bosqichli jarayon.",
     "process_steps": [
       {
@@ -1314,7 +1314,7 @@
       },
       {
         "title": "Ranglar va shriftlar",
-        "description": "Brendingiz uchun maxsus tanlangan rang palitrasini va tipografika tizimini yaratamiz."
+        "description": "Brendingiz uchun maxsus tanlangan rang palitrasini va tipografika tizimini ishlab chiqamiz."
       },
       {
         "title": "Elementlar tizimi",
@@ -1326,7 +1326,7 @@
       }
     ],
     "cta_title": "Firma uslubi — o'sish vositasi",
-    "cta_description": "Kuchli aydentikaga ega brendlar tezroq taniladi, uzoqroq esda qoladi va ko'proq ishonch uyg'otadi. Biz nafaqat vizual uslubni, balki brendingizning o'sishiga, izchil va boshqariladigan bo'lishiga yordam beradigan vositani yaratamiz."
+    "cta_description": "Kuchli aydentikaga ega brendlar tezroq taniladi, uzoqroq esda qoladi va ko'proq ishonch uyg'otadi. Biz nafaqat vizual uslubni, balki brendingizning o'sishiga, izchil va boshqariladigan bo'lishiga yordam beradigan vositani tayyorlaymiz."
   },
   "logoDesignPage": {
     "metadata": {
@@ -1360,7 +1360,7 @@
     "subtitle": "Shunchaki chiroyli rasm emas — brendingizning yuzini belgilaydigan strategik belgi.",
     "section1_title": "Yaxshi logotip — brendning eng kuchli qurolı",
     "section1_p1": "Logotip mijozning brendingiz bilan birinchi uchrashuvi. U bir zumda ishonch hosil qilishi yoki aksincha, shubha uyg'otishi mumkin.",
-    "section1_p2": "Biz har bir logotipni strategiyadan boshlaymiz: brendingizning qadriyatlari, auditoriyasi va bozordagi o'rni asosida yaratamiz.",
+    "section1_p2": "Biz har bir logotipni strategiyadan boshlaymiz: brendingizning qadriyatlari, auditoriyasi va bozordagi o'rni asosida chizamiz.",
     "values_title": "Nima uchun bizning logotiplar ishlaydi?",
     "values": [
       {
@@ -1376,7 +1376,7 @@
         "description": "Vizitka, veb-sayt, billborad yoki mahsulot — logotipingiz hamma joyda professional ko'rinadi."
       }
     ],
-    "process_title": "Logotip yaratish jarayonimiz",
+    "process_title": "Logotip ustida qanday ishlaymiz",
     "process_subtitle": "Siz har bir bosqichda jarayonni ko'rasiz va ishtirok etasiz.",
     "process_steps": [
       {
@@ -1398,7 +1398,7 @@
     ],
     "cta_title": "Brendingiz yangi logotipga tayyor",
     "cta_description": "Bepul konsultatsiyada brendingiz uchun ideal vizual yechimni muhokama qilamiz.",
-    "cta_button": "Logotip yaratishni boshlash"
+    "cta_button": "Logotip buyurtma qilish"
   },
   "namingPage": {
     "metadata": {
@@ -1440,7 +1440,7 @@
     "section2_title": "Har bir kuchli nom g'oyadan boshlanadi",
     "section2_p1": "Nom qidirishdan oldin biz asosiy savolni beramiz: bu brend nima haqida? U qanday tuyg'ular va tasvirlarni uyg'otishi kerak? Shuning uchun biz mahsulotni, uning auditoriyasini va muhitini diqqat bilan tahlil qilamiz, ideal nomni topish uchun semantik yo'nalishlarni aniqlaymiz.",
     "section2_p2": "U emotsiya, metafora, madaniy kod, professional til yoki hatto so'z o'yini asosida qurilishi mumkin. Asosiysi, u ishlashi, mohiyatni yetkazishi va brendning esda qolishiga yordam berishi kerak.",
-    "process_title": "Neyming yaratish jarayoni",
+    "process_title": "Neyming jarayoni",
     "process_subtitle": "4 bosqichda brendingiz uchun ideal nomni topamiz.",
     "process_steps": [
       {
@@ -1449,7 +1449,7 @@
       },
       {
         "title": "G'oyalar to'plash",
-        "description": "Yuzlab nom variantlarini yaratamiz va eng kuchlilarin tanlaymiz."
+        "description": "Yuzlab nom variantini o'ylab topamiz va eng kuchlilarini tanlaymiz."
       },
       {
         "title": "Tekshirish",
@@ -1828,7 +1828,7 @@
     },
     "facts": {
       "title": "Toshkentda qadoq dizayni: narxi, muddati va tarkibi",
-      "intro": "Jon.Branding'da qadoq dizayni (1 mahsulot turi uchun) {price} {currency} turadi, muddati — {duration}. Natija — javondagi ko'rinishi hisobga olingan va tipografiyaga topshirishga tayyor fayllar.",
+      "intro": "Jon.Branding'da qadoq dizayni (1 mahsulot turi uchun) {price} {currency} turadi, muddati — {duration}. Natija — rastadagi ko'rinishi hisobga olingan va tipografiyaga topshirishga tayyor fayllar.",
       "faqs": [
         {
           "q": "Toshkentda qadoq dizayni qancha turadi?",
@@ -1849,10 +1849,10 @@
       ]
     },
     "title": "Qadoq dizayni",
-    "subtitle": "Yaxshi qadoq — sotuvchidir. U mahsulotingizni javonda darhol ajratib turadi va xarid qilishga undaydi.",
+    "subtitle": "Yaxshi qadoq — sotuvchidir. U mahsulotingizni rastada darhol ajratib turadi va xarid qilishga undaydi.",
     "section1_title": "Qadoq — silent seller (jim sotuvchi)",
     "section1_p1": "Tadqiqotlar ko'rsatishicha, xaridorlarning 70% qadoq dizayni asosida qaror qabul qiladi.",
-    "section1_p2": "Biz qadoq dizaynini brendingiz strategiyasi bilan uyg'unlashtiramiz — natijada faqat chiroyli emas, balki haqiqatda sotadigan qadoq yaratamiz.",
+    "section1_p2": "Biz qadoq dizaynini brendingiz strategiyasi bilan uyg'unlashtiramiz — natijada qadoq faqat chiroyli emas, haqiqatda sotadigan bo'ladi.",
     "process_title": "Qadoq dizayni jarayoni",
     "process_subtitle": "Brifingdan tayyor faylgacha — har bir bosqich siz bilan birgalikda.",
     "process_steps": [
@@ -1861,7 +1861,7 @@
         "description": "Mahsulotingiz, auditoriyangiz va raqobatchilarning qadoqlarini o'rganamiz."
       },
       {
-        "title": "Konsept Yaratish",
+        "title": "Konsept Ishlab Chiqish",
         "description": "Brendingiz qadriyatlariga mos 2-3 ta vizual yo'nalish taklif qilamiz."
       },
       {
@@ -1879,7 +1879,7 @@
   "servicesPage": {
     "metadata": {
       "title": "Xizmatlar va narxlar",
-      "description": "Barcha xizmatlarimiz bilan tanishing va o'zingizga mos brending paketini yarating. Onlayn kalkulyatorimiz yordamida narxlarni darhol hisoblang."
+      "description": "Barcha xizmatlarimiz bilan tanishing va o'zingizga mos brending paketini yig'ing. Onlayn kalkulyatorimiz yordamida narxlarni darhol hisoblang."
     },
     "seo": {
       "title": "Brending Toshkentda — xizmatlar, narxlar va muddatlar",
@@ -1888,7 +1888,7 @@
     },
     "overview": {
       "title": "Toshkentda brending: nimalar kiradi, qancha turadi, necha kunda tayyor bo‘ladi",
-      "intro": "Brending — biznesingiz nomi, logotipi, firma uslubi va qo‘llash qoidalarini yagona tizimga keltirish. Jon.Branding Toshkentda brendni boshidan oxirigacha yaratadi: bitta jamoa, bitta shartnoma, aniq muddat. Brendni qismlarga bo‘lib ham buyurtma berish mumkin, paket bilan olsangiz arzonroq tushadi.",
+      "intro": "Brending — biznesingiz nomi, logotipi, firma uslubi va qo‘llash qoidalarini yagona tizimga keltirish. Jon.Branding Toshkentda brendni boshidan oxirigacha ishlab chiqadi: bitta jamoa, bitta shartnoma, aniq muddat. Brendni qismlarga bo‘lib ham buyurtma berish mumkin, paket bilan olsangiz arzonroq tushadi.",
       "packagesTitle": "Brending paketlari",
       "packagesFrom": "{price} {currency}dan",
       "packagesDuration": "Muddat",
@@ -2253,7 +2253,7 @@
       {
         "ix": "07",
         "group": "VIZUAL",
-        "t": "Qadoq — javon va raqamli ko'rinish"
+        "t": "Qadoq — rasta va raqamli ko'rinish"
       },
       {
         "ix": "08",
@@ -2338,7 +2338,7 @@
       },
       {
         "ix": "02",
-        "t": "Do'kon javonida birinchi bo'lib ko'zga tashlanasiz."
+        "t": "Do'kon rastasida birinchi bo'lib ko'zga tashlanasiz."
       },
       {
         "ix": "03",
@@ -2441,7 +2441,7 @@
       },
       {
         "q": "Tashxisdan keyin sizdan rebrending buyurtma qilish shartmi?",
-        "a": "Yo'q. Tashxis — alohida xizmat. Hisobotni olasiz, o'zingiz qaror qabul qilasiz. Boshqa studiyaga olib borishingiz mumkin yoki o'z jamoangiz bilan qilishingiz mumkin. Aniqlikni siz uchun yaratamiz — qaror sizniki."
+        "a": "Yo'q. Tashxis — alohida xizmat. Hisobotni olasiz, o'zingiz qaror qabul qilasiz. Boshqa studiyaga olib borishingiz mumkin yoki o'z jamoangiz bilan qilishingiz mumkin. Biz aniqlik kiritamiz — qaror sizniki."
       },
       {
         "q": "To'lov qanday va kafolat bormi?",
@@ -2609,7 +2609,7 @@
       "description": "Brendingiz uchun aqlli smart briefni to'ldiring va bir zumda loyihani boshlang."
     },
     "welcome": {
-      "title": "Brendning yaratilishi — hayajonli jarayon!",
+      "title": "Brend qurish — hayajonli jarayon!",
       "description": "Bizning aqlli smart-briefimizni to'ldiring va brendingiz poydevorini hozirroq qo'ying!",
       "startButton": "Hozir boshlash",
       "tipTitle": "Taxminan 10 daqiqa",
@@ -2637,7 +2637,7 @@
     },
     "step3": {
       "title": "Brendingizning xarakteri",
-      "subtitle": "Polzunoklarni siljitib, yaratmoqchi bo'lgan brendingiz xarakterini belgilang",
+      "subtitle": "Polzunoklarni siljitib, qurmoqchi bo'lgan brendingiz xarakterini belgilang",
       "scales": {
         "exclusive": "Eksklyuziv",
         "mass": "Ommaviy",
@@ -2762,7 +2762,7 @@
       "qadoq": {
         "label": "Qadoq dizayni",
         "what": "Mahsulot qadog‘i va yorlig‘ining dizayni.",
-        "why": "Do‘kon javonida mijoz avval qadoqni, keyin mahsulotni ko‘radi."
+        "why": "Do‘kon rastasida mijoz avval qadoqni, keyin mahsulotni ko‘radi."
       }
     },
     "questions": {
@@ -2984,7 +2984,7 @@
       },
       "packaging": {
         "label": "Bepul qadoq auditi",
-        "title": "Javonda qadog‘ingiz ko‘zga tashlanadimi?",
+        "title": "Rastada qadog‘ingiz ko‘zga tashlanadimi?",
         "description": "Qadoq suratini yuboring. Xaridor avval nimani ko‘rishi, mahsulot turi va afzalligi qanchalik aniq ko‘rinishini tahlil qilamiz.",
         "note": "3 ta amaliy tavsiya · Buyurtma berish shart emas",
         "cta": "Qadog‘imni bepul tekshirtirish",
@@ -3228,8 +3228,8 @@
     "summary": {
       "standard": "Yangi biznesingiz uchun nom, logotip va tezkor patent.",
       "identity": "Mavjud brendingizga yagona vizual uslub beramiz.",
-      "premium": "Nomdan brendbukkacha — yangi brendingizni yaratamiz.",
-      "vip": "Brendingizni va uch turdagi mahsulot qadog‘ini yaratamiz."
+      "premium": "Nomdan brendbukkacha — yangi brendingizni quramiz.",
+      "vip": "Brendingizni va uch turdagi mahsulot qadog‘ini tayyorlaymiz."
     }
   },
   "productBook": {

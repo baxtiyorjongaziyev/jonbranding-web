@@ -59,10 +59,10 @@
     {
       "num": "05",
       "title": "Category",
-      "subtitle": "Mijoz ongida qaysi javonga joylashasiz?",
+      "subtitle": "Mijoz ongida qaysi polkaga joylashasiz?",
       "details": [
         "Mijoz bizni qaysi kategoriya vakili sifatida qabul qilishi kerak?",
-        "Kategoriyani qayta belgilash yangi qiymat yaratadi",
+        "Kategoriyani qayta belgilash yangi qiymat beradi",
         "Kategoriya mijoz kutuvini va narx mezonini shakllantiradi"
       ],
       "contrast": {

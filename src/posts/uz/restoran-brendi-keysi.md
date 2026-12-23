@@ -1,5 +1,5 @@
 ---
-title: "Noldan mashhurlikkacha: Mahalliy restoran brendini qanday yaratdik (Case Study)"
+title: "Noldan mashhurlikkacha: Mahalliy restoran brendini qanday qurdik (Case Study)"
 description: "Oddiy kafeni Toshkentdagi eng mashhur restoranlardan biriga aylantirish jarayoni. Ushbu keys-stadida biz qo'llagan strategiya, dizayn va marketing yondashuvlarini ochib beramiz."
 date: "2024-08-03"
 author: "Baxtiyorjon Gaziyev"
@@ -9,7 +9,7 @@ imageHint: "restaurant interior design"
 
 ## Boshlang'ich nuqta: Ambitsiya bor, lekin brend yo'q
 
-Bizga murojaat qilgan mijozning maqsadi aniq edi: shunchaki ovqatlanish joyi emas, balki odamlar maxsus tashrif buyuradigan, o'ziga xos muhitga ega restoran yaratish. Ular mazali taomlar tayyorlashardi, lekin ularning brendi yo'q edi. Nomi oddiy, logotipi shablon, interyeri esa esda qolmas edi.
+Bizga murojaat qilgan mijozning maqsadi aniq edi: shunchaki ovqatlanish joyi emas, balki odamlar maxsus tashrif buyuradigan, o'ziga xos muhitga ega restoran ochish. Ular mazali taomlar tayyorlashardi, lekin ularning brendi yo'q edi. Nomi oddiy, logotipi shablon, interyeri esa esda qolmas edi.
 
 **Asosiy muammolar:**
 *   Raqobatchilardan ajralib turmaslik.
@@ -23,7 +23,7 @@ Biz ishni "shunchaki chiroyli logotip chizish"dan boshlamadik. Biz chuqur tahlil
 
 ### 1-bosqich: Strategik poydevor
 *   **Maqsadli auditoriyani aniqlash:** Biz "hamma uchun" ishlashdan voz kechib, aniq segmentni tanladik: 25-45 yoshdagi, daromadi o'rtadan yuqori, yangi taassurotlarni qadrlaydigan, ijtimoiy faol insonlar.
-*   **Brend arxetipini tanlash:** Biz "Sehrgar" (The Magician) arxetipini tanladik. Maqsadimiz — oddiy mahsulotlardan unutilmas taomlar yaratib, mehmonlarni hayratda qoldiradigan muhit yaratish edi.
+*   **Brend arxetipini tanlash:** Biz "Sehrgar" (The Magician) arxetipini tanladik. Maqsadimiz — oddiy mahsulotlardan unutilmas taomlar tayyorlab, mehmonlarni hayratda qoldiradigan muhit qurish edi.
 *   **Pozitsiyalash:** "Shunchaki restoran emas, balki gastro-sarguzasht".
 
 ### 2-bosqich: Yangi identifikatsiya (Neyming va Dizayn)
@@ -49,4 +49,4 @@ Olti oy ichida:
 
 Shirona — Samarqanddagi shirinliklar uyi: naming, logo, firma uslubi, brendbuk va patent. Logodagi "n" harfi va uning ustidagi chiziq birga Registon madrasasi peshtoqini eslatadi. Milliy naqsh piksel uslubida qayta chizildi, ranglar vitrinadagidek — kruassan, shokolad, qaymoq. Hammasini bitta shior bog'laydi: «Har bir shirinlikda mehr bor!». Brend bitta logo emas, butun tizim oldi: naqsh, ranglar, qadoq, merch, poligrafiya va fasad. [Keysni ko'rish →](/uz/portfolio/shirona)
 
-**Xulosa:** Ushbu keys shuni ko'rsatadiki, muvaffaqiyatli restoran biznesi nafaqat mazali taomlar, balki puxta o'ylangan brend strategiyasiga asoslanadi. Brending — bu har bir nuqtada — menyudan tortib ofitsiantning tabassumigacha — yagona va unutilmas tajriba yaratish san'atidir.
+**Xulosa:** Ushbu keys shuni ko'rsatadiki, muvaffaqiyatli restoran biznesi nafaqat mazali taomlar, balki puxta o'ylangan brend strategiyasiga asoslanadi. Brending — bu har bir nuqtada — menyudan tortib ofitsiantning tabassumigacha — yagona va unutilmas tajriba berish san'atidir.

@@ -90,7 +90,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
           'Foto va rasm uslubi',
           '10 dan ortiq tashuvchi maketi: vizitka, blank, konvert, forma, banner, ijtimoiy tarmoq shablonlari',
         ],
-        benefit: "Ranglar, shriftlar va maketlar turli materiallarda bir xil ko‘rinish yaratishga yordam beradi.",
+        benefit: "Ranglar, shriftlar va maketlar turli materiallarda bir xil ko‘rinadi.",
         audience: 'Logosi bor, lekin har joyda har xil ko‘rinayotgan biznes uchun',
       },
       {
@@ -115,7 +115,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   },
   {
     title: 'Qadoq',
-    intro: 'Do‘kon javonida mahsulotingizni qo‘lga oldiradigan qadoq.',
+    intro: 'Do‘kon rastasida mahsulotingizni qo‘lga oldiradigan qadoq.',
     items: [
       {
         id: 'packaging',
@@ -125,7 +125,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         duration: '7 kun',
         lead: 'Bitta mahsulot uchun to‘liq qadoq dizayni — tipografiyaga tayyor holda.',
         deliverables: [
-          'Qadoq dizayni va javondagi ko‘rinishi hisobga olinadi',
+          'Qadoq dizayni va rastadagi ko‘rinishi hisobga olinadi',
           'Dieline — texnik chizma bilan birga',
           '3D vizualizatsiya (taqdimot va marketplace uchun)',
           'Shtrix-kod, tarkib, muddat va belgilarning to‘g‘ri joylashuvi',
@@ -146,7 +146,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
           'Ta’m, hajm va turlarni ajratib turadigan yechim',
           'Tayyor dieline va tipografiya fayllari',
         ],
-        benefit: 'Butun liniyangiz javonda bitta oila bo‘lib turadi — bittasini olgan xaridor qolganini ham taniydi.',
+        benefit: 'Butun liniyangiz rastada bitta oila bo‘lib turadi — bittasini olgan xaridor qolganini ham taniydi.',
         audience: 'Bir nechta mahsulot turi bor ishlab chiqaruvchilar uchun',
         note: 'Aniq narx qadoq turining murakkabligiga qarab belgilanadi.',
       },
@@ -276,7 +276,7 @@ export const GUARANTEES = [
 
 export const JOBS = [
   {
-    pain: 'Mahsulotingiz raqobatchinikidan yaxshi, lekin xaridor javondan chiroyliroq qadoqni oladi.',
+    pain: 'Mahsulotingiz raqobatchinikidan yaxshi, lekin xaridor rastadan chiroyliroq qadoqni oladi.',
     gain: "Mahsulotni ajratib ko‘rsatadigan va ma’lumotlarini tushunarli beradigan qadoq.",
   },
   {

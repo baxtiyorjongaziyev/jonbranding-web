@@ -156,6 +156,9 @@ Egasining uslub talablari — bularni buzmang:
 
 - **Ko'plik, birinchi shaxs**: "Narxlarimiz ochiq", "shaffof ishlaymiz". Birlik emas.
 - **"Yaratish" so'zi ishlatilmaydi** — o'rniga: qurish, ishlab chiqish, tayyorlash.
+- **"Javon" so'zi ishlatilmaydi** — o'rniga: rasta (do'konda), polka (bitta tokcha).
+- Ikkala qoida butun saytning o'zbekcha matniga tegishli: `src/lib/uz-copy-words.test.ts` tekshiradi.
+  Slug va `keywords` (qidiruv so'zlari) bundan mustasno.
 - **"Legenda"** kabi tushunarsiz jargon yo'q.
 - Sodda jumlalar, jonli til, ortiqcha badiiylik yo'q.
 - Har bir xizmat FAB bo'yicha yozilgan: funksiya emas, **mijoz oladigan foyda**.
