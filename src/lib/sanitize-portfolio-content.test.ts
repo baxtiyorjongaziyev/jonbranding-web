@@ -31,6 +31,20 @@ describe('sanitizePublicText', () => {
     const clean = 'Premium parfyumeriya brendi uchun to\'liq vizual aydentika — atir flakonidan do\'kon vitrinasigacha yagona oltin uslub.';
     expect(sanitizePublicText(clean)).toBe(clean);
   });
+
+  it('strips phones and calls to action whatever the spacing around the colon', () => {
+    for (const phone of ['📞+998901234567', '📞 Tel : +998 90 123 45 67', '📞  Telefon  +998901234567', '📞 : 998901234567']) {
+      expect(sanitizePublicText(`Matn ${phone}`), phone).toBe('Matn');
+    }
+    for (const cta of ['Yozing : @jon', 'Yozing @jon', 'Yozing:@jon']) expect(sanitizePublicText(`Matn ${cta}`), cta).toBe('Matn');
+  });
+
+  it('stays fast on long runs of spaces', () => {
+    const spaces = ' '.repeat(3000);
+    const started = performance.now();
+    expect(sanitizePublicText(`📞${spaces}x`)).toBe(`📞${spaces}x`);
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
 });
 
 describe('sanitizePortfolioProject', () => {

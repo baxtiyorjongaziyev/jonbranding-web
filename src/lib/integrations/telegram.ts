@@ -24,7 +24,7 @@ function findPost(html: string, keyword: string): string | null {
     const classes = node.attrs.find((attr) => attr.name === 'class')?.value.split(/\s+/);
     if (!classes?.includes('tgme_widget_message_text')) continue;
     const text = Array.from(walkHtml(node))
-      .filter(defaultTreeAdapter.isTextNode)
+      .filter((child) => defaultTreeAdapter.isTextNode(child))
       .map((child) => child.value)
       .join('');
     if (text.toLowerCase().includes(lowerKeyword)) return text || null;

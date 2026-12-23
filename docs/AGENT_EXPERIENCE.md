@@ -108,3 +108,9 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Sabab:** `next/script` (`<Script>`) App Router'da tegni faqat brauzerda qo'shadi; JS ishlatmaydigan botlar uni ko'rmaydi. Next.js hujjati JSON-LD uchun oddiy `<script>` ni tavsiya qiladi.
 - **Saboq:** JSON-LD'ni oddiy `<script>` bilan, `<head>` da emas, `<body>` ichida bering (yuqoridagi React #418).
 - **Dalil:** production'da `/`, `/narxlar`, `/blog/...` HTML'ida 0 ta edi; `src/lib/crawlable-markup.test.ts` qo'riqlaydi (`/uz/...` ichki havolalarni ham).
+
+### SonarCloud asosiy tarmoqda qizil — 2026-12-23
+- **Belgi:** PR tekshiruvlari yashil, lekin `main` da "Quality Gate failed": yangi kodda ishonchlilik C, takror kod 3% dan ko'p.
+- **Sabab:** `main` bahosi 2026-11-25 dan beri yig'ilgan butun yangi kod bo'yicha chiqadi. Bitta BUG bahoni C ga tushiradi, bir xil shakldagi uzun matn massivlari takror hisoblanadi (satr qiymatlari farq qilsa ham).
+- **Saboq:** yangi kod muammolarini `api/issues/search?sinceLeakPeriod=true` bilan oling, `inNewCodePeriod=true` e'tiborsiz qoldiriladi. Uzun sahifa matnlarini komponentda emas, JSON'da saqlang. `widget-eng-muhim/widget.js` dagi S2703 ni "tuzatmang": `widget = {` format talabi.
+- **Dalil:** 868 ta takror qatordan 507 tasi 7 ta faylda edi.

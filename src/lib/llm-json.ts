@@ -33,8 +33,10 @@ export function escapeControlCharsInStrings(json: string): string {
 }
 
 export function parseLlmJson<T>(reply: string): T {
-  const json = reply.match(/\{[\s\S]*\}/)?.[0];
-  if (!json) throw new Error('Gemini javobi JSON emas');
+  const start = reply.indexOf('{');
+  const end = reply.lastIndexOf('}');
+  if (start === -1 || end < start) throw new Error('Gemini javobi JSON emas');
+  const json = reply.slice(start, end + 1);
   try {
     return JSON.parse(json) as T;
   } catch (error) {

@@ -1,0 +1,165 @@
+{
+  "techniques": [
+    {
+      "id": "spin",
+      "name": "SPIN",
+      "short": "Savol bilan muammoni mijozning o‘ziga anglatish",
+      "purpose": "Mijoz “kerak emas”, “qimmat”, “keyin qilaman” deganda, tortishmasdan ehtiyojni chuqurlashtirish.",
+      "when": "Mijoz muammoning qiymatini hali his qilmaganida.",
+      "formula": [
+        "S — Situation: hozirgi holatni biling",
+        "P — Problem: muammoni oching",
+        "I — Implication: oqibatini kattalashtiring",
+        "N — Need-payoff: yechimning foydasini mijozning o‘ziga ayttiring"
+      ],
+      "wrong": "“880 ming qimmat emas, bu normal narx.”",
+      "strong": "“Nomni qancha vaqtdan beri ishlatyapsiz? Logo, qadoq yoki reklama uchun mablag‘ sarflaganmisiz? Agar keyin nomni almashtirishga to‘g‘ri kelsa, sizga qaysi xarajat eng ko‘p zarar qiladi? Shu riskni oldindan bilish foydali bo‘larmidi?”",
+      "next": "“Agar riskni oldindan bilsak, ekspert xulosaga o‘tishga tayyormisiz?”"
+    },
+    {
+      "id": "crq",
+      "name": "Clarify → Reframe → Question",
+      "short": "E’tirozni aniqlash, ma’nosini qayta ramkalash va savol bilan boshqarish",
+      "purpose": "Mijozning asl xavotirini topish va suhbatni himoyalanishdan diagnostikaga o‘tkazish.",
+      "when": "“Qimmat”, “pulim kuyadimi?”, “boshqa joy bepul” kabi e’tirozlarda.",
+      "formula": [
+        "Clarify — “Sizni to‘g‘ri tushundimmi...?”",
+        "Reframe — mahsulotni boshqa qiymat orqali ko‘rsating",
+        "Question — keyingi savol bilan suhbatni davom ettiring"
+      ],
+      "wrong": "“Yo‘q, pulingiz kuymaydi.”",
+      "strong": "“Sizni to‘g‘ri tushundimmi: 880 ming to‘lab, oxirida nom xavfli chiqib qolishidan xavotirdamisiz? Ekspert xulosaning vazifasi nomni ‘bo‘sh chiqarish’ emas, aynan shu riskni oldindan aniqlash. Riskni patentga katta mablag‘ sarflashdan oldin bilish siz uchun muhimmi?”",
+      "next": "“Siz uchun asosiy xavotir narxmi yoki natijaning noaniqligimi?”"
+    },
+    {
+      "id": "fab",
+      "name": "FAB",
+      "short": "Xususiyatni emas, mijoz oladigan foydani sotish",
+      "purpose": "Texnik terminlarni biznes qiymatiga aylantirish.",
+      "when": "Mijoz “Nimaga pul to‘layman?” deganda.",
+      "formula": [
+        "Feature — nima qilamiz",
+        "Advantage — bu nimani yaxshilaydi",
+        "Benefit — mijozga qanday foyda beradi"
+      ],
+      "wrong": "“Klasslarni tekshiramiz va o‘xshash nomlarni ko‘ramiz.”",
+      "strong": "“Kerakli klasslarni aniqlaymiz → tekshiruv noto‘g‘ri yo‘nalishda ketmaydi → siz patentga va brendga katta mablag‘ sarflashdan oldin real riskni bilasiz.”",
+      "next": "“Siz uchun eng muhim natija qaysi: nomni himoya qilishmi yoki keyingi xarajatlarni xavfsiz qilishmi?”"
+    },
+    {
+      "id": "jtbd",
+      "name": "JTBD",
+      "short": "Mijoz xizmatni emas, hal bo‘ladigan ishni sotib oladi",
+      "purpose": "Xizmat nomidan chiqib, mijoz aslida nimaga erishmoqchi ekanini ko‘rsatish.",
+      "when": "Xizmat “qimmat” yoki “keraksiz” ko‘ringanda.",
+      "formula": [
+        "Qachon — mijoz qaysi vaziyatda?",
+        "Men xohlayman — qanday ish bajarilishi kerak?",
+        "Shunda — qanday biznes natija oladi?"
+      ],
+      "wrong": "“Ekspert tekshiruv — 880 000 so‘m.”",
+      "strong": "“Siz 880 mingga qidiruv sotib olmayapsiz. Nomga logo, qadoq, reklama va boshqa katta mablag‘ sarflashdan oldin shu nom bilan davom etishdagi riskni bilib olyapsiz.”",
+      "next": "“Hozir shu nomga qaysi ishlarni qilib bo‘lgansiz?”"
+    },
+    {
+      "id": "laer",
+      "name": "LAER",
+      "short": "E’tiroz bilan tortishmasdan ishlash",
+      "purpose": "Mijozni himoyalanishga majbur qilmasdan asl sababni topish.",
+      "when": "Raqobatchi, narx, ishonch yoki salbiy tajriba haqidagi e’tirozlarda.",
+      "formula": [
+        "Listen — oxirigacha eshiting",
+        "Acknowledge — e’tirozni tan oling",
+        "Explore — sababni oching",
+        "Respond — faqat keyin javob bering"
+      ],
+      "wrong": "“Boshqalar bepul qilsa, sifati yaxshi emas.”",
+      "strong": "“Tushundim, bepul tekshiruv borligi siz uchun muhim. Siz uchun asosiy savol narxmi yoki tekshiruvdan qanday natija olishmi? Bizda umumiy tekshiruv bepul, ekspert xulosada esa klasslar, o‘xshash belgilar, risk va keyingi qadam chuqur tahlil qilinadi.”",
+      "next": "“Sizga dastlabki tekshiruv yetadimi yoki patentga topshirishdan oldin aniqroq xulosa kerakmi?”"
+    },
+    {
+      "id": "contrast",
+      "name": "Contrast",
+      "short": "Ikki variantni yonma-yon ko‘rsatib qiymatni tushuntirish",
+      "purpose": "Narxni yolg‘iz raqam sifatida emas, alternativalar bilan ko‘rsatish.",
+      "when": "Mijoz xizmatlar o‘rtasidagi farqni ko‘rmayotganda.",
+      "formula": [
+        "Variant A — arzon/bepul, nimani beradi?",
+        "Variant B — pullik, nimani qo‘shimcha beradi?",
+        "Farq — mijoz uchun qaysi risk yoki natijani o‘zgartiradi?"
+      ],
+      "wrong": "“Ekspert tekshiruv yaxshiroq.”",
+      "strong": "“Umumiy tekshiruv — bepul, dastlabki screening. Ekspert xulosa — 880 ming, unda faoliyat, klasslar, o‘xshash belgilar, risk darajasi va keyingi qadam bo‘yicha mutaxassis xulosasi bor.”",
+      "next": "“Sizga hozir dastlabki screening yetadimi yoki topshirish qarorini qabul qilish uchun chuqur xulosa kerakmi?”"
+    },
+    {
+      "id": "conditional-close",
+      "name": "Conditional Close",
+      "short": "Bitta to‘siq qolgan-qolmaganini tekshirish",
+      "purpose": "Mijozning haqiqiy e’tirozini ochish va qarorga yaqinlashtirish.",
+      "when": "Mijozda bitta aniq e’tiroz qolgandek ko‘ringanda.",
+      "formula": [
+        "“Agar X hal bo‘lsa...”",
+        "“...boshlashga tayyormisiz?”",
+        "Yangi e’tiroz chiqsa — diagnostikaga qayting"
+      ],
+      "wrong": "“Unda to‘lov qilasizmi?”",
+      "strong": "“Agar ekspert xulosada sizga klasslar, risk darajasi va keyingi qadam yozma ko‘rsatilsa, boshlashga tayyormisiz?”",
+      "next": "“Bundan tashqari qaror qilishingizga yana nima to‘sqinlik qilyapti?”"
+    },
+    {
+      "id": "micro-commitment",
+      "name": "Micro-commitment",
+      "short": "Katta qarorni kichik keyingi qadamlarga bo‘lish",
+      "purpose": "Mijozni bosimsiz oldinga siljitish.",
+      "when": "Mijoz hali to‘liq xizmatga tayyor bo‘lmaganda.",
+      "formula": [
+        "1-qadam — nom va faoliyatni aniqlash",
+        "2-qadam — umumiy tekshiruv",
+        "3-qadam — ekspert xulosa",
+        "4-qadam — patentga topshirish"
+      ],
+      "wrong": "“Patent qilamizmi?”",
+      "strong": "“Avval brend nomingiz va qaysi mahsulot/xizmatlar uchun ishlatishingizni aniqlab olaylik. Keyin sizga qaysi tekshiruv kerakligini aytamiz.”",
+      "next": "“Brend nomingizni yubora olasizmi?”"
+    }
+  ],
+  "objections": [
+    {
+      "objection": "“880 ming qimmat.”",
+      "techniques": "SPIN + CRQ + JTBD",
+      "answer": "“Tushunaman. Siz uchun 880 ming katta ko‘rinayotganining sababi tekshiruv natijasi noaniq ko‘rinayotganidami yoki umuman tekshiruvga pul to‘lash keraksizdek tuyulyaptimi? Ekspert xulosaning vazifasi — nomga katta mablag‘ sarflashdan oldin riskni bilish.”",
+      "next": "“Hozir shu nomga qaysi ishlarni qilib bo‘lgansiz?”"
+    },
+    {
+      "objection": "“Band bo‘lsa pulim kuyadimi?”",
+      "techniques": "CRQ + FAB",
+      "answer": "“Siz 880 mingni nom ‘bo‘sh chiqishi’ uchun emas, mutaxassis tahlili uchun to‘laysiz. Agar nom xavfli chiqsa, tekshiruv aynan sizni patent, logo, qadoq va reklama uchun kattaroq xarajat qilishdan oldin ogohlantirgan bo‘ladi.”",
+      "next": "“Riskni oldindan bilish siz uchun qanchalik muhim?”"
+    },
+    {
+      "objection": "“Boshqa joy bepul tekshiradi.”",
+      "techniques": "LAER + Contrast",
+      "answer": "“To‘g‘ri, dastlabki tekshiruv bepul bo‘lishi mumkin. Bizda ham umumiy tekshiruv bepul. Ekspert xulosa esa boshqa daraja: faoliyat, klasslar, o‘xshash belgilar, risk va keyingi qadam chuqur tahlil qilinadi.”",
+      "next": "“Sizga screening kerakmi yoki patentga topshirish qarori uchun chuqur xulosa kerakmi?”"
+    },
+    {
+      "objection": "“Avval ko‘ringlar, band bo‘lmasa keyin to‘laymiz.”",
+      "techniques": "Contrast + Micro-commitment",
+      "answer": "“Umumiy dastlabki tekshiruvni bepul qilamiz. Agar chuqur tahlil kerak bo‘lsa, ekspert xulosaga o‘tamiz. Undagi to‘lov natijani ‘bo‘sh qilish’ uchun emas, mutaxassisning to‘liq tahlili uchun.”",
+      "next": "“Avval umumiy tekshiruv uchun nom va faoliyatingizni aniqlab olaylikmi?”"
+    },
+    {
+      "objection": "“Patent qancha turadi?”",
+      "techniques": "EVQN + Micro-commitment",
+      "answer": "“Aniq hisob berishdan oldin bir nechta narsani aniqlab olay: brend nomingiz nima, qaysi mahsulot yoki xizmatlar uchun ishlatasiz, oldin tekshirilganmi va faqat nomni himoya qilasizmi yoki logoni ham?”",
+      "next": "“Brend nomingiz nima?”"
+    },
+    {
+      "objection": "“O‘ylab ko‘raman.”",
+      "techniques": "LAER + Conditional Close",
+      "answer": "“Albatta. To‘g‘ri qaror qilishingiz uchun aniqlab olay: aynan qaysi qismni o‘ylab ko‘rmoqchisiz — narxni, xizmat kerakligini yoki natijaga ishonchni?”",
+      "next": "“Agar shu savolga aniq javob bersak, qaror qilish osonlashadimi?”"
+    }
+  ]
+}

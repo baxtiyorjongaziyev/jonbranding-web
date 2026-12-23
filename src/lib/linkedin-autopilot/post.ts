@@ -121,7 +121,7 @@ export async function generatePost(source: PostSource, previousIssues: PostIssue
 }
 
 const BANNED_VERB = /yarat(?:amiz|ib\s+beramiz|ib\s+berdik|dik)/i;
-const PERCENT = /\d+(?:[.,]\d+)?\s?(?:%|процент|foiz)/i;
+const PERCENT = /\d\s?(?:%|процент|foiz)/i;
 const CYRILLIC = /[а-яё]/i;
 
 /** Bitta muammo bo'lsa ham post chiqmaydi: qoralama + Telegram. */
