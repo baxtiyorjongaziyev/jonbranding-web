@@ -1,6 +1,8 @@
 import { PHONE_DISPLAY } from '@/lib/contacts';
 import type { FC } from 'react';
 import Image from 'next/image';
+import TeamGrid from '@/components/team/team-grid';
+import { TEAM_COPY, teamLocale } from '@/lib/team';
 import { FOUNDED_YEAR, clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
 
 type Lang = 'uz' | 'ru' | 'en' | 'zh';
@@ -168,6 +170,7 @@ interface Props { lang: string; }
 
 const HaqimizClient: FC<Props> = ({ lang = 'uz' }) => {
   const l = t[(lang as Lang) in t ? (lang as Lang) : 'uz'];
+  const team = TEAM_COPY[teamLocale(lang)];
   const quizHref = lang === 'uz' ? '/quiz' : `/${lang}/quiz`;
 
   return (
@@ -256,6 +259,15 @@ const HaqimizClient: FC<Props> = ({ lang = 'uz' }) => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section id="jamoa" className="py-16 md:py-24 border-b border-[var(--at-line)]">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8">
+          <h2 className="font-bold text-[var(--at-ink)]" style={{ fontSize: 'clamp(28px, 4vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1 }}>{team.title}</h2>
+          <p className="mt-4 mb-10 md:mb-12 text-base md:text-lg text-[var(--at-ink-2)]">{team.tagline}</p>
+          <TeamGrid lang={lang} />
         </div>
       </section>
 

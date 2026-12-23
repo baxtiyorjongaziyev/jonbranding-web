@@ -5,6 +5,8 @@ import { Fragment, useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import CertificateCard from '@/components/credentials/certificate-card';
+import TeamSlide from '@/components/credentials/team-slide';
+import { TEAM_COPY, teamLocale } from '@/lib/team';
 import { PATENT_CERTIFICATES, certificateDays } from '@/lib/patent-certificates';
 import { Deck, type DeckSlide, Display, Eyebrow, INK, mono, nums, rise, serif, Slide, stagger } from '@/components/credentials/deck';
 import { clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
@@ -209,6 +211,12 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
         </motion.div>
       </Slide>
     ),
+  });
+
+  slides.push({
+    id: 'jamoa',
+    label: TEAM_COPY[teamLocale(lang)].title,
+    render: () => <TeamSlide lang={lang} />,
   });
 
   if (logos.length > 0) {
