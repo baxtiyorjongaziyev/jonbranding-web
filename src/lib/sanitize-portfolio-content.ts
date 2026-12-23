@@ -11,13 +11,18 @@ const CRM_PATTERNS = [
   // AmoCRM va Kommo havolalari
   /https?:\/\/[a-zA-Z0-9.-]*(?:amocrm\.ru|kommo\.com)[^\s)\]]*/gi,
   // Lid yoki sdelka identifikatorlari (masalan: 👤 Lid: [AmoCRM Lead #45365927](...))
-  /👤?\s*(?:Lid|Lead|Sdelka):\s*(?:\[[^\]]*\]\([^)]*\)|#?\d+)/gi,
+  /👤\s*(?:Lid|Lead|Sdelka):\s*(?:\[[^\]]*\]\([^)]*\)|#?\d+)/gi,
+  // Xuddi shu yozuv belgisiz: "Lid: #123", "Lead #123", "Lead ID: 45365927". Panjarasiz raqam faqat
+  // 6 xonadan boshlab o'chiriladi, "Lead: 120 ta" kabi oddiy natija matni qoladi.
+  /(?<![\p{L}\p{N}])(?:AmoCRM\s+)?(?:Lid|Lead|Sdelka|Лид|Сделка)(?:\s+ID)?\s*(?:#\d+|:\s*(?:\[[^\]]*\]\([^)]*\)|#\d+|\d{6,}))/giu,
+  // Yuqoridagilardan keyin bo'sh qolgan havola qavslari
+  /\[\]\(\)/g,
   // AI Qo'ng'iroq Tahlili va bot xabarlari
-  /🎙?\s*AI\s+Qo['’`]?ng['’`]?iroq\s+Tahlili[^\n]*/gi,
+  /(?:🎙\uFE0F?\s*)?(?<![\p{L}\p{N}])AI\s+Qo['‘’ʻʼ`]?ng['‘’ʻʼ`]?iroq\s+Tahlili[^\n]*/giu,
   // Kanal postining oxiridagi reklama chaqirig'i va kontaktlar (telefon patternidan oldin tekshiriladi)
-  /(?:Siz(?:ga)? ham [^?@\n]{0,120}(?:\?|—)[^@\n]{0,80}(?:📲|📞|Yoz(?:ing|in)|Murojaat|Bog['’`]?lanish|Gaplashamiz|Telegram|Tel|@|\+?998)|(?:📲\s*|📞\s*)?(?:Yoz(?:ing|in)\s*(?::\s*)?(?:@|\+?\d)|(?:Gaplashamiz|Murojaat(?:\s+uchun)?|Bog['’`]?lanish|Telegram(?:\s+kanal)?)\s*:\s*(?:@|\+?\d))|📲\s*(?:Yoz(?:ing|in)|Murojaat|Bog['’`]?lanish))[\s\S]*$/i,
+  /(?:Siz(?:ga)? ham [^?@\n]{0,120}(?:\?|—)[^@\n]{0,80}(?:📲|📞|Yoz(?:ing|in)|Murojaat|Bog['‘’ʻʼ`]?lanish|Gaplashamiz|Telegram|Tel|@|\+?998)|(?:📲\s*|📞\s*)?(?:Yoz(?:ing|in)\s*(?::\s*)?(?:@|\+?\d)|(?:Gaplashamiz|Murojaat(?:\s+uchun)?|Bog['‘’ʻʼ`]?lanish|Telegram(?:\s+kanal)?)\s*:\s*(?:@|\+?\d))|📲\s*(?:Yoz(?:ing|in)|Murojaat|Bog['‘’ʻʼ`]?lanish))[\s\S]*$/i,
   // Telefon raqamlar va kontaktlar (ichki xabarlar yoki qator ichidagi reklama satrlari)
-  /📞\s*(?:(?:Telefon|Gaplashamiz|Murojaat|Bog['’`]?lanish|Aloqa|Tel)\s*)?(?::\s*)?\+?\d[\d\s()-]{6,}/gi,
+  /📞\s*(?:(?:Telefon|Gaplashamiz|Murojaat|Bog['‘’ʻʼ`]?lanish|Aloqa|Tel)\s*)?(?::\s*)?\+?\d[\d\s()-]{6,}/gi,
   // Menejer / bot nishonlari
   /🧑‍💼\s*Menejer:\s*@?[\w.-]+/gi,
   // Davomiyligi, kayfiyat, sifat bahosi
