@@ -311,7 +311,7 @@
         }
       ]
     },
-    "title": "Nega 90% bizneslar brendingda xato qilib, millionlab so'm yo'qotadi?",
+    "title": "Brendbuk ishlab chiqish",
     "subtitle": "Brendbuk - bu faqat logotiplar hujjati emas, balki brendingiz izchilligi va yaxlitligini saqlaydigan konstitutsiya.",
     "section1_title": "Nega har bir biznesga brendbuk kerak?",
     "section1_p1": "Brendbuk — brendni boshqarish uchun asosiy vositadir. U vizual va g'oyaviy elementlardan foydalanish qoidalarini aniq belgilab beradi — logotipdan tortib muloqot ohangigacha.",
@@ -1851,7 +1851,7 @@
     "title": "Qadoq dizayni",
     "subtitle": "Yaxshi qadoq — sotuvchidir. U mahsulotingizni rastada darhol ajratib turadi va xarid qilishga undaydi.",
     "section1_title": "Qadoq — silent seller (jim sotuvchi)",
-    "section1_p1": "Tadqiqotlar ko'rsatishicha, xaridorlarning 70% qadoq dizayni asosida qaror qabul qiladi.",
+    "section1_p1": "Qadoq — xaridorning rastada brend bilan birinchi uchrashuvi. Ko'pincha qarorni ham shu qadoqqa qarab qabul qiladi.",
     "section1_p2": "Biz qadoq dizaynini brendingiz strategiyasi bilan uyg'unlashtiramiz — natijada qadoq faqat chiroyli emas, haqiqatda sotadigan bo'ladi.",
     "process_title": "Qadoq dizayni jarayoni",
     "process_subtitle": "Brifingdan tayyor faylgacha — har bir bosqich siz bilan birgalikda.",
@@ -2487,7 +2487,6 @@
     "featured_title": "Asosiy keys",
     "featured_live": "Davom etmoqda",
     "showcase_title": "So'nggi 4 ta loyiha · 2023—2025",
-    "showcase_seemore": "Barchasini ko'rish — 120+",
     "brand_system_title": "Logotip emas —\ntizim.",
     "brand_system_lede": "Rang, shrift, belgi, sayt, qadoq — barchasi bir til, bir ovoz, bir taassurot. Brendbukda har bir foydalanish qoidasi yozilgan.",
     "brand_system_cta": "Xizmatlar ro'yxati",
@@ -2579,7 +2578,6 @@
     "pricing_guarantee_3_val": "30—50 betlik PDF",
     "pricing_guarantee_4_lbl": "Tajriba",
     "pricing_guarantee_4_val": "{{years}} yil · 240+ tashxis",
-    "pricing_featured_badge": "87% mijoz tanlaydi",
     "pricing_cta_featured": "Hozir boshlash",
     "pricing_cta_standard": "Tanlash",
     "loss_calc_eyebrow": "Yo'qotish kalkulyatori · oraliq hisob",

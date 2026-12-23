@@ -1,7 +1,6 @@
 import { PHONE_DISPLAY } from '@/lib/contacts';
 import type { FC } from 'react';
 import Image from 'next/image';
-import AtRatings from '@/components/sections/at-ratings';
 import TeamGrid from '@/components/team/team-grid';
 import { TEAM_COPY, teamLocale } from '@/lib/team';
 import { FOUNDED_YEAR, clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
@@ -231,9 +230,6 @@ const HaqimizClient: FC<Props> = ({ lang = 'uz' }) => {
           </div>
         </div>
       </section>
-
-      {/* Ratings */}
-      <AtRatings lang={lang} />
 
       {/* Founder */}
       <section className="py-16 md:py-24 border-b border-[var(--at-line)]">

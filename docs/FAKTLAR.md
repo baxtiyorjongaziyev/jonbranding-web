@@ -34,5 +34,9 @@ Alohida ko'rsatkich (yuqoridagilar bilan aralashtirilmaydi):
 ## Qoidalar
 
 1. Raqam o'zgarsa — faqat `company-facts.ts` va shu faylni yangilang. Matnlarga qo'lda yozmang.
-2. "9 yil", "2017", "2019", "500+ mijoz", "240+ loyiha", "120+ brend" kabi eski raqamlar **noto'g'ri**, qaytarilmasin.
-3. Statik sahifalar raqamni build vaqtida hisoblaydi — 27-noyabrdan keyingi birinchi deploy'da yangi yil chiqadi.
+2. "9 yil", "2017", "2019", "500+ mijoz", "240+ loyiha", "120+ brend", "514 brend" kabi eski raqamlar **noto'g'ri**, qaytarilmasin.
+3. Manbasi yo'q da'vo yozilmaydi. 2026-12-23 da olib tashlangan: "37 bozor sohasi", "5.0 mijozlar baholashi",
+   reyting nishonlari (Markaziy Osiyo BA, UZ Branding Top, Runet Rating, Jon Top 100), "87% mijoz tanlaydi",
+   "sotuvlarning 80% birinchi rasmga bog'liq". Qaytarish uchun manba, sana va havola kerak.
+4. `/credentials` dagi brend sohasi faqat keys, guvohnoma, mijoz kartasi yoki egasining so'zidan olinadi, taxmin yozilmaydi.
+5. Statik sahifalar raqamni build vaqtida hisoblaydi — 27-noyabrdan keyingi birinchi deploy'da yangi yil chiqadi.
