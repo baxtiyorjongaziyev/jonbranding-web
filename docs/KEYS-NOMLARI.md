@@ -60,7 +60,8 @@ Ish turi kartochkada alohida yorliq bo'lib chiqadi, shuning uchun takrorlanmaydi
 
 - Google uchun kengroq: `{Brend} — {ish turi}: {asosiy natija yoki farq}`, 60 belgigacha.
   Masalan: `Rash Milk — qadoq dizayni: sut mahsulotlari liniyasi`.
-- Bo'sh qolsa, `title` ishlatiladi.
+- Bo'sh qolsa, kod o'zi yasaydi (`caseSeoTitle`): o'zbekchada Sanity'dagi to'liq `title`, ru/en/zh'da
+  `{Brend} — {kategoriya nomi}`. Shuning uchun bitta brendning ikki keysi har xil kategoriyada bo'lsin.
 
 ## 7. Qayerda tekshiriladi
 

@@ -3,6 +3,8 @@ export interface PortfolioProject {
   _id: string;
   slug: string;
   title: string;
+  /** Qisqartirilmagan sarlavha (`title` kartochka uchun brendgacha qisqartirilganda saqlanadi). */
+  fullTitle?: string;
   client: string;
   category: 'brand-strategy' | 'logo-design' | 'brandbook' | 'corporate-style' | 'packaging' | 'naming';
   categoryLabel: string;

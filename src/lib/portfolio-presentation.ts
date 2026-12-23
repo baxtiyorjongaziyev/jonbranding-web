@@ -112,7 +112,7 @@ export function presentPortfolioProject<T extends PortfolioProject>(project: T):
   // Sarlavhani ixcham va taqdimotbop holatga keltirish
   const shortTitle = cleanPortfolioTitle(current.title, current.client, current.slug);
   if (shortTitle && shortTitle !== current.title) {
-    current = { ...current, title: shortTitle };
+    current = { ...current, title: shortTitle, fullTitle: current.fullTitle ?? current.title };
     modified = true;
   }
 
