@@ -15,7 +15,7 @@ import {
   SANITY_WRITE_TOKEN_ENV,
 } from '@/lib/sanity-write';
 import { attachCover, backfillCovers, type BackfillResult } from '@/lib/blog-autopilot/cover';
-import { DRIVE_COVER_KEY_ENV, driveCoversConfigured, driveNoticeSince, syncDriveCovers, type DriveSyncResult } from '@/lib/blog-autopilot/drive-covers';
+import { DRIVE_COVER_KEY_ENV, driveCoversConfigured, driveNoticeSince, logoGraceBefore, syncDriveCovers, type DriveSyncResult } from '@/lib/blog-autopilot/drive-covers';
 import { generateArticle } from '@/lib/blog-autopilot/generate';
 import { pingIndexNow, resubmitGoogleSitemap } from '@/lib/blog-autopilot/indexing';
 import { markdownToPortableText } from '@/lib/blog-autopilot/portable-text';
@@ -56,11 +56,15 @@ function apiCoversEnabled(): boolean {
 /** Telegram xabari 4096 belgidan oshmasin: mos kelmagan fayllardan shunchasi nomma-nom yoziladi. */
 const UNMATCHED_SHOWN = 10;
 
-/** Drive papkasidagi tayyor muqovalar (rassom agenti chizgan); sozlanmagan bo'lsa — null. */
+/**
+ * Drive papkasidagi tayyor muqovalar — zaxira yo'l; sozlanmagan bo'lsa null.
+ * Asosiy yo'l GitHub Actions: u logoni bosib qo'yadi. Bu yerda faqat ikki kundan beri olinmagan fayllar.
+ */
 async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | { error: string } | null> {
   if (!driveCoversConfigured()) return null;
   try {
-    const result = await syncDriveCovers(writer, DRIVE_PER_RUN, driveNoticeSince(new Date()));
+    const now = new Date();
+    const result = await syncDriveCovers(writer, DRIVE_PER_RUN, { since: driveNoticeSince(now), before: logoGraceBefore(now) });
     if (result.done.length) {
       revalidateTag(SANITY_TAGS.post, 'max');
       revalidateTag(SANITY_TAGS.all, 'max');
@@ -69,7 +73,7 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
     // Egasi nazorati: saytga qo'yilgan har bir Drive muqovasi haqida darhol xabar.
     if (result.done.length || result.failed.length || result.unmatchedNew.length) {
       const lines = [
-        ...result.done.map((slug) => `✅ ${escapeTelegramHtml(getLocalizedAbsoluteUrl(SITE_URL, 'uz', `/blog/${slug}`))}`),
+        ...result.done.map((slug) => `⚠️ logosiz: ${escapeTelegramHtml(getLocalizedAbsoluteUrl(SITE_URL, 'uz', `/blog/${slug}`))}`),
         ...result.failed.map((item) => `⚠️ ${escapeTelegramHtml(item.file)} — ${escapeTelegramHtml(item.error)}`),
         // Jim o'tkazib yuborilmasin: nomi hech bir maqolaga to'g'ri kelmagan fayl.
         ...result.unmatchedNew
@@ -82,8 +86,9 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
       const hint = result.unmatchedNew.length
         ? `\n\nFayl nomi maqola manzili bilan bir xil bo'lsin (to'g'ri nomlar: ${SITE_URL}/api/blog-covers/queue).`
         : '';
+      const plainHint = result.done.length ? "\n\nIkki kunda logo bosilmadi: rasmda bo'sh ko'k yuza yo'q yoki jarayon ishlamayapti (GitHub → Actions → Blog covers with logo)." : '';
       await notifyOwner(
-        `<b>Blog muqovasi: Drive papkasi</b>\n${lines.join('\n')}${hint}\n\nYoqmasa: Drive'dagi faylni almashtiring yoki Sanity'da "Blog cover (auto)" maydonini o'zgartiring.`,
+        `<b>Blog muqovasi: Drive papkasi</b>\n${lines.join('\n')}${plainHint}${hint}\n\nYoqmasa: Drive'dagi faylni almashtiring yoki Sanity'da "Blog cover (auto)" maydonini o'zgartiring.`,
       ).catch((error) => logger.warn('[blog-agent] drive covers notify failed', error));
     }
     return result;
@@ -256,7 +261,7 @@ export async function GET(req: NextRequest) {
 
     // API rejimida muqova e'londan oldin: havola birinchi marta ulashilganda ham to'g'ri rasm chiqsin.
     let coverNote = driveCoversConfigured()
-      ? "hozircha chizma, tayyor rasm Drive papkasidan 11:00 yoki 13:00 da qo'yiladi"
+      ? "hozircha chizma, rasm Drive papkasidan logo bilan qo'yiladi (tushgan kuni)"
       : `chizma zaxira — Drive papkasi ulanmagan, Workers secret'i yo'q: ${DRIVE_COVER_KEY_ENV}`;
     if (apiCoversEnabled()) {
       try {
