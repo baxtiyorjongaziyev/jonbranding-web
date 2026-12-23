@@ -116,6 +116,12 @@ export function presentPortfolioProject<T extends PortfolioProject>(project: T):
     modified = true;
   }
 
+  // Sanity'da teglar bo'sh qoldirilsa null qaytishi mumkin; mijozda .map yiqilmasin.
+  if (!Array.isArray(current.tags)) {
+    current = { ...current, tags: [] };
+    modified = true;
+  }
+
   // Kategoriya yorlig'ini to'ldirish
   if (!current.categoryLabel && current.category && CATEGORY_LABEL_MAP[current.category]) {
     current = { ...current, categoryLabel: CATEGORY_LABEL_MAP[current.category] };
