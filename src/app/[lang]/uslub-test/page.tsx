@@ -7,6 +7,7 @@ import { ArrowRight, Lock, Share2, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ContactModal from '@/components/contact-modal';
 import { event as gtagEvent } from '@/lib/analytics/gtag';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 
 type Type = '01' | '19';
 
@@ -423,7 +424,7 @@ const StyleTestPage: FC = () => {
             {copied ? 'Nusxalandi!' : 'Testni ulashish'}
           </Button>
           <Button asChild size="lg" className="w-full sm:w-auto h-14 rounded-full text-base font-bold">
-            <Link href={`/${lang}/aloqa`}>
+            <Link href={getLocalizedPath(lang as Locale, '/aloqa')}>
               Jamoamni tahlil qilish
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>

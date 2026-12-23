@@ -97,3 +97,9 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi:** Node OAuth works but Workers returns Portfolio queue failed before the request. Run 50280252781.
 - **Sabab:** workerd rejects redirect error. Reproduced with Miniflare and the portfolio queue module.
 - **Yechim:** Use manual and check response.ok before processing OAuth and Firestore responses. Never follow redirects with credentials.
+
+### JSON-LD HTML'da yo'q — 2026-12-23
+- **Belgi:** brauzerda JSON-LD bor, `curl` olgan HTML'da `<script type="application/ld+json">` 0 ta.
+- **Sabab:** `next/script` (`<Script>`) App Router'da tegni faqat brauzerda qo'shadi; JS ishlatmaydigan botlar uni ko'rmaydi. Next.js hujjati JSON-LD uchun oddiy `<script>` ni tavsiya qiladi.
+- **Saboq:** JSON-LD'ni oddiy `<script>` bilan, `<head>` da emas, `<body>` ichida bering (yuqoridagi React #418).
+- **Dalil:** production'da `/`, `/narxlar`, `/blog/...` HTML'ida 0 ta edi; `src/lib/crawlable-markup.test.ts` qo'riqlaydi (`/uz/...` ichki havolalarni ham).

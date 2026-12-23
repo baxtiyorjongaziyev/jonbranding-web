@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 
 const ServiceSections = dynamic(() => import('@/components/sections/service-sections'), {
     loading: () => <Skeleton className="h-96 w-full mt-4" />,
@@ -115,7 +116,7 @@ const NamingClient: FC<NamingClientProps> = ({ lang, translations }) => {
                 </div>
                  <div className="mt-12 text-center">
                     <Button asChild size="lg" className="rounded-full shadow-lg">
-                        <Link href={`/${lang}/xizmatlar/patent-kalkulyatori`} aria-label="Patent kalkulyatoriga o'tish">
+                        <Link href={getLocalizedPath(lang as Locale, '/xizmatlar/patent-kalkulyatori')} aria-label="Patent kalkulyatoriga o'tish">
                             {translations.calculator_cta_button}
                             <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true"/>
                         </Link>

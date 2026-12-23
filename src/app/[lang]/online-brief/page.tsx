@@ -3,6 +3,7 @@
 import { useState, useEffect, FC } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { getDictionary, Locale } from '@/lib/dictionaries';
+import { getLocalizedPath } from '@/lib/i18n/locale';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -74,7 +75,7 @@ const OnlineBriefWelcomePage: FC = () => {
 
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
                 <Button
-                  onClick={() => router.push(`/${lang}/online-brief/wizard`)}
+                  onClick={() => router.push(getLocalizedPath(lang, '/online-brief/wizard'))}
                   size="lg"
                   className="rounded-full h-14 px-8 text-base font-bold bg-[#0B0F17] text-white hover:bg-[#1a2333] transition flex items-center justify-center gap-2 group shadow-lg"
                 >
