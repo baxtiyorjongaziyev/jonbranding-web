@@ -7,6 +7,39 @@ describe('sanitizePublicText', () => {
     expect(sanitizePublicText(raw)).toBe('');
   });
 
+  // Botlar lid raqamini belgisiz ham yozadi: qo'ng'iroq kartasi, vazifalar hisoboti, webhook xabari.
+  it.each([
+    'Lid: #45365927',
+    'lid: #123',
+    'Lid #45365927',
+    'Lead: 45365927',
+    'Lead ID: 45365927',
+    'AmoCRM Lead ID: 45365927',
+    'Sdelka: #45365927',
+    'Лид: #45365927',
+    'Lid: [AmoCRM Lead #45365927](https://jonbranding.amocrm.ru/leads/detail/45365927)',
+    '[AmoCRM Lead #45365927](https://jonbranding.amocrm.ru/leads/detail/45365927)',
+    '👤 Lid: 12',
+  ])('strips a lead number with or without the emoji: %s', (lead) => {
+    expect(sanitizePublicText(lead)).toBe('');
+    expect(sanitizePublicText(`Yangi logotip. ${lead}`)).toBe('Yangi logotip.');
+  });
+
+  it.each(["AI Qo'ng'iroq Tahlili: yaxshi", 'AI Qo‘ng‘iroq Tahlili', 'AI Qoʻngʻiroq tahlili', '🎙️ AI Qo\'ng\'iroq Tahlili'])(
+    'strips the call-analysis heading with or without the emoji: %s',
+    (heading) => expect(sanitizePublicText(`Matn\n${heading}`)).toBe('Matn'),
+  );
+
+  it.each([
+    'Reklama natijasi: Lead: 120 ta, sotuv 14 ta.',
+    'Lidlar: 45 ta yangi mijoz',
+    'Solid: 100000 dona qadoq',
+    'Lead magnet uchun 3 ta banner',
+    'Leadership #100 reytingi',
+  ])('keeps ordinary text that only looks like a lead: %s', (text) => {
+    expect(sanitizePublicText(text)).toBe(text);
+  });
+
   it('strips raw amocrm and kommo domains', () => {
     const raw = 'Batafsil https://jonbranding.amocrm.ru/leads/detail/123456 ko\'ring';
     expect(sanitizePublicText(raw)).toBe("Batafsil  ko'ring");
@@ -33,7 +66,7 @@ describe('sanitizePublicText', () => {
   });
 
   it('strips phones and calls to action whatever the spacing around the colon', () => {
-    for (const phone of ['📞+998901234567', '📞 Tel : +998 90 123 45 67', '📞  Telefon  +998901234567', '📞 : 998901234567']) {
+    for (const phone of ['📞+998901234567', '📞 Tel : +998 90 123 45 67', '📞  Telefon  +998901234567', '📞 : 998901234567', "📞 Bog'lanish: +998901234567", '📞 Bog‘lanish: +998901234567', '📞 Bogʻlanish: +998901234567']) {
       expect(sanitizePublicText(`Matn ${phone}`), phone).toBe('Matn');
     }
     for (const cta of ['Yozing : @jon', 'Yozing @jon', 'Yozing:@jon']) expect(sanitizePublicText(`Matn ${cta}`), cta).toBe('Matn');

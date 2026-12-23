@@ -1,3 +1,10 @@
+## 2026-12-23 — Portfolio himoya filtri: belgisiz lid raqamlari ham tozalanadi
+
+- `sanitizePublicText` lid raqamini faqat 👤 belgisi bilan kelganda o‘chirardi: `u` bayrog‘isiz yozilgan `👤?` belgini ixtiyoriy qilmaydi. Endi `Lid: #123`, `Lead #123`, `Lead ID: 45365927`, `Лид: #123` va AmoCRM havolasi belgisiz ham o‘chadi. Xuddi shu xato qo‘ng‘iroq tahlili sarlavhasida ham tuzatildi.
+- `Bog‘lanish` so‘zidagi tutuq belgisi `‘`, `ʻ` yoki `ʼ` bo‘lsa ham telefon raqami o‘chiriladi.
+- "Lead: 120 ta" kabi oddiy natija matni saqlanadi: panjarasiz raqam 6 xonadan boshlab o‘chiriladi.
+- Jonli Sanity’dagi 2 267 ta matn, zaxira portfolio, blog va sayt matnlarida eski va yangi filtr natijasi bir xil: oshkor bo‘lgan lid raqami topilmadi.
+
 ## 2026-12-23 — SonarCloud: takror kod va ishonchlilik xatolari tozalandi
 
 - Asosiy tarmoqdagi SonarCloud tekshiruvi ikki sabab bilan qizil edi: yangi kodning ishonchlilik bahosi C va takror kod 5,1% (me’yor 3%).
