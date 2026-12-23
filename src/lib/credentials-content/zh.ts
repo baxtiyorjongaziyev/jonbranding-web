@@ -47,7 +47,7 @@ export const zh: CredentialsCopy = {
     eyebrow: '命名 · 名称开发',
     title: '我们推向市场并完成商标注册的名称',
     intro:
-      '名称是品牌一生的基石。我们开发的每个名称都 100% 通过专利检索，容易被客户记住，并为销售服务。',
+      '我们在商标数据库中初步筛查候选名称，并查看域名和社交媒体账号名称是否可用。初步筛查不保证商标注册成功。',
     fields: {
       SAVOD: '教育与培训中心',
       SHIRONA: '咖啡馆与烘焙',
@@ -70,7 +70,7 @@ export const zh: CredentialsCopy = {
       VITON: '制药',
     },
     facts: [
-      { value: '100%', label: '专利库（IMA）全面检索' },
+      { value: 'IMA', label: '商标初步筛查' },
       { value: '.uz / .com', label: '域名与用户名可用性' },
       { value: '10 天', label: '名称开发与提案周期' },
     ],

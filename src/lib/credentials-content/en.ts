@@ -47,7 +47,7 @@ export const en: CredentialsCopy = {
     eyebrow: 'Naming · Name development',
     title: 'Names we brought to market and patented',
     intro:
-      'A name is a lifetime foundation for a brand. Every name we develop passes a 100% patent check, sticks in the buyer’s mind and works for sales.',
+      'We screen name options against the trademark database and check domain and social handle availability. Preliminary screening does not guarantee trademark registration.',
     fields: {
       SAVOD: 'Education & learning centre',
       SHIRONA: 'Cafe & bakery',
@@ -70,7 +70,7 @@ export const en: CredentialsCopy = {
       VITON: 'Pharmaceuticals',
     },
     facts: [
-      { value: '100%', label: 'Clean patent check (IMA database)' },
+      { value: 'IMA', label: 'Preliminary trademark screening' },
       { value: '.uz / .com', label: 'Domain and username availability' },
       { value: '10 days', label: 'Name development and presentation' },
     ],

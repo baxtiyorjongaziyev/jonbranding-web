@@ -38,6 +38,20 @@ describe('credentials copy', () => {
     }
   });
 
+  it('discloses that preliminary screening does not guarantee registration in all languages', () => {
+    const caveats = {
+      uz: 'ro‘yxatdan o‘tishini kafolatlamaydi',
+      ru: 'не гарантирует регистрацию товарного знака',
+      en: 'does not guarantee trademark registration',
+      zh: '不保证商标注册成功',
+    };
+    for (const lang of LANGS) {
+      const { intro, facts } = getCredentialsCopy(lang).naming;
+      expect(intro).toContain(caveats[lang]);
+      expect(JSON.stringify({ intro, facts })).not.toContain('100%');
+    }
+  });
+
   it('falls back to Uzbek for unknown locales', () => {
     expect(getCredentialsCopy('de')).toBe(getCredentialsCopy('uz'));
     expect(getCredentialsCopy()).toBe(getCredentialsCopy('uz'));
