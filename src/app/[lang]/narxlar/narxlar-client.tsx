@@ -8,6 +8,7 @@ import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { getSalesContent } from '@/lib/sales-content';
 import type { SalesUi, Service, ServiceId } from '@/lib/sales-content';
 import { cn } from '@/lib/utils';
+import FreeOffer from '@/components/sections/free-offer';
 import LeadModal from '@/components/sales/lead-modal';
 import type uz from '@/locales/uz.json';
 
@@ -490,6 +491,9 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
           <p>
             {policy.terms} {ui.packages.note}
           </p>
+        </div>
+        <div className="mb-16 mt-4">
+          <FreeOffer kind="diagnostics" placement="narxlar" lang={lang} />
         </div>
         <section id="services" className="scroll-mt-16">
           <h2 className="mb-5 text-3xl font-semibold tracking-tight sm:text-5xl">{policy.priceList}</h2>

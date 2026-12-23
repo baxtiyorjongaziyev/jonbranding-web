@@ -2472,7 +2472,7 @@
     "hero_title_end": "bitta uslubda.",
     "hero_description": "Vizitkadan qadoqqacha, Instagramdan bannergacha brendingiz bir xil va ishonarli ko'rinadi. ",
     "hero_description_bold": "Avval ehtiyojingizni aniqlaymiz, keyin bitta ishlaydigan vizual tizim quramiz.",
-    "hero_primary_cta": "20 daqiqalik bepul maslahat",
+    "hero_primary_cta": "Bepul maslahatga yozilish",
     "hero_secondary_cta": "Ishlarni ko'rish",
     "services_title": "Biznesingiz uchun\nyagona ko'rinish.",
     "services_lede": "Logotip, firma uslubi, brendbuk va qadoq. Kerakli xizmatlarni tanlaymiz; neyming va tovar belgisini ro‘yxatdan o‘tkazish alohida qo‘shilishi mumkin.",
@@ -2943,6 +2943,61 @@
     "android_instruction": "Brauzer menyusi ⋮ ni oching va «Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish»ni tanlang."
   },
   "salesFlow": {
+    "freeOffers": {
+      "tooLong": "Bu maydonga ko‘pi bilan {limit} ta belgi kiriting.",
+      "price": "0 so‘m",
+      "consultationNote": "20 daqiqa · 0 so‘m · Buyurtma berish shart emas",
+      "submit": "Bepul tahlilga yozilish",
+      "logo": {
+        "label": "Bepul logotip auditi",
+        "title": "Logotipingiz kichrayganda ham taniladimi?",
+        "description": "Logotipingizni yuboring. Kichik o‘lchamda qanday o‘qilishi, esda qolishi va raqobatchilardan ajralib turishini baholaymiz.",
+        "note": "3 ta tavsiya · Buyurtma berish shart emas",
+        "cta": "Logotipimni bepul tekshirtirish",
+        "formIntro": "Logotip havolasini kiriting yoki arizani yuborgach, rasmni Telegram orqali jo‘nating.",
+        "field": "Logotip havolasi (ixtiyoriy)",
+        "placeholder": "https://…",
+        "invalid": "https:// bilan boshlanadigan havolani kiriting yoki maydonni bo‘sh qoldiring.",
+        "done": "Arizangizni oldik. Havola qoldirmagan bo‘lsangiz, logotipni Telegram orqali yuboring. Tahlil bo‘yicha siz bilan bog‘lanamiz.",
+        "telegramDraft": "Assalomu alaykum! Saytda bepul logotip auditiga yozildim. Logotipimni yuboryapman.",
+        "telegramCta": "Logotipni Telegram orqali yuborish"
+      },
+      "naming": {
+        "label": "Brend nomining bepul tahlili",
+        "title": "Tanlagan nomingiz esda qoladimi?",
+        "description": "Bitta nomni kiriting. Uni talaffuz qilish qanchalik osonligini, esda qolishi va faoliyatingizga mosligini baholaymiz.",
+        "note": "Huquqiy va patent tekshiruvi alohida xizmat.",
+        "cta": "Nomimni bepul baholatish",
+        "formIntro": "Bitta nomni kiriting. Suhbatda biznesingiz haqida so‘raymiz. Tahlilga huquqiy va patent tekshiruvi kirmaydi.",
+        "field": "Brend nomi (majburiy)",
+        "placeholder": "Tanlagan nomingiz",
+        "invalid": "Baholash uchun bitta brend nomini kiriting.",
+        "done": "Nomni oldik. Faoliyatingizni aniqlashtirish va tavsiyalarni muhokama qilish uchun siz bilan bog‘lanamiz.",
+        "telegramDraft": "Assalomu alaykum! Saytda brend nomining bepul tahliliga yozildim.",
+        "telegramCta": "Telegram orqali yozish"
+      },
+      "packaging": {
+        "label": "Bepul qadoq auditi",
+        "title": "Javonda qadog‘ingiz ko‘zga tashlanadimi?",
+        "description": "Qadoq suratini yuboring. Xaridor avval nimani ko‘rishi, mahsulot turi va afzalligi qanchalik aniq ko‘rinishini tahlil qilamiz.",
+        "note": "3 ta amaliy tavsiya · Buyurtma berish shart emas",
+        "cta": "Qadog‘imni bepul tekshirtirish",
+        "formIntro": "Qadoq suratiga havola kiriting yoki arizani yuborgach, suratni Telegram orqali jo‘nating.",
+        "field": "Qadoq suratiga havola (ixtiyoriy)",
+        "placeholder": "https://…",
+        "invalid": "https:// bilan boshlanadigan havolani kiriting yoki maydonni bo‘sh qoldiring.",
+        "done": "Arizangizni oldik. Havola qoldirmagan bo‘lsangiz, qadoq suratini Telegram orqali yuboring. Tahlil bo‘yicha siz bilan bog‘lanamiz.",
+        "telegramDraft": "Assalomu alaykum! Saytda bepul qadoq auditiga yozildim. Qadoq suratini yuboryapman.",
+        "telegramCta": "Suratni Telegram orqali yuborish"
+      },
+      "diagnostics": {
+        "label": "Bepul brend diagnostikasi",
+        "title": "Brendingizda avval nimani yaxshilash kerak?",
+        "description": "Biznesingiz haqida bir nechta savolga javob bering. Natijada qaysi qadamdan boshlash bo‘yicha tavsiya olasiz.",
+        "note": "2 daqiqa · Natija uchun telefon yoki Telegram kerak",
+        "cta": "Bepul diagnostikani boshlash"
+      }
+    },
     "consultation": "20 daqiqalik bepul maslahat",
     "portfolioCtaTitle": "Biznesingizga ham shunday ko‘rinish kerakmi?",
     "portfolioCtaText": "20 daqiqada vaziyatingizni ko‘rib chiqamiz va qaysi xizmat kerakligini aytamiz. Bepul.",
@@ -3062,27 +3117,27 @@
       ]
     },
     "final": {
-      "badge": "Keyingi qadam",
-      "h2a": "Brendingiz uchun",
-      "h2b": "mos yechim.",
-      "body": "Qaysi xizmat kerakligini suhbatda aniqlaymiz. Ish boshlanishidan oldin",
-      "bodyStrong": "hajm, narx va muddatni kelishamiz.",
-      "cta": "Maslahatga yozilish ↗",
+      "badge": "Bepul maslahat",
+      "h2a": "Brendingiz sotuvga",
+      "h2b": "yordam beryaptimi?",
+      "body": "Biznesingizni birga muhokama qilamiz. Qaysi xizmat sizga mosligini va nimadan boshlashni aniqlaymiz.",
+      "bodyStrong": "Buyurtma berish shart emas.",
+      "cta": "Bepul maslahatga yozilish",
       "stats": [
         {
-          "k": "Boshlash",
+          "k": "Suhbat",
           "v": "20",
-          "s": " daqiqalik suhbat"
+          "s": " daqiqa"
         },
         {
-          "k": "To‘lov",
-          "v": "50/30/20",
-          "s": ""
+          "k": "Maslahat narxi",
+          "v": "0",
+          "s": " so‘m"
         },
         {
-          "k": "Topshirish",
-          "v": "Manba",
-          "s": " fayllari"
+          "k": "Aloqa",
+          "v": "Telefon",
+          "s": " orqali"
         }
       ]
     },

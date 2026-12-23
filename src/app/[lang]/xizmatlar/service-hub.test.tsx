@@ -26,6 +26,9 @@ describe('service discovery in the server HTML', () => {
 
     const html = renderToStaticMarkup(await ServicesPage({ params: Promise.resolve({ lang }) }));
     const page = new DOMParser().parseFromString(html, 'text/html');
+    const diagnostic = page.querySelector('#free-offer a');
+    expect(diagnostic?.getAttribute('href')).toBe(`${prefix}/diagnostika?source=free_diagnostics_xizmatlar`);
+    expect(diagnostic?.textContent).toBe(dictionary.salesFlow.freeOffers.diagnostics.cta);
     for (const slug of [
       'neyming', 'logo-dizayni', 'firmenniy-stil', 'brandbook', 'qadoq-dizayni',
       'veb-sayt', 'targeting', 'car-wrap-design', 'posm-materiallar',
