@@ -1,5 +1,4 @@
 import FreeOffer from '@/components/sections/free-offer';
-import type { Locale } from '@/lib/i18n/locale';
 import { FC } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Lightbulb, Search, ShieldCheck, CheckCircle, ArrowRight } from 'lucide-react';
