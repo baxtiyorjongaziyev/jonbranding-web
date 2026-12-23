@@ -37,7 +37,5 @@ jobs:
           BLOG_COVER_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.OISHA_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.DEPLOY_NOTIFY_CHAT_ID }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: npx --no-install tsx scripts/blog-cover-sync.ts $DRY_RUN
