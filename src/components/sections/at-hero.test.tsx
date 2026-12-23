@@ -22,6 +22,10 @@ describe('AtHero LCP media', () => {
       />,
     );
 
+    const snowfall = screen.getByTestId('home-snowfall');
+    expect(snowfall).toHaveAttribute('aria-hidden', 'true');
+    expect(snowfall.children).toHaveLength(10);
+
     const images = screen.getAllByRole('img');
     expect(images).toHaveLength(1);
     expect(images[0]).toHaveAttribute('src', '/first.webp');
