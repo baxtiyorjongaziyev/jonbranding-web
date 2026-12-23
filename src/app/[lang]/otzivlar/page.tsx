@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { Metadata } from 'next';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { fetchTestimonials } from '@/lib/data/testimonials';
@@ -95,7 +94,7 @@ export default async function ReviewsPage(props: Props) {
 
   return (
     <>
-      <Script
+      <script
         id="json-ld-otzivlar"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(reviewsSchema) }}

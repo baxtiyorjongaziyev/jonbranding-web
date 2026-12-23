@@ -8,6 +8,7 @@ import CertificateCard from '@/components/credentials/certificate-card';
 import { PATENT_CERTIFICATES, certificateDays } from '@/lib/patent-certificates';
 import { Deck, type DeckSlide, Display, Eyebrow, INK, mono, nums, rise, serif, Slide, stagger } from '@/components/credentials/deck';
 import { clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import type { CredentialsCopy } from '@/lib/credentials-content';
 import type { Job, Package, ProcessStep, ServiceGroup } from '@/lib/sales-content/types';
 
@@ -467,7 +468,7 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
 
         <motion.div variants={rise} className="cred-no-print mt-8 flex flex-wrap items-center gap-4">
           <a
-            href={`/${lang}/credentials/patent`}
+            href={getLocalizedPath(lang as Locale, '/credentials/patent')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-semibold text-white transition-opacity hover:opacity-90"
