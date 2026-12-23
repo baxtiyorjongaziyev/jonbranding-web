@@ -143,7 +143,7 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
   variantni tanlaydi.
 - **Faqat kodda turgan maqolalar** (`src/posts/`, Sanity'da `post`i yo'q) ham navbatga kiradi; rasmi Sanity'ning
   `blogCover` hujjatida saqlanadi (`src/lib/blog-static-covers.ts`). Istisno: `dokonga-nom-tanlash` — unda
-  maqoladagi haqiqiy loyiha surati turadi. Ruscha manzili boshqa maqola o'zbekchasining rasmini oladi.
+  maqoladagi haqiqiy loyiha surati turadi. Manzili boshqa ruscha/inglizcha tarjima o'zbekchasining rasmini oladi.
 - **Ulashish:** OG / Twitter / JSON-LD rasmi — o'sha muqova (Sanity surati 1200x630 qilib kesiladi).
   Telegram, Facebook va LinkedIn havola rasmini keshlaydi: eski havolalarda yangi rasm kesh
   yangilangach ko'rinadi.

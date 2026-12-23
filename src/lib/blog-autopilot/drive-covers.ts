@@ -43,8 +43,18 @@ export interface DriveCoverWriter extends CoverWriter {
 /** Muqovasi ataylab haqiqiy loyiha surati bo'lgan maqola (getBlogCoverImage) — navbatga qo'yilmaydi. */
 const KEEP_OWN_IMAGE = new Set(['dokonga-nom-tanlash']);
 
-/** Ruscha manzili boshqa bo'lgan tarjima ham o'zbekcha maqola bilan bitta rasmni oladi. */
-const coverKey = (slug: string) => translatedBlogSlug('uz', slug.toLowerCase());
+/** Manzili boshqa bo'lgan inglizcha tarjimalar (ruschalari — `translatedBlogSlug` da). */
+const ENGLISH_SLUGS: Record<string, string> = {
+  'how-to-protect-brand-from-theft-2026': 'brendni-ogrilikdan-himoya-qilish',
+  'how-much-does-patent-cost-2026': 'patentlash-narxi-qancha-2026',
+  'trademark-registration-guide-uzbekistan-2026': 'tovar-belgisini-royxatdan-otkazish-qollanma',
+};
+
+/** Manzili boshqa bo'lgan tarjima ham o'zbekcha maqola bilan bitta rasmni oladi. */
+const coverKey = (slug: string) => {
+  const key = slug.toLowerCase();
+  return ENGLISH_SLUGS[key] ?? translatedBlogSlug('uz', key);
+};
 
 export interface DriveSyncResult {
   done: string[];

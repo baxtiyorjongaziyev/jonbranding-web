@@ -157,16 +157,17 @@ describe('blog covers from Google Drive', () => {
     expect(result.done).toEqual([]);
   });
 
-  it('gives the Russian translation with its own slug the Uzbek image', async () => {
+  it('gives translations with their own slug the Uzbek image', async () => {
     const file = { id: 'f1', name: 'patentlash-narxi-qancha-2026.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T10:00:00Z' };
     vi.stubGlobal('fetch', driveFetch([file]));
     const w = writer([
       { _id: 'uz1', title: 'Patent narxi', slug: 'patentlash-narxi-qancha-2026' },
       { _id: 'ru1', title: 'Skolko stoit', slug: 'skolko-stoit-patent-2026' },
+      { _id: 'en1', title: 'How much', slug: 'how-much-does-patent-cost-2026' },
     ]);
     await syncDriveCovers(w, 5);
     expect(w.uploads).toHaveLength(1);
-    expect(w.sets.map((item) => item.id).sort()).toEqual(['ru1', 'uz1']);
+    expect(w.sets.map((item) => item.id).sort()).toEqual(['en1', 'ru1', 'uz1']);
   });
 
   it('stores the cover of a code-only post in its own document', async () => {
