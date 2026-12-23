@@ -1,0 +1,9 @@
+{"harness": "2.0", "platform": "android", 
+  "name": "Eng muhim ishlar",
+  "prompt": "Android ga vidjet yasab ber eng muhim",
+  "look": {"level": 2, "style": "Kun chizig'i", "move": "level", "idea": "Bugun nechta muhim ish qoldi", "hero": "Qolgan ishlar soni, tagida bo'lakli chiziq", "archetype": "color-coded list", "palette": "white", "type": "Bold son, Medium qatorlar"},
+  "hosts": [],
+  "connector": null,
+  "input": {"action": "add", "hint": "Bugungi muhim ishni yozing", "sample": "Mijozga taqdimot tayyorlash"},
+  "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]
+}

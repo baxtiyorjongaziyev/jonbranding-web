@@ -23,7 +23,7 @@ test('protected product book follows the route locale and handles clipboard fail
     await page.goto(`/${lang}/mahsulot-kitobi`);
     expect(await page.title()).toContain(labels.title);
     const book = page.getByRole('main').filter({ has: page.getByRole('heading', { level: 1, name: `${labels.heading} ${labels.headingAccent}`, exact: true }) }).last();
-    await expect(book.getByRole('link', { name: labels.salesTechniques, exact: true })).toHaveAttribute('href', `/${lang}/sotuv-texnikalari`);
+    await expect(book.getByRole('link', { name: labels.salesTechniques, exact: true })).toHaveAttribute('href', `${lang === 'uz' ? '' : `/${lang}`}/sotuv-texnikalari`);
     const lesson = book.getByRole('region', { name: labels.lesson.title, exact: true });
     await expect(lesson.getByRole('button')).toHaveCount(3);
     await lesson.locator('img').first().evaluate((img: HTMLImageElement) => img.decode());

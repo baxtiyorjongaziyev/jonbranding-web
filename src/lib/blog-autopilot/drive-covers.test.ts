@@ -40,7 +40,7 @@ function driveFetch(files: Array<Record<string, unknown>>) {
 describe('blog covers from Google Drive', () => {
   beforeEach(() => {
     vi.stubEnv('BLOG_COVER_DRIVE_FOLDER_ID', FOLDER);
-    vi.stubEnv('GOOGLE_SERVICE_ACCOUNT_JSON', JSON.stringify({ client_email: 'bot@x.iam', private_key: 'key' }));
+    vi.stubEnv('BLOG_COVER_SERVICE_ACCOUNT_JSON', JSON.stringify({ client_email: 'bot@x.iam', private_key: 'key' }));
   });
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -53,7 +53,9 @@ describe('blog covers from Google Drive', () => {
     expect(driveFolderId("x' or 1=1")).toBeNull();
     expect(driveFolderId('')).toBeNull();
     expect(driveCoversConfigured()).toBe(true);
-    vi.stubEnv('GOOGLE_SERVICE_ACCOUNT_JSON', '');
+    // Umumiy kalit yetarli emas: u content-agent'ga ham Drive ochib, keyslarni tasdiqsiz chiqarardi.
+    vi.stubEnv('BLOG_COVER_SERVICE_ACCOUNT_JSON', '');
+    vi.stubEnv('GOOGLE_SERVICE_ACCOUNT_JSON', '{"client_email":"bot@x.iam","private_key":"key"}');
     expect(driveCoversConfigured()).toBe(false);
   });
 

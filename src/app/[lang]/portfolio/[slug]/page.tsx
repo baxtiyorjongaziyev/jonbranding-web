@@ -6,6 +6,7 @@ import { safeJsonStringify } from '@/lib/security';
 import { getPortfolioFallback, PortfolioProject } from '@/lib/portfolio-fallbacks';
 import { presentPortfolioProject } from '@/lib/portfolio-presentation';
 import PortfolioDetailClient from '@/components/portfolio-detail-client';
+import { caseSeoTitle } from '@/lib/case-naming';
 import { getPageAlternates, pageTitle, ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -30,7 +31,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 
   return {
-    title: pageTitle(project.metaTitle || `${project.title} — Keys`),
+    title: pageTitle(caseSeoTitle(project, safeLang)),
     description: project.metaDescription || project.description,
     keywords: project.seoKeywords?.length
       ? project.seoKeywords.join(', ')
@@ -92,7 +93,7 @@ export default async function PortfolioDetailPage(props: Props) {
       '@context': 'https://schema.org',
       '@type': 'CreativeWork',
       '@id': `${url}#case`,
-      name: project.metaTitle || project.title,
+      name: caseSeoTitle(project, safeLang),
       headline: project.title,
       description: project.metaDescription || project.description,
       url,

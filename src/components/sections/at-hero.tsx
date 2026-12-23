@@ -1,5 +1,6 @@
 'use client';
 import { ArrowUpRight, Clock3 } from 'lucide-react';
+import snowfall from './home-snowfall.module.css';
 import { getSalesFlow } from '@/lib/sales-flow';
 import { type FC, useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -176,6 +177,11 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
       <div className="absolute top-1/4 -right-40 w-[600px] h-[600px] rounded-full bg-blue-500/5 blur-[120px] pointer-events-none" />
       <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-indigo-500/5 blur-[120px] pointer-events-none" />
 
+      <div className={snowfall.snow} data-testid="home-snowfall" aria-hidden="true">
+        {Array.from({ length: 10 }, (_, index) => (
+          <span className={snowfall.flake} key={index} />
+        ))}
+      </div>
       <div className="max-w-[1400px] mx-auto px-5 md:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
           {/* LEFT — Text Copy (30% black structure + 10% electric blue accents) */}

@@ -32,6 +32,7 @@ import {
   normalizeTelegramUsername,
 } from '@/lib/lead-contact';
 import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 
 const TELEGRAM_URL = TELEGRAM_CONTACT_URL;
 
@@ -567,7 +568,7 @@ const DiagnosticsClient: FC<{ dictionary: DiagnosticsDictionary; lang: string }>
                   onClick={() => handleCtaClick('free_brand_audit')}
                   className="h-14 rounded-full text-base font-bold"
                 >
-                  <Link href={`/${lang}/aloqa`}>{dictionary.ui.auditCta}</Link>
+                  <Link href={getLocalizedPath(lang as Locale, '/aloqa')}>{dictionary.ui.auditCta}</Link>
                 </Button>
                 <Button
                   asChild

@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import Script from 'next/script';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { safeJsonStringify } from '@/lib/security';
@@ -140,8 +139,8 @@ export default async function BlogPage(props: Props) {
 
   return (
     <div className="min-h-screen bg-white pt-32 pb-24 text-[#0A0B0E] relative overflow-hidden border-b border-slate-100">
-      <Script id="json-ld-breadcrumb-blog" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbJsonLd) }} />
-      <Script id="json-ld-blog" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(blogJsonLd) }} />
+      <script id="json-ld-breadcrumb-blog" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbJsonLd) }} />
+      <script id="json-ld-blog" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(blogJsonLd) }} />
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-500/5 blur-[130px] pointer-events-none z-0" />
       <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-indigo-500/5 blur-[150px] pointer-events-none z-0" />
 

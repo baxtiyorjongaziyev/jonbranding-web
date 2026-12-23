@@ -1,4 +1,5 @@
-// Blog muqovasi: Gemini rasm modeli bilan fotosuratga o'xshash, yagona uslubdagi muqova.
+// Blog muqovasi uchun rasm API'si (OpenAI, Gemini). Standart o'chiq, faqat BLOG_COVERS=api da ishlaydi:
+// asosiy yo'l — obuna orqali chizilgan rasm, Drive papkasidan (drive-covers.ts).
 // Hujjat: docs/BLOG-AVTOMAT.md ("Muqova"). Rasm generatsiyasi faqat pullik Gemini tarifida ishlaydi;
 // ishlamasa xato qaytadi va maqola chizma zaxira muqovada qoladi (src/lib/blog-cover.ts).
 // API: Interactions (https://aistudio.google.com/docs/image-generation, 2026-12-14 da tekshirilgan).
