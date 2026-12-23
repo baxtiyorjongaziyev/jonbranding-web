@@ -32,6 +32,14 @@ describe('portfolio presentation', () => {
     expect(cleanPortfolioTitle('Sarmilk loyihasi haqida 🧈', 'Sarmilk', 'sarmilk')).toBe('Sarmilk');
     expect(cleanPortfolioTitle('Shirona Café & Bakery - Naming, Logo, Firma uslubi, Brandbook, Patent', 'Shirona', 'shirona')).toBe('Shirona Café & Bakery');
   });
+  it('normalizes null tags from Sanity to an empty array', () => {
+    const project = {
+      ...(getPortfolioFallback('uz', 'boyarin') as PortfolioProject),
+      slug: 'custom-case',
+      tags: null as any,
+    };
+    expect(presentPortfolioProject(project).tags).toEqual([]);
+  });
   it('normalizes missing categoryLabel from project category', () => {
     const project = {
       ...(getPortfolioFallback('uz', 'boyarin') as PortfolioProject),

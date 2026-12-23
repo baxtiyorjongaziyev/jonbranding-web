@@ -17,7 +17,7 @@ import {
 const WRITE = process.argv.includes('--write');
 
 const slug = (s: string) =>
-  s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item';
+  s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'item';
 
 // https://cdn.sanity.io/images/<p>/<d>/<hash>-<w>x<h>.<ext> → mavjud asset'ga havola (qayta yuklamasdan).
 export function sanityImageRef(url: string): { _type: 'image'; asset: { _type: 'reference'; _ref: string } } | null {

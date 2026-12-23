@@ -15,9 +15,9 @@ const CRM_PATTERNS = [
   // AI Qo'ng'iroq Tahlili va bot xabarlari
   /🎙?\s*AI\s+Qo['’`]?ng['’`]?iroq\s+Tahlili[^\n]*/gi,
   // Kanal postining oxiridagi reklama chaqirig'i va kontaktlar (telefon patternidan oldin tekshiriladi)
-  /(?:Siz(?:ga)? ham [^?@\n]{0,120}(?:\?|—)[^@\n]{0,80}(?:📲|📞|Yoz(?:ing|in)|Murojaat|Bog['’`]?lanish|Gaplashamiz|Telegram|Tel|@|\+?998)|(?:📲\s*|📞\s*)?(?:Yoz(?:ing|in)\s*:?\s*(?:@|\+?\d)|(?:Gaplashamiz|Murojaat(?:\s+uchun)?|Bog['’`]?lanish|Telegram(?:\s+kanal)?)\s*:\s*(?:@|\+?\d))|📲\s*(?:Yoz(?:ing|in)|Murojaat|Bog['’`]?lanish))[\s\S]*$/i,
+  /(?:Siz(?:ga)? ham [^?@\n]{0,120}(?:\?|—)[^@\n]{0,80}(?:📲|📞|Yoz(?:ing|in)|Murojaat|Bog['’`]?lanish|Gaplashamiz|Telegram|Tel|@|\+?998)|(?:📲\s*|📞\s*)?(?:Yoz(?:ing|in)\s*(?::\s*)?(?:@|\+?\d)|(?:Gaplashamiz|Murojaat(?:\s+uchun)?|Bog['’`]?lanish|Telegram(?:\s+kanal)?)\s*:\s*(?:@|\+?\d))|📲\s*(?:Yoz(?:ing|in)|Murojaat|Bog['’`]?lanish))[\s\S]*$/i,
   // Telefon raqamlar va kontaktlar (ichki xabarlar yoki qator ichidagi reklama satrlari)
-  /📞\s*(?:Telefon|Gaplashamiz|Murojaat|Bog['’`]?lanish|Aloqa|Tel)?\s*:?\s*\+?\d[\d\s()-]{6,}/gi,
+  /📞\s*(?:(?:Telefon|Gaplashamiz|Murojaat|Bog['’`]?lanish|Aloqa|Tel)\s*)?(?::\s*)?\+?\d[\d\s()-]{6,}/gi,
   // Menejer / bot nishonlari
   /🧑‍💼\s*Menejer:\s*@?[\w.-]+/gi,
   // Davomiyligi, kayfiyat, sifat bahosi

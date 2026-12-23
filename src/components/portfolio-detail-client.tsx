@@ -16,7 +16,7 @@ interface Project {
   title: string;
   client: string;
   category: string;
-  tags: string[];
+  tags?: string[] | null;
   coverImage: string;
   beforeImage?: string;
   afterImage?: string;
@@ -175,16 +175,18 @@ export default function PortfolioDetailClient({ project, lang, dictionary }: Por
             {project.description}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2">
-            {project.tags.map((tag, i) => (
-              <span 
-                key={i}
-                className="px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 uppercase tracking-wider"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          {project.tags?.length ? (
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2">
+              {project.tags.map((tag, i) => (
+                <span 
+                  key={i}
+                  className="px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 uppercase tracking-wider"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         {/* Cinematic Cover Widescreen Box */}

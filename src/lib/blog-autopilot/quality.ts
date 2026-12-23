@@ -66,7 +66,7 @@ function checkFacts(text: string, now: Date): QualityIssue[] {
     loyiha: [PROJECTS_COUNT],
     yil: [years],
   };
-  const claim = /(\d{1,3}(?: \d{3})*|\d+) ?\+? ?(?:dan ortiq |ta )?(mijoz|loyiha|yil(?:lik)?\s+tajriba|yildan\s+beri)/gi;
+  const claim = /(\d{1,3}(?: \d{3}){0,3}|\d{1,12}) ?\+? ?(?:dan ortiq |ta )?(mijoz|loyiha|yil(?:lik)?\s+tajriba|yildan\s+beri)/gi;
   for (const match of text.matchAll(claim)) {
     const value = Number(match[1].replace(/\s/g, ''));
     const kind = match[2].toLowerCase().startsWith('mijoz') ? 'mijoz' : match[2].toLowerCase().startsWith('loyiha') ? 'loyiha' : 'yil';

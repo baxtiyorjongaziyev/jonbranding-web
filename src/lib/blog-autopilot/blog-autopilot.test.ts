@@ -201,6 +201,12 @@ describe('Gemini model zaxirasi', () => {
 });
 
 describe('markdownToPortableText — blog migration features', () => {
+  it('keeps a stray opening bracket out of the link text', () => {
+    const [block] = markdownToPortableText('Qarang [[logotip](/xizmatlar/logo-dizayni)].');
+    expect(block.markDefs.map((def) => def.href)).toEqual(['/xizmatlar/logo-dizayni']);
+    expect(block.children.map((child) => child.text)).toEqual(['Qarang [', 'logotip', '].']);
+  });
+
   it('handles quotes, italics, h4, nested lists, tables and skips comments/rules', () => {
     const md = [
       '<!-- real-cases -->',
