@@ -63,6 +63,7 @@ export const en: CredentialsCopy = {
       BELIF: 'Cafe & bakery',
       UNVAN: 'Grain, flour & feed',
       PARFINO: 'Perfume store',
+      ESTEM: 'Mattress materials',
       MERCATO: 'Food industry',
       MELAMUS: 'Curtains',
       POLENTRA: 'Floor sanding',

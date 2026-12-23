@@ -64,6 +64,7 @@ export const uz: CredentialsCopy = {
       BELIF: 'Kafe & Novvoyxona',
       UNVAN: 'Don, un va yem savdosi',
       PARFINO: 'Parfyumeriya do‘koni',
+      ESTEM: 'Matras uchun xomashyo',
       MERCATO: 'Oziq-ovqat sanoati',
       MELAMUS: 'Pardalar',
       POLENTRA: 'Pol silliqlash',

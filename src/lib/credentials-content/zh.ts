@@ -63,6 +63,7 @@ export const zh: CredentialsCopy = {
       BELIF: '咖啡馆与烘焙',
       UNVAN: '粮食、面粉与饲料',
       PARFINO: '香水店',
+      ESTEM: '床垫原材料',
       MERCATO: '食品工业',
       MELAMUS: '窗帘',
       POLENTRA: '地面打磨',
