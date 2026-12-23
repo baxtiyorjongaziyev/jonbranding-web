@@ -2,6 +2,10 @@
 // yakuniy javob shu fayldagi ro'yxat va qoidalar bilan tekshiriladi.
 // Manba: im.adliya.uz/interactive/classes (2026-12-15 da olingan). Batafsil: docs/TXXT-TAVSIYA.md.
 
+import { CLASS_TITLES_EN, CLASS_TITLES_ZH } from './class-titles';
+
+/** Sahifa tili. Tovar nomlari faqat uz/ru ro'yxatda bor; en/zh uchun ular ko'rsatilmaydi. */
+export type TxxtLang = 'uz' | 'ru' | 'en' | 'zh';
 export type ClassRole = 'asosiy' | 'yordamchi' | 'qoshimcha';
 /** [o'rni, o'zbekcha nom, ruscha nom] */
 export type TxxtItem = [number, string, string];
@@ -70,7 +74,17 @@ export const CLASS_TITLES: Record<number, string> = Object.fromEntries(
 );
 
 /** Sahifa tiliga mos sinf sarlavhasi. */
-export const classTitle = (number: number, lang: 'uz' | 'ru' = 'uz'): string => CLASS_NAMES[number]?.[lang];
+export const classTitle = (number: number, lang: TxxtLang = 'uz'): string => {
+  if (lang === 'en') return CLASS_TITLES_EN[number - 1];
+  if (lang === 'zh') return CLASS_TITLES_ZH[number - 1];
+  return CLASS_NAMES[number]?.[lang];
+};
+
+/** Mijozga ko'rsatiladigan tovar/xizmat nomlari (en/zh tarjimasi yo'q — bo'sh). */
+export const itemNames = (items: TxxtItem[], lang: TxxtLang): ClassRecommendation['items'] =>
+  lang === 'en' || lang === 'zh' ? [] : items.map((item) => ({ position: item[0], name: lang === 'ru' ? item[2] : item[1] }));
+
+const REASON_LANG: Record<TxxtLang, string> = { uz: "o'zbek tilida", ru: 'rus tilida', en: 'ingliz tilida', zh: 'xitoy tilida (soddalashtirilgan)' };
 
 /**
  * Sinflararo bog'liqlik: asosiy sinf -> odatda birga himoyalanadigan sinflar.
@@ -162,7 +176,7 @@ export function relatedCandidates(classes: number[]): number[] {
 export function validateRecommendation(
   reply: string,
   offered: Record<number, TxxtItem[]>,
-  lang: 'uz' | 'ru' = 'uz',
+  lang: TxxtLang = 'uz',
   primaryCandidates?: readonly number[],
 ): ClassRecommendation[] {
   const data = extractJson(reply);
@@ -173,11 +187,10 @@ export function validateRecommendation(
     const role = String(entry?.role ?? '') as ClassRole;
     if (!isClassNumber(number) || !(number in offered) || seen.has(number) || !ROLE_ORDER.includes(role)) continue;
     const byPosition = new Map(offered[number].map((item) => [item[0], item]));
-    const items = [...new Set((Array.isArray(entry.items) ? entry.items : []).map(Number))]
+    const picked = [...new Set((Array.isArray(entry.items) ? entry.items : []).map(Number))]
       .map((position) => byPosition.get(position as number))
       .filter((item): item is TxxtItem => !!item)
-      .slice(0, MAX_ITEMS_PER_CLASS)
-      .map((item) => ({ position: item[0], name: lang === 'ru' ? item[2] : item[1] }));
+      .slice(0, MAX_ITEMS_PER_CLASS);
     const reason = typeof entry.reason === 'string' ? entry.reason.replace(/\s+/g, ' ').trim().slice(0, 240) : '';
     const condition = typeof entry.condition === 'string' ? entry.condition.replace(/\s+/g, ' ').trim().slice(0, 240) : '';
     if (!reason || (role !== 'asosiy' && !condition)) continue;
@@ -189,7 +202,7 @@ export function validateRecommendation(
       role,
       reason,
       ...(role !== 'asosiy' ? { condition } : {}),
-      items,
+      items: itemNames(picked, lang),
     });
   }
   if (!result.some((entry) => entry.role === 'asosiy')) return [];
@@ -217,7 +230,7 @@ Har bir sinf ichidan aniq tovar/xizmatni qidirish uchun o'zbekcha va ruscha kali
 Faqat JSON qaytar: {"classes":[raqamlar],"keywords":["so'z", ...]}`;
 }
 
-export function buildRolesPrompt(industry: string, offered: Record<number, TxxtItem[]>, lang: 'uz' | 'ru'): string {
+export function buildRolesPrompt(industry: string, offered: Record<number, TxxtItem[]>, lang: TxxtLang): string {
   const blocks = Object.entries(offered)
     .map(([n, items]) => {
       const hint = RELATED_CLASSES[Number(n)];
@@ -235,8 +248,8 @@ ${blocks}
 
 Vazifa: har bir mos sinfga rol ber:
 - "asosiy" — matnda ko'rsatilgan joriy asosiy mahsulot/xizmat;
-- "yordamchi" va "qoshimcha" — faqat alohida tovar/xizmat mavjud bo'lsa mos, aniq shartni "condition" maydoniga sabab bilan bir tilda yoz. O'z mahsulotini sotish yoki yetkazishning o'zi 35 yoki 39-sinfga sabab emas. Asosiy sinf aniqlanmasa, bo'sh ro'yxat qaytar.
-Mos kelmaydigan sinfni tashlab ket. Har biriga bir qisqa gapli sabab yoz (15 so'zdan oshmasin, ${lang === 'ru' ? 'rus tilida' : "o'zbek tilida"}, mijozning biznesiga bog'lab).
+- "yordamchi" va "qoshimcha" — faqat alohida tovar/xizmat mavjud bo'lsa mos, aniq shartni "condition" maydoniga sabab bilan bir tilda yoz. O'z mahsulotini sotish yoki yetkazishning o'zi 35 yoki 39-sinfga sabab emas. O'z mahsulotini o'zi ishlab chiqarish (tikish, pishirish, yig'ish) 40-sinfga, uni o'zi loyihalash yoki dizayn qilish 42-sinfga sabab emas: bu sinflar faqat boshqalarga buyurtma asosida xizmat ko'rsatilganda mos. Asosiy sinf aniqlanmasa, bo'sh ro'yxat qaytar.
+Mos kelmaydigan sinfni tashlab ket. Har biriga bir qisqa gapli sabab yoz (15 so'zdan oshmasin, ${REASON_LANG[lang]}, mijozning biznesiga bog'lab).
 Sabab mijozga ko'rsatiladi: unda ro'yxat, o'rin raqami yoki nima topilmagani haqida yozma — faqat biznesga foydasini ayt.
 "items" — faqat yuqorida berilgan o'rin raqamlaridan 1–5 tasi; ro'yxatda yo'q raqam yozma.
 

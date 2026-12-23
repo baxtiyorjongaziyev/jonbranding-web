@@ -192,6 +192,8 @@ export default function TrademarkCalculator({
   });
   
   const [loading, setLoading] = useState(false);
+  const [classNumbers, setClassNumbers] = useState<number[]>([]);
+  const [advisorKey, setAdvisorKey] = useState(0);
   const [success, setSuccess] = useState(false);
   const [honeypot, setHoneypot] = useState('');
 
@@ -221,6 +223,7 @@ export default function TrademarkCalculator({
       '---',
       `${translations?.personTypeLabel ?? 'Shaxs'}: ${data.isYuridik ? ((translations?.personTypeOptions && translations.personTypeOptions[1]?.label) || 'Yuridik') : ((translations?.personTypeOptions && translations.personTypeOptions[0]?.label) || 'Jismoniy')}`,
       `${translations?.classCountLabel ?? 'Klasslar'}: ${fees?.classCount ?? 1}`,
+      ...(classNumbers.length ? [`${translations?.advisorLeadLabel ?? 'Tanlangan sinflar (AI tavsiya)'}: ${classNumbers.join(', ')}`] : []),
       `${translations?.speedLabel ?? 'Speed'}: ${data.speed === 'tez' ? ((translations?.speedOptions && translations.speedOptions[1]?.label) || 'Tez') : ((translations?.speedOptions && translations.speedOptions[0]?.label) || 'Oddiy')}`,
       `${translations?.expertCheckLabel ?? 'Ekspert'}: ${data.hasEkspert ? ((translations?.expertCheckOptions && translations.expertCheckOptions[0]?.label) || 'Ha') : ((translations?.expertCheckOptions && translations.expertCheckOptions[1]?.label) || 'Yoq')}`,
       '---',
@@ -299,7 +302,8 @@ export default function TrademarkCalculator({
     ], total: [t.step2Total ?? '', fees.step2Total] });
 
     const meta = [
-      `${fees.classCount} ${t.classLabel ?? ''}`,
+      // Son keyin qo'lda o'zgartirilgan bo'lsa, raqamlar unga mos kelmaydi — ko'rsatilmaydi.
+      `${fees.classCount} ${t.classLabel ?? ''}${classNumbers.length === fees.classCount ? ` (${classNumbers.join(', ')})` : ''}`,
       watchFields.isYuridik ? opt(t.personTypeOptions, 1, 'Yuridik') : opt(t.personTypeOptions, 0, 'Jismoniy'),
       watchFields.speed === 'tez' ? opt(t.speedOptions, 1, 'Tez') : opt(t.speedOptions, 0, 'Oddiy'),
     ];
@@ -322,6 +326,8 @@ export default function TrademarkCalculator({
 
   const resetForm = () => {
     setSuccess(false);
+    setClassNumbers([]);
+    setAdvisorKey((key) => key + 1);
     form.reset();
   };
   
@@ -349,10 +355,14 @@ export default function TrademarkCalculator({
                     </FormItem>
                 )} />
                 <TrademarkClassAdvisor
-                  key={watchFields.activity ?? ''}
+                  key={advisorKey}
                   activity={watchFields.activity ?? ''}
                   translations={translations}
-                  onApply={(count) => form.setValue('classCount', clampClassCount(count))}
+                  onActivityChange={(activity) => form.setValue('activity', activity)}
+                  onSelect={(numbers) => {
+                    setClassNumbers(numbers);
+                    form.setValue('classCount', clampClassCount(numbers.length));
+                  }}
                 />
 
                 <FormField control={form.control} name="classCount" render={({ field }) => (
