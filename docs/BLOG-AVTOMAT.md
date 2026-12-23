@@ -128,6 +128,8 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
     muqovalari", egasining Drive'ida) + `BLOG_COVER_SERVICE_ACCOUNT_JSON` secret'i
     (servis hisobining JSON kaliti); papka uning `client_email`iga **Viewer** qilib ulashiladi. Papka hozir
     `oisha-os-backup@jonbranding-85662071-ea38e` hisobiga ochiq — shu hisobning kaliti kerak.
+    Kalitni qo'yish: GitHub Actions → **Blog cover Drive key -> Cloudflare** → Run workflow (GitHub'dagi
+    `GOOGLE_SERVICE_ACCOUNT_JSON` ni avval papkada sinaydi, keyin Worker'ga to'g'ri nom bilan ko'chiradi).
   - **Umumiy `GOOGLE_SERVICE_ACCOUNT_JSON` ni Worker'ga qo'ymang:** `/api/content-agent` ham uni o'qiydi va
     Drive'dagi keyslarni tasdiqsiz e'lon qila boshlaydi.
   - Agent nima chizishini `GET /api/blog-covers/queue` dan oladi (ochiq): Drive'dan muqova olmagan
