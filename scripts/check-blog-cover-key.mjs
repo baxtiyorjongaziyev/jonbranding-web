@@ -3,8 +3,10 @@
 import { createSign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
+// Tashqi javobdan kelgan matn logga qator yoki buyruq (`::...::`) qo'sha olmasin.
+const clean = (text) => String(text).replace(/[^\w.@ ()'?:,-]/g, '').replaceAll('::', '').slice(0, 200);
 const fail = (message) => {
-  console.error(`::error::${message}`);
+  console.error('::error::' + clean(message));
   process.exit(1);
 };
 
@@ -51,8 +53,7 @@ const drive = async (path) => {
     headers: { Authorization: `Bearer ${token}` },
   });
   if (!response.ok) {
-    const reason = (await response.json().catch(() => ({}))).error?.errors?.[0]?.reason;
-    fail(`Drive ${response.status} (${reason || 'sabab yoq'}): papka ${account.client_email} ga ulashilganmi?`);
+    fail(`Drive ${response.status}: papka ${account.client_email} ga ulashilganmi?`);
   }
   return response.json();
 };
@@ -65,4 +66,4 @@ const query = new URLSearchParams({
   includeItemsFromAllDrives: 'true',
 });
 const { files = [] } = await drive(`?${query}`);
-console.log(`Kalit ishlaydi: papkada ${files.length} ta rasm ko'rindi.`);
+console.log(`Kalit ishlaydi: papkada ${Number(files.length)} ta rasm ko'rindi.`);

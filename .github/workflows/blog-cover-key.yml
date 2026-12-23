@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       # Kalit muqova papkasini o'qiy olmasa, Worker'ga hech narsa yozilmaydi.
       - name: Check that the key can read the cover folder
         env:
