@@ -34,6 +34,11 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Saboq:** bitta modelga tayanmang. 404, 429 va 5xx da keyingi modelga o'ting, xatoda har model statusini ko'rsating. Namuna: `src/lib/blog-autopilot/generate.ts`.
 - **Dalil:** `83f2f3dc` (#418, `gemini-2.5-flash` 404), `c9154ff0` (#424, uch model 503).
 
+### Drive muqovalari jim turishi
+- **Belgi:** Drive papkasida tayyor blog muqovalari bor, saytda esa hamma maqola chizma muqovada.
+- **Saboq:** secret yo'q bo'lsa Drive o'qish jim o'tkazib yuborilardi. Endi Telegram xabari yetishmayotgan nomni aytadi. Kalit alohida: `BLOG_COVER_SERVICE_ACCOUNT_JSON`. Umumiy `GOOGLE_SERVICE_ACCOUNT_JSON` Worker'ga qo'yilmasin — `content-agent` ham uni o'qiydi va keyslarni tasdiqsiz e'lon qiladi.
+- **Dalil:** 2026-12-23: papkada 22 ta rasm, Sanity'da `coverImage` 0 ta, Worker secret'lari ro'yxatida Drive kaliti yo'q. Test: `src/app/api/blog-agent/route.test.ts`, `src/lib/blog-autopilot/drive-covers.test.ts`.
+
 ### Blog posti Cloudflare'da ko'rinmasligi
 - **Belgi:** `src/posts` dagi markdown qo'shildi yoki o'zgardi.
 - **Saboq:** Worker `src/posts` ni diskdan o'qiy olmaydi. `src/lib/blog-markdown-index.json` ham yangilanishi shart.

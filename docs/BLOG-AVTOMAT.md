@@ -109,21 +109,15 @@ Telegram'ga xabar yuboradi — `topics.ts`ga yangi seed qo'shing.
 ## Muqova
 
 Har maqola fotosuratga o'xshash, bitta uslubdagi muqova oladi: yorug' fon, haqiqiy buyumlar,
-bitta ko'k aksent, yozuv va odam yo'q. Rasmni Gemini rasm modeli chizadi.
+bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
 
-- **Yangi maqola:** e'lon paytida `attachCover` (`src/lib/blog-autopilot/cover.ts`) rasm generatsiya
-  qiladi, Sanity'ga yuklaydi va postning `coverImage` maydoniga yozadi. Telegram xabarida
-  "Muqova: AI surat" yoki "chizma zaxira — sabab" chiqadi.
-- **Eski maqolalar:** kunlik cron'ning 11:00 va 13:00 dagi chaqiruvlari (maqola allaqachon yozilgan
-  bo'lsa) `coverImage`si yo'q maqolalardan 2 tadan oladi. Tezlashtirish:
-  `GET /api/blog-agent?covers=5` (Bearer CRON_SECRET, bir chaqiruvda ko'pi bilan 5 ta).
-- **Kim chizadi:** `OPENAI_API_KEY` bo'lsa — ChatGPT'dagi rasm modeli (OpenAI API,
-  `OPENAI_COVER_MODELS`, 1536x1024, `quality: high`); u yiqilsa yoki kalit yo'q bo'lsa — Gemini
-  (`COVER_MODELS`). Kalit: `npx wrangler secret put OPENAI_API_KEY`.
-- **Shart:** ikkalasi ham **pullik API**. OpenAI API hisobi ChatGPT obunasidan (Plus/Pro) alohida
-  to'lanadi va tashkilot tasdig'ini (Organization Verification) so'rashi mumkin; taxminiy narx
-  1 ta rasm ≈ $0.17 (high). Gemini — bepul tarifda yo'q, 1 ta rasm ≈ $0.05. Billing yoqilmagan
-  bo'lsa generatsiya 4xx qaytaradi.
+- **Asosiy yo'l — obuna, API emas (egasining qarori, 2026-12-23).** ChatGPT obunasi rasmni chizib Drive
+  papkasiga saqlaydi, sayt o'sha yerdan oladi. Pullik rasm API'si o'zi ishga tushmaydi.
+- **Yangi maqola:** 09:00 da chizma muqovada chiqadi; rasm papkaga tushgach 11:00 yoki 13:00 dagi
+  chaqiruvda almashadi. Telegram xabaridagi "Muqova:" qatori shuni yoki yetishmayotgan secret nomini aytadi.
+- **API rejimi (standart o'chiq):** `BLOG_COVERS=api` bo'lsa `attachCover` (`src/lib/blog-autopilot/cover.ts`)
+  rasmni o'zi chizadi, eski maqolalardan 2 tadan oladi. Navbat: `OPENAI_API_KEY` bo'lsa OpenAI, keyin Gemini.
+  Ikkalasi ham obunadan alohida to'lanadi; Gemini'ning bepul tarifida rasm limiti 0 (`429 ... limit: 0 on Free Tier`).
 - **Drive'dan muqova (rassom agenti):** tashqi agent (masalan ChatGPT) rasm chizib Google Drive
   papkasiga `{slug}.jpg` (yoki png/webp) nomi bilan saqlaydi; avtomat 11:00 va 13:00 dagi chaqiruvda
   (yoki `?covers=1`) papkani o'qib, rasmni Sanity'ga yuklaydi va `coverImage`ga qo'yadi
@@ -131,8 +125,11 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni Gemini rasm modeli chizadi.
   AI yoki chizma muqovani almashtiradi; fayl qayta chizilsa (yangi fayl yoki o'zgargan vaqt) muqova
   ham yangilanadi (`coverDriveFileId` belgisi). Slug'ga to'g'ri kelmagan nomlar javobda `unmatched`.
   - Sozlash: `BLOG_COVER_DRIVE_FOLDER_ID` — `wrangler.jsonc` `vars`da (papka "Jon Branding — Blog
-    muqovalari", egasining Drive'ida) + `GOOGLE_SERVICE_ACCOUNT_JSON` secret'i; papka servis
-    hisobining `client_email`iga **Viewer** qilib ulashiladi.
+    muqovalari", egasining Drive'ida) + `BLOG_COVER_SERVICE_ACCOUNT_JSON` secret'i
+    (servis hisobining JSON kaliti); papka uning `client_email`iga **Viewer** qilib ulashiladi. Papka hozir
+    `oisha-os-backup@jonbranding-85662071-ea38e` hisobiga ochiq — shu hisobning kaliti kerak.
+  - **Umumiy `GOOGLE_SERVICE_ACCOUNT_JSON` ni Worker'ga qo'ymang:** `/api/content-agent` ham uni o'qiydi va
+    Drive'dagi keyslarni tasdiqsiz e'lon qila boshlaydi.
   - Agent nima chizishini `GET /api/blog-covers/queue` dan oladi (ochiq): Drive'dan muqova olmagan
     maqolalar, har biriga `fileName` va `prompt`.
   - Nom qisqartirilgan bo'lsa ham topiladi (kamida 12 belgi va yagona maqola). Mos kelmagan yangi fayl va papka o'qilmagan holat egasiga Telegram'da aytiladi — jim o'tkazilmaydi.
@@ -145,8 +142,8 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni Gemini rasm modeli chizadi.
 - **Ulashish:** OG / Twitter / JSON-LD rasmi — o'sha muqova (Sanity surati 1200x630 qilib kesiladi).
   Telegram, Facebook va LinkedIn havola rasmini keshlaydi: eski havolalarda yangi rasm kesh
   yangilangach ko'rinadi.
-- **Sozlash:** `BLOG_COVERS=off` — generatsiyani to'xtatadi; `BLOG_COVER_MODEL` — ustun model
+- **API rejimi sozlamasi:** `BLOG_COVER_MODEL` — ustun model
   (`gpt-`/`chatgpt-` bilan boshlansa OpenAI navbatiga, aks holda Gemini navbatiga qo'shiladi). Uslub — `buildCoverPrompt` va `SCENES`.
 - **Bitta rasm yoqmasa:** Sanity Studio'da postning "Blog cover (auto)" maydonini o'chiring —
-  avtomat keyingi chaqiruvda qayta generatsiya qiladi; yoki o'sha maydonga o'z rasmingizni yuklang.
+  chizma zaxira qaytadi; yoki o'sha maydonga o'z rasmingizni yuklang, yoxud Drive'dagi faylni almashtiring.
 - Chizma zaxirani qayta chizish: `node scripts/generate-blog-covers.mjs`.
