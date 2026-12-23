@@ -34,5 +34,5 @@ Alohida ko'rsatkich (yuqoridagilar bilan aralashtirilmaydi):
 ## Qoidalar
 
 1. Raqam o'zgarsa — faqat `company-facts.ts` va shu faylni yangilang. Matnlarga qo'lda yozmang.
-2. "9 yil", "2017", "2019", "500+ mijoz", "240+ loyiha", "120+ brend" kabi eski raqamlar **noto'g'ri**, qaytarilmasin.
+2. "9 yil", "2017", "2019", "500+ mijoz", "240+ loyiha", "120+ brend", "514 brend" kabi eski raqamlar **noto'g'ri**, qaytarilmasin.
 3. Statik sahifalar raqamni build vaqtida hisoblaydi — 27-noyabrdan keyingi birinchi deploy'da yangi yil chiqadi.

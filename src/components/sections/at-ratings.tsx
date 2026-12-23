@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { clientsLabel } from '@/lib/company-facts';
 
 interface Props { lang?: string; }
 
@@ -16,7 +17,7 @@ const t = {
       { nm: "Runet Rating",      pos: "eng yaxshilar" },
       { nm: "Jon Top 100",       pos: "№1 brending" },
     ],
-    num1: { n: '514', l: 'biz qurgan brend' },
+    num1: { n: clientsLabel, l: 'mijoz' },
     num2: { n: '37',  l: 'bozor sohasi' },
     clientRating: 'Mijozlar baholashi',
   },
@@ -30,7 +31,7 @@ const t = {
       { nm: "Runet Rating",       pos: "лучшие" },
       { nm: "Jon Top 100",        pos: "№1 брендинг" },
     ],
-    num1: { n: '514', l: 'созданных брендов' },
+    num1: { n: clientsLabel, l: 'клиентов' },
     num2: { n: '37',  l: 'отраслей рынка' },
     clientRating: 'Оценка клиентов',
   },
@@ -44,7 +45,7 @@ const t = {
       { nm: "Runet Rating",    pos: "top tier" },
       { nm: "Jon Top 100",     pos: "#1 branding" },
     ],
-    num1: { n: '514', l: 'brands created' },
+    num1: { n: clientsLabel, l: 'clients' },
     num2: { n: '37',  l: 'market sectors' },
     clientRating: 'Client rating',
   },
@@ -58,7 +59,7 @@ const t = {
       { nm: "Runet Rating",    pos: "顶尖" },
       { nm: "Jon Top 100",     pos: "#1品牌" },
     ],
-    num1: { n: '514', l: '创建的品牌' },
+    num1: { n: clientsLabel, l: '服务客户' },
     num2: { n: '37',  l: '市场行业' },
     clientRating: '客户评分',
   },
