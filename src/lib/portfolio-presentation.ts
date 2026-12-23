@@ -44,7 +44,7 @@ const CANONICAL_SHORT_TITLES: Record<string, string> = {
   'r-studio-brend-logotipi': 'R Studio',
   'perfona-logotip-va-brending': 'Perfona',
   'diletta': 'Diletta',
-  'muborak': 'MELAMUS',
+  'muborak': 'Muborak Club',
 };
 
 export const CATEGORY_LABEL_MAP: Record<string, string> = {

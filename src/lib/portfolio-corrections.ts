@@ -1,3 +1,4 @@
+import caseDescriptionsUz from '@/data/case-descriptions-uz.json';
 import caseMetaTitles from '@/data/case-meta-titles.json';
 import type { PortfolioProject } from '@/lib/portfolio-fallbacks';
 
@@ -31,7 +32,8 @@ export function resolveCanonicalPortfolioSlug(slug: string): string {
 type Correction = {
   /** CMS tavsifida shu parcha turgandagina almashtiriladi: CMS tuzatilsa, CMS matni ustun. */
   marker: string;
-  text: Pick<PortfolioProject, 'title' | 'description' | 'metaTitle' | 'metaDescription' | 'tags' | 'body'>;
+  text: Pick<PortfolioProject, 'title' | 'description' | 'metaTitle' | 'metaDescription' | 'tags' | 'body'>
+    & Partial<Pick<PortfolioProject, 'client'>>;
 };
 
 // Faktlar manbasi: t.me/JonBranding 98, 199, 246, 258 va keyslarning o'z rasmlari.
@@ -62,6 +64,23 @@ const CORRECTIONS: Readonly<Record<string, Correction>> = {
       body: [
         { heading: 'Nom', paragraph: "Mijozimiz uchun xalqaro darajadagi brend nomi — Revo'ni ishlab chiqdik." },
         { heading: 'Qadoq', paragraph: "Qutilar bitta uslubda: qora fon, tepada Revo logosi, yonida podshipnikning o'zi. Har bir tur o'z rangi va rasmi bilan ajratilgan. Qora qutilar yonida karton rangli variant ham bor." },
+      ],
+    },
+  },
+  // CMS matni boshqa mijoz (MELAMUS pardalari) haqida, 12 ta rasmning hammasi esa Muborak Club'niki.
+  muborak: {
+    marker: 'MELAMUS',
+    text: {
+      title: 'Muborak Club',
+      client: 'Muborak Club',
+      description: "Tadbirkorlar klubi Muborak Club uchun logotip va firma uslubi: “M” harflaridan yig'ilgan quyosh belgisi, a'zolik kartasidan do'ppi va bayroqqacha.",
+      metaTitle: 'Muborak Club — firma uslubi: tadbirkorlar klubi',
+      metaDescription: "Tadbirkorlar klubi Muborak Club uchun logotip va firma uslubi: “M” harflaridan yig'ilgan quyosh belgisi, a'zolik kartasidan do'ppi va bayroqqacha.",
+      tags: ['Muborak Club', 'Logotip', 'Firma uslubi', 'Tadbirkorlar klubi'],
+      body: [
+        { heading: 'Vazifa', paragraph: "Muborak Club — tadbirkorlar klubi, shiori “Tadbirkorlar uyi”. Unga a'zolik kartasida, peshtoqda va sahnada bir xil yaxshi ko'rinadigan belgi kerak edi." },
+        { heading: 'Logotip', paragraph: "“M” harflari aylana bo'lib turadi va quyosh shaklini hosil qiladi. Belgi nom bilan birga ham, yolg'iz ham ishlaydi." },
+        { heading: 'Firma uslubi', paragraph: "Oq va tillarang-qum rang vizitka, a'zolik kartasi, tasma, daftar, ruchka, krujka, do'ppi, futbolka, mikrofon, tabela va bayroqqa o'tdi." },
       ],
     },
   },
@@ -119,11 +138,19 @@ const CORRECTIONS: Readonly<Record<string, Correction>> = {
  */
 export const CASE_META_TITLES: Readonly<Record<string, { from: string; to: string }>> = caseMetaTitles;
 
+/** Dalilsiz yoki uzuq o'zbekcha tavsiflar. `from` — CMS'dagi eski tavsif parchasi, qoida yuqoridagidek. */
+export const CASE_DESCRIPTIONS_UZ: Readonly<Record<string, { from: string; to: string }>> = caseDescriptionsUz;
+
 export function correctPortfolioProject<T extends PortfolioProject>(project: T): T {
   const metaTitle = CASE_META_TITLES[project.slug];
-  return correctStaleText(
-    metaTitle && project.metaTitle === metaTitle.from ? { ...project, metaTitle: metaTitle.to } : project,
-  );
+  const description = CASE_DESCRIPTIONS_UZ[project.slug];
+  const patch: Partial<PortfolioProject> = {};
+  if (metaTitle && project.metaTitle === metaTitle.from) patch.metaTitle = metaTitle.to;
+  if (description && project.description?.includes(description.from)) {
+    patch.description = description.to;
+    patch.metaDescription = description.to;
+  }
+  return correctStaleText(Object.keys(patch).length ? { ...project, ...patch } : project);
 }
 
 function correctStaleText<T extends PortfolioProject>(project: T): T {

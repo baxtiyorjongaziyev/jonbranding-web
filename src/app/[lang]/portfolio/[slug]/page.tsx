@@ -69,7 +69,9 @@ export default async function PortfolioDetailPage(props: Props) {
     }
   }
 
-  const project = sanityProject ?? (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
+  // Sanity keysi `fetchPortfolioBySlug` da tayyorlanadi: ikkinchi marta o'tkazilsa, tarjima matni yo'qoladi.
+  const fallback = sanityProject ? null : (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
+  const project = sanityProject ?? (fallback && presentPortfolioProject(fallback));
 
   if (!project) {
     notFound();
@@ -119,7 +121,7 @@ export default async function PortfolioDetailPage(props: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(jsonLd) }} />
       <PortfolioDetailClient
-        project={presentPortfolioProject(project)}
+        project={project}
         lang={safeLang}
         dictionary={{ backBtn, resultsTitle, transformTitle, ctaTitle, ctaDesc, ctaBtn }}
       />
