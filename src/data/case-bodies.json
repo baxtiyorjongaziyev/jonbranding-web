@@ -150,6 +150,12 @@
     ]
   },
   "diletta": {
+    "from": "monogrammasini yaratdik",
+    "uz": [
+      ["task", "Moda atelyesiga esda qoladigan qiyofa kerak edi: ayollarcha nafis va premium."],
+      ["solution", "Qo'lda yozilgandek nafis “D” monogrammasini chizdik. Ranglari bordo va oltin. Logotip, vizitka, paket, do'kon tabelasi, yorliq va ijtimoiy tarmoq shablonlari bitta uslubda."],
+      ["result", "Yorliqdan paketgacha har bir detal bitta Diletta tilida gapiradi."]
+    ],
     "ru": [
       ["task", "Модному ателье нужен был запоминающийся образ: женственный, изящный и премиальный."],
       ["solution", "Мы нарисовали изящную монограмму «D» в рукописном стиле. Цвета — бордовый и золотой. В одном стиле сделаны логотип, визитка, пакет, вывеска, бирка и шаблоны для соцсетей."],
@@ -184,6 +190,12 @@
     ]
   },
   "doctor-fresh": {
+    "from": "Javonda brend",
+    "uz": [
+      ["task", "Mahsulot ko'paygan sari mijoz adashadi. Vazifamiz: 6 xil balzam bitta brend ekani ko'rinsin, har biri esa oson ajralsin."],
+      ["solution", "6 ta balzam uchun idish dizayni qildik, har biriga o'z rangi va xarakterini berdik."],
+      ["result", "Rastada brend bir xil taniladi, turlar esa rangidan ajraladi."]
+    ],
     "ru": [
       ["task", "Чем больше продуктов, тем легче покупателю запутаться. Наша задача: показать, что шесть бальзамов — это один бренд, и при этом каждый легко отличить."],
       ["solution", "Мы сделали дизайн банок для шести бальзамов и дали каждому свой цвет и характер."],
@@ -218,6 +230,12 @@
     ]
   },
   "doctor-herbal": {
+    "from": "Javonda o'nlab",
+    "uz": [
+      ["task", "Rastada o'nlab shampun turadi, ko'pi bir-biriga o'xshaydi. Mijoz kerakli hidni qanday topadi? Vazifamiz: 700 ml shampun seriyasi bitta oila bo'lsin, har bir hid esa o'zi ajralib tursin."],
+      ["solution", "Belgi, nom va hid yorlig'i har doim bir joyda. Har bir hidga o'z rangi va fonini berdik. 7 ta hid uchun yorliq tayyorladik."],
+      ["result", "Rastada seriya bir butun ko'rinadi, hidni esa rangidan topasiz."]
+    ],
     "ru": [
       ["task", "На полке стоят десятки шампуней, и многие похожи. Как найти нужный аромат? Наша задача: серия шампуней 700 мл должна быть одной семьёй, а каждый аромат — выделяться."],
       ["solution", "Знак, имя и название аромата всегда на одном месте. У каждого аромата свой цвет и фон. Мы подготовили этикетки для семи ароматов."],
@@ -409,6 +427,13 @@
     ]
   },
   "macsfera": {
+    "from": "oq javon",
+    "uz": [
+      ["task", "Texnika do'konlari bir-biriga o'xshaydi: oq polka, kulrang devor. Mijoz qaysi do'kon sizniki ekanini qanday eslab qoladi? Macsfera — texnika do'koni va servisi. Vazifamiz: do'kon qora-oq, sodda va esda qolarli bo'lsin."],
+      ["solution", "Chiziqli o'ziga xos belgi ishlab chiqdik. Logo, forma va paketni bitta uslubda qildik. Fasad, bayroq, beydjik va krujkaga qo'lladik."],
+      ["result", "Do'kon oldidan paketgacha hammasi bir qarashda Macsfera deb taniladi."],
+      ["team", "Dizayner: Mukhammadjon Latifjonov. Art-direktor: Baxtiyorjon Gaziyev."]
+    ],
     "ru": [
       ["task", "Магазины техники похожи: белые полки, серые стены. Как покупателю запомнить именно ваш? Macsfera — магазин техники и сервис. Наша задача: сделать его чёрно-белым, простым и запоминающимся."],
       ["solution", "Мы разработали собственный знак из линий. Логотип, форму и пакет сделали в одном стиле и перенесли его на фасад, флаг, бейдж и кружку."],
@@ -803,6 +828,12 @@
     ]
   },
   "tomaris": {
+    "from": "bir xil javon",
+    "uz": [
+      ["task", "Supermarketlar bir-biriga o'xshaydi: bir xil polka, bir xil narx tegi. Mijoz nega aynan sizning do'koningizga qaytadi? To'maris — oziq-ovqat supermarketi. Vazifamiz: do'kon bir qarashda esda qolsin va o'z hikoyasi bo'lsin."],
+      ["solution", "Qilichli otliq ayol — To'maris — logotipini ishlab chiqdik. Qizil, qora va oq ranglar tizimini belgiladik. Qilich belgisidan milliy naqsh chiqardik. 65 sahifali brendbuk va 30 dan ortiq mokap tayyorladik: fartuk, narx tegi, paket, tabela, fasad, mashina."],
+      ["result", "Do'kon eshigidan fartuk va yuk mashinasigacha hammasi bir xil, tanish ko'rinadi."]
+    ],
     "ru": [
       ["task", "Супермаркеты похожи друг на друга: те же полки, те же ценники. Почему покупатель вернётся именно к вам? To'maris — продуктовый супермаркет. Наша задача: чтобы он запоминался с первого взгляда и имел свою историю."],
       ["solution", "Мы разработали логотип — всадницу с мечом, царицу Томирис. Определили систему красного, чёрного и белого цветов. Из знака меча сделали узор с национальными мотивами. Подготовили брендбук на 65 страниц и более 30 мокапов: фартук, ценник, пакет, вывеска, фасад, машина."],
