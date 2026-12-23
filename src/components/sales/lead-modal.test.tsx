@@ -8,6 +8,32 @@ import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 vi.mock('@/lib/analytics', () => ({ trackEvent: vi.fn(), trackLead: vi.fn(), trackContactClick: vi.fn(), generateEventId: () => 'test-event', getGaClientId: () => undefined }));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 describe('contextual lead form', () => {
+  it('keeps the project scope and its source without assuming a package or amount', async () => {
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    vi.stubGlobal('fetch', fetch);
+    const projectScope = { title: 'Neyming va logotip', serviceKeys: ['naming', 'logo'] };
+    render(<LeadModal open onClose={() => {}} presetService={projectScope.title}
+      projectScope={projectScope} source="solution_neyming-va-logotip" />);
+    expect(screen.getByText(projectScope.title)).toBeVisible();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Telefon *'), { target: { value: '+998901234567' } });
+    fireEvent.click(screen.getByRole('button', { name: getSalesFlow('uz').submit }));
+    await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    expect(fetch.mock.calls[0][0]).toBe('/api/submit-form');
+    const body = JSON.parse(fetch.mock.calls[0][1].body);
+    expect(body).toMatchObject({
+      role: projectScope.title, packageSummary: projectScope.title, serviceKeys: projectScope.serviceKeys,
+      source: 'solution_neyming-va-logotip_modal', lang: 'uz',
+    });
+    expect(body.totalPrice).toBeUndefined();
+  });
+  it.each(['posm-materiallar_page', 'car-wrap-design_page', 'website_development', 'targeting_page'])(
+    'preserves a service-specific choice from %s', (source) => {
+      const name = source + ' — Premium';
+      render(<LeadModal open onClose={() => {}} presetService={name} source={source} />);
+      expect(screen.getByLabelText('Xizmat')).toHaveValue(name);
+    }
+  );
   it('preserves the selected service and source in the server request', async () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
     vi.stubGlobal('fetch', fetch);
@@ -95,4 +121,14 @@ describe('contextual lead form', () => {
     const body = JSON.parse(fetch.mock.calls[0][1].body);
     expect(body.role).toBe('Naming, Patent');
   });
+});
+
+it.each(['uz','ru','en','zh'] as const)('submits only the chosen package contents in %s', lang=>{
+  const content=getSalesContent(lang);
+  for(const pkg of content.packages){
+    const preset=pkg.name+' '+content.ui.modal.packageSuffix;
+    const view=render(<LeadModal open onClose={()=>{}} presetService={preset} lang={lang} source="narxlar"/>);
+    expect(view.container.ownerDocument.querySelector('#tariflar-service')).toHaveValue([preset,...pkg.features].join(', '));
+    view.unmount();
+  }
 });

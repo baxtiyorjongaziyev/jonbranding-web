@@ -11,10 +11,11 @@ va blog sahifalari indeksatsiyasini har hafta ko'rib turing.
 Cloudflare cron 0 4,6,8 * * * (09:00 Toshkent; Gemini band bo'lsa 11:00 va 13:00 da qayta urinadi)
   → security-worker.mjs `scheduled()` → GET /api/blog-agent (Bearer CRON_SECRET)
   → bugun maqola bormi? bo'lsa — to'xtaydi (qayta urinishdan himoya)
-  → mavzu: src/lib/blog-autopilot/topics.ts (8 klaster, kunma-kun aylanadi,
-     Sanity'dagi postlar bilan autopilotTopicId + sarlavha o'xshashligi bo'yicha dedup)
+  → mavzu: src/lib/blog-autopilot/topics.ts (9 klaster, kunma-kun aylanadi,
+     Sanity postlari, qoralamalar va blog-markdown-index.json ichidagi o‘zbekcha
+     maqolalar bilan mavzu ID, mavjud qo‘llanma, sarlavha va slug bo‘yicha tekshiriladi)
   → Gemini (BLOG_GEMINI_MODEL, standart gemini-3.8-flash, 404/429/5xx da zaxira modellar) → JSON maqola
-  → sifat qo'riqchisi (quality.ts); o'tmasa xatolar bilan 1 marta qayta yozdiradi
+  → sifat va takroriy sarlavha tekshiruvi, o‘tmasa 1 marta qayta yozdiradi
   → o'tdi: Sanity'ga e'lon qilingan post → revalidate (sitemap, blog, llms-blog.txt)
            → IndexNow (Bing + Yandex) → Search Console sitemap qayta yuborish → Telegram
   → o'tmadi: Sanity'da QORALAMA + egasiga Telegram (sabablar ro'yxati bilan)
@@ -30,7 +31,7 @@ Workers secret'larida, chaqiruv tashqi tarmoqsiz o'z worker'i ichida bo'ladi.
 ## Maqola tarkibi (SEO / AEO / GEO)
 
 - **SEO:** title, meta description, slug (sarlavhadan, takrorsiz), canonical va hreflang
-  (`blog/[slug]/page.tsx`), OG rasm — muqova bo'lmasa `/images/cms/og-image.jpeg`;
+  (`blog/[slug]/page.tsx`), OG rasm — maqola muqovasining o'zi (pastda "Muqova");
   sitemap Sanity'dan o'zi yig'iladi.
 - **AEO:** birinchi paragraf — 25–90 so'zli to'g'ridan-to'g'ri javob; kamida 3 ta FAQ,
   sahifada ko'rinadi va `FAQPage` JSON-LD chiqadi.
@@ -102,5 +103,47 @@ To'liq zanjir testi (mock): `src/app/api/blog-agent/route.test.ts`.
 
 ## Mavzu rejasi tugasa
 
-8 klaster × (8 seed + 8 soha burchagi) ≈ 128 mavzu (~4 oy). Tugaganda avtomat to'xtaydi va
+9 klaster × (8 seed + 8 soha burchagi) ≈ 144 mavzu (~5 oy). Tugaganda avtomat to'xtaydi va
 Telegram'ga xabar yuboradi — `topics.ts`ga yangi seed qo'shing.
+
+## Muqova
+
+Har maqola fotosuratga o'xshash, bitta uslubdagi muqova oladi: yorug' fon, haqiqiy buyumlar,
+bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
+
+- **Asosiy yo'l — obuna, API emas (egasining qarori, 2026-12-23).** ChatGPT obunasi rasmni chizib Drive
+  papkasiga saqlaydi, sayt o'sha yerdan oladi. Pullik rasm API'si o'zi ishga tushmaydi.
+- **Yangi maqola:** 09:00 da chizma muqovada chiqadi; rasm papkaga tushgach 11:00 yoki 13:00 dagi
+  chaqiruvda almashadi. Telegram xabaridagi "Muqova:" qatori shuni yoki yetishmayotgan secret nomini aytadi.
+- **API rejimi (standart o'chiq):** `BLOG_COVERS=api` bo'lsa `attachCover` (`src/lib/blog-autopilot/cover.ts`)
+  rasmni o'zi chizadi, eski maqolalardan 2 tadan oladi. Navbat: `OPENAI_API_KEY` bo'lsa OpenAI, keyin Gemini.
+  Ikkalasi ham obunadan alohida to'lanadi; Gemini'ning bepul tarifida rasm limiti 0 (`429 ... limit: 0 on Free Tier`).
+- **Drive'dan muqova (rassom agenti):** tashqi agent (masalan ChatGPT) rasm chizib Google Drive
+  papkasiga `{slug}.jpg` (yoki png/webp) nomi bilan saqlaydi; avtomat 11:00 va 13:00 dagi chaqiruvda
+  (yoki `?covers=1`) papkani o'qib, rasmni Sanity'ga yuklaydi va `coverImage`ga qo'yadi
+  (`src/lib/blog-autopilot/drive-covers.ts`, bir chaqiruvda 5 tagacha). **Drive rasmi doim ustun** —
+  AI yoki chizma muqovani almashtiradi; fayl qayta chizilsa (yangi fayl yoki o'zgargan vaqt) muqova
+  ham yangilanadi (`coverDriveFileId` belgisi). Slug'ga to'g'ri kelmagan nomlar javobda `unmatched`.
+  - Sozlash: `BLOG_COVER_DRIVE_FOLDER_ID` — `wrangler.jsonc` `vars`da (papka "Jon Branding — Blog
+    muqovalari", egasining Drive'ida) + `BLOG_COVER_SERVICE_ACCOUNT_JSON` secret'i
+    (servis hisobining JSON kaliti); papka uning `client_email`iga **Viewer** qilib ulashiladi. Papka hozir
+    `oisha-os-backup@jonbranding-85662071-ea38e` hisobiga ochiq — shu hisobning kaliti kerak.
+  - **Umumiy `GOOGLE_SERVICE_ACCOUNT_JSON` ni Worker'ga qo'ymang:** `/api/content-agent` ham uni o'qiydi va
+    Drive'dagi keyslarni tasdiqsiz e'lon qila boshlaydi.
+  - Agent nima chizishini `GET /api/blog-covers/queue` dan oladi (ochiq): Drive'dan muqova olmagan
+    maqolalar, har biriga `fileName` va `prompt`.
+  - Nom qisqartirilgan bo'lsa ham topiladi (kamida 12 belgi va yagona maqola). Mos kelmagan yangi fayl va papka o'qilmagan holat egasiga Telegram'da aytiladi — jim o'tkazilmaydi.
+  - **Tasdiqsiz chiqadi — egasining qarori (2026-12-14).** `AGENTS.md`dagi "Drive'dan olingan narsa
+    avval tasdiqlanadi" qoidasidan faqat blog muqovasi uchun istisno: rasm darhol qo'yiladi, egasiga
+    Telegram xabari boradi. Bu istisno matn, keys yoki boshqa Drive kontentiga taalluqli emas.
+- **Zaxira:** generatsiya ishlamasa yoki rasm hali yo'q bo'lsa — chizma muqova
+  (`public/images/blog-covers/{belgi}-{1..8}.png`, `src/lib/blog-cover.ts`): xizmat belgini, slug
+  variantni tanlaydi. `src/posts/` dagi markdown maqolalar Sanity'da yo'q — ular doim chizma muqovada.
+- **Ulashish:** OG / Twitter / JSON-LD rasmi — o'sha muqova (Sanity surati 1200x630 qilib kesiladi).
+  Telegram, Facebook va LinkedIn havola rasmini keshlaydi: eski havolalarda yangi rasm kesh
+  yangilangach ko'rinadi.
+- **API rejimi sozlamasi:** `BLOG_COVER_MODEL` — ustun model
+  (`gpt-`/`chatgpt-` bilan boshlansa OpenAI navbatiga, aks holda Gemini navbatiga qo'shiladi). Uslub — `buildCoverPrompt` va `SCENES`.
+- **Bitta rasm yoqmasa:** Sanity Studio'da postning "Blog cover (auto)" maydonini o'chiring —
+  chizma zaxira qaytadi; yoki o'sha maydonga o'z rasmingizni yuklang, yoxud Drive'dagi faylni almashtiring.
+- Chizma zaxirani qayta chizish: `node scripts/generate-blog-covers.mjs`.

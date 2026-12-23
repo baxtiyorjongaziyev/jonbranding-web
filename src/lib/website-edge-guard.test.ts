@@ -1,4 +1,6 @@
 import { webcrypto } from 'node:crypto';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { guardWebsiteRequest, type WebsiteGuardEnv } from './website-edge-guard';
 import { attachIntakeSession, validIntakeSession } from './intake-session';
@@ -18,6 +20,33 @@ async function cookie(env: WebsiteGuardEnv) {
 }
 beforeEach(() => vi.stubGlobal('crypto', webcrypto));
 afterEach(() => vi.unstubAllGlobals());
+
+function apiRoutes(dir = join(process.cwd(), 'src/app/api'), base = '/api'): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    if (entry.isDirectory()) return apiRoutes(join(dir, entry.name), `${base}/${entry.name.replace(/^\[.+\]$/, 'x1')}`);
+    return entry.name === 'route.ts' ? [base] : [];
+  });
+}
+
+describe('API route allowlist', () => {
+  // 2026-12-15: /api/trademark-classes ro'yxatga qo'shilmagani uchun production'da 404 qaytargan.
+  it.each(apiRoutes())('guard knows %s', async path => {
+    const result = await guardWebsiteRequest(new Request(host + path, { headers: client }), environment());
+    if (result instanceof Response) expect(result.status).not.toBe(404);
+  });
+  it('lets the browser ask for trademark classes and rejects junk input', async () => {
+    const env = environment();
+    const signedCookie = await cookie(env);
+    const ok = await guardWebsiteRequest(post('/api/trademark-classes', { industry: 'parfumeriya', lang: 'uz' }, { cookie: signedCookie }), env);
+    expect(ok).toBeInstanceOf(Request);
+    for (const industry of ['ab', 'x'.repeat(301), '<script>alert(1)</script>', 42]) {
+      const bad = await guardWebsiteRequest(post('/api/trademark-classes', { industry }, { cookie: signedCookie }), env) as Response;
+      expect(bad.status).toBe(400);
+    }
+    const noSession = await guardWebsiteRequest(post('/api/trademark-classes', { industry: 'parfumeriya' }), env) as Response;
+    expect(noSession.status).toBe(403);
+  });
+});
 
 describe('intake validation', () => {
   it.each(['Baxtiyorjon G‘aziyev', 'Oʻtkir', 'Анна Иванова', '王小明', "D'Angelo", 'Anne-Marie'])('accepts real name format: %s', name => expect(validIntakeName(name)).toBe(true));
@@ -303,5 +332,10 @@ describe('website edge boundary', () => {
     for (const name of ['x-forwarded-host', 'x-original-url', 'x-rewrite-url', 'x-http-method-override', 'x-method-override', 'x-http-method']) {
       expect(result.headers.get(name), name).toBeNull();
     }
+  });
+
+  it('lets the public blog cover queue through and still hides unknown API paths', async () => {
+    expect(await guardWebsiteRequest(new Request(host + '/api/blog-covers/queue'), environment())).toBeInstanceOf(Request);
+    expect((await guardWebsiteRequest(new Request(host + '/api/blog-covers/other'), environment()) as Response).status).toBe(404);
   });
 });

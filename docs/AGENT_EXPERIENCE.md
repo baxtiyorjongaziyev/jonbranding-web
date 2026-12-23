@@ -16,10 +16,28 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+- **Belgi:** public ichidagi PDF ochilganda til prefiksi qo‘shilib, manzil topilmaydi (2026-12-20).
+- **Sabab:** /downloads/ yo‘li src/middleware.ts dagi lokalizatsiya qoidasiga tushadi. /assets/ Next va Cloudflare tomonidan statik fayl sifatida beriladi.
+- **Dalil:** PR #517, src/proxy.test.ts dagi to‘rt til va cookie holatlari, wrangler.jsonc dagi run_worker_first ro‘yxati.
+
+- **Belgi:** blog yoki LinkedIn avtomati `SyntaxError: Bad control character in string literal in JSON` bilan to‘xtaydi (2026-12-20).
+- **Sabab:** Gemini `responseMimeType: application/json` bilan ham satr ichida xom yangi qator yoki tab qoldirishi mumkin; `JSON.parse` buni rad etadi.
+- **Yechim:** LLM javobini to‘g‘ridan-to‘g‘ri `JSON.parse` qilmang — `parseLlmJson` (`src/lib/llm-json.ts`) ishlating, u satr ichidagi boshqaruv belgilarini qochirib qayta o‘qiydi.
+- **Dalil:** `src/lib/llm-json.test.ts`.
+
+- **Belgi:** blog avtomati avval qo‘llanma yozilgan savolni yana tanlaydi (2026-12-20).
+- **Saboq:** blog ikki manbadan yig‘iladi. Avtomat faqat Sanity’ni tekshirgan. Endi `src/app/api/blog-agent/route.ts` Markdown indeksini ham tekshiradi. Avvalgi qo‘llanmalar `GUIDE_BY_TOPIC` orqali mavzuga bog‘langan.
+- **Dalil:** `src/lib/blog-autopilot/blog-autopilot.test.ts` va `src/app/api/blog-agent/route.test.ts` mavjud mavzu, takroriy sarlavha va manzil to‘qnashuvini tekshiradi.
+
 ### Gemini modeli yopilishi
 - **Belgi:** kodda Gemini chaqiruvi bor yoki `Gemini API 404` / `503` chiqdi.
 - **Saboq:** bitta modelga tayanmang. 404, 429 va 5xx da keyingi modelga o'ting, xatoda har model statusini ko'rsating. Namuna: `src/lib/blog-autopilot/generate.ts`.
 - **Dalil:** `83f2f3dc` (#418, `gemini-2.5-flash` 404), `c9154ff0` (#424, uch model 503).
+
+### Drive muqovalari jim turishi
+- **Belgi:** Drive papkasida tayyor blog muqovalari bor, saytda esa hamma maqola chizma muqovada.
+- **Saboq:** secret yo'q bo'lsa Drive o'qish jim o'tkazib yuborilardi. Endi Telegram xabari yetishmayotgan nomni aytadi. Kalit alohida: `BLOG_COVER_SERVICE_ACCOUNT_JSON`. Umumiy `GOOGLE_SERVICE_ACCOUNT_JSON` Worker'ga qo'yilmasin — `content-agent` ham uni o'qiydi va keyslarni tasdiqsiz e'lon qiladi.
+- **Dalil:** 2026-12-23: papkada 22 ta rasm, Sanity'da `coverImage` 0 ta, Worker secret'lari ro'yxatida Drive kaliti yo'q. Test: `src/app/api/blog-agent/route.test.ts`, `src/lib/blog-autopilot/drive-covers.test.ts`.
 
 ### Blog posti Cloudflare'da ko'rinmasligi
 - **Belgi:** `src/posts` dagi markdown qo'shildi yoki o'zgardi.
@@ -59,3 +77,34 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - ✅ **Ishladi:** Eski fayl versiyasini olish — `git show <rev>~1:path` (`^` PowerShell/cmd orqali uziladi).
 - ➡️ **Qoida:** Vercel statusi `failure` va URL `vercel.com/knowledge/why-is-my-account-deployment-blocked` bo'lsa — bu account/billing bloki, kod xatosi emas; repo'da tuzatib bo'lmaydi.
 - ➡️ **Qoida:** Dependabot holatini har doim default branch bo'yicha tekshir: `state=open` 0 bo'lsa, masala yopilgan.
+
+## 2026-12-15 — Yangi API yo'li production'da 404
+
+- **Belgi:** yangi `/api/...` lokalda ishlaydi, production'da `404 {"ok":false,"error":"not_found"}` (Next 404 emas — JSON).
+- **Sabab:** `src/lib/website-edge-guard.ts` dagi ruxsat ro'yxati (`knownRoutes` / `browserPosts`). Ro'yxatda yo'q yo'l Next'ga yetib bormaydi. `/api/trademark-classes` (PR #466) shunday tushib qolgan, patent kalkulyatorida "Tavsiya hozir ishlamadi" chiqqan.
+- ✅ **Yechim:** yo'lni ro'yxatga qo'shish (brauzer POST bo'lsa `browserPosts` + kirish tekshiruvi).
+- ➡️ **Qoida:** `website-edge-guard.test.ts` endi `src/app/api/**/route.ts` ni aylanib chiqadi — ro'yxatga qo'shilmagan yo'l CI'ni yiqitadi.
+
+## 2026-12-15 — O'zbekcha sahifada til `xizmatlar` bo'lib ketdi
+
+- **Belgi:** funksiya /ru/... sahifada ishlaydi, o'zbekcha (prefikssiz) sahifada darhol xato beradi.
+- **Sabab:** til `usePathname().split('/')[1]` dan olingan; o'zbekcha URL'da prefiks yo'q, shuning uchun til `xizmatlar` bo'lib, API'dagi `z.enum` so'rovni 400 bilan rad etgan. Patent kalkulyatorida "Tavsiya hozir ishlamadi" shu sababdan edi (model ishlab turgan).
+- ✅ **Yechim:** birinchi bo'lak `uz/ru/en/zh` dan biri bo'lmasa — `uz`; API til maydonini qat'iy rad etmaydi.
+- ➡️ **Qoida:** pathname'dan til olinganda doim ro'yxat bilan tekshiring; xatoni ham o'zbekcha, ham /ru sahifada sinab ko'ring.
+
+### React #418 — 2026-12-17
+- **Belgi:** /, /narxlar, /xizmatlar va /xizmatlar/veb-sayt yuklanganda davriy HTML hydration xatosi.
+- **Dalil:** Playwright React r4 trace: style → head → html, DOM tuguni google_tags_first_party skripti. Fon qoidasini globals.css ga ko‘chiring, head ichida pozitsiyaga bog‘liq style qoldirmang.
+
+- **Belgi:** Invalid redirect value (2026-12-17, production Telegram failure alert). Cloudflare Workers rejected redirect:error before network. Use manual, check response.ok, never follow credentials across origins.
+
+### Workers fetch redirect
+- **Belgi:** Node OAuth works but Workers returns Portfolio queue failed before the request. Run 50280252781.
+- **Sabab:** workerd rejects redirect error. Reproduced with Miniflare and the portfolio queue module.
+- **Yechim:** Use manual and check response.ok before processing OAuth and Firestore responses. Never follow redirects with credentials.
+
+### JSON-LD HTML'da yo'q — 2026-12-23
+- **Belgi:** brauzerda JSON-LD bor, `curl` olgan HTML'da `<script type="application/ld+json">` 0 ta.
+- **Sabab:** `next/script` (`<Script>`) App Router'da tegni faqat brauzerda qo'shadi; JS ishlatmaydigan botlar uni ko'rmaydi. Next.js hujjati JSON-LD uchun oddiy `<script>` ni tavsiya qiladi.
+- **Saboq:** JSON-LD'ni oddiy `<script>` bilan, `<head>` da emas, `<body>` ichida bering (yuqoridagi React #418).
+- **Dalil:** production'da `/`, `/narxlar`, `/blog/...` HTML'ida 0 ta edi; `src/lib/crawlable-markup.test.ts` qo'riqlaydi (`/uz/...` ichki havolalarni ham).

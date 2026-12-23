@@ -144,16 +144,11 @@ export default async function LocalizedLayout({ children, params }: Props) {
     dictionary = await getDictionary('uz');
   }
 
-  const tabNotificationMessage =
-    lang === 'ru' ? '(1) Novoe soobshchenie! | Jon Branding' :
-    lang === 'en' ? '(1) New message! | Jon Branding' :
-    lang === 'zh' ? '(1) New message! | Jon Branding' :
-    '(1) Yangi xabar! | Jon Branding';
+  const tabNotificationMessage = dictionary.layout?.tabNotificationMessage;
 
   return (
     <html lang={lang} className={`${hankenGrotesk.variable} ${instrumentSerif.variable} ${cormorantGaramond.variable} ${jetbrainsMono.variable} ${interTight.variable}`} suppressHydrationWarning>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: 'html,body{background:#F4F5F7}' }} />
         <link rel="preconnect" href="https://cdn.sanity.io" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
@@ -169,7 +164,15 @@ export default async function LocalizedLayout({ children, params }: Props) {
           title="Jon.Branding Blog"
           href={`${BASE_URL}/feed.xml`}
         />
-        <Script
+      </head>
+      <body className={`${hankenGrotesk.variable} font-body bg-brand-paper antialiased`} suppressHydrationWarning>
+        <LeadAttributionCapture />
+        <a href="#main-content" className="skip-link">
+          {dictionary.layout?.skipToMainContent ?? 'Skip to main content'}
+        </a>
+        {/* JSON-LD oddiy <script>: next/script uni faqat brauzerda qo'shadi, JS'siz botlar ko'rmaydi.
+            <head>da emas: Google first-party skripti u yerga tugun qo'shadi, hydration siljiydi (React #418). */}
+        <script
           id="json-ld-site-entity-graph"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -178,12 +181,6 @@ export default async function LocalizedLayout({ children, params }: Props) {
         />
         {/* FAQPage bu yerda yo'q: savollar faqat FAQ ko'rinadigan sahifalarda (bosh sahifa) beriladi.
             AggregateRating olib tashlandi: o'z saytidagi o'z-o'ziga reyting Google qoidalariga zid. */}
-      </head>
-      <body className={`${hankenGrotesk.variable} font-body bg-brand-paper antialiased`} suppressHydrationWarning>
-        <LeadAttributionCapture />
-        <a href="#main-content" className="skip-link">
-          {lang === 'uz' ? "Asosiy kontentga o'tish" : 'Skip to main content'}
-        </a>
         <NoncedScript id="analytics-delayed-load" strategy="lazyOnload">
           {getAnalyticsLoaderScript({
             gtmId: 'GTM-5GRQBW84',

@@ -8,6 +8,12 @@ function requestFor(url: string) {
 }
 
 describe('proxy locale redirect', () => {
+  it.each(['uz', 'ru', 'en', 'zh'])('keeps %s naming PDFs outside locale routing', lang => {
+    const url = '/assets/neyming-' + lang + '.pdf';
+    expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(false);
+    expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url, cookies: { NEXT_LOCALE: 'ru' } })).toBe(false);
+  });
+
   it.each([
     '/icon-192.png', '/icon-512.png', '/icon-192-v2.png', '/icon-512-v2.png',
     '/icon-maskable-192-v2.png', '/icon-maskable-512-v2.png', '/icon-v2.svg',

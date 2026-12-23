@@ -43,7 +43,6 @@ const CANONICAL_SHORT_TITLES: Record<string, string> = {
   'velzo-brend-tizimi': 'Velzo',
   'r-studio-brend-logotipi': 'R Studio',
   'perfona-logotip-va-brending': 'Perfona',
-  'beyaz': 'Beyaz',
   'diletta': 'Diletta',
 };
 
@@ -113,7 +112,7 @@ export function presentPortfolioProject<T extends PortfolioProject>(project: T):
   // Sarlavhani ixcham va taqdimotbop holatga keltirish
   const shortTitle = cleanPortfolioTitle(current.title, current.client, current.slug);
   if (shortTitle && shortTitle !== current.title) {
-    current = { ...current, title: shortTitle };
+    current = { ...current, title: shortTitle, fullTitle: current.fullTitle ?? current.title };
     modified = true;
   }
 
@@ -185,7 +184,6 @@ const HOME_WORKS = [
   { slug: 'boyarin', image: '/images/cms/boyarin-hozir.webp' },
   { slug: 'arfadel', image: '/images/cms/arfadel-cover.webp' },
   { slug: 'enros', image: '/images/cms/enros-cover.webp' },
-  { slug: 'beyaz', image: '/images/cms/beyaz-cover.webp' },
 ] as const;
 
 export function selectHomePortfolioProjects<T extends { slug: string; coverImage: string }>(projects: T[]): T[] {

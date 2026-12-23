@@ -1,5 +1,5 @@
 import { getDb } from '@/lib/firebase-admin';
-import { getTursoClient, isTursoConfigured } from '@/lib/turso';
+import { websiteStorage, isWebsiteStorageConfigured } from '@/lib/website-storage';
 import { logger } from '@/lib/logger';
 import { type LeadData, type AmoCrmErrorShape } from './lead-types';
 
@@ -34,37 +34,23 @@ export async function queueFailedAmoCrmLead(data: LeadData, error: unknown): Pro
   const eventId = String(data.eventId || `lead_${Date.now()}`);
   const now = new Date().toISOString();
 
-  // Primary: Turso libSQL table
-  if (isTursoConfigured()) {
+  // A write may already have committed when the response is interrupted.
+  if (isWebsiteStorageConfigured()) {
     try {
-      const client = getTursoClient();
-      if (client) {
-        await client.execute({
-          sql: `INSERT INTO failed_leads 
-                (event_id, lead_data, status, integration, error_message, error_status, error_detail, error_type, created_at, updated_at)
-                VALUES (?, ?, 'pending', 'amocrm', ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(event_id) DO UPDATE SET
-                  status = 'pending',
-                  error_message = excluded.error_message,
-                  error_status = excluded.error_status,
-                  error_detail = excluded.error_detail,
-                  error_type = excluded.error_type,
-                  updated_at = excluded.updated_at`,
-          args: [
-            eventId,
-            JSON.stringify(stripUndefined(data)),
-            String(err?.message || error || 'Unknown error'),
-            Number(err?.status || 0) || null,
-            err?.detail ? (typeof err.detail === 'string' ? err.detail : JSON.stringify(err.detail)) : null,
-            err?.type ? String(err.type) : null,
-            now,
-            now,
-          ],
-        });
-        return true;
-      }
-    } catch (tursoErr) {
-      logger.error('[Turso] Failed to queue lead to Turso:', tursoErr);
+      await websiteStorage('failed.enqueue', [
+        eventId,
+        JSON.stringify(stripUndefined(data)),
+        String(err?.message || error || 'Unknown error'),
+        Number(err?.status || 0) || null,
+        err?.detail ? (typeof err.detail === 'string' ? err.detail : JSON.stringify(err.detail)) : null,
+        err?.type ? String(err.type) : null,
+        now,
+        now,
+      ]);
+      return true;
+    } catch {
+      logger.error('Website lead queue acknowledgement unavailable');
+      return false;
     }
   }
 

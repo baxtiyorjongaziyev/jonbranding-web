@@ -8,6 +8,7 @@ import CertificateCard from '@/components/credentials/certificate-card';
 import { PATENT_CERTIFICATES, certificateDays } from '@/lib/patent-certificates';
 import { Deck, type DeckSlide, Display, Eyebrow, INK, mono, nums, rise, serif, Slide, stagger } from '@/components/credentials/deck';
 import { clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import type { CredentialsCopy } from '@/lib/credentials-content';
 import type { Job, Package, ProcessStep, ServiceGroup } from '@/lib/sales-content/types';
 
@@ -35,7 +36,7 @@ export type CredentialsSales = {
   jobs: Job[];
   processSteps: ProcessStep[];
   currency: string;
-  payment: { contract: string; delivery: string };
+  payment: string;
   packageSeparate: { pre: string; mid: string; suf: string };
   packageSuffix: string;
   notSure: string;
@@ -467,7 +468,7 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
 
         <motion.div variants={rise} className="cred-no-print mt-8 flex flex-wrap items-center gap-4">
           <a
-            href={`/${lang}/credentials/patent`}
+            href={getLocalizedPath(lang as Locale, '/credentials/patent')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-semibold text-white transition-opacity hover:opacity-90"
@@ -531,7 +532,7 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
       <Slide bg={INK}>
         <Eyebrow light>{copy.packages.eyebrow}</Eyebrow>
         <Display light>{copy.packages.title}</Display>
-        <motion.div variants={rise} className="mt-11 grid gap-6 lg:grid-cols-3">
+        <motion.div variants={rise} className="mt-11 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {sales.packages.map((pack) => (
             <div
               key={pack.name}
@@ -620,12 +621,7 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
           <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-black/60" style={mono}>
             {copy.process.paymentLabel}
           </p>
-          {[['50%', sales.payment.contract], ['50%', sales.payment.delivery]].map(([pct, when]) => (
-            <p key={when} className="text-base sm:text-lg text-black">
-              <span className="text-2xl sm:text-4xl font-normal mr-2" style={{ ...serif, ...nums }}>{pct}</span>{' '}
-              <span className="text-black/60">{when}</span>
-            </p>
-          ))}
+          <p className="max-w-3xl">{sales.payment}</p>
         </motion.div>
       </Slide>
     ),

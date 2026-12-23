@@ -15,6 +15,7 @@ export type BlogTopic = {
   /** Barqaror identifikator: Sanity'dagi `autopilotTopicId` bilan solishtiriladi. */
   id: string;
   clusterId: string;
+  industry?: string;
   title: string;
   serviceHref: string;
   serviceName: string;
@@ -102,6 +103,16 @@ Car wrap uchun plyonka va bosma sifatini qanday tanlash
 Avtomobil brendlashda telefon raqami va QR-kod joylashuvi
 Avtopark brendlash: bir xil uslubni saqlash
 Mashina brendlash dizayni necha kunda tayyorlanadi
+
+# targeting | /xizmatlar/targeting | Targeting reklama | targeting reklama; targetolog xizmati; Instagram reklama
+Targeting reklama nima va oddiy “ko‘tarish” tugmasidan farqi
+Instagram reklamasi uchun auditoriya qanday tanlanadi
+Reklama byudjeti va targetolog xizmati haqi: ikkalasi nega alohida
+Bitta ariza narxi qanday hisoblanadi va uni nima oshiradi
+Piksel nima va saytga nega o‘rnatiladi
+Telegram Ads qanday ishlaydi va kimlarga mos keladi
+Targetologdan qanday hisobot so‘rash kerak: 5 ta ko‘rsatkich
+Reklama ishlamayotganini bildiruvchi belgilar va birinchi tekshiruvlar
 `;
 
 /** Ko'p qatorli matn -> bo'sh bo'lmagan qatorlar ro'yxati. */
@@ -174,6 +185,7 @@ export function allTopics(): BlogTopic[] {
     const seeded = cluster.seeds.map((title, index) => ({ ...base, id: `${cluster.id}-${index + 1}`, title }));
     const angled = INDUSTRY_ANGLES.map((industry, index) => ({
       ...base,
+      industry,
       id: `${cluster.id}-soha-${index + 1}`,
       title: `${industry} uchun ${cluster.serviceName.toLowerCase()}: amaliy yo‘riqnoma`,
     }));
@@ -183,12 +195,42 @@ export function allTopics(): BlogTopic[] {
 
 export type ExistingPost = { title?: string; slug?: string; autopilotTopicId?: string };
 
+// Avtomatdan oldingi qo‘llanmalar shu savollarga boshqa sarlavha bilan javob beradi.
+// Faqat tegishli maqola mavjud bo‘lsa, rejaning shu bandini o‘tkazib yuboramiz.
+const GUIDE_BY_TOPIC: Record<string, string> = {
+  'neyming-1': 'kuchli-brend-nomini-tanlash-uchun-7-qoida',
+  'neyming-2': 'naming-jarayoni',
+  'neyming-8': 'kompaniya-va-mahsulot-nomi',
+  'car-wrap-4': 'avtomobilni-toliq-yoki-qisman-brendlash',
+  'brendbuk-1': 'brendbuk-nima',
+  'firma-uslubi-1': 'brend-identifikatsiyasi-nima',
+  'firma-uslubi-3': 'brend-uchun-ranglar-palitrasi',
+  'patent-1': 'tovar-belgisini-royxatdan-otkazish-qollanma',
+  'patent-8': 'xalqaro-patentlash-madrid-tizimi-2026',
+};
+
+function sameSubject(topic: BlogTopic, text: string): boolean {
+  const normalized = normalizeTitle(text);
+  if (normalized === normalizeTitle(topic.title)) return true;
+  if (titleSimilarity(topic.title, text) < DUPLICATE_THRESHOLD) return false;
+  // Bitta umumiy so‘z yetmaydi, masalan, «brendbuk nima» va «brendbuk narxi».
+  if (tokens(text).size < 2 || tokens(topic.title).size < 2) return false;
+  if (!topic.industry) return true;
+  return normalized.includes(normalizeTitle(topic.industry)) && normalized.includes(normalizeTitle(topic.serviceName));
+}
+
 export function isDuplicateTopic(topic: BlogTopic, existing: ExistingPost[]): boolean {
+  const planned = topic.id.startsWith('manual-')
+    ? allTopics().find((item) => normalizeTitle(item.title) === normalizeTitle(topic.title))
+    : undefined;
+  const intent = planned ?? topic;
   return existing.some(
     (post) =>
       post.autopilotTopicId === topic.id ||
-      (post.title ? titleSimilarity(topic.title, post.title) >= DUPLICATE_THRESHOLD : false) ||
-      (post.slug ? titleSimilarity(topic.title, post.slug.replace(/-/g, ' ')) >= DUPLICATE_THRESHOLD : false),
+      post.autopilotTopicId === intent.id ||
+      (post.slug && post.slug === GUIDE_BY_TOPIC[intent.id]) ||
+      (post.title ? sameSubject(intent, post.title) : false) ||
+      (post.slug ? sameSubject(intent, post.slug.replace(/-/g, ' ')) : false),
   );
 }
 
@@ -211,7 +253,7 @@ export function pickTopic(existing: ExistingPost[], now: Date = new Date()): Blo
 export function topicFromTitle(title: string): BlogTopic {
   const scored = TOPIC_CLUSTERS.map((cluster) => ({
     cluster,
-    score: Math.max(...[cluster.serviceName, ...cluster.keywords].map((k) => titleSimilarity(title, k))),
+    score: Math.max(...[cluster.serviceName, ...cluster.keywords, ...cluster.seeds].map((k) => titleSimilarity(title, k))),
   })).sort((a, b) => b.score - a.score);
   const cluster = scored[0].cluster;
   return {

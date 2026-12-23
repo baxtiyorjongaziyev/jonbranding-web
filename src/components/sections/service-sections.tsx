@@ -8,6 +8,7 @@ import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, ScanText, Package, Paintbrush, Fingerprint, Book, CheckCircle2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getDictionary, Locale } from '@/lib/dictionaries';
+import { getLocalizedPath } from '@/lib/i18n/locale';
 import { BrandCard, BrandSection, SectionIntro } from '@/components/ui/design-system';
 
 const serviceIcons: { [key: string]: React.ElementType } = {
@@ -126,7 +127,7 @@ const ServiceSections: FC<ServiceSectionsProps> = ({ lang, dictionary: initialDi
                                         <h3 className="text-2xl font-black tracking-[-0.03em] text-brand-ink">{service.title}</h3>
                                         <p className="mt-3 flex-grow text-base leading-7 text-brand-slate">{service.description}</p>
                                         <Button asChild variant="ghost" className="mt-6 justify-start px-0 text-brand-blue hover:bg-transparent hover:text-brand-ink">
-                                            <Link href={`/${lang}/xizmatlar/${service.id}`} aria-label={accessibilityLabel}>
+                                            <Link href={getLocalizedPath(lang as Locale, `/xizmatlar/${service.id}`)} aria-label={accessibilityLabel}>
                                                 {service.buttonText || "Batafsil"}
                                                 <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                                             </Link>

@@ -6,6 +6,9 @@ import { logger } from '@/lib/logger';
 import { DUPLICATE_PORTFOLIO_IDS } from '@/lib/portfolio-corrections';
 import { presentPortfolioProject } from '@/lib/portfolio-presentation';
 
+/** Webhook bo'lmasa ham yangi/olib tashlangan keys ko'pi bilan 1 soatda ro'yxatga yetadi. */
+const PORTFOLIO_REVALIDATE_SECONDS = 3600;
+
 const LIST_QUERY = `
   *[_type == "portfolio" && !(_id in $duplicateIds)] | order(publishedAt desc, _createdAt desc) {
     _id,
@@ -77,7 +80,7 @@ const fetchSanityPortfolioList = cache(async (): Promise<PortfolioProject[]> => 
     const projects = await sanityFetch<PortfolioProject[]>(
       LIST_QUERY,
       { duplicateIds: DUPLICATE_PORTFOLIO_IDS },
-      { tags: [SANITY_TAGS.all, SANITY_TAGS.portfolio] },
+      { tags: [SANITY_TAGS.all, SANITY_TAGS.portfolio], revalidate: PORTFOLIO_REVALIDATE_SECONDS },
     );
     return (projects ?? []).map(presentPortfolioProject);
   } catch (e) {
@@ -148,7 +151,7 @@ export const fetchPortfolioBySlug = cache(async (slug: string): Promise<Portfoli
     const project = await sanityFetch<PortfolioProject | null>(
       SLUG_QUERY,
       { slug, duplicateIds: DUPLICATE_PORTFOLIO_IDS },
-      { tags: [SANITY_TAGS.all, SANITY_TAGS.portfolio] },
+      { tags: [SANITY_TAGS.all, SANITY_TAGS.portfolio], revalidate: PORTFOLIO_REVALIDATE_SECONDS },
     );
     return project ? presentPortfolioProject(project) : null;
   } catch {

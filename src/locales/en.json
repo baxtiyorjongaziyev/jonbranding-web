@@ -1,4 +1,118 @@
 {
+  "websiteDevelopment": {
+    "founderName": "Baxtiyorjon Gaziyev",
+    "founderRole": "Founder of Jon.Branding",
+    "auditCheckTitle": "Getting clicks but few enquiries?",
+    "auditCheckIntro": "Choose where you lose customers. Get three practical checks for your website.",
+    "auditFreeCheck": "Free self-check",
+    "auditBounce": "Visitors leave right away",
+    "auditSilent": "They browse my work but never ask",
+    "auditLost": "They enquire and then go quiet",
+    "auditFirst": "First impression",
+    "auditTrust": "Trust",
+    "auditReply": "Response time",
+    "auditA1": "Match your headline to the offer in your ad.",
+    "auditA2": "Open the page on a phone. Is it obvious what you sell?",
+    "auditA3": "Highlight one primary action on the first screen.",
+    "auditB1": "Lead with a project for a similar business.",
+    "auditB2": "Describe the challenge and your solution beside the image.",
+    "auditB3": "Let visitors ask about each project right next to it.",
+    "auditC1": "After submission, explain who will reply and when.",
+    "auditC2": "Check that each enquiry reaches the person responsible.",
+    "auditC3": "Ask for a preferred contact method and time.",
+    "auditDiscuss": "Discuss with Oisha",
+    "auditIssue": "I have a problem on my website.",
+    "auditStart": "Where should I start?",
+    "expand": "Enlarge",
+    "dismiss": "Close",
+    "hero": "Websites that",
+    "sell": "sell.",
+    "subhead": "We build websites that explain your offer to visitors from ads, showcase your work and make it easy to enquire.",
+    "showcase": "Websites in action",
+    "live": "Live pages",
+    "concepts": "Design concepts",
+    "home": "Jon.Branding home",
+    "logo": "Logo design",
+    "conceptNote": "A design study, not a launched website.",
+    "concept": "Website concept",
+    "scent": "Fragrance",
+    "fashion": "Fashion",
+    "fragrance": "The fragrance edit",
+    "collection": "New collection",
+    "look": "Explore",
+    "previous": "Previous example",
+    "next": "Next example",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "visit": "Visit page",
+    "all": "All",
+    "pick": "Choose a website",
+    "journey": "Customer journey",
+    "pathHeadline": "From offer to enquiry",
+    "compareWork": "Compare live pages from our site with design concepts based on our branding work.",
+    "discover": "What are your customers looking for?",
+    "planJourney": "Let’s plan the journey from the first screen to an enquiry.",
+    "pitch": "A website that turns visits into enquiries.",
+    "reason": "Landing page or company site? Let’s discuss the right structure, budget and timeline for your business.",
+    "gallery": "Choose a site and compare.",
+    "compare": "Explore two Jon.Branding pages on mobile and desktop.",
+    "process": "How we build your website",
+    "meeting": "Discovery",
+    "meetingText": "Define your audience and the primary goal of your site.",
+    "plan": "Structure",
+    "planText": "Plan what each page should say and where to collect enquiries.",
+    "design": "Design",
+    "designText": "Adapt your brand for phones and desktop screens.",
+    "launch": "Launch",
+    "launchText": "Build the site, check links and test enquiries.",
+    "received": "Request received. Our team will be in touch.",
+    "invalid": "Check your name and phone number.",
+    "browse": "See examples",
+    "phoneView": "Mobile preview",
+    "desktopView": "Desktop preview",
+    "title": "Website development",
+    "description": "We build landing pages and company websites.",
+    "quote": "On request",
+    "intro": "Visitors should be able to understand your offer, explore your work and get in touch easily.",
+    "landing": "Landing page",
+    "landingText": "One page to present a product or service and collect enquiries.",
+    "corporate": "Company website",
+    "corporateText": "Dedicated pages for your company, services, projects and contact details.",
+    "note": "We quote a price and timeline once we know how many pages and which features you need.",
+    "cta": "Discuss your website",
+    "headline": "Help visitors decide on your website.",
+    "lead": "Someone just clicked your ad. Let them explore your offer, see your work and enquire without waiting for a reply.",
+    "question": "What should your website do first?",
+    "single": "Collect enquiries for one offer",
+    "multiple": "Introduce the company and its services",
+    "unsure": "I’m not sure yet",
+    "singleWhy": "Put the offer, benefits, examples and enquiry form on one page for visitors arriving from an ad.",
+    "multipleWhy": "Give each service its own page so visitors can see relevant work and enquire about that service.",
+    "unsureWhy": "Start with a landing page for one campaign. A company website works better for services with different audiences.",
+    "structure": "Suggested structure",
+    "singleMap": "Offer → Benefits → Work → Questions → Enquiry",
+    "multipleMap": "Home → Services → Projects → Contact",
+    "ask": "Request a quote",
+    "benefits": "How your website works",
+    "explain": "Explain the offer",
+    "explainBody": "The first screen shows what you offer, who it helps and what to do next.",
+    "trust": "Build trust",
+    "trustBody": "Real projects, your process and answers to common questions help visitors decide.",
+    "capture": "Collect enquiries",
+    "captureBody": "Visitors choose a service and leave their phone number. Your team can follow up later.",
+    "demo": "Try it on this site",
+    "demoBody": "Our logo design page brings examples, pricing and an enquiry form together. See the experience from a customer’s perspective.",
+    "example": "Explore logo design",
+    "start": "How do we start?",
+    "startBody": "We define your goals and audience, agree on pages, copy, design and features, then build and test on phones and computers.",
+    "cost": "What determines the price and timeline?",
+    "update": "Can you update an existing site?",
+    "updateBody": "Leave your number. When we call, share your site and what you want to change.",
+    "hosting": "Are the domain and hosting included?",
+    "hostingBody": "Confirm the costs of the domain, hosting, copy and integrations separately in your proposal.",
+    "close": "Which website fits your business?",
+    "follow": "Leave your number. Our team will call to discuss the type of website, budget and timeline."
+  },
   "header": {
     "portfolio": "Portfolio",
     "founder": "Founder",
@@ -21,7 +135,9 @@
     "corporate_style_simple": "Consistent look of logo, colors, and fonts across all touchpoints.",
     "packaging_design": "Packaging Design",
     "packaging_design_desc": "Attractive design making you stand out.",
+    "webDevelopment": "Website development",
     "targeting": "Targeted advertising",
+    "webDevelopment_desc": "We build landing pages and company websites.",
     "targeting_desc": "Ad setup and management on Instagram, Telegram, Google and TikTok.",
     "patent": "Trademark",
     "patent_desc": "We register your brand name as a trademark.",
@@ -62,6 +178,30 @@
       "packaging design",
       "branding agency Uzbekistan"
     ]
+  },
+  "topicLinks": {
+    "articles": "Related articles",
+    "actions": "Services and pricing",
+    "hub": "All services",
+    "examples": "Our projects",
+    "contact": "Contact details",
+    "wrap": "Vehicle branding",
+    "posm": "Point-of-sale design",
+    "strategyPrice": "Brand strategy pricing",
+    "namingPrice": "Naming fees",
+    "logoPrice": "Logo design pricing",
+    "identityPrice": "Visual identity pricing",
+    "brandbookPrice": "Brand guidelines pricing",
+    "packagingPrice": "Packaging design pricing",
+    "patentPrice": "Estimate trademark registration costs",
+    "posmPrice": "Point-of-sale design rates",
+    "wrapPrice": "Vehicle branding rates",
+    "targetingPrice": "Compare advertising plans",
+    "websitePrice": "Request a website quote",
+    "patent": "Trademark registration",
+    "more": "Further reading",
+    "websiteExamples": "Website examples",
+    "websiteType": "Choose a website type"
   },
   "answerHub": {
     "eyebrow": "Expert answers",
@@ -115,6 +255,7 @@
     "logo_design": "Logo Design",
     "corporate_style": "Corporate Style",
     "packaging_design": "Packaging Design",
+    "webDevelopment": "Website development",
     "targeting": "Targeted advertising",
     "additional": "Additional",
     "service_prices": "Services & Prices",
@@ -255,6 +396,7 @@
       "brandbook": "Brandbook",
       "corporate_style": "Corporate identity",
       "packaging_design": "Packaging design",
+      "webDevelopment": "Website development",
       "targeting": "Targeted advertising",
       "logo_design": "Logo design",
       "patent_calculator": "Patent calculator",
@@ -452,6 +594,36 @@
     "iframeTitle": "Jon.Branding process video"
   },
   "oishaWidget": {
+    "sales": {
+      "menu": "Services and prices",
+      "choose": "Which service do you need? Pick one or type its name.",
+      "details": "What’s included?",
+      "order": "Start an enquiry",
+      "other": "Another service",
+      "brief": "Tell me about your business and what you want to achieve.",
+      "payment": "How would you prefer to pay? Choose or type a method. This is a preference only.",
+      "card": "Card",
+      "bank": "Bank transfer",
+      "later": "Decide later",
+      "name": "What’s your name?",
+      "phone": "Enter your phone number with country code.",
+      "review": "Check your request. Confirm to share these details with our team. You won’t be charged now.",
+      "confirm": "Confirm and send",
+      "edit": "Edit",
+      "cancel": "Cancel",
+      "done": "Request received. Our team will contact you to agree on details and payment.",
+      "error": "I couldn’t confirm receipt. Please try again.",
+      "cancelled": "Request cancelled.",
+      "invalid": "Check your phone number.",
+      "quote": "Price depends on project scope.",
+      "method": "Payment preference",
+      "task": "Brief",
+      "discount": "Individual services qualify for 5% off with full prepayment. No extra discount on packages.",
+      "again": "New enquiry",
+      "question": "You can include your question in a request to the team.",
+      "clarify": "Please clarify or choose an option below.",
+      "change": "Change payment method"
+    },
     "title": "Oisha Intelligence",
     "subtitle": "Autonomous Business Concierge",
     "placeholder": "Write a message...",
@@ -884,7 +1056,7 @@
       },
       {
         "question": "Are there guarantees?",
-        "answer": "Yes, we have a satisfaction guarantee. If initial concepts fail, we refund."
+        "answer": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery. Save 5% on an individual service paid in full upfront. No extra discounts on packages. State fees are separate."
       }
     ],
     "ctaTitle": "No room for doubt!",
@@ -1392,6 +1564,21 @@
       "activityLabel": "Activity Types (Optional)",
       "activityPlaceholder": "Example: design, construction, clothing...",
       "activityHelp": "This helps in determining the classes.",
+      "advisorButton": "Suggest matching classes",
+      "advisorLoading": "Selecting classes...",
+      "advisorError": "Suggestions are unavailable right now. Enter the number of classes manually — our specialist will confirm.",
+      "advisorLocalReason_asosiy": "Your business matches the goods or services in this class.",
+      "advisorLocalReason_yordamchi": "Usually protected together with the main class: for selling the product or providing the service.",
+      "advisorLocalReason_qoshimcha": "Recommended so that a competitor cannot claim your name in this area.",
+      "advisorEmpty": "No matching class found. Try describing your activity more precisely.",
+      "advisorRole_asosiy": "Core classes",
+      "advisorRole_yordamchi": "Conditional supporting classes",
+      "advisorRole_qoshimcha": "Conditional additional classes",
+      "advisorClassWord": "class",
+      "advisorCondition": "Only if:",
+      "advisorOptional": "Conditional classes are excluded. Adjust the class count manually if the condition applies.",
+      "advisorApply": "Add only core classes to the estimate ({{count}})",
+      "advisorDisclaimer": "This is a preliminary suggestion, not legal advice. Our patent specialist confirms the final classes.",
       "submitButton": "Show exact price",
       "contactStepTitle": "Where should we send the estimate?",
       "expertCheckHint": "We check the name is free before filing — lowers the risk of rejection.",
@@ -1506,7 +1693,7 @@
     },
     "seo": {
       "title": "Branding in Tashkent: Services, Prices and Timelines",
-      "description": "Branding agency in Tashkent: naming, logo, brand identity, brandbook, packaging and trademark registration. Packages from {fromPrice} {currency}. We show 3 directions, payment 50/50.",
+      "description": "Branding agency in Tashkent: naming, logo, brand identity, brandbook, packaging and trademark registration. Packages from {fromPrice} {currency}.",
       "keywords": "branding agency Tashkent, branding Tashkent, order branding Uzbekistan, branding cost, brand identity Tashkent, naming, logo design, brandbook"
     },
     "overview": {
@@ -1522,15 +1709,15 @@
       "faqs": [
         {
           "q": "How much does branding cost in Tashkent?",
-          "a": "Separate services: logo {logoPrice} {currency}, brand identity {identityPrice} {currency}, brandbook {brandbookPrice} {currency}. Packages: {standardName} — {standardPrice} {currency}, {premiumName} — {premiumPrice} {currency}, {vipName} — {vipPrice} {currency}. The final price depends on the number of product types, trademark classes and the deadline."
+          "a": "Separate services: logo {logoPrice} {currency}, brand identity {identityPrice} {currency}, brandbook {brandbookPrice} {currency}. Packages: {standardName} — {standardPrice} {currency}, {visName} — {visPrice} {currency}, {premiumName} — {premiumPrice} {currency}, {vipName} — {vipPrice} {currency}. The final price depends on the number of product types, trademark classes and the deadline."
         },
         {
           "q": "How long does branding take?",
-          "a": "Design work by package: {standardName} — {standardDuration}, {premiumName} — {premiumDuration}, {vipName} — {vipDuration}. The trademark certificate is separate: 7 months by the standard route, 20–40 days by the express route."
+          "a": "Design work by package: {standardName} — {standardDuration}, {visName} — {visDuration}, {premiumName} — {premiumDuration}, {vipName} — {vipDuration}. The trademark certificate is separate: 7 months by the standard route, 20–40 days by the express route."
         },
         {
           "q": "What does a branding package include?",
-          "a": "{standardName}: {standardFeatures}. {premiumName}: {premiumFeatures}. {vipName}: {vipFeatures}."
+          "a": "{standardName}: {standardFeatures}. {visName}: {visFeatures}, {premiumName}: {premiumFeatures}. {vipName}: {vipFeatures}."
         },
         {
           "q": "What are the stages of branding?",
@@ -1538,7 +1725,7 @@
         },
         {
           "q": "Can I pay in instalments?",
-          "a": "Yes, payment is in two stages: 50% when the contract is signed and 50% when the project is delivered."
+          "a": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery."
         },
         {
           "q": "Can I order only individual services?",
@@ -2415,6 +2602,7 @@
       ]
     },
     "pricing": {
+        "recommended": "Recommended",
       "eyebrow": "Rates",
       "title": "Car advertising design rates",
       "tiers": [
@@ -2770,7 +2958,7 @@
       "subtitle": "Scope, timeline and deliverables are agreed in the contract.",
       "exampleLabel": "Stage outcome",
       "cta": "Free 20-minute consultation",
-      "note": "50% at contract · 50% at delivery",
+      "note": "START · 50/50   /   PREMIUM · 50/30/20",
       "steps": [
         {
           "n": "01",
@@ -2855,7 +3043,7 @@
         },
         {
           "q": "How do payment and delivery work?",
-          "a": "50% at contract signing and 50% at project delivery. You receive agreed source files and usage rules. Obligations are stated in the contract."
+          "a": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery."
         }
       ]
     },
@@ -2874,7 +3062,7 @@
         },
         {
           "k": "Payment",
-          "v": "50/50",
+          "v": "50/30/20",
           "s": ""
         },
         {
@@ -2936,6 +3124,37 @@
         }
       ],
       "unavailable": "The video could not play. You can follow each step using the pictures and notes below."
+    }
+  },
+  "pricingPolicy": {
+    "report": {
+      "title": "What’s in your report?",
+      "spend": "Ad spend",
+      "leads": "Leads",
+      "cost": "Cost per lead"
+    },
+    "certificates": "Sample certificates",
+    "miroSirok": "Miro Sirok",
+    "shortIdentity": "Identity",
+    "title": "Branding",
+    "payment": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery.",
+    "terms": "Save 5% on an individual service paid in full upfront. No extra discounts on packages. State fees are separate.",
+    "compare": "Compare packages",
+    "sample": "Selected work",
+    "fromLabel": "Separately",
+    "save": "You save",
+    "payLabel": "Payment",
+    "priceList": "Individual services",
+    "accent": "prices",
+    "unit": "M",
+    "selection": "Selected work",
+    "included": "What’s included",
+    "ask": "Request a project",
+    "summary": {
+      "standard": "A name, logo and expedited trademark filing for your new business.",
+      "identity": "A consistent visual identity for your existing brand.",
+      "premium": "Build your brand from the name to the brand guidelines.",
+      "vip": "Branding and packaging for three product variants."
     }
   },
   "productBook": {
@@ -3009,7 +3228,7 @@
     "packageSuggestion": "covers the selected services at a lower price. Offer this package to the customer.",
     "cascade": "Discount cascade (payment within 24 hours)",
     "exception": "1. Istisno discount −10%",
-    "prepay": "2. Full prepayment −10%",
+    "prepay": "Pay in full upfront −5%",
     "promo": "3. Promo code −10%",
     "total": "Final amount",
     "installments": "Payment: 50% on signing ({amount}), 50% on delivery.",

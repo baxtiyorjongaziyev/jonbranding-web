@@ -3,6 +3,7 @@ import { cleanMetaSourceUrl, runAnalyticsDeliveries } from './analytics-delivery
 
 const lead = {
   eventId: 'lead_test_1',
+  analyticsConsent: true,
   fullName: 'Test Lead',
   phone: '+998901234567',
   totalPrice: 127000,
@@ -11,6 +12,42 @@ const lead = {
 };
 
 describe('analytics delivery monitoring', () => {
+
+  it('direct CAPI uses a supported Graph API version and preserves the exact event ID', async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response('{"events_received":1}'));
+    await runAnalyticsDeliveries(lead, {env:{META_CAPI_ACCESS_TOKEN:'synthetic'}, fetcher});
+    expect(String(fetcher.mock.calls[0][0])).toContain('/v25.0/');
+    expect(JSON.parse(fetcher.mock.calls[0][1].body).data[0]).toMatchObject({event_name:'Lead',event_id:lead.eventId});
+  });
+
+  it('direct Meta CAPI does not send when consent is absent or false', async () => {
+    for (const analyticsConsent of [undefined, false]) {
+      const fetcher = vi.fn().mockResolvedValue(new Response('{"events_received":1}'));
+      const report = await runAnalyticsDeliveries({ ...lead, analyticsConsent }, {
+        env: { META_CAPI_ACCESS_TOKEN: 'synthetic' }, fetcher,
+      });
+      expect(fetcher).not.toHaveBeenCalled();
+      expect(report.channels.meta).toMatchObject({state:'skipped',reason:'consent_required'});
+    }
+  });
+
+  it('rejects a missing event ID rather than silently sending an undeduplicatable Lead', async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response('{"events_received":1}'));
+    const report = await runAnalyticsDeliveries({ ...lead, eventId: '' }, {
+      env: { META_CAPI_ACCESS_TOKEN: 'synthetic' }, fetcher,
+    });
+    expect(fetcher).not.toHaveBeenCalled();
+    expect(report.channels.meta.reason).toBe('missing_event_id');
+  });
+
+  it('does not report a direct CAPI 200 with zero accepted events as delivered', async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response('{"events_received":0}'));
+    const report = await runAnalyticsDeliveries(lead, {
+      env: { META_CAPI_ACCESS_TOKEN: 'synthetic' }, fetcher,
+    });
+    expect(report.channels.meta).toMatchObject({state:'failed',reason:'meta_acceptance_unconfirmed'});
+  });
+
   it('returns the real delivered, failed and skipped state for every channel', async () => {
     const fetcher = vi
       .fn()
@@ -54,7 +91,7 @@ describe('analytics delivery monitoring', () => {
   });
 
   it('sends a clean Meta payload: numeric value, no empty arrays, valid fbc only', async () => {
-    const fetcher = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }));
+    const fetcher = vi.fn().mockResolvedValue(new Response('{"events_received":1}', { status: 200 }));
 
     await runAnalyticsDeliveries(
       { ...lead, fullName: '', fbp: 'fb.1.1791182326681.123456789', fbc: 'garbage', pageLocation: '' },

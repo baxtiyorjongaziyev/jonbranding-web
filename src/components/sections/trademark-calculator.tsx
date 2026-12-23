@@ -18,6 +18,7 @@ import { Checkbox } from '../ui/checkbox';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '../ui/form';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import TrademarkClassAdvisor from './trademark-class-advisor';
 import { z } from 'zod';
 
 
@@ -149,9 +150,11 @@ const DynamicToggle = ({ id, options, selected, onSelect }: {
 export default function TrademarkCalculator({
   translations,
   alwaysUnlocked = false,
+  lang = 'uz',
 }: {
   translations: any;
   alwaysUnlocked?: boolean;
+  lang?: 'uz' | 'ru' | 'en' | 'zh';
 }) {
   const { toast } = useToast();
 
@@ -230,6 +233,7 @@ export default function TrademarkCalculator({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...getLeadAttribution(),
+            ...(lang === 'ru' ? { lang } : {}),
             fullName: data.name,
             phone: data.phone,
             packageSummary: telegramMessage,
@@ -335,6 +339,22 @@ export default function TrademarkCalculator({
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <HoneypotField value={honeypot} onChange={setHoneypot} />
+                <FormField control={form.control} name="activity" render={({ field, fieldState }) => (
+                    <FormItem>
+                        <FormLabel className="font-medium">{translations.activityLabel}</FormLabel>
+                        <FormControl>
+                            <Textarea className="mt-1" rows={3} placeholder={translations.activityPlaceholder} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                )} />
+                <TrademarkClassAdvisor
+                  key={watchFields.activity ?? ''}
+                  activity={watchFields.activity ?? ''}
+                  translations={translations}
+                  onApply={(count) => form.setValue('classCount', clampClassCount(count))}
+                />
+
                 <FormField control={form.control} name="classCount" render={({ field }) => (
                     <FormItem>
                          <div className="flex items-center justify-between mb-2">
@@ -394,15 +414,6 @@ export default function TrademarkCalculator({
                     </FormItem>
                 )} />
 
-                <FormField control={form.control} name="activity" render={({ field, fieldState }) => (
-                    <FormItem>
-                        <FormLabel className="font-medium">{translations.activityLabel}</FormLabel>
-                        <FormControl>
-                            <Textarea className="mt-1" rows={3} placeholder={translations.activityPlaceholder} {...field} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                )} />
                 {isManager ? (
                   <>
                     <FormField control={form.control} name="brand" render={({ field }) => ( <FormItem><FormLabel>{translations?.managerBrandLabel ?? 'Brend nomi'}</FormLabel><FormControl><Input placeholder={translations?.brandNamePlaceholder ?? ''} {...field} /></FormControl></FormItem> )} />
@@ -525,7 +536,7 @@ export default function TrademarkCalculator({
                 <Row label={translations?.expediteBaseFee ?? 'Tezlashtirish boji'} value={fees?.expediteBase ?? 0} currency={translations?.currency ?? 'UZS'} masked={!isUnlocked} />
                 {fees.expediteExtra > 0 && (
                    <Row
-                    label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1} ta)`}
+                    label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1}${lang === 'ru' ? '' : ' ta'})`}
                     value={fees.expediteExtra} currency={translations?.currency ?? 'UZS'} masked={!isUnlocked}
                   />
                 )}
@@ -542,7 +553,7 @@ export default function TrademarkCalculator({
               />
               {fees?.step2Extra > 0 && (
                 <Row
-                  label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1} ta)`}
+                  label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1}${lang === 'ru' ? '' : ' ta'})`}
                   value={fees?.step2Extra ?? 0} currency={translations?.currency ?? 'UZS'} masked={!isUnlocked}
                 />
               )}

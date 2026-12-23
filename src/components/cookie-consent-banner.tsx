@@ -62,6 +62,7 @@ const CookieConsentBanner: FC = () => {
   const pathname = usePathname() || '/';
   const [open, setOpen] = useState(false);
 
+  const isPricing = /^\/(?:[a-z]{2}\/)?narxlar\/?$/.test(pathname);
   const segment = pathname.split('/')[1];
   const lang = (segment === 'ru' || segment === 'en' || segment === 'zh' ? segment : 'uz') as keyof typeof copy;
   const t = copy[lang];
@@ -96,6 +97,8 @@ const CookieConsentBanner: FC = () => {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie"
+      data-cookie-consent-banner=""
+      data-pricing-cookie={isPricing || undefined}
       className="fixed inset-x-3 bottom-[calc(100px+env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:left-6 sm:bottom-6 z-[45] sm:max-w-md flex items-center gap-2 sm:block rounded-2xl border border-black/10 bg-white px-3 py-2 sm:p-5 text-[#0A0B0E] shadow-[0_12px_32px_rgba(0,0,0,0.14)] sm:shadow-[0_20px_50px_rgba(0,0,0,0.15)]"
     >
       <p className="flex-1 text-xs sm:text-sm leading-snug sm:leading-relaxed text-[#4B5563]">

@@ -19,11 +19,11 @@ export type WebsiteGuardEnv = {
   JB_LOGIN_LIMIT: EdgeLimiter; JB_PAGE_LIMIT: EdgeLimiter;
 };
 
-const browserPosts = new Set(['/api/submit-form', '/api/diagnostics', '/api/navigator-lead', '/api/affiliate/register', '/api/affiliate/validate-code', '/api/report-error', '/api/oisha', '/api/admin/login', '/api/admin/logout', '/api/security/verify']);
+const browserPosts = new Set(['/api/submit-form', '/api/diagnostics', '/api/navigator-lead', '/api/affiliate/register', '/api/affiliate/validate-code', '/api/report-error', '/api/oisha', '/api/admin/login', '/api/admin/logout', '/api/security/verify', '/api/trademark-classes']);
 const leadPosts = new Set(['/api/submit-form', '/api/diagnostics', '/api/navigator-lead', '/api/affiliate/register']);
 const cronRoutes = new Set(['/api/content-agent', '/api/blog-agent', '/api/linkedin-agent', '/api/portfolio-sync', '/api/reviews-sync', '/api/cron/lead-retry']);
 const serviceRoutes = new Set(['/api/amocrm-health', '/api/amocrm-refresh', '/api/amocrm-process-calls']);
-const knownRoutes = new Set([...browserPosts, ...cronRoutes, ...serviceRoutes, '/api/revalidate', '/api/comparisons', '/api/testimonials', '/api/amocrm-webhook', '/api/vimeo-webhook', '/api/portfolio-telegram', '/api/admin/retry-amocrm-leads', '/api/auth/instagram', '/api/auth/instagram/callback']);
+const knownRoutes = new Set([...browserPosts, ...cronRoutes, ...serviceRoutes, '/api/health/storage', '/api/revalidate', '/api/comparisons', '/api/testimonials', '/api/blog-covers/queue', '/api/amocrm-webhook', '/api/vimeo-webhook', '/api/portfolio-telegram', '/api/admin/retry-amocrm-leads', '/api/auth/instagram', '/api/auth/instagram/callback']);
 const publicHosts = new Set(['jonbranding.uz', 'www.jonbranding.uz', 'patent.jonbranding.uz']);
 const imageHosts = new Set(['cdn.sanity.io', 'cdn.prod.website-files.com', 'images.unsplash.com']);
 const blockedScannerIps = new Set(['213.230.125.2']);
@@ -227,6 +227,7 @@ export async function guardWebsiteRequest(request: Request, env: WebsiteGuardEnv
     if (!validChatMessage(data.text) || !safeIntakeObject(data)) return denied(400, 'invalid_chat_message');
   }
   if (path === '/api/affiliate/validate-code' && (typeof data.code !== 'string' || !/^[\p{L}\p{N}_-]{1,40}$/u.test(data.code))) return denied(400, 'invalid_code');
+  if (path === '/api/trademark-classes' && (typeof data.industry !== 'string' || data.industry.trim().length < 3 || data.industry.length > 300 || !safeIntakeObject(data))) return denied(400, 'invalid_industry');
   if (path === '/api/report-error' && (typeof data.message !== 'string' || !data.message.trim() || data.message.length > 2000)) return denied(400, 'invalid_error_report');
   if (!tokenAuth && !(await validIntakeSession(request, env))) return denied(403, 'reload_required');
 

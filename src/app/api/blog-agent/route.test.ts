@@ -37,6 +37,9 @@ beforeEach(() => {
   });
   delete process.env.BLOG_AUTOPILOT;
   delete process.env.GSC_SERVICE_ACCOUNT_JSON;
+  delete process.env.BLOG_COVERS;
+  delete process.env.BLOG_COVER_DRIVE_FOLDER_ID;
+  delete process.env.BLOG_COVER_SERVICE_ACCOUNT_JSON;
   mocks.fetchSanity.mockImplementation(async (query: string) => (query.includes('_createdAt') ? 0 : query.includes('count(') ? 0 : []));
   mocks.create.mockImplementation(async (doc: unknown) => doc);
   fetchMock = vi.fn(async (url: string) =>
@@ -82,6 +85,34 @@ describe('/api/blog-agent autopilot', () => {
     expect(telegramTexts()[0]).toContain('Blogda yangi maqola');
   });
 
+  // Egasining qarori (2026-12-23): muqova pullik API bilan emas, obuna orqali (Drive papkasi) keladi.
+  it('never calls a paid image API by default, even when the keys exist', async () => {
+    process.env.GEMINI_API_KEY = 'gemini-key';
+    process.env.OPENAI_API_KEY = 'openai-key';
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('', topic.serviceHref));
+    const imageCalls = () => fetchMock.mock.calls.filter(([url]) => /generativelanguage|api\.openai/.test(String(url)));
+    expect((await (await call()).json()).published).toBe(true);
+    await call('?covers=3');
+    expect(imageCalls()).toHaveLength(0);
+
+    process.env.BLOG_COVERS = 'api';
+    await call();
+    expect(imageCalls().length).toBeGreaterThan(0);
+  });
+
+  it('tells the owner where the cover comes from, or which secret is missing', async () => {
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('', topic.serviceHref));
+    process.env.BLOG_COVER_DRIVE_FOLDER_ID = '1AbCdEfGhIjKlMnOpQrStUv';
+    await call();
+    expect(telegramTexts()[0]).toMatch(/Muqova: .*BLOG_COVER_SERVICE_ACCOUNT_JSON/);
+
+    fetchMock.mockClear();
+    process.env.BLOG_COVER_SERVICE_ACCOUNT_JSON = '{"client_email":"bot@x.iam","private_key":"key"}';
+    await call();
+    expect(telegramTexts()[0]).toMatch(/Muqova: .*Drive papkasidan/);
+    expect(telegramTexts()[0]).not.toContain('BLOG_COVER_SERVICE_ACCOUNT_JSON');
+  });
+
   it('keeps a failing article as draft after a retry and alerts the owner', async () => {
     mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('Biz logotip yaratamiz. Mahsulot javonda turadi.', topic.serviceHref));
     const json = await (await call()).json();
@@ -115,6 +146,33 @@ describe('/api/blog-agent autopilot', () => {
     process.env.BLOG_AUTOPILOT = 'off';
     expect((await (await call()).json()).skipped).toBe(true);
     expect((await (await call('?force=1')).json()).skipped).toBe(true);
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it('rejects Markdown and Sanity duplicates before generation', async () => {
+    const manual = (title: string) => call(`?dryRun=1&topic=${encodeURIComponent(title)}`);
+    expect((await manual('Kuchli brend nomini tanlash uchun 7 qoida')).status).toBe(409);
+    const title = 'Brendbuk va guideline farqi: biznesga qaysi biri kerak';
+    mocks.fetchSanity.mockResolvedValueOnce([{ title }]);
+    expect((await manual(title)).status).toBe(409);
+    expect(mocks.generate).not.toHaveBeenCalled();
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it('allows an explicit override without shadowing the original Markdown URL', async () => {
+    const title = 'Kuchli brend nomini tanlash uchun 7 qoida';
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => ({ ...article('', topic.serviceHref), title }));
+    const json = await (await call(`?force=1&topic=${encodeURIComponent(title)}`)).json();
+    expect(json).toMatchObject({ published: true, slug: 'kuchli-brend-nomini-tanlash-uchun-7-qoida-2' });
+  });
+
+  it('retries when a new topic produces a previously published title', async () => {
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => ({
+      ...article('', topic.serviceHref), title: 'Kuchli brend nomini tanlash uchun 7 qoida!',
+    }));
+    const json = await (await call('?dryRun=1')).json();
+    expect(mocks.generate).toHaveBeenCalledTimes(2);
+    expect(json).toMatchObject({ passed: false, issues: [{ code: 'DUPLICATE_TITLE' }] });
     expect(mocks.create).not.toHaveBeenCalled();
   });
 

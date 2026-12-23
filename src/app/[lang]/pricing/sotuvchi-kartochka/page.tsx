@@ -3,7 +3,6 @@ import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
 
 import { Check, Send } from 'lucide-react';
-import Script from 'next/script';
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useParams } from 'next/navigation';
@@ -288,12 +287,12 @@ export default function SotuvchiKartochkaPricingPage() {
 
   return (
     <>
-      <Script
+      <script
         id="product-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(ProductSchema) }}
       />
-      <Script
+      <script
         id="faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(FaqSchema) }}

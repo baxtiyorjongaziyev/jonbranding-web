@@ -18,8 +18,9 @@ const jsString = (value: string) => JSON.stringify(value).replace(/</g, '\\u003c
 export function getAnalyticsLoaderScript({ gtmId, gaId, adsId }: LoaderIds): string {
   return `(function(){
   var nonce = (document.currentScript && document.currentScript.nonce) || '';
+  var hasConsent = function () { return /(?:^|;\\s*)cookie_consent_accepted=true(?:;|$)/.test(document.cookie); };
   var loadAnalytics = function () {
-    if (window.analyticsLoaded) return;
+    if (!hasConsent() || window.analyticsLoaded) return;
     window.analyticsLoaded = true;
 
     window.dataLayer = window.dataLayer || [];
@@ -44,14 +45,22 @@ export function getAnalyticsLoaderScript({ gtmId, gaId, adsId }: LoaderIds): str
     (function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:6527829,hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r)})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
     var isProdDomain = /^(www\.)?jonbranding\.uz$/i.test(window.location.hostname);
     if (isProdDomain) {
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;if(nonce)t.nonce=nonce;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
       window.fbq('init','1134785364752294');
-      window.fbq('track','PageView');
+      var lastMetaPath;
+      window.jonMetaPageView = function () {
+        if (!hasConsent()) return;
+        var path = window.location.pathname + window.location.search;
+        if (path === lastMetaPath) return;
+        window.fbq('track','PageView');
+        lastMetaPath = path;
+      };
+      window.jonMetaPageView();
     } else {
       window.fbq = window.fbq || function(){};
     }
   };
   window.addEventListener('cookie-consent-accepted', loadAnalytics);
-  if (document.cookie.indexOf('cookie_consent_accepted=true') !== -1) loadAnalytics();
+  if (hasConsent()) loadAnalytics();
 })();`;
 }

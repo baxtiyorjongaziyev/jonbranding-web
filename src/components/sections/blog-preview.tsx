@@ -1,18 +1,10 @@
+import { getBlogCoverImage } from '@/lib/blog-cover';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { BrandSection, SectionIntro } from '@/components/ui/design-system';
 import { Locale } from '@/lib/dictionaries';
 import { getLocalizedPath } from '@/lib/i18n/locale';
-
-const blogCardImages = [
-  '/images/cms/blog-post-hero.webp',
-  '/images/cms/brandbook-guide.webp',
-  '/images/cms/corporate-identity.webp',
-  '/images/cms/packaging-shelf.webp',
-  '/images/cms/naming-process.webp',
-  '/images/cms/brand-strategy-team.webp',
-];
 
 interface BlogPreviewProps {
   lang: string;
@@ -46,7 +38,7 @@ export default function BlogPreview({ lang, dictionary, posts = [] }: BlogPrevie
         <SectionIntro eyebrow="Blog" title={t.title} description={t.subtitle} />
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {posts.map((post: any, index: number) => {
+          {posts.map((post: any) => {
             const slug = sanitizeSlug(post.slug);
             const title = sanitizePlainText(post.title);
             const description = sanitizePlainText(post.description);
@@ -62,7 +54,7 @@ export default function BlogPreview({ lang, dictionary, posts = [] }: BlogPrevie
               <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-brand-line/60 bg-white/80 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.02)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                 <div className="relative h-48 w-full overflow-hidden flex-shrink-0">
                   <Image
-                    src={blogCardImages[index % blogCardImages.length]}
+                    src={getBlogCoverImage({ ...post, slug })}
                     alt={title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"

@@ -3075,3 +3075,15 @@ Final local production Chrome result: contextual lead CTA passed (2.3s); remaini
 - GSC (`docs/seo/gsc-2026-10.md`, 2026-10-13 eksporti): «brend nom tanlash» 122 ko'rsatish / 4.7 o'rin / 5 klik; «choosing a brand name» 51 / 4.0 / 0; «brend uchun nomlar» 91 / 6.3; «нейминг этапы» 15 / 28.1; «neyming» 19 / 7.4.
 - `namingPage.metadata` (title/description/keywords, 4 til; narx/muddat tokenlari `sales-content`dan) va `namingPage.facts` (kirish + FAQ: narx, tarkib, nom qanday tanlanadi, bosqichlar, ro'yxatdan o'tkazish) qo'shildi.
 - ru/en/zh sahifalarda `LocalizedServiceFacts` bloki va FAQPage/Service JSON-LD; uz FAQ'ga 2 savol (`naming.ts`). Test: `localized-facts.test.ts` ga `namingPage` qo'shildi.
+
+## 2026-12-15 | Patent kalkulyatori: sinf tavsiyasi zaxirasi (Claude)
+- Sabab: `/api/trademark-classes` doim 503 — Oisha'da `/api/llm/json` yo'q, Cloudflare'da `GEMINI_API_KEY` yo'q. PR #473: model ishlamasa `src/lib/txxt/local.ts` ro'yxat bo'yicha tavsiya beradi.
+- Keyingi tuzatish (Codex review): avval to'liq so'z mosligi ("klinika" endi 8-sinf "клинки"ga tushmaydi), `yordamchi` rol `qoshimcha`ni almashtiradi, zaxira sabablari 4 tilda locale'da (`advisorLocalReason_*`).
+- Haqiqiy model tavsiyasi uchun hali Oisha endpoint yoki `GEMINI_API_KEY` kerak — egasining qarori.
+
+## 2026-12-22 | Meta Pixel / CAPI diagnostikasi (Dot)
+- Meta 08:42 Toshkent ogohlantirishida Pixel yaxshi ishlamayotgani aytilgan, dataset ID yoki aniq diagnostika kodi yo'q. Jonli sabab tasdiqlanmagan.
+- Loader: aniq consent cookie + acceptance event, nonce, initial/SPA PageView deduplikatsiyasi; browser Lead xuddi shu eventID bilan bir marta, consent va production domain guard.
+- Direct CAPI: consent va event_id shart, Meta Graph v25.0 (v20.0 2026-09-24 eskirgan), HTTP 200 faqat events_received=1 bo'lsa delivered. Oisha 202 queued, direct fallback yo'q; missing event ID to'xtatiladi.
+- 34 ta fokus test (fake DOM + fetch mock) o‘tdi; CSP script/img/connect endpointlar test qilindi. Hech qanday jonli PageView yoki konversiya jo'natilmadi.
+- Main bazasi 8e7a1c95043e1aefc552f7e6830bdc39a5f6379e; real Meta Diagnostics, dataset/Pixel ID mosligi, GTM duplicate tags, Oisha queue acceptance va live CSP alohida tasdiqlanishi kerak.

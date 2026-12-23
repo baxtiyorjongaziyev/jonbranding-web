@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CLIENTS_COUNT, PROJECTS_COUNT } from '@/lib/company-facts';
 import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
+import markdownIndex from '@/lib/blog-markdown-index.json';
 import { buildPrompt, generateArticle, parseArticle } from './generate';
 import { pingIndexNow } from './indexing';
 import { markdownToPortableText } from './portable-text';
@@ -55,10 +56,10 @@ describe('quality gate', () => {
 });
 
 describe('topics', () => {
-  it('covers all 8 services with a /xizmatlar link and unique ids', () => {
-    expect(TOPIC_CLUSTERS.map((c) => c.id)).toHaveLength(8);
+  it('covers all 9 services with a /xizmatlar link and unique ids', () => {
+    expect(TOPIC_CLUSTERS.map((c) => c.id)).toHaveLength(9);
     expect(new Set(TOPIC_CLUSTERS.map((c) => c.serviceHref))).toEqual(
-      new Set(['logo-dizayni', 'qadoq-dizayni', 'patent', 'brandbook', 'neyming', 'firmenniy-stil', 'posm-materiallar', 'car-wrap-design'].map((slug) => `/xizmatlar/${slug}`)),
+      new Set(['logo-dizayni', 'qadoq-dizayni', 'patent', 'brandbook', 'neyming', 'firmenniy-stil', 'posm-materiallar', 'car-wrap-design', 'targeting'].map((slug) => `/xizmatlar/${slug}`)),
     );
     const ids = allTopics().map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -70,6 +71,39 @@ describe('topics', () => {
     expect(isDuplicateTopic(first, [{ title: first.title }])).toBe(true);
     const next = pickTopic([{ autopilotTopicId: first.id }], new Date('2026-12-01T04:00:00Z'))!;
     expect(next.id).not.toBe(first.id);
+  });
+
+  it('recognizes the intent of older Uzbek guides despite different titles', () => {
+    const topics = allTopics();
+    for (const id of ['neyming-1', 'neyming-2', 'neyming-8', 'car-wrap-4', 'brendbuk-1', 'firma-uslubi-1', 'firma-uslubi-3', 'patent-1', 'patent-8']) {
+      const topic = topics.find((item) => item.id === id)!;
+      expect(isDuplicateTopic(topic, markdownIndex.uz), id).toBe(true);
+      expect(isDuplicateTopic(topic, []), id).toBe(false);
+      expect(isDuplicateTopic(topicFromTitle(topic.title), markdownIndex.uz), id).toBe(true);
+    }
+  });
+
+  it('keeps separate questions and industry-specific guides available', () => {
+    const topics = allTopics();
+    for (const id of ['neyming-3', 'brendbuk-2', 'brendbuk-4', 'patent-2', 'patent-soha-3']) {
+      expect(isDuplicateTopic(topics.find((item) => item.id === id)!, markdownIndex.uz), id).toBe(false);
+    }
+    expect(isDuplicateTopic(topicFromTitle('Brendbuk narxi'), markdownIndex.uz)).toBe(false);
+  });
+
+  it('does not treat the same industry angle of another service as a duplicate', () => {
+    const angles = allTopics().filter((t) => t.id.includes('-soha-'));
+    for (const topic of angles) {
+      const others = angles.filter((other) => other.clusterId !== topic.clusterId).map((other) => ({ title: other.title }));
+      expect(isDuplicateTopic(topic, others), topic.id).toBe(false);
+      expect(isDuplicateTopic(topic, [{ title: topic.title }]), topic.id).toBe(true);
+    }
+  });
+
+  it('maps every seed title given manually to its own cluster', () => {
+    for (const cluster of TOPIC_CLUSTERS) {
+      for (const seed of cluster.seeds) expect(topicFromTitle(seed).clusterId, seed).toBe(cluster.id);
+    }
   });
 
   it('rotates clusters day by day and returns null when exhausted', () => {

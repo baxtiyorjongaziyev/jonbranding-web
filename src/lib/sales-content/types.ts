@@ -42,7 +42,7 @@ export type ServiceGroup = {
 };
 
 export type Package = {
-  id: 'standard' | 'premium' | 'vip';
+  id: 'standard' | 'premium' | 'vip' | 'identity';
   services: Partial<Record<ServiceId, number>>;
   name: string;
   price: string;
