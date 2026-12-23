@@ -15,7 +15,7 @@ import {
   SANITY_WRITE_TOKEN_ENV,
 } from '@/lib/sanity-write';
 import { attachCover, backfillCovers, type BackfillResult } from '@/lib/blog-autopilot/cover';
-import { driveCoversConfigured, driveNoticeSince, syncDriveCovers, type DriveSyncResult } from '@/lib/blog-autopilot/drive-covers';
+import { DRIVE_COVER_KEY_ENV, driveCoversConfigured, driveNoticeSince, syncDriveCovers, type DriveSyncResult } from '@/lib/blog-autopilot/drive-covers';
 import { generateArticle } from '@/lib/blog-autopilot/generate';
 import { pingIndexNow, resubmitGoogleSitemap } from '@/lib/blog-autopilot/indexing';
 import { markdownToPortableText } from '@/lib/blog-autopilot/portable-text';
@@ -45,9 +45,12 @@ function isBlogCronRequest(req: NextRequest): boolean {
 
 type SanityWriter = ReturnType<typeof client.withConfig>;
 
-/** BLOG_COVERS=off — rasm generatsiyasini to'xtatadi (maqolalar chizma zaxira muqovada chiqadi). */
-function coversEnabled(): boolean {
-  return process.env.BLOG_COVERS?.trim().toLowerCase() !== 'off';
+/**
+ * Muqova obuna orqali chiziladi va Drive papkasidan olinadi (egasining qarori, 2026-12-23).
+ * Pullik rasm API'si faqat BLOG_COVERS=api bo'lsa ishlaydi.
+ */
+function apiCoversEnabled(): boolean {
+  return process.env.BLOG_COVERS?.trim().toLowerCase() === 'api';
 }
 
 /** Telegram xabari 4096 belgidan oshmasin: mos kelmagan fayllardan shunchasi nomma-nom yoziladi. */
@@ -89,7 +92,7 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
     const message = error instanceof Error ? error.message : String(error);
     // Papka o'qilmasa (ruxsat, kalit) egasi bilsin — aks holda rasm saqlanadi-yu, hech narsa bo'lmaydi.
     await notifyOwner(
-      `<b>Blog muqovasi: Drive papkasi o'qilmadi</b>\n${escapeTelegramHtml(message.slice(0, 300))}\n\nTekshiring: papka servis hisobiga ulashilganmi, GOOGLE_SERVICE_ACCOUNT_JSON to'g'rimi.`,
+      `<b>Blog muqovasi: Drive papkasi o'qilmadi</b>\n${escapeTelegramHtml(message.slice(0, 300))}\n\nTekshiring: papka servis hisobiga ulashilganmi, ${DRIVE_COVER_KEY_ENV} to'g'rimi.`,
     ).catch((notifyError) => logger.warn('[blog-agent] drive covers notify failed', notifyError));
     return { error: message };
   }
@@ -97,7 +100,7 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
 
 /** Eski maqolalar muqovasi; xato maqola e'lonini to'xtatmaydi. */
 async function runCoverBackfill(writer: SanityWriter, limit: number): Promise<BackfillResult | null> {
-  if (!coversEnabled() || limit <= 0) return null;
+  if (!apiCoversEnabled() || limit <= 0) return null;
   try {
     const result = await backfillCovers(writer, Math.min(limit, BACKFILL_MAX));
     if (result.done.length) {
@@ -167,7 +170,6 @@ export async function GET(req: NextRequest) {
   const coversOnly = Number.parseInt(params.get('covers') || '', 10);
   if (Number.isFinite(coversOnly) && coversOnly > 0 && !dryRun) {
     const drive = await runDriveCovers(writer);
-    if (!coversEnabled()) return NextResponse.json({ skipped: true, reason: 'BLOG_COVERS=off', drive });
     return NextResponse.json({ drive, covers: await runCoverBackfill(writer, coversOnly) });
   }
 
@@ -252,9 +254,11 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ published: false, draft: true, slug, issues });
     }
 
-    // Muqova e'londan oldin: havola birinchi marta ulashilganda ham to'g'ri rasm chiqsin.
-    let coverNote = 'chizma zaxira (BLOG_COVERS=off)';
-    if (coversEnabled()) {
+    // API rejimida muqova e'londan oldin: havola birinchi marta ulashilganda ham to'g'ri rasm chiqsin.
+    let coverNote = driveCoversConfigured()
+      ? "hozircha chizma, tayyor rasm Drive papkasidan 11:00 yoki 13:00 da qo'yiladi"
+      : `chizma zaxira — Drive papkasi ulanmagan, Workers secret'i yo'q: ${DRIVE_COVER_KEY_ENV}`;
+    if (apiCoversEnabled()) {
       try {
         await attachCover(writer, { _id: doc._id, title: article.title, slug, relatedService: topic.serviceHref, keywords: article.keywords });
         coverNote = 'AI surat';

@@ -45,16 +45,22 @@ export function driveFolderId(raw = process.env.BLOG_COVER_DRIVE_FOLDER_ID): str
   return /^[\w-]{10,}$/.test(id) ? id : null;
 }
 
+/**
+ * Faqat muqova papkasini o'qiydigan kalit. Umumiy GOOGLE_SERVICE_ACCOUNT_JSON ataylab ishlatilmaydi:
+ * Worker'da u bo'lsa, kunlik content-agent ham Drive'ga kirib, keyslarni tasdiqsiz e'lon qila boshlaydi.
+ */
+export const DRIVE_COVER_KEY_ENV = 'BLOG_COVER_SERVICE_ACCOUNT_JSON';
+
 export function driveCoversConfigured(): boolean {
-  return !!driveFolderId() && !!process.env.GOOGLE_SERVICE_ACCOUNT_JSON?.trim();
+  return !!driveFolderId() && !!process.env[DRIVE_COVER_KEY_ENV]?.trim();
 }
 
 function serviceAccount(): { client_email: string; private_key: string } {
-  let raw = (process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '').trim();
-  if (!raw) throw new Error('GOOGLE_SERVICE_ACCOUNT_JSON sozlanmagan');
+  let raw = (process.env[DRIVE_COVER_KEY_ENV] || '').trim();
+  if (!raw) throw new Error(`${DRIVE_COVER_KEY_ENV} sozlanmagan`);
   if (!raw.startsWith('{')) raw = atob(raw);
   const account = JSON.parse(raw) as { client_email?: string; private_key?: string };
-  if (!account.client_email || !account.private_key) throw new Error('GOOGLE_SERVICE_ACCOUNT_JSON noto‘g‘ri');
+  if (!account.client_email || !account.private_key) throw new Error(`${DRIVE_COVER_KEY_ENV} noto‘g‘ri`);
   return { client_email: account.client_email, private_key: account.private_key };
 }
 

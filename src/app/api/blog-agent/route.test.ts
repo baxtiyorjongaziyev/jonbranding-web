@@ -37,6 +37,9 @@ beforeEach(() => {
   });
   delete process.env.BLOG_AUTOPILOT;
   delete process.env.GSC_SERVICE_ACCOUNT_JSON;
+  delete process.env.BLOG_COVERS;
+  delete process.env.BLOG_COVER_DRIVE_FOLDER_ID;
+  delete process.env.BLOG_COVER_SERVICE_ACCOUNT_JSON;
   mocks.fetchSanity.mockImplementation(async (query: string) => (query.includes('_createdAt') ? 0 : query.includes('count(') ? 0 : []));
   mocks.create.mockImplementation(async (doc: unknown) => doc);
   fetchMock = vi.fn(async (url: string) =>
@@ -80,6 +83,34 @@ describe('/api/blog-agent autopilot', () => {
     expect(indexNowCalls).toHaveLength(2);
     expect(JSON.parse(indexNowCalls[0][1].body).urlList[0]).toBe(json.url);
     expect(telegramTexts()[0]).toContain('Blogda yangi maqola');
+  });
+
+  // Egasining qarori (2026-12-23): muqova pullik API bilan emas, obuna orqali (Drive papkasi) keladi.
+  it('never calls a paid image API by default, even when the keys exist', async () => {
+    process.env.GEMINI_API_KEY = 'gemini-key';
+    process.env.OPENAI_API_KEY = 'openai-key';
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('', topic.serviceHref));
+    const imageCalls = () => fetchMock.mock.calls.filter(([url]) => /generativelanguage|api\.openai/.test(String(url)));
+    expect((await (await call()).json()).published).toBe(true);
+    await call('?covers=3');
+    expect(imageCalls()).toHaveLength(0);
+
+    process.env.BLOG_COVERS = 'api';
+    await call();
+    expect(imageCalls().length).toBeGreaterThan(0);
+  });
+
+  it('tells the owner where the cover comes from, or which secret is missing', async () => {
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('', topic.serviceHref));
+    process.env.BLOG_COVER_DRIVE_FOLDER_ID = '1AbCdEfGhIjKlMnOpQrStUv';
+    await call();
+    expect(telegramTexts()[0]).toMatch(/Muqova: .*BLOG_COVER_SERVICE_ACCOUNT_JSON/);
+
+    fetchMock.mockClear();
+    process.env.BLOG_COVER_SERVICE_ACCOUNT_JSON = '{"client_email":"bot@x.iam","private_key":"key"}';
+    await call();
+    expect(telegramTexts()[0]).toMatch(/Muqova: .*Drive papkasidan/);
+    expect(telegramTexts()[0]).not.toContain('BLOG_COVER_SERVICE_ACCOUNT_JSON');
   });
 
   it('keeps a failing article as draft after a retry and alerts the owner', async () => {
