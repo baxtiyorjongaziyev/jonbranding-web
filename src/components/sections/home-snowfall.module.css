@@ -1,0 +1,44 @@
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: var(--top, 4%);
+  left: var(--left);
+  width: var(--size, 4px);
+  height: var(--size, 4px);
+  border-radius: 50%;
+  background: color-mix(in srgb, #2554FF 33%, white);
+  opacity: 0;
+  animation: seasonalHomeSnowDrift var(--duration, 4.5s) ease-out both;
+}
+
+.flake:nth-child(1) { --left: 3%; --top: 12%; --size: 6px; }
+.flake:nth-child(2) { --left: 12%; --top: 5%; --duration: 4.8s; }
+.flake:nth-child(3) { --left: 24%; --top: 11%; --size: 5px; }
+.flake:nth-child(4) { --left: 38%; --top: 2%; --duration: 4.8s; }
+.flake:nth-child(5) { --left: 52%; --top: 9%; --size: 6px; }
+.flake:nth-child(6) { --left: 63%; --top: 3%; --duration: 4.8s; }
+.flake:nth-child(7) { --left: 74%; --top: 12%; --size: 5px; }
+.flake:nth-child(8) { --left: 84%; --top: 6%; }
+.flake:nth-child(9) { --left: 92%; --top: 14%; --size: 6px; }
+.flake:nth-child(10) { --left: 97%; --top: 4%; }
+
+@keyframes seasonalHomeSnowDrift {
+  0% { transform: translate3d(-8px, -12px, 0); opacity: 0; }
+  24%, 64% { opacity: 0.75; }
+  100% { transform: translate3d(14px, 105px, 0); opacity: 0; }
+}
+
+@media (max-width: 639px) {
+  .flake:nth-child(even) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .flake { animation: none; }
+}
