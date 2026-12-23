@@ -107,6 +107,24 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
   }
 }
 
+/** `logo=a,b&plain=c` dagi slug'lar; begona belgi o'tmaydi. */
+const reportedSlugs = (value: string | null) => (value ?? '').split(',').filter((slug) => /^[\w-]{1,150}$/.test(slug)).slice(0, 20);
+
+/** GitHub Actions logoni bosib, muqovani qo'ydi (scripts/blog-cover-sync.ts): kesh yangilanadi, egasiga xabar boradi. */
+async function reportLogoCovers(logo: string[], plain: string[]) {
+  revalidateTag(SANITY_TAGS.post, 'max');
+  revalidateTag(SANITY_TAGS.all, 'max');
+  const url = (slug: string) => escapeTelegramHtml(getLocalizedAbsoluteUrl(SITE_URL, 'uz', `/blog/${slug}`));
+  const lines = [
+    ...logo.map((slug) => `✅ logo bilan: ${url(slug)}`),
+    ...plain.map((slug) => `⚠️ logosiz (rasmda bo'sh ko'k yuza topilmadi): ${url(slug)}`),
+  ];
+  if (!lines.length) return;
+  await notifyOwner(
+    `<b>Blog muqovasi qo'yildi</b>\n${lines.join('\n')}\n\nYoqmasa: Drive'dagi faylni almashtiring yoki Sanity'da "Blog cover (auto)" maydonini o'zgartiring.`,
+  ).catch((error) => logger.warn('[blog-agent] logo covers notify failed', error));
+}
+
 /** Eski maqolalar muqovasi; xato maqola e'lonini to'xtatmaydi. */
 async function runCoverBackfill(writer: SanityWriter, limit: number): Promise<BackfillResult | null> {
   if (!apiCoversEnabled() || limit <= 0) return null;
@@ -158,6 +176,13 @@ export async function GET(req: NextRequest) {
   const params = req.nextUrl.searchParams;
   const dryRun = params.get('dryRun') === '1';
   const force = params.get('force') === '1';
+
+  // Logo jarayonining hisoboti: maqola ham, rasm ham yozilmaydi, avtomat o'chiq bo'lsa ham qabul qilinadi.
+  if (params.has('logo') || params.has('plain')) {
+    const [logo, plain] = [reportedSlugs(params.get('logo')), reportedSlugs(params.get('plain'))];
+    await reportLogoCovers(logo, plain);
+    return NextResponse.json({ reported: logo.length + plain.length });
+  }
 
   // To'xtatish: Workers secret/var BLOG_AUTOPILOT=off (deploy shart emas).
   if (process.env.BLOG_AUTOPILOT?.trim().toLowerCase() === 'off' && !dryRun) {

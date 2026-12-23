@@ -9,7 +9,7 @@ import { createClient } from '@sanity/client';
 import sharp from 'sharp';
 import { findLogoPlace, printLogo, type LogoMask } from '../src/lib/blog-autopilot/cover-logo';
 import markdownIndex from '../src/lib/blog-markdown-index.json';
-import { DRIVE_COVER_KEY_ENV, syncDriveCovers, type DriveCoverWriter, type PreparedCover } from '../src/lib/blog-autopilot/drive-covers';
+import { DRIVE_COVER_KEY_ENV, syncDriveCovers, type DriveCoverWriter, type DriveSyncResult, type PreparedCover } from '../src/lib/blog-autopilot/drive-covers';
 
 const SITE = 'https://www.jonbranding.uz';
 /** GitHub IP'lariga www ba'zan 403 (challenge) beradi — cron-cloudflare.yml bilan bir xil zaxira. */
@@ -44,33 +44,26 @@ async function withLogo(bytes: Uint8Array, logo: LogoMask): Promise<Buffer | nul
     .toBuffer();
 }
 
-async function refreshSite() {
+/**
+ * Sayt keshini yangilaydi va egasiga Telegram xabarini yuboradi — ikkalasini Worker qiladi: Telegram kaliti o'sha yerda,
+ * GitHub'da yo'q. `covers=1` shart: usiz /api/blog-agent maqola yozishga o'tib ketadi.
+ */
+async function reportToSite(result: DriveSyncResult) {
   const secret = process.env.CRON_SECRET?.trim();
-  if (!secret) return console.log("::notice::CRON_SECRET yo'q: sahifalar kesh muddati tugagach yangilanadi.");
+  if (!secret) return console.log("::warning::CRON_SECRET yo'q: sayt keshi yangilanmadi, Telegram xabari yuborilmadi.");
+  const query = new URLSearchParams({
+    covers: '1',
+    logo: result.done.filter((slug) => !result.plain.includes(slug)).join(','),
+    plain: result.plain.join(','),
+  });
   for (const origin of [SITE, WORKER]) {
-    const response = await fetch(`${origin}/api/revalidate`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ _type: 'post' }),
-      signal: AbortSignal.timeout(30_000),
+    const response = await fetch(`${origin}/api/blog-agent?${query}`, {
+      headers: { Authorization: `Bearer ${secret}` },
+      signal: AbortSignal.timeout(60_000),
     }).catch(() => null);
-    if (response?.ok) return console.log('Sayt keshi yangilandi.');
+    if (response?.ok) return console.log('Sayt hisobotni qabul qildi: kesh va Telegram xabari.');
   }
-  console.log("::warning::Sayt keshi yangilanmadi: muqova saytda kechroq ko'rinadi.");
-}
-
-async function notify(lines: string[]) {
-  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
-  const chat = process.env.TELEGRAM_CHAT_ID?.trim();
-  if (!lines.length) return;
-  if (!token || !chat) return console.log("::notice::Telegram secret'i yo'q: xabar yuborilmadi.");
-  const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: chat, text: `Blog muqovasi\n${lines.join('\n')}`.slice(0, 4000), disable_web_page_preview: true }),
-    signal: AbortSignal.timeout(20_000),
-  }).catch(() => null);
-  if (!response?.ok) console.log('::warning::Telegram xabari yuborilmadi.');
+  console.log("::warning::Sayt javob bermadi: muqova kechroq ko'rinadi, Telegram xabari yuborilmadi.");
 }
 
 async function main() {
@@ -120,8 +113,7 @@ async function main() {
   console.log(`${dryRun ? 'Sinov: ' : ''}qo'yildi ${result.done.length}, qayta chizilsin ${result.redraw.length}, xato ${result.failed.length}, navbatda ${result.remaining}`);
   for (const line of [...lines, ...result.redraw.map((slug) => `qayta chizilsin: ${slug}`)]) console.log(clean(line));
   if (dryRun) return;
-  if (result.done.length) await refreshSite();
-  await notify(lines);
+  if (result.done.length) await reportToSite(result);
   if (result.failed.length) process.exitCode = 1;
 }
 

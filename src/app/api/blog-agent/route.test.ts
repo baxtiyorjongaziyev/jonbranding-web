@@ -113,6 +113,19 @@ describe('/api/blog-agent autopilot', () => {
     expect(telegramTexts()[0]).not.toContain('BLOG_COVER_SERVICE_ACCOUNT_JSON');
   });
 
+  it('takes the logo job report: refreshes the cache and tells the owner, writes nothing', async () => {
+    process.env.BLOG_AUTOPILOT = 'off'; // muqovalar baribir qo'yiladi, xabar yo'qolmasin
+    const json = await (await call('?covers=1&logo=logo-nima,<b>x</b>&plain=qadoq')).json();
+    expect(json).toEqual({ reported: 2 });
+    expect(mocks.revalidateTag).toHaveBeenCalledWith('sanity:post', 'max');
+    expect(telegramTexts()).toHaveLength(1);
+    expect(telegramTexts()[0]).toMatch(/✅ logo bilan: .*\/blog\/logo-nima/);
+    expect(telegramTexts()[0]).toMatch(/⚠️ logosiz .*\/blog\/qadoq/);
+    expect(telegramTexts()[0]).not.toContain('<b>x');
+    expect(mocks.generate).not.toHaveBeenCalled();
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
   it('keeps a failing article as draft after a retry and alerts the owner', async () => {
     mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('Biz logotip yaratamiz. Mahsulot javonda turadi.', topic.serviceHref));
     const json = await (await call()).json();

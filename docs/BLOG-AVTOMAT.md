@@ -145,6 +145,8 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
   - Ishga tushishi: GitHub Actions → **Blog covers with logo** (`.github/workflows/blog-cover-logo.yml`), kuniga 4 marta
     10:23 dan; GitHub cron soatlab kechikishi mumkin. Darhol kerak bo'lsa — Run workflow (`dry_run` — sinov).
     Worker'da emas: bepul tarifda 10 ms CPU, bitta rasm esa ~0,1-0,4 soniya.
+  - Rasm qo'yilgach jarayon `/api/blog-agent?covers=1&logo=…&plain=…` ni chaqiradi: Worker keshni yangilaydi va egasiga
+    Telegram xabari yuboradi (Telegram kaliti Worker'da, GitHub'da yo'q).
   - Joy topilmasa rasm qo'yilmaydi, maqola navbatda qoladi va rassom qayta chizadi; 2-rasmda ham topilmasa logosiz chiqadi.
     Rad etiladi: qisman to'silgan yuza, cho'zinchoq tasma yoki rulon, buklama, logo ustidan o'tgan qattiq soya.
   - Bitta rasmni kalitsiz sinash: `npx tsx scripts/blog-cover-sync.ts --preview rasm.jpg natija.jpg`.

@@ -37,7 +37,7 @@ type Correction = {
 };
 
 // Faktlar manbasi: t.me/JonBranding 98, 199, 246, 258 va keyslarning o'z rasmlari.
-const CORRECTIONS: Readonly<Record<string, Correction>> = {
+export const CORRECTIONS: Readonly<Record<string, Correction>> = {
   rashmilk: {
     marker: 'saytga muvaffaqiyatli joylandi',
     text: {
@@ -47,7 +47,7 @@ const CORRECTIONS: Readonly<Record<string, Correction>> = {
       metaDescription: "Rash Milk'ning MIRO suti va siroklari uchun qadoq dizayni: to'rt xil sirok, bitta uslub va bosmaga tayyor maketlar.",
       tags: ['Rash Milk', 'MIRO', 'Qadoq dizayni', 'Sut', 'Sirok'],
       body: [
-        { heading: 'Vazifa', paragraph: "MIRO siroki do'kon javonida ajralib turishi kerak edi. Yana bir shart: to'rt xil ta'm bitta oila bo'lib ko'rinsin." },
+        { heading: 'Vazifa', paragraph: "MIRO siroki do'kon rastasida ajralib turishi kerak edi. Yana bir shart: to'rt xil ta'm bitta oila bo'lib ko'rinsin." },
         { heading: 'Yechim', paragraph: "Sirok qadog'iga qora rangni tanladik, u mahsulotga premium ko'rinish beradi. MIRO logosi markazda turadi. Har bir ta'mning o'z rangi va mevasi bor, mahsulotning o'zi esa ishtaha ochadigan qilib ko'rsatilgan. Sut qadoqlari oq fonda, ko'za va tog' tasviri bilan ishlangan." },
         { heading: 'Nima topshirdik', paragraph: "Qadoq konsepsiyasini ishlab chiqdik, uni to'rt xil ta'mga moslashtirdik va bosmaga tayyor maketlarni topshirdik." },
       ],

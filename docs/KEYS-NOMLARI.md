@@ -83,6 +83,7 @@ Ish turi kartochkada alohida yorliq bo'lib chiqadi, shuning uchun takrorlanmaydi
 - **Yangi keys qo'shilsa**, shu faylga ru/en/zh matnini qo'shing, aks holda u o'zbekcha chiqadi.
 - Faktlar faqat keysning o'zidan, rasmlaridan yoki kanaldagi postdan olinadi. "Bozorda o'rnini egalladi",
   "qiymatini yuksaltirdi" kabi dalilsiz gap yozilmaydi (test tekshiradi).
+- O'zbekcha matnda "yaratdik" va "javon" ishlatilmaydi: "ishlab chiqdik", "chizdik", "rasta", "polka" yozing.
 - Matnni yozishdan oldin rasmlarni oching: `muborak` keysida CMS matni MELAMUS haqida, rasmlar esa
   Muborak Club'niki edi.
 

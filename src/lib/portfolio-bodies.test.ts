@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CASE_BODIES, CASE_SECTIONS, withCaseBody } from './portfolio-bodies';
+import { CASE_DESCRIPTIONS_UZ, CASE_META_TITLES, CORRECTIONS } from './portfolio-corrections';
 import { FALLBACK_PORTFOLIO } from './portfolio-fallbacks';
 import { presentPortfolioProject } from './portfolio-presentation';
 
@@ -45,5 +46,15 @@ describe('keysning batafsil matni', () => {
     const text = Object.entries(CASE_BODIES).map(([slug, { from: _from, ...langs }]) => `${slug} ${JSON.stringify(langs)}`);
     const bad = /o'rnini egalladi|yuksaltir|ishonchini oshir|завоевал|leading position|\+?998|@\w|https?:|Yozing/i;
     expect(text.filter((item) => bad.test(item))).toEqual([]);
+  });
+
+  it("o'zbekcha matnda “yaratdik” va “javon” ishlatilmaydi", () => {
+    const uz = [
+      ...Object.values(CASE_BODIES).flatMap((body) => (body.uz ?? []).map(([, text]) => text)),
+      ...Object.values(CASE_DESCRIPTIONS_UZ).map(({ to }) => to),
+      ...Object.values(CASE_META_TITLES).map(({ to }) => to),
+      ...Object.values(CORRECTIONS).map(({ text }) => JSON.stringify(text)),
+    ];
+    expect(uz.filter((text) => /yarat(amiz|dik|ib|ish)|javon/i.test(text))).toEqual([]);
   });
 });
