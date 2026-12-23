@@ -35,6 +35,16 @@ describe('content integrity', () => {
     expect(hits).toEqual([]);
   }, 30_000);
 
+  // Manbasi topilmagan reyting va foizlar — egasi olib tashlashni so'radi (2026-12-23).
+  it('does not bring back rankings and statistics that have no source', () => {
+    const RETIRED = ['Runet Rating', 'Jon Top 100', 'UZ Branding Top', '87% mijoz', 'sotuvlarining 80%', '90% bizneslar', 'xaridorlarning 70%'];
+    const hits = sourceFiles(SRC_DIR).flatMap((file) => {
+      const text = readFileSync(file, 'utf8');
+      return RETIRED.filter((claim) => text.includes(claim)).map((claim) => `${path.relative(SRC_DIR, file)}: ${claim}`);
+    });
+    expect(hits).toEqual([]);
+  }, 30_000);
+
   // Oldin/Keyin keyslaridagi raqamlar (+178%, 4.2x ROAS, Top-3 ...) tasdiqlanmagan edi —
   // egasi olib tashlashni so'radi. Keys natijasi faqat haqiqiy ma'lumot bilan qaytadi.
   const NUMERIC_CLAIM = /\d+(?:[.,]\d+)?\s*(?:%|x\b|barobar|раз|倍)|ROAS|\bTop-?3\b|Топ-3|前3/i;

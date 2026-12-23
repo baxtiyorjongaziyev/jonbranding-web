@@ -4,6 +4,9 @@ import { getSalesContent } from './sales-content';
 
 const LANGS = ['uz', 'ru', 'en', 'zh'] as const;
 
+// Sohasi hech bir keys yoki guvohnomada topilmagan nomlar: taxmin yozilmaydi, kartada faqat nom chiqadi.
+const FIELD_UNCONFIRMED = ['ESTEM'];
+
 function namingNames(lang: string): string[] {
   const naming = getSalesContent(lang)
     .serviceGroups.flatMap((group) => group.items)
@@ -26,16 +29,28 @@ describe('credentials copy', () => {
     }
   });
 
-  it('every approved name has a field, so no card renders blank', () => {
+  it('every approved name has a field, except those whose industry is unconfirmed', () => {
     for (const lang of LANGS) {
       const fields = getCredentialsCopy(lang).naming.fields;
       const names = namingNames(lang);
       // Ro'yxat bo'sh bo'lsa test jimgina o'tib ketmasin — slaydda 19 ta nom bor.
       expect(names.length, `${lang}: naming proof items`).toBe(19);
       for (const name of names) {
-        expect(fields[name.toUpperCase()], `${lang}: ${name}`).toBeTruthy();
+        const key = name.toUpperCase();
+        expect(Boolean(fields[key]), `${lang}: ${name}`).toBe(!FIELD_UNCONFIRMED.includes(key));
       }
     }
+  });
+
+  // Bu sohalar avval taxminan yozilgan edi (Revo — "Fintex", Viton — "Farmatsevtika", Melamus — "Qandolat").
+  it('states the real industry of the brands that were once guessed', () => {
+    const { fields } = getCredentialsCopy('uz').naming;
+    expect(fields).toMatchObject({
+      REVO: 'Podshipnik savdosi',
+      VITON: 'Isitish qozonlari',
+      MELAMUS: 'Pardalar',
+      BELIF: 'Kafe & Novvoyxona',
+    });
   });
 
   it('falls back to Uzbek for unknown locales', () => {
