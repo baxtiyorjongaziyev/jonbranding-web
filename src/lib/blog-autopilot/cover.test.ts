@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TOPIC_CLUSTERS } from './topics';
-import { attachCover, backfillCovers, buildCoverPrompt, COVER_MODELS, decodeBase64, generateCoverImage, OPENAI_COVER_MODELS } from './cover';
+import { attachCover, backfillCovers, buildCoverPrompt, COVER_MODELS, LOGO_SURFACE, decodeBase64, generateCoverImage, OPENAI_COVER_MODELS } from './cover';
 
 const PIXEL = 'aGVsbG8='; // "hello"
 const okBody = { steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'image', data: PIXEL, mime_type: 'image/jpeg' }] }] };
@@ -48,6 +48,9 @@ describe('blog cover generation', () => {
     for (const cluster of TOPIC_CLUSTERS) {
       const prompt = buildCoverPrompt({ title: 'x', relatedService: cluster.serviceHref });
       expect(prompt, cluster.id).not.toBe(general);
+      // Har sahnada logo uchun bitta bo'sh ko'k yuza bo'lsin (cover-logo.ts uni qidiradi).
+      expect(prompt.match(/Scene: (.*?)\. A real photograph/)?.[1], cluster.id).toMatch(/cobalt blue/);
+      expect(prompt).toContain(LOGO_SURFACE);
     }
   });
 

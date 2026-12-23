@@ -113,15 +113,15 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
 
 - **Asosiy yo'l — obuna, API emas (egasining qarori, 2026-12-23).** ChatGPT obunasi rasmni chizib Drive
   papkasiga saqlaydi, sayt o'sha yerdan oladi. Pullik rasm API'si o'zi ishga tushmaydi.
-- **Yangi maqola:** 09:00 da chizma muqovada chiqadi; rasm papkaga tushgach 11:00 yoki 13:00 dagi
-  chaqiruvda almashadi. Telegram xabaridagi "Muqova:" qatori shuni yoki yetishmayotgan secret nomini aytadi.
+- **Yangi maqola:** 09:00 da chizma muqovada chiqadi; rasm papkaga tushgach o'sha kuni logo
+  bosilib almashadi ("Muqovadagi logo"). Telegram xabaridagi "Muqova:" qatori shuni yoki yetishmayotgan secret nomini aytadi.
 - **API rejimi (standart o'chiq):** `BLOG_COVERS=api` bo'lsa `attachCover` (`src/lib/blog-autopilot/cover.ts`)
   rasmni o'zi chizadi, eski maqolalardan 2 tadan oladi. Navbat: `OPENAI_API_KEY` bo'lsa OpenAI, keyin Gemini.
   Ikkalasi ham obunadan alohida to'lanadi; Gemini'ning bepul tarifida rasm limiti 0 (`429 ... limit: 0 on Free Tier`).
 - **Drive'dan muqova (rassom agenti):** tashqi agent (masalan ChatGPT) rasm chizib Google Drive
-  papkasiga `{slug}.jpg` (yoki png/webp) nomi bilan saqlaydi; avtomat 11:00 va 13:00 dagi chaqiruvda
-  (yoki `?covers=1`) papkani o'qib, rasmni Sanity'ga yuklaydi va `coverImage`ga qo'yadi
-  (`src/lib/blog-autopilot/drive-covers.ts`, bir chaqiruvda 5 tagacha). **Drive rasmi doim ustun** —
+  papkasiga `{slug}.jpg` (yoki png/webp) nomi bilan saqlaydi; GitHub Actions uni logo bilan Sanity'ga yuklaydi va
+  `coverImage`ga qo'yadi (`src/lib/blog-autopilot/drive-covers.ts`). Worker'ning 11:00 va 13:00 dagi chaqiruvi
+  (yoki `?covers=1`) — zaxira: 48 soat olinmagan rasmni logosiz qo'yadi va Telegram'da aytadi. **Drive rasmi doim ustun** —
   AI yoki chizma muqovani almashtiradi; fayl qayta chizilsa (yangi fayl yoki o'zgargan vaqt) muqova
   ham yangilanadi (`coverDriveFileId` belgisi). Slug'ga to'g'ri kelmagan nomlar javobda `unmatched`.
   - Sozlash: `BLOG_COVER_DRIVE_FOLDER_ID` — `wrangler.jsonc` `vars`da (papka "Jon Branding — Blog
@@ -138,6 +138,16 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
   - **Tasdiqsiz chiqadi — egasining qarori (2026-12-14).** `AGENTS.md`dagi "Drive'dan olingan narsa
     avval tasdiqlanadi" qoidasidan faqat blog muqovasi uchun istisno: rasm darhol qo'yiladi, egasiga
     Telegram xabari boradi. Bu istisno matn, keys yoki boshqa Drive kontentiga taalluqli emas.
+- **Muqovadagi logo (egasining talabi, 2026-12-23: original logo, ultra realistik).** Logoni rasm modeli chizmaydi
+  (harflari buziladi). `prompt` har sahnada bitta bo'sh kobalt ko'k yuza so'raydi (`LOGO_SURFACE`),
+  `src/lib/blog-autopilot/cover-logo.ts` uni topib, `public/assets/logos/logo-white.svg` ni perspektiva, mato donasi
+  va soyasi bilan bosadi. API va kutubxona to'lovi yo'q.
+  - Ishga tushishi: GitHub Actions → **Blog covers with logo** (`.github/workflows/blog-cover-logo.yml`), kuniga 4 marta
+    10:23 dan; GitHub cron soatlab kechikishi mumkin. Darhol kerak bo'lsa — Run workflow (`dry_run` — sinov).
+    Worker'da emas: bepul tarifda 10 ms CPU, bitta rasm esa ~0,1-0,4 soniya.
+  - Joy topilmasa rasm qo'yilmaydi, maqola navbatda qoladi va rassom qayta chizadi; 2-rasmda ham topilmasa logosiz chiqadi.
+    Rad etiladi: qisman to'silgan yuza, cho'zinchoq tasma yoki rulon, buklama, logo ustidan o'tgan qattiq soya.
+  - Bitta rasmni kalitsiz sinash: `npx tsx scripts/blog-cover-sync.ts --preview rasm.jpg natija.jpg`.
 - **Zaxira:** generatsiya ishlamasa yoki rasm hali yo'q bo'lsa — chizma muqova
   (`public/images/blog-covers/{belgi}-{1..8}.png`, `src/lib/blog-cover.ts`): xizmat belgini, slug
   variantni tanlaydi. `src/posts/` dagi markdown maqolalar Sanity'da yo'q — ular doim chizma muqovada.
