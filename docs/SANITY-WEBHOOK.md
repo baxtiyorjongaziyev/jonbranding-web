@@ -1,7 +1,7 @@
 # Sanity → sayt keshi (webhook)
 
 Studio'da nashr/olib tashlash saytga o'zi yetib bormaydi: kesh `/api/revalidate` chaqirilganda tozalanadi.
-Webhook sozlanmasa, `/portfolio` kabi sahifalar keshdan (`revalidate`, hozir portfolio uchun 1 soat) yangilanadi.
+Webhook sozlanmasa, `/portfolio` kabi sahifalar keshdan (`revalidate`, hozir portfolio uchun 6 soat) yangilanadi.
 
 **2026-12-15 holat:** `sanity hook list -p h6ymmj0v` — bo'sh, webhook yo'q edi. Shu sabab yangi keyslar
 (mercato, macsfera, tomaris, esviro-spa) ~22 soat ko'rinmadi, nashrdan olingan `beyaz` esa ro'yxatda qoldi.
