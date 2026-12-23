@@ -18,7 +18,7 @@ export type PortableBlock = {
 function inline(text: string): { children: Span[]; markDefs: MarkDef[] } {
   const children: Span[] = [];
   const markDefs: MarkDef[] = [];
-  const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|(?<![*\w])\*([^*\s][^*]*?)\*(?![*\w])/g;
+  const pattern = /\*\*([^*]+)\*\*|\[([^[\]]+)\]\(([^)\s]+)\)|(?<![*\w])\*([^*\s][^*]*?)\*(?![*\w])/g;
   let last = 0;
   for (const match of text.matchAll(pattern)) {
     const index = match.index ?? 0;
@@ -97,9 +97,9 @@ export function markdownToPortableText(markdown: string): PortableBlock[] {
       continue;
     }
     if (quote.length) flush();
-    const heading = line.match(/^(#{2,6})\s+(.*)$/);
-    const bullet = line.match(/^[-*]\s+(.*)$/);
-    const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+    const heading = line.match(/^(#{2,6})\s+(\S.*)$/);
+    const bullet = line.match(/^[-*]\s+(\S.*)$/);
+    const numbered = line.match(/^\d+[.)]\s+(\S.*)$/);
     const level = /^\s{2,}/.test(raw) ? 2 : 1;
     if (heading) {
       flush();

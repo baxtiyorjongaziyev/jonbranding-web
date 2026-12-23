@@ -27,5 +27,6 @@ describe('parseLlmJson', () => {
   it('still throws on JSON that is broken for another reason', () => {
     expect(() => parseLlmJson('{"a": 1,}')).toThrow();
     expect(() => parseLlmJson('javob yo‘q')).toThrow('Gemini javobi JSON emas');
+    expect(() => parseLlmJson('} teskari {')).toThrow('Gemini javobi JSON emas');
   });
 });

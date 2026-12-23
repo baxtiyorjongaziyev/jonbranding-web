@@ -1,3 +1,12 @@
+## 2026-12-23 — SonarCloud: takror kod va ishonchlilik xatolari tozalandi
+
+- Asosiy tarmoqdagi SonarCloud tekshiruvi ikki sabab bilan qizil edi: yangi kodning ishonchlilik bahosi C va takror kod 5,1% (me’yor 3%).
+- `telegram.ts` da tayyor funksiya `.filter()` ga to‘g‘ridan-to‘g‘ri berilgan edi, endi alohida chaqiriladi. Sekin ishlashi mumkin bo‘lgan 11 ta matn qolipi soddalashtirildi: 📞 belgisi va 3 000 ta bo‘sh joydan iborat matn himoya filtrini 14 soniya band qilardi, endi darhol o‘tadi.
+- Takror kod: sotuv texnikalari va brend strategiyasi matnlari `sales-techniques.json` va `content.json` ga ko‘chirildi, tovar belgisi sinflarining o‘zbekcha va ruscha nomlari bitta jadvalga birlashtirildi, uchta ESVIRO skripti va portfolio ko‘chirish skripti `scripts/lib/sanity-portfolio.mts` dan foydalanadi. Matnlar o‘zgarmadi.
+- Yagona ataylab qilingan farq: `[[matn](havola)]` yozuvida ortiqcha `[` endi havola matniga qo‘shilmaydi.
+- `widget-eng-muhim/widget.js` ga tegilmadi: `widget = {` vidjet formatining talabi.
+- Tekshiruv: eski va yangi kod 109 ta blog matnida va tasodifiy matnlarda (deyarli har qolip uchun 45 000 dan ortiq) solishtirildi, skriptlar soxta Sanity mijozi bilan bir xil so‘rov yubordi. `typecheck`, `lint`, `build`, `verify:fast` o‘tdi, ichki sotuv matnlari ochiq fayllarda yo‘q.
+
 ## 2026-12-20 — Blog Google manba bloki dizayni va Cookie banner to‘qnashuvi tuzatildi
 
 - Blog va maqola sahifalaridagi `PreferredSourcesCard` (`src/components/blog/preferred-sources-card.tsx`) 60-30-10 dizayn tizimiga moslab qayta yig‘ildi: tor maqola ustunida (`max-w-3xl`) matnni 115 px ga siqib qo‘yadigan `sm:flex-row` + `shrink-0` maketi vertikal editorial tarkibga o‘tkazildi, takroriy `GOOGLE SEARCH` ustki yorlig‘i va ko‘zga tashlanuvchi ortiqcha ko‘k CTA foni olib tashlandi (`#F8F9FB` neytral yuza + `#E5E7EB` chiziq).
