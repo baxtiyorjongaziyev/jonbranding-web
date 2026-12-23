@@ -8,8 +8,8 @@ import { readFileSync } from 'node:fs';
 import { createClient } from '@sanity/client';
 import sharp from 'sharp';
 import { findLogoPlace, printLogo, type LogoMask } from '../src/lib/blog-autopilot/cover-logo';
-import type { CoverWriter } from '../src/lib/blog-autopilot/cover';
-import { DRIVE_COVER_KEY_ENV, syncDriveCovers, type DriveSyncResult, type PreparedCover } from '../src/lib/blog-autopilot/drive-covers';
+import markdownIndex from '../src/lib/blog-markdown-index.json';
+import { DRIVE_COVER_KEY_ENV, syncDriveCovers, type DriveCoverWriter, type DriveSyncResult, type PreparedCover } from '../src/lib/blog-autopilot/drive-covers';
 
 const SITE = 'https://www.jonbranding.uz';
 /** GitHub IP'lariga www ba'zan 403 (challenge) beradi — cron-cloudflare.yml bilan bir xil zaxira. */
@@ -92,16 +92,17 @@ async function main() {
     ? {
         fetch: client.fetch.bind(client),
         assets: { upload: async () => ({ _id: 'dry-run' }) },
+        createIfNotExists: async () => undefined,
         patch: () => ({ set: () => ({ commit: async () => undefined }) }),
       }
-    : client) as unknown as CoverWriter;
+    : client) as unknown as DriveCoverWriter;
 
   const prepare = async (image: { bytes: Uint8Array; mimeType: string }, drawing: number): Promise<PreparedCover | null> => {
     const printed = await withLogo(image.bytes, logo);
     if (printed) return { bytes: printed, mimeType: 'image/jpeg', logo: true };
     return drawing >= MAX_DRAWINGS ? { ...image, logo: false } : null;
   };
-  const result = await syncDriveCovers(writer, PER_RUN, { prepare });
+  const result = await syncDriveCovers(writer, PER_RUN, { prepare, staticPosts: markdownIndex.uz });
 
   const url = (slug: string) => `${SITE}/blog/${slug}`;
   const lines = [

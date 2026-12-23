@@ -152,7 +152,10 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
   - Bitta rasmni kalitsiz sinash: `npx tsx scripts/blog-cover-sync.ts --preview rasm.jpg natija.jpg`.
 - **Zaxira:** generatsiya ishlamasa yoki rasm hali yo'q bo'lsa — chizma muqova
   (`public/images/blog-covers/{belgi}-{1..8}.png`, `src/lib/blog-cover.ts`): xizmat belgini, slug
-  variantni tanlaydi. `src/posts/` dagi markdown maqolalar Sanity'da yo'q — ular doim chizma muqovada.
+  variantni tanlaydi.
+- **Faqat kodda turgan maqolalar** (`src/posts/`, Sanity'da `post`i yo'q) ham navbatga kiradi; rasmi Sanity'ning
+  `blogCover` hujjatida saqlanadi (`src/lib/blog-static-covers.ts`). Istisno: `dokonga-nom-tanlash` — unda
+  maqoladagi haqiqiy loyiha surati turadi. Manzili boshqa ruscha/inglizcha tarjima o'zbekchasining rasmini oladi.
 - **Ulashish:** OG / Twitter / JSON-LD rasmi — o'sha muqova (Sanity surati 1200x630 qilib kesiladi).
   Telegram, Facebook va LinkedIn havola rasmini keshlaydi: eski havolalarda yangi rasm kesh
   yangilangach ko'rinadi.

@@ -64,7 +64,11 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
   if (!driveCoversConfigured()) return null;
   try {
     const now = new Date();
-    const result = await syncDriveCovers(writer, DRIVE_PER_RUN, { since: driveNoticeSince(now), before: logoGraceBefore(now) });
+    const result = await syncDriveCovers(writer, DRIVE_PER_RUN, {
+      since: driveNoticeSince(now),
+      before: logoGraceBefore(now),
+      staticPosts: markdownIndex.uz,
+    });
     if (result.done.length) {
       revalidateTag(SANITY_TAGS.post, 'max');
       revalidateTag(SANITY_TAGS.all, 'max');
