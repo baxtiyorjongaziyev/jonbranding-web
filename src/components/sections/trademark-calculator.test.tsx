@@ -122,4 +122,30 @@ describe('TrademarkCalculator form submission', () => {
       expect(screen.getByText(/✅ Buyurtma qabul qilindi!/i)).toBeInTheDocument();
     });
   }, 10_000);
+
+  it('sends the classes picked from the AI suggestion with the lead', async () => {
+    vi.mocked(global.fetch).mockImplementation((async (url: string) => ({
+      ok: true,
+      json: async () => (url === '/api/trademark-classes'
+        ? { classes: [
+          { number: 25, title: 'Kiyim', role: 'asosiy', reason: 'Kiyim', items: [] },
+          { number: 35, title: 'Savdo', role: 'yordamchi', reason: 'Savdo', condition: 'Do‘kon bo‘lsa', items: [] },
+        ] }
+        : { success: true }),
+    })) as any);
+    render(<TrademarkCalculator translations={mockTranslations} />);
+    fireEvent.change(screen.getByLabelText(/Faoliyat turlari \(ixtiyoriy\)/i), { target: { value: 'Kiyim tikamiz' } });
+    fireEvent.click(screen.getByRole('button', { name: /AI mos sinflarni topsin/ }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: /35-sinf/ }));
+    expect(screen.getByText('2 klass')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Brend nomi/i), { target: { value: 'Apple' } });
+    fireEvent.change(screen.getByLabelText(/Ismingiz/i), { target: { value: 'John Doe' } });
+    fireEvent.change(screen.getByLabelText(/Telefon raqamingiz/i), { target: { value: '+998901234567' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: /Maxfiylik/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Patentga buyurtma berish/i }));
+    await waitFor(() => expect(global.fetch).toHaveBeenCalledWith('/api/submit-form', expect.any(Object)));
+    const [, init] = vi.mocked(global.fetch).mock.calls.find(([url]) => url === '/api/submit-form')!;
+    expect(JSON.parse(init!.body as string).packageSummary).toContain('Tanlangan sinflar (AI tavsiya): 25, 35');
+  }, 10_000);
 });
