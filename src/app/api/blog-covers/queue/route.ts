@@ -15,7 +15,7 @@ export async function GET() {
     const items = await coverQueue(client.withConfig({ useCdn: false }), SITE_URL, 20, markdownIndex.uz);
     return NextResponse.json({
       instructions:
-        'For each item: generate one photorealistic 16:9 image from "prompt" (no text, no people) and save it to the shared Google Drive folder as "fileName" (JPEG or PNG). The site picks it up automatically.',
+        'For each item: generate one photorealistic 16:9 image from "prompt" (no text, no people, no logo: leave the cobalt blue surface completely blank, the site prints the original logo on it) and save it to the shared Google Drive folder as "fileName" (JPEG or PNG). An item that was drawn before but is listed again had no usable blank blue surface: draw it again. The site picks it up automatically.',
       count: items.length,
       items,
     });

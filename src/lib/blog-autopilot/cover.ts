@@ -9,29 +9,36 @@ import { getBlogCoverKey } from '@/lib/blog-cover';
 /** Sifat/narx bo'yicha tartib: birinchisi ishlamasa (404/429/5xx) keyingisi. */
 export const COVER_MODELS = ['gemini-nano-banana-3', 'gemini-nano-banana-2.1', 'gemini-3.1-flash-lite-image'];
 
-/** Har xizmat uchun sahna: bitta aniq buyum, odam va yozuvsiz. */
+/**
+ * Har xizmat uchun sahna: bitta aniq buyum, odam va yozuvsiz. Har birida bitta bo'sh kobalt ko'k yuza bor:
+ * original logo keyin o'sha yerga bosiladi (cover-logo.ts).
+ */
 const SCENES: Record<string, string> = {
   'logo-dizayni':
-    'a designer\'s desk seen from a low three-quarter angle: a sketchbook with abstract geometric pencil shapes (circles, arcs, grids, no letters), a mechanical pencil, a metal ruler and tracing paper',
+    'a designer\'s desk seen from a low three-quarter angle: a closed cobalt blue hardcover notebook lying flat in the foreground, behind it an open sketchbook with abstract geometric pencil shapes (circles, arcs, grids, no letters), a mechanical pencil and a metal ruler',
   'qadoq-dizayni':
-    'three unbranded product packages on a table: a matte white carton box, a kraft paper pouch and a glass jar with a blank label, one of them cobalt blue',
+    'three unbranded product packages on a table: in front a wide carton box whose whole front face is plain cobalt blue, behind it a kraft paper pouch and a glass jar with a blank white label',
   patent:
-    'an official-looking blank certificate folder on a wooden desk with a round rubber stamp, an ink pad and a fountain pen beside it',
+    'a closed cobalt blue hardcover document folder lying flat on a wooden desk, with a round wooden rubber stamp, a black ink pad and a fountain pen standing well apart beside it',
   brandbook:
-    'an open printed brand guidelines book lying on a desk, its pages showing colour swatches and abstract grid layouts (no readable text), with a fan of paper colour chips next to it',
+    'a closed cobalt blue hardcover brand guidelines book lying flat on a desk, behind it an open book with abstract grid layouts (no readable text) and a fan of white, grey and black paper chips',
   neyming:
-    'a wall of blank sticky notes and blank index cards pinned in rows, a marker pen resting on a shelf below, a few notes cobalt blue',
+    'a wall of blank white and cream sticky notes and index cards pinned in rows, with one large landscape cobalt blue blank card pinned in the centre, a marker pen resting on a shelf below',
   'firmenniy-stil':
-    'a neat stationery set laid on a table: blank business cards in a stack, a blank letterhead, an envelope, a notebook and a pen, one item cobalt blue',
+    'a neat stationery set laid on a table: a closed cobalt blue hardcover notebook in front, blank white business cards in a stack, a blank letterhead, an envelope and a black pen',
   'posm-materiallar':
-    'the aisle of a bright modern grocery store with a blank free-standing display stand and blank shelf talkers on the shelves, products out of focus',
+    'the aisle of a bright modern grocery store with a blank white free-standing display stand in the foreground, topped by a wide flat cobalt blue header board, products on the shelves out of focus',
   'car-wrap-design':
-    'a plain white delivery van parked in a clean bright workshop, a roll of cobalt blue vinyl film and a squeegee on a workbench in the foreground',
+    'a plain white delivery van parked side-on in a clean bright workshop, one large flat rectangular cobalt blue vinyl panel applied to the middle of its side, a squeegee and rolls of white film on a workbench',
   targeting:
-    'a smartphone lying on a desk next to a laptop, both screens showing only soft blurred abstract charts (no interface text), a cup of coffee and a notebook nearby',
+    'a closed cobalt blue hardcover notebook lying flat on a desk in the foreground, a smartphone and a laptop behind it, both screens showing only soft blurred grey abstract charts (no interface text), a cup of coffee nearby',
   general:
-    'a calm creative studio desk with paper samples, a colour swatch fan, a notebook and a ceramic cup',
+    'a calm creative studio desk with a closed cobalt blue hardcover notebook lying flat in the foreground, white and grey paper samples and a ceramic cup',
 };
+
+/** Logo joyi: cover-logo.ts shu shartlarga mos yuzani topadi. O'zgartirsangiz, ikkalasini birga o'zgartiring. */
+export const LOGO_SURFACE =
+  'The cobalt blue surface is the only blue thing in the picture: one flat, smooth, completely blank rectangle (never a long narrow strip), left empty because a logo is printed on it later. All four of its corners are visible, nothing lies on it or overlaps it, it is evenly lit with no hard shadow or glare across it, its upper edge is close to horizontal, and it spans at least a quarter of the image width.';
 
 export function buildCoverPrompt(post: { title: string; relatedService?: string | null; keywords?: string[] | null }): string {
   const scene = SCENES[getBlogCoverKey(post)] ?? SCENES.general;
@@ -40,6 +47,7 @@ export function buildCoverPrompt(post: { title: string; relatedService?: string 
     `Scene: ${scene}.`,
     'A real photograph, not an illustration: shot on a full-frame camera with a 50mm lens at f/4, natural daylight from a window on the left, soft real shadows, slight film grain, true-to-life textures with small imperfections (paper fibres, dust, uneven edges), shallow depth of field.',
     'Colour palette: white and warm off-white surfaces, near-black details and exactly one cobalt blue accent. Minimal, uncluttered, generous empty space, horizontal composition with the subject near the centre.',
+    LOGO_SURFACE,
     'Strictly no text, letters, numbers, logos, brand names, watermarks or user-interface text anywhere. No people, faces or hands. No 3D render, no CGI gloss, no oversaturated colours, no symmetrical stock-photo staging.',
   ].join(' ');
 }

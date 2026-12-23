@@ -1,0 +1,859 @@
+{
+  "arfadel": {
+    "from": "raqobatchilardan ajralib turadi",
+    "uz": [
+      ["task", "Yangi parfyumeriya brendi do'konda, qadoqda va mobil ilovada bir xil ko'rinishi kerak edi."],
+      ["solution", "Monogramma va geometrik naqshni oltin hamda qora rangda ishladik. Shu uslubni vizitka, paket, xodimlar formasi, do'kon peshtog'i, kassa zonasi va ilova ikonkasiga qo'lladik."],
+      ["result", "Flakon yorlig'idan do'kon peshtog'igacha hammasida bitta belgi, bitta naqsh va bitta oltin rang."]
+    ],
+    "ru": [
+      ["task", "Новый парфюмерный бренд должен был выглядеть одинаково в магазине, на упаковке и в мобильном приложении."],
+      ["solution", "Мы разработали монограмму и геометрический узор в золотом и чёрном цветах. Применили их на визитках, пакетах, форме сотрудников, фасаде, кассовой зоне и иконке приложения."],
+      ["result", "От этикетки флакона до вывески магазина — один знак, один узор и один золотой цвет."]
+    ],
+    "en": [
+      ["task", "A new perfume brand had to look the same in the shop, on the packaging and in the mobile app."],
+      ["solution", "We designed a monogram and a geometric pattern in gold and black, then applied them to business cards, bags, staff uniforms, the storefront, the checkout area and the app icon."],
+      ["result", "From the bottle label to the shop sign: one mark, one pattern, one gold."]
+    ],
+    "zh": [
+      ["task", "这个全新的香水品牌需要在店铺、包装和手机应用中保持一致的形象。"],
+      ["solution", "我们以金色和黑色设计了字母组合标志与几何图案，并应用于名片、购物袋、员工制服、店铺门面、收银区和应用图标。"],
+      ["result", "从瓶身标签到店铺招牌，始终是同一个标志、同一种图案、同一抹金色。"]
+    ]
+  },
+  "bekmarket-zayyan-naming-branding": {
+    "from": "Mijoz fikri",
+    "uz": [
+      ["task", "Supermarket Bekmarket nomi bilan ishlardi. Ammo “Bek” nomini boshqa tomon patentlab qo'ygan ekan. Nomni istalgan payt majburan almashtirish, reklama xarajatining kuyishi va mijozlarning adashishi xavfi bor edi."],
+      ["name", "Yangi nom topdik: Zayyan. Arabchada “ko'rk beruvchi”, “ziynat”, “chiroyli” degani."],
+      ["identity", "Nomga mos logotip va vizual uslub ishlab chiqdik, nomni patentlash jarayonida yordam berdik."]
+    ],
+    "ru": [
+      ["task", "Супермаркет работал под именем Bekmarket. Но название «Bek» уже запатентовала другая сторона. Имя могли заставить сменить в любой момент, реклама сгорела бы, а покупатели запутались."],
+      ["name", "Мы нашли новое имя — Zayyan. По-арабски это «украшающий», «красивый»."],
+      ["identity", "Под новое имя разработали логотип и визуальный стиль и помогли с его патентованием."]
+    ],
+    "en": [
+      ["task", "The supermarket traded as Bekmarket, but another party had already registered the name “Bek”. A forced change could come at any time, wasting the advertising spend and confusing shoppers."],
+      ["name", "We found a new name: Zayyan. In Arabic it means “one who adorns”, “beautiful”."],
+      ["identity", "We designed a logo and visual style for the new name and helped with registering it."]
+    ],
+    "zh": [
+      ["task", "这家超市原名 Bekmarket，但“Bek”一名已被他人注册。随时可能被迫改名，广告投入付诸东流，顾客也会混淆。"],
+      ["name", "我们为它取了新名字：Zayyan。在阿拉伯语中意为“增添美丽者”“美丽的”。"],
+      ["identity", "我们为新名称设计了标志和视觉风格，并协助完成名称注册。"]
+    ]
+  },
+  "belif-cafe-bakery": {
+    "ru": [
+      ["", "С улицы имя Belif крупно видно на вывеске. А когда гость уносит кофе с собой, та же надпись остаётся на стакане у него в руке."],
+      ["", "Мы подготовили фирменный стиль для разных размеров. На террасе имя стоит широко, на стаканах и коробках для выпечки вокруг надписи оставлено свободное место. Терракотовый и кремовый фон сменяют друг друга, но одна и та же надпись собирает все предметы в единый набор."]
+    ],
+    "en": [
+      ["", "From the street, the name Belif reads large on the sign. When a guest takes coffee to go, the same lettering stays on the cup in their hand."],
+      ["", "We adapted the identity to different sizes. On the terrace the name is set wide; on cups and pastry boxes it has clear space around it. Terracotta and cream backgrounds alternate, yet the same lettering ties everything into one set."]
+    ],
+    "zh": [
+      ["", "从街上望去，Belif 的名字在招牌上十分醒目。客人外带咖啡时，同样的字样就印在手中的杯子上。"],
+      ["", "我们让企业形象适应不同尺寸：露台上的名称排布舒展，杯子和糕点盒上的字样四周留有空白。赤陶色与奶油色底交替出现，而同一字样把所有物品连成一套。"]
+    ]
+  },
+  "beyaz": {
+    "ru": [
+      ["task", "Магазинов мужской одежды много, и витрины у них похожи. Как прохожему узнать именно ваш? Beyaz — магазин мужской одежды. Наша задача: простой и строгий знак, который узнают издалека."],
+      ["solution", "Мы разработали собственный знак из буквы «B» и три версии логотипа: горизонтальную, вертикальную и только знак. Применили чёрно-белый стиль на фасаде, кассе, пакетах, коробках, бирках и одежде."],
+      ["result", "От вывески до пакета всё с одного взгляда читается как Beyaz."]
+    ],
+    "en": [
+      ["task", "There are many menswear stores and their windows look alike. How does a passer-by recognise yours? Beyaz is a menswear store. Our task: a simple, strict mark that can be recognised from a distance."],
+      ["solution", "We drew a distinctive mark from the letter “B” and prepared horizontal, vertical and symbol-only versions of the logo. The black-and-white style went onto the storefront, checkout, bags, boxes, tags and clothing."],
+      ["result", "From the sign to the bag, everything reads as Beyaz at a glance."]
+    ],
+    "zh": [
+      ["task", "男装店很多，橱窗也大同小异。路人怎样认出你的店？Beyaz 是一家男装店，我们的任务是设计一个简洁、硬朗、远处也能认出的标志。"],
+      ["solution", "我们以字母“B”设计了独特标志，并准备了横版、竖版和单独图形三种版式。黑白风格应用于门面、收银台、购物袋、包装盒、吊牌和服装。"],
+      ["result", "从招牌到购物袋，一眼就能认出是 Beyaz。"]
+    ]
+  },
+  "bodomchi-brend-aydentikasi": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "Mijoz ko'p yildan beri bodom sotadi. Mahsulot yaxshi, lekin qopda ham, do'konda ham na nom, na yorliq bor edi. Shuning uchun narxni qo'shni do'konga qarab qo'yishga to'g'ri kelardi. Nomni o'zlari topib kelishdi: Bodomchi. Bizdan faqat logo so'rashdi."],
+      ["solution", "Bitta logo yetmasligini tushuntirdik: u qopda boshqa, vizitkada boshqa, Instagramda yana boshqacha chiqaveradi. Shuning uchun bodom mag'zi tasvirlangan belgi bilan birga butun firma uslubini ishlab chiqdik."],
+      ["brandbook", "Logo qayerda qanday turishi, qaysi rang va qaysi shrift ishlatilishi bitta qo'llanmada yozilgan. Unda banner, kepka va storis dizaynlari ham bor."]
+    ],
+    "ru": [
+      ["task", "Клиент много лет продаёт миндаль. Товар хороший, но ни на мешках, ни в магазине не было ни имени, ни этикетки. Поэтому цену приходилось ставить с оглядкой на соседа. Имя клиент придумал сам — Bodomchi — и попросил у нас только логотип."],
+      ["solution", "Мы объяснили, что одного логотипа мало: на мешке он выйдет одним, на визитке другим, в Instagram третьим. Поэтому вместе со знаком в виде миндального ореха разработали весь фирменный стиль."],
+      ["brandbook", "В одном руководстве записано, где и как стоит логотип, какие цвета и шрифты использовать. Там же — дизайн баннера, кепки и сторис."]
+    ],
+    "en": [
+      ["task", "The client has sold almonds for many years. The product was good, but neither the sacks nor the shop carried a name or a label, so prices had to follow the shop next door. They came with their own name, Bodomchi, and asked only for a logo."],
+      ["solution", "We explained that a logo alone is not enough: it ends up one way on a sack, another on a business card and a third on Instagram. So along with an almond-shaped mark we designed the full identity."],
+      ["brandbook", "One guide sets out where and how the logo sits and which colours and typefaces to use. It also includes banner, cap and story designs."]
+    ],
+    "zh": [
+      ["task", "客户多年来一直销售杏仁。产品很好，但麻袋和店里都没有名称和标签，定价只能跟着隔壁店走。客户自己想好了名字 Bodomchi，只请我们设计一个标志。"],
+      ["solution", "我们说明，仅有标志是不够的：在麻袋上一个样，名片上一个样，Instagram 上又是另一个样。因此，除了杏仁造型的标志，我们还设计了整套企业形象。"],
+      ["brandbook", "一本手册写明标志的位置与用法、应使用的颜色和字体，还包含横幅、帽子和快拍的设计。"]
+    ]
+  },
+  "boyarin": {
+    "from": "Eski Ko'rinish Muammosi",
+    "uz": [
+      ["task", "Boyarin saryog'ining oldingi ko'rinishi 90-yillar uslubida qolib ketgan edi. Yangi qadoq rastada o'zini ko'rsatishi, brend esa ildizidan uzilmasligi kerak edi."],
+      ["logo", "Logotipdagi “B” harfi kesilgan saryog'ni eslatadi. Yumshoqlik va tabiiylikni shakl orqali ko'rsatdik."],
+      ["packaging", "200 va 500 grammli saryog' uchun qadoq ishlab chiqdik. Asosiy rang qizil, kompozitsiya sodda. Yog' foizi va vazn alohida ajratilgan, xaridor kerakligini tez topadi."],
+      ["identity", "Shu uslub qadoqdan reklama va transportgacha o'tdi."]
+    ],
+    "ru": [
+      ["task", "Прежний вид масла Boyarin остался в стилистике 90-х. Новая упаковка должна была заявить о себе на полке, а бренд — не потерять корней."],
+      ["logo", "Буква «B» в логотипе напоминает срез масла. Мягкость и натуральность мы показали через форму."],
+      ["packaging", "Мы разработали упаковку для масла 200 и 500 г. Основной цвет — красный, композиция простая. Жирность и вес вынесены отдельно, чтобы покупатель быстро нашёл нужное."],
+      ["identity", "Этот же стиль перешёл с упаковки на рекламу и транспорт."]
+    ],
+    "en": [
+      ["task", "Boyarin butter still looked like the 1990s. The new pack had to stand up for itself on the shelf without cutting the brand off from its roots."],
+      ["logo", "The letter “B” in the logo recalls a slice of butter. We showed softness and naturalness through its shape."],
+      ["packaging", "We designed packs for the 200 g and 500 g butter. The main colour is red and the layout is simple. Fat content and weight are set apart so shoppers find the right one quickly."],
+      ["identity", "The same style carried over from the pack to advertising and vehicles."]
+    ],
+    "zh": [
+      ["task", "Boyarin 黄油原来的外观还停留在九十年代。新包装要在货架上脱颖而出，同时不能让品牌失去根基。"],
+      ["logo", "标志中的字母“B”让人想起切开的黄油，我们用造型表现柔软与天然。"],
+      ["packaging", "我们为 200 克和 500 克黄油设计了包装。主色为红色，构图简洁，脂肪含量和重量单独标出，方便顾客快速找到所需。"],
+      ["identity", "同一风格从包装延伸到广告和运输车辆。"]
+    ]
+  },
+  "den-aroma-brend-transformatsiyasi": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "Do'kon “3 atirchi” nomi bilan ishlardi. Egasi premium atir brendini qurmoqchi edi, buning uchun yaxshi mahsulotning o'zi yetmasdi."],
+      ["name", "Yangi nom tanlashda yordam berdik: Den Aroma."],
+      ["identity", "Logotip va firma uslubini ishlab chiqdik: to'q yashil fon, oltin yozuv va mayda yulduzchalar. Shu uslub atir idishi, qadoq, vizitka, sovg'a sertifikati va do'kon peshtog'ida takrorlanadi."]
+    ],
+    "ru": [
+      ["task", "Магазин работал под именем «3 atirchi» («Три парфюмера»). Владелец хотел построить премиальный парфюмерный бренд, а одного хорошего товара для этого мало."],
+      ["name", "Мы помогли выбрать новое имя — Den Aroma."],
+      ["identity", "Разработали логотип и фирменный стиль: тёмно-зелёный фон, золотая надпись и маленькие звёзды. Этот стиль повторяется на флаконе, упаковке, визитке, подарочном сертификате и вывеске магазина."]
+    ],
+    "en": [
+      ["task", "The shop traded as “3 atirchi” (“Three Perfumers”). Its owner wanted to build a premium perfume brand, and a good product alone was not enough for that."],
+      ["name", "We helped choose the new name: Den Aroma."],
+      ["identity", "We designed the logo and identity: a deep green background, gold lettering and small stars. The style repeats on the bottle, packaging, business card, gift certificate and shop sign."]
+    ],
+    "zh": [
+      ["task", "这家店原名“3 atirchi”（意为“三位香水师”）。店主想打造高端香水品牌，仅靠好产品还不够。"],
+      ["name", "我们协助选定了新名称：Den Aroma。"],
+      ["identity", "我们设计了标志和企业形象：深绿底色、金色字样和小星星。这一风格贯穿香水瓶、包装、名片、礼品券和店铺招牌。"]
+    ]
+  },
+  "diletta": {
+    "ru": [
+      ["task", "Модному ателье нужен был запоминающийся образ: женственный, изящный и премиальный."],
+      ["solution", "Мы нарисовали изящную монограмму «D» в рукописном стиле. Цвета — бордовый и золотой. В одном стиле сделаны логотип, визитка, пакет, вывеска, бирка и шаблоны для соцсетей."],
+      ["result", "Каждая деталь, от бирки до пакета, говорит на одном языке — языке Diletta."]
+    ],
+    "en": [
+      ["task", "The fashion atelier needed a memorable look: feminine, refined and premium."],
+      ["solution", "We drew an elegant handwritten “D” monogram. The colours are burgundy and gold. The logo, business card, bag, shop sign, label and social media templates all share one style."],
+      ["result", "Every detail, from the label to the bag, speaks the same Diletta language."]
+    ],
+    "zh": [
+      ["task", "这家时装工作室需要一个令人难忘的形象：柔美、精致、高端。"],
+      ["solution", "我们设计了优雅的手写体“D”字母标志，配色为酒红与金色。标志、名片、购物袋、店招、吊牌和社交媒体模板风格统一。"],
+      ["result", "从吊牌到购物袋，每个细节都在讲述同一种 Diletta 语言。"]
+    ]
+  },
+  "doctor-dental": {
+    "ru": [
+      ["task", "Если обновить знакомую упаковку, постоянный покупатель может её не узнать. Наша задача: сохранить основу и сделать упаковку современной."],
+      ["solution", "Мы сохранили основной логотип и структуру. Четыре вида пасты получили свой цвет и свою иллюстрацию."],
+      ["result", "Бренд остался знакомым, а виды различаются с одного взгляда."]
+    ],
+    "en": [
+      ["task", "When a familiar pack changes, regular buyers may not recognise it. Our task: keep the base and make the pack modern."],
+      ["solution", "We kept the main logo and structure. Each of the four varieties got its own colour and picture."],
+      ["result", "The brand stayed familiar, and the varieties are told apart at a glance."]
+    ],
+    "zh": [
+      ["task", "熟悉的包装一旦更新，老顾客可能认不出来。我们的任务是保留原有基础，让包装更现代。"],
+      ["solution", "我们保留了主标志和版式结构，四个品种各有自己的颜色和图案。"],
+      ["result", "品牌依然熟悉，品种一眼就能区分。"]
+    ]
+  },
+  "doctor-fresh": {
+    "ru": [
+      ["task", "Чем больше продуктов, тем легче покупателю запутаться. Наша задача: показать, что шесть бальзамов — это один бренд, и при этом каждый легко отличить."],
+      ["solution", "Мы сделали дизайн банок для шести бальзамов и дали каждому свой цвет и характер."],
+      ["result", "На полке бренд узнаётся как единое целое, а виды различаются по цвету."]
+    ],
+    "en": [
+      ["task", "The more products there are, the easier it is to get lost. Our task: show that six balms are one brand while keeping each easy to tell apart."],
+      ["solution", "We designed jars for six balms and gave each its own colour and character."],
+      ["result", "On the shelf the brand reads as one, and the varieties differ by colour."]
+    ],
+    "zh": [
+      ["task", "产品越多，顾客越容易混淆。我们的任务是让人看出六款护发膏同属一个品牌，又能轻松区分每一款。"],
+      ["solution", "我们为六款护发膏设计了罐体，每款都有自己的颜色和个性。"],
+      ["result", "货架上品牌形象统一，品种则以颜色区分。"]
+    ]
+  },
+  "doctor-fresh-katalog": {
+    "ru": [
+      ["task", "Когда товаров много, как партнёру быстро найти то, что он хочет заказать? Наша задача: собрать продукцию в один понятный каталог."],
+      ["solution", "Мы подготовили обложку в духе бренда. Разделы обозначили номерами и отдельными страницами-разделителями. Страницы продуктов построили по одной схеме."],
+      ["result", "Нужный раздел быстро находится, а бренд выглядит одинаково на каждой странице."]
+    ],
+    "en": [
+      ["task", "With many products, how does a partner quickly find what to order? Our task: gather the range into one orderly catalogue."],
+      ["solution", "We prepared a cover in the spirit of the brand, marked sections with numbers and divider pages, and laid out the product pages in one structure."],
+      ["result", "The right section is quick to find, and the brand looks the same on every page."]
+    ],
+    "zh": [
+      ["task", "产品众多时，合作伙伴怎样快速找到要订购的那一款？我们的任务是把产品整理成一本有条理的目录。"],
+      ["solution", "我们设计了契合品牌气质的封面，用编号和独立隔页标出各章节，产品页采用统一结构。"],
+      ["result", "翻阅时能很快找到所需章节，每一页的品牌形象都保持一致。"]
+    ]
+  },
+  "doctor-herbal": {
+    "ru": [
+      ["task", "На полке стоят десятки шампуней, и многие похожи. Как найти нужный аромат? Наша задача: серия шампуней 700 мл должна быть одной семьёй, а каждый аромат — выделяться."],
+      ["solution", "Знак, имя и название аромата всегда на одном месте. У каждого аромата свой цвет и фон. Мы подготовили этикетки для семи ароматов."],
+      ["result", "На полке серия смотрится единым целым, а аромат находишь по цвету."]
+    ],
+    "en": [
+      ["task", "Dozens of shampoos stand on the shelf and many look alike. How do you find the right scent? Our task: make the 700 ml range one family while each scent stands out."],
+      ["solution", "The mark, name and scent label always sit in the same place. Each scent has its own colour and background. We prepared labels for seven scents."],
+      ["result", "The range looks whole on the shelf, and you find the scent by its colour."]
+    ],
+    "zh": [
+      ["task", "货架上有几十款洗发水，许多都很相似。顾客怎样找到想要的香型？我们的任务是让 700 毫升系列像一家人，同时每种香型都能突出。"],
+      ["solution", "标志、名称和香型标签始终在同一位置，每种香型有自己的颜色和背景。我们为七种香型制作了标签。"],
+      ["result", "系列在货架上浑然一体，凭颜色就能找到香型。"]
+    ]
+  },
+  "enros": {
+    "ru": [
+      ["task", "Компания много лет продаёт электротовары, кабель и стройматериалы. Клиенты были, но не было ни имени бренда, ни логотипа. Люди называли магазин по имени владельца."],
+      ["name", "Начали с имени. Enros — от слов Energy, Resources и Store."],
+      ["identity", "Логотип — резкая молния на красном фоне. В одном стиле оформлены стена офиса, форма, каска, машина и кепка."],
+      ["changed", "Теперь клиент может назвать магазин знакомому одним словом: Enros."]
+    ],
+    "en": [
+      ["task", "The company has sold electrical goods, cable and building materials for many years. It had customers but no brand name or logo. People called the shop by its owner's name."],
+      ["name", "We started with the name. Enros comes from Energy, Resources and Store."],
+      ["identity", "The logo is a sharp lightning bolt on red. The office wall, uniform, helmet, vehicle and cap all share one style."],
+      ["changed", "Now a customer can recommend the shop in one word: Enros."]
+    ],
+    "zh": [
+      ["task", "公司多年来销售电气用品、电缆和建筑材料。客户不少，却没有品牌名称和标志，人们只用店主的名字称呼这家店。"],
+      ["name", "我们从名称入手。Enros 取自 Energy、Resources 和 Store。"],
+      ["identity", "标志是红底上的一道锐利闪电。办公室墙面、制服、安全帽、车辆和帽子风格统一。"],
+      ["changed", "现在，顾客向朋友推荐时只需说一个名字：Enros。"]
+    ]
+  },
+  "esviro-home": {
+    "ru": [
+      ["task", "Большинство шампуней на полке — фруктовые: яблоко, клубника, манго. Закройте название — и не отличите один от другого. Diamonds Diaz — ташкентский завод бытовой химии, который поставляет продукцию за рубеж. Для новой линии шампуней ESVIRO у них было одно условие: никаких фруктов."],
+      ["solution", "Мы изучили рынок и вместо фруктов нашли редкие травяные ароматы. Каждому шампуню — одно растение: лаванда, шалфей, крапива и чеснок. Растение показали не фотографией, а тонким линейным рисунком. Флакон оставили белым, а каждый аромат отметили одной цветной линией. Порядок на этикетке везде одинаковый, поэтому все четыре смотрятся одной семьёй."],
+      ["result", "Линия ESVIRO, которая выглядит премиально и на зарубежной полке. На этой системе мы сделали 12 продуктов: шампуни в белых и чёрных флаконах и гели для душа."],
+      ["team", "Дизайнер: Rahmatulloh. Арт-директор: Baxtiyorjon Gaziyev."]
+    ],
+    "en": [
+      ["task", "Most shampoos on the shelf are fruity: apple, strawberry, mango. Cover the name and you cannot tell them apart. Diamonds Diaz is a household chemicals factory in Tashkent that sells abroad. For the new ESVIRO shampoo line they set one condition: no fruit."],
+      ["solution", "We studied the market and found unusual herbal scents instead. One plant per shampoo: lavender, sage, nettle and garlic. We showed each plant as a fine line drawing, not a photo. The bottle stays white and one coloured line marks each scent. The label layout is the same everywhere, so the four look like one family."],
+      ["result", "An ESVIRO line that looks premium on shelves abroad too. We built 12 products on this system: shampoos in white and black bottles, and shower gels."],
+      ["team", "Designer: Rahmatulloh. Art director: Baxtiyorjon Gaziyev."]
+    ],
+    "zh": [
+      ["task", "货架上的洗发水大多是果香：苹果、草莓、芒果。遮住名字，就分不出谁是谁。Diamonds Diaz 是塔什干的日化工厂，产品销往国外。对于全新的 ESVIRO 洗发水系列，他们只有一个要求：不要果香。"],
+      ["solution", "我们研究市场后，用少见的草本香型取代果香。每款对应一种植物：薰衣草、鼠尾草、荨麻和大蒜。植物以纤细线描呈现，而非照片。瓶身保持白色，每种香型用一条彩线区分。标签版式完全一致，四款看起来就像一家人。"],
+      ["result", "ESVIRO 系列在国外货架上同样显得高端。基于这套系统，我们完成了 12 款产品：白瓶与黑瓶洗发水以及沐浴露。"],
+      ["team", "设计师：Rahmatulloh。艺术总监：Baxtiyorjon Gaziyev。"]
+    ]
+  },
+  "esviro-perfume": {
+    "ru": [
+      ["task", "Линии ESVIRO нужны были шампуни, которые выделяются ароматом. Четыре продукта должны были отличаться друг от друга на полке и при этом выглядеть одним брендом."],
+      ["solution", "Для всех четырёх мы выбрали чёрный флакон. Каждому аромату дали свой цвет: зелёный, синий, розовый, золотой. Аромат показали тонким линейным рисунком. Порядок на этикетке везде одинаковый."],
+      ["result", "Аромат легко найти по цвету, а вместе все четыре — одна семья: Sandalwood, For Men, For Women, Black Seed."]
+    ],
+    "en": [
+      ["task", "The ESVIRO line needed shampoos that stand out by scent. All four had to differ on the shelf and still look like one brand."],
+      ["solution", "We chose a black bottle for all four. Each scent got one colour: green, blue, pink, gold. A fine line drawing shows the scent, and the label layout is the same on each."],
+      ["result", "The scent is easy to find by colour, and together the four are one family: Sandalwood, For Men, For Women, Black Seed."]
+    ],
+    "zh": [
+      ["task", "ESVIRO 系列需要以香气取胜的洗发水。四款产品在货架上既要彼此不同，又要看得出是同一品牌。"],
+      ["solution", "四款都采用黑色瓶身，每种香型一种颜色：绿、蓝、粉、金。香型以纤细线描表现，标签版式完全一致。"],
+      ["result", "凭颜色就能轻松找到香型，四款合在一起就是一家人：Sandalwood、For Men、For Women、Black Seed。"]
+    ]
+  },
+  "esviro-spa": {
+    "ru": [
+      ["task", "После шампуней ESVIRO компании Diamonds Diaz понадобилась линия гелей для душа. Условие то же: никаких обычных фруктовых ароматов. Четыре геля должны были различаться на полке и выглядеть одним брендом."],
+      ["solution", "Каждому аромату мы дали один мягкий цвет: зелёный, розовый, фиолетовый, голубой. Аромат показали тонким линейным рисунком: кокос, цветок, пузырьки, волна. Порядок на этикетке везде одинаковый."],
+      ["result", "Четыре аромата различаются издалека, а вместе это одна семья: Paradise Holiday, Romantic Bliss, Bubblegum Pop, Ocean Breeze."]
+    ],
+    "en": [
+      ["task", "After the ESVIRO shampoos, Diamonds Diaz needed a shower gel line. The condition was the same: no ordinary fruit scents. The four gels had to differ on the shelf and look like one brand."],
+      ["solution", "Each scent got one soft colour: green, pink, purple, light blue. A fine line drawing shows the scent: coconut, flower, bubbles, wave. The label layout is the same on each."],
+      ["result", "The four scents are told apart from a distance, and together they are one family: Paradise Holiday, Romantic Bliss, Bubblegum Pop, Ocean Breeze."]
+    ],
+    "zh": [
+      ["task", "继 ESVIRO 洗发水之后，Diamonds Diaz 需要一个沐浴露系列。要求相同：不要普通果香。四款沐浴露在货架上要能区分，又要看得出是同一品牌。"],
+      ["solution", "每种香型配一种柔和的颜色：绿、粉、紫、浅蓝。香型以纤细线描表现：椰子、花朵、泡泡、海浪。标签版式完全一致。"],
+      ["result", "四种香型远远就能区分，合在一起就是一家人：Paradise Holiday、Romantic Bliss、Bubblegum Pop、Ocean Breeze。"]
+    ]
+  },
+  "feel-it": {
+    "from": "shunchaki belgi emas",
+    "uz": [
+      ["task", "Feel It ingliz tilida SAT imtihoniga tayyorlaydigan onlayn platforma. Logo uning nima bilan shug'ullanishini ko'rsatib turishi kerak edi."],
+      ["logo", "Belgi kichik kvadratlardan yig'ilgan. Unda uchta g'oya bor: o'sish, qismlarga bo'lib o'rganish va yashirin “F” harfi."],
+      ["result", "Ko'k va oq rangdagi belgi sayt sarlavhasida, ilova ikonkasida va daftar muqovasida ishlaydi."]
+    ],
+    "ru": [
+      ["task", "Feel It — онлайн-платформа для подготовки к экзамену SAT на английском языке. Логотип должен был показывать, чем она занимается."],
+      ["logo", "Знак собран из маленьких квадратов. В нём три идеи: рост, обучение по модулям и скрытая буква «F»."],
+      ["result", "Сине-белый знак работает в шапке сайта, на иконке приложения и на обложке тетради."]
+    ],
+    "en": [
+      ["task", "Feel It is an online platform that prepares students for the SAT in English. The logo had to show what it does."],
+      ["logo", "The mark is built from small squares and holds three ideas: growth, learning in modules and a hidden letter “F”."],
+      ["result", "The blue-and-white mark works in the site header, the app icon and on a notebook cover."]
+    ],
+    "zh": [
+      ["task", "Feel It 是一个用英语备考 SAT 的在线平台。标志需要让人看出它的业务。"],
+      ["logo", "标志由小方块组成，蕴含三个概念：成长、模块化学习，以及隐藏的字母“F”。"],
+      ["result", "蓝白标志适用于网站页眉、应用图标和笔记本封面。"]
+    ]
+  },
+  "fidda-by-sevara-kumush-brendi": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "Do'kon yillar davomida “Sevara Silver” nomi bilan chet eldan kumush taqinchoqlar olib kelib sotardi. Bu nomni patentlab bo'lmasdi."],
+      ["name", "FIDDA nomini tanladik. Arabchada “kumush” degani: talaffuzi oson va mahsulotning o'zini aytib turadi."],
+      ["logo", "Belgi kumush taqinchoqning yuqoridan ko'rinishidan olingan, o'rtasida yulduzsimon shakl turadi."],
+      ["identity", "Yalpiz-yashil rang va nafis serif shrift tanladik. Quti, paket, vizitka va mijozlar bilan yozishish uchun stikerlar shu uslubda. Nom va logotip ro'yxatdan o'tkazishga topshirildi."]
+    ],
+    "ru": [
+      ["task", "Магазин много лет привозил и продавал серебряные украшения под именем Sevara Silver. Запатентовать это имя было нельзя."],
+      ["name", "Мы выбрали имя FIDDA. По-арабски это «серебро»: легко произнести и сразу понятно, о чём бренд."],
+      ["logo", "Знак взят из вида серебряного украшения сверху, в центре — форма звезды."],
+      ["identity", "Выбрали мятный цвет и изящный шрифт с засечками. В этом стиле сделаны коробка, пакет, визитка и стикеры для переписки с клиентами. Имя и логотип переданы на регистрацию."]
+    ],
+    "en": [
+      ["task", "For years the shop imported and sold silver jewellery as Sevara Silver. That name could not be registered as a trademark."],
+      ["name", "We chose the name FIDDA. It is Arabic for “silver”: easy to say, and it tells you what the brand sells."],
+      ["logo", "The mark comes from a silver ornament seen from above, with a star shape in the centre."],
+      ["identity", "We chose a mint green and a fine serif typeface. The box, bag, business card and stickers for chatting with customers all follow this style. The name and logo were submitted for registration."]
+    ],
+    "zh": [
+      ["task", "多年来，这家店以 Sevara Silver 之名进口并销售银饰，但这个名称无法注册为商标。"],
+      ["name", "我们选定了 FIDDA 这个名字，在阿拉伯语中意为“银”：易于发音，也直接说明了产品。"],
+      ["logo", "标志源自银饰的俯视图，中央是星形图案。"],
+      ["identity", "我们选用薄荷绿和精致的衬线字体。包装盒、购物袋、名片以及与顾客聊天用的贴纸都采用这一风格。名称和标志已提交注册。"]
+    ]
+  },
+  "geonest": {
+    "from": "baham koʻrmoqchiman",
+    "uz": [
+      ["task", "Geonest Engineering muhandislik, geologiya va landshaft loyihalash bilan shug'ullanadi. Murakkab sohani sodda va zamonaviy ko'rsatish kerak edi."],
+      ["name", "Ishni nomdan boshladik va patentdan o'tadigan nom ishlab chiqdik."],
+      ["logo", "“G” harfi relyef va yer qatlamlari chiziqlari bilan birlashgan. Bu kompaniyaning yer bilan bog'liq ishini ko'rsatadi."],
+      ["identity", "Logotip chiziqlaridan naqsh chiqardik. U blankalarda, ish kiyimida va mashinalarda takrorlanadi. To'q kulrang barqarorlikni bildiradi, sariq esa e'tiborni tortadi."]
+    ],
+    "ru": [
+      ["task", "Geonest Engineering занимается инженерией, геологией и ландшафтным проектированием. Сложную сферу нужно было показать просто и современно."],
+      ["name", "Начали с имени и разработали название, которое проходит патентование."],
+      ["logo", "Буква «G» соединена с линиями рельефа и слоёв земли. Так видно, что работа компании связана с землёй."],
+      ["identity", "Из линий логотипа мы вывели узор. Он повторяется на бланках, рабочей одежде и машинах. Тёмно-серый говорит об устойчивости, жёлтый привлекает внимание."]
+    ],
+    "en": [
+      ["task", "Geonest Engineering works in engineering, geology and landscape design. A complex field had to look simple and modern."],
+      ["name", "We began with the name and developed one that can be registered as a trademark."],
+      ["logo", "The letter “G” merges with the lines of terrain and layers of earth, showing that the company works with the land."],
+      ["identity", "We drew a pattern from the logo lines. It repeats on letterheads, workwear and vehicles. Dark grey signals stability; yellow draws attention."]
+    ],
+    "zh": [
+      ["task", "Geonest Engineering 从事工程、地质和景观设计。复杂的行业需要呈现得简洁而现代。"],
+      ["name", "我们从名称入手，拟定了一个可以注册为商标的名字。"],
+      ["logo", "字母“G”与地形和地层线条相融合，体现公司与土地相关的工作。"],
+      ["identity", "我们从标志线条中提取图案，用于信纸、工作服和车辆。深灰代表稳固，黄色吸引目光。"]
+    ]
+  },
+  "jafiko-light-brend-identifikatsiyasi": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "Jafiko Light yoritish vositalari bilan ishlaydi. Bizga kelganda peshtoq uchun 11 metrlik bo'rtma harflar buyurtma qilingan, logotipning o'zi esa hali tayyor emas edi. Avval logotipni to'g'rilashga kelishdik."],
+      ["logo", "Yangi belgi lyustra va “J” harfidan yig'ilgan. Ranglari to'q ko'k va oltin."],
+      ["identity", "Shu uslubni bayroq, sumka, kiyim, transport, paket va daftarga qo'lladik."]
+    ],
+    "ru": [
+      ["task", "Jafiko Light работает с освещением. Когда компания пришла к нам, для фасада уже заказали объёмные буквы длиной 11 метров, а сам логотип ещё не был готов к этому. Договорились сначала исправить логотип."],
+      ["logo", "Новый знак собран из люстры и буквы «J». Цвета — тёмно-синий и золотой."],
+      ["identity", "Этот стиль мы применили на флагах, сумках, одежде, транспорте, пакетах и блокнотах."]
+    ],
+    "en": [
+      ["task", "Jafiko Light works with lighting. When the company came to us, 11-metre raised letters had already been ordered for the facade, but the logo itself was not ready for that. We agreed to fix the logo first."],
+      ["logo", "The new mark combines a chandelier and the letter “J”. The colours are navy and gold."],
+      ["identity", "We applied the style to flags, bags, clothing, vehicles, packaging and notebooks."]
+    ],
+    "zh": [
+      ["task", "Jafiko Light 从事照明业务。他们找到我们时，已为门面订购了 11 米长的立体字，但标志本身还不成熟。我们商定先把标志做好。"],
+      ["logo", "新标志由吊灯和字母“J”组合而成，配色为深蓝与金色。"],
+      ["identity", "我们将这一风格应用于旗帜、手提袋、服装、车辆、包装袋和笔记本。"]
+    ]
+  },
+  "macsfera": {
+    "ru": [
+      ["task", "Магазины техники похожи: белые полки, серые стены. Как покупателю запомнить именно ваш? Macsfera — магазин техники и сервис. Наша задача: сделать его чёрно-белым, простым и запоминающимся."],
+      ["solution", "Мы разработали собственный знак из линий. Логотип, форму и пакет сделали в одном стиле и перенесли его на фасад, флаг, бейдж и кружку."],
+      ["result", "От входа в магазин до пакета всё с одного взгляда читается как Macsfera."],
+      ["team", "Дизайнер: Mukhammadjon Latifjonov. Арт-директор: Baxtiyorjon Gaziyev."]
+    ],
+    "en": [
+      ["task", "Electronics stores look alike: white shelves, grey walls. How does a customer remember yours? Macsfera is an electronics store and service centre. Our task: make it black and white, simple and memorable."],
+      ["solution", "We developed a distinctive mark made of lines. The logo, uniform and bag share one style, which we carried over to the facade, flag, badge and mug."],
+      ["result", "From the storefront to the bag, everything reads as Macsfera at a glance."],
+      ["team", "Designer: Mukhammadjon Latifjonov. Art director: Baxtiyorjon Gaziyev."]
+    ],
+    "zh": [
+      ["task", "电子产品店大多相似：白色货架，灰色墙面。顾客怎样记住你的店？Macsfera 是一家电子产品店兼维修中心，我们的任务是让它黑白分明、简洁而难忘。"],
+      ["solution", "我们设计了由线条构成的独特标志。标志、制服和购物袋风格统一，并延伸到门面、旗帜、胸牌和马克杯。"],
+      ["result", "从店门口到购物袋，一眼就能认出是 Macsfera。"],
+      ["team", "设计师：Mukhammadjon Latifjonov。艺术总监：Baxtiyorjon Gaziyev。"]
+    ]
+  },
+  "marka-one": {
+    "ru": [
+      ["", "На вывеске для надписи много места, а на груди футболки нужна компактная композиция. Поэтому логотип Marka One мы подготовили в двух версиях: в горизонтальной имя стоит рядом с леопардом, в вертикальной — под ним."],
+      ["", "Сколько места оставлять вокруг знака, определяет буква «M» из названия. В брендбуке эта мера показана для обеих версий."],
+      ["", "Мы проверили знак на чёрном и белом фоне и выбрали переход от жёлтого к тёмно-оранжевому. Для текста взяли шрифт Stara. Повторив изображение леопарда, получили узор по низу футболки."],
+      ["", "Цифры в профиле Instagram даны для макета. Здесь мы показали, как леопард в круге выглядит на маленьком фото профиля."]
+    ],
+    "en": [
+      ["", "A shop sign has plenty of room for lettering, while the chest of a T-shirt needs a compact layout. So we prepared the Marka One logo in two versions: in the horizontal one the name sits beside the leopard, in the vertical one below it."],
+      ["", "The letter “M” in the name sets how much space to leave around the mark. The brandbook shows this measure for both versions."],
+      ["", "We tested the mark on black and white and chose a gradient from yellow to deep orange. The typeface is Stara. Repeating the leopard gave us the pattern along the hem of the T-shirt."],
+      ["", "The figures in the Instagram profile are for the mock-up only. It shows how the leopard in a circle looks as a small profile picture."]
+    ],
+    "zh": [
+      ["", "店招上有充足的空间放文字，而 T 恤胸前需要紧凑的构图。因此 Marka One 标志有两种版式：横版中名称位于豹子旁边，竖版中位于豹子下方。"],
+      ["", "标志四周的留白以名称中的字母“M”为单位，品牌手册中为两种版式都标明了这一尺寸。"],
+      ["", "我们在黑底和白底上测试标志，选定由黄到深橙的渐变色，文字使用 Stara 字体。重复豹子图案，便得到 T 恤下摆的花纹。"],
+      ["", "Instagram 主页中的数字仅用于样机展示，此处呈现的是圆形豹子标志作为小头像的效果。"]
+    ]
+  },
+  "master-mould-logotip": {
+    "ru": [
+      ["", "Master Mould производит металлические пресс-формы для производства пластика. И знак выглядит так, будто вырезан из металлического блока."],
+      ["", "В основе — буква «M»: с неё начинаются и Master, и Mould. Срезанные углы напоминают внутренние каналы формы."],
+      ["", "Мы подготовили горизонтальную, вертикальную версии и отдельный знак. Затем применили их на рабочей одежде, визитке, флажке, бланке и постах в соцсетях. Везде — оранжевый и чёрный."]
+    ],
+    "en": [
+      ["", "Master Mould makes metal moulds for the plastics industry, and its mark looks as if it were cut from a block of metal."],
+      ["", "It is based on the letter “M”, the first letter of both Master and Mould. The cut corners recall the inner channels of a mould."],
+      ["", "We prepared horizontal, vertical and symbol-only versions, then applied them to workwear, a business card, a pennant, a letterhead and social media posts. Orange and black run through all of them."]
+    ],
+    "zh": [
+      ["", "Master Mould 为塑料行业生产金属模具，它的标志也像是从金属块上切割而成。"],
+      ["", "标志以字母“M”为基础，Master 和 Mould 都以它开头。切去的边角让人想起模具的内部流道。"],
+      ["", "我们准备了横版、竖版和单独图形三种版式，并应用于工作服、名片、小旗、信纸和社交媒体帖子，统一使用橙色和黑色。"]
+    ]
+  },
+  "mercato": {
+    "ru": [
+      ["task", "На складе стоят десятки одинаковых картонных коробок. Без знака не поймёшь, где чья, пока не прочтёшь надпись. Mercato поставляет решения для пищевой промышленности. Наша задача: чтобы бренд узнавали с одного взгляда от склада до фургона."],
+      ["solution", "Мы разработали логотип и его цветовые версии. Определили систему зелёного и жёлтого цветов и применили её на фургоне, воротах склада, коробках и пакетах."],
+      ["result", "Логотип читается на белом, чёрном, зелёном и жёлтом фоне."]
+    ],
+    "en": [
+      ["task", "Dozens of identical cardboard boxes stand in a warehouse. Without a mark you cannot tell whose is whose until you read the text. Mercato provides solutions for the food industry. Our task: make the brand recognisable at a glance from warehouse to van."],
+      ["solution", "We developed the logo and its colour versions, set a green and yellow colour system and applied it to the van, warehouse gate, boxes and bags."],
+      ["result", "The logo reads on white, black, green and yellow backgrounds."]
+    ],
+    "zh": [
+      ["task", "仓库里堆着几十个一模一样的纸箱，没有标志，不看文字就分不清是谁的。Mercato 为食品工业提供解决方案，我们的任务是让品牌从仓库到货车都能一眼认出。"],
+      ["solution", "我们设计了标志及其多种配色版本，确立绿黄色彩系统，并应用于货车、仓库大门、纸箱和包装袋。"],
+      ["result", "标志在白、黑、绿、黄底色上都清晰可辨。"]
+    ]
+  },
+  "muborak": {
+    "ru": [
+      ["task", "Muborak Club — клуб предпринимателей, его девиз — «Дом предпринимателей». Нужен был знак, который одинаково хорошо смотрится на бейдже участника, на вывеске и на сцене."],
+      ["logo", "Буквы «M» стоят по кругу и складываются в солнце. Знак работает и рядом с именем, и отдельно."],
+      ["identity", "Белый и золотисто-песочный цвета перешли на визитку, бейдж, ленту, ежедневник, ручку, кружку, тюбетейку, футболку, микрофон, вывеску и флаг."]
+    ],
+    "en": [
+      ["task", "Muborak Club is a club for entrepreneurs; its motto is “The home of entrepreneurs”. It needed a mark that works equally well on a member badge, a sign and a stage."],
+      ["logo", "Letters “M” stand in a circle and form a sun. The mark works both beside the name and on its own."],
+      ["identity", "White and sandy gold carried over to the business card, badge, lanyard, notebook, pen, mug, skullcap, T-shirt, microphone, sign and flag."]
+    ],
+    "zh": [
+      ["task", "Muborak Club 是一家企业家俱乐部，口号是“企业家之家”。它需要一个在会员证、招牌和舞台上都同样出色的标志。"],
+      ["logo", "多个字母“M”围成一圈，组成太阳的形状。标志既可与名称并用，也可单独使用。"],
+      ["identity", "白色与沙金色延伸到名片、会员证、挂绳、笔记本、笔、马克杯、花帽、T 恤、话筒、招牌和旗帜。"]
+    ]
+  },
+  "parfino": {
+    "from": "Maqsadli auditoriya",
+    "uz": [
+      ["task", "Do'kon LA'ROMA mahsulot brendi nomi bilan ishlab kelgan. Lekin bu nom do'konniki emas edi, rastada esa boshqa brendlarning parfyumeriya, kosmetika, tozalik va parvarish vositalari ham bor edi. Hammasini birlashtiradigan o'z nomi kerak edi."],
+      ["name", "Yangi nom — PARFINO. Endi do'kon boshqa ishlab chiqaruvchining nomi ortida turmaydi."],
+      ["identity", "Logotip, brend ranglari va grafik elementlarni ishlab chiqdik. Ularni qadoq, reklama va boshqa materiallarga qo'lladik."],
+      ["patent", "Tovar belgisi davlat ro'yxatidan o'tdi, guvohnoma olindi."]
+    ],
+    "ru": [
+      ["task", "Магазин работал под именем товарного бренда LA'ROMA. Но это имя магазину не принадлежало, а на полках были парфюмерия, косметика, средства гигиены и ухода и других брендов. Нужно было собственное имя, которое объединит всё."],
+      ["name", "Новое имя — PARFINO. Теперь магазин не стоит за именем чужого производителя."],
+      ["identity", "Мы разработали логотип, фирменные цвета и графические элементы. Применили их на упаковке, в рекламе и на других материалах."],
+      ["patent", "Товарный знак прошёл государственную регистрацию, свидетельство получено."]
+    ],
+    "en": [
+      ["task", "The shop traded under the product brand name LA'ROMA. But the name did not belong to the shop, and its shelves also held perfume, cosmetics, hygiene and care products from other brands. It needed a name of its own to unite them all."],
+      ["name", "The new name is PARFINO. The shop no longer stands behind another manufacturer's name."],
+      ["identity", "We designed the logo, brand colours and graphic elements, and applied them to packaging, advertising and other materials."],
+      ["patent", "The trademark passed state registration and the certificate has been issued."]
+    ],
+    "zh": [
+      ["task", "这家店一直使用产品品牌 LA'ROMA 的名称，但这个名字并不属于店铺，货架上还有其他品牌的香水、化妆品、清洁和护理用品。它需要一个能统领全部商品的自有名称。"],
+      ["name", "新名称是 PARFINO。店铺不再依附于其他厂商的名字。"],
+      ["identity", "我们设计了标志、品牌色彩和图形元素，并应用于包装、广告和其他物料。"],
+      ["patent", "商标已通过国家注册，并取得证书。"]
+    ]
+  },
+  "perfona-logotip-va-brending": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "Perfona mobil ilovalar va veb-saytlar ishlab chiqadigan IT startap. Unga kichik ekranda ham o'qiladigan sodda belgi kerak edi."],
+      ["logo", "Ko'k doira ichida qiya “p” harfi turadi. G'oyasi — tanganing bankomatga tushishi va tezlik."],
+      ["identity", "Belgi atrofida ko'k gradientlar, shrift va ikonkalar to'plamini ishlab chiqdik. Ular ilovada ham, reklama postida ham bir xil ishlaydi."]
+    ],
+    "ru": [
+      ["task", "Perfona — IT-стартап, который делает мобильные приложения и сайты. Ему нужен был простой знак, который читается и на маленьком экране."],
+      ["logo", "В синем круге — наклонная буква «p». Идея — монета, падающая в банкомат, и скорость."],
+      ["identity", "Вокруг знака мы собрали синие градиенты, шрифт и набор иконок. Они одинаково работают и в приложении, и в рекламном посте."]
+    ],
+    "en": [
+      ["task", "Perfona is an IT startup that builds mobile apps and websites. It needed a simple mark that reads even on a small screen."],
+      ["logo", "A slanted letter “p” sits in a blue circle. The idea: a coin dropping into a cash machine, and speed."],
+      ["identity", "Around the mark we built blue gradients, a typeface and a set of icons. They work equally well in an app and in an ad post."]
+    ],
+    "zh": [
+      ["task", "Perfona 是一家开发手机应用和网站的 IT 初创公司，需要一个在小屏幕上也清晰可辨的简洁标志。"],
+      ["logo", "蓝色圆形中是一个倾斜的字母“p”，创意来自硬币落入取款机的瞬间与速度感。"],
+      ["identity", "围绕标志，我们设计了蓝色渐变、字体和一套图标，在应用和广告帖子中同样适用。"]
+    ]
+  },
+  "petron-polymer-brendini-yaratish": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "Kompaniya polimer xomashyosi bozorida ishlaydi. Unga sanoat ruhidagi, esda qoladigan nom va jiddiy ko'rinish kerak edi."],
+      ["name", "Ishni nomdan boshladik: PETRON POLYMER."],
+      ["logo", "Belgi polimer zanjirini eslatadi: bir-biriga ulangan halqalar aylana hosil qiladi."],
+      ["identity", "Ko'k va oq rangdagi uslubni bayroq, konteyner, krujka, brelok va ofis buyumlariga qo'lladik. Ijtimoiy tarmoqlar uchun post dizaynlarini ham tayyorladik."]
+    ],
+    "ru": [
+      ["task", "Компания работает на рынке полимерного сырья. Ей нужны были запоминающееся имя с промышленным характером и серьёзный вид."],
+      ["name", "Начали с имени: PETRON POLYMER."],
+      ["logo", "Знак напоминает полимерную цепь: соединённые звенья образуют круг."],
+      ["identity", "Сине-белый стиль мы применили на флагах, контейнерах, кружках, брелоках и офисных предметах. Подготовили и дизайн постов для соцсетей."]
+    ],
+    "en": [
+      ["task", "The company works in the polymer raw materials market. It needed a memorable name with an industrial character and a serious look."],
+      ["name", "We started with the name: PETRON POLYMER."],
+      ["logo", "The mark recalls a polymer chain: linked rings form a circle."],
+      ["identity", "We applied the blue-and-white style to flags, containers, mugs, key rings and office items, and prepared social media post designs."]
+    ],
+    "zh": [
+      ["task", "该公司从事聚合物原料贸易，需要一个带有工业气质、容易记住的名称和稳重的形象。"],
+      ["name", "我们从名称入手：PETRON POLYMER。"],
+      ["logo", "标志让人想起聚合物链：相连的圆环组成一个圆形。"],
+      ["identity", "蓝白风格应用于旗帜、集装箱、马克杯、钥匙扣和办公用品，我们还设计了社交媒体帖子。"]
+    ]
+  },
+  "prime-fit-brend-identikasi": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "Mijoz nima xohlashini taxminan bilardi, lekin aniq aytib berolmasdi. Qisqa brifdan keyin bir nechta yo'nalishda variant tayyorladik."],
+      ["logo", "Tanlangan belgida yuguruvchi, zinapoya va “P” harfi birlashgan. Shiori uch so'z: Push. Power. Peak."],
+      ["identity", "To'q yashil va moviy-yashil ranglar sport kiyimi, sumka, suv shishasi, bilaguzuk, bilbord va telefon ilovasida bir xil ishlaydi."]
+    ],
+    "ru": [
+      ["task", "Клиент примерно представлял, чего хочет, но не мог сказать точно. После короткого брифа мы подготовили варианты в нескольких направлениях."],
+      ["logo", "В выбранном знаке соединились бегун, лестница и буква «P». Девиз — три слова: Push. Power. Peak."],
+      ["identity", "Тёмно-зелёный и бирюзовый одинаково работают на спортивной одежде, сумке, бутылке для воды, браслете, билборде и в приложении."]
+    ],
+    "en": [
+      ["task", "The client knew roughly what they wanted but could not put it into words. After a short brief we prepared options in several directions."],
+      ["logo", "The chosen mark combines a runner, a staircase and the letter “P”. The slogan is three words: Push. Power. Peak."],
+      ["identity", "Dark green and turquoise work the same way on sportswear, a bag, a water bottle, a wristband, a billboard and the phone app."]
+    ],
+    "zh": [
+      ["task", "客户大致知道自己想要什么，却说不清楚。经过简短沟通，我们准备了多个方向的方案。"],
+      ["logo", "选定的标志融合了跑者、阶梯和字母“P”，口号只有三个词：Push. Power. Peak."],
+      ["identity", "深绿与青绿在运动服、背包、水瓶、手环、广告牌和手机应用上效果一致。"]
+    ]
+  },
+  "r-studio-brend-logotipi": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "R Studio to'y va tadbirlar tashkil qiladi. Logotip nozik did va har bir mijozga alohida e'tiborni bildirishi kerak edi."],
+      ["logo", "Asosiy belgi — qo'lda yozilgandek “R” harfi. Ranglar faqat oq va qora, kompozitsiya sodda."],
+      ["identity", "Logotipni ko'krak nishoni, xodimlar kiyimi va Instagram sahifasida ko'rsatdik."]
+    ],
+    "ru": [
+      ["task", "R Studio организует свадьбы и мероприятия. Логотип должен был передать тонкий вкус и внимание к каждому клиенту."],
+      ["logo", "Главный знак — буква «R», будто написанная от руки. Только белый и чёрный цвета, простая композиция."],
+      ["identity", "Мы показали логотип на значке, одежде сотрудников и странице в Instagram."]
+    ],
+    "en": [
+      ["task", "R Studio organises weddings and events. The logo had to convey refined taste and attention to every client."],
+      ["logo", "The main mark is a letter “R” that looks handwritten. Only black and white, with a simple layout."],
+      ["identity", "We showed the logo on a lapel pin, staff clothing and the Instagram page."]
+    ],
+    "zh": [
+      ["task", "R Studio 承办婚礼和各类活动。标志需要传达细腻的品味和对每位客户的用心。"],
+      ["logo", "主标志是手写风格的字母“R”，只用黑白两色，构图简洁。"],
+      ["identity", "我们展示了标志在胸针、员工服装和 Instagram 主页上的效果。"]
+    ]
+  },
+  "rashmilk": {
+    "ru": [
+      ["task", "Сырки MIRO должны были выделяться на полке магазина. И ещё одно условие: четыре вкуса смотрятся одной семьёй."],
+      ["solution", "Для упаковки сырка мы выбрали чёрный цвет, он придаёт продукту премиальный вид. Логотип MIRO стоит в центре. У каждого вкуса свой цвет и фрукт, а сам продукт показан аппетитно. Упаковка молока — на белом фоне, с кувшином и горами."],
+      ["delivered", "Мы разработали концепцию упаковки, адаптировали её для четырёх вкусов и передали макеты, готовые к печати."]
+    ],
+    "en": [
+      ["task", "MIRO curd snacks had to stand out on the shop shelf. One more condition: the four flavours had to look like one family."],
+      ["solution", "We chose black for the curd snack packs, which gives the product a premium look. The MIRO logo sits in the centre. Each flavour has its own colour and fruit, and the product itself looks appetising. The milk cartons are white, with a jug and mountains."],
+      ["delivered", "We developed the packaging concept, adapted it to four flavours and handed over print-ready files."]
+    ],
+    "zh": [
+      ["task", "MIRO 奶酪棒需要在货架上脱颖而出。还有一个条件：四种口味要看起来像一家人。"],
+      ["solution", "奶酪棒包装选用黑色，让产品更显高端，MIRO 标志位于中央。每种口味有自己的颜色和水果，产品本身看起来十分诱人。牛奶包装为白底，配以陶罐和山峦。"],
+      ["delivered", "我们完成了包装概念，将其适配到四种口味，并交付了可直接印刷的文件。"]
+    ]
+  },
+  "revo": {
+    "ru": [
+      ["name", "Мы разработали для клиента имя бренда международного уровня — Revo."],
+      ["packaging", "Коробки в одном стиле: чёрный фон, сверху логотип Revo, рядом сам подшипник. Каждый вид отличается своим цветом и рисунком. Кроме чёрных коробок есть и вариант в цвете картона."]
+    ],
+    "en": [
+      ["name", "We developed an international-level brand name for the client: Revo."],
+      ["packaging", "The boxes share one style: a black background, the Revo logo on top and the bearing itself beside it. Each type has its own colour and picture. Besides the black boxes there is a cardboard-coloured version."]
+    ],
+    "zh": [
+      ["name", "我们为客户拟定了面向国际的品牌名称：Revo。"],
+      ["packaging", "包装盒风格统一：黑色底，上方是 Revo 标志，旁边是轴承本身。每种型号以各自的颜色和图案区分。除黑色盒子外，还有纸板原色版本。"]
+    ]
+  },
+  "rubi-gold": {
+    "ru": [
+      ["", "В логотипе Rubi Gold говорит само кольцо: сверху бриллиант, снизу имя."],
+      ["", "Из треугольной грани бриллианта мы вывели узор. Он повторяется на пакете, подставке в витрине и упаковке. Бренд узнаётся даже там, где логотипа не видно."],
+      ["", "Цвета — тёмно-красный и золотой. В этом стиле выполнены вывеска, торговая точка, коробка, бархатный мешочек, бирка, сертификат и одежда сотрудников."]
+    ],
+    "en": [
+      ["", "In the Rubi Gold logo the ring speaks for itself: a diamond on top, the name below."],
+      ["", "We drew a pattern from the triangular facet of the diamond. It repeats on the bag, the display stand and the packaging, so the brand is recognisable even where the logo is not visible."],
+      ["", "The colours are deep red and gold. The shop sign, sales point, box, velvet pouch, tag, certificate and staff clothing all follow this style."]
+    ],
+    "zh": [
+      ["", "在 Rubi Gold 的标志里，戒指自己会说话：上方是钻石，下方是名称。"],
+      ["", "我们从钻石的三角切面中提取图案，用于购物袋、橱窗展台和包装。即使看不到标志，也能认出品牌。"],
+      ["", "配色为深红与金色。店招、销售点、首饰盒、丝绒袋、吊牌、证书和员工服装都采用这一风格。"]
+    ]
+  },
+  "rutera-brending-va-patent": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "Kompaniya ko'p yillardan beri taniqli brendlar mahsulotini ombordan do'kongacha yetkazadi. O'zining nomi esa yo'q edi: mashinada belgi yo'q, formada hech narsa yo'q. Hamkorlar uni faqat boshqa brendlar orqali tanirdi."],
+      ["name", "Rutera — Route va Era so'zlaridan: yo'l va davr. Aytishga oson, xalqaro bozorda ham tushunarli."],
+      ["logo", "Belgida yo'l shakli va chaqmoq birlashgan: yo'nalish va tezlik."],
+      ["identity", "To'q yashil va yorqin moviy ranglar mashina, forma, vizitka, konvert, quti lentasi va bannerda takrorlanadi. Qoidalar brendbukda yozilgan."],
+      ["patent", "Oxirida nomni patentladik. Nomdan patentgacha hammasi 2 oy davom etdi."]
+    ],
+    "ru": [
+      ["task", "Компания много лет доставляет товары известных брендов со склада в магазины. Но собственного имени у неё не было: на машинах нет знака, на форме нет ничего. Партнёры знали её только через чужие бренды."],
+      ["name", "Rutera — от слов Route и Era: путь и эпоха. Легко произнести, понятно и на международном рынке."],
+      ["logo", "В знаке соединились форма дороги и молния: направление и скорость."],
+      ["identity", "Тёмно-зелёный и яркий бирюзовый повторяются на машинах, форме, визитке, конверте, ленте для коробок и баннере. Правила записаны в брендбуке."],
+      ["patent", "В конце мы запатентовали имя. От названия до патента весь путь занял 2 месяца."]
+    ],
+    "en": [
+      ["task", "For many years the company has delivered well-known brands from warehouse to shop. It had no name of its own: no mark on the vehicles, nothing on the uniforms. Partners knew it only through other brands."],
+      ["name", "Rutera comes from Route and Era: road and time. It is easy to say and clear on the international market."],
+      ["logo", "The mark combines the shape of a road and a lightning bolt: direction and speed."],
+      ["identity", "Dark green and bright turquoise repeat on vehicles, uniforms, business cards, envelopes, box tape and banners. The rules are set out in the brandbook."],
+      ["patent", "Finally, we registered the name. From naming to trademark, the whole project took 2 months."]
+    ],
+    "zh": [
+      ["task", "多年来，这家公司把知名品牌的产品从仓库送到商店，自己却没有名字：车上没有标志，制服上什么也没有。合作伙伴只能通过别人的品牌认识它。"],
+      ["name", "Rutera 取自 Route 与 Era：道路与时代。发音简单，在国际市场上也易于理解。"],
+      ["logo", "标志将道路造型与闪电结合：方向与速度。"],
+      ["identity", "深绿与亮青色贯穿车辆、制服、名片、信封、封箱胶带和横幅，使用规则写入品牌手册。"],
+      ["patent", "最后我们完成了名称注册。从命名到商标，整个项目历时 2 个月。"]
+    ]
+  },
+  "sarmilk": {
+    "ru": [
+      ["task", "У компании не было ни логотипа, ни единого дизайна. Каждый материал выглядел по-своему."],
+      ["logo", "В логотипе соединились буква «S» и волны. Волна — это молоко и натуральность. Синий цвет означает доверие, белый — чистоту."],
+      ["identity", "Мы подготовили дизайн для машин, одежды сотрудников, сумок, блокнотов, ручек, упаковки и постов в Instagram."],
+      ["guide", "Правила использования логотипа и цветов мы записали и передали компании в виде руководства."]
+    ],
+    "en": [
+      ["task", "The company had neither a logo nor a common design. Every item looked different."],
+      ["logo", "The logo joins the letter “S” with waves. The wave stands for milk and naturalness. Blue means trust, white means purity."],
+      ["identity", "We prepared designs for vehicles, staff clothing, bags, notebooks, pens, packaging and Instagram posts."],
+      ["guide", "We wrote down how to use the logo and colours and handed the rules over to the company as a guide."]
+    ],
+    "zh": [
+      ["task", "公司既没有标志，也没有统一的设计，每种物料看起来都不一样。"],
+      ["logo", "标志将字母“S”与波浪结合。波浪代表牛奶与天然，蓝色代表信任，白色代表纯净。"],
+      ["identity", "我们为车辆、员工服装、手提袋、笔记本、笔、包装和 Instagram 帖子完成了设计。"],
+      ["guide", "我们把标志和色彩的使用方法写成手册，交付给公司。"]
+    ]
+  },
+  "savod": {
+    "from": "ovoz va qiyofaga ega",
+    "uz": [
+      ["task", "O'quv markazi Iyman Academy nomi bilan ishlardi. Yangi qonun talabiga ko'ra nomida diniy so'z bo'lgan markaz reklama qila olmasdi. Eski nomni almashtirish kerak bo'ldi."],
+      ["name", "Yangi nom — SAVOD. Sodda, hammaga tushunarli va ta'lim haqida ekani darrov bilinadi. Domen va ijtimoiy tarmoqlarda bo'sh edi, patentga topshirish mumkin edi."],
+      ["logo", "Logotip ochiq kitob shaklidan olingan va yo'nalishga qarab o'zgaradi. Arab tili, ingliz tili, rus tili va tibbiyot yo'nalishlarining har birida o'z ranglari bor."],
+      ["identity", "Asosiy rang binafsha, u ta'lim sohasida kam uchraydi. Shrift sodda va o'qishga oson. Shu uslubda bilbord, banner, bayroq, kitob, ID-karta va sovg'a buyumlarini tayyorladik."]
+    ],
+    "ru": [
+      ["task", "Учебный центр работал под именем Iyman Academy. По новым требованиям закона центр с религиозным словом в названии не мог давать рекламу. Старое имя пришлось сменить."],
+      ["name", "Новое имя — SAVOD («грамота»). Простое, понятное всем, и сразу ясно, что речь об образовании. Домен и имена в соцсетях были свободны, название можно было подать на патент."],
+      ["logo", "Логотип вырос из формы открытой книги и меняется в зависимости от направления. У арабского, английского, русского языков и медицины — свои цвета."],
+      ["identity", "Основной цвет — фиолетовый, в образовании он встречается редко. Шрифт простой и легко читается. В этом стиле мы подготовили билборды, баннеры, флаги, книги, ID-карты и сувениры."]
+    ],
+    "en": [
+      ["task", "The learning centre traded as Iyman Academy. Under new legal requirements, a centre with a religious word in its name could not advertise, so the old name had to go."],
+      ["name", "The new name is SAVOD (“literacy”). It is simple, clear to everyone and instantly about education. The domain and social media handles were free, and the name could be filed for a trademark."],
+      ["logo", "The logo grew out of an open book and changes with the subject. Arabic, English, Russian and Medicine each have their own colours."],
+      ["identity", "The main colour is purple, which is rare in education. The typeface is simple and easy to read. In this style we prepared billboards, banners, flags, books, ID cards and merchandise."]
+    ],
+    "zh": [
+      ["task", "这家培训中心原名 Iyman Academy。根据新的法规要求，名称中带有宗教词汇的机构不能投放广告，因此必须更名。"],
+      ["name", "新名称是 SAVOD（意为“识字”）。简单易懂，一听就知道与教育有关。域名和社交账号均可使用，名称也可以申请商标。"],
+      ["logo", "标志源自翻开的书本，并随课程方向变化。阿拉伯语、英语、俄语和医学各有自己的配色。"],
+      ["identity", "主色为紫色，在教育行业并不多见。字体简洁易读。我们以这一风格制作了广告牌、横幅、旗帜、书籍、证件卡和周边礼品。"]
+    ]
+  },
+  "shirona": {
+    "from": "Registonni logoga yashirdim",
+    "uz": [
+      ["task", "Shirona — Samarqanddagi shirinliklar uyi. Tug'ilgan kun torti ham, ertalabki kruassan ham shu yerda. Bunday joylar ko'p, shuning uchun u bir ko'rishda esda qolishi va “o'zimizniki” degan his berishi kerak edi."],
+      ["logo", "Registonni logotipga yashirdik. “n” harfi va ustidagi chiziq birga madrasa peshtoqini eslatadi. Darrov sezilmaydi, lekin sezgan odam jilmayadi."],
+      ["identity", "Milliy naqshni piksel uslubida qayta chizdik. Likopchada logotip yo'q, lekin baribir Shirona ekani bilinadi. Ranglar vitrinadagidek: kruassan, shokolad, qaymoq. Hammasini bitta gap bog'laydi: “Har bir shirinlikda mehr bor!”"],
+      ["delivered", "Nom, logotip, naqsh, ranglar, qadoq, sovg'a buyumlari, bosma materiallar, fasad va brendbuk."]
+    ],
+    "ru": [
+      ["task", "Shirona — дом сладостей в Самарканде. Здесь и торт на день рождения, и утренний круассан. Таких мест много, поэтому Shirona должна была запомниться с первого взгляда и ощущаться «своей»."],
+      ["logo", "Мы спрятали в логотипе Регистан. Буква «n» и черта над ней вместе напоминают портал медресе. Замечаешь не сразу, но, заметив, улыбаешься."],
+      ["identity", "Национальный узор мы перерисовали в пиксельном стиле. На блюдце нет логотипа, но всё равно ясно, что это Shirona. Цвета — как на витрине: круассан, шоколад, сливки. Всё связывает одна фраза: «В каждой сладости есть душа!»"],
+      ["delivered", "Имя, логотип, узор, цвета, упаковка, сувениры, полиграфия, фасад и брендбук."]
+    ],
+    "en": [
+      ["task", "Shirona is a house of sweets in Samarkand, with everything from birthday cakes to morning croissants. There are many such places, so it had to be memorable at first sight and feel like “our own”."],
+      ["logo", "We hid the Registan in the logo. The letter “n” and the line above it recall the portal of a madrasa. You do not notice it at once, but when you do, you smile."],
+      ["identity", "We redrew a national pattern in pixel style. The saucer carries no logo, yet you still know it is Shirona. The colours come from the display case: croissant, chocolate, cream. One line ties it together: “There is love in every sweet!”"],
+      ["delivered", "Name, logo, pattern, colours, packaging, merchandise, print materials, facade and brandbook."]
+    ],
+    "zh": [
+      ["task", "Shirona 是撒马尔罕的甜品之家，从生日蛋糕到清晨的可颂应有尽有。这样的店很多，因此它必须让人一见难忘，并有“自家店”的亲切感。"],
+      ["logo", "我们把雷吉斯坦广场藏进了标志。字母“n”与上方的横线合在一起，就像经学院的门楼。起初不易察觉，发现的人会会心一笑。"],
+      ["identity", "我们用像素风格重绘了民族纹样。碟子上没有标志，却依然认得出是 Shirona。配色取自橱窗：可颂、巧克力、奶油。一句话贯穿始终：“每一份甜点都有爱！”"],
+      ["delivered", "名称、标志、纹样、配色、包装、周边礼品、印刷品、门面和品牌手册。"]
+    ]
+  },
+  "sofmir-mebel-aksessuarlari-brendingi": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "Farg'ona vodiysidagi do'kon ko'p yildan beri mebel furniturasi sotadi: ilgak, petlya, tutqich. Mahsulot ham, mijoz ham bor edi, nomi yo'q edi. Odamlar do'konni egasining ismi bilan aytardi."],
+      ["name", "Sofmir — Sof va Mir so'zlaridan. Biri o'zbekcha, biri ruscha: sifatli furnitura dunyosi. Ikki tilda ham tushunarli."],
+      ["logo", "Belgida eshik tutqichi va “S” harfi birlashgan. Rangi terrakota: issiq va uyga yaqin."],
+      ["identity", "Do'kon peshtog'i, xodimlar formasi va vizitka bitta uslubda."]
+    ],
+    "ru": [
+      ["task", "Магазин в Ферганской долине много лет продаёт мебельную фурнитуру: крючки, петли, ручки. Были и товар, и покупатели, не было имени. Люди называли магазин по имени владельца."],
+      ["name", "Sofmir — от слов Sof и Mir. Первое узбекское («чистый»), второе русское («мир»): мир качественной фурнитуры. Понятно на двух языках."],
+      ["logo", "В знаке соединились дверная ручка и буква «S». Цвет — терракотовый: тёплый и домашний."],
+      ["identity", "Вывеска магазина, форма сотрудников и визитка — в одном стиле."]
+    ],
+    "en": [
+      ["task", "A shop in the Fergana Valley has sold furniture hardware for many years: hooks, hinges, handles. It had products and customers but no name. People called it by the owner's name."],
+      ["name", "Sofmir comes from Sof and Mir. The first is Uzbek for “pure”, the second Russian for “world”: a world of quality hardware, clear in both languages."],
+      ["logo", "The mark joins a door handle and the letter “S”. The colour is terracotta: warm and close to home."],
+      ["identity", "The shop sign, staff uniform and business card share one style."]
+    ],
+    "zh": [
+      ["task", "费尔干纳谷地的这家店多年来销售家具五金：挂钩、合页、拉手。有产品也有顾客，唯独没有名字，人们用店主的名字来称呼它。"],
+      ["name", "Sofmir 由 Sof 和 Mir 组成：前者是乌兹别克语“纯净”，后者是俄语“世界”，寓意优质五金的世界，两种语言都能理解。"],
+      ["logo", "标志将门把手与字母“S”合而为一。颜色为赤陶色：温暖而有家的感觉。"],
+      ["identity", "店铺招牌、员工制服和名片风格统一。"]
+    ]
+  },
+  "tomaris": {
+    "ru": [
+      ["task", "Супермаркеты похожи друг на друга: те же полки, те же ценники. Почему покупатель вернётся именно к вам? To'maris — продуктовый супермаркет. Наша задача: чтобы он запоминался с первого взгляда и имел свою историю."],
+      ["solution", "Мы разработали логотип — всадницу с мечом, царицу Томирис. Определили систему красного, чёрного и белого цветов. Из знака меча сделали узор с национальными мотивами. Подготовили брендбук на 65 страниц и более 30 мокапов: фартук, ценник, пакет, вывеска, фасад, машина."],
+      ["result", "От двери магазина до фартука и грузовика всё выглядит одинаково и узнаваемо."]
+    ],
+    "en": [
+      ["task", "Supermarkets look alike: the same shelves, the same price tags. Why would a shopper return to yours? To'maris is a grocery supermarket. Our task: make it memorable at first sight and give it a story."],
+      ["solution", "We designed the logo as a horsewoman with a sword: Queen Tomyris. We set a red, black and white colour system and turned the sword into a pattern with national motifs. We prepared a 65-page brandbook and more than 30 mock-ups: apron, price tag, bag, sign, facade, vehicle."],
+      ["result", "From the shop door to the apron and the truck, everything looks the same and familiar."]
+    ],
+    "zh": [
+      ["task", "超市大多相似：同样的货架，同样的价签。顾客为什么要再来你的店？To'maris 是一家食品超市，我们的任务是让它一眼难忘，并拥有自己的故事。"],
+      ["solution", "我们设计了持剑女骑手的标志，即女王托米丽丝。确立红、黑、白色彩系统，并从剑形中发展出带有民族风格的图案。我们完成了 65 页品牌手册和 30 多个样机：围裙、价签、购物袋、招牌、门面和车辆。"],
+      ["result", "从店门到围裙和货车，处处统一而熟悉。"]
+    ]
+  },
+  "velzo-brend-tizimi": {
+    "from": "o'rnini egalladi",
+    "uz": [
+      ["task", "Velzo motor moylari bilan ishlaydi. Nomi bor edi, lekin raqobatchilardan farqi ko'rinmasdi va mijozlar eslab qolmasdi."],
+      ["logo", "“V” harfini motor ichida aylanayotgan moy harakatiga aylantirdik."],
+      ["identity", "Belgidagi aylanma shakllar brendning asosiy grafik elementi bo'ldi. Ular ruchka, paket, vizitka, kiyim va bilbordda takrorlanadi. Ranglari ko'k, qizil va to'q sariq."]
+    ],
+    "ru": [
+      ["task", "Velzo работает с моторными маслами. Имя было, но отличий от конкурентов не видно, и покупатели его не запоминали."],
+      ["logo", "Букву «V» мы превратили в движение масла, которое вращается внутри мотора."],
+      ["identity", "Круговые формы из знака стали главным графическим элементом бренда. Они повторяются на ручке, пакете, визитке, одежде и билборде. Цвета — синий, красный и оранжевый."]
+    ],
+    "en": [
+      ["task", "Velzo works with motor oils. It had a name, but nothing set it apart from competitors and customers did not remember it."],
+      ["logo", "We turned the letter “V” into the movement of oil circulating inside an engine."],
+      ["identity", "The swirling shapes of the mark became the brand's main graphic element. They repeat on pens, bags, business cards, clothing and billboards. The colours are blue, red and orange."]
+    ],
+    "zh": [
+      ["task", "Velzo 经营机油产品。名字已有，却看不出与竞争对手的区别，顾客也记不住。"],
+      ["logo", "我们把字母“V”化为机油在发动机内旋转流动的形态。"],
+      ["identity", "标志中的旋转曲线成为品牌的核心图形元素，出现在笔、购物袋、名片、服装和广告牌上。配色为蓝、红、橙。"]
+    ]
+  },
+  "yasira": {
+    "ru": [
+      ["task", "В магазине Yasira в одном месте продаются косметика, парфюмерия, средства личного ухода и товары для дома. Всё это нужно было привести к единому виду."],
+      ["solution", "Мы разработали стиль на основе тёмно-синего цвета и белого логотипа-надписи. Он одинаково выглядит на вывеске, внутри магазина, на кассе, форме сотрудников, упаковке и странице в соцсетях."]
+    ],
+    "en": [
+      ["task", "The Yasira shop sells cosmetics, perfume, personal care and household products in one place. All of it had to share one look."],
+      ["solution", "We developed a style based on deep blue and a white wordmark. It looks the same on the sign, inside the shop, at the checkout, on staff uniforms, packaging and the social media page."]
+    ],
+    "zh": [
+      ["task", "Yasira 店内同时销售化妆品、香水、个人护理和家居用品，需要把这一切统一成同一种形象。"],
+      ["solution", "我们设计了以深蓝色和白色字标为基础的风格，在招牌、店内、收银台、员工制服、产品包装和社交媒体主页上保持一致。"]
+    ]
+  }
+}

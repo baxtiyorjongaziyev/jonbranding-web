@@ -1,6 +1,6 @@
 // Model (Oisha / Gemini) ishlamaganda zaxira tavsiya: faqat TXXT ro'yxati va sinf sarlavhalari
 // bo'yicha kalit so'z qidiruvi. Model kabi aqlli emas, lekin mijoz "ishlamadi" xatosini ko'rmaydi.
-import { CLASS_TITLES, RELATED_CLASSES, classTitle, type ClassRecommendation, type ClassRole, type TxxtItem, type TxxtItems } from './recommend';
+import { CLASS_TITLES, RELATED_CLASSES, classTitle, itemNames, type ClassRecommendation, type ClassRole, type TxxtItem, type TxxtItems, type TxxtLang } from './recommend';
 
 const CYRILLIC: Record<string, string> = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'o', ж: 'j', з: 'z', и: 'i', й: '', к: 'k', л: 'l', м: 'm',
@@ -40,6 +40,8 @@ const GENERIC = new Set(
  * asboblarida uchraydi, lekin biznes — 44-sinf xizmati. Iboralar bo'sh joy bilan yoziladi.
  */
 const HINTS: Array<[string, number[], number]> = [
+  ['kafe', [43], 40],
+  ['odejd', [25], 40],
   ['stomatolog', [44], 40],
   ['dorixona', [5], 40],
   ['apteka', [5], 40],
@@ -63,6 +65,22 @@ const HINTS: Array<[string, number[], number]> = [
   ['magazin', [35], 12],
   ['onlan', [35], 12],
   ['marketpleis', [35], 12],
+];
+
+/**
+ * Ro'yxat faqat o'zbekcha va ruscha: inglizcha so'zni u bilan solishtirish tasodifiy sinf beradi
+ * ("Cafe and delivery" — 7 va 10). Shuning uchun en/zh da faqat shu aniq so'zlar; topilmasa — bo'sh.
+ */
+const FOREIGN_HINTS: Array<[RegExp, number]> = [
+  [/\b(cafe|café|restaurant|coffee shop|hotel)|咖啡馆|餐厅|餐馆|酒店/i, 43],
+  [/\b(cloth(es|ing)|apparel|footwear|shoes)\b|服装|童装|鞋/i, 25],
+  [/\b(online store|online shop|e-?commerce|marketplace|retail)|网店|电商|零售/i, 35],
+  [/\b(training|education|courses?|school)\b|培训|教育|学校/i, 41],
+  [/\b(beauty salon|clinic|dental|dentist)|美容院|诊所|牙科/i, 44],
+  [/\b(construction|car repair)\b|建筑公司|汽车维修/i, 37],
+  [/\b(delivery|logistics|travel agency)\b|外卖|物流|旅行社/i, 39],
+  [/\b(cosmetics|perfume)|化妆品|香水/i, 3],
+  [/\bfurniture\b|家具/i, 20],
 ];
 
 /**
@@ -147,7 +165,12 @@ const MAX_CLASSES = 8;
  * Sarlavhadagi moslik ro'yxatdagi bitta tovardan kuchliroq (mijoz umumiy so'z yozadi: "parfumeriya", "kafe").
  * Topilmasa bo'sh ro'yxat qaytaradi.
  */
-export function localRecommendation(industry: string, items: TxxtItems, lang: 'uz' | 'ru' = 'uz'): ClassRecommendation[] {
+export function localRecommendation(industry: string, items: TxxtItems, lang: TxxtLang = 'uz'): ClassRecommendation[] {
+  if (lang === 'en' || lang === 'zh') {
+    return FOREIGN_HINTS.filter(([pattern]) => pattern.test(industry))
+      .slice(0, 3)
+      .map(([, number]) => ({ number, title: classTitle(number, lang), role: 'asosiy' as const, reason: '', items: [] }));
+  }
   const { index, titles } = indexOf(items);
   const query = [...new Map(queryWords(industry).map((word) => [word, stemsFor(word)] as const)).values()];
   const { scores: hints, used } = hintScores(industry);
@@ -206,6 +229,6 @@ export function localRecommendation(industry: string, items: TxxtItems, lang: 'u
       role,
       // Sabab matni sahifada locale'dan olinadi (advisorLocalReason_*), 4 tilda.
       reason: '',
-      items: (found.get(number) ?? []).map((item) => ({ position: item[0], name: lang === 'ru' ? item[2] : item[1] })),
+      items: itemNames(found.get(number) ?? [], lang),
     }));
 }

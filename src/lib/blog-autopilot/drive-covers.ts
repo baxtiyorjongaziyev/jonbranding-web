@@ -25,6 +25,7 @@ interface DrivePost {
   title: string;
   slug: string;
   coverDriveFileId?: string | null;
+  coverRef?: string | null;
   /** Hujjat hali yo'q: rasm qo'yishdan oldin `blogCover` ochiladi. */
   create?: boolean;
 }
@@ -67,6 +68,28 @@ export interface DriveSyncResult {
   /** Shulardan `since` dan keyin qo'yilganlari — egasiga bir marta xabar qilish uchun. */
   unmatchedNew: string[];
   remaining: number;
+  /** Saytga logosiz chiqqan muqovalar. */
+  plain: string[];
+  /** Logo uchun joy topilmadi: maqola navbatda qoladi, rassom qayta chizadi. */
+  redraw: string[];
+}
+
+export interface PreparedCover {
+  bytes: Uint8Array;
+  mimeType: string;
+  /** Original logo bosildimi. */
+  logo: boolean;
+}
+
+export interface DriveSyncOptions {
+  /** Mos kelmagan fayllardan shundan keyingilari `unmatchedNew` ga tushadi. */
+  since?: Date;
+  /** Shu vaqtdan keyin qo'yilgan fayllarga tegilmaydi. */
+  before?: Date;
+  /** Faqat kodda turgan maqolalar (blog-markdown-index.json → uz). */
+  staticPosts?: StaticPost[];
+  /** Saytga chiqishdan oldingi ishlov (logo). null — bu rasm yaramaydi, qayta chizilsin. */
+  prepare?: (image: { bytes: Uint8Array; mimeType: string }, attempt: number) => Promise<PreparedCover | null>;
 }
 
 /** Papka ID'si: to'liq havola berilsa ham ichidan ajratib oladi. */
@@ -154,6 +177,15 @@ export function driveNoticeSince(now: Date): Date {
   return new Date(now.getTime() - hours * 3_600_000);
 }
 
+/**
+ * Logoni GitHub Actions bosadi (scripts/blog-cover-sync.ts): Worker'ning bepul tarifida CPU yetmaydi.
+ * Worker esa zaxira: fayl shuncha vaqt olinmay tursa, uni logosiz qo'yadi — maqola suratsiz qolmasin.
+ * Ikki kun: joy topilmagan rasmni rassom ertasi kuni qayta chizishga ulgursin.
+ */
+export const LOGO_GRACE_HOURS = 48;
+
+export const logoGraceBefore = (now: Date) => new Date(now.getTime() - LOGO_GRACE_HOURS * 3_600_000);
+
 /** Nom to'liq yozilmagan bo'lsa ham topilsin: kamida shuncha belgi va yagona maqola. */
 const MIN_PREFIX = 12;
 
@@ -173,18 +205,14 @@ export function matchSlug(fileSlug: string, slugs: Iterable<string>): string | n
  * Papkadagi yangi yoki almashtirilgan rasmlarni maqolalarga biriktiradi.
  * Bir slug uchun bir nechta fayl bo'lsa — eng oxirgi o'zgartirilgani olinadi.
  */
-export async function syncDriveCovers(
-  writer: DriveCoverWriter,
-  limit: number,
-  since?: Date,
-  staticPosts: StaticPost[] = [],
-): Promise<DriveSyncResult> {
+export async function syncDriveCovers(writer: DriveCoverWriter, limit: number, options: DriveSyncOptions = {}): Promise<DriveSyncResult> {
+  const { since, before, prepare, staticPosts = [] } = options;
   const folderId = driveFolderId();
   if (!folderId) throw new Error('BLOG_COVER_DRIVE_FOLDER_ID sozlanmagan');
   const token = await googleAccessToken(serviceAccount(), DRIVE_SCOPE);
   const files = await listDriveImages(token, folderId);
   const posts = await writer.fetch<DrivePost[]>(
-    '*[_type in ["post", "blogCover"] && !(_id in path("drafts.**")) && defined(slug.current)]{ _id, title, "slug": slug.current, coverDriveFileId }',
+    '*[_type in ["post", "blogCover"] && !(_id in path("drafts.**")) && defined(slug.current)]{ _id, title, "slug": slug.current, coverDriveFileId, "coverRef": coverImage.asset._ref }',
   );
   // Tarjimalar bitta slug'ni bo'lishadi (uz/ru/en/zh alohida hujjat) — rasm hammasiga qo'yiladi.
   const bySlug = new Map<string, DrivePost[]>();
@@ -199,9 +227,10 @@ export async function syncDriveCovers(
     bySlug.set(key, [{ _id: `blogCover-${key}`, title: post.title, slug: key, create: true }]);
   }
 
-  const result: DriveSyncResult = { done: [], failed: [], unmatched: [], unmatchedNew: [], remaining: 0 };
-  const seen = new Set<string>();
-  const pending: Array<{ file: DriveCoverFile; slug: string; targets: DrivePost[] }> = [];
+  const result: DriveSyncResult = { done: [], failed: [], unmatched: [], unmatchedNew: [], remaining: 0, plain: [], redraw: [] };
+  /** Slug bo'yicha papkadagi fayllar soni: nechanchi marta chizilgani. */
+  const attempts = new Map<string, number>();
+  const pending: Array<{ file: DriveCoverFile; slug: string; targets: DrivePost[]; ready?: string }> = [];
   for (const file of files) {
     const slug = matchSlug(coverKey(slugFromFileName(file.name)), bySlug.keys());
     const group = slug ? bySlug.get(slug) : undefined;
@@ -211,44 +240,62 @@ export async function syncDriveCovers(
       if (!since || !Number.isFinite(modified) || modified >= since.getTime()) result.unmatchedNew.push(file.name);
       continue;
     }
-    if (seen.has(slug)) continue; // eskiroq nusxa
-    seen.add(slug);
+    attempts.set(slug, (attempts.get(slug) ?? 0) + 1);
+    if (attempts.get(slug)! > 1) continue; // eskiroq nusxa
+    if (before && !(Date.parse(file.modifiedTime || '') < before.getTime())) continue;
     const targets = group.filter((post) => post.coverDriveFileId !== driveMarker(file));
-    if (targets.length) pending.push({ file, slug, targets });
+    // Shu fayl tarjimalardan birida allaqachon tursa (logo bilan) — o'sha rasmning o'zi qo'yiladi.
+    const ready = group.find((post) => post.coverRef && post.coverDriveFileId === driveMarker(file))?.coverRef ?? undefined;
+    if (targets.length) pending.push({ file, slug, targets, ready });
   }
 
-  for (const { file, slug, targets } of pending.slice(0, Math.max(0, limit))) {
-    try {
-      const bytes = await downloadDriveImage(token, file);
-      const extension = file.mimeType.includes('png') ? 'png' : file.mimeType.includes('webp') ? 'webp' : 'jpg';
-      const asset = await writer.assets.upload('image', new Blob([bytes as BlobPart], { type: file.mimeType }), {
-        filename: `blog-cover-${slug}.${extension}`,
-        contentType: file.mimeType,
-      });
-      for (const post of targets) {
-        if (post.create) {
-          await writer.createIfNotExists({
-            _id: post._id,
-            _type: 'blogCover',
-            title: post.title,
-            slug: { _type: 'slug', current: post.slug },
-          });
-        }
-        await writer
-          .patch(post._id)
-          .set({
-            coverImage: { _type: 'image', asset: { _type: 'reference', _ref: asset._id } },
-            coverGeneratedAt: new Date().toISOString(),
-            coverDriveFileId: driveMarker(file),
-          })
-          .commit();
+  const attach = async (file: DriveCoverFile, targets: DrivePost[], assetId: string) => {
+    for (const post of targets) {
+      if (post.create) {
+        await writer.createIfNotExists({
+          _id: post._id,
+          _type: 'blogCover',
+          title: post.title,
+          slug: { _type: 'slug', current: post.slug },
+        });
       }
+      await writer
+        .patch(post._id)
+        .set({
+          coverImage: { _type: 'image', asset: { _type: 'reference', _ref: assetId } },
+          coverGeneratedAt: new Date().toISOString(),
+          coverDriveFileId: driveMarker(file),
+        })
+        .commit();
+    }
+  };
+
+  for (const { file, slug, targets, ready } of pending.slice(0, Math.max(0, limit))) {
+    try {
+      if (ready) {
+        await attach(file, targets, ready);
+        result.done.push(slug);
+        continue;
+      }
+      const original = { bytes: await downloadDriveImage(token, file), mimeType: file.mimeType };
+      const cover = prepare ? await prepare(original, attempts.get(slug) ?? 1) : { ...original, logo: false };
+      if (!cover) {
+        result.redraw.push(slug);
+        continue;
+      }
+      const extension = cover.mimeType.includes('png') ? 'png' : cover.mimeType.includes('webp') ? 'webp' : 'jpg';
+      const asset = await writer.assets.upload('image', new Blob([cover.bytes as BlobPart], { type: cover.mimeType }), {
+        filename: `blog-cover-${slug}.${extension}`,
+        contentType: cover.mimeType,
+      });
+      await attach(file, targets, asset._id);
       result.done.push(slug);
+      if (!cover.logo) result.plain.push(slug);
     } catch (error) {
       result.failed.push({ file: file.name, error: error instanceof Error ? error.message : String(error) });
     }
   }
-  result.remaining = Math.max(0, pending.length - result.done.length - result.failed.length);
+  result.remaining = Math.max(0, pending.length - result.done.length - result.failed.length - result.redraw.length);
   return result;
 }
 

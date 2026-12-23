@@ -139,9 +139,9 @@ export const CASE_DESCRIPTIONS: Readonly<Record<string, Record<TranslatedLang, s
     zh: '为食品行业品牌 Mercato 设计的标志与企业形象：绿黄配色应用于货车、仓库大门、纸箱与包装袋。',
   },
   muborak: {
-    ru: 'Название, логотип и фирменный стиль для бренда MELAMUS — понятные и точно отражающие направление бренда.',
-    en: 'Name, logo and corporate identity for the MELAMUS brand — clear and true to what the brand does.',
-    zh: '为 MELAMUS 品牌打造的名称、标志与企业形象，清晰易懂，契合品牌方向。',
+    ru: 'Логотип и фирменный стиль клуба предпринимателей Muborak Club: солнце из букв «M» — от карты участника до тюбетейки и флага.',
+    en: 'Logo and identity for Muborak Club, a club for entrepreneurs: a sun built from letters “M”, from the member badge to the skullcap and flag.',
+    zh: '企业家俱乐部 Muborak Club 的标志与企业形象：由字母“M”组成的太阳，从会员证到花帽和旗帜。',
   },
   parfino: {
     ru: 'Парфюмерный магазин работал под именем чужого бренда. Мы создали имя PARFINO, логотип и айдентику и зарегистрировали товарный знак.',

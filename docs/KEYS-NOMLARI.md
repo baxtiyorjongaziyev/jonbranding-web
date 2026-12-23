@@ -74,6 +74,18 @@ Ish turi kartochkada alohida yorliq bo'lib chiqadi, shuning uchun takrorlanmaydi
 - Sanity'da tavsif mazmuni o'zgarsa, tarjimani ham yangilang.
 - Uzunligi: ru/en 160, zh 90 belgigacha. Keys matnida yo'q natija yoki raqam yozilmaydi.
 
+### Batafsil matn (`body`, 4 tilda)
+
+- Tarjimalar: `src/data/case-bodies.json`, slug bo'yicha: `[bo'lim kaliti, matn]`. Bo'lim sarlavhalari
+  `src/lib/portfolio-bodies.ts` dagi `CASE_SECTIONS` da.
+- `uz` faqat Sanity'da shablon yoki reklama matni turgan keyslarda bor. U Sanity matnida `from` parchasi
+  turgandagina ishlaydi: Sanity'da matn tuzatilsa, Sanity ustun. O'shanda ru/en/zh'ni ham yangilang.
+- **Yangi keys qo'shilsa**, shu faylga ru/en/zh matnini qo'shing, aks holda u o'zbekcha chiqadi.
+- Faktlar faqat keysning o'zidan, rasmlaridan yoki kanaldagi postdan olinadi. "Bozorda o'rnini egalladi",
+  "qiymatini yuksaltirdi" kabi dalilsiz gap yozilmaydi (test tekshiradi).
+- Matnni yozishdan oldin rasmlarni oching: `muborak` keysida CMS matni MELAMUS haqida, rasmlar esa
+  Muborak Club'niki edi.
+
 ## 7. Qayerda tekshiriladi
 
 - `npm test` — `case-naming.test.ts` saytdagi zaxira keyslarni (`portfolio-fallbacks.ts`) shu standartga tekshiradi.

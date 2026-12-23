@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./indexing', () => ({ googleAccessToken: vi.fn(async () => 'token') }));
 
-import { coverQueue, driveCoversConfigured, driveFolderId, driveMarker, driveNoticeSince, matchSlug, slugFromFileName, syncDriveCovers } from './drive-covers';
+import { coverQueue, driveCoversConfigured, driveFolderId, driveMarker, driveNoticeSince, logoGraceBefore, matchSlug, slugFromFileName, syncDriveCovers } from './drive-covers';
 
 const FOLDER = '1AbCdEfGhIjKlMnOpQrStUv';
 
@@ -146,12 +146,58 @@ describe('blog covers from Google Drive', () => {
     expect(at('2026-12-15T08:00:00Z')).toBe('2026-12-15T05:45:00.000Z');
   });
 
+  it('publishes the prepared image and says which covers went out without the logo', async () => {
+    const a = { id: 'f1', name: 'logo-nima.png', mimeType: 'image/png', modifiedTime: '2026-12-14T10:00:00Z' };
+    const b = { id: 'f2', name: 'qadoq.png', mimeType: 'image/png', modifiedTime: '2026-12-14T09:00:00Z' };
+    vi.stubGlobal('fetch', driveFetch([a, b]));
+    const w = writer([
+      { _id: 'p1', title: 'Logo nima', slug: 'logo-nima' },
+      { _id: 'p2', title: 'Qadoq', slug: 'qadoq' },
+    ]);
+    const prepare = vi
+      .fn()
+      .mockResolvedValueOnce({ bytes: new Uint8Array([9]), mimeType: 'image/jpeg', logo: true })
+      .mockImplementationOnce(async (image) => ({ ...image, logo: false }));
+    const result = await syncDriveCovers(w, 5, { prepare });
+    expect(result.done).toEqual(['logo-nima', 'qadoq']);
+    expect(result.plain).toEqual(['qadoq']);
+    expect(w.uploads.map((item) => item.filename)).toEqual(['blog-cover-logo-nima.jpg', 'blog-cover-qadoq.png']);
+    expect(w.sets[0].value.coverDriveFileId).toBe(driveMarker(a));
+  });
+
+  it('leaves a cover without a logo surface in the queue and counts the drawings', async () => {
+    const second = { id: 'f2', name: 'logo-nima (1).jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-15T10:00:00Z' };
+    const first = { id: 'f1', name: 'logo-nima.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T10:00:00Z' };
+    const prepare = vi.fn(async () => null);
+    const w = writer([{ _id: 'p1', title: 'Logo nima', slug: 'logo-nima' }]);
+    vi.stubGlobal('fetch', driveFetch([first]));
+    const result = await syncDriveCovers(w, 5, { prepare });
+    expect(result).toMatchObject({ done: [], redraw: ['logo-nima'], remaining: 0 });
+    expect(w.sets).toEqual([]);
+    vi.stubGlobal('fetch', driveFetch([second, first]));
+    await syncDriveCovers(w, 5, { prepare });
+    expect((prepare.mock.calls as unknown[][]).map((call) => call[1])).toEqual([1, 2]);
+  });
+
+  it('the Worker leaves fresh files to the logo job and takes only the ones it missed', async () => {
+    const fresh = { id: 'f1', name: 'logo-nima.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-15T05:05:00Z' };
+    const missed = { id: 'f2', name: 'qadoq.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-13T05:05:00Z' };
+    vi.stubGlobal('fetch', driveFetch([fresh, missed]));
+    const w = writer([
+      { _id: 'p1', title: 'Logo nima', slug: 'logo-nima' },
+      { _id: 'p2', title: 'Qadoq', slug: 'qadoq' },
+    ]);
+    const result = await syncDriveCovers(w, 5, { before: logoGraceBefore(new Date('2026-12-15T06:00:00Z')) });
+    expect(result.done).toEqual(['qadoq']);
+    expect(result.plain).toEqual(['qadoq']);
+  });
+
   it('reports only freshly saved unmatched files as new', async () => {
     const old = { id: 'f3', name: 'random.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-01T10:00:00Z' };
     const fresh = { id: 'f4', name: 'photo_2026-12-15_07-39-29.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-15T07:39:33Z' };
     vi.stubGlobal('fetch', driveFetch([fresh, old]));
     const w = writer([{ _id: 'p1', title: 'Logo nima', slug: 'logo-nima' }]);
-    const result = await syncDriveCovers(w, 5, new Date('2026-12-15T06:00:00Z'));
+    const result = await syncDriveCovers(w, 5, { since: new Date('2026-12-15T06:00:00Z') });
     expect(result.unmatched).toEqual(['photo_2026-12-15_07-39-29.jpg', 'random.jpg']);
     expect(result.unmatchedNew).toEqual(['photo_2026-12-15_07-39-29.jpg']);
     expect(result.done).toEqual([]);
@@ -170,11 +216,28 @@ describe('blog covers from Google Drive', () => {
     expect(w.sets.map((item) => item.id).sort()).toEqual(['en1', 'ru1', 'uz1']);
   });
 
+  it('reuses the ready image of a covered translation instead of processing the file again', async () => {
+    const file = { id: 'f1', name: 'expedited-trademark-registration-2026.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T10:00:00Z' };
+    vi.stubGlobal('fetch', driveFetch([file]));
+    const w = writer([
+      { _id: 'en1', title: 'Expedited', slug: 'expedited-trademark-registration-2026', coverDriveFileId: driveMarker(file), coverRef: 'image-logo' },
+      { _id: 'uz1', title: 'Tezkor', slug: 'tezkor-patentlash-10-kunda-2026' },
+    ]);
+    const prepare = vi.fn(async () => null);
+    await syncDriveCovers(w, 5, { prepare });
+    expect(prepare).not.toHaveBeenCalled();
+    expect(w.uploads).toEqual([]);
+    expect(w.sets).toHaveLength(1);
+    expect(w.sets[0]).toMatchObject({ id: 'uz1', value: { coverImage: { asset: { _ref: 'image-logo' } } } });
+  });
+
   it('stores the cover of a code-only post in its own document', async () => {
     const file = { id: 'f1', name: 'kompaniya-va-mahsulot-nomi.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T10:00:00Z' };
     vi.stubGlobal('fetch', driveFetch([file]));
     const w = writer([{ _id: 'p1', title: 'Logo nima', slug: 'logo-nima' }]);
-    const result = await syncDriveCovers(w, 5, undefined, [{ slug: 'kompaniya-va-mahsulot-nomi', title: 'Nom' }, { slug: 'logo-nima', title: 'Logo nima' }]);
+    const result = await syncDriveCovers(w, 5, {
+      staticPosts: [{ slug: 'kompaniya-va-mahsulot-nomi', title: 'Nom' }, { slug: 'logo-nima', title: 'Logo nima' }],
+    });
     expect(result.done).toEqual(['kompaniya-va-mahsulot-nomi']);
     expect(w.created).toEqual([
       { _id: 'blogCover-kompaniya-va-mahsulot-nomi', _type: 'blogCover', title: 'Nom', slug: { _type: 'slug', current: 'kompaniya-va-mahsulot-nomi' } },

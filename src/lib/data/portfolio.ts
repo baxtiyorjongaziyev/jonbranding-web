@@ -3,6 +3,7 @@ import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { locales } from '@/lib/i18n/locale';
 import { getPortfolioFallback, PortfolioProject } from '@/lib/portfolio-fallbacks';
 import { logger } from '@/lib/logger';
+import { withCaseBody } from '@/lib/portfolio-bodies';
 import { DUPLICATE_PORTFOLIO_IDS } from '@/lib/portfolio-corrections';
 import { presentPortfolioProject } from '@/lib/portfolio-presentation';
 import { localizePortfolioProject } from '@/lib/portfolio-translations';
@@ -154,7 +155,8 @@ export const fetchPortfolioBySlug = cache(async (slug: string, lang: string): Pr
       { slug, duplicateIds: DUPLICATE_PORTFOLIO_IDS },
       { tags: [SANITY_TAGS.all, SANITY_TAGS.portfolio], revalidate: PORTFOLIO_REVALIDATE_SECONDS },
     );
-    return project ? localizePortfolioProject(presentPortfolioProject(project), lang) : null;
+    if (!project) return null;
+    return withCaseBody(localizePortfolioProject(presentPortfolioProject(project), lang), lang, project.body);
   } catch {
     return null;
   }

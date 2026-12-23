@@ -14,6 +14,14 @@
 - `widget-eng-muhim/widget.js` ga tegilmadi: `widget = {` vidjet formatining talabi.
 - Tekshiruv: eski va yangi kod 109 ta blog matnida va tasodifiy matnlarda (deyarli har qolip uchun 45 000 dan ortiq) solishtirildi, skriptlar soxta Sanity mijozi bilan bir xil so‘rov yubordi. `typecheck`, `lint`, `build`, `verify:fast` o‘tdi, ichki sotuv matnlari ochiq fayllarda yo‘q.
 
+## 2026-12-20 — Jon Branding xizmatlari uchun beshta bepul taklif
+
+- Bosh sahifada 20 daqiqalik maslahat shartlari, logotip, nom va qadoq xizmatlarida alohida tahlil takliflari ko‘rsatildi. Narxlar va xizmatlar sahifalaridagi diagnostika mavjud savolnomani tegishli til va manba bilan ochadi.
+- To‘rt tilda matn va tugmalar tayyorlandi. Nom tahlilida bitta nom so‘raladi. Logotip va qadoq uchun HTTPS havolasi ixtiyoriy, suratni ariza qabul qilingach Telegram orqali yuborish mumkin. Nom va havola analitika yorlig‘iga kirmaydi.
+- Mavjud ariza shakli taklif va xizmat kalitini uzatadi. Pulli xizmatlarning narxlari, paketlari va patent tekshiruvi o‘zgarmadi.
+- `npm run verify:fast`, `npm run verify`, TypeScript, ESLint va Next.js yig‘ilishi muvaffaqiyatli yakunlandi. 138 ta fayldagi 1 183 ta test o‘tdi, 520 ta statik sahifa yaratildi. Impeccable CLI o‘zgargan komponentlarda muammo topmadi.
+- Chromium’da 4 tilda 6 tadan sahifa tekshirildi. Ariza API javobi sinovda taqlid qilindi. CRM va Telegram’ga haqiqiy ariza yuborilmadi.
+
 ## 2026-12-20 — Blog Google manba bloki dizayni va Cookie banner to‘qnashuvi tuzatildi
 
 - Blog va maqola sahifalaridagi `PreferredSourcesCard` (`src/components/blog/preferred-sources-card.tsx`) 60-30-10 dizayn tizimiga moslab qayta yig‘ildi: tor maqola ustunida (`max-w-3xl`) matnni 115 px ga siqib qo‘yadigan `sm:flex-row` + `shrink-0` maketi vertikal editorial tarkibga o‘tkazildi, takroriy `GOOGLE SEARCH` ustki yorlig‘i va ko‘zga tashlanuvchi ortiqcha ko‘k CTA foni olib tashlandi (`#F8F9FB` neytral yuza + `#E5E7EB` chiziq).

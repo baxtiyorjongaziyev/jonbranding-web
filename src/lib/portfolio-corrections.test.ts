@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { caseSeoTitle } from './case-naming';
-import { CASE_META_TITLES, correctPortfolioProject, DUPLICATE_PORTFOLIO_IDS, resolveCanonicalPortfolioSlug } from './portfolio-corrections';
+import { CASE_DESCRIPTIONS_UZ, CASE_META_TITLES, correctPortfolioProject, DUPLICATE_PORTFOLIO_IDS, resolveCanonicalPortfolioSlug } from './portfolio-corrections';
 import { getPortfolioFallback, type PortfolioProject } from './portfolio-fallbacks';
 import { presentPortfolioProject } from './portfolio-presentation';
 import { sanitizePublicText } from './sanitize-portfolio-content';
@@ -69,9 +69,24 @@ describe('Google sarlavhalari standarti', () => {
     expect(bad).toEqual([]);
   });
 
-  it('MELAMUS keysida brend nomi chiqadi', () => {
-    const project = { ...base, slug: 'muborak', client: 'MELAMUS', title: 'Muborak: MELAMUS brendi uchun korporativ identika yechimi' };
-    expect(presentPortfolioProject(project).title).toBe('MELAMUS');
+  it("muborak keysida rasmlardagi brend chiqadi: Muborak Club, MELAMUS emas", () => {
+    const project = presentPortfolioProject({
+      ...base,
+      slug: 'muborak',
+      client: 'MELAMUS',
+      title: 'Muborak: MELAMUS brendi uchun korporativ identika yechimi',
+      metaTitle: 'MELAMUS brendi uchun korporativ identika | Jon Branding',
+      description: 'Jon Branding agentligi MELAMUS brendi uchun muvaffaqiyatli loyihani yakunladi.',
+    });
+    expect(project).toMatchObject({ title: 'Muborak Club', client: 'Muborak Club' });
+    expect(caseSeoTitle(project, 'uz')).toBe('Muborak Club — firma uslubi: tadbirkorlar klubi');
+    expect(JSON.stringify(project)).not.toContain('MELAMUS');
+  });
+
+  it("dalilsiz o'zbekcha tavsif almashadi, CMS'da tuzatilgani ustun", () => {
+    const sofmir = { ...base, slug: 'sofmir-mebel-aksessuarlari-brendingi', description: 'Bu ularning bozordagi mavqeini mustahkamladi.' };
+    expect(presentPortfolioProject(sofmir).description).toBe(CASE_DESCRIPTIONS_UZ[sofmir.slug].to);
+    expect(presentPortfolioProject({ ...sofmir, description: 'Yangi tavsif' }).description).toBe('Yangi tavsif');
   });
 
   it("Arfadel va Geonest'ning shablon nusxasi to'liq keysni yopib qo'ymaydi", () => {

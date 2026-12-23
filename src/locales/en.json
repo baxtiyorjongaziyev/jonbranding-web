@@ -1561,23 +1561,29 @@
           "label": "Disabled"
         }
       ],
-      "activityLabel": "Activity Types (Optional)",
-      "activityPlaceholder": "Example: design, construction, clothing...",
+      "activityLabel": "What does your business do? (optional)",
+      "activityPlaceholder": "Example: we make children's clothing and sell it in our own store",
       "activityHelp": "This helps in determining the classes.",
-      "advisorButton": "Suggest matching classes",
+      "advisorButton": "Find matching classes with AI",
       "advisorLoading": "Selecting classes...",
-      "advisorError": "Suggestions are unavailable right now. Enter the number of classes manually — our specialist will confirm.",
+      "advisorError": "The suggestion did not work this time. Try again or enter the number manually — our specialist will confirm.",
       "advisorLocalReason_asosiy": "Your business matches the goods or services in this class.",
       "advisorLocalReason_yordamchi": "Usually protected together with the main class: for selling the product or providing the service.",
       "advisorLocalReason_qoshimcha": "Recommended so that a competitor cannot claim your name in this area.",
       "advisorEmpty": "No matching class found. Try describing your activity more precisely.",
-      "advisorRole_asosiy": "Core classes",
-      "advisorRole_yordamchi": "Conditional supporting classes",
-      "advisorRole_qoshimcha": "Conditional additional classes",
-      "advisorClassWord": "class",
+      "advisorRole_asosiy": "Classes you need",
       "advisorCondition": "Only if:",
-      "advisorOptional": "Conditional classes are excluded. Adjust the class count manually if the condition applies.",
-      "advisorApply": "Add only core classes to the estimate ({{count}})",
+      "advisorOptional": "These are not in the price. Tick one and the estimate updates.",
+      "advisorExamplesLabel": "Example:",
+      "advisorExamples": "Cafe and delivery|Clothing manufacturing|Online store|Training center|Beauty salon",
+      "advisorLoadingHint": "Usually takes 5–10 seconds.",
+      "advisorLimited": "Too many requests. Please try again in a minute.",
+      "advisorStale": "The text has changed. Press the button again to update the suggestion.",
+      "advisorConditionalTitle": "Tick if this applies to you",
+      "advisorClassName": "Class {{number}}",
+      "advisorSelected": "Classes in the estimate: {{count}}",
+      "advisorNoneSelected": "No class ticked: the estimate uses 1 class.",
+      "advisorLeadLabel": "Selected classes (AI suggestion)",
       "advisorDisclaimer": "This is a preliminary suggestion, not legal advice. Our patent specialist confirms the final classes.",
       "submitButton": "Show exact price",
       "contactStepTitle": "Where should we send the estimate?",
@@ -2288,7 +2294,7 @@
     "hero_title_end": "in one system.",
     "hero_description": "From business cards to packaging, from Instagram to banners, your brand looks consistent and credible. ",
     "hero_description_bold": "We define the need first, then build one practical visual system.",
-    "hero_primary_cta": "Free 20-minute consultation",
+    "hero_primary_cta": "Book a free consultation",
     "hero_secondary_cta": "View our work",
     "services_title": "A visual identity\nthat works.",
     "services_lede": "Logo, identity, brandbook and packaging. We choose the services you need; naming and trademark registration can be added separately.",
@@ -2929,6 +2935,61 @@
     "android_instruction": "Open the browser menu ⋮ and choose ‘Install app’ or ‘Add to Home Screen’."
   },
   "salesFlow": {
+    "freeOffers": {
+      "tooLong": "Use no more than {limit} characters.",
+      "price": "0 UZS",
+      "consultationNote": "20 minutes · 0 UZS · No obligation",
+      "submit": "Request a free review",
+      "logo": {
+        "label": "Free logo review",
+        "title": "Is your logo still recognizable at a small size?",
+        "description": "Send us your logo. We’ll check how easy it is to read at a small size, how memorable it is and how well it stands out from competitors.",
+        "note": "3 recommendations · No obligation",
+        "cta": "Review my logo for free",
+        "formIntro": "Paste a link to your logo or send the image via Telegram after submitting your request.",
+        "field": "Link to your logo (optional)",
+        "placeholder": "https://…",
+        "invalid": "Enter a link starting with https:// or leave this field blank.",
+        "done": "We’ve received your request. If you didn’t include a link, send your logo via Telegram. We’ll get in touch to discuss the results.",
+        "telegramDraft": "Hi! I requested a free logo review on your website. Here’s my logo.",
+        "telegramCta": "Send logo via Telegram"
+      },
+      "naming": {
+        "label": "Free brand name review",
+        "title": "Will people remember your brand name?",
+        "description": "Enter one name. We’ll assess how easy it is to pronounce and remember, and how well it fits your business.",
+        "note": "Legal and trademark checks are separate services.",
+        "cta": "Review my brand name for free",
+        "formIntro": "Enter one brand name. We’ll ask about your business on the call. The review excludes legal and trademark checks.",
+        "field": "Brand name (required)",
+        "placeholder": "Your proposed name",
+        "invalid": "Enter one brand name for review.",
+        "done": "We’ve received your brand name. We’ll get in touch to learn about your business and discuss our recommendations.",
+        "telegramDraft": "Hi! I requested a free brand name review on your website.",
+        "telegramCta": "Message us on Telegram"
+      },
+      "packaging": {
+        "label": "Free packaging review",
+        "title": "Does your packaging stand out on the shelf?",
+        "description": "Send us a photo. We’ll assess what shoppers notice first and how clearly your packaging shows what the product is and why it’s worth buying.",
+        "note": "3 practical recommendations · No obligation",
+        "cta": "Review my packaging for free",
+        "formIntro": "Paste a link to a photo of your packaging or send the photo via Telegram after submitting your request.",
+        "field": "Link to your packaging photo (optional)",
+        "placeholder": "https://…",
+        "invalid": "Enter a link starting with https:// or leave this field blank.",
+        "done": "We’ve received your request. If you didn’t include a link, send a photo of your packaging via Telegram. We’ll get in touch to discuss the results.",
+        "telegramDraft": "Hi! I requested a free packaging review on your website. Here’s a photo of the packaging.",
+        "telegramCta": "Send photo via Telegram"
+      },
+      "diagnostics": {
+        "label": "Free brand assessment",
+        "title": "What should you improve about your brand first?",
+        "description": "Answer a few questions about your business and get a recommendation on where to start.",
+        "note": "2 minutes · Phone number or Telegram username required for results",
+        "cta": "Start my free assessment"
+      }
+    },
     "consultation": "Free 20-minute consultation",
     "portfolioCtaTitle": "Want this kind of result for your business?",
     "portfolioCtaText": "In 20 minutes we’ll look at your situation and tell you which service you need. Free.",
@@ -3048,27 +3109,27 @@
       ]
     },
     "final": {
-      "badge": "Next step",
-      "h2a": "The right solution",
-      "h2b": "for your brand.",
-      "body": "Discuss the services you need. Before starting,",
-      "bodyStrong": "we agree on scope, price and timeline.",
-      "cta": "Book a consultation ↗",
+      "badge": "Free consultation",
+      "h2a": "Is your brand",
+      "h2b": "helping you sell?",
+      "body": "We’ll discuss your business, find the right service for you and decide where to start.",
+      "bodyStrong": "There’s no obligation to buy.",
+      "cta": "Book a free consultation",
       "stats": [
         {
-          "k": "Start",
+          "k": "Duration",
           "v": "20",
-          "s": " minute conversation"
+          "s": " minutes"
         },
         {
-          "k": "Payment",
-          "v": "50/30/20",
-          "s": ""
+          "k": "Cost",
+          "v": "0",
+          "s": " UZS"
         },
         {
-          "k": "Delivery",
-          "v": "Source",
-          "s": " files"
+          "k": "Format",
+          "v": "Phone",
+          "s": " call"
         }
       ]
     },

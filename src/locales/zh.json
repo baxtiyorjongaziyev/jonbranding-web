@@ -1569,23 +1569,29 @@
           "label": "关闭"
         }
       ],
-      "activityLabel": "活动类型（可选）",
-      "activityPlaceholder": "例如：设计、建筑、服装制造...",
+      "activityLabel": "您的企业从事什么业务？（可选）",
+      "activityPlaceholder": "例如：我们生产童装并在自己的店铺销售",
       "activityHelp": "这有助于确定商标类别。",
-      "advisorButton": "推荐合适的类别",
+      "advisorButton": "用 AI 查找合适的类别",
       "advisorLoading": "正在选择类别...",
-      "advisorError": "暂时无法推荐。请手动填写类别数量，我们的专员会确认。",
+      "advisorError": "本次推荐未成功。请重试或手动填写数量，我们的专员会确认。",
       "advisorLocalReason_asosiy": "您的业务属于该类别中的商品或服务。",
       "advisorLocalReason_yordamchi": "通常与主要类别一起保护：用于销售产品或提供服务。",
       "advisorLocalReason_qoshimcha": "建议注册，以防竞争对手在该领域抢注您的名称。",
       "advisorEmpty": "未找到合适的类别。请更具体地描述您的业务。",
-      "advisorRole_asosiy": "核心类别",
-      "advisorRole_yordamchi": "有条件的辅助类别",
-      "advisorRole_qoshimcha": "有条件的附加类别",
-      "advisorClassWord": "类",
+      "advisorRole_asosiy": "您需要的类别",
       "advisorCondition": "仅在以下情况下：",
-      "advisorOptional": "有条件的类别不计入估算。如条件适用，请手动调整类别数量。",
-      "advisorApply": "仅将核心类别计入估算（{{count}} 个）",
+      "advisorOptional": "这些类别未计入价格。勾选后估算会自动更新。",
+      "advisorExamplesLabel": "示例：",
+      "advisorExamples": "咖啡馆和外卖|服装生产|网店|培训中心|美容院",
+      "advisorLoadingHint": "通常需要 5–10 秒。",
+      "advisorLimited": "请求过多，请一分钟后重试。",
+      "advisorStale": "内容已更改。请再次点击按钮更新推荐。",
+      "advisorConditionalTitle": "如适用请勾选",
+      "advisorClassName": "第 {{number}} 类",
+      "advisorSelected": "已计入估算：{{count}} 个类别",
+      "advisorNoneSelected": "未勾选类别：按 1 个类别估算。",
+      "advisorLeadLabel": "已选类别（AI 推荐）",
       "advisorDisclaimer": "这是初步建议，不构成法律意见。最终类别由我们的专利专员确认。",
       "submitButton": "查看准确价格",
       "contactStepTitle": "我们将估算发送到哪里？",
@@ -2296,7 +2302,7 @@
     "hero_title_end": "统一为一个系统。",
     "hero_description": "从名片到包装，从社交媒体到广告，您的品牌始终统一且可信。",
     "hero_description_bold": "我们先明确需求，再建立一套可落地的视觉系统。",
-    "hero_primary_cta": "20分钟免费咨询",
+    "hero_primary_cta": "预约免费咨询",
     "hero_secondary_cta": "查看案例",
     "services_title": "真正有效的\n视觉识别。",
     "services_lede": "标志、视觉系统、品牌手册和包装。选择所需服务；命名和商标注册可以单独添加。",
@@ -2937,6 +2943,61 @@
     "android_instruction": "打开浏览器菜单 ⋮，选择“安装应用”或“添加到主屏幕”。"
   },
   "salesFlow": {
+    "freeOffers": {
+      "tooLong": "请将内容限制在 {limit} 个字符以内。",
+      "price": "0 苏姆",
+      "consultationNote": "20 分钟 · 0 苏姆 · 无需下单",
+      "submit": "申请免费评估",
+      "logo": {
+        "label": "免费标志评估",
+        "title": "标志缩小后，还能一眼认出吗？",
+        "description": "请发来您的标志。我们会评估它缩小后是否清晰易读、容易记住，以及能否与竞争对手的标志区分开来。",
+        "note": "3 条建议 · 无需下单",
+        "cta": "免费评估我的标志",
+        "formIntro": "请粘贴标志图片链接，或在提交申请后通过 Telegram 发送图片。",
+        "field": "标志图片链接（选填）",
+        "placeholder": "https://…",
+        "invalid": "请输入以 https:// 开头的链接，或留空。",
+        "done": "我们已收到您的申请。如果没有填写链接，请通过 Telegram 发送标志图片。我们会联系您讨论评估结果。",
+        "telegramDraft": "您好！我在网站上申请了免费标志评估，这是我的标志图片。",
+        "telegramCta": "通过 Telegram 发送标志"
+      },
+      "naming": {
+        "label": "免费品牌名称评估",
+        "title": "顾客能记住您选的品牌名吗？",
+        "description": "请输入一个名称。我们会评估它是否顺口、容易记住，以及是否符合您的业务特点。",
+        "note": "法律审查和商标检索需另行付费。",
+        "cta": "免费评估我的品牌名",
+        "formIntro": "请输入一个品牌名。我们会在通话中了解您的业务。此次评估不含法律审查和商标检索。",
+        "field": "品牌名称（必填）",
+        "placeholder": "您选定的名称",
+        "invalid": "请输入一个待评估的品牌名。",
+        "done": "我们已收到您的品牌名。我们会联系您，进一步了解您的业务并讨论改进建议。",
+        "telegramDraft": "您好！我在网站上申请了免费品牌名称评估。",
+        "telegramCta": "通过 Telegram 联系我们"
+      },
+      "packaging": {
+        "label": "免费包装评估",
+        "title": "您的包装在货架上够醒目吗？",
+        "description": "请发来一张包装照片。我们会分析顾客最先注意到什么，以及能否一眼看出产品的类别和优势。",
+        "note": "3 条实用建议 · 无需下单",
+        "cta": "免费评估我的包装",
+        "formIntro": "请粘贴包装照片链接，或在提交申请后通过 Telegram 发送照片。",
+        "field": "包装照片链接（选填）",
+        "placeholder": "https://…",
+        "invalid": "请输入以 https:// 开头的链接，或留空。",
+        "done": "我们已收到您的申请。如果没有填写链接，请通过 Telegram 发送包装照片。我们会联系您讨论评估结果。",
+        "telegramDraft": "您好！我在网站上申请了免费包装评估，这是我的包装照片。",
+        "telegramCta": "通过 Telegram 发送照片"
+      },
+      "diagnostics": {
+        "label": "免费品牌诊断",
+        "title": "您的品牌最需要先改善什么？",
+        "description": "回答几个与您业务相关的问题，即可获得下一步的行动建议。",
+        "note": "2 分钟 · 查看结果需提供电话号码或 Telegram 用户名",
+        "cta": "开始免费诊断"
+      }
+    },
     "consultation": "免费20分钟咨询",
     "portfolioCtaTitle": "您的企业也需要这样的形象吗？",
     "portfolioCtaText": "我们用 20 分钟了解您的情况，并告诉您需要哪项服务。免费。",
@@ -3056,27 +3117,27 @@
       ]
     },
     "final": {
-      "badge": "下一步",
-      "h2a": "为您的品牌",
-      "h2b": "选择合适方案。",
-      "body": "讨论所需服务。开始前",
-      "bodyStrong": "确认范围、价格和时间。",
-      "cta": "预约咨询 ↗",
+      "badge": "免费咨询",
+      "h2a": "您的品牌能帮您",
+      "h2b": "提升销量吗？",
+      "body": "我们会与您一起梳理业务需求，确定适合您的服务和第一步行动。",
+      "bodyStrong": "无需下单。",
+      "cta": "预约免费咨询",
       "stats": [
         {
-          "k": "开始",
+          "k": "时长",
           "v": "20",
-          "s": "分钟沟通"
+          "s": " 分钟"
         },
         {
-          "k": "付款",
-          "v": "50/30/20",
-          "s": ""
+          "k": "咨询费用",
+          "v": "0",
+          "s": " 苏姆"
         },
         {
-          "k": "交付",
-          "v": "源",
-          "s": "文件"
+          "k": "沟通方式",
+          "v": "电话",
+          "s": "咨询"
         }
       ]
     },
