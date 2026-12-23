@@ -13,6 +13,7 @@ import { ORGANIZATION_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo';
 import { getSortedPostsData } from '@/lib/blog-posts';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
 import { getBlogCoverImage } from '@/lib/blog-cover';
+import { fetchStaticCovers } from '@/lib/blog-static-covers';
 
 export const revalidate = 86400;
 
@@ -80,8 +81,10 @@ export default async function BlogPage(props: Props) {
   } catch (error) {
     console.error("Failed to fetch blog posts from Sanity:", error);
   }
+  const staticCovers = await fetchStaticCovers();
   const markdownPosts = getSortedPostsData(safeLang).map((post) => ({
     ...post,
+    generatedCover: staticCovers.get(post.slug),
     publishedAt: post.date,
     updatedAt: post.date,
   }));

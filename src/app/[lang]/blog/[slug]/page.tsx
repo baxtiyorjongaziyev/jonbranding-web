@@ -29,6 +29,7 @@ import TopicLinks from '@/components/sections/topic-links';
 import NamingChecklist from '@/components/sections/naming-checklist';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
+import { fetchStaticCovers } from '@/lib/blog-static-covers';
 import { absoluteBlogImage, BLOG_COVER_HEIGHT, BLOG_COVER_WIDTH, getBlogCoverImage } from '@/lib/blog-cover';
 
 export const revalidate = 86400;
@@ -82,6 +83,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     if (markdownPost) {
       post = {
         ...markdownPost,
+        generatedCover: (await fetchStaticCovers()).get(slug),
         publishedAt: markdownPost.date,
         updatedAt: markdownPost.date,
       };
@@ -168,6 +170,7 @@ export default async function BlogPostPage(props: Props) {
     if (markdownPost) {
       post = {
         ...markdownPost,
+        generatedCover: (await fetchStaticCovers()).get(slug),
         publishedAt: markdownPost.date,
         updatedAt: markdownPost.date,
         keywords: [],

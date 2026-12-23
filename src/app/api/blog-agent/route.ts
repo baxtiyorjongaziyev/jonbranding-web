@@ -60,7 +60,7 @@ const UNMATCHED_SHOWN = 10;
 async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | { error: string } | null> {
   if (!driveCoversConfigured()) return null;
   try {
-    const result = await syncDriveCovers(writer, DRIVE_PER_RUN, driveNoticeSince(new Date()));
+    const result = await syncDriveCovers(writer, DRIVE_PER_RUN, driveNoticeSince(new Date()), markdownIndex.uz);
     if (result.done.length) {
       revalidateTag(SANITY_TAGS.post, 'max');
       revalidateTag(SANITY_TAGS.all, 'max');

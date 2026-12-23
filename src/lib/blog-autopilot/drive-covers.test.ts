@@ -9,7 +9,12 @@ const FOLDER = '1AbCdEfGhIjKlMnOpQrStUv';
 function writer(posts: Array<Record<string, unknown>>) {
   const sets: Array<{ id: string; value: Record<string, unknown> }> = [];
   const uploads: Array<{ filename: string; contentType: string }> = [];
+  const created: Array<Record<string, unknown>> = [];
   return {
+    created,
+    createIfNotExists: async (doc: Record<string, unknown>) => {
+      created.push(doc);
+    },
     sets,
     uploads,
     fetch: vi.fn(async () => posts) as never,
@@ -150,6 +155,50 @@ describe('blog covers from Google Drive', () => {
     expect(result.unmatched).toEqual(['photo_2026-12-15_07-39-29.jpg', 'random.jpg']);
     expect(result.unmatchedNew).toEqual(['photo_2026-12-15_07-39-29.jpg']);
     expect(result.done).toEqual([]);
+  });
+
+  it('gives the Russian translation with its own slug the Uzbek image', async () => {
+    const file = { id: 'f1', name: 'patentlash-narxi-qancha-2026.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T10:00:00Z' };
+    vi.stubGlobal('fetch', driveFetch([file]));
+    const w = writer([
+      { _id: 'uz1', title: 'Patent narxi', slug: 'patentlash-narxi-qancha-2026' },
+      { _id: 'ru1', title: 'Skolko stoit', slug: 'skolko-stoit-patent-2026' },
+    ]);
+    await syncDriveCovers(w, 5);
+    expect(w.uploads).toHaveLength(1);
+    expect(w.sets.map((item) => item.id).sort()).toEqual(['ru1', 'uz1']);
+  });
+
+  it('stores the cover of a code-only post in its own document', async () => {
+    const file = { id: 'f1', name: 'kompaniya-va-mahsulot-nomi.jpg', mimeType: 'image/jpeg', modifiedTime: '2026-12-14T10:00:00Z' };
+    vi.stubGlobal('fetch', driveFetch([file]));
+    const w = writer([{ _id: 'p1', title: 'Logo nima', slug: 'logo-nima' }]);
+    const result = await syncDriveCovers(w, 5, undefined, [{ slug: 'kompaniya-va-mahsulot-nomi', title: 'Nom' }, { slug: 'logo-nima', title: 'Logo nima' }]);
+    expect(result.done).toEqual(['kompaniya-va-mahsulot-nomi']);
+    expect(w.created).toEqual([
+      { _id: 'blogCover-kompaniya-va-mahsulot-nomi', _type: 'blogCover', title: 'Nom', slug: { _type: 'slug', current: 'kompaniya-va-mahsulot-nomi' } },
+    ]);
+    expect(w.sets.map((item) => item.id)).toEqual(['blogCover-kompaniya-va-mahsulot-nomi']);
+  });
+
+  it('queues one item per article: translations merged, code-only added, covered skipped', async () => {
+    const reader = {
+      fetch: vi.fn(async () => [
+        { title: 'Skolko stoit', slug: 'skolko-stoit-patent-2026', language: 'ru', date: '2026-04-06' },
+        { title: 'Patent narxi', slug: 'patentlash-narxi-qancha-2026', language: 'uz', date: '2026-04-06' },
+        { title: 'Qadoq', slug: 'qadoq', language: 'uz', date: '2026-12-01', covered: true },
+        { title: 'Packaging', slug: 'qadoq', language: 'en', date: '2026-12-01' },
+      ]) as never,
+    };
+    const items = await coverQueue(reader, 'https://www.jonbranding.uz', 20, [
+      { slug: 'kompaniya-va-mahsulot-nomi', title: 'Nom', date: '2026-12-20' },
+      { slug: 'dokonga-nom-tanlash', title: 'Haqiqiy loyiha surati', date: '2026-12-20' },
+      { slug: 'qadoq', title: 'Qadoq', date: '2024-01-01' },
+    ]);
+    expect(items.map((item) => [item.slug, item.title])).toEqual([
+      ['kompaniya-va-mahsulot-nomi', 'Nom'],
+      ['patentlash-narxi-qancha-2026', 'Patent narxi'],
+    ]);
   });
 
   it('builds the artist queue with a file name and prompt per post', async () => {
