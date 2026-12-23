@@ -170,7 +170,10 @@
     "minimatch": "^11.0.10",
     "tar": "^8.1.0",
     "websocket-driver": "^0.8.3",
-    "cross-spawn": "^7.1.2"
+    "cross-spawn": "^7.1.2",
+    "@sanity/cli-build": {
+      "node-html-parser": "^9.0.22"
+    }
   },
   "pnpm": {
     "overrides": {
