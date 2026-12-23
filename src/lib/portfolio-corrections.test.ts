@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { correctPortfolioProject, resolveCanonicalPortfolioSlug } from './portfolio-corrections';
+import { caseSeoTitle } from './case-naming';
+import { CASE_META_TITLES, correctPortfolioProject, DUPLICATE_PORTFOLIO_IDS, resolveCanonicalPortfolioSlug } from './portfolio-corrections';
 import { getPortfolioFallback, type PortfolioProject } from './portfolio-fallbacks';
 import { presentPortfolioProject } from './portfolio-presentation';
 import { sanitizePublicText } from './sanitize-portfolio-content';
@@ -51,5 +52,29 @@ describe('portfolio corrections', () => {
     expect(sanitizePublicText("Uslub tayyor. Siz ham brend qurasizmi? 📞 +998 90 123 45 67")).toBe('Uslub tayyor.');
     expect(sanitizePublicText("Uslub tayyor. Gaplashamiz: +998 90 123 45 67\nTelegram kanal: @x")).toBe('Uslub tayyor.');
     expect(sanitizePublicText('Yozing, birga topamiz.')).toBe('Yozing, birga topamiz.');
+  });
+});
+
+describe('Google sarlavhalari standarti', () => {
+  it("eski CMS sarlavhasini standart nomga almashtiradi, CMS'da tuzatilgani ustun", () => {
+    const old = { ...base, slug: 'bodomchi-brend-aydentikasi', metaTitle: 'Bodomchi Brend Aydentikasi | Jon Branding' };
+    expect(caseSeoTitle(presentPortfolioProject(old), 'uz')).toBe("Bodomchi — brendbuk: to'liq firma uslubi");
+    expect(caseSeoTitle(presentPortfolioProject({ ...old, metaTitle: 'Bodomchi — yangi' }), 'uz')).toBe('Bodomchi — yangi');
+  });
+
+  it("har bir yangi nom {Brend} — {ish turi} ko'rinishida va 60 belgigacha", () => {
+    const bad = Object.entries(CASE_META_TITLES)
+      .filter(([, { to }]) => !/^[^—:]+ — [^—:]+(: [^—:]+)?$/.test(to) || to.length > 60 || /[!?"|]|keys/i.test(to))
+      .map(([slug, { to }]) => `${slug}: ${to} (${to.length})`);
+    expect(bad).toEqual([]);
+  });
+
+  it('MELAMUS keysida brend nomi chiqadi', () => {
+    const project = { ...base, slug: 'muborak', client: 'MELAMUS', title: 'Muborak: MELAMUS brendi uchun korporativ identika yechimi' };
+    expect(presentPortfolioProject(project).title).toBe('MELAMUS');
+  });
+
+  it("Arfadel va Geonest'ning shablon nusxasi to'liq keysni yopib qo'ymaydi", () => {
+    expect(DUPLICATE_PORTFOLIO_IDS).toEqual(expect.arrayContaining(['Ev2lTaexZt4bJi6UGbKYpA', '67DdE3aKx6xHZlkgkBGaUC']));
   });
 });

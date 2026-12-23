@@ -12,6 +12,8 @@ export const DUPLICATE_PORTFOLIO_IDS = [
   '2aWf3QCMOiMohdaXTauWx1', // sarmilk-brend-identikasini-yaratish
   'V2a6kRsf39b2Ai1A2vNenW', // feel-it-sat-uchun-logo
   'v2QPAS0EbzGFgyFjtc1BJR', // savod-rebrending-keys
+  'Ev2lTaexZt4bJi6UGbKYpA', // arfadel (shablon matn, to'liq keys: portfolio-arfadel)
+  '67DdE3aKx6xHZlkgkBGaUC', // geonest (shablon matn, to'liq keys: portfolio-geonest)
 ];
 
 const CANONICAL_PORTFOLIO_SLUGS: Readonly<Record<string, string>> = {
@@ -110,7 +112,101 @@ const CORRECTIONS: Readonly<Record<string, Correction>> = {
   },
 };
 
+/**
+ * Standartga mos bo'lmagan Google sarlavhalari (docs/KEYS-NOMLARI.md, 6-bo'lim). `from` — CMS'dagi
+ * eski qiymat: CMS'da sarlavha o'zgartirilsa, bu yozuv ishlamaydi va CMS matni ustun.
+ */
+export const CASE_META_TITLES: Readonly<Record<string, { from: string; to: string }>> = {
+  "arfadel": {
+    from: "Arfadel Parfumeriya | Jon Branding",
+    to: "Arfadel — firma uslubi: parfyumeriya brendi",
+  },
+  "bekmarket-zayyan-naming-branding": {
+    from: "Zayyan Supermarket: Naming, Logotip va Brending | Jon Branding",
+    to: "Zayyan — neyming: supermarket uchun yangi nom",
+  },
+  "belif-cafe-bakery": {
+    from: "Belif Café & Bakery uchun firma uslubi | Jon Branding",
+    to: "Belif Café & Bakery — firma uslubi",
+  },
+  "bodomchi-brend-aydentikasi": {
+    from: "Bodomchi Brend Aydentikasi | Jon Branding",
+    to: "Bodomchi — brendbuk: to'liq firma uslubi",
+  },
+  "boyarin": {
+    from: "Boyarin Saryog' Qadoq Dizayni va Rebrending | Jon.Branding Portfolio",
+    to: "Boyarin — qadoq dizayni: 200 va 500 g saryog'",
+  },
+  "den-aroma-brend-transformatsiyasi": {
+    from: "Den Aroma Rebrendingi: Premium Atir Brendi Transformatsiyasi",
+    to: "Den Aroma — brend-strategiya: atir brendining yangi nomi",
+  },
+  "feel-it": {
+    from: "Feel it — ingliz tilida SAT tayyorloviga ixtisoslashgan online platforma uchun ishlab chiqilgan logo dizayn. | Jon Branding",
+    to: "Feel It — logotip dizayni: onlayn SAT platformasi",
+  },
+  "fidda-by-sevara-kumush-brendi": {
+    from: "FIDDA by Sevara: Kumush brendi uchun to'liq rebranding",
+    to: "FIDDA by Sevara — brend-strategiya: kumush brendi",
+  },
+  "geonest": {
+    from: "Geonest Engineering — Murakkab sohalar uchun sodda va kuchli vizual yechimlar | Jon Branding",
+    to: "Geonest Engineering — brendbuk: muhandislik kompaniyasi",
+  },
+  "jafiko-light-brend-identifikatsiyasi": {
+    from: "Jafiko Light: Logotip va Brend Identifikatsiyasi Dizayni",
+    to: "Jafiko Light — firma uslubi: yoritish brendi",
+  },
+  "muborak": {
+    from: "MELAMUS brendi uchun korporativ identika | Jon Branding",
+    to: "MELAMUS — firma uslubi: nom va logotip",
+  },
+  "perfona-logotip-va-brending": {
+    from: "Perfona: IT Startap uchun Logotip va Brending",
+    to: "Perfona — logotip dizayni: IT startap",
+  },
+  "petron-polymer-brendini-yaratish": {
+    from: "PETRON POLYMER: Naming, Logotip va Brending",
+    to: "Petron Polymer — firma uslubi: nomdan logotipgacha",
+  },
+  "prime-fit-brend-identikasi": {
+    from: "Prime Fit Brend Identikasi | Jon Branding tomonidan",
+    to: "Prime Fit — brendbuk: fitnes brendi",
+  },
+  "r-studio-brend-logotipi": {
+    from: "R Studio uchun premium logo dizayni | Jon Branding",
+    to: "R Studio — logotip dizayni: to'y va tadbirlar kompaniyasi",
+  },
+  "rutera-brending-va-patent": {
+    from: "Rutera Brending: Nomlash, Logo, Aydentika va Patentlash",
+    to: "Rutera — brend-strategiya: nomdan patentgacha",
+  },
+  "savod": {
+    from: "SAVOD — o‘quv markazi uchun rebrending keys | Jon Branding",
+    to: "SAVOD — brendbuk: o'quv markazi rebrendingi",
+  },
+  "shirona": {
+    from: "Shirona Café & Bakery - Naming, Logo, Firma uslubi, Brandbook, Patent | Jon Branding",
+    to: "Shirona Café & Bakery — brendbuk: nom, logotip, patent",
+  },
+  "sofmir-mebel-aksessuarlari-brendingi": {
+    from: "Sofmir: Mebel Furniturasi uchun Brend Nomi va Logotip Dizayni",
+    to: "Sofmir — logotip dizayni: mebel furniturasi do'koni",
+  },
+  "velzo-brend-tizimi": {
+    from: "Velzo Brend Tizimi: Jon Branding bilan kuchli identika",
+    to: "Velzo — brendbuk: moylash materiallari brendi",
+  },
+};
+
 export function correctPortfolioProject<T extends PortfolioProject>(project: T): T {
+  const metaTitle = CASE_META_TITLES[project.slug];
+  return correctStaleText(
+    metaTitle && project.metaTitle === metaTitle.from ? { ...project, metaTitle: metaTitle.to } : project,
+  );
+}
+
+function correctStaleText<T extends PortfolioProject>(project: T): T {
   const correction = CORRECTIONS[project.slug];
   if (!correction) return project;
 
