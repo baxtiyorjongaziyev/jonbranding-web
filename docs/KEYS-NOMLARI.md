@@ -63,7 +63,7 @@ Ish turi kartochkada alohida yorliq bo'lib chiqadi, shuning uchun takrorlanmaydi
 - Bo'sh qolsa, kod o'zi yasaydi (`caseSeoTitle`): o'zbekchada Sanity'dagi to'liq `title`, ru/en/zh'da
   `{Brend} — {kategoriya nomi}`. Shuning uchun bitta brendning ikki keysi har xil kategoriyada bo'lsin.
 
-- Bir nechta eski keysning sarlavhasi kodda almashtirilgan: `CASE_META_TITLES` (`src/lib/portfolio-corrections.ts`).
+- Bir nechta eski keysning sarlavhasi kodda almashtirilgan: `src/data/case-meta-titles.json`.
   Sanity'da `metaTitle` o'zgartirilsa, Sanity'dagi matn ustun bo'ladi.
 - `metaTitle` faqat o'zbekcha sahifada ishlaydi. ru/en/zh sarlavhasi kategoriyadan yasaladi.
 
