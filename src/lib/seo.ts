@@ -88,7 +88,7 @@ const SERVICE_CATALOG: readonly ServiceCatalogEntry[] = [
   {
     path: '/xizmatlar/neyming',
     names: {
-      uz: 'Neyming — brend nomi yaratish',
+      uz: 'Neyming — brend nomini tanlash',
       ru: 'Нейминг — разработка названия',
       en: 'Brand naming',
       zh: '品牌命名',
@@ -115,7 +115,7 @@ const SERVICE_CATALOG: readonly ServiceCatalogEntry[] = [
   {
     path: '/xizmatlar/brandbook',
     names: {
-      uz: 'Brendbuk yaratish',
+      uz: 'Brendbuk ishlab chiqish',
       ru: 'Разработка брендбука',
       en: 'Brand guidelines',
       zh: '品牌手册',

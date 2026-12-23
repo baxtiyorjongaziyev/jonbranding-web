@@ -24,7 +24,7 @@ Murakkab, bezaklarga boy logotiplar va dizaynlar o'tmishda qolmoqda. Bugungi tre
 Mijozlar endi yaltiroq korporatsiyalarga emas, balki o'zlari kabi qadriyatlarga ega bo'lgan samimiy brendlarga ishonishadi.
 *   **"Behind the scenes":** Ish jarayonini, xodimlarni ko'rsatish.
 *   **Asoschi brendi:** Kompaniya asoschisining shaxsiy brendi orqali kompaniyaga bo'lgan ishonchni oshirish.
-*   **Foydalanuvchi kontenti (UGC):** Mijozlarning o'zlari yaratgan kontentni (rasm, video, izoh) faol ishlatish.
+*   **Foydalanuvchi kontenti (UGC):** Mijozlarning o'zlari tayyorlagan kontentni (rasm, video, izoh) faol ishlatish.
 **Nega bu muhim?** Samimiylik ishonch tug'diradi. Ishonch esa sadoqatli mijozlarga olib keladi.
 
 ### 3. Milliy o'ziga xoslik va madaniy kodlar

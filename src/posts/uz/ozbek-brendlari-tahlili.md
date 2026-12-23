@@ -9,7 +9,7 @@ imageHint: "Uzbekistan market brands"
 
 ## Muvaffaqiyatli o'zbek brendlaridan nimani o'rganish mumkin?
 
-O'zbekiston bozori tobora raqobatbardosh bo'lib bormoqda. Bunday sharoitda kuchli brend yaratish shunchaki xohish emas, balki zaruratga aylanmoqda. Keling, ba'zi muvaffaqiyatli mahalliy brendlar misolida ularning yutuq sirlarini ko'rib chiqamiz.
+O'zbekiston bozori tobora raqobatbardosh bo'lib bormoqda. Bunday sharoitda kuchli brend qurish shunchaki xohish emas, balki zaruratga aylanmoqda. Keling, ba'zi muvaffaqiyatli mahalliy brendlar misolida ularning yutuq sirlarini ko'rib chiqamiz.
 
 *(Maqola tijoriy maqsadga ega emas va faqat tahliliy xarakterga ega. Brend nomlari misol sifatida keltirilgan.)*
 
@@ -18,7 +18,7 @@ O'zbekiston bozori tobora raqobatbardosh bo'lib bormoqda. Bunday sharoitda kuchl
 **Muvaffaqiyat omillari:**
 1.  **Izchillik (Consistency):** Yillar davomida "Korzinka" o'zining yashil rang sxemasi, logotipi va xizmat ko'rsatish standartlarini deyarli o'zgartirmadi. Bu mijozlar ongida barqarorlik va ishonch hissini shakllantirdi.
 2.  **Mijozga yo'naltirilganlik:** Sodiqlik dasturi (loyalty card), doimiy aksiyalar va mijozlarning fikr-mulohazalariga tezkor reaksiya brendga bo'lgan sadoqatni kuchaytirdi.
-3.  **Brend arxitekturasi:** "Korzinka" asosiy brendi ostida "Smart" (ekonom format) kabi sub-brendlarni yaratish orqali ular turli segmentdagi auditoriyani qamrab olishga muvaffaq bo'lishdi.
+3.  **Brend arxitekturasi:** "Korzinka" asosiy brendi ostida "Smart" (ekonom format) kabi sub-brendlarni ochish orqali ular turli segmentdagi auditoriyani qamrab olishga muvaffaq bo'lishdi.
 
 **Nimani o'rganish mumkin?** Brend bu — uzoq muddatli marafon. Izchillik, sifatli xizmat va mijozga e'tibor har doim o'z samarasini beradi.
 

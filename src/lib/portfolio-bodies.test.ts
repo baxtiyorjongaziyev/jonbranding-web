@@ -55,6 +55,6 @@ describe('keysning batafsil matni', () => {
       ...Object.values(CASE_META_TITLES).map(({ to }) => to),
       ...Object.values(CORRECTIONS).map(({ text }) => JSON.stringify(text)),
     ];
-    expect(uz.filter((text) => /yarat(amiz|dik|ib|ish)|javon/i.test(text))).toEqual([]);
+    expect(uz.filter((text) => /\byarat|javon/i.test(text))).toEqual([]);
   });
 });

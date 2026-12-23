@@ -24,8 +24,8 @@ Brending mutaxassisining ishi faqat Adobe Illustrator'da o'tirmaydi. Oddiy bir l
 
 1.  **Mijoz bilan chuqur suhbat (Briefing):** Biz 2-3 soat davomida mijozning biznesi, maqsadlari, muammolari va orzularini tinglaymiz. Bu psixolog seansiga o'xshaydi.
 2.  **Bozor tahlili:** Biz soatlab raqobatchilarning saytlarini, ijtimoiy tarmoqlarini, reklamalarini o'rganamiz. Ularning kuchli va zaif tomonlarini tahlil qilamiz.
-3.  **Strategiya ishlab chiqish:** Yig'ilgan ma'lumotlar asosida biz brend platformasini yaratamiz: uning pozitsiyasi, arxetipi, ovoz ohangi. Bu bosqichda ko'pincha dizaynga umuman qo'l tegilmaydi.
-4.  **Vizual konsepsiyalar:** Faqatgina strategiya aniq bo'lgandan keyin biz dizayn haqida o'ylay boshlaymiz. O'nlab eskizlar, "moodboard"lar yaratamiz.
+3.  **Strategiya ishlab chiqish:** Yig'ilgan ma'lumotlar asosida biz brend platformasini ishlab chiqamiz: uning pozitsiyasi, arxetipi, ovoz ohangi. Bu bosqichda ko'pincha dizaynga umuman qo'l tegilmaydi.
+4.  **Vizual konsepsiyalar:** Faqatgina strategiya aniq bo'lgandan keyin biz dizayn haqida o'ylay boshlaymiz. O'nlab eskizlar, "moodboard"lar tayyorlaymiz.
 5.  **Dizayn va taqdimot:** Tanlangan konsepsiya asosida dizaynni ishlab chiqamiz va uni mijozga shunchaki "mana logotip" deb emas, balki uning ortida qanday strategiya va ma'no yotganini tushuntirib beramiz.
 6.  **Qo'llab-quvvatlash:** Loyiha tugagach, biz mijozni yolg'iz qoldirmaymiz. Brend materiallaridan qanday to'g'ri foydalanish bo'yicha maslahatlar beramiz.
 

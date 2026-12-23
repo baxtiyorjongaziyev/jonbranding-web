@@ -23,7 +23,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   };
 
   const descriptions = {
-    uz: "Markaziy Osiyodagi premium brendlar uchun yaratilgan brend-strategiyalar, logotip, firma uslubi va sotuvchi qadoq dizayni keyslari.",
+    uz: "Markaziy Osiyodagi premium brendlar uchun ishlab chiqilgan brend-strategiyalar, logotip, firma uslubi va sotuvchi qadoq dizayni keyslari.",
     ru: "Реальные кейсы брендинга, дизайна упаковки и логотипов для лидеров рынка в Центральной Азии с окупаемостью инвестиций.",
     en: "Real-world branding, packaging, and logo design case studies for market leaders in Central Asia with proven ROI.",
     zh: "中亚市场领导者的真实品牌、包装和标志设计案例研究，具有经证实的投资回报率。",
