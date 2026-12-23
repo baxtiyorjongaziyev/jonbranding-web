@@ -11,7 +11,7 @@ const t = {
   uz: {
     founderLabel: 'Asoschi',
     founderName: 'Baxtiyorjon Gaziyev',
-    founderTitle: 'Asoschi va Bosh Dizayner',
+    founderTitle: 'Asoschi va Art-direktor',
     founderQuote: "Brend — bu faqat ko'rinish emas. Bu biznesingiz nima haqida gapirishi. Biz shu gapni to'g'ri shakllantiramiz.",
     founderSince: `${FOUNDED_YEAR} yildan`,
     sectionN: '§ 01',
@@ -50,7 +50,7 @@ const t = {
   ru: {
     founderLabel: 'Основатель',
     founderName: 'Baxtiyorjon Gaziyev',
-    founderTitle: 'Основатель и Главный Дизайнер',
+    founderTitle: 'Основатель и Арт-директор',
     founderQuote: 'Бренд — это не просто внешний вид. Это то, о чём говорит ваш бизнес. Мы правильно формулируем эту речь.',
     founderSince: `С ${FOUNDED_YEAR} года`,
     sectionN: '§ 01',
@@ -89,7 +89,7 @@ const t = {
   en: {
     founderLabel: 'Founder',
     founderName: 'Baxtiyorjon Gaziyev',
-    founderTitle: 'Founder & Chief Designer',
+    founderTitle: 'Founder & Art Director',
     founderQuote: "A brand is not just about appearance. It's about what your business says. We shape that message right.",
     founderSince: `Since ${FOUNDED_YEAR}`,
     sectionN: '§ 01',
@@ -128,7 +128,7 @@ const t = {
   zh: {
     founderLabel: '创始人',
     founderName: 'Baxtiyorjon Gaziyev',
-    founderTitle: '创始人兼首席设计师',
+    founderTitle: '创始人兼艺术总监',
     founderQuote: '品牌不仅仅是外观。它是您的企业在说什么。我们帮助您正确塑造这种表达。',
     founderSince: `自${FOUNDED_YEAR}年`,
     sectionN: '§ 01',

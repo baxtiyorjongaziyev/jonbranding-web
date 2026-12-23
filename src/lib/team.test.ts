@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FOUNDER, TEAM, experienceLabel, teamPortrait } from './team';
 
@@ -13,6 +13,14 @@ describe('team', () => {
       expect(existsSync(`public${teamPortrait(member.id)}`), member.id).toBe(true);
       for (const role of Object.values(member.role)) expect(role).toBeTruthy();
     }
+  });
+
+  it('gives the founder the same role on the about page as in the team list', () => {
+    const about = readFileSync('src/app/[lang]/haqimizda/haqimizda-client.tsx', 'utf8');
+    const titles = [...about.matchAll(/founderTitle: '([^']+)'/g)].map((m) => m[1].toLowerCase());
+    const roles = (['uz', 'ru', 'en', 'zh'] as const).map((l) => FOUNDER.role[l].split(' · ')[1].toLowerCase());
+    expect(titles).toHaveLength(roles.length);
+    roles.forEach((role, i) => expect(titles[i]).toContain(role));
   });
 
   it('declines years correctly', () => {
