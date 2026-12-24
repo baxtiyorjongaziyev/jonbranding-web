@@ -1,15 +1,10 @@
 // Rasmiy ish muddatlari — faqat narxlar sahifasi manbasidan (src/lib/sales-content).
 // Prompt ham, sifat qo'riqchisi ham shu ro'yxatni o'qiydi, shuning uchun muddat bir joyda o'zgaradi.
 import { getSalesContent, type ServiceId } from '@/lib/sales-content';
+import { packageDurationRange, serviceDuration } from '@/lib/sales-content/durations';
 
 const content = getSalesContent('uz');
-const services = content.serviceGroups.flatMap((group) => group.items);
-
-function official(id: ServiceId): string {
-  const duration = services.find((service) => service.id === id)?.duration;
-  if (!duration) throw new Error(`Rasmiy muddat topilmadi: ${id}`);
-  return duration;
-}
+const official = (id: ServiceId) => serviceDuration('uz', id);
 
 const packageDurations = content.packages.map((item) => item.duration);
 
@@ -70,7 +65,7 @@ const SERVICES: ReadonlyArray<{ name: string; test: RegExp; allowed: Span[] }> =
 const PACKAGE = /paket|birga buyurtma/;
 const packageSpans = [
   ...spans(normalize(packageDurations.join('; '))),
-  { min: Math.min(...spans(normalize(packageDurations.join('; '))).map((s) => s.min)), max: Math.max(...spans(normalize(packageDurations.join('; '))).map((s) => s.max)), unit: 'kun' as const },
+  ...spans(normalize(packageDurationRange('uz'))),
 ];
 
 const WORK_TIME = /muddat|tayyor\s+bo'l|tayyorlan(?:adi|ish)|(?:qancha|ko'p|necha)\s+(?:vaqt|kun)|vaqt(?:ni)?\s+(?:ol|ket|talab)|davom\s+et|tashkil\s+et|necha\s+kun/;

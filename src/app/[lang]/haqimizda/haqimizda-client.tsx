@@ -4,6 +4,7 @@ import Image from 'next/image';
 import TeamGrid from '@/components/team/team-grid';
 import { TEAM_COPY, teamLocale } from '@/lib/team';
 import { FOUNDED_YEAR, clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
+import { packageDurationRange, serviceDuration } from '@/lib/sales-content/durations';
 
 type Lang = 'uz' | 'ru' | 'en' | 'zh';
 
@@ -31,7 +32,7 @@ const t = {
     valuesLabel: 'Qadriyatlarimiz',
     values: [
       { n: '01', title: 'Sifat', text: "Har bir pixel, har bir qator matn maqsadli. Tasodifiy element yo'q." },
-      { n: '02', title: 'Tezlik', text: "Logotip — 7 kun, firma uslubi — 7 kun. To'liq paketlar — 20–45 kun." },
+      { n: '02', title: 'Tezlik', text: `Logotip — ${serviceDuration('uz', 'logo')}, firma uslubi — ${serviceDuration('uz', 'visual-identity')}. To'liq paketlar — ${packageDurationRange('uz')}.` },
       { n: '03', title: 'Shaffoflik', text: "Ish bosqichlari, muddatlar va narxlar oldindan aniq. Yashirin to'lovlar yo'q." },
       { n: '04', title: 'Natija', text: 'Brendingiz bozorda farqlanishi — bizning mas\'uliyatimiz.' },
     ],
@@ -70,7 +71,7 @@ const t = {
     valuesLabel: 'Наши ценности',
     values: [
       { n: '01', title: 'Качество', text: 'Каждый пиксель, каждая строка текста — целенаправленны. Случайных элементов нет.' },
-      { n: '02', title: 'Скорость', text: 'Логотип — 7 дней, фирменный стиль — 7 дней. Полные пакеты — 20–45 дней.' },
+      { n: '02', title: 'Скорость', text: `Логотип — ${serviceDuration('ru', 'logo')}, фирменный стиль — ${serviceDuration('ru', 'visual-identity')}. Полные пакеты — ${packageDurationRange('ru')}.` },
       { n: '03', title: 'Прозрачность', text: 'Этапы работы, сроки и цены известны заранее. Скрытых платежей нет.' },
       { n: '04', title: 'Результат', text: 'Выделение вашего бренда на рынке — наша ответственность.' },
     ],
@@ -109,7 +110,7 @@ const t = {
     valuesLabel: 'Our values',
     values: [
       { n: '01', title: 'Quality', text: 'Every pixel, every line of text is purposeful. No accidental elements.' },
-      { n: '02', title: 'Speed', text: 'Logo — 7 days, visual identity — 7 days. Full packages — 20–45 days.' },
+      { n: '02', title: 'Speed', text: `Logo — ${serviceDuration('en', 'logo')}, visual identity — ${serviceDuration('en', 'visual-identity')}. Full packages — ${packageDurationRange('en')}.` },
       { n: '03', title: 'Transparency', text: 'Work stages, timelines and prices are clear upfront. No hidden fees.' },
       { n: '04', title: 'Results', text: 'Making your brand stand out in the market is our responsibility.' },
     ],
@@ -148,7 +149,7 @@ const t = {
     valuesLabel: '我们的价值观',
     values: [
       { n: '01', title: '质量', text: '每一个像素，每一行文字都有目的。没有随意元素。' },
-      { n: '02', title: '速度', text: '标志 7 天，视觉识别 7 天，完整套餐 20–45 天。' },
+      { n: '02', title: '速度', text: `标志 ${serviceDuration('zh', 'logo')}，视觉识别 ${serviceDuration('zh', 'visual-identity')}，完整套餐 ${packageDurationRange('zh')}。` },
       { n: '03', title: '透明度', text: '工作阶段、时间表和价格预先清晰。没有隐藏费用。' },
       { n: '04', title: '成果', text: '让您的品牌在市场上脱颖而出是我们的责任。' },
     ],
