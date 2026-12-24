@@ -149,8 +149,8 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
   (harflari buziladi). `prompt` har sahnada bitta bo'sh kobalt ko'k yuza so'raydi (`LOGO_SURFACE`),
   `src/lib/blog-autopilot/cover-logo.ts` uni topib, `public/assets/logos/logo-white.svg` ni perspektiva, mato donasi
   va soyasi bilan bosadi. API va kutubxona to'lovi yo'q.
-  - Ishga tushishi: GitHub Actions → **Blog covers with logo** (`.github/workflows/blog-cover-logo.yml`), kuniga 4 marta
-    10:23 dan; GitHub cron soatlab kechikishi mumkin. Darhol kerak bo'lsa — Run workflow (`dry_run` — sinov).
+  - Ishga tushishi: GitHub Actions → **Blog covers with logo** (`.github/workflows/blog-cover-logo.yml`), har soat
+    10:23-20:23; GitHub cron soatlab kechikishi yoki tashlab ketishi mumkin. Darhol kerak bo'lsa — Run workflow (`dry_run` — sinov).
     Worker'da emas: bepul tarifda 10 ms CPU, bitta rasm esa ~0,1-0,4 soniya.
   - Rasm qo'yilgach jarayon `/api/blog-agent?covers=1&logo=…&plain=…` ni chaqiradi: Worker keshni yangilaydi va egasiga
     Telegram xabari yuboradi (Telegram kaliti Worker'da, GitHub'da yo'q).

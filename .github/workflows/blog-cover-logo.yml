@@ -2,10 +2,12 @@ name: Blog covers with logo
 
 # Drive papkasidagi yangi blog muqovalariga original logoni bosib, saytga qo'yadi.
 # Kod: scripts/blog-cover-sync.ts. Batafsil: docs/BLOG-AVTOMAT.md ("Muqovadagi logo").
-# Rassom rasmni ertalab ~10:05 (Toshkent) da saqlaydi; GitHub cron kechikishi mumkin, shuning uchun bir necha urinish.
+# Rassom rasmni ertalab ~10:05 (Toshkent) da saqlaydi. GitHub cron soatlab kechikadi yoki tashlab ketadi
+# (2026-12-24: 05:23 va 07:23 UTC 08:05 gacha ishlamadi), shuning uchun 10:23-20:23 orasida har soat urinadi.
+# Yangi rasm bo'lmasa hech narsa yozmaydi va xabar yubormaydi.
 on:
   schedule:
-    - cron: '23 5,7,10,14 * * *'
+    - cron: '23 5-15 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

@@ -11,6 +11,7 @@ Egasi tasdiqlagan: Baxtiyorjon Gaziyev, 2026-yil oktabr.
 | Tajriba | **To'liq yillar soni + "+"** | Avtomatik hisoblanadi: 2026-yil 27-noyabrgacha "7+", shu kundan "8+", va hokazo |
 | Mijozlar | **600+** | Ish topshirilgan mijozlar |
 | Loyihalar | **1200+** | Topshirilgan loyihalar |
+| Asoschi lavozimi | **Asoschi va Art-direktor** | "Bosh dizayner" emas; manba `src/lib/team.ts` |
 
 Alohida ko'rsatkich (yuqoridagilar bilan aralashtirilmaydi):
 - **240+ tashxis** — o'tkazilgan brend tashxislari soni (`atelier.hero_stat_conducted_val`, kafolat bloki).
