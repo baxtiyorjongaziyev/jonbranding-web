@@ -1,0 +1,122 @@
+{
+  "uz": {
+    "kicker": "Bepul chek-list, PDF",
+    "title": "Nomingiz patentdan o‘tadimi?",
+    "lead": "Hujjat topshirishdan oldin 8 ta savol bilan o‘zingiz tekshiring. Savollar O‘zbekiston qonunidagi rad etish sabablaridan olingan.",
+    "points": [
+      "Qonun qaysi nomlarni ro‘yxatga olmaydi, misollar bilan",
+      "O‘xshash nomni qaysi rasmiy bazalardan qidirish kerak",
+      "Ekspertiza tekshirmaydigan, lekin keyin nizoga olib keladigan holat"
+    ],
+    "previewAlt": "“Nomingiz patentdan o‘tadimi?” chek-listining birinchi sahifasi",
+    "form": {
+      "name": "Ismingiz",
+      "contact": "Telefon yoki Telegram",
+      "contactHint": "+998… yoki @username",
+      "submit": "PDF’ni olish",
+      "sending": "Yuborilmoqda…",
+      "note": "PDF’ni shu zahoti olasiz. Savolingiz bo‘lsa, yordam berish uchun bog‘lanamiz.",
+      "nameError": "Ismingizni yozing",
+      "contactError": "Telefon raqami yoki Telegram username’ni to‘g‘ri yozing",
+      "submitError": "Yuborib bo‘lmadi. Bir daqiqadan keyin qayta urinib ko‘ring."
+    },
+    "done": {
+      "title": "Chek-list tayyor",
+      "text": "PDF’ni ochib, nomingizni 8 ta savol bo‘yicha tekshiring.",
+      "download": "PDF’ni ochish",
+      "callText": "Biror savolda shubha chiqdimi? 20 daqiqalik bepul suhbatda nomingizni birga ko‘rib chiqamiz.",
+      "call": "Menga qo‘ng‘iroq qiling",
+      "called": "Yozib oldik. Ish vaqtida bog‘lanamiz."
+    }
+  },
+  "ru": {
+    "kicker": "Бесплатный чек-лист, PDF",
+    "title": "Пройдёт ли ваше название регистрацию?",
+    "lead": "Проверьте название сами по 8 вопросам, прежде чем подавать документы. Вопросы взяты из причин отказа, которые перечислены в законе Узбекистана.",
+    "points": [
+      "Какие названия закон не разрешает регистрировать, с примерами",
+      "В каких официальных базах искать похожие названия",
+      "Что экспертиза не проверяет, но из-за чего потом бывают споры"
+    ],
+    "previewAlt": "Первая страница чек-листа «Пройдёт ли ваше название регистрацию?»",
+    "form": {
+      "name": "Ваше имя",
+      "contact": "Телефон или Telegram",
+      "contactHint": "+998… или @username",
+      "submit": "Получить PDF",
+      "sending": "Отправляем…",
+      "note": "PDF получите сразу. Если будут вопросы, свяжемся и поможем.",
+      "nameError": "Напишите ваше имя",
+      "contactError": "Проверьте номер телефона или Telegram username",
+      "submitError": "Не получилось отправить. Попробуйте ещё раз через минуту."
+    },
+    "done": {
+      "title": "Чек-лист готов",
+      "text": "Откройте PDF и проверьте название по 8 вопросам.",
+      "download": "Открыть PDF",
+      "callText": "Где-то возникли сомнения? Разберём ваше название вместе на бесплатной беседе, 20 минут.",
+      "call": "Позвоните мне",
+      "called": "Записали. Свяжемся в рабочее время."
+    }
+  },
+  "en": {
+    "kicker": "Free checklist, PDF",
+    "title": "Will your brand name pass registration?",
+    "lead": "Check the name yourself with 8 questions before you file. They come from the grounds for refusal listed in Uzbekistan’s trademark law.",
+    "points": [
+      "Which names the law does not allow, with examples",
+      "Which official databases to search for similar names",
+      "What the examiners do not check but can still end in a dispute"
+    ],
+    "previewAlt": "First page of the checklist “Will your brand name pass registration?”",
+    "form": {
+      "name": "Your name",
+      "contact": "Phone or Telegram",
+      "contactHint": "+998… or @username",
+      "submit": "Get the PDF",
+      "sending": "Sending…",
+      "note": "You get the PDF right away. If you have questions, we will get in touch and help.",
+      "nameError": "Enter your name",
+      "contactError": "Check the phone number or Telegram username",
+      "submitError": "It did not go through. Please try again in a minute."
+    },
+    "done": {
+      "title": "Your checklist is ready",
+      "text": "Open the PDF and check your name against the 8 questions.",
+      "download": "Open the PDF",
+      "callText": "Not sure about one of the answers? We will go through your name together in a free 20-minute call.",
+      "call": "Call me",
+      "called": "Got it. We will contact you during working hours."
+    }
+  },
+  "zh": {
+    "kicker": "免费清单，PDF",
+    "title": "您的品牌名能通过商标注册吗？",
+    "lead": "提交申请之前，先用 8 个问题自己检查一遍。问题来自乌兹别克斯坦商标法列出的驳回理由。",
+    "points": [
+      "法律不允许注册哪些名称，附例子",
+      "在哪些官方数据库查找近似名称",
+      "审查时不查、日后却可能引起纠纷的情况"
+    ],
+    "previewAlt": "“您的品牌名能通过商标注册吗？”清单第一页",
+    "form": {
+      "name": "您的姓名",
+      "contact": "电话或 Telegram",
+      "contactHint": "+998… 或 @username",
+      "submit": "领取 PDF",
+      "sending": "正在发送…",
+      "note": "提交后即可打开 PDF。如有疑问，我们会联系您并提供帮助。",
+      "nameError": "请填写姓名",
+      "contactError": "请检查电话号码或 Telegram 用户名",
+      "submitError": "发送失败，请一分钟后再试。"
+    },
+    "done": {
+      "title": "清单已准备好",
+      "text": "打开 PDF，用 8 个问题检查您的名称。",
+      "download": "打开 PDF",
+      "callText": "有哪一项拿不准？我们可以用 20 分钟免费通话，和您一起看这个名称。",
+      "call": "请给我打电话",
+      "called": "已记录，我们会在工作时间联系您。"
+    }
+  }
+}

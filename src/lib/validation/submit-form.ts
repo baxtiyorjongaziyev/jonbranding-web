@@ -29,7 +29,8 @@ export const submitFormSchema = z
     budget: z.string().max(100).optional(),
     source: z.string().max(100).optional(),
     lang: z.string().max(10).optional(),
-    packageSummary: z.string().max(500).optional(),
+    // Xizmat formasi mijoz izohi bilan 900 belgigacha yuboradi (service-lead-form.tsx).
+    packageSummary: z.string().max(1000).optional(),
     serviceKeys: z.array(z.string()).max(20).optional(),
     totalPrice: z.number().optional(),
     eventId: z.string().max(100).optional(),

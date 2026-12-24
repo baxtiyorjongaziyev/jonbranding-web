@@ -86,6 +86,33 @@ interface ComplexResponse {
   };
 }
 
+/**
+ * Cloudflare can delegate phone leads to Oisha, the single OAuth owner.
+ * Do not retry via a second writer after an ambiguous response: the order goes to the queue.
+ * Returns null when the delegation secret is not configured.
+ */
+export async function deliverPhoneOrder(order: WebsiteOrder): Promise<AmoCrmLeadResult | null> {
+  const secret = cleanSecret(process.env.OISHA_WEBSITE_LEAD_SECRET);
+  if (!secret) return null;
+  try {
+    return { ok: true, leadId: await deliverWebsiteOrder(order, secret) };
+  } catch (error) {
+    try {
+      const { getCloudflareContext } = await import('@opennextjs/cloudflare');
+      const bindings = getCloudflareContext().env as unknown as {
+        WEBSITE_CRM_QUEUE?: { send(value: WebsiteOrder): Promise<void> };
+      };
+      if (bindings.WEBSITE_CRM_QUEUE) {
+        await bindings.WEBSITE_CRM_QUEUE.send(order);
+        return { ok: false, queued: true, error: 'Oisha CRM retry queued' };
+      }
+    } catch {
+      logger.error('Website CRM queue unavailable');
+    }
+    throw error;
+  }
+}
+
 export async function sendToAmoCrm(data: LeadData): Promise<AmoCrmLeadResult> {
   if (process.env.MOCK_AMOCRM === 'true') {
     const mockLeadId = Math.floor(100000 + Math.random() * 900000);
@@ -135,31 +162,12 @@ export async function sendToAmoCrm(data: LeadData): Promise<AmoCrmLeadResult> {
     .filter(Boolean)
     .join('\n');
 
-  // Cloudflare can delegate phone leads to Oisha, the single OAuth owner.
-  // Do not retry via a second writer after an ambiguous response.
-  const secret = cleanSecret(process.env.OISHA_WEBSITE_LEAD_SECRET);
-  if (phone && secret) {
-    const order = {
+  if (phone) {
+    const delegated = await deliverPhoneOrder({
       name: fullName, phone,
       note: [details, data.pageLocation, data.eventId].filter(Boolean).join('\n'),
-    };
-    try {
-      return { ok: true, leadId: await deliverWebsiteOrder(order, secret) };
-    } catch (error) {
-      try {
-        const { getCloudflareContext } = await import('@opennextjs/cloudflare');
-        const bindings = getCloudflareContext().env as unknown as {
-          WEBSITE_CRM_QUEUE?: { send(value: WebsiteOrder): Promise<void> };
-        };
-        if (bindings.WEBSITE_CRM_QUEUE) {
-          await bindings.WEBSITE_CRM_QUEUE.send(order);
-          return { ok: false, queued: true, error: 'Oisha CRM retry queued' };
-        }
-      } catch {
-        logger.error('Website CRM queue unavailable');
-      }
-      throw error;
-    }
+    });
+    if (delegated) return delegated;
   }
 
   let accessToken: string;

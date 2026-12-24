@@ -14,6 +14,7 @@ import {
 import { diagnosticSubmissionSchema, splitContact } from '@/lib/diagnostics-schema';
 import { guardLeadRequest } from '@/lib/lead-guard';
 import { createAmoCrmLead } from '@/lib/integrations/amocrm-lead';
+import { deliverPhoneOrder } from '@/lib/services/amocrm-service';
 
 function cleanSecret(value: string | undefined) {
   return String(value || '')
@@ -135,6 +136,16 @@ async function sendToAmoCrm(
   record: DiagnosticCrmRecord,
   contact: { phone: string; telegram: string }
 ): Promise<DeliveryResult> {
+  // Productionda amoCRM kaliti yo'q: telefonli lid boshqa formalar kabi Oisha orqali (navbat bilan) ketadi.
+  if (contact.phone) {
+    const delegated = await deliverPhoneOrder({
+      name: record.full_name,
+      phone: contact.phone,
+      note: buildAmoCrmNote(record),
+    });
+    if (delegated) return { ok: delegated.ok || delegated.queued === true, error: delegated.error };
+  }
+
   const result = await createAmoCrmLead({
     name: `Diagnostika: ${record.full_name}${record.company_name ? ` (${record.company_name})` : ''}`,
     contactName: record.full_name,
@@ -301,6 +312,10 @@ export async function POST(request: Request) {
     })),
     sendToTelegram(record).catch((error) => ({ ok: false, error: String(error) })),
   ]);
+
+  if (!amoCrm.ok && !telegramResult.ok) {
+    logger.error('Diagnostic lead not saved anywhere', { eventId: data.eventId });
+  }
 
   logger.info('Diagnostic submission processed', {
     eventId: data.eventId,
