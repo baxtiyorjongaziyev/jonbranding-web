@@ -113,7 +113,7 @@ export default async function PortfolioPage(props: Props) {
           
           <p className="text-base md:text-lg text-[#4B5563] leading-relaxed max-w-2xl mx-auto font-medium">
             {safeLang === 'uz'
-              ? '15 daqiqalik Brand Auditda sizning mahsulotingizni qanday premium qilishni rejalashtiramiz.'
+              ? '20 daqiqalik Brand Auditda sizning mahsulotingizni qanday premium qilishni rejalashtiramiz.'
               : safeLang === 'ru'
                 ? 'Реальные результаты ребрендинга и создания продающей визуальной упаковки лидеров рынка.'
                 : safeLang === 'zh'

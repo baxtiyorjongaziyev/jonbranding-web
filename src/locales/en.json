@@ -418,7 +418,7 @@
   },
   "contactModal": {
     "sidebarTitle": "Free Brand Audit",
-    "sidebarSubtitle": "In 15 minutes, we show where your brand loses buyer trust.",
+    "sidebarSubtitle": "In 20 minutes, we show where your brand loses buyer trust.",
     "header": "Brand Audit",
     "description": "You leave knowing which change can affect trust and sales first.",
     "steps": {
@@ -442,7 +442,7 @@
       }
     },
     "atModal": {
-      "eyebrow": "Free Brand Audit · 15 minutes",
+      "eyebrow": "Free Brand Audit · 20 minutes",
       "stepContact": "1/2 · Contact",
       "stepDetails": "2/2 · Details (optional)",
       "detailsTitle": "A few questions help us prepare better.",
@@ -485,7 +485,7 @@
       "telegramDesc": "Useful branding materials."
     },
     "trustBadge": "Your data is confidential and used only by Jon.Branding.",
-    "contactBadge": "15 minutes",
+    "contactBadge": "20 minutes",
     "quickContactLabel": "Quick contact",
     "auditGivesLabel": "You get",
     "auditOfferStack": [
@@ -496,7 +496,7 @@
     "auditTimeLabel": "Format",
     "auditFormat": [
       "Phone or Telegram",
-      "15-minute diagnosis",
+      "20-minute diagnosis",
       "Written next step"
     ],
     "srDescription": "Form to leave your name, phone number, and optional Telegram contact for a free Brand Audit.",
@@ -1859,7 +1859,7 @@
       "submitting": "Sending…",
       "showResult": "View result",
       "recommendation": "Recommendation",
-      "auditCta": "Get a free 15-minute brand review",
+      "auditCta": "Get a free 20-minute brand review",
       "telegramCta": "Get the result on Telegram",
       "nameError": "Enter your name",
       "contactError": "Enter a valid phone number or Telegram username",
@@ -2005,7 +2005,7 @@
     "back": "Back to home",
     "badge": "Reviews",
     "ctaTitle": "Improve your brand right now",
-    "ctaDesc": "We will find the 3 biggest weaknesses of your brand in 15 minutes.",
+    "ctaDesc": "We will find the 3 biggest weaknesses of your brand in 20 minutes.",
     "ctaText": "Get free audit",
     "video": "Video reviews",
     "videoDesc": "Clients on camera about their results",

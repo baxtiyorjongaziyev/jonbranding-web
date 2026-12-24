@@ -248,7 +248,7 @@ const AtModal: FC<Props> = ({ open, onClose, lang = 'uz', dictionary }) => {
                 }}
               >
                 <span className="at-pulse inline-block w-2 h-2 rounded-full" style={{ background: 'var(--at-green)' }} />
-                {dictionary?.atModal?.eyebrow || 'Bepul Brand Audit · 15 daqiqa'}
+                {dictionary?.atModal?.eyebrow || 'Bepul Brand Audit · 20 daqiqa'}
               </div>
 
               <h3

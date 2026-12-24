@@ -82,7 +82,7 @@ const pricing = [
   {
     name: 'Audit',
     price: 'Bepul',
-    description: "15-30 daqiqalik brend tahlili va birinchi yo'nalish.",
+    description: "20 daqiqalik brend tahlili va birinchi yo'nalish.",
     features: [
       "Sayt va vizual ko'rinish tahlili",
       'Ishonchni pasaytirayotgan joylar',
@@ -195,7 +195,7 @@ export default async function ProPreviewPage({ params }: Props) {
                 </a>
               </div>
               <div className={styles.trustStrip} aria-label="Audit shartlari">
-                <span>Bepul 30 daqiqalik tahlil</span>
+                <span>Bepul 20 daqiqalik tahlil</span>
                 <span>Hech qanday majburiyat yo'q</span>
                 <span>24 soat ichida javob</span>
               </div>
@@ -213,7 +213,7 @@ export default async function ProPreviewPage({ params }: Props) {
               </div>
               <div className={styles.visualCardAccent}>
                 <span>Brand Audit</span>
-                <strong>15 min</strong>
+                <strong>20 min</strong>
               </div>
             </div>
           </div>
