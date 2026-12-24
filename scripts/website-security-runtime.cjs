@@ -32,18 +32,18 @@ function copyBuildCacheToAssets() {
 }
 
 function runtimeSource() {
-  const modules = ['website-crm', 'oisha-input', 'intake-validation', 'intake-session', 'human-verification', 'website-admin-session', 'website-response-security', 'website-edge-guard', 'oisha-edge-guard'];
+  const modules = ['logger', 'ops-chat', 'telegram-html', 'website-crm', 'oisha-input', 'intake-validation', 'intake-session', 'human-verification', 'website-admin-session', 'website-response-security', 'website-edge-guard', 'oisha-edge-guard'];
   const code = modules.map(name => ts.transpileModule(fs.readFileSync(path.join(__dirname, `../src/lib/${name}.ts`), 'utf8'), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
   }).outputText.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '')).join('\n');
   const previewModeId = JSON.stringify(readPreviewModeId());
-  return `(() => {\nconst JB_PRERENDER_REVALIDATE_ID = ${previewModeId};\n${code}\nreturn {retryWebsiteOrders, guardWebsiteRequest, guardOishaRequest, attachIntakeSession, secureWebsiteResponse};\n})()`;
+  return `(() => {\nconst JB_PRERENDER_REVALIDATE_ID = ${previewModeId};\n${code}\nreturn {handleWebsiteQueue, guardWebsiteRequest, guardOishaRequest, attachIntakeSession, secureWebsiteResponse};\n})()`;
 }
 
 function wrapperSource(originalName, legacyOrigin = '') {
   return `
 const __jbRuntime = ${runtimeSource()};
-${originalName}.queue = __jbRuntime.retryWebsiteOrders;
+${originalName}.queue = __jbRuntime.handleWebsiteQueue;
 const __jbOriginalFetch = ${originalName}.fetch;
 ${originalName}.fetch = async function(request, env, ctx) {
   const checked = await __jbRuntime.guardWebsiteRequest(request, env);
