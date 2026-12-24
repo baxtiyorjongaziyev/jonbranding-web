@@ -11,14 +11,15 @@
     "previewAlt": "“Nomingiz patentdan o‘tadimi?” chek-listining birinchi sahifasi",
     "form": {
       "name": "Ismingiz",
-      "contact": "Telefon yoki Telegram",
-      "contactHint": "+998… yoki @username",
+      "contact": "Telefon raqamingiz",
+      "contactHint": "+998 90 123 45 67",
       "submit": "PDF’ni olish",
       "sending": "Yuborilmoqda…",
       "note": "PDF’ni shu zahoti olasiz. Savolingiz bo‘lsa, yordam berish uchun bog‘lanamiz.",
       "nameError": "Ismingizni yozing",
-      "contactError": "Telefon raqami yoki Telegram username’ni to‘g‘ri yozing",
-      "submitError": "Yuborib bo‘lmadi. Bir daqiqadan keyin qayta urinib ko‘ring."
+      "contactError": "Telefon raqamingizni to‘liq yozing",
+      "submitError": "Yuborib bo‘lmadi. Bir daqiqadan keyin qayta urinib ko‘ring.",
+      "naming": "Shu raqam bilan 7 qadamli nom sinovining PDF’i ham ochiladi."
     },
     "done": {
       "title": "Chek-list tayyor",
@@ -26,7 +27,8 @@
       "download": "PDF’ni ochish",
       "callText": "Biror savolda shubha chiqdimi? 20 daqiqalik bepul suhbatda nomingizni birga ko‘rib chiqamiz.",
       "call": "Menga qo‘ng‘iroq qiling",
-      "called": "Yozib oldik. Ish vaqtida bog‘lanamiz."
+      "called": "Yozib oldik. Ish vaqtida bog‘lanamiz.",
+      "naming": "7 qadamli nom sinovi, PDF"
     }
   },
   "ru": {
@@ -41,14 +43,15 @@
     "previewAlt": "Первая страница чек-листа «Пройдёт ли ваше название регистрацию?»",
     "form": {
       "name": "Ваше имя",
-      "contact": "Телефон или Telegram",
-      "contactHint": "+998… или @username",
+      "contact": "Ваш телефон",
+      "contactHint": "+998 90 123 45 67",
       "submit": "Получить PDF",
       "sending": "Отправляем…",
       "note": "PDF получите сразу. Если будут вопросы, свяжемся и поможем.",
       "nameError": "Напишите ваше имя",
-      "contactError": "Проверьте номер телефона или Telegram username",
-      "submitError": "Не получилось отправить. Попробуйте ещё раз через минуту."
+      "contactError": "Напишите номер телефона полностью",
+      "submitError": "Не получилось отправить. Попробуйте ещё раз через минуту.",
+      "naming": "По этому же номеру откроется и PDF с проверкой названия за 7 шагов."
     },
     "done": {
       "title": "Чек-лист готов",
@@ -56,7 +59,8 @@
       "download": "Открыть PDF",
       "callText": "Где-то возникли сомнения? Разберём ваше название вместе на бесплатной беседе, 20 минут.",
       "call": "Позвоните мне",
-      "called": "Записали. Свяжемся в рабочее время."
+      "called": "Записали. Свяжемся в рабочее время.",
+      "naming": "Проверка названия за 7 шагов, PDF"
     }
   },
   "en": {
@@ -71,14 +75,15 @@
     "previewAlt": "First page of the checklist “Will your brand name pass registration?”",
     "form": {
       "name": "Your name",
-      "contact": "Phone or Telegram",
-      "contactHint": "+998… or @username",
+      "contact": "Your phone number",
+      "contactHint": "+998 90 123 45 67",
       "submit": "Get the PDF",
       "sending": "Sending…",
       "note": "You get the PDF right away. If you have questions, we will get in touch and help.",
       "nameError": "Enter your name",
-      "contactError": "Check the phone number or Telegram username",
-      "submitError": "It did not go through. Please try again in a minute."
+      "contactError": "Enter your full phone number",
+      "submitError": "It did not go through. Please try again in a minute.",
+      "naming": "The same number also opens the 7-step name test PDF."
     },
     "done": {
       "title": "Your checklist is ready",
@@ -86,7 +91,8 @@
       "download": "Open the PDF",
       "callText": "Not sure about one of the answers? We will go through your name together in a free 20-minute call.",
       "call": "Call me",
-      "called": "Got it. We will contact you during working hours."
+      "called": "Got it. We will contact you during working hours.",
+      "naming": "7-step name test, PDF"
     }
   },
   "zh": {
@@ -101,14 +107,15 @@
     "previewAlt": "“您的品牌名能通过商标注册吗？”清单第一页",
     "form": {
       "name": "您的姓名",
-      "contact": "电话或 Telegram",
-      "contactHint": "+998… 或 @username",
+      "contact": "您的电话号码",
+      "contactHint": "+998 90 123 45 67",
       "submit": "领取 PDF",
       "sending": "正在发送…",
       "note": "提交后即可打开 PDF。如有疑问，我们会联系您并提供帮助。",
       "nameError": "请填写姓名",
-      "contactError": "请检查电话号码或 Telegram 用户名",
-      "submitError": "发送失败，请一分钟后再试。"
+      "contactError": "请填写完整的电话号码",
+      "submitError": "发送失败，请一分钟后再试。",
+      "naming": "填写后还可以打开“七步测试名称”的 PDF。"
     },
     "done": {
       "title": "清单已准备好",
@@ -116,7 +123,8 @@
       "download": "打开 PDF",
       "callText": "有哪一项拿不准？我们可以用 20 分钟免费通话，和您一起看这个名称。",
       "call": "请给我打电话",
-      "called": "已记录，我们会在工作时间联系您。"
+      "called": "已记录，我们会在工作时间联系您。",
+      "naming": "七步测试名称，PDF"
     }
   }
 }

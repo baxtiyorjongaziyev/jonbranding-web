@@ -1,6 +1,7 @@
 import { readChatBody } from './oisha-input';
 import { canonicalText, intakePhone, intakeTelegram, isMaliciousHeaderValue, isScannerInput, safeIntakeObject, validChatMessage, validIntakeName } from './intake-validation';
 import { validIntakeSession } from './intake-session';
+import { pdfFormPath, validPdfKey } from './pdf-access';
 import { verifiedWebsiteRole } from './website-admin-session';
 import { humanConfiguration, humanVerificationRequired, validHumanSession, verifyHumanChallenge } from './human-verification';
 
@@ -163,6 +164,11 @@ export async function guardWebsiteRequest(request: Request, env: WebsiteGuardEnv
       const pageAllowed = await quota(env.JB_PAGE_LIMIT, `page:${request.headers.get('cf-connecting-ip') || 'unknown'}`);
       if (pageAllowed === null) return denied(503, 'protection_unavailable', '10');
       if (!pageAllowed) return denied(429, 'rate_limited', '60');
+    }
+    // Chek-list PDF'lari: faqat formada telefon qoldirgan odamga berilgan kalit bilan.
+    const pdfForm = pdfFormPath(path);
+    if (pdfForm && !(await validPdfKey(url.searchParams.get('k'), env.OISHA_SECRET_KEY))) {
+      return new Response(null, { status: 302, headers: { Location: pdfForm, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
     }
     return request;
   }

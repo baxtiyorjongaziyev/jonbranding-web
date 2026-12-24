@@ -4,6 +4,7 @@ import { getClientIp, rateLimit } from '@/lib/rate-limit';
 import { submitFormSchema } from '@/lib/validation/submit-form';
 import { guardLeadRequest } from '@/lib/lead-guard';
 import { logger } from '@/lib/logger';
+import { createPdfKey } from '@/lib/pdf-access';
 import { runAnalyticsDeliveries } from '@/lib/analytics-delivery';
 import { runLeadDeliveries } from '@/lib/lead-contact';
 import {
@@ -99,11 +100,17 @@ export async function POST(request: Request) {
       fbc,
     };
 
+    // Chek-list PDF'ini faqat telefon raqamini qoldirgan odam ochadi (src/lib/pdf-access.ts).
+    const pdfKey = leadData.offerType === 'lead_magnet' && leadData.phone
+      ? await createPdfKey(process.env.OISHA_SECRET_KEY)
+      : '';
+    const pdfAccess = pdfKey ? { pdfKey } : {};
+
     // Durable acceptance: ariza delivery'dan OLDIN saqlanadi.
     const inbox = await saveLeadToInbox(leadData);
     if (inbox.saved && inbox.duplicate && inbox.delivered) {
       // Shu eventId allaqachon yetkazilgan — qayta yubormaymiz (idempotent).
-      return NextResponse.json({ ok: true, eventId: leadData.eventId, duplicate: true });
+      return NextResponse.json({ ok: true, eventId: leadData.eventId, duplicate: true, ...pdfAccess });
     }
 
     const { fullName, phone } = leadData;
@@ -177,7 +184,7 @@ export async function POST(request: Request) {
     // NANPA reserves 555-0100 through 555-0199 for non-working numbers.
     if (/^\+1\d{3}55501\d{2}$/.test(leadData.phone ?? '') && fullName.startsWith('TEST')) {
       return NextResponse.json({
-        ok: true, eventId: leadData.eventId, saved: inbox.saved,
+        ok: true, eventId: leadData.eventId, saved: inbox.saved, ...pdfAccess,
         integrations: { telegram: telegramSuccess, amoCrm: amoCrmResult.ok === true, amoCrmQueued: amoCrmResult.queued === true },
       });
     }
@@ -201,6 +208,7 @@ export async function POST(request: Request) {
       ok: true,
       eventId: leadData.eventId,
       saved: inbox.saved,
+      ...pdfAccess,
       integrations: {
         telegram: telegramSuccess,
         amoCrm: amoCrmResult.ok === true,

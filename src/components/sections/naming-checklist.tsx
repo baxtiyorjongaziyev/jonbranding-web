@@ -43,12 +43,12 @@ export default function NamingChecklist({ lang }: { lang: Locale }) {
         ))}
       </ul>
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-        <a download href={`/assets/neyming-${lang}.pdf`}
+        <a href="#patent-chek-list"
           className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#2554FF] px-5 py-3 text-base font-semibold text-white hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-4">
           <Download size={18} aria-hidden="true" />
           {t.download} · PDF
         </a>
-        <p className="max-w-sm text-sm leading-relaxed text-[#4B5563]">{t.notice}</p>
+        <p className="max-w-sm text-sm leading-relaxed text-[#4B5563]">{t.gate} {t.notice}</p>
       </div>
     </section>
   );
