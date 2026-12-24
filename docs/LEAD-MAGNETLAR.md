@@ -33,3 +33,8 @@ Telefonli ariza Oisha orqali amoCRM'ga ketadi, xato bo'lsa navbatda qayta urinil
 (`Manba:`, `Section:`, `Paket:`). Diagnostika ham 2026-12-24 dan shu yo'lda: ungacha u amoCRM'ga to'g'ridan-to'g'ri yozardi,
 productionda esa bunday kalit yo'q. Faqat Telegram username qoldirilgan arizada Oisha yo'li ishlamaydi (telefon talab qiladi),
 u Telegram xabari va eski amoCRM yo'liga tayanadi.
+
+**CRM'ga tushmagan ariza.** Raqam CRM'da bir nechta kontaktda bo'lsa, Oisha lid ochmaydi (qaysi biriga yozishni bilmaydi).
+`jb-website-crm` navbati 5 daqiqa oralab qayta urinadi, taxminan 40 daqiqadan keyin ariza `jb-website-crm-failed`ga o'tadi
+va "Biznes asisstant" guruhiga "CRM'ga tushmadi, qo'lda kiriting" xabari boradi (`src/lib/website-crm.ts`).
+Telegram qabul qilmasa, xabar har 10 daqiqada qayta yuboriladi; navbat arizani 24 soat saqlaydi.
