@@ -4,9 +4,9 @@
  * Bo'linadigan joy topilmasa, ikkinchi qism bo'sh qaytadi va magnet matn oxirida turadi.
  */
 function pickNearestToMiddle(points: number[], total: number): number | null {
-  const candidates = points.slice(1);
-  if (!candidates.length) return null;
-  return candidates.reduce((best, point) => (Math.abs(point - total / 2) < Math.abs(best - total / 2) ? point : best));
+  const [, second, ...rest] = points;
+  if (second === undefined) return null;
+  return rest.reduce((best, point) => (Math.abs(point - total / 2) < Math.abs(best - total / 2) ? point : best), second);
 }
 
 export function splitBlocksAtHeading<T extends { style?: string }>(blocks: T[]): [T[], T[]] {
