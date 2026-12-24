@@ -4,7 +4,7 @@
 import { translatedBlogSlug } from '@/lib/i18n/blog-slugs';
 import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
 import { slugify } from '@/lib/slug';
-import { buildCoverPrompt, type CoverWriter } from './cover';
+import { buildCoverPrompt, uploadCover, type CoverWriter } from './cover';
 import { googleAccessToken } from './indexing';
 
 const DRIVE_API = 'https://www.googleapis.com/drive/v3/files';
@@ -284,10 +284,7 @@ export async function syncDriveCovers(writer: DriveCoverWriter, limit: number, o
         continue;
       }
       const extension = cover.mimeType.includes('png') ? 'png' : cover.mimeType.includes('webp') ? 'webp' : 'jpg';
-      const asset = await writer.assets.upload('image', new Blob([cover.bytes as BlobPart], { type: cover.mimeType }), {
-        filename: `blog-cover-${slug}.${extension}`,
-        contentType: cover.mimeType,
-      });
+      const asset = await uploadCover(writer, cover.bytes, cover.mimeType, `blog-cover-${slug}.${extension}`);
       await attach(file, targets, asset._id);
       result.done.push(slug);
       if (!cover.logo) result.plain.push(slug);

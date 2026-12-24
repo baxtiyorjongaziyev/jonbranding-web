@@ -16,6 +16,10 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+- **Belgi:** Sanity'ga rasm yuklash `Request body must be a string, buffer or stream, got object` bilan yiqiladi (2026-12-24).
+- **Saboq:** `assets.upload` ga `Blob` emas, `Buffer` bering: Node'dagi `@sanity/client` Blob'ni rad etadi. Yuklashni soxta `upload` bilan emas, haqiqiy mijoz va lokal server bilan sinang.
+- **Dalil:** GitHub Actions run 51541864859, `src/lib/blog-autopilot/asset-upload.test.ts`.
+
 - **Belgi:** public ichidagi PDF ochilganda til prefiksi qo‘shilib, manzil topilmaydi (2026-12-20).
 - **Sabab:** /downloads/ yo‘li src/middleware.ts dagi lokalizatsiya qoidasiga tushadi. /assets/ Next va Cloudflare tomonidan statik fayl sifatida beriladi.
 - **Dalil:** PR #517, src/proxy.test.ts dagi to‘rt til va cookie holatlari, wrangler.jsonc dagi run_worker_first ro‘yxati.

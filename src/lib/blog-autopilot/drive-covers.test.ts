@@ -19,7 +19,7 @@ function writer(posts: Array<Record<string, unknown>>) {
     uploads,
     fetch: vi.fn(async () => posts) as never,
     assets: {
-      upload: vi.fn(async (_type: 'image', _body: Blob, options: { filename: string; contentType: string }) => {
+      upload: vi.fn(async (_type: 'image', _body: Buffer, options: { filename: string; contentType: string }) => {
         uploads.push(options);
         return { _id: `image-${uploads.length}` };
       }),
