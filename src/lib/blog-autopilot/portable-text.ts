@@ -47,6 +47,19 @@ const cells = (row: string) =>
     .split('|')
     .map((c) => c.trim());
 
+/**
+ * Portable Text HTML'ni bilmaydi: teg oddiy matnga tushsa, sahifada kod bo'lib ko'rinadi.
+ * Shuning uchun HTML, `kod` tirnoqlari va GitHub'ning [!TIP] belgisi o'tkazilmaydi.
+ */
+function dropUnsupported(markdown: string): string {
+  return markdown
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/<(button|iframe)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>/gi, '')
+    .replace(/^(\s*>\s*)\[!(?:TIP|NOTE|IMPORTANT|WARNING|CAUTION)\]\s*$\n?/gim, '')
+    .replace(/`([^`\n]+)`/g, '$1');
+}
+
 export function markdownToPortableText(markdown: string): PortableBlock[] {
   const blocks: PortableBlock[] = [];
   const paragraph: string[] = [];
@@ -74,7 +87,7 @@ export function markdownToPortableText(markdown: string): PortableBlock[] {
     }
   };
 
-  for (const raw of markdown.replace(/\r/g, '').split('\n')) {
+  for (const raw of dropUnsupported(markdown.replace(/\r/g, '')).split('\n')) {
     const line = raw.trim();
     if (!line || (line.startsWith('<!--') && line.endsWith('-->')) || /^(-{3,}|\*{3,})$/.test(line)) {
       flush();

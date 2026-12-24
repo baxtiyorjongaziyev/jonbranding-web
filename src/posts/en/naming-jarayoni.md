@@ -9,7 +9,7 @@ imageHint: "naming process brainstorm"
 
 ## Naming is not just a word game
 
-Many people think that finding a name for a brand is a "creative explosion" or the result of random ideas. In fact, professional naming is a strategic process with clear stages. An incorrectly chosen name can lead to millions in marketing costs and legal problems in the future.
+Many people think that finding a name for a brand is a "creative explosion" or the result of random ideas. In fact, professional naming is a strategic process with clear stages. An incorrectly chosen name can lead to wasted marketing costs and legal problems in the future.
 
 At our agency, we work through the following proven stages:
 
@@ -21,7 +21,7 @@ This is the most important stage. Here we don't just compile a "list of beautifu
 *   **Naming brief:** Based on all the information, we create a document with requirements for the name (e.g., "should be Uzbek," "should sound technological," "should be short").
 
 ### Stage 2: Idea generation (Brainstorm)
-This is the most creative part. Based on the naming brief, we generate hundreds of options using various naming methods:
+This is the most creative part. Based on the naming brief, we generate many options using various naming methods:
 *   **Metaphor:** Figurative expression of brand characteristics (e.g., *Jaguar* — speed).
 *   **Composite:** Combining two words (e.g., *FedEx* — Federal Express).
 *   **Invented:** Creating a completely new word (e.g., *Kodak*).
@@ -29,7 +29,7 @@ This is the most creative part. Based on the naming brief, we generate hundreds 
 *   ...and many other methods.
 
 ### Stage 3: Filtering and shortlisting
-From hundreds of options, we select the best. In this process, names are checked against the following criteria:
+From these options, we select the best. In this process, names are checked against the following criteria:
 *   Memorability and ease of pronunciation.
 *   Consistency with the brand strategy.
 *   Absence of negative meanings or associations.
@@ -39,13 +39,13 @@ As a result, a "shortlist" of 10-15 strongest names is formed.
 ### Stage 4: Legal and digital check
 This is the most responsible stage. We check the selected names against the following parameters:
 *   **Trademark:** Checking if the name is already taken in the required class of goods and services in Uzbekistan (and, if necessary, internationally).
-*   **Domain:** Checking the availability of major domains such as `.uz` and `.com`.
+*   **Domain:** Checking the availability of major domains such as .uz and .com.
 *   **Social networks:** Checking the availability of accounts with this name on platforms like Instagram, Telegram, Facebook.
 
 Names that do not pass the check are removed from the list.
 
 ### Stage 5: Presentation and final choice
-We present the client with 3-5 of the strongest names that have passed all checks. The advantages, disadvantages, and the idea behind each name are explained in detail. The client chooses the final name that is most suitable for their business.
+We present the client with the strongest names that have passed all checks. The advantages, disadvantages, and the idea behind each name are explained in detail. The client chooses the final name that is most suitable for their business.
 
 <!-- real-cases -->
 ### Real-world examples

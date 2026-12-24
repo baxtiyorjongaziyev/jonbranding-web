@@ -1,7 +1,9 @@
 // E'londan oldingi avtomatik sifat qo'riqchisi. Bitta muammo bo'lsa ham maqola
 // e'lon qilinmaydi: qoralama bo'lib qoladi va egasiga Telegram xabari boradi.
 import { CLIENTS_COUNT, FOUNDED_YEAR, PROJECTS_COUNT, yearsOfExperience } from '@/lib/company-facts';
+import { RAW_HTML } from '@/lib/blog-inline';
 import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
+import { findWrongDurations } from './official-durations';
 
 export type GeneratedArticle = {
   title: string;
@@ -41,6 +43,13 @@ export const CALQUE_PHRASES = [
   'xulosa qilib aytganda',
 ];
 const MAX_CALQUES = 2;
+
+// Model ba'zan apostrofli so'zni bo'lib yuboradi: "bo mezon lishi", "ko mevalib", "ko me'yorda" (2026-12-03, 08, 16).
+const GARBLED = /(?<![\w'’‘])(?:bo|ko|qo|o|to|so|yo|ro|uyg|do|bog|ma)\s+(?:mezon|meva|me['’‘]y|me\s)\S*|\bme\s+me\b/i;
+// "yetmish foiz", "3 soniyada qaror qiladi" — raqam so'z bilan yozilsa ham manbasiz statistika.
+const WORD_STAT = /(?:o['’‘]n|yigirma|o['’‘]ttiz|qirq|ellik|oltmish|yetmish|sakson|to['’‘]qson|yuz)(?:\s+\p{L}+)?\s+foiz/iu;
+const SECONDS_STAT = /(?:\d+|\buch|\bbesh|\byetti)(?:\s*[-–—]\s*\d+)?\s+soniya(?:da|\s+(?:ichida|qoidasi|kifoya))/i;
+const GUARANTEE = /(?:natija|sotuv|savdo|daromad|patent|ro['’‘]yxatdan)[^.!?\n]{0,60}(?:kafolatla(?:ngan|ydi|ymiz)|kafolat\s+beramiz|kafolatini\s+ta['’‘]minla)/i;
 
 function plainText(article: GeneratedArticle): string {
   return [
@@ -85,7 +94,20 @@ function checkFacts(text: string, now: Date): QualityIssue[] {
   if (/\d ?(?:%|foiz)/i.test(text)) {
     issues.push({ code: 'INVENTED_STAT', message: 'Foiz ko‘rinishidagi statistika — manbasiz raqam taqiqlangan' });
   }
+  const stat = text.match(WORD_STAT) ?? text.match(SECONDS_STAT);
+  if (stat) issues.push({ code: 'INVENTED_STAT', message: `Manbasiz statistika: "${stat[0]}" ("bir necha soniya" kabi raqamsiz yozing)` });
+  const guarantee = text.match(GUARANTEE);
+  if (guarantee) issues.push({ code: 'GUARANTEE', message: `Natija kafolati berilmaydi: "${guarantee[0]}"` });
   return issues;
+}
+
+/** Muddat tekshiruvi uchun bo'laklar: matnda har bir gap, FAQ'da savol javobi bilan. */
+export function durationUnits(article: Pick<GeneratedArticle, 'title' | 'description' | 'content' | 'faq'>): string[] {
+  return [
+    article.title,
+    ...[article.description, article.content].flatMap((text) => text.split(/(?<=[.!?])\s+|\n+/)),
+    ...article.faq.map((item) => `${item.question} ${item.answer}`),
+  ];
 }
 
 export function checkArticleQuality(
@@ -112,6 +134,14 @@ export function checkArticleQuality(
   );
 
   issues.push(...checkFacts(text, options.now ?? new Date()));
+
+  findWrongDurations(durationUnits(article)).forEach((unit) =>
+    issues.push({ code: 'WRONG_DURATION', message: `Muddat rasmiy ro'yxatga mos emas: "${unit.trim().slice(0, 160)}"` }),
+  );
+  const garbled = text.match(GARBLED);
+  if (garbled) issues.push({ code: 'GARBLED', message: `Buzilgan so'z: "${garbled[0]}"` });
+  const html = text.match(RAW_HTML);
+  if (html) issues.push({ code: 'RAW_HTML', message: `Matnda HTML bor: "${html[0].slice(0, 60)}"` });
 
   const words = wordCount(article.content);
   if (words < MIN_WORDS) issues.push({ code: 'TOO_SHORT', message: `Matn ${words} so'z, kamida ${MIN_WORDS} kerak` });

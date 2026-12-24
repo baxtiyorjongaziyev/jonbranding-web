@@ -7,7 +7,7 @@ image: "https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=1080&q=80
 imageHint: "logo design brand identity creative"
 ---
 
-许多企业家花费数千美元创建标志，却不考虑对其进行法律保护。结果？竞争对手可能会使用该标志或创建类似的东西——而您却无能为力。
+许多企业家在标志上投入金钱和时间，却不考虑对其进行法律保护。结果？竞争对手可能会使用该标志或创建类似的东西——而您却无能为力。
 
 ## 注册标志商标意味着什么？
 
@@ -36,7 +36,7 @@ imageHint: "logo design brand identity creative"
 
 **越早越好。** 乌兹别克斯坦采用"先申请先得"原则。这意味着，无论您何时创建标志，先提交申请者获得权利——即使您几年前就创建了它。
 
-真实案例：一家餐厅使用其标志经营了3年。然后竞争对手注册了一个类似的商标。结果——餐厅被迫完全重新设计其标志。
+**真实案例：** Bekmarket超市名称中的“Bek”已被他人注册。为了避免企业日后被迫改名，我们为其取了新名称Zayyan，并协助完成注册。[查看案例 →](/zh/portfolio/bekmarket-zayyan-naming-branding)
 
 ## 费用是多少？
 

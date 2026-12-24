@@ -118,3 +118,13 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Sabab:** `main` bahosi 2026-11-25 dan beri yig'ilgan butun yangi kod bo'yicha chiqadi. Bitta BUG bahoni C ga tushiradi, bir xil shakldagi uzun matn massivlari takror hisoblanadi (satr qiymatlari farq qilsa ham).
 - **Saboq:** yangi kod muammolarini `api/issues/search?sinceLeakPeriod=true` bilan oling, `inNewCodePeriod=true` e'tiborsiz qoldiriladi. Uzun sahifa matnlarini komponentda emas, JSON'da saqlang. `widget-eng-muhim/widget.js` dagi S2703 ni "tuzatmang": `widget = {` format talabi.
 - **Dalil:** 868 ta takror qatordan 507 tasi 7 ta faylda edi.
+
+### Maqolada HTML kod bo'lib ko'rindi — 2026-12-24
+- **Belgi:** blog maqolasida `<div style=...>`, `<script>` yoki tugma kodi matn bo'lib chiqadi.
+- **Sabab:** Portable Text HTML'ni bilmaydi: markdown ichidagi teg oddiy `block` matniga tushib, ekranda ko'rinadi. Den Aroma keysida 5 ta blok shunday edi.
+- **Saboq:** video uchun alohida qatorga Vimeo havolasini yozing (`src/components/blog/article-body.tsx` uni pleyerga aylantiradi). `content-integrity.test.ts` `src/posts` dagi HTML'ni ushlaydi.
+
+### Lug'atdagi "o'lik" kalit HTML'ga tushadi — 2026-12-24
+- **Belgi:** ekranda yo'q da'vo ("100% pul qaytarish") sahifa manbasida bor.
+- **Sabab:** `dictionary.atelier` kabi butun bo'lim klient komponentga prop bo'lib berilsa, Next uning hamma kalitini RSC ma'lumotiga yozadi.
+- **Saboq:** ishlatilmaydigan kalitni lug'atdan o'chiring. O'chirishdan oldin destrukturizatsiyani ham qidiring (`const { faq } = dictionary`): `getDictionary` `any` qaytaradi, `tsc` buni ko'rmaydi, faqat test ko'rsatdi.

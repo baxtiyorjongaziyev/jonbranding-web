@@ -41,6 +41,47 @@ describe('quality gate', () => {
     expect(extra("Narxi 5 000 000 so'm.")).toContain('INVENTED_PRICE');
   });
 
+  const withLine = (line: string) => codes(goodArticle({ content: `${goodArticle().content}\n\n${line}` }));
+
+  // 2026-12: avtomat neymingni 7–15 kun, brendbukni 3–8 hafta deb yozgan edi (rasmiysi 10 va 7 kun).
+  it.each([
+    'Neyming jarayoni odatda 7 dan 15 ish kunigacha vaqt oladi.',
+    'Brendbuk tayyorlash 3 haftadan 8 haftagacha davom etadi.',
+    'Brendbuk muddati 3 hafta – 2 oy.',
+    'Firma uslubini ishlab chiqish odatda bir necha hafta vaqt oladi.',
+    'Tezkor patent 10–20 kunda tayyor bo‘ladi.',
+    'Tovar belgisini oddiy tartibda ro‘yxatdan o‘tkazish 7-9 oy davom etadi.',
+    'POSM dizayni 3 kundan 7 kungacha vaqt oladi.',
+  ])('rejects a timeline that differs from the price list: %s', (line) => {
+    expect(withLine(line)).toContain('WRONG_DURATION');
+  });
+
+  it.each([
+    'Neyming 10 kun vaqt oladi.',
+    'Brendbukning o‘zi 7 kunda tayyor bo‘ladi.',
+    'Neyming va logotip bilan birga paketda jami muddat 20–45 kun.',
+    'Tovar belgisi oddiy tartibda 7 oy, tezkor tartibda 20–40 kunda ro‘yxatdan o‘tadi, muddat shunga qarab tanlanadi.',
+    'Vobler oyoqchasi qancha vaqt xizmat qiladi? Odatda ikki oy.',
+  ])('accepts official timelines and unrelated periods: %s', (line) => {
+    expect(withLine(line)).toEqual([]);
+  });
+
+  it('checks the FAQ question together with its answer', () => {
+    const faq = [...goodArticle().faq, { question: 'Neyming qancha vaqt oladi?', answer: 'Odatda 10 dan 15 ish kunigacha.' }];
+    expect(codes(goodArticle({ faq }))).toContain('WRONG_DURATION');
+  });
+
+  it.each([
+    ['Nom esda qoladigan bo mezon bo‘lishi shart.', 'GARBLED'],
+    ['Arzon plyonka tez ko mevalib ketadi.', 'GARBLED'],
+    ['Xaridor aynan 3 soniyada qaror qiladi.', 'INVENTED_STAT'],
+    ['Ranglar orasida yetmish foizlik farq bo‘lsin.', 'INVENTED_STAT'],
+    ['Bu usul sotuv natijasini kafolatlaydi.', 'GUARANTEE'],
+    ['<div class="cta">Aloqa</div>', 'RAW_HTML'],
+  ])('rejects %s', (line, code) => {
+    expect(withLine(line)).toContain(code);
+  });
+
   it('requires length, FAQ, answer-first, service link', () => {
     const result = codes(goodArticle({ content: '## Sarlavha\n\nQisqa matn.', faq: [] }));
     expect(result).toEqual(expect.arrayContaining(['TOO_SHORT', 'FAQ_MISSING', 'ANSWER_FIRST', 'NO_SERVICE_LINK']));
@@ -125,6 +166,8 @@ describe('generation helpers', () => {
     expect(prompt).toContain('polka');
     expect(prompt).toContain(`${CLIENTS_COUNT}+`);
     expect(prompt).toContain(HREF);
+    expect(prompt).toContain('neyming — 10 kun');
+    expect(prompt).toContain('tezkor — 20–40 kun');
   });
 
   it('parses JSON reply defensively', () => {
@@ -139,6 +182,14 @@ describe('generation helpers', () => {
     expect(blocks[0].children.some((c) => c.marks.includes('strong'))).toBe(true);
     expect(blocks.slice(2).map((b) => b.listItem)).toEqual(['bullet', 'bullet', 'number']);
     expect(blocks.slice(2).map((b) => b.children.map((c) => c.text).join(''))).toEqual(['bir', 'ikki', 'birinchi']);
+  });
+
+  // Den Aroma keysida iframe, script va tugma HTML'i ekranda kod bo'lib chiqqan edi.
+  it('never turns HTML, code ticks or GitHub alerts into visible text', () => {
+    const blocks = markdownToPortableText(
+      'Boshi.\n\n<div style="padding:56% 0 0 0"><iframe src="https://player.vimeo.com/video/1"></iframe></div>\n<script src="x.js"></script>\n<button onclick="go()">Bosing</button>\n\n> [!TIP]\n> `.uz` domenini oling.\n\n5 < 7 va 9 > 3',
+    );
+    expect(blocks.map((b) => b.children.map((c) => c.text).join(''))).toEqual(['Boshi.', '.uz domenini oling.', '5 < 7 va 9 > 3']);
   });
 });
 

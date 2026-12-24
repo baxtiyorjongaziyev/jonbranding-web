@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
-import { PortableText } from '@portabletext/react';
 import { safeJsonStringify } from '@/lib/security';
 import { translatedBlogSlug } from '@/lib/i18n/blog-slugs';
 import solutionLabels from '@/locales/solutions/ui.json';
@@ -27,8 +26,10 @@ import {
 import { articleTopic, serviceTopics, topicDestination } from '@/lib/service-topics';
 import TopicLinks from '@/components/sections/topic-links';
 import NamingChecklist from '@/components/sections/naming-checklist';
+import { ArticleBody, InlineText } from '@/components/blog/article-body';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
+import { plainInline } from '@/lib/blog-inline';
 import { fetchStaticCovers } from '@/lib/blog-static-covers';
 import { absoluteBlogImage, BLOG_COVER_HEIGHT, BLOG_COVER_WIDTH, getBlogCoverImage } from '@/lib/blog-cover';
 
@@ -235,8 +236,8 @@ export default async function BlogPostPage(props: Props) {
         '@id': `${canonical}#faq`,
         mainEntity: faqItems.map((item) => ({
           '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          name: plainInline(item.question),
+          acceptedAnswer: { '@type': 'Answer', text: plainInline(item.answer) },
         })),
       }
     : null;
@@ -299,7 +300,7 @@ export default async function BlogPostPage(props: Props) {
 
         {post.content && (
           <div className="prose prose-lg max-w-none [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#0A0B0E] [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-[#0A0B0E] [&_p]:text-slate-700 [&_p]:leading-relaxed [&_p]:mb-4 [&_blockquote]:border-l-2 [&_blockquote]:border-[#2554FF] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]">
-            <PortableText value={post.content} />
+            <ArticleBody value={post.content} />
           </div>
         )}
 
@@ -330,8 +331,8 @@ export default async function BlogPostPage(props: Props) {
             <dl className="mt-6 space-y-6">
               {faqItems.map((item) => (
                 <div key={item.question}>
-                  <dt className="font-semibold text-[#0A0B0E]">{item.question}</dt>
-                  <dd className="mt-2 leading-relaxed text-slate-700">{item.answer}</dd>
+                  <dt className="font-semibold text-[#0A0B0E]">{plainInline(item.question)}</dt>
+                  <dd className="mt-2 leading-relaxed text-slate-700"><InlineText text={item.answer} /></dd>
                 </div>
               ))}
             </dl>

@@ -89,7 +89,7 @@ export const VISUAL_IDENTITY_PAGE: ServicePageContent = {
 
   proof: {
     title: 'Firma uslubini ishlab chiqqan loyihalarimiz',
-    lead: 'Yagona vizual tizim brendning bozor qiymatini va mijozlar ishonchini bir necha barobar oshiradi.',
+    lead: 'Yagona vizual tizim bilan brend har bir tashuvchida birdek taniladi.',
     chips: ['Den Aroma', 'Perfona', 'Fidda', 'Barakah', 'Almaz Shoes', 'Zayyan', 'Savod', 'Arfadel'],
     quotes: [quoteFrom('Perfona'), quoteFrom('Barakah')].filter((q): q is NonNullable<typeof q> => q !== null),
   },

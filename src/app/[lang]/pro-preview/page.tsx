@@ -1,7 +1,7 @@
 import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 import type { Metadata } from 'next';
 import styles from './pro-preview.module.css';
-import { clientsLabel, yearsLabel } from '@/lib/company-facts';
+import { clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -9,7 +9,7 @@ type Props = {
 
 const stats = [
   { value: clientsLabel, label: 'tadbirkor brendini tartibga keltirdi' },
-  { value: '38', label: 'sohada nom, logo va strategiya ishlari' },
+  { value: projectsLabel, label: 'nom, logo, qadoq va strategiya loyihasi' },
   { value: '24 soat', label: "ichida audit bo'yicha javob" },
   { value: `${yearsLabel()} yil`, label: 'bozor va xaridor psixologiyasi tajribasi' },
 ];
@@ -45,18 +45,18 @@ const services = [
 const cases = [
   {
     name: 'Prime Fit',
-    category: 'Fitness mahsuloti',
-    result: "Qadoq va vizual til premium ko'rinishga o'tdi.",
+    category: 'Fitnes brendi',
+    result: "Yuguruvchi, zinapoya va “P” harfi bitta belgida birlashdi.",
   },
   {
     name: 'Den Aroma',
-    category: 'Aroma mahsulotlari',
-    result: "Mahsulot hikoyasi va qiymat signali aniqroq bo'ldi.",
+    category: 'Parfyumeriya',
+    result: "“3 atirchi” do'koni yangi nom, logotip va qadoq oldi.",
   },
   {
     name: 'Fidda',
-    category: 'FMCG brendi',
-    result: 'Shelf impact kuchaydi, rang tizimi tartibga tushdi.',
+    category: 'Kumush taqinchoqlar',
+    result: "Yangi nom, yulduzsimon belgi va yalpiz-yashil firma uslubi.",
   },
 ];
 
@@ -209,7 +209,7 @@ export default async function ProPreviewPage({ params }: Props) {
               </div>
               <div className={styles.visualCardSmall}>
                 <span>Qadoq</span>
-                <strong>+37%</strong>
+                <strong>7 kun</strong>
               </div>
               <div className={styles.visualCardAccent}>
                 <span>Brand Audit</span>

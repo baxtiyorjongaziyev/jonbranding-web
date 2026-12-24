@@ -3,6 +3,7 @@ import path from 'node:path';
 import { load as loadYaml } from 'js-yaml';
 import { Marked } from 'marked';
 import type { BlogPost } from '@/lib/types';
+import { vimeoPlayerUrl } from './blog-inline';
 import bundledMarkdownIndex from './blog-markdown-index.json';
 import bundledMarkdownContent from './blog-markdown-content.json';
 
@@ -42,6 +43,14 @@ markdown.use({
     // would create a stored-XSS sink when rendered.
     html() {
       return '';
+    },
+    // Yolg'iz turgan Vimeo havolasi — video joyi (article-body.tsx bilan bir xil qoida).
+    paragraph({ tokens }) {
+      const link = tokens.length === 1 && tokens[0].type === 'link' ? tokens[0] : null;
+      const src = vimeoPlayerUrl(link?.href);
+      if (!src) return `<p>${this.parser.parseInline(tokens)}</p>\n`;
+      const title = this.parser.parseInline(link!.tokens ?? [], this.parser.textRenderer).replace(/"/g, '&quot;');
+      return `<div class="relative my-8 aspect-video w-full overflow-hidden rounded-2xl bg-[#0A0B0E]"><iframe src="${src.replace(/&/g, '&amp;')}" title="${title}" class="absolute inset-0 h-full w-full" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>\n`;
     },
   },
 });

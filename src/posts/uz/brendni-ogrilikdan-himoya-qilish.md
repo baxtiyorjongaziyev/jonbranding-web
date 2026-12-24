@@ -22,7 +22,7 @@ Agar brendingiz rasman ro'yxatdan o'tmagan bo'lsa, siz quyidagi muammolarga duch
 Bu eng asosiy va yagona qonuniy yo'ldir. Faqatgina Adliya vazirligining guvohnomasi sizga ushbu nomning haqiqiy egasi ekanligingizni tasdiqlaydi.
 
 ### 2. Domen va Ijtimoiy tarmoqlarni nazorat qilish
-Brendingiz nomidagi `.uz` domenini va Instagram/Telegram akkauntlarini darhol band qiling. Agarda sizda patent bo'lsa, ijtimoiy tarmoqlarda o'zingizga tegishli ismni sud orqali yoki shikoyat ("Report") orqali qaytarib olishingiz osonroq kechadi.
+Brendingiz nomidagi .uz domenini va Instagram/Telegram akkauntlarini darhol band qiling. Agarda sizda patent bo'lsa, ijtimoiy tarmoqlarda o'zingizga tegishli ismni sud orqali yoki shikoyat ("Report") orqali qaytarib olishingiz osonroq kechadi.
 
 ### 3. Monitoring olib borish
 Bozorda sizning nomingiz yoki logotipingizga o'xshash yangi brendlar paydo bo'layotganini doimiy kuzatib boring. Erta chora ko'rish — muammoni arzonroq hal qilish demakdir.

@@ -20,7 +20,7 @@ export const PACKAGING_PAGE: ServicePageContent = {
     title: 'Do‘kon rastasida qo‘lga oldiradigan qadoq dizayni',
     lead: 'Mahsulotingiz qanchalik sifatli bo‘lmasin, xaridor avval uning qadog‘iga qarab baholaydi. Rastada raqobatchilardan ajralib turadigan, texnik chizmasi (dieline) va 3D renderlari bilan to‘liq qadoq tizimi.',
     format: 'Raqobat tahlili → rasta ergonomikasi → 3D vizualizatsiya → dieline chizma → bosmaga tayyor fayl',
-    note: 'Xaridor rasta oldida 3–5 soniya to‘xtaydi. Biz shu soniyalarda mahsulotingizni tanlashga undaydigan vizual yechim qilamiz.',
+    note: 'Xaridor rasta oldida bir necha soniya to‘xtaydi. Biz shu soniyalarda mahsulotingizni tanlashga undaydigan vizual yechim qilamiz.',
     primaryCta: 'Mahsulotlarim uchun narx olish',
   },
 
@@ -84,7 +84,7 @@ export const PACKAGING_PAGE: ServicePageContent = {
 
   proof: {
     title: 'Biz qadog‘ini ishlab chiqqan brendlar',
-    lead: 'Mijozlarimiz qadoqlari O‘zbekiston va xalqaro bozorlarda muvaffaqiyatli sotilmoqda.',
+    lead: 'Atirdan saryog‘gacha: qadog‘ini biz chizgan mahsulotlar.',
     chips: ['Den Aroma', 'Sunnah Products', 'Sadiya Cakes', 'Boyarin', 'Rashmilk', 'Fidda'],
     quotes: [quoteFrom('Den Aroma'), quoteFrom('Sadiya Cakes')].filter((q): q is NonNullable<typeof q> => q !== null),
   },
