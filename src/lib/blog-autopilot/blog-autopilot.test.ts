@@ -184,6 +184,18 @@ describe('generation helpers', () => {
     expect(blocks.slice(2).map((b) => b.children.map((c) => c.text).join(''))).toEqual(['bir', 'ikki', 'birinchi']);
   });
 
+  // Bir marta tozalash yetmaydi: ichki teg o'chsa, tashqi bo'laklar yangi teg bo'lib yig'iladi.
+  it.each([
+    '<scr<script>x</script>ipt>alert(1)</script>',
+    '<ifr<iframe></iframe>ame src="https://example.com"></iframe>',
+    '<<b>script>alert(1)</script >',
+    '<script>alert(1)</script\t\n bar>',
+  ])('leaves no HTML behind when tags are nested: %s', (html) => {
+    const text = markdownToPortableText(`Boshi ${html} oxiri`).flatMap((block) => block.children.map((child) => child.text)).join('');
+    expect(text).not.toMatch(/<\/?[a-z]/i);
+    expect(text.startsWith('Boshi ') && text.endsWith('oxiri')).toBe(true);
+  });
+
   // Den Aroma keysida iframe, script va tugma HTML'i ekranda kod bo'lib chiqqan edi.
   it('never turns HTML, code ticks or GitHub alerts into visible text', () => {
     const blocks = markdownToPortableText(

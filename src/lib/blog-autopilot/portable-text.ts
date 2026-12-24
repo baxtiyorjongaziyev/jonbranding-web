@@ -47,15 +47,27 @@ const cells = (row: string) =>
     .split('|')
     .map((c) => c.trim());
 
+/** Ichi bilan birga olib tashlanadigan HTML elementlar; qolgan teglarning matni saqlanadi. */
+const HTML_ELEMENT = /<(script|style|button|iframe)\b[^>]*>[\s\S]*?<\/\1\b[^>]*>/gi;
+const HTML_TAG = /<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>/gi;
+
+/** O'zgarish qolmaguncha takrorlanadi: ichki teg o'chsa, atrofidagi bo'laklar yangi teg bo'lib yig'ilishi mumkin. */
+function stripHtml(text: string): string {
+  let current = text;
+  let previous: string;
+  do {
+    previous = current;
+    current = current.replace(HTML_ELEMENT, '').replace(HTML_TAG, '');
+  } while (current !== previous);
+  return current;
+}
+
 /**
  * Portable Text HTML'ni bilmaydi: teg oddiy matnga tushsa, sahifada kod bo'lib ko'rinadi.
  * Shuning uchun HTML, `kod` tirnoqlari va GitHub'ning [!TIP] belgisi o'tkazilmaydi.
  */
 function dropUnsupported(markdown: string): string {
-  return markdown
-    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-    .replace(/<(button|iframe)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-    .replace(/<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>/gi, '')
+  return stripHtml(markdown)
     .replace(/^(\s*>\s*)\[!(?:TIP|NOTE|IMPORTANT|WARNING|CAUTION)\]\s*$\n?/gim, '')
     .replace(/`([^`\n]+)`/g, '$1');
 }
