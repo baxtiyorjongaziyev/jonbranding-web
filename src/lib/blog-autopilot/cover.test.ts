@@ -14,7 +14,7 @@ function fakeWriter(posts: Array<{ _id: string; title: string; slug: string }>) 
     uploads,
     fetch: vi.fn(async (query: string) => (query.startsWith('count(') ? posts.length : posts)) as never,
     assets: {
-      upload: vi.fn(async (_type: 'image', _body: Blob, options: { filename: string }) => {
+      upload: vi.fn(async (_type: 'image', _body: Buffer, options: { filename: string }) => {
         uploads.push(options.filename);
         return { _id: `image-${uploads.length}` };
       }),

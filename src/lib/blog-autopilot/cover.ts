@@ -200,18 +200,20 @@ interface CoverTarget {
 
 export interface CoverWriter {
   fetch<T>(query: string, params?: Record<string, unknown>): Promise<T>;
-  assets: { upload(type: 'image', body: Blob, options: { filename: string; contentType: string }): Promise<{ _id: string }> };
+  assets: { upload(type: 'image', body: Buffer, options: { filename: string; contentType: string }): Promise<{ _id: string }> };
   patch(id: string): { set(value: Record<string, unknown>): { commit(): Promise<unknown> } };
+}
+
+/** Rasmni Sanity'ga yuklaydi. Buffer shart: Node'da @sanity/client `Blob`ni rad etadi. */
+export function uploadCover(writer: CoverWriter, bytes: Uint8Array, contentType: string, filename: string): Promise<{ _id: string }> {
+  return writer.assets.upload('image', Buffer.from(bytes), { filename, contentType });
 }
 
 /** Bitta maqolaga muqova: generatsiya → Sanity asset → `coverImage` maydoni. */
 export async function attachCover(writer: CoverWriter, post: CoverTarget): Promise<string> {
   const image = await generateCoverImage(buildCoverPrompt(post));
   const extension = image.mimeType.includes('png') ? 'png' : 'jpg';
-  const asset = await writer.assets.upload('image', new Blob([image.bytes as BlobPart], { type: image.mimeType }), {
-    filename: `blog-cover-${post.slug}.${extension}`,
-    contentType: image.mimeType,
-  });
+  const asset = await uploadCover(writer, image.bytes, image.mimeType, `blog-cover-${post.slug}.${extension}`);
   await writer
     .patch(post._id)
     .set({
