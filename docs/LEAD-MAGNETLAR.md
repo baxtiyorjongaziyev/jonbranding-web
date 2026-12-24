@@ -1,0 +1,35 @@
+# Lead magnetlar
+
+Maqsad: saytga kirgan, lekin hali buyurtmaga tayyor bo'lmagan odamning aloqasini olish.
+Egasi 2026-12-24 da tasdiqlagan yo'l: har xizmatga bitta magnet, odam o'sha mavzuni o'qib turgan joyda.
+O'zi ochiladigan oyna yo'q, o'ylab topilgan raqam va va'da yo'q.
+
+## Bor magnetlar
+
+| Magnet | Qayerda | Aloqa oladimi | CRM'dagi manba |
+|---|---|---|---|
+| "Nomingiz patentdan o'tadimi?" (PDF, 4 til) | `/xizmatlar/neyming`, `/xizmatlar/patent`, nom va patent maqolalari ichida | ha | `magnet_patent_check` |
+| Shu chek-listdan keyin "Menga qo'ng'iroq qiling" | o'sha joyda, PDF berilgach | ha | `magnet_patent_check_call` |
+| Patent kalkulyatori | `/xizmatlar/patent-kalkulyatori` | ha | kalkulyator |
+| Brend diagnostikasi | `/diagnostika` | ha | `diagnostika` yoki havoladagi `source` |
+| Neyming chek-listi (7 sinov) | `/xizmatlar/neyming`, bitta maqola | yo'q | yo'q |
+| "7 ta xato" chek-listi | `/checklist` | yo'q | yo'q |
+
+Navbatda: qadoq uchun "Bosmaxonaga berishdan oldin" chek-listi, keyin diagnostikani bosh sahifa va blogga chiqarish.
+
+## Patent chek-listi
+
+- Forma: `src/components/sections/patent-name-magnet.tsx`, matni `src/locales/resources/patent-check.json`.
+- PDF matni: `src/locales/resources/patent-check-pdf.json`. O'zgarsa: `node scripts/build-patent-check-pdf.mjs`
+  (fayllar `public/assets/magnets/`; matn sahifaga sig'masa skript to'xtaydi).
+- Maqolada joyi: `src/lib/article-split.ts`, o'rtaga eng yaqin bo'lim sarlavhasi oldidan.
+- Manba: 267-II-son Qonun ([o'zbekcha](https://lex.uz/uz/docs/-24925)). 10-modda — rad etish asoslari;
+  15-modda — ekspertiza 14-bandni tekshirmaydi; 24-modda — 13- va 14-bandlar bo'yicha 5 yil ichida bekor qilish mumkin.
+  Qonun o'zgarsa, matn va undagi sana yangilanadi. Tekshirilgan: 2026-12-24.
+
+## Arizalar qayerga tushadi
+
+Telefonli ariza Oisha orqali amoCRM'ga ketadi, xato bo'lsa navbatda qayta uriniladi. Sotuvchi manbani lid izohida ko'radi
+(`Manba:`, `Section:`, `Paket:`). Diagnostika ham 2026-12-24 dan shu yo'lda: ungacha u amoCRM'ga to'g'ridan-to'g'ri yozardi,
+productionda esa bunday kalit yo'q. Faqat Telegram username qoldirilgan arizada Oisha yo'li ishlamaydi (telefon talab qiladi),
+u Telegram xabari va eski amoCRM yo'liga tayanadi.

@@ -87,6 +87,11 @@ o'tmasa qoralama + Telegram. **Batafsil va to'xtatish: `docs/BLOG-AVTOMAT.md`.**
 Har kuni bitta post kompaniya sahifasiga, o'zbek + rus tilida (keys yoki maslahat); Telegram'ga faqat o'zbekcha. `LINKEDIN_AUTOPILOT=on` bo'lmaguncha faqat Telegram'ga ko'rik.
 **Batafsil: `docs/LINKEDIN-AVTOMAT.md`.** Kod: `src/lib/linkedin-autopilot/`.
 
+## Lead magnetlar
+
+"Nomingiz patentdan o'tadimi?" chek-listi: ism va aloqa evaziga PDF (neyming, patent sahifalari va nom/patent maqolalari ichida).
+**Batafsil: `docs/LEAD-MAGNETLAR.md`.** O'zi ochiladigan oyna (popup) qo'yilmaydi.
+
 ## Keys nomlari
 
 Format: `{Brend} — {ish turi}` (masalan `Rash Milk — qadoq dizayni`), kod `src/lib/case-naming.ts`.

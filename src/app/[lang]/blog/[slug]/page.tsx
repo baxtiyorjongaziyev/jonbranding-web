@@ -1,4 +1,4 @@
-import { cache } from 'react';
+import { cache, Fragment } from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -26,6 +26,9 @@ import {
 import { articleTopic, serviceTopics, topicDestination } from '@/lib/service-topics';
 import TopicLinks from '@/components/sections/topic-links';
 import NamingChecklist from '@/components/sections/naming-checklist';
+import PatentNameMagnet from '@/components/sections/patent-name-magnet';
+import { splitBlocksAtHeading, splitHtmlAtHeading } from '@/lib/article-split';
+import { resolveBlogCtaTarget } from '@/lib/blog-cta';
 import { ArticleBody, InlineText } from '@/components/blog/article-body';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
@@ -248,6 +251,19 @@ export default async function BlogPostPage(props: Props) {
     href: topicDestination(topic, safeLang),
     label: dictionary.topicLinks[serviceLabel] ?? dictionary.header[serviceLabel],
   } : undefined;
+  // Nom va patent haqidagi maqolalarga "Nomingiz patentdan o'tadimi?" chek-listi matn o'rtasida qo'yiladi.
+  // Neyming chek-listi bor maqolada esa uning ketidan turadi.
+  const hasNamingChecklist = slug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida';
+  const aboutNames = ['patent', 'naming'].includes(resolveBlogCtaTarget({ slug, title: post.title }).cluster);
+  const splitBody = aboutNames && !hasNamingChecklist;
+  const contentParts = post.content
+    ? (splitBody ? splitBlocksAtHeading(post.content) : [post.content]).filter((part) => part.length > 0)
+    : [];
+  const htmlParts = post.htmlContent
+    ? (splitBody ? splitHtmlAtHeading(post.htmlContent) : [post.htmlContent]).filter(Boolean)
+    : [];
+  const magnetInside = contentParts.length > 1 || htmlParts.length > 1;
+  const magnet = aboutNames ? <PatentNameMagnet lang={safeLang} placement="blog" variant="article" /> : null;
   const structuredData = faqJsonLd
     ? { '@context': 'https://schema.org', '@graph': [articleJsonLd, faqJsonLd] }
     : articleJsonLd;
@@ -298,22 +314,28 @@ export default async function BlogPostPage(props: Props) {
           </div>
         )}
 
-        {post.content && (
-          <div className="prose prose-lg max-w-none [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#0A0B0E] [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-[#0A0B0E] [&_p]:text-slate-700 [&_p]:leading-relaxed [&_p]:mb-4 [&_blockquote]:border-l-2 [&_blockquote]:border-[#2554FF] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]">
-            <ArticleBody value={post.content} />
-          </div>
-        )}
+        {contentParts.map((part, index) => (
+          <Fragment key={index}>
+            {index > 0 && magnet}
+            <div className="prose prose-lg max-w-none [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#0A0B0E] [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-[#0A0B0E] [&_p]:text-slate-700 [&_p]:leading-relaxed [&_p]:mb-4 [&_blockquote]:border-l-2 [&_blockquote]:border-[#2554FF] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]">
+              <ArticleBody value={part} />
+            </div>
+          </Fragment>
+        ))}
 
-        {post.htmlContent && (
-          <div className={slug === 'dokonga-nom-tanlash' ? '[&_table]:my-6 [&_table]:w-full [&_table]:table-fixed [&_th:first-child]:w-[64%] [&_th]:text-left [&_td]:border [&_th]:border [&_td]:p-2 [&_th]:p-2 [&_table]:text-base [&_table]:[overflow-wrap:anywhere]' : undefined}>
-          <div
-            className="prose prose-lg max-w-none [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#0A0B0E] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0A0B0E] [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]"
-            dangerouslySetInnerHTML={{ __html: post.htmlContent }}
-          />
-          </div>
-        )}
+        {htmlParts.map((part, index) => (
+          <Fragment key={index}>
+            {index > 0 && magnet}
+            <div className={slug === 'dokonga-nom-tanlash' ? '[&_table]:my-6 [&_table]:w-full [&_table]:table-fixed [&_th:first-child]:w-[64%] [&_th]:text-left [&_td]:border [&_th]:border [&_td]:p-2 [&_th]:p-2 [&_table]:text-base [&_table]:[overflow-wrap:anywhere]' : undefined}>
+              <div
+                className="prose prose-lg max-w-none [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#0A0B0E] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0A0B0E] [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]"
+                dangerouslySetInnerHTML={{ __html: part }}
+              />
+            </div>
+          </Fragment>
+        ))}
 
-        {slug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida' && (
+        {hasNamingChecklist && (
           <>
             <NamingChecklist lang={safeLang} />
             <Link href={getLocalizedPath(safeLang, '/blog/dokonga-nom-tanlash')}
@@ -322,6 +344,8 @@ export default async function BlogPostPage(props: Props) {
             </Link>
           </>
         )}
+
+        {!magnetInside && magnet}
 
         {faqItems.length > 0 && (
           <section className="mt-14 border-t border-slate-200 pt-8" aria-labelledby="article-faq">
