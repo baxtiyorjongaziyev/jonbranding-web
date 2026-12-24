@@ -108,6 +108,16 @@ describe('content integrity', () => {
     expect(getPortfolioFallback(lang, 'beyaz')).toBeNull();
   });
 
+  // Bir tugmada "20 daqiqalik bepul maslahat", ochilgan oynada "15 daqiqa" turgan edi.
+  it('the free consultation has one length in every language', () => {
+    const lengths = [uz, ru, en, zh].map((dict) => [
+      ...new Set([...JSON.stringify(dict).matchAll(/(\d+)[ -]?(?:daqiqa(?:lik|da)?|минут\w*|minutes?|分钟)[^"]{0,60}/gi)]
+        .filter((hit) => ['15', '20'].includes(hit[1]))
+        .map((hit) => hit[1])),
+    ]);
+    expect(lengths).toEqual([['20'], ['20'], ['20'], ['20']]);
+  });
+
   it('the before/after block shows no metric cards in any language', () => {
     for (const dict of [uz, ru, en, zh]) {
       expect(dict.beforeAfter).not.toHaveProperty('proofCards');

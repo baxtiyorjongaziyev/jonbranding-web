@@ -65,6 +65,11 @@ Eski manzillar: `/tariflar` → `/narxlar`, `/presentation` → `/credentials`
 Patent narxlari (5 000 000 va 7 000 000) **faqat agentlik xizmati**; davlat boji
 alohida to'lanadi (egasi tasdiqlagan, 2026-12-15). Sahifada `note` bilan ko'rsatilgan.
 
+**2-bosqich davlat boji** (guvohnoma chiqqanda, 1 sinf): jismoniy **6,8 BHM**, yuridik **11,6 BHM**
+(BHM 440 000 so'm bo'lganda 2 992 000 va 5 104 000). Manba: "Davlat boji to'g'risida"gi qonun (O'RQ-600), ilova,
+12-band: b) ro'yxat, e'lon, guvohnoma (2,8 / 5,6 BHM) va v) guvohnomani amalda saqlash (4 / 6 BHM). Izohga ko'ra
+ikkalasi bir vaqtda to'lanadi. Faqat b) ni hisoblab "2 464 000" deyish — xato (2026-12-24 da tekshirildi).
+
 Patent tekshiruviga qo'shimcha: **har qo‘shimcha sinf +440 000 so'm**.
 Bu alohida xizmat emas — ekspert tekshiruviga qo'shilib ketadigan summa.
 

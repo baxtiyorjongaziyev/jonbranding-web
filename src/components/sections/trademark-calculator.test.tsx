@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import TrademarkCalculator from './trademark-calculator';
+import TrademarkCalculator, { calculateFees } from './trademark-calculator';
 
 // Mock matchMedia since react-hook-form/radix-ui components may use it
 Object.defineProperty(window, 'matchMedia', {
@@ -148,4 +148,20 @@ describe('TrademarkCalculator form submission', () => {
     const [, init] = vi.mocked(global.fetch).mock.calls.find(([url]) => url === '/api/submit-form')!;
     expect(JSON.parse(init!.body as string).packageSummary).toContain('Tanlangan sinflar (AI tavsiya): 25, 35');
   }, 10_000);
+});
+
+// O'RQ-600 ilovasi, 12-band. BHM 440 000 so'm. Guvohnoma bosqichida b) va v) bojlari birga to'lanadi.
+describe('state fees follow the law', () => {
+  const BHM = 440_000;
+
+  it.each([
+    ['jismoniy', false, 1, 4, 1.2 + 0.4 + 1.2 + 4],
+    ['jismoniy', false, 3, 4 + 2 * 0.5, 1.2 + 0.4 + 1.2 + 4 + 2 * 1],
+    ['yuridik', true, 1, 6, 2.4 + 0.8 + 2.4 + 6],
+    ['yuridik', true, 3, 6 + 2 * 1, 2.4 + 0.8 + 2.4 + 6 + 2 * 4],
+  ])('%s shaxs (yuridik=%s), %i sinf', (_label, isYuridik, classCount, step1, step2) => {
+    const fees = calculateFees({ isYuridik, classCount });
+    expect(fees.step1StateTotal).toBeCloseTo(step1 * BHM, 0);
+    expect(fees.step2Total).toBeCloseTo(step2 * BHM, 0);
+  });
 });

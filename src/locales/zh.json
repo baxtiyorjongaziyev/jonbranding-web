@@ -418,7 +418,7 @@
   },
   "contactModal": {
     "sidebarTitle": "免费品牌审计",
-    "sidebarSubtitle": "我们将在15分钟内，为您指出品牌在哪里流失了买家的信任。",
+    "sidebarSubtitle": "我们将在20分钟内，为您指出品牌在哪里流失了买家的信任。",
     "header": "品牌审计",
     "description": "审计结束后，您将知道哪项改变能最先影响信任和销量。",
     "steps": {
@@ -442,7 +442,7 @@
       }
     },
     "atModal": {
-      "eyebrow": "免费品牌诊断 · 15分钟",
+      "eyebrow": "免费品牌诊断 · 20分钟",
       "stepContact": "1/2 · 联系方式",
       "stepDetails": "2/2 · 补充信息（选填）",
       "detailsTitle": "再回答几个问题，方便我们更充分地准备。",
@@ -485,7 +485,7 @@
       "telegramDesc": "获取实用的品牌建设资料。"
     },
     "trustBadge": "您的数据将被严格保密，且仅由 Jon.Branding 使用。",
-    "contactBadge": "15分钟",
+    "contactBadge": "20分钟",
     "quickContactLabel": "快速联系",
     "auditGivesLabel": "您将获得",
     "auditOfferStack": [
@@ -496,7 +496,7 @@
     "auditTimeLabel": "审计形式",
     "auditFormat": [
       "电话或 Telegram",
-      "15分钟诊断",
+      "20分钟诊断",
       "书面下一步建议"
     ],
     "objectionCopy": "即使您尚未准备好开始项目，审计也会让您的下一步清晰明了。",
@@ -1859,7 +1859,7 @@
       "submitting": "正在提交…",
       "showResult": "查看结果",
       "recommendation": "建议",
-      "auditCta": "获取15分钟免费品牌分析",
+      "auditCta": "获取20分钟免费品牌分析",
       "telegramCta": "通过 Telegram 获取结果",
       "nameError": "请输入姓名",
       "contactError": "请输入有效的电话号码或 Telegram 用户名",
@@ -2005,7 +2005,7 @@
     "back": "返回首页",
     "badge": "评价",
     "ctaTitle": "立即提升您的品牌价值",
-    "ctaDesc": "我们将在15分钟内为您找出品牌最大的3个弱点。",
+    "ctaDesc": "我们将在20分钟内为您找出品牌最大的3个弱点。",
     "ctaText": "获取免费审计",
     "video": "视频评价",
     "videoDesc": "客户面对镜头分享成果",

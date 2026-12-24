@@ -80,8 +80,6 @@ Men Ibrohimjon akaga aytdim:
 
 Va biz ishni boshladik.
 
-[Video: premium narx = premium brend](https://player.vimeo.com/video/1141138719?h=fdc64d08aa)
-
 ### 1. Strategic Naming: "3 atirchi"dan "Den Aroma"ga
 
 Birinchi qadam - to'g'ri nom.

@@ -418,7 +418,7 @@
   },
   "contactModal": {
     "sidebarTitle": "Bepul Brand Audit",
-    "sidebarSubtitle": "15 daqiqada mijozlaringiz nega raqobatchilarga ketayotganini va dizayningizdagi xatolarni ko'rsatamiz.",
+    "sidebarSubtitle": "20 daqiqada mijozlaringiz nega raqobatchilarga ketayotganini va dizayningizdagi xatolarni ko'rsatamiz.",
     "header": "Brand Audit",
     "description": "Auditdan keyin qaysi o'zgarish sotuvga eng tez ta'sir qilishini bilasiz.",
     "steps": {
@@ -442,7 +442,7 @@
       }
     },
     "atModal": {
-      "eyebrow": "Bepul Brand Audit · 15 daqiqa",
+      "eyebrow": "Bepul Brand Audit · 20 daqiqa",
       "stepContact": "1/2 · Aloqa",
       "stepDetails": "2/2 · Ma'lumotlar (ixtiyoriy)",
       "detailsTitle": "Bir nechta savol — yaxshiroq tayyorlanamiz.",
@@ -485,7 +485,7 @@
       "telegramDesc": "Brending bo'yicha foydali materiallar."
     },
     "trustBadge": "Ma'lumotlaringiz maxfiy saqlanadi. Dizayn mutaxassisimiz bugun siz bilan bog'lanadi.",
-    "contactBadge": "15 daqiqa",
+    "contactBadge": "20 daqiqa",
     "quickContactLabel": "Tez aloqa",
     "auditGivesLabel": "Auditda olasiz",
     "auditOfferStack": [
@@ -496,7 +496,7 @@
     "auditTimeLabel": "Format",
     "auditFormat": [
       "Telefon yoki Telegram orqali",
-      "15 daqiqalik diagnostika",
+      "20 daqiqalik diagnostika",
       "Keyingi qadam yozib beriladi"
     ],
     "srDescription": "Bepul Brand Audit uchun ism, telefon va ixtiyoriy Telegram kontaktini qoldirish formasi.",
@@ -1863,7 +1863,7 @@
       "submitting": "Yuborilmoqda…",
       "showResult": "Natijani ko‘rish",
       "recommendation": "Tavsiya",
-      "auditCta": "15 daqiqalik bepul brend tahlilini olish",
+      "auditCta": "20 daqiqalik bepul brend tahlilini olish",
       "telegramCta": "Natijani Telegram orqali olish",
       "nameError": "Ismingizni kiriting",
       "contactError": "Telefon raqami yoki Telegram username kiriting",
@@ -2009,7 +2009,7 @@
     "back": "Bosh sahifaga",
     "badge": "Sharhlar",
     "ctaTitle": "O'z brendingizni hoziroq yaxshilang",
-    "ctaDesc": "15 daqiqada brendingizdagi 3 ta yirik zaiflikni topib beramiz.",
+    "ctaDesc": "20 daqiqada brendingizdagi 3 ta yirik zaiflikni topib beramiz.",
     "ctaText": "Maslahatga yozilish",
     "video": "Video sharhlar",
     "videoDesc": "Mijozlar o'z natijalari haqida kamera oldida",

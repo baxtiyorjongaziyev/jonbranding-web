@@ -20,7 +20,7 @@ const dictionary = {
     telegram: { label: 'Telegram (ixtiyoriy)', placeholder: '@username' },
   },
   atModal: {
-    eyebrow: 'Bepul Brand Audit · 15 daqiqa',
+    eyebrow: 'Bepul Brand Audit · 20 daqiqa',
     submitting: 'Yuborilmoqda',
   },
   buttons: {
@@ -131,7 +131,7 @@ describe('AtModal', () => {
       },
       atModal: {
         ...dictionary.atModal,
-        eyebrow: 'Free Brand Audit · 15 minutes',
+        eyebrow: 'Free Brand Audit · 20 minutes',
       },
       buttons: { ...dictionary.buttons, submit: 'Get Free Audit', close: 'Close' },
       trustBadge: 'Your data is kept private',
