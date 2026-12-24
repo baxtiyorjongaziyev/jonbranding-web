@@ -35,7 +35,7 @@ Logotip dizayni necha kunda tayyor bo‘ladi va jarayon qanday
 Logotipni yangilash vaqti kelganini bildiruvchi belgilar
 
 # qadoq | /xizmatlar/qadoq-dizayni | Qadoq dizayni | qadoq dizayni; upakovka dizayni; etiketka dizayni
-Qadoq dizayni: mahsulot polkada 3 soniyada qanday tanlanadi
+Qadoq dizayni: mahsulot polkada bir necha soniyada qanday tanlanadi
 Etiketka dizaynida majburiy ma’lumotlar va ularni chiroyli joylash
 Qadoq dizayni narxi va ishlab chiqarishga tayyor fayl nimadan iborat
 Dieline nima va nega bosmaxonaga u kerak

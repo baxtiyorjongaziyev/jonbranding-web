@@ -47,6 +47,30 @@ const cells = (row: string) =>
     .split('|')
     .map((c) => c.trim());
 
+/** script, style, button va iframe ichi bilan birga ketadi; boshqa teglarning faqat o'zi ketadi, matni qoladi. */
+const HTML = /<(script|style|button|iframe)\b[^>]*>[\s\S]*?<\/\1\b[^>]*>|<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>/gi;
+
+/** O'zgarish qolmaguncha takrorlanadi: ichki teg o'chsa, atrofidagi bo'laklar yangi teg bo'lib yig'ilishi mumkin. */
+function stripHtml(text: string): string {
+  let current = text;
+  let previous: string;
+  do {
+    previous = current;
+    current = current.replace(HTML, '');
+  } while (current !== previous);
+  return current;
+}
+
+/**
+ * Portable Text HTML'ni bilmaydi: teg oddiy matnga tushsa, sahifada kod bo'lib ko'rinadi.
+ * Shuning uchun HTML, `kod` tirnoqlari va GitHub'ning [!TIP] belgisi o'tkazilmaydi.
+ */
+function dropUnsupported(markdown: string): string {
+  return stripHtml(markdown)
+    .replace(/^(\s*>\s*)\[!(?:TIP|NOTE|IMPORTANT|WARNING|CAUTION)\]\s*$\n?/gim, '')
+    .replace(/`([^`\n]+)`/g, '$1');
+}
+
 export function markdownToPortableText(markdown: string): PortableBlock[] {
   const blocks: PortableBlock[] = [];
   const paragraph: string[] = [];
@@ -74,7 +98,7 @@ export function markdownToPortableText(markdown: string): PortableBlock[] {
     }
   };
 
-  for (const raw of markdown.replace(/\r/g, '').split('\n')) {
+  for (const raw of dropUnsupported(markdown.replace(/\r/g, '')).split('\n')) {
     const line = raw.trim();
     if (!line || (line.startsWith('<!--') && line.endsWith('-->')) || /^(-{3,}|\*{3,})$/.test(line)) {
       flush();

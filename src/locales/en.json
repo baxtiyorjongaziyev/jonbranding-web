@@ -355,24 +355,6 @@
     "cta_description": "A professional brandbook is an investment in the stable future of your business. Let us be your reliable partner in creating this document.",
     "cta_button": "Create brand guidelines"
   },
-  "popularPackages": {
-    "title": "Most Popular Packages",
-    "packageTitle": "Naming + Logo (Premium)",
-    "packageSubtitle": "The ideal combination for starting a strong brand.",
-    "features": [
-      "Ideal brand name (checked in 6 languages)",
-      "Professional logo (5 concepts)",
-      "Full corporate style (colors, fonts)",
-      "15+ real mock-up demonstration",
-      "Patent audit and consultation",
-      "10 branded stickers"
-    ],
-    "separate": "Separate",
-    "packagePrice": "In package",
-    "packageDiscount": "(20% package discount)",
-    "upfrontDiscount": "With 100% upfront payment (28% total discount)",
-    "ctaButton": "Select this package"
-  },
   "sitemapPage": {
     "title": "Sitemap",
     "subtitle": "Overview of all pages of our site so you can find the necessary information quickly.",
@@ -433,66 +415,6 @@
         "text": "For questions or objections, contact us at +998792000097 or on Telegram at @jonbranding."
       }
     ]
-  },
-  "hero": {
-    "agencyTagline": "Premium Branding Agency",
-    "headlines": [
-      "Your branding |not selling?| We'll fix it.",
-      "Stand out |from the competition|.",
-      "Make your brand |profitable|, not just 'pretty'.",
-      "Make customers |fall in love with you|. Again and again.",
-      "From small business |to a strong brand|. In one step."
-    ],
-    "description": "We don’t just design logos. We build the visual system that makes buyers trust you at first glance — <span class=\"font-bold text-foreground font-black\">naming, identity, brand strategy</span>.",
-    "buttonTexts": [
-      "Analyze my brand",
-      "Help me increase sales",
-      "Free Brand Audit",
-      "I need a strong brand"
-    ],
-    "buttonHint": "Free. No obligations.",
-    "title": "Your brand builds trust. **Selling gets easier.**",
-    "descriptionPlain": "We check your name, logo, packaging, website, and messaging — as a buyer sees them. You get one clear answer: which change builds trust fastest.",
-    "preHeadline": "Free Brand Audit",
-    "cta": "Get the free Brand Audit",
-    "ctaSecondary": "What is checked?",
-    "proofItems": [
-      "15-minute audit call",
-      "5 trust signals checked",
-      "Clear priority list"
-    ],
-    "auditTitle": "What the audit shows",
-    "auditSubtitle": "Not design opinions. The one thing holding your sales back.",
-    "auditScore": "15m",
-    "auditScoreLabel": "Brand Audit",
-    "auditSignals": [
-      "What makes you look less premium",
-      "Where your message gets lost",
-      "What to fix first"
-    ],
-    "showcaseTags": [
-      "Trust",
-      "Premium feel",
-      "Sales"
-    ]
-  },
-  "results": {
-    "badge": "CLIENT RESULTS",
-    "title": "What changed after Jon.Branding. The numbers say it.",
-    "subtitle": "Name, logo, packaging and messaging need to work as a single system. We build that system.",
-    "items": [
-      {
-        "impact": "60%+",
-        "title": "Den Aroma",
-        "desc": "Increase in average check"
-      },
-      {
-        "impact": "40%+",
-        "title": "Bexruz Market",
-        "desc": "Increase in customer flow"
-      }
-    ],
-    "detail": "Every project for us is more than just design; it is a tool for business growth."
   },
   "contactModal": {
     "sidebarTitle": "Free Brand Audit",
@@ -648,65 +570,6 @@
     "cta1_desc": "The free Brand Audit shows what makes your brand feel cheap, unclear, or untrustworthy and what to fix first.",
     "cta1_button": "Get the free Brand Audit"
   },
-  "urgencyBlock": {
-    "title": "BUILD THE FUTURE OF YOUR BRAND TODAY",
-    "subtitle": "Key Concept:",
-    "line1": "Professional design and strategy are more than just a nice look — they're a guarantee of your stable market position.",
-    "line2": "A strong brand builds trust and sets you apart from numerous competitors.",
-    "line3": "Strategic branding isn't an expense — it's an investment in your business's long-term and stable growth."
-  },
-  "personalOfferBlock": {
-    "title": "💎 MY OFFER:",
-    "subtitle": "What you get:",
-    "ctaButton": "I need this",
-    "sections": [
-      {
-        "title": "1️⃣ STRATEGY",
-        "points": [
-          "Brand positioning and competitor analysis",
-          "Target audience map",
-          "Unique Selling Proposition (USP)"
-        ]
-      },
-      {
-        "title": "2️⃣ IDENTITY",
-        "points": [
-          "Professional logo (3-5 options)",
-          "Brand color palette",
-          "Typography and style guide"
-        ]
-      },
-      {
-        "title": "3️⃣ DOCUMENTATION",
-        "points": [
-          "Full brandbook (30-50 pages)",
-          "Files in all formats (AI, PNG, PDF, SVG)",
-          "Guide: how to use the logo"
-        ]
-      },
-      {
-        "title": "4️⃣ LEGAL PROTECTION",
-        "points": [
-          "Naming consultation",
-          "Patent and trademark registration process",
-          "Intellectual property strategy"
-        ]
-      },
-      {
-        "title": "5️⃣ SUPPORT",
-        "points": [
-          "3 months of free edits",
-          "Continuous contact via Telegram",
-          "Brand application consultations"
-        ]
-      }
-    ]
-  },
-  "servicesHero": {
-    "title": "Services to Strengthen Your Brand",
-    "subtitle": "Every service has one goal: make buyers choose you.",
-    "cta": "View Prices"
-  },
   "serviceSections": {
     "services": [
       {
@@ -741,18 +604,6 @@
       }
     ]
   },
-  "stats": {
-    "badge": "JON.BRANDING STAT",
-    "projects": "Successful projects",
-    "experience": "Years of experience",
-    "clients": "Happy clients",
-    "recommend": "Recommend us",
-    "detail": "Every project for us is more than just design; it is a tool for business growth.",
-    "projects_val": "{{projects}}",
-    "experience_val": "9+",
-    "clients_val": "{{clients}}",
-    "recommend_val": "90%"
-  },
   "trustedBy": {
     "pause": "Pause motion",
     "resume": "Resume motion",
@@ -777,48 +628,6 @@
         "label": "Markets"
       }
     ]
-  },
-  "whyUs": {
-    "title": "Why Choose Us?",
-    "subtitle": "Every decision is based on market research and buyer psychology. Not pretty — working.",
-    "values": [
-      {
-        "title": "Strategic Approach",
-        "description": "We don't just draw pretty pictures. Every design element serves to increase your sales and strengthen your brand."
-      },
-      {
-        "title": "Transparent Process",
-        "description": "Briefing → Analysis → Strategy → Design → Handover. We work closely with you at every stage."
-      },
-      {
-        "title": "Result and Loyalty",
-        "description": "Over 50 projects, and most importantly - 90% of our clients recommend us. That's our biggest achievement."
-      }
-    ],
-    "ctaTitle": "Did you like our approach?",
-    "ctaDesc": "Let's analyze your brand for free and identify its strengths and weaknesses. This carries no obligation.",
-    "ctaButton": "Analyze my brand for free"
-  },
-  "targetAudience": {
-    "title": "Know These Problems?",
-    "subtitle": "If these thoughts worry you, we are the right solution.",
-    "problems": [
-      {
-        "text": "I have a business, but no brand. Nobody knows me."
-      },
-      {
-        "text": "My brand is outdated, I'm falling behind competitors."
-      },
-      {
-        "text": "My clients don't understand my value; they only ask for the price."
-      },
-      {
-        "text": "I have sales, but they are unstable. Clients don't return."
-      }
-    ],
-    "solutionTitle": "Good News: All these problems can be solved!",
-    "solutionSubtitle": "The right brand strategy eliminates these problems and leads your business to sustainable growth.",
-    "solutionButton": "See the solution"
   },
   "beforeAfter": {
     "title": "Same business. A different first impression.",
@@ -1035,33 +844,7 @@
     }
   },
   "faq": {
-    "title": "FAQ",
-    "subtitle": "Process, pricing, timelines and what to expect.",
-    "faqItems": [
-      {
-        "question": "Why aren't prices fixed?",
-        "answer": "Every project is unique. Price is calculated individually based on complexity and goals."
-      },
-      {
-        "question": "What is the workflow?",
-        "answer": "The process is divided into stages: research, strategy, visual style, communication. Each stage is approved by you."
-      },
-      {
-        "question": "Can I order just a logo?",
-        "answer": "We create identity systems. We recommend the 'Logo + Corporate Style' package for full value."
-      },
-      {
-        "question": "What are payment terms?",
-        "answer": "Standard: 50% prepay, 50% after handover. Special discounts for 100% prepay."
-      },
-      {
-        "question": "Are there guarantees?",
-        "answer": "Checks and trademark filings are paid upfront. Naming, logo and START are split 50/50. Visual Identity System, PREMIUM and VIP require 50% upfront, 30% on concept approval and 20% before file delivery. Save 5% on an individual service paid in full upfront. No extra discounts on packages. State fees are separate."
-      }
-    ],
-    "ctaTitle": "No room for doubt!",
-    "ctaDesc": "Did you get answers to your questions? Let's discuss your project and take your brand to the next level.",
-    "ctaButton": "Ready to start!"
+    "title": "FAQ"
   },
   "mobileCtaBar": {
     "final_price": "Final price",
@@ -1214,49 +997,6 @@
     "questionLabel": "Question {step} / {total}",
     "nextButton": "Next",
     "resultButton": "View result"
-  },
-  "brandStrategyPage": {
-    "metadata": {
-      "title": "Brand Strategy and Platform | Branding Agency in Tashkent",
-      "description": "Brand strategy is a business growth tool. Turn your brand from just pretty to a working system. We develop brand platforms and strategies."
-    },
-    "title": "Brand Strategy",
-    "subtitle": "A strong brand is a clear idea that inspires, unites, and helps the business grow.",
-    "section1_title": "Brand Strategy is a Tool for Business Growth",
-    "section1_p1": "Every ambitious company has its goals. For some, it's conquering a market share; for others, brand awareness or expansion into new territories.",
-    "section1_p2": "Brand strategy helps achieve these goals by becoming more than just a product or service — a part of customers' lives and a recognizable image carrier.",
-    "section1_p3": "Most importantly, it allows systematizing marketing costs, discarding tools and channels that don't support positioning and thus don't justify the cost.",
-    "section2_title": "What does a brand strategy include?",
-    "section2_p1": "Brand strategy is a clear document about who your brand is, why it exists, and how it speaks.",
-    "section2_p2_bold": "Positioning: ",
-    "section2_p2_text": "Where you stand in the market and why customers should choose you.",
-    "section2_p3_bold": "Communication: ",
-    "section2_p3_text": "A unified system of your brand's voice, tone, and messages.",
-    "section2_p4": "As a result, you will have a brand with a clear direction and one that makes every decision easily.",
-    "process_title": "Branding is a Process",
-    "process_subtitle": "At our agency, we believe branding is more than just creating a logo. It's a cyclical process where every stage plays a key role.",
-    "process_steps": [
-      {
-        "title": "Analysis and Research",
-        "description": "The first and most important stage where market, competitor, and audience data is gathered."
-      },
-      {
-        "title": "Brand Platform Formation",
-        "description": "Here mission, values, and USP are born — the foundation defining its character."
-      },
-      {
-        "title": "Strategy Development",
-        "description": "Strategy answers how the brand will communicate with the audience and through which channels."
-      },
-      {
-        "title": "Visual Identification",
-        "description": "Translating brand meanings into visual language — logo, colors, fonts, and graphics."
-      },
-      {
-        "title": "Implementation and Integration",
-        "description": "Moving beyond creation to integrating the brand into all contact points and culture."
-      }
-    ]
   },
   "corporateStylePage": {
     "metadata": {
@@ -1740,54 +1480,6 @@
       ],
       "pricesLink": "All prices and packages"
     },
-    "packageBuilder": {
-      "title": "Services & Prices",
-      "subtitle": "Build your package and get an instant price.",
-      "categories": {
-        "tripwire": "Quick Entry Services",
-        "strategy": "Brand Strategy",
-        "naming": "Naming",
-        "identity": "Logo, Identity & Brandbook",
-        "addons": "Extensions",
-        "more_services": "Additional services and terms"
-      },
-      "tabs": {
-        "included": "Included",
-        "benefits": "Benefits"
-      },
-      "your_package": "Your Package",
-      "your_package_desc": "Select the services your brand needs and see the final total immediately.",
-      "selected": "Selected",
-      "select": "Select",
-      "downloadCard": "Download card as image",
-      "upfront_label": "Just to get started",
-      "upfront_desc": "The remaining 50% is paid upon project delivery",
-      "base_price_label": "Base price",
-      "final_price": "Total Price:",
-      "promo_code_label": "Promo Code",
-      "promo_code_placeholder": "ENTER CODE",
-      "promo_code_invalid": "Invalid promo code",
-      "discountRules": {
-        "title": "Discount rule",
-        "single": "If one service is selected, no discount applies with 50/50 payment.",
-        "bundle": "If two or more core services are selected, the discount becomes active."
-      },
-      "discountSelector": {
-        "none": "No discount",
-        "half": "50/50 payment",
-        "full": "100% upfront (-10%)"
-      },
-      "discountCountdown": {
-        "title": "Discount expires in",
-        "description": "Selected discount is valid for 24 hours",
-        "hours": "hours",
-        "minutes": "minutes",
-        "seconds": "seconds",
-        "expired": "Discount has expired"
-      },
-      "empty_package_desc": "No services selected. Please select appropriate services.",
-      "recommended": "Recommended"
-    },
     "comparison": {
       "title": "Us vs Competitors",
       "description": "High-quality branding at accessible prices compared to premium agencies.",
@@ -1816,58 +1508,6 @@
     },
     "tooltip": "Deselect one first"
   },
-  "opportunityCalculator": {
-    "title": "Why is your business 'leaving money on the table'?",
-    "subtitle": "Why are you losing money despite heavy advertising? Let's calculate.",
-    "labels": {
-      "traffic": "Number of website visitors",
-      "conversion": "Conversion rate (%)",
-      "aov": "Average Order Value ($)",
-      "traffic_unit": "people",
-      "conversion_unit": "(trust)",
-      "currency_suffix": " UZS"
-    },
-    "analogy": {
-      "title": "Why is this happening?",
-      "bucket": "Bucket = Your Brand",
-      "water": "Water = Customers from ads",
-      "leak": "Leaks = Bad design and unreliable appearance",
-      "description": "No matter how much 'water' you pour, if your brand has 'leaks', the profit will continue to flow out. We patch these leaks."
-    },
-    "results": {
-      "title": "Your opportunity",
-      "potential": "Monthly profit after branding",
-      "loss": "Money you are losing every month",
-      "lossNote": "You are leaving this much money 'on the table' every month.",
-      "roiNote": "Just a 1-2% increase in trust can multiply your income by 2-3 times."
-    },
-    "cta": "Get a Free Strategic Audit"
-  },
-  "exitIntentModal": {
-    "title": "New opportunities for your brand",
-    "description": "We have special offers to grow your business. <br/>Currently, there are favorable <span class='font-bold text-primary'>partnership conditions</span>.",
-    "button": "View Offers"
-  },
-  "queueStatus": {
-    "subtitle": "Project Queue",
-    "title": "Join the queue and start your project",
-    "description": "We dedicate time to every project to ensure high quality. Therefore, we only work with a limited number of projects at a time.",
-    "queueTitle": "Project Queue",
-    "booked": "Booked",
-    "available": "Available",
-    "tooltipBooked": "Slot occupied",
-    "tooltipAvailable": "You can join the queue",
-    "remainingSlots": "Slots remaining",
-    "slotsUnit": "slots",
-    "onlineNow": "Online now",
-    "peopleUnit": "people",
-    "nextProjectStart": "Next project start",
-    "ctaButton": "Secure a slot",
-    "ctaSubtitle": "Invest in the quality of your brand",
-    "timeframes": {
-      "2 weeks": "within 2 weeks"
-    }
-  },
   "leadMagnetPopup": {
     "title": "Tools for your brand",
     "subtitle": "Evaluate your brand strength on a 10-point scale.",
@@ -1879,54 +1519,6 @@
       "description": "Your material is ready for download. Our team may contact you soon.",
       "downloadCta": "Download Checklist (PDF)"
     }
-  },
-  "auditOffer": {
-    "eyebrow": "Inside the free audit",
-    "title": "Is your brand helping sales or slowing them down?",
-    "description": "Before selling design, we show where your brand loses trust in the buyer?s eyes. You leave knowing what you need now and what can wait.",
-    "cta": "Book the free audit",
-    "promise": "No pressure. We show the problem and opportunity first.",
-    "outcomes": [
-      {
-        "value": "15m",
-        "label": "audit call"
-      },
-      {
-        "value": "5",
-        "label": "trust signals"
-      },
-      {
-        "value": "1",
-        "label": "priority plan"
-      },
-      {
-        "value": "Free",
-        "label": "initial audit"
-      }
-    ],
-    "items": [
-      {
-        "title": "First-impression diagnosis",
-        "desc": "We review whether your site, logo, packaging, or social presence feels premium and trustworthy."
-      },
-      {
-        "title": "Trust-gap map",
-        "desc": "We name the weak points that slow buyer confidence."
-      },
-      {
-        "title": "Competitor position",
-        "desc": "We show who looks stronger and where your brand can win visually."
-      },
-      {
-        "title": "Next steps",
-        "desc": "We rank whether strategy, naming, identity, packaging, or website should come first."
-      }
-    ],
-    "proof": [
-      "No obligation",
-      "Business language",
-      "Sales-focused plan"
-    ]
   },
   "pricingPage": {
     "title": "Services & Pricing",
@@ -1953,343 +1545,8 @@
     "button": "Calculate the cost"
   },
   "atelier": {
-    "nav": [
-      {
-        "id": "bosh",
-        "label": "Home",
-        "href": "Jon - Atelier.html"
-      },
-      {
-        "id": "xizmatlar",
-        "label": "Services",
-        "href": "xizmatlar.html"
-      },
-      {
-        "id": "narxlar",
-        "label": "Pricing",
-        "href": "narxlar.html"
-      },
-      {
-        "id": "aloqa",
-        "label": "Contact",
-        "href": "#aloqa"
-      }
-    ],
-    "services": [
-      {
-        "num": "01",
-        "name": "Naming",
-        "desc": "Market analysis, 40+ variants, linguistic verification, domain and social account reservation.",
-        "time": "2–4 weeks"
-      },
-      {
-        "num": "02",
-        "name": "Logo & Identity",
-        "desc": "Logo system, color palette, typography, usage guidelines, real-world examples.",
-        "time": "3–5 weeks"
-      },
-      {
-        "num": "03",
-        "name": "Brand Book",
-        "desc": "Logo, colours, fonts and usage rules in one guide. Scope is agreed in the contract.",
-        "time": "2–3 weeks"
-      },
-      {
-        "num": "04",
-        "name": "Packaging Design",
-        "desc": "Product presentation, technical layout, print-ready files and adaptation to product variants.",
-        "time": "4–8 weeks"
-      },
-      {
-        "num": "05",
-        "name": "Trademark",
-        "desc": "State protection in Uzbekistan, CIS, and internationally. Full process.",
-        "time": "4–9 months"
-      },
-      {
-        "num": "06",
-        "name": "Digital Brand",
-        "desc": "Website, social media templates, presentation, banner, motion graphics.",
-        "time": "4–8 weeks"
-      }
-    ],
-    "stats": [
-      {
-        "n": "240",
-        "s": "+",
-        "l": "Diagnostics conducted · {{founded}}—2026"
-      },
-      {
-        "n": "3.2",
-        "s": "M",
-        "l": "Average identified loss, UZS"
-      },
-      {
-        "n": "21",
-        "s": " kun",
-        "l": "From diagnosis to first result"
-      },
-      {
-        "n": "96",
-        "s": "%",
-        "l": "Clients implement recommendations"
-      }
-    ],
-    "auditPoints": [
-      {
-        "ix": "01",
-        "group": "POSITIONING",
-        "t": "How clients perceive you in 3 seconds"
-      },
-      {
-        "ix": "02",
-        "group": "POSITIONING",
-        "t": "Level of differentiation from competitors"
-      },
-      {
-        "ix": "03",
-        "group": "POSITIONING",
-        "t": "Alignment with target audience"
-      },
-      {
-        "ix": "04",
-        "group": "VISUAL",
-        "t": "Logo — technical and conceptual evaluation"
-      },
-      {
-        "ix": "05",
-        "group": "VISUAL",
-        "t": "Color palette · psychological suitability"
-      },
-      {
-        "ix": "06",
-        "group": "VISUAL",
-        "t": "Typography and readability"
-      },
-      {
-        "ix": "07",
-        "group": "VISUAL",
-        "t": "Packaging — shelf and digital appearance"
-      },
-      {
-        "ix": "08",
-        "group": "DIGITAL",
-        "t": "Website — first screen and conversion"
-      },
-      {
-        "ix": "09",
-        "group": "DIGITAL",
-        "t": "Instagram, Telegram, profile integrity"
-      },
-      {
-        "ix": "10",
-        "group": "DIGITAL",
-        "t": "Quality of product photography"
-      },
-      {
-        "ix": "11",
-        "group": "LEGAL",
-        "t": "Trademark protection · risk level"
-      },
-      {
-        "ix": "12",
-        "group": "LEGAL",
-        "t": "Domain, social name reserved?"
-      }
-    ],
-    "auditDeliverables": [
-      {
-        "n": "01",
-        "t": "PDF Report",
-        "note": "A comprehensive analysis document of 30—50 pages"
-      },
-      {
-        "n": "02",
-        "t": "Scorecard",
-        "note": "0—100 score across 12 criteria"
-      },
-      {
-        "n": "03",
-        "t": "Loss Calculation",
-        "note": "Lost revenue in precise figures"
-      },
-      {
-        "n": "04",
-        "t": "Clear Recommendations",
-        "note": "Immediate (1—4 weeks) and strategic"
-      },
-      {
-        "n": "05",
-        "t": "Visual Moodboard",
-        "note": "Inspiration system for a new direction"
-      },
-      {
-        "n": "06",
-        "t": "90-day Roadmap",
-        "note": "Step-by-step action plan"
-      }
-    ],
-    "bad": [
-      {
-        "ix": "01",
-        "t": "Customers overlook you — because your appearance is ordinary."
-      },
-      {
-        "ix": "02",
-        "t": "Your competitor is worse, yet sells more — because they look professional."
-      },
-      {
-        "ix": "03",
-        "t": "Customers visit once and don't return — because you are not memorable."
-      },
-      {
-        "ix": "04",
-        "t": "Your name could be stolen — because you are not registered with the state."
-      }
-    ],
-    "good": [
-      {
-        "ix": "01",
-        "t": "Customers recognize and remember you in 2 seconds."
-      },
-      {
-        "ix": "02",
-        "t": "You stand out first on the store shelf."
-      },
-      {
-        "ix": "03",
-        "t": "Your brand receives state protection — legally and perpetually."
-      },
-      {
-        "ix": "04",
-        "t": "Name, logo, packaging, website — in one style, one package, one team."
-      }
-    ],
-    "process": [
-      {
-        "n": "01",
-        "name": "Brief & Materials",
-        "time": "1—2 days",
-        "note": "You fill out an online questionnaire — business, client, competition. You send logos, packaging, website, and social materials. We will contact you."
-      },
-      {
-        "n": "02",
-        "name": "Diagnosis Process",
-        "time": "10—14 days",
-        "note": "Analysis based on 12 criteria. Competitors, customer behavior, visual and legal aspects. We calculate losses."
-      },
-      {
-        "n": "03",
-        "name": "Presentation & Roadmap",
-        "time": "1 day",
-        "note": "1-hour online or in-office presentation. PDF report, score, and 90-day action plan — included in the package."
-      }
-    ],
-    "packages": [
-      {
-        "name": "Express",
-        "tag": "QUICK · 01",
-        "price": "Bepul",
-        "unit": "30-minute online meeting",
-        "desc": "Initial analysis — we identify the top 3 biggest problems and provide guidance.",
-        "incl": [
-          "Online video call · 30 minutes",
-          "Top 3 weak points",
-          "1-page written summary",
-          "Recommendations for next steps"
-        ],
-        "featured": false,
-        "cta": "Start for Free"
-      },
-      {
-        "name": "Full Diagnosis",
-        "tag": "MOST POPULAR · 02",
-        "price": "4.8M",
-        "unit": "UZS · within 14 days",
-        "desc": "Comprehensive analysis based on 12 criteria. Losses in figures, clear recommendations.",
-        "incl": [
-          "Full diagnosis based on 12 criteria",
-          "30—50 page PDF report",
-          "Scorecard · 0—100",
-          "Lost revenue calculation",
-          "Visual moodboard · new direction",
-          "90-day action plan",
-          "1-hour presentation"
-        ],
-        "featured": true,
-        "cta": "Order Diagnosis"
-      },
-      {
-        "name": "Diagnosis + Roadmap",
-        "tag": "STRATEGIC · 03",
-        "price": "12M",
-        "unit": "UZS · within 4 weeks",
-        "desc": "Diagnosis + detailed brief and consultation to launch the strategy.",
-        "incl": [
-          "Everything from Full Diagnosis",
-          "Competitor analysis · 5 brands",
-          "Client interviews · 6 people",
-          "Target audience profile",
-          "New positioning strategy",
-          "Visual direction · 2 options",
-          "3 months of curation (1 session per month)"
-        ],
-        "featured": false,
-        "cta": "Order Strategy"
-      }
-    ],
-    "faq": [
-      {
-        "q": "What exactly is a brand diagnosis?",
-        "a": "It is a professional examination of your brand based on 12 criteria (not an audit — we examine the brand, not the business). Logo, positioning, packaging, website, legal protection — all are reviewed. As a result, you receive a 30—50 page report, evaluations, a calculation of lost revenue, and a 90-day action plan."
-      },
-      {
-        "q": "Do I need this diagnosis? My business is working.",
-        "a": "Precisely for this reason. In a working business, every percentage of growth means significant revenue. Diagnosis is about finding invisible losses. On average, our clients see their first results (in sales or conversion) within 2—4 weeks after the audit."
-      },
-      {
-        "q": "What is the difference between the free and full diagnosis?",
-        "a": "Free — a 30-minute conversation where we highlight the top 3 biggest weak points. Full diagnosis — a deep analysis based on 12 criteria over 14 days, including figures, a PDF report, and a presentation. Start with the free one first — then you can upgrade to the full one if you wish."
-      },
-      {
-        "q": "How long does the diagnosis take?",
-        "a": "Free — 30 minutes. Full diagnosis — within 14 days of you submitting materials. Strategic package — 4 weeks. We never delay; for delayed days, there's a 10% discount."
-      },
-      {
-        "q": "Is it mandatory to order rebranding from you after the diagnosis?",
-        "a": "No. Diagnosis is a separate service. You receive the report and make your own decision. You can take it to another studio or implement it with your own team. We create clarity for you — the decision is yours."
-      },
-      {
-        "q": "How is payment made, and is there a guarantee?",
-        "a": "Payment: Payme, Click, or bank transfer. For the full diagnosis, 50% upfront, 50% upon presentation. Contract for legal entities. Guarantee: if you find no useful recommendations in the report — we refund 100% of the money. 0 cases in {{years}} years."
-      }
-    ],
-    "hero_eyebrow": "Central Asia · Brand atelier · Est. {{founded}}",
-    "hero_pill": "New packages now available",
-    "hero_title": "How much is your brand\nactually\nlosing?",
-    "hero_title_alt": "losing?",
-    "hero_lede": "Brand diagnosis — uncovering your business's invisible losses. 14 days · 12 criteria · 30—50 page report · with precise figures. Start with a free mini-diagnosis — then upgrade to the full version if you wish.",
-    "hero_cta": "Start a free mini-diagnosis",
-    "hero_cta_sub": "or view packages",
-    "hero_micro_label": "4 spots left in July",
-    "hero_stat_conducted": "Conducted",
-    "hero_stat_conducted_val": "240+ diagnoses",
-    "hero_stat_left": "This month",
-    "hero_stat_left_val": "4 spots left",
-    "hero_stat_ready": "Report ready",
-    "hero_stat_ready_val": "14 days",
-    "manifesto_label": "Manifesto",
-    "manifesto_desc": "Diagnosis is a professional examination. Precise figures, clear conclusions, decisive action. We don't let businesses lose based on assumptions and gut feelings.",
-    "manifesto_text": "Fixing without diagnosis is\nshooting in the dark.\nFirst, we find the unseen hole, then we close it. That's the order —\notherwise, you pay, and the competitor profits.",
-    "diagnosis_title": "What's actually happening\nin your business right now?",
-    "diagnosis_lede": "Your brand is causing invisible losses. The client doesn't notice these losses — neither do you. But the competitor takes the client, not you.",
-    "diagnosis_bad_title": "Hidden loss",
-    "diagnosis_good_title": "Clear result",
-    "diagnosis_ogriq": "Which point in your business is hurting? We'll pinpoint it in 30 minutes.",
-    "diagnosis_cta": "Find the signs · Free",
-    "hero_tagline": "Premium visual identity agency",
-    "hero_badge": "20-minute consultation available",
     "hero_title": "Logo, brand book, packaging",
+    "hero_tagline": "Premium visual identity agency",
     "hero_title_accent": "all",
     "hero_title_end": "in one system.",
     "hero_description": "From business cards to packaging, from Instagram to banners, your brand looks consistent and credible. ",
@@ -2300,110 +1557,12 @@
     "services_lede": "Logo, identity, brandbook and packaging. We choose the services you need; naming and trademark registration can be added separately.",
     "services_label": "§ 04 Services",
     "services_timeline_note": "Timeline depends on project scope",
-    "featured_title": "Featured case",
-    "featured_live": "Ongoing",
-    "showcase_title": "Latest 4 projects · 2023—2025",
-    "brand_system_title": "Not a logo —\na system.",
-    "brand_system_lede": "Color, font, mark, website, packaging — all speak one language, one voice, one impression. Every usage rule is documented in the brand book.",
-    "brand_system_cta": "List of services",
-    "brand_system_primary": "Primary",
-    "brand_system_siyoh": "Ink",
-    "brand_system_accent": "Accent",
-    "brand_system_issiq": "Warm",
-    "brand_system_tirik": "Vibrant",
-    "brand_system_qogoz": "Paper",
-    "brand_system_typography": "Typography",
-    "brand_system_mark": "Mark",
-    "brand_system_lockup": "Lockup",
     "gallery_title": "Selected\nworks.",
     "gallery_lede": "Selected logo, visual identity and packaging projects. Browse by service; explore every project in our portfolio.",
     "gallery_similar": "Do you have a similar business? You can achieve the same results.",
     "gallery_cta": "Discuss a similar project",
-    "audit_title": "What we examine\nin a diagnosis.",
-    "audit_lede": "12 criteria · 4 directions. Each point is rated 0—100, and lost revenue is calculated with precise figures. No aspect is overlooked.",
-    "audit_deliv_title": "Diagnosis outcome · What you receive",
-    "audit_deliv_h3": "6 precise",
-    "audit_deliv_h3_span": "results.",
-    "audit_cta": "Start the diagnosis",
-    "sample_report_title": "The report\nlooks like this.",
-    "sample_report_lede": "A 30—50 page PDF. Each page contains a clear situation, specific recommendations, and precise figures. Not 'needs improvement' — but 'do X on Y date'.",
-    "sample_report_cta": "Request a sample",
-    "loss_calc_title": "How much is your brand\nlosing?",
-    "loss_calc_lede": "Answer 3 questions — we'll estimate how much revenue is being lost monthly due to your current brand. This is what we demonstrate with precise figures in our audit.",
-    "loss_calc_q1": "How many clients per month?",
-    "loss_calc_q2": "Average check (thousand UZS)",
-    "loss_calc_q3": "Brand impact level",
-    "loss_calc_result": "Estimated monthly loss",
-    "loss_calc_result_val": "UZS",
-    "loss_calc_result_note": "annually",
-    "loss_calc_result_note_2": "UZS · calculated with precise figures in the audit",
-    "loss_calc_cta": "Determine for my business",
-    "index_title": "Selected works\nindex.",
-    "index_lede": "{count} selected projects from 2022–2025. Each represents a real business, real figures, real results.",
-    "index_th_year": "Year",
-    "index_th_client": "Client",
-    "index_th_sector": "Sector · Location",
-    "index_th_discipline": "Discipline",
-    "index_th_result": "Result",
-    "process_title": "3 steps,\nnothing hidden.",
-    "process_lede": "We gather your feedback at every stage. We revise anything you don't like. If you're not satisfied, we refund your money.",
-    "pricing_title": "Clear pricing,\nno hidden costs.",
-    "pricing_lede": "You choose a package, we agree on a payment schedule, and we begin. No unexplained sums will be added.",
-    "pricing_payment_schedule": "Payment schedule",
-    "pricing_payment_schedule_val": "40% upfront · 30% upon approval of the first concept · 30% upon delivery",
     "quotes_title": "Clients\nin their own words.",
     "quotes_lede": "Every statement is from a real business owner, about a real project. No falsehoods or exaggerations — you can verify.",
-    "faq_title": "Frequently\nasked questions.",
-    "faq_lede": "Couldn't find an answer? Write to us — our team will respond within 24 hours.",
-    "final_cta_title": "Diagnose —\nthen fix.",
-    "final_cta_lede": "Report ready within 14 days. 50% upfront, 50% upon presentation. If no valuable recommendations are found — we refund 100% of your money.",
-    "final_cta_cta": "Get a free mini-diagnosis",
-    "final_cta_stat_left": "This month",
-    "final_cta_stat_left_val": "/6 spots left",
-    "final_cta_stat_time": "Diagnosis duration",
-    "final_cta_stat_time_val": "Within 14 days",
-    "final_cta_stat_dur": "Mini-diagnosis duration",
-    "final_cta_stat_dur_val": "30 minutes",
-    "footer_ask": "You've reached the end of the page —\nhave a question?",
-    "footer_write_tg": "Write on Telegram →",
-    "footer_call_phone": "Call us",
-    "footer_about": "Central Asian branding atelier. Since {{founded}}, we've been making businesses memorable for clients.",
-    "footer_pages_title": "Pages",
-    "footer_contact_title": "Contact",
-    "footer_office_title": "Office",
-    "footer_office_days": "Daily · 10:00–19:00",
-    "footer_office_weekend": "Open on Sundays too",
-    "footer_office_status": "Open for new projects",
-    "footer_copyright": "© MMXIX—MMXXVI · Jon Branding Atelier · Tashkent",
-    "footer_made_in": "Made in Tashkent with care",
-    "sticky_belgilar_text": "Do you recognize the signs?",
-    "sticky_belgilar_cta": "Diagnosis →",
-    "sticky_tashxis_text": "12 criteria · 14 days · from 4.8M",
-    "sticky_tashxis_cta": "Begin →",
-    "sticky_narxlar_text": "Only 4 slots left in July",
-    "sticky_narxlar_cta": "Book Now →",
-    "sticky_jarayon_text": "14 days · 100% guarantee",
-    "sticky_jarayon_cta": "Diagnosis →",
-    "sticky_savol_text": "Questions? Response within 24h",
-    "sticky_savol_cta": "Inquire →",
-    "pricing_guarantee_1_lbl": "Guarantee",
-    "pricing_guarantee_1_val": "100% Money-Back",
-    "pricing_guarantee_2_lbl": "Duration",
-    "pricing_guarantee_2_val": "14 days · 0 delays",
-    "pricing_guarantee_3_lbl": "Deliverable",
-    "pricing_guarantee_3_val": "30—50 page PDF",
-    "pricing_guarantee_4_lbl": "Experience",
-    "pricing_guarantee_4_val": "{{years}} years · 240+ diagnoses",
-    "pricing_cta_featured": "Begin Now",
-    "pricing_cta_standard": "Select",
-    "loss_calc_eyebrow": "Loss Calculator · Interim Report",
-    "index_archive_eyebrow": "Archive",
-    "process_step_label": "Step",
-    "instagram": {
-      "title": "Follow us on Instagram",
-      "subtitle": "Our latest projects and team life",
-      "followBtn": "Follow"
-    },
     "gallery_label": "Portfolio",
     "gallery_empty": "No selected projects for this service yet. Explore all projects in our portfolio.",
     "gallery_view_all": "View all projects",
@@ -2606,7 +1765,7 @@
       ]
     },
     "pricing": {
-        "recommended": "Recommended",
+      "recommended": "Recommended",
       "eyebrow": "Rates",
       "title": "Car advertising design rates",
       "tiers": [
@@ -2842,11 +2001,20 @@
   },
   "reviewsPage": {
     "title": "Our Clients' Reviews",
-    "subtitle": "Results speak for themselves. Voice and video reviews from real people about our work.",
+    "subtitle": "Results speak for themselves. Voice and video reviews from real people.",
     "back": "Back to home",
+    "badge": "Reviews",
+    "ctaTitle": "Improve your brand right now",
+    "ctaDesc": "We will find the 3 biggest weaknesses of your brand in 15 minutes.",
     "ctaText": "Get free audit",
-    "voiceLabel": "Voice Review",
-    "videoLabel": "Video Review"
+    "video": "Video reviews",
+    "videoDesc": "Clients on camera about their results",
+    "audio": "Audio reviews",
+    "audioDesc": "Voice messages from clients",
+    "text": "Written reviews",
+    "textDesc": "Written feedback from clients",
+    "watch": "Watch video",
+    "listen": "Listen"
   },
   "affiliate": {
     "join": {
@@ -2903,23 +2071,6 @@
   "navigatorErrors": {
     "phoneInvalid": "Please check your phone number: use the format +998 90 123 45 67.",
     "generic": "Something went wrong. Please try again."
-  },
-  "reviewsPage": {
-    "title": "Our Clients' Reviews",
-    "subtitle": "Results speak for themselves. Voice and video reviews from real people.",
-    "back": "Back to home",
-    "badge": "Reviews",
-    "ctaTitle": "Improve your brand right now",
-    "ctaDesc": "We will find the 3 biggest weaknesses of your brand in 15 minutes.",
-    "ctaText": "Get free audit",
-    "video": "Video reviews",
-    "videoDesc": "Clients on camera about their results",
-    "audio": "Audio reviews",
-    "audioDesc": "Voice messages from clients",
-    "text": "Written reviews",
-    "textDesc": "Written feedback from clients",
-    "watch": "Watch video",
-    "listen": "Listen"
   },
   "pwa": {
     "title": "Jon.Branding App",

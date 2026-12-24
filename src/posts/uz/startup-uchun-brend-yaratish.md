@@ -43,7 +43,7 @@ Bozorni o'rganing. Raqobatchilaringiz kimlar?
 Nom tanlash — o'ta mas'uliyatli jarayon. Yaxshi nom:
 *   Esda qolarli va talaffuzi oson.
 *   Sizning faoliyatingizga ishora qiladi.
-*   Bo'sh domen (`.uz`, `.com`) va ijtimoiy tarmoq nomlariga ega.
+*   Bo'sh domen (.uz, .com) va ijtimoiy tarmoq nomlariga ega.
 *   Huquqiy jihatdan toza (boshqa brend tomonidan band qilinmagan).
 
 ### 5-qadam: Brend identifikatsiyasini (aydentika) ishlab chiqing

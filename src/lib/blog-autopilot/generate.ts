@@ -2,6 +2,7 @@
 import { clientsLabel, FOUNDED_YEAR, projectsLabel, yearsLabel } from '@/lib/company-facts';
 import { geminiGenerateContent } from '@/lib/integrations/gemini-api';
 import { parseLlmJson } from '@/lib/llm-json';
+import { DURATION_FACTS } from './official-durations';
 import { MIN_FAQ, MIN_WORDS, type GeneratedArticle, type QualityIssue } from './quality';
 import type { BlogTopic } from './topics';
 
@@ -24,6 +25,10 @@ QAT'IY QOIDALAR:
 5. Narx so'ralsa aniq summa yozmang — "narxlar sahifasida" deb [narxlar](/narxlar) havolasini bering.
 6. Matnda albatta [${topic.serviceName}](${topic.serviceHref}) ko'rinishidagi ichki havola bo'lsin (1–2 marta, tabiiy joyda).
 7. Kalit iboralarni zo'rlab tiqmang. "Bugungi kunda", "muhim rol o'ynaydi", "shuni ta'kidlash joizki", "zamonaviy dunyoda" kabi shablon iboralardan qoching.
+8. Ish muddati faqat shu ro'yxatdan, so'zma-so'z: ${DURATION_FACTS.join('; ')}. Boshqa kun, hafta, oy yoki "bir necha hafta" yozmang. Ro'yxatda yo'q xizmatda (car wrap, POSM, targeting) "muddat ish boshida kelishiladi" deng.
+9. Natija, sotuv yoki patent chiqishini KAFOLATLAMANG. "3 soniyada qaror qiladi" kabi manbasiz raqam o'rniga "bir necha soniyada" deng.
+10. Qonun, jarima va texnik me'yor haqida aniq bilmasangiz, qat'iy da'vo yozmang — vakolatli idoradan aniqlashtirishni maslahat bering.
+11. HTML teg ishlatmang. Yozib bo'lgach, apostrofli so'zlarni (bo'lishi, ko'chib, o'lcham) qayta o'qib, buzilmaganini tekshiring.
 
 TUZILMA (content maydoni, Markdown):
 - Birinchi paragraf: savolga 40–70 so'zli to'g'ridan-to'g'ri javob (sarlavhasiz).

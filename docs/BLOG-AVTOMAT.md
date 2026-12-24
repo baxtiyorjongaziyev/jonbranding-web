@@ -49,12 +49,19 @@ Bitta muammo bo'lsa ham e'lon qilinmaydi:
 | BANNED_VERB | "yaratamiz", "yaratib beramiz", "yaratdik" |
 | JAVON | "javon" (o'rniga polka / rasta) |
 | FAKE_CLIENT | `src/lib/fabricated-clients.ts` ro'yxati |
-| UNVERIFIED_NUMBER / INVENTED_STAT | mijoz/loyiha/yil raqami company-facts.ts dan farq qilsa; har qanday foiz |
+| UNVERIFIED_NUMBER / INVENTED_STAT | mijoz/loyiha/yil raqami company-facts.ts dan farq qilsa; har qanday foiz (so'z bilan yozilsa ham), "3 soniyada" kabi raqam |
+| WRONG_DURATION | ish muddati narxlar sahifasidagidan farq qilsa yoki "bir necha hafta" deyilsa (`official-durations.ts`) |
+| GUARANTEE | natija, sotuv yoki patent chiqishini kafolatlash |
+| GARBLED | model buzib yozgan so'z: "bo mezon", "ko mevalib" |
+| RAW_HTML | matnda HTML teg |
 | TOO_SHORT | 900 so'zdan kam |
 | FAQ_MISSING / ANSWER_FIRST | FAQ < 3, javob-paragraf yo'q |
 | NO_SERVICE_LINK | xizmat sahifasiga havola yo'q |
 | CALQUE / NOT_LATIN | 3+ tarjima kalkasi iborasi; kirill aralashgan |
 | TITLE_LENGTH / DESCRIPTION_LENGTH | 20–90 / 70–200 belgi |
+
+Muddatlar qo'lda yozilmaydi: prompt ham, tekshiruv ham ularni `src/lib/sales-content/uz.ts` dan oladi.
+Narxlar sahifasida muddat o'zgarsa, avtomat ham o'zi yangilanadi.
 
 Ohang tekshiruvi qoidalarga asoslangan (kalka iboralar ro'yxati) — u "tabiiy o'zbekcha"ni
 to'liq kafolatlamaydi. Ro'yxatni `CALQUE_PHRASES`ga qo'shib boyiting.

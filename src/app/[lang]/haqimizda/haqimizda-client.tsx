@@ -4,6 +4,7 @@ import Image from 'next/image';
 import TeamGrid from '@/components/team/team-grid';
 import { TEAM_COPY, teamLocale } from '@/lib/team';
 import { FOUNDED_YEAR, clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
+import { packageDurationRange, serviceDuration } from '@/lib/sales-content/durations';
 
 type Lang = 'uz' | 'ru' | 'en' | 'zh';
 
@@ -31,7 +32,7 @@ const t = {
     valuesLabel: 'Qadriyatlarimiz',
     values: [
       { n: '01', title: 'Sifat', text: "Har bir pixel, har bir qator matn maqsadli. Tasodifiy element yo'q." },
-      { n: '02', title: 'Tezlik', text: "14 kun — brend tashxisi. 30 kun — to'liq vizual identifikatsiya." },
+      { n: '02', title: 'Tezlik', text: `Logotip — ${serviceDuration('uz', 'logo')}, firma uslubi — ${serviceDuration('uz', 'visual-identity')}. To'liq paketlar — ${packageDurationRange('uz')}.` },
       { n: '03', title: 'Shaffoflik', text: "Ish bosqichlari, muddatlar va narxlar oldindan aniq. Yashirin to'lovlar yo'q." },
       { n: '04', title: 'Natija', text: 'Brendingiz bozorda farqlanishi — bizning mas\'uliyatimiz.' },
     ],
@@ -41,7 +42,7 @@ const t = {
       { n: '02', title: 'Tashxis va taklif', text: 'Brend auditi va aniq taklif — 24 soat ichida.' },
       { n: '03', title: 'Shartnoma', text: "Shartnoma imzolanadi, avans to'lov amalga oshiriladi." },
       { n: '04', title: 'Ishlab chiqarish', text: 'Belgilangan muddat va bosqichlarda. Har bosqich kelishiladi.' },
-      { n: '05', title: 'Topshirish', text: 'Barcha fayl formatlari + hujjat + 30 kun kafolat.' },
+      { n: '05', title: 'Topshirish', text: 'Barcha fayl formatlari va hujjatlar topshiriladi.' },
     ],
     ctaLabel: 'Hamkorlikni boshlash',
     cta: 'Bepul brifing →',
@@ -70,7 +71,7 @@ const t = {
     valuesLabel: 'Наши ценности',
     values: [
       { n: '01', title: 'Качество', text: 'Каждый пиксель, каждая строка текста — целенаправленны. Случайных элементов нет.' },
-      { n: '02', title: 'Скорость', text: '14 дней — диагностика бренда. 30 дней — полная визуальная идентичность.' },
+      { n: '02', title: 'Скорость', text: `Логотип — ${serviceDuration('ru', 'logo')}, фирменный стиль — ${serviceDuration('ru', 'visual-identity')}. Полные пакеты — ${packageDurationRange('ru')}.` },
       { n: '03', title: 'Прозрачность', text: 'Этапы работы, сроки и цены известны заранее. Скрытых платежей нет.' },
       { n: '04', title: 'Результат', text: 'Выделение вашего бренда на рынке — наша ответственность.' },
     ],
@@ -80,7 +81,7 @@ const t = {
       { n: '02', title: 'Диагностика и предложение', text: 'Аудит бренда и конкретное предложение — в течение 24 часов.' },
       { n: '03', title: 'Договор', text: 'Подписывается договор, вносится авансовый платёж.' },
       { n: '04', title: 'Производство', text: 'По согласованным срокам и этапам. Каждый этап согласовывается.' },
-      { n: '05', title: 'Сдача', text: 'Все форматы файлов + документация + 30 дней гарантии.' },
+      { n: '05', title: 'Сдача', text: 'Передаём файлы во всех форматах и документы.' },
     ],
     ctaLabel: 'Начать сотрудничество',
     cta: 'Бесплатный брифинг →',
@@ -109,7 +110,7 @@ const t = {
     valuesLabel: 'Our values',
     values: [
       { n: '01', title: 'Quality', text: 'Every pixel, every line of text is purposeful. No accidental elements.' },
-      { n: '02', title: 'Speed', text: '14 days — brand diagnostics. 30 days — full visual identity.' },
+      { n: '02', title: 'Speed', text: `Logo — ${serviceDuration('en', 'logo')}, visual identity — ${serviceDuration('en', 'visual-identity')}. Full packages — ${packageDurationRange('en')}.` },
       { n: '03', title: 'Transparency', text: 'Work stages, timelines and prices are clear upfront. No hidden fees.' },
       { n: '04', title: 'Results', text: 'Making your brand stand out in the market is our responsibility.' },
     ],
@@ -119,7 +120,7 @@ const t = {
       { n: '02', title: 'Diagnosis & proposal', text: 'Brand audit and specific proposal — within 24 hours.' },
       { n: '03', title: 'Contract', text: 'Contract is signed, advance payment is made.' },
       { n: '04', title: 'Production', text: 'Per agreed timelines and stages. Each stage is approved.' },
-      { n: '05', title: 'Delivery', text: 'All file formats + documentation + 30-day warranty.' },
+      { n: '05', title: 'Delivery', text: 'You receive files in every format, plus documentation.' },
     ],
     ctaLabel: 'Start collaboration',
     cta: 'Free briefing →',
@@ -148,7 +149,7 @@ const t = {
     valuesLabel: '我们的价值观',
     values: [
       { n: '01', title: '质量', text: '每一个像素，每一行文字都有目的。没有随意元素。' },
-      { n: '02', title: '速度', text: '14天——品牌诊断。30天——完整视觉识别系统。' },
+      { n: '02', title: '速度', text: `标志 ${serviceDuration('zh', 'logo')}，视觉识别 ${serviceDuration('zh', 'visual-identity')}，完整套餐 ${packageDurationRange('zh')}。` },
       { n: '03', title: '透明度', text: '工作阶段、时间表和价格预先清晰。没有隐藏费用。' },
       { n: '04', title: '成果', text: '让您的品牌在市场上脱颖而出是我们的责任。' },
     ],
@@ -158,7 +159,7 @@ const t = {
       { n: '02', title: '诊断与提案', text: '品牌审计和具体提案——24小时内。' },
       { n: '03', title: '合同', text: '签署合同，支付预付款。' },
       { n: '04', title: '制作', text: '按照商定的时间表和阶段。每个阶段均需确认。' },
-      { n: '05', title: '交付', text: '所有文件格式 + 文档 + 30天保修。' },
+      { n: '05', title: '交付', text: '交付全部格式的文件及相关文档。' },
     ],
     ctaLabel: '开始合作',
     cta: '免费简报 →',

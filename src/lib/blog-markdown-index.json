@@ -1,6 +1,16 @@
 {
   "uz": [
     {
+      "slug": "restoran-brendi-keysi",
+      "title": "Shirona keysi: Samarqand shirinliklar uyi uchun brendni qanday qurdik",
+      "date": "2026-12-24",
+      "author": "Baxtiyorjon Gaziyev",
+      "description": "Shirona Café & Bakery uchun nom, logotip, naqsh, ranglar va qadoqni bitta tizimga qanday yig'dik. Kafe va restoran egasi bu keysdan nimani olishi mumkin?",
+      "image": "https://picsum.photos/seed/restaurant-case-study/1200/630",
+      "imageHint": "restaurant interior design",
+      "source": "markdown"
+    },
+    {
       "slug": "avtomobilni-toliq-yoki-qisman-brendlash",
       "title": "Avtomobilga reklama joylashda to‘liq yoki qisman qoplashni qanday tanlash kerak?",
       "date": "2026-12-20",
@@ -52,10 +62,10 @@
     },
     {
       "slug": "tezkor-patentlash-10-kunda-2026",
-      "title": "Tezkor Patentlash: 10 Kunda Brendni Ro'yxatdan O'tkazish Mumkinmi? (2026)",
+      "title": "Tezkor patentlash: brendni 20–40 kunda ro'yxatdan o'tkazish",
       "date": "2026-04-08",
       "author": "Jon Branding",
-      "description": "Odatda 7-9 oy davom etadigan patentlash jarayonini 10-20 kunga qisqartirish mumkinmi? Tezkor tartib qanday ishlaydi va u kimlar uchun kerak?",
+      "description": "Odatda 7 oy davom etadigan patentlash jarayonini 20–40 kunga qisqartirish mumkinmi? Tezkor tartib qanday ishlaydi va u kimlar uchun kerak?",
       "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1080&q=80",
       "imageHint": "fast speed timer stopwatch deadline business",
       "source": "markdown"
@@ -95,7 +105,7 @@
       "title": "Premium Narx Olmoqchimisiz? Brendingiz Premium Bo'lishi Kerak",
       "date": "2025-12-11",
       "author": "Baxtiyorjon Gaziyev",
-      "description": "'3 atirchi'dan Den Aroma'ga: Qanday qilib to'liq rebranding o'rtacha chekni oshirdi va e'tirozlarni yo'q qildi.",
+      "description": "'3 atirchi'dan Den Aroma'ga: atir do'koni qanday qilib bitta nom, logotip va firma uslubiga o'tdi. Premium narx uchun brendda nimalar bo'lishi kerak?",
       "image": "https://images.unsplash.com/photo-1541643600914-78b084683702?w=1080&q=80",
       "imageHint": "perfume branding",
       "source": "markdown"
@@ -158,16 +168,6 @@
       "description": "Nega ba'zi o'zbek brendlari yillar davomida muvaffaqiyat qozonadi, boshqalari esa unutiladi? Ushbu maqolada biz mahalliy brendlar misolida ularning strategiyalarini tahlil qilamiz.",
       "image": "https://picsum.photos/seed/uzbek-brands/1200/630",
       "imageHint": "Uzbekistan market brands",
-      "source": "markdown"
-    },
-    {
-      "slug": "restoran-brendi-keysi",
-      "title": "Noldan mashhurlikkacha: Mahalliy restoran brendini qanday qurdik (Case Study)",
-      "date": "2024-08-03",
-      "author": "Baxtiyorjon Gaziyev",
-      "description": "Oddiy kafeni Toshkentdagi eng mashhur restoranlardan biriga aylantirish jarayoni. Ushbu keys-stadida biz qo'llagan strategiya, dizayn va marketing yondashuvlarini ochib beramiz.",
-      "image": "https://picsum.photos/seed/restaurant-case-study/1200/630",
-      "imageHint": "restaurant interior design",
       "source": "markdown"
     },
     {
@@ -262,7 +262,7 @@
     },
     {
       "slug": "brending-mutaxassisi-bolish-yoli",
-      "title": "9 yillik tajriba: Brending mutaxassisi bo'lish yo'li qanday?",
+      "title": "8+ yillik tajriba: Brending mutaxassisi bo'lish yo'li qanday?",
       "date": "2024-07-27",
       "author": "Baxtiyorjon Gaziyev",
       "description": "Brending sohasi tashqaridan yaltiroq ko'rinishi mumkin, ammo uning ortida nimalar yotadi? Jon.Branding asoschisining shaxsiy tajribasi orqali ushbu soha sirlari bilan tanishing.",
@@ -282,6 +282,16 @@
     }
   ],
   "ru": [
+    {
+      "slug": "restoran-brendi-keysi",
+      "title": "Кейс Shirona: как мы построили бренд для кондитерской в Самарканде",
+      "date": "2026-12-24",
+      "author": "Бахтиёржон Газиев",
+      "description": "Как мы собрали название, логотип, орнамент, цвета и упаковку Shirona Café & Bakery в одну систему. Что владелец кафе или ресторана может взять из этого кейса?",
+      "image": "https://picsum.photos/seed/restaurant-case-study/1200/630",
+      "imageHint": "restaurant interior design",
+      "source": "markdown"
+    },
     {
       "slug": "avtomobilni-toliq-yoki-qisman-brendlash",
       "title": "Полная или частичная оклейка автомобиля рекламой? Как выбрать",
@@ -334,10 +344,10 @@
     },
     {
       "slug": "uskorennaya-registraciya-tovarnogo-znaka-2026",
-      "title": "Ускоренная регистрация товарного знака: Возможно ли за 10 дней? (2026)",
+      "title": "Ускоренная регистрация товарного знака: бренд за 20–40 дней",
       "date": "2026-04-08",
       "author": "Jon Branding",
-      "description": "Можно ли сократить процесс патентования с 7–9 месяцев до 10–20 дней? Как работает ускоренный порядок и кому он подходит?",
+      "description": "Можно ли сократить процесс патентования с 7 месяцев до 20–40 дней? Как работает ускоренный порядок и кому он подходит?",
       "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1080&q=80",
       "imageHint": "fast speed timer deadline business urgency",
       "source": "markdown"
@@ -433,16 +443,6 @@
       "source": "markdown"
     },
     {
-      "slug": "restoran-brendi-keysi",
-      "title": "С нуля до популярности: Как мы создали бренд для местного ресторана (Case Study)",
-      "date": "2024-08-03",
-      "author": "Бахтиёржон Газиев",
-      "description": "Процесс превращения обычного кафе в один из самых популярных ресторанов Ташкента. В этом кейс-стади мы раскрываем примененные нами стратегию, дизайн и маркетинговые подходы.",
-      "image": "https://picsum.photos/seed/restaurant-case-study/1200/630",
-      "imageHint": "restaurant interior design",
-      "source": "markdown"
-    },
-    {
       "slug": "naming-jarayoni",
       "title": "Процесс нейминга: Как выбирается правильное имя для бренда?",
       "date": "2024-08-02",
@@ -534,7 +534,7 @@
     },
     {
       "slug": "brending-mutaxassisi-bolish-yoli",
-      "title": "9 лет опыта: Каков путь становления специалиста по брендингу?",
+      "title": "8+ лет опыта: Каков путь становления специалиста по брендингу?",
       "date": "2024-07-27",
       "author": "Бахтиёржон Газиев",
       "description": "Сфера брендинга может показаться блестящей со стороны, но что скрывается за ней? Познакомьтесь с секретами этой области через личный опыт основателя Jon.Branding.",
@@ -554,6 +554,16 @@
     }
   ],
   "en": [
+    {
+      "slug": "restoran-brendi-keysi",
+      "title": "Shirona Case Study: Building a Brand for a Samarkand Pastry House",
+      "date": "2026-12-24",
+      "author": "Bakhtiyorjon Gaziyev",
+      "description": "How we brought the name, logo, pattern, colours and packaging of Shirona Café & Bakery into one system, and what a café or restaurant owner can take from it.",
+      "image": "https://picsum.photos/seed/restaurant-case-study/1200/630",
+      "imageHint": "restaurant interior design",
+      "source": "markdown"
+    },
     {
       "slug": "avtomobilni-toliq-yoki-qisman-brendlash",
       "title": "Full or partial car wrap? How to choose for your business",
@@ -606,10 +616,10 @@
     },
     {
       "slug": "expedited-trademark-registration-2026",
-      "title": "Expedited Trademark Registration in Uzbekistan: Is 10 Days Possible? (2026)",
+      "title": "Expedited Trademark Registration in Uzbekistan: 20–40 Days",
       "date": "2026-04-08",
       "author": "Jon Branding",
-      "description": "Can you reduce the patent registration process from 7–9 months to 10–20 days? How does the expedited procedure work and who is it for?",
+      "description": "Can you reduce the patent registration process from 7 months to 20–40 days? How does the expedited procedure work and who is it for?",
       "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1080&q=80",
       "imageHint": "fast speed timer deadline business urgency",
       "source": "markdown"
@@ -705,16 +715,6 @@
       "source": "markdown"
     },
     {
-      "slug": "restoran-brendi-keysi",
-      "title": "From Scratch to Popularity: How We Created a Brand for a Local Restaurant (Case Study)",
-      "date": "2025-08-03",
-      "author": "Bakhtiyorjon Gaziyev",
-      "description": "The process of turning an ordinary cafe into one of the most popular restaurants in Tashkent. In this case study, we reveal the strategy, design, and marketing approaches we applied.",
-      "image": "https://picsum.photos/seed/restaurant-case-study/1200/630",
-      "imageHint": "restaurant interior design",
-      "source": "markdown"
-    },
-    {
       "slug": "naming-jarayoni",
       "title": "The Naming Process: How is the Right Name Chosen for a Brand?",
       "date": "2025-08-02",
@@ -806,7 +806,7 @@
     },
     {
       "slug": "brending-mutaxassisi-bolish-yoli",
-      "title": "9 Years of Experience: What is the Path to Becoming a Branding Specialist?",
+      "title": "8+ Years of Experience: What is the Path to Becoming a Branding Specialist?",
       "date": "2025-07-27",
       "author": "Bakhtiyorjon Gaziyev",
       "description": "The field of branding may seem glamorous from the outside, but what lies beneath? Get to know the secrets of this field through the personal experience of the founder of Jon.Branding.",
@@ -826,6 +826,16 @@
     }
   ],
   "zh": [
+    {
+      "slug": "restoran-brendi-keysi",
+      "title": "Shirona案例：我们如何为撒马尔罕的甜品店打造品牌",
+      "date": "2026-12-24",
+      "author": "巴赫蒂约尔洪·加济耶夫",
+      "description": "我们如何把Shirona Café & Bakery的名称、标志、纹样、色彩和包装整合成一套完整的品牌系统？咖啡馆和餐厅的经营者又能从这个案例中获得哪些可以直接用在自己店里的启发？",
+      "image": "https://picsum.photos/seed/restaurant-case-study/1200/630",
+      "imageHint": "餐厅室内设计",
+      "source": "markdown"
+    },
     {
       "slug": "avtomobilni-toliq-yoki-qisman-brendlash",
       "title": "车身广告选全车贴还是局部贴？",
@@ -878,10 +888,10 @@
     },
     {
       "slug": "expedited-trademark-registration-2026",
-      "title": "乌兹别克斯坦加急商标注册：10天真的可以吗？（2026年）",
+      "title": "乌兹别克斯坦加急商标注册：20–40天完成",
       "date": "2026-04-08",
       "author": "Jon Branding",
-      "description": "您能将专利注册流程从7-9个月缩短到10-20天吗？加急程序如何工作，适合哪些人？",
+      "description": "您能将专利注册流程从7个月缩短到20–40天吗？加急程序如何工作，适合哪些人？",
       "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1080&q=80",
       "imageHint": "fast speed timer deadline business urgency",
       "source": "markdown"
@@ -977,16 +987,6 @@
       "source": "markdown"
     },
     {
-      "slug": "restoran-brendi-keysi",
-      "title": "从零到人气：我们如何为一家本地餐厅打造品牌（案例研究）",
-      "date": "2024-08-03",
-      "author": "巴赫蒂约尔洪·加济耶夫",
-      "description": "将一家普通咖啡馆转变为塔什干最受欢迎的餐厅之一的过程。在这个案例研究中，我们揭示了我们应用的策略、设计和营销方法。",
-      "image": "https://picsum.photos/seed/restaurant-case-study/1200/630",
-      "imageHint": "餐厅室内设计",
-      "source": "markdown"
-    },
-    {
       "slug": "naming-jarayoni",
       "title": "命名过程：如何为品牌选择正确的名称？",
       "date": "2024-08-02",
@@ -1078,7 +1078,7 @@
     },
     {
       "slug": "brending-mutaxassisi-bolish-yoli",
-      "title": "9年经验：成为品牌专家的道路是怎样的？",
+      "title": "8年以上经验：成为品牌专家的道路是怎样的？",
       "date": "2024-07-27",
       "author": "巴赫蒂约尔洪·加济耶夫",
       "description": "品牌塑造领域从外部看可能光鲜亮丽，但其背后隐藏着什么？通过Jon.Branding创始人的亲身经历，了解这个领域的秘密。",

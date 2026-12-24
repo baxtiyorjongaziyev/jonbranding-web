@@ -7,7 +7,7 @@ image: "https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=1080&q=80
 imageHint: "logo design brand identity creative"
 ---
 
-Ko'pchilik tadbirkorlar logotipga minglab dollar sarflaydi. Lekin uni huquqiy himoya qilish haqida o'ylamaydi. Natijada? Raqobatchi o'sha logotipdan foydalanishi yoki unga o'xshash narsa chiqarishi — va sizning qo'lingizdan hech narsa kelmaydi.
+Ko'pchilik tadbirkorlar logotipga pul va vaqt sarflaydi, lekin uni huquqiy himoya qilishni o'ylamaydi. Natijada? Raqobatchi o'sha logotipdan foydalanishi yoki unga o'xshash narsa chiqarishi — va sizning qo'lingizdan hech narsa kelmaydi.
 
 ## Logotipni Patentlash Degani Nima?
 
@@ -36,7 +36,7 @@ Tovar belgisi:
 
 **Imkon boricha ertaroq.** O'zbekistonda "birinchi kelgan — birinchi xizmat qiladi" tamoyili ishlaydi. Demak, kim avval ariza bersa, o'sha logotipga haq qozonadi — hatto siz uni yillar oldin chizdirgan bo'lsangiz ham.
 
-Haqiqiy voqea: Bir restoran 3 yil davomida o'z logotipi ostida ishladi. Keyin raqobatchi o'sha logotipga o'xshash belgini ro'yxatdan o'tkazdi. Natija — restoran o'z logotipini qayta ishlashga majbur bo'ldi.
+**Haqiqiy misol:** Bekmarket supermarketi nomidagi "Bek" so'zini boshqa tomon patentlab olgan edi. Biznes keyinchalik nomini majburan o'zgartirib qolmasligi uchun yangi nom — Zayyan ishlab chiqildi va uni patentlashda yordam berildi. [Keysni ko'rish →](/uz/portfolio/bekmarket-zayyan-naming-branding)
 
 ## Qancha Turadi?
 

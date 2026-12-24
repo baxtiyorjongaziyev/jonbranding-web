@@ -17,8 +17,8 @@ Uzbekistan has been a member of the Madrid System since **2006**.
 
 ## How Does It Work?
 
-1. First, your brand must be registered in Uzbekistan (nationally).
-2. Then an international application is filed based on the national application.
+1. First, your brand must be registered in Uzbekistan, or a national application must be on file.
+2. An international application is then filed on that basis.
 3. WIPO accepts the application and forwards it to designated countries.
 4. Each country issues its decision within 12–18 months.
 

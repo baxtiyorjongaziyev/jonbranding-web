@@ -1,5 +1,5 @@
 ---
-title: "9 yillik tajriba: Brending mutaxassisi bo'lish yo'li qanday?"
+title: "8+ yillik tajriba: Brending mutaxassisi bo'lish yo'li qanday?"
 description: "Brending sohasi tashqaridan yaltiroq ko'rinishi mumkin, ammo uning ortida nimalar yotadi? Jon.Branding asoschisining shaxsiy tajribasi orqali ushbu soha sirlari bilan tanishing."
 date: "2024-07-27"
 author: "Baxtiyorjon Gaziyev"
@@ -9,7 +9,7 @@ imageHint: "expert journey path"
 
 ## Bu shunchaki "chiroyli rasm chizish" emas
 
-Ko'pincha odamlar brending mutaxassisini faqat logotip chizadigan dizayner deb o'ylashadi. Mening 9 yillik tajribam shuni ko'rsatdiki, logotip — bu aysbergning faqat suv ustidagi uchi. Brending — bu strategiya, psixologiya, marketing va dizayn kesishgan nuqtadagi murakkab sohadir. Bu yo'l qanday bosib o'tiladi?
+Ko'pincha odamlar brending mutaxassisini faqat logotip chizadigan dizayner deb o'ylashadi. Mening 8+ yillik tajribam shuni ko'rsatdiki, logotip — bu aysbergning faqat suv ustidagi uchi. Brending — bu strategiya, psixologiya, marketing va dizayn kesishgan nuqtadagi murakkab sohadir. Bu yo'l qanday bosib o'tiladi?
 
 ### Boshlanish: Dizaynerlikdan strategiyagacha
 Men ham ko'pchilik kabi o'z faoliyatimni grafik dizayner sifatida boshlaganman. Mijozlarga logotiplar, vizitkalar, bannerlar chizardim. Lekin tez orada bir savol meni qiynay boshladi: "Nega ba'zi logotiplar 'ishlaydi', boshqalari esa yo'q?".
@@ -22,7 +22,7 @@ Shundan so'ng men marketing, biznes strategiyalari, psixologiya va neyromarketin
 
 Brending mutaxassisining ishi faqat Adobe Illustrator'da o'tirmaydi. Oddiy bir loyiha jarayoni taxminan quyidagicha kechadi:
 
-1.  **Mijoz bilan chuqur suhbat (Briefing):** Biz 2-3 soat davomida mijozning biznesi, maqsadlari, muammolari va orzularini tinglaymiz. Bu psixolog seansiga o'xshaydi.
+1.  **Mijoz bilan chuqur suhbat (Briefing):** Biz mijozning biznesi, maqsadlari, muammolari va orzularini tinglaymiz. Bu psixolog seansiga o'xshaydi.
 2.  **Bozor tahlili:** Biz soatlab raqobatchilarning saytlarini, ijtimoiy tarmoqlarini, reklamalarini o'rganamiz. Ularning kuchli va zaif tomonlarini tahlil qilamiz.
 3.  **Strategiya ishlab chiqish:** Yig'ilgan ma'lumotlar asosida biz brend platformasini ishlab chiqamiz: uning pozitsiyasi, arxetipi, ovoz ohangi. Bu bosqichda ko'pincha dizaynga umuman qo'l tegilmaydi.
 4.  **Vizual konsepsiyalar:** Faqatgina strategiya aniq bo'lgandan keyin biz dizayn haqida o'ylay boshlaymiz. O'nlab eskizlar, "moodboard"lar tayyorlaymiz.

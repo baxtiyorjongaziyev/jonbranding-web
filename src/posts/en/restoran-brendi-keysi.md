@@ -1,52 +1,58 @@
 ---
-title: "From Scratch to Popularity: How We Created a Brand for a Local Restaurant (Case Study)"
-description: "The process of turning an ordinary cafe into one of the most popular restaurants in Tashkent. In this case study, we reveal the strategy, design, and marketing approaches we applied."
-date: "2025-08-03"
+title: "Shirona Case Study: Building a Brand for a Samarkand Pastry House"
+description: "How we brought the name, logo, pattern, colours and packaging of Shirona Café & Bakery into one system, and what a café or restaurant owner can take from it."
+date: "2026-12-24"
 author: "Bakhtiyorjon Gaziyev"
 image: "https://picsum.photos/seed/restaurant-case-study/1200/630"
 imageHint: "restaurant interior design"
 ---
 
-## Starting point: Ambition exists, but no brand
+## Starting point: many good places, few memorable ones
 
-The goal of the client who came to us was clear: to create not just a place to eat, but a restaurant with a special atmosphere that people would visit specifically. They made delicious food, but they didn't have a brand. The name was ordinary, the logo was a template, and the interior was unremarkable.
+Shirona is a pastry house in Samarkand. People come here for a birthday cake and for a morning croissant.
 
-**Main problems:**
-*   Did not stand out from competitors.
-*   Unclear target audience.
-*   Many one-time customers, but few regular guests.
-*   Lack of "life" on social media.
+There are many places like it. Cover the name on most of them and you cannot tell which one you are in. Shirona needed two things:
 
-## Our approach: Strategy → Identity → Atmosphere
+*   to be remembered at first sight;
+*   to give guests the feeling that the place is "one of ours".
 
-We didn't start with "just drawing a beautiful logo." We conducted a deep analysis.
+## Our approach: Name → Mark → System
 
-### Stage 1: Strategic foundation
-*   **Defining the target audience:** We moved away from working "for everyone" and chose a clear segment: socially active people aged 25-45 with above-average income who value new experiences.
-*   **Choosing the brand archetype:** We chose "The Magician" archetype. Our goal was to create an atmosphere where unforgettable dishes are created from ordinary products, surprising the guests.
-*   **Positioning:** "Not just a restaurant, but a gastro-adventure."
+The work did not stop at a logo. For Shirona we developed the name, the logo, the corporate identity and the brandbook, and worked on the trademark.
 
-### Stage 2: New identity (Naming and Design)
-*   **Naming:** Rejecting the outdated name, we found a new, mysterious, and memorable name that reflected the restaurant's philosophy.
-*   **Logo and Corporate Style:** In the new logo, we used mysterious and elegant elements corresponding to the archetype. In the color palette, we combined dark green, gold, and graphite colors, blending luxury and naturalness.
-*   **Brand Voice:** For texts on social media and the menu, we developed a "magical" and slightly mysterious tone of voice.
+### 1. Logo: a hidden Registan
 
-### Stage 3: Bringing the brand to life
-*   **Interior Design:** In collaboration with interior designers, we reflected the brand strategy in the interior. Every detail—from the dishes to the lighting—was subordinated to a single concept.
-*   **Packaging Design:** The "take-away" packaging became not just a bag, but a "magic box" that continued the brand experience outside the restaurant.
-*   **SMM Strategy:** On social media, we didn't just post pictures of food; we told the brand's story in every post. We shared guests' emotions, the chef's creative process, and "behind-the-scenes" footage.
+The letter "n" in the logo, together with the line above it, echoes the portal of a madrasa. People don't notice it at once, but those who do smile. The mark belongs to its city, so it cannot be moved to another café.
 
-## Result: Numbers and facts
+### 2. Pattern: a national ornament in pixels
 
-In six months:
-*   The restaurant's average check **increased by 40%.**
-*   The number of regular guests **increased by 3 times.**
-*   The number of Instagram followers organically **grew by 5 times.**
-*   The restaurant became a favorite spot for "food bloggers" and celebrities in Tashkent.
+We redrew a national ornament in a pixel style. Even when there is no logo on the saucer, the pattern tells you it is Shirona.
 
-<!-- real-cases -->
-### Another real example: Shirona Café & Bakery (Samarkand)
+### 3. Colours: straight from the display case
 
-Shirona is a pastry house in Samarkand: naming, logo, corporate identity, brandbook and trademark. The letter "n" in the logo, together with the line above it, echoes the portal of a Registan madrasa. A national ornament was redrawn in a pixel style, and the colours come straight from the display case — croissant, chocolate, cream. One line ties it all together: "Care in every sweet". The brand got a full system, not just a logo: pattern, colours, packaging, merch, print and storefront. [See the case →](/en/portfolio/shirona)
+The colours come from the display case: croissant, chocolate, cream. One look and you feel hungry.
 
-**Conclusion:** This case shows that a successful restaurant business is based not only on delicious food but also on a well-thought-out brand strategy. Branding is the art of creating a single and unforgettable experience at every touchpoint—from the menu to the waiter's smile.
+### 4. One line everywhere
+
+One slogan ties it all together: «Har bir shirinlikda mehr bor!» — "There is care in every sweet!" Guests see it on the bag, read it on the mug and carry it home on a tote.
+
+## Result: not one logo, but a full system
+
+Shirona received:
+
+*   a name and a logo;
+*   a pattern and colours;
+*   packaging and merch;
+*   printed materials and the facade;
+*   the rules for using all of it — a brandbook.
+
+[See the case →](/en/portfolio/shirona)
+
+## If you own a café or restaurant, ask yourself
+
+1.  Would a guest recognise you if the name were covered?
+2.  Does your mark carry a meaning tied to your city or your food?
+3.  Do the bag, the cup, the menu and the sign clearly belong to one place?
+4.  Is your name protected as a trademark?
+
+**Conclusion:** A guest eats the dish once but sees the brand again and again: in the street, on the bag in their hand, on the mug at home. When all of it says the same thing, your place is remembered.

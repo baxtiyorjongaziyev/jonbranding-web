@@ -146,7 +146,7 @@ export const CASE_DESCRIPTIONS: Readonly<Record<string, Record<TranslatedLang, s
   parfino: {
     ru: 'Парфюмерный магазин работал под именем чужого бренда. Мы придумали имя PARFINO, разработали логотип и айдентику и зарегистрировали товарный знак.',
     en: 'A perfume store was trading under another maker’s brand name. We named it PARFINO, designed the logo and identity, and registered the trademark.',
-    zh: '这家香水店此前使用其他厂商的品牌名。我们为其创建了 PARFINO 名称、标志与视觉形象，并完成商标注册。',
+    zh: '这家香水店此前使用其他厂商的品牌名。我们为其设计了 PARFINO 名称、标志与视觉形象，并完成商标注册。',
   },
   'perfona-logotip-va-brending': {
     ru: 'Минималистичный логотип и современная визуальная система для ИТ-стартапа Perfona.',

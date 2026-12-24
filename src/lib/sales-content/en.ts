@@ -161,7 +161,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         cta: 'Trademark consultation',
         name: 'Trademark search',
         price: '880 000',
-        duration: '2 days',
+        duration: '1 business day',
         lead: 'Find out in advance whether your name is free — the cheapest safeguard there is.',
         deliverables: [
           'A full search of the official register',

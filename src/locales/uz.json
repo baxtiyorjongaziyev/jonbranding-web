@@ -355,24 +355,6 @@
     "cta_description": "Professional brending — bu sarmoya, xarajat emas. Keling, sizga ishonchli va daromadli brend qurib beramiz.",
     "cta_button": "Mening brendimni quring"
   },
-  "popularPackages": {
-    "title": "Eng ommabop paketlar",
-    "packageTitle": "Neyming + Logotip (Premium)",
-    "packageSubtitle": "Kuchli brendni boshlash uchun ideal kombinatsiya.",
-    "features": [
-      "Ideal brend nomi (6 tilda tekshirilgan)",
-      "Professional logotip (5 ta konsepsiya)",
-      "To'liq firma uslubi (ranglar, shriftlar)",
-      "15+ real maketda namoyish",
-      "Patent auditi va konsultatsiyasi",
-      "10 ta brendlangan stiker"
-    ],
-    "separate": "Alohida",
-    "packagePrice": "Paketda",
-    "packageDiscount": "(-20% chegirma!)",
-    "upfrontDiscount": "100% to'lovda (-28% jami!)",
-    "ctaButton": "Sotuvni Oshirishni Boshlash"
-  },
   "sitemapPage": {
     "title": "Sayt xaritasi",
     "subtitle": "Kerakli ma'lumotni tezda topishingiz uchun saytimizning barcha sahifalari haqida umumiy ma'lumot.",
@@ -433,68 +415,6 @@
         "text": "Savol yoki e'tirozlar bo'lsa, biz bilan +998792000097 yoki Telegram @jonbranding orqali bog'lanishingiz mumkin."
       }
     ]
-  },
-  "hero": {
-    "agencyTagline": "Premium Brending Agentligi",
-    "headlines": [
-      "Brendingiz |sotmayaptimi?| Biz buni tuzatamiz.",
-      "Raqobatchilardan |ajralib turing|.",
-      "Brendingizni shunchaki \"chiroyli\" emas, balki |daromadli| qiling.",
-      "Mijozlar sizni |yana va yana sevib qolishsin|.",
-      "Kichik biznesdan |kuchli brendgacha|. Bir qadamda."
-    ],
-    "description": "Biznesingiz nomi, logosi, qadoqi va kommunikatsiyasi mijozda ishonch uyg'otishi kerak. Biz buni aniq vizual tizim va dizayn orqali quramiz.",
-    "buttonTexts": [
-      "Brendimni tahlil qilish",
-      "Sotuvlarni oshirishga yordam bering",
-      "Bepul Brend Audit",
-      "Menga kuchli brend kerak"
-    ],
-    "buttonHint": "Bepul Brand Audit  ·  Ishonch diagnostikasi  ·  Majburiyatsiz tavsiya",
-    "title": "Brendingiz mijozga ishonch beradi. **Sotuvni yengillashtiradi.**",
-    "descriptionPlain": "Bepul Brand Auditda nom, logo, qadoq, sayt va kommunikatsiyangiz xaridor ko'zida qanchalik ishonchli ko'rinishini tekshiramiz. Yakunda qaysi o'zgarish sotuvga eng tez ta'sir qilishini bilasiz.",
-    "preHeadline": "Bepul Brand Audit",
-    "cta": "Bepul Brand Audit olish",
-    "ctaSecondary": "Nima tekshiriladi?",
-    "proofItems": [
-      "15 daqiqalik audit qo'ng'irog'i",
-      "5 ta ishonch signali bo'yicha diagnostika",
-      "Aniq keyingi qadamlar ro'yxati"
-    ],
-    "auditTitle": "Audit natijasi qanday ko'rinadi?",
-    "auditSubtitle": "Sizga chiroyli fikr emas, sotuvga ta'sir qiladigan ustuvorliklar kerak.",
-    "auditScore": "15m",
-    "auditScoreLabel": "Brand Audit",
-    "auditSignals": [
-      "Qaysi detal arzon ko'rsatmoqda",
-      "Qaysi xabar mijozga noaniq",
-      "Qaysi tuzatish birinchi bo'lishi kerak"
-    ],
-    "showcaseTags": [
-      "Ishonch",
-      "Premiumlik",
-      "Sotuv"
-    ]
-  },
-  "results": {
-    "badge": "BOZORDA QILINGAN NATIJA",
-    "title": "Mijozlarimiz qanday natijalarga erishmoqda?",
-    "subtitle": "Biz shunchaki rasm chizmaymiz — nom, logo, qadoq va kommunikatsiyani biznes maqsadingizga bog'laymiz.",
-    "items": [
-      {
-        "impact": "68%+",
-        "title": "Den Aroma",
-        "desc": "O'rtacha chekning keskin oshishi. Mijozlar endi 'qimmat' mahsulotni ishonch bilan xarid qila boshlashdi.",
-        "label": "PROFITS UP"
-      },
-      {
-        "impact": "42%+",
-        "title": "Bexruz Market",
-        "desc": "Mijozlar oqimi 2 baravarga ko'paydi. Brend taniluvchanligi hisobiga reklamaga xarajatlar 30% ga kamaydi.",
-        "label": "MARKET SHARE"
-      }
-    ],
-    "detail": "Har bir loyiha — bu sizning biznesingiz uchun yangi daromad darajasi."
   },
   "contactModal": {
     "sidebarTitle": "Bepul Brand Audit",
@@ -650,65 +570,6 @@
     "cta1_desc": "Bepul Brand Audit orqali qaysi detal sizni arzon, noaniq yoki ishonchsiz ko'rsatayotganini aniqlaymiz. Keyin eng muhim birinchi qadamni aytamiz.",
     "cta1_button": "Bepul Brand Audit olish"
   },
-  "urgencyBlock": {
-    "title": "Qaror qilishdan oldin bir narsani tekshiring",
-    "subtitle": "Tasavvur qiling:",
-    "line1": "Ertaga raqobatchingiz professional brend bilan chiqdi. Logotipi ajoyib, qadog'i darhol ko'zga tashlanadi.",
-    "line2": "Mijozlar sizdan emas, UNDAN sotib olishadi.",
-    "line3": "Sababi oddiy: U sarmoya kiritdi. Siz esa... o'yladingiz."
-  },
-  "personalOfferBlock": {
-    "title": "💎 MENING TAKLIFIM:",
-    "subtitle": "Nimalar olasiz:",
-    "ctaButton": "Menga bu kerak",
-    "sections": [
-      {
-        "title": "1️⃣ STRATEGIYA",
-        "points": [
-          "Brend pozitsiyalash va raqobat tahlili",
-          "Maqsadli auditoriya xaritasi",
-          "Noyob taklif (USP)"
-        ]
-      },
-      {
-        "title": "2️⃣ AYDENTIKA",
-        "points": [
-          "Professional logo (3-5 variant)",
-          "Firma ranglari va palitrasi",
-          "Tipografika va uslub bo'yicha qo'llanma"
-        ]
-      },
-      {
-        "title": "3️⃣ HUJJATLAR",
-        "points": [
-          "To'liq brendbuk (30-50 bet)",
-          "Barcha formatdagi fayllar (AI, PNG, PDF, SVG)",
-          "Qo'llanma: logodan foydalanish tartibi"
-        ]
-      },
-      {
-        "title": "4️⃣ HUQUQIY HIMOYA",
-        "points": [
-          "Neyming bo'yicha konsultatsiya",
-          "Patent va tovar belgisini ro'yxatdan o'tkazish",
-          "Mulkni himoya qilish strategiyasi"
-        ]
-      },
-      {
-        "title": "5️⃣ QO'LLAB-QUVVATLASH",
-        "points": [
-          "3 oy bepul tahrirlar",
-          "Telegram orqali doimiy aloqa",
-          "Brendni qo'llash bo'yicha maslahatlar"
-        ]
-      }
-    ]
-  },
-  "servicesHero": {
-    "title": "Brendingizni kuchaytiradigan xizmatlar",
-    "subtitle": "Biznesingiz uchun kafolatlangan natija va aniq yechim",
-    "cta": "Narxlarni ko'rish"
-  },
   "serviceSections": {
     "services": [
       {
@@ -743,18 +604,6 @@
       }
     ]
   },
-  "stats": {
-    "badge": "JON.BRANDING STAT",
-    "projects": "Muvaffaqiyatli loyihalar",
-    "experience": "Yillik tajriba",
-    "clients": "Mamnun mijozlar",
-    "recommend": "Tavsiya qilishadi",
-    "detail": "Har bir loyiha biz uchun shunchaki dizayn emas, balki biznes o'sishi uchun quroldir.",
-    "projects_val": "{{projects}}",
-    "experience_val": "9+",
-    "clients_val": "{{clients}}",
-    "recommend_val": "90%"
-  },
   "trustedBy": {
     "pause": "Harakatni to‘xtatish",
     "resume": "Harakatni davom ettirish",
@@ -779,48 +628,6 @@
         "label": "Bozor tili"
       }
     ]
-  },
-  "whyUs": {
-    "title": "Nega aynan biz?",
-    "subtitle": "Biz shunchaki va'da bermaymiz. Tizimli yondashuv bilan biznesingizga qiymat qo'shamiz.",
-    "values": [
-      {
-        "title": "Strategik yondashuv",
-        "description": "Biz shunchaki chiroyli rasm chizmaymiz. Har bir element sotuvlarni oshirishga va brendni mustahkamlashga xizmat qiladi."
-      },
-      {
-        "title": "Shaffof jarayon",
-        "description": "Brif → Tahlil → Strategiya → Dizayn. Har bir bosqich siz bilan kelishiladi va jarayonni to'liq nazorat qilasiz."
-      },
-      {
-        "title": "Natija va Sadoqat",
-        "description": "50 dan ortiq loyihalar va eng muhimi — 90% mijozlarimiz bizni tanishlariga tavsiya qilishadi."
-      }
-    ],
-    "ctaTitle": "Yondashuvimiz yoqdimi?",
-    "ctaDesc": "Keling, brendingizni bepul tahlil qilib, uning kuchli va zaif tomonlarini aniqlaymiz. Bu majburiyat yuklamaydi.",
-    "ctaButton": "Brendimni bepul tahlil qilish"
-  },
-  "targetAudience": {
-    "title": "Nega sizning biznesingiz bozorda **'ko'rinmas'** bo'lib qolyapti?",
-    "subtitle": "Brending — bu shunchaki chiroyli rasm emas, bu sizning mijozlaringiz bilan bog'lanadigan yagona 'ko'prik'. Agar ko'prik chirigan bo'lsa, mijozlar o'tmaydi.",
-    "problems": [
-      {
-        "text": "Mijozlar sizni tanlashmayapti, chunki brendingiz ishonch uyg'otmaydi."
-      },
-      {
-        "text": "Sizning mahsulotingiz yaxshi, lekin 'ko'rinishingiz' arzon va sifatsiz."
-      },
-      {
-        "text": "Raqobatchilaringiz sifatsiz bo'lsa ham, kuchli brend bilan bozorning 80% qismini egallab olishgan."
-      },
-      {
-        "text": "Marketingga pul sarflayapsiz, lekin brendingiz mijozda yetarli ishonch uyg'otmayotgan bo'lishi mumkin."
-      }
-    ],
-    "solutionTitle": "Keling, brendingizdagi asosiy ishonch muammolarini aniqlaymiz.",
-    "solutionSubtitle": "Men sizga shunchaki logo emas, balki raqobatchilaringizni 'o'yindan chiqaradigan' strategik qurol yasab beraman.",
-    "solutionButton": "Bepul auditga yozilish"
   },
   "beforeAfter": {
     "title": "Biznes o'sha. Taassurot boshqa.",
@@ -1037,41 +844,7 @@
     }
   },
   "faq": {
-    "title": "Ko'p beriladigan savollar",
-    "subtitle": "Brending jarayoni, narxlar va boshqa mavzular bo'yicha javoblar.",
-    "faqItems": [
-      {
-        "question": "Yaxshi brending va shunchaki chiroyli logotipning farqi nimada?",
-        "answer": "Shunchaki logotip — bu vizual belgi. Jon.Branding'da biz brendingni biznesingiz poydevori deb bilamiz. Biz strategiya, bozordagi o'rin va mijozlar ruhiyatini tahlil qilamiz. Natijada biznesingiz shunchaki 'chiroyli' emas, balki 'daromad keltiruvchi' brendga aylanadi."
-      },
-      {
-        "question": "Brending jarayonida kimlar ishtirok etadi?",
-        "answer": "Yuqori konversiyali brend qurish uchun bir kishi yetarli emas. Bizda brend-strateg, UX/UI dizayner, professional kopirayter va marketing tahlilchisi jamoa bo'lib ishlaydi. Bu kompleks yondashuv har bir detalning natija uchun ishlashini kafolatlaydi."
-      },
-      {
-        "question": "Nega xizmatlaringiz narxi bozor o'rtachasidan yuqori?",
-        "answer": "Biz xarajatni emas, investitsiyani sotamiz. Biz taqdim etadigan yechimlar savdoni oshirishga va marketing xarajatlarini kamaytirishga qaratilgan. Jon.Branding bilan ishlash — bu yillar davomida xizmat qiladigan va bir necha barobar foyda keltiradigan tizimga sarmoyadir."
-      },
-      {
-        "question": "Loyiha qancha muddatda tayyor bo'ladi?",
-        "answer": "O'rtacha 4 haftadan 8 haftagacha. Bu vaqt chuqur tahlil, noyob konsepsiya ishlab chiqish va har bir detalni ideal holatga keltirish uchun zarur. Biz sifatga e'tibor qaratamiz, shuning uchun natijalarimiz bozorda ajralib turadi."
-      },
-      {
-        "question": "To'lov shartlari qanday?",
-        "answer": "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin. Alohida xizmatga 100% oldindan to‘lovda 5% chegirma. Paketlarga qo‘shimcha chegirma yo‘q. Davlat boji alohida."
-      },
-      {
-        "question": "Natijaga kafolat bormi?",
-        "answer": "Albatta. Biz mijozlarimizning mamnuniyatini birinchi o'ringa qo'yamiz. Agar dastlabki konsepsiyalar sizning talablaringizga (brifga muvofiq) umuman mos kelmasa, biz loyihani qayta ishlaymiz yoki kelishilgan qaytarish shartlarini bajaramiz."
-      },
-      {
-        "question": "Faqatgina logotip buyurtma qilsa bo'ladimi?",
-        "answer": "Biz butun aydentika tizimini ishlab chiqishni tavsiya qilamiz, chunki faqat logotip brend yaxlitligini ta'minlamaydi. Biroq, kichik loyihalar uchun bizda 'Logo + Minimal firma uslubi' paketlari mavjud."
-      }
-    ],
-    "ctaTitle": "Shubhalarga o'rin yo'q!",
-    "ctaDesc": "Savollaringizga javob oldingizmi? Keling, loyihangizni muhokama qilamiz va brendingizni yangi bosqichga olib chiqamiz.",
-    "ctaButton": "Barcha javoblarni oldim, boshlashga tayyorman!"
+    "title": "Ko'p beriladigan savollar"
   },
   "mobileCtaBar": {
     "final_price": "Yakuniy narx",
@@ -1225,49 +998,6 @@
     "nextButton": "Keyingisi",
     "resultButton": "Natija"
   },
-  "brandStrategyPage": {
-    "metadata": {
-      "title": "Brend-strategiya",
-      "description": "Kuchli brend — aniq strategiya va maqsadli yondashuv bilan boshlanadi."
-    },
-    "title": "Brend-strategiya",
-    "subtitle": "Biznesingizning bozordagi o'rnini aniqlaydigan va uzoq muddatli o'sishni ta'minlaydigan asosiy vosita.",
-    "section1_title": "Strategiya — o'sish va daromadning poydevori",
-    "section1_p1": "Ko'p tadbirkorlar shunchaki chiroyli logotip yoki sayt qildirib, muvaffaqiyatga erishamiz deb o'ylashadi. Aslida, bozorda ajralib turish uchun chuqur strategiya kerak.",
-    "section1_p2": "Biz brendingizni bozor tahlili, raqobat tadqiqoti va maqsadli auditoriya xaritalash asosida quramiz. Bu sizga nafaqat tanilish, balki haqiqiy sotuvlar beradi.",
-    "section1_p3": "Har bir qaror ma'lumotlarga va biznes maqsadlaringizga asoslanadi.",
-    "section2_title": "Brend strategiyasi nimalar qamradi?",
-    "section2_p1": "Brend strategiyasi — bu brendingizning kim ekanligi, nima uchun mavjudligi va qanday gapirishi haqidagi aniq hujjat.",
-    "section2_p2_bold": "Pozitsiyalash: ",
-    "section2_p2_text": "Bozorda qayerda turasiz va nima uchun mijozlar sizni tanlashi kerak.",
-    "section2_p3_bold": "Kommunikatsiya: ",
-    "section2_p3_text": "Brendingiz ovozi, toni va xabarlarining yagona tizimi.",
-    "section2_p4": "Natijada siz aniq yo'nalishga ega bo'lgan va har bir qarorni osongina qabul qiladigan brendga ega bo'lasiz.",
-    "process_title": "Bizning ish jarayonimiz",
-    "process_subtitle": "Har bir qadamda siz bilan birgamiz va natijaga kafolat beramiz.",
-    "process_steps": [
-      {
-        "title": "Discovery (Tadqiqot)",
-        "description": "Biznesingiz, raqobatchilar va bozorni chuqur o'rganamiz."
-      },
-      {
-        "title": "Maqsadli auditoriya",
-        "description": "Ideal mijozingizning portretini tuzamiz va ularning ehtiyojlarini aniqlaymiz."
-      },
-      {
-        "title": "Pozitsiyalash",
-        "description": "Brendingizning bozordagi noyob o'rnini belgilaymiz."
-      },
-      {
-        "title": "Hujjatlashtirish",
-        "description": "Barcha strategik qarorlarni aniq va amaliy hujjat sifatida tayyorlaymiz."
-      },
-      {
-        "title": "Tatbiq etish",
-        "description": "Strategiyani amalda qo'llash bo'yicha qo'llanma va qo'llab-quvvatlash."
-      }
-    ]
-  },
   "corporateStylePage": {
     "metadata": {
       "title": "Firma uslubi ishlab chiqish Toshkentda — {price} {currency}, {duration}",
@@ -1385,7 +1115,7 @@
       },
       {
         "title": "Vizual Yo'nalish",
-        "description": "3-5 ta turli konsepsiya taqdim etamiz, siz eng yaxshisini tanlaymiz."
+        "description": "3 ta konsepsiya ko'rsatamiz, siz bittasini tanlaysiz."
       },
       {
         "title": "Ishlab Chiqish",
@@ -1449,15 +1179,15 @@
       },
       {
         "title": "G'oyalar to'plash",
-        "description": "Yuzlab nom variantini o'ylab topamiz va eng kuchlilarini tanlaymiz."
+        "description": "Turli yo'nalishda nom variantlarini o'ylab topamiz va eng kuchlilarini tanlaymiz."
       },
       {
         "title": "Tekshirish",
-        "description": "Nomning 6 tilda talaffuzi, ma'nosi va patentga tayyorligini tekshiramiz."
+        "description": "Nomning talaffuzi va ma'nosini, domen, ijtimoiy tarmoq hamda patent bazasida band emasligini tekshiramiz."
       },
       {
         "title": "Topshirish",
-        "description": "Eng yaxshi 3-5 ta nom variantini taqdimot sifatida yetkazamiz."
+        "description": "Tanlangan nomlarni izohi bilan taqdim etamiz. 3 ta bepul tahrir narxga kiradi."
       }
     ],
     "check_title": "Yaxshi nom uchta sinovdan o'tishi kerak",
@@ -1746,7 +1476,7 @@
       ]
     },
     "pricing": {
-        "recommended": "Tavsiya etiladi",
+      "recommended": "Tavsiya etiladi",
       "eyebrow": "Tariflar",
       "title": "Mashina reklama dizayni tariflari",
       "tiers": [
@@ -1924,54 +1654,6 @@
       ],
       "pricesLink": "Barcha narxlar va paketlar"
     },
-    "packageBuilder": {
-      "title": "Xizmatlar va narxlar",
-      "subtitle": "Qaysi paket sizga eng ko‘p qiymat berishini tez anglang. Narx emas, natija va moslik bo‘yicha tanlang.",
-      "categories": {
-        "tripwire": "Tezkor kirish xizmatlari",
-        "strategy": "Brend strategiyasi",
-        "naming": "Nomlash",
-        "identity": "Identika paketlari",
-        "addons": "Kengaytmalar",
-        "more_services": "Qo'shimcha xizmatlar va shartlar"
-      },
-      "tabs": {
-        "included": "Nima kiradi",
-        "benefits": "Nima olasiz"
-      },
-      "your_package": "Sizning paketingiz",
-      "your_package_desc": "Tanlovingiz qanchalik kuchli natija berishini darhol ko‘ring.",
-      "selected": "Tanlandi",
-      "select": "Tanlash",
-      "downloadCard": "Kartani rasm sifatida yuklab olish",
-      "upfront_label": "Boshlash uchun faqat",
-      "upfront_desc": "Qolgan 50% loyiha topshirilgach to'lanadi",
-      "base_price_label": "Boshlang'ich narx",
-      "final_price": "Jami investitsiya:",
-      "promo_code_label": "Promokod",
-      "promo_code_placeholder": "KODNI KIRITING",
-      "promo_code_invalid": "Noto'g'ri promokod",
-      "discountRules": {
-        "title": "Chegirma qanday ishlaydi",
-        "single": "1 ta xizmat tanlansa, 50/50 to'lovda chegirma qo'llanilmaydi.",
-        "bundle": "2 va undan ortiq asosiy xizmat tanlansa, chegirma faollashadi."
-      },
-      "discountSelector": {
-        "none": "Chegirmasiz",
-        "half": "50/50 to'lov",
-        "full": "100% oldindan (-10%)"
-      },
-      "discountCountdown": {
-        "title": "Chegirma muddati tugaydi",
-        "description": "Tanlangan chegirma 24 soat davomida amal qiladi",
-        "hours": "soat",
-        "minutes": "daqiqa",
-        "seconds": "soniya",
-        "expired": "Chegirma muddati tugadi"
-      },
-      "empty_package_desc": "Xizmatlar tanlanmagan. Iltimos, mos xizmatlarni tanlang.",
-      "recommended": "Eng yaxshi tanlov"
-    },
     "comparison": {
       "title": "Biz va raqobatchilar",
       "description": "Biz yuqori sifatli brending xizmatlarini premium agentliklarga qaraganda ancha hamyonbop narxlarda taqdim etamiz. Natija esa siz kutganingizdan ham a'lo bo'ladi.",
@@ -1995,62 +1677,10 @@
     "messages": {
       "cheap_fast": "Sifat o'zgaruvchan bo'lishi mumkin. Bu variant shoshilinch va budjeti past loyihalar uchun mos.",
       "cheap_quality": "Natijani odatdagidan uzoqroq kutishga to'g'ri keladi. Budjetingizga moslashib, sifatni ta'minlash uchun navbat asosida ishlaymiz.",
-      "quality_fast": "Narx yuqoriroq bo'ladi. Shoshilinch (2-3 kun) loyihalar uchun standart narxga +50% ustama qo'llaniladi. Jamoani safarbar qilib, sizning muddatingizga ustuvorlik beramiz.",
+      "quality_fast": "Narx yuqoriroq bo'ladi. Shoshilinch loyihalar uchun standart narxga +50% ustama qo'llaniladi. Jamoani safarbar qilib, sizning muddatingizga ustuvorlik beramiz.",
       "default": "Iltimos, siz uchun eng muhim bo'lgan 2 ta ustuvorlikni tanlang."
     },
     "tooltip": "Avval bittasini bekor qiling"
-  },
-  "opportunityCalculator": {
-    "title": "Brendingiz reklama natijasini pasaytirayotgan bo'lishi mumkinmi?",
-    "subtitle": "Nega reklama qilsangiz ham foyda kam? Har oy qancha pulni raqobatchilaringizga 'sovg'a' qilayotganingizni hisoblang.",
-    "labels": {
-      "traffic": "Biznesingizga kelayotgan potentsial mijozlar",
-      "conversion": "Hozirgi sotuv konversiyasi (%)",
-      "aov": "Bitta mijozdan keladigan o'rtacha foyda ($)",
-      "traffic_unit": "ta odam",
-      "conversion_unit": "(ishonch)",
-      "currency_suffix": " so'm"
-    },
-    "analogy": {
-      "title": "Shafqatsiz haqiqat:",
-      "bucket": "Chelak = Sizning 'Eskirgan' Brendingiz",
-      "water": "Suv = Reklamaga tikkan millionlaringiz",
-      "leak": "Muammolar = Ishonchsiz logo, noaniq xabar va tartibsiz vizual",
-      "description": "Reklama natija berishi uchun brendingiz mijozga aniq, ishonchli va esda qolarli ko'rinishi kerak. Biz avval qaysi nuqtalar qarorga to'sqinlik qilayotganini aniqlaymiz."
-    },
-    "results": {
-      "title": "Siz boy berayotgan imkoniyat:",
-      "potential": "Brendingdan keyingi oylik real foyda",
-      "loss": "Har oy 'stolda' qoldirayotgan pulingiz",
-      "lossNote": "Siz har oy shuncha pulni shunchaki boy beryapsiz!",
-      "roiNote": "Atigi 2% ishonch darajasi oshishi daromadingizni 3-4 baravarga ko'tarishi mumkin."
-    },
-    "cta": "Bepul auditga yozilish"
-  },
-  "exitIntentModal": {
-    "title": "Ketmang!",
-    "description": "Siz uchun maxsus taklifimiz bor. <br/>Hozirda bizda <span class='font-bold text-primary'>turli chegirmalar</span> amal qilmoqda. Imkoniyatdan foydalanib qoling!",
-    "button": "Chegirmalarni ko'rish"
-  },
-  "queueStatus": {
-    "subtitle": "Joylar cheklangan",
-    "title": "Shoshiling! O'z joyingizni band qiling!",
-    "description": "Biz yuqori sifatni ta'minlash uchun har bir loyihaga vaqt ajratamiz. Shu sababli bir vaqtning o'zida faqat cheklangan miqdordagi loyihalar bilan ishlaymiz.",
-    "queueTitle": "Loyihalar navbati",
-    "booked": "Band",
-    "available": "Bo'sh",
-    "tooltipBooked": "Joy band qilingan",
-    "tooltipAvailable": "Navbatga yozilishingiz mumkin",
-    "remainingSlots": "Qolgan bo'sh joylar",
-    "slotsUnit": "ta",
-    "onlineNow": "Hozir saytda",
-    "peopleUnit": "kishi",
-    "nextProjectStart": "Keyingi loyiha boshlanishi",
-    "ctaButton": "Joyni band qilish",
-    "ctaSubtitle": "Raqobatchilaringizdan bir qadam oldinda bo'ling!",
-    "timeframes": {
-      "2 weeks": "2 hafta ichida"
-    }
   },
   "leadMagnetPopup": {
     "title": "Siz uchun bepul sovg'a!",
@@ -2063,54 +1693,6 @@
       "description": "Materialingiz yuklab olish uchun tayyor. Bizning jamoamiz tez orada siz bilan bog'lanishi mumkin.",
       "downloadCta": "Cheklistni yuklab olish (PDF)"
     }
-  },
-  "auditOffer": {
-    "eyebrow": "Bepul audit ichida",
-    "title": "Brendingiz sotuvga yordam beryaptimi yoki halaqit qilyaptimi?",
-    "description": "Biz sizga dizayn sotishdan oldin brendingiz xaridor ko'zida qayerda ishonch yo'qotayotganini ko'rsatamiz. Auditdan keyin qaysi xizmat kerak, qaysisi shart emas - aniq bilasiz.",
-    "cta": "Bepul Brand Audit olish",
-    "promise": "Majburiy sotuv yo'q. Avval muammo va imkoniyatni ko'rsatamiz.",
-    "outcomes": [
-      {
-        "value": "15m",
-        "label": "audit suhbat"
-      },
-      {
-        "value": "5",
-        "label": "ishonch signali"
-      },
-      {
-        "value": "1",
-        "label": "ustuvor reja"
-      },
-      {
-        "value": "Bepul",
-        "label": "boshlang'ich audit"
-      }
-    ],
-    "items": [
-      {
-        "title": "Birinchi taassurot diagnostikasi",
-        "desc": "Sayt, logo, qadoq yoki Instagramni ko'rgan mijoz sizni qanchalik premium va ishonchli qabul qilishini tekshiramiz."
-      },
-      {
-        "title": "Ishonch bo'shliqlari xaritasi",
-        "desc": "Mijoz qarorini sekinlashtiradigan noaniq va kuchsiz joylarni aniq nomlaymiz."
-      },
-      {
-        "title": "Raqobatchi pozitsiyasi",
-        "desc": "Bozorda kim qimmatroq ko'rinyapti, nima uchun va siz qayerdan kuchli chiqishingiz mumkinligini ko'rsatamiz."
-      },
-      {
-        "title": "Keyingi qadamlar",
-        "desc": "Logo, naming, qadoq, sayt yoki strategiyadan qaysi biri birinchi bo'lishi kerakligini tartiblaymiz."
-      }
-    ],
-    "proof": [
-      "Majburiyatsiz",
-      "Tadbirkor tilida",
-      "Sotuvga ta'sir qiladigan reja"
-    ]
   },
   "pricingPage": {
     "title": "Xizmatlar va narxlar",
@@ -2137,343 +1719,8 @@
     "button": "Narxni hisoblash"
   },
   "atelier": {
-    "nav": [
-      {
-        "id": "bosh",
-        "label": "Bosh sahifa",
-        "href": "Jon - Atelier.html"
-      },
-      {
-        "id": "xizmatlar",
-        "label": "Xizmatlar",
-        "href": "xizmatlar.html"
-      },
-      {
-        "id": "narxlar",
-        "label": "Narxlar",
-        "href": "narxlar.html"
-      },
-      {
-        "id": "aloqa",
-        "label": "Aloqa",
-        "href": "#aloqa"
-      }
-    ],
-    "services": [
-      {
-        "num": "01",
-        "name": "Neyming",
-        "desc": "Bozor tahlili, 40+ variant, tilshunos tekshiruvi, domen va social hisoblari band qilish.",
-        "time": "2–4 hafta"
-      },
-      {
-        "num": "02",
-        "name": "Logotip & Aydentika",
-        "desc": "Logotip tizimi, rang palitrasi, tipografika, qo'llash qoidalari, real misollar.",
-        "time": "3–5 hafta"
-      },
-      {
-        "num": "03",
-        "name": "Brendbuk",
-        "desc": "Logotip, rang, shrift va qo‘llash qoidalari bitta qo‘llanmada. Tarkib shartnomada kelishiladi.",
-        "time": "2–3 hafta"
-      },
-      {
-        "num": "04",
-        "name": "Qadoq dizayni",
-        "desc": "Mahsulot ko‘rinishi, texnik chizma, bosmaga tayyor fayllar va mahsulot turlariga moslashtirish.",
-        "time": "4–8 hafta"
-      },
-      {
-        "num": "05",
-        "name": "Tovar belgisi",
-        "desc": "O'zbekiston, MDH va xalqaro miqyosda davlat himoyasi. To'liq jarayon.",
-        "time": "4–9 oy"
-      },
-      {
-        "num": "06",
-        "name": "Raqamli brend",
-        "desc": "Sayt, ijtimoiy tarmoq shablonlari, prezentatsiya, banner, motion.",
-        "time": "4–8 hafta"
-      }
-    ],
-    "stats": [
-      {
-        "n": "240",
-        "s": "+",
-        "l": "Tashxis o'tkazildi · {{founded}}—2026"
-      },
-      {
-        "n": "3.2",
-        "s": "M",
-        "l": "O'rtacha topilgan yo'qotish, so'm"
-      },
-      {
-        "n": "21",
-        "s": " kun",
-        "l": "Tashxisdan ilk natijagacha"
-      },
-      {
-        "n": "96",
-        "s": "%",
-        "l": "Mijoz tavsiyalarni qo'llaydi"
-      }
-    ],
-    "auditPoints": [
-      {
-        "ix": "01",
-        "group": "POZITSIYA",
-        "t": "Mijoz sizni 3 soniyada qanday tushunadi"
-      },
-      {
-        "ix": "02",
-        "group": "POZITSIYA",
-        "t": "Raqobatchilardan farqlanish darajasi"
-      },
-      {
-        "ix": "03",
-        "group": "POZITSIYA",
-        "t": "Maqsadli auditoriya bilan moslik"
-      },
-      {
-        "ix": "04",
-        "group": "VIZUAL",
-        "t": "Logotip — texnik va konseptual baho"
-      },
-      {
-        "ix": "05",
-        "group": "VIZUAL",
-        "t": "Rang palitrasi · psixologik mos"
-      },
-      {
-        "ix": "06",
-        "group": "VIZUAL",
-        "t": "Tipografika va o'qish tezligi"
-      },
-      {
-        "ix": "07",
-        "group": "VIZUAL",
-        "t": "Qadoq — rasta va raqamli ko'rinish"
-      },
-      {
-        "ix": "08",
-        "group": "RAQAMLI",
-        "t": "Sayt — birinchi ekran va konversiya"
-      },
-      {
-        "ix": "09",
-        "group": "RAQAMLI",
-        "t": "Instagram, Telegram, profil yaxlitligi"
-      },
-      {
-        "ix": "10",
-        "group": "RAQAMLI",
-        "t": "Mahsulot fotosuratlari sifati"
-      },
-      {
-        "ix": "11",
-        "group": "HUQUQ",
-        "t": "Tovar belgisi himoyasi · risk darajasi"
-      },
-      {
-        "ix": "12",
-        "group": "HUQUQ",
-        "t": "Domen, ijtimoiy nom band qilinganmi"
-      }
-    ],
-    "auditDeliverables": [
-      {
-        "n": "01",
-        "t": "PDF hisobot",
-        "note": "30—50 betlik to'liq tahlil hujjati"
-      },
-      {
-        "n": "02",
-        "t": "Skor kartoshka",
-        "note": "12 mezon bo'yicha 0—100 baho"
-      },
-      {
-        "n": "03",
-        "t": "Yo'qotish hisobi",
-        "note": "Aniq raqamlarda yo'qotilayotgan daromad"
-      },
-      {
-        "n": "04",
-        "t": "Aniq tavsiyalar",
-        "note": "Tezkor (1—4 hafta) va strategik"
-      },
-      {
-        "n": "05",
-        "t": "Vizual moodboard",
-        "note": "Yangi yo'nalish uchun ilhom-tizimi"
-      },
-      {
-        "n": "06",
-        "t": "90 kunlik yo'l xaritasi",
-        "note": "Bosqichma-bosqich harakat rejasi"
-      }
-    ],
-    "bad": [
-      {
-        "ix": "01",
-        "t": "Mijozlar sizni ko'rib qaramaydi — chunki ko'rinishingiz oddiy."
-      },
-      {
-        "ix": "02",
-        "t": "Raqibingiz yomonroq, lekin ko'proq sotadi — chunki professional ko'rinadi."
-      },
-      {
-        "ix": "03",
-        "t": "Mijoz bir marta keladi va qaytmaydi — chunki esda qolmaysiz."
-      },
-      {
-        "ix": "04",
-        "t": "Nomingizni o'g'irlashlari mumkin — chunki davlatda ro'yxatdan o'tmagansiz."
-      }
-    ],
-    "good": [
-      {
-        "ix": "01",
-        "t": "Mijoz 2 soniyada sizni tanib qoladi va eslab qoladi."
-      },
-      {
-        "ix": "02",
-        "t": "Do'kon rastasida birinchi bo'lib ko'zga tashlanasiz."
-      },
-      {
-        "ix": "03",
-        "t": "Brendingiz davlat himoyasiga olinadi — qonuniy va abadiy."
-      },
-      {
-        "ix": "04",
-        "t": "Nom, logo, qadoq, sayt — bir uslubda, bir paketda, bir jamoa."
-      }
-    ],
-    "process": [
-      {
-        "n": "01",
-        "name": "Brif & Materiallar",
-        "time": "1—2 kun",
-        "note": "Onlayn anketa to'ldirasiz — biznes, mijoz, raqobat. Logotip, qadoq, sayt va sotsial materiallarni yuborasiz. Aloqaga chiqamiz."
-      },
-      {
-        "n": "02",
-        "name": "Tashxis jarayoni",
-        "time": "10—14 kun",
-        "note": "12 mezon bo'yicha tahlil. Raqobatchilar, mijoz xulqi, vizual va huquqiy tomonlar. Yo'qotishlarni hisoblaymiz."
-      },
-      {
-        "n": "03",
-        "name": "Prezentatsiya & Yo'l xaritasi",
-        "time": "1 kun",
-        "note": "1 soatlik onlayn yoki ofis prezentatsiyasi. PDF hisobot, skor, va 90 kunlik harakat rejasi — paketda."
-      }
-    ],
-    "packages": [
-      {
-        "name": "Tezkor",
-        "tag": "QUICK · 01",
-        "price": "Bepul",
-        "unit": "30 daqiqalik onlayn uchrashuv",
-        "desc": "Birinchi tahlil — eng katta 3 ta muammoni topamiz va yo'l ko'rsatamiz.",
-        "incl": [
-          "Onlayn videoqo'ng'iroq · 30 daqiqa",
-          "Asosiy 3 ta zaif nuqta",
-          "1 sahifalik xulosa yozma",
-          "Keyingi qadamlar bo'yicha tavsiya"
-        ],
-        "featured": false,
-        "cta": "Bepul boshlash"
-      },
-      {
-        "name": "To'liq tashxis",
-        "tag": "ENG MASHHUR · 02",
-        "price": "4.8M",
-        "unit": "so'm · 14 kun ichida",
-        "desc": "12 mezon bo'yicha to'liq tahlil. Yo'qotishlar raqamda, tavsiyalar aniq.",
-        "incl": [
-          "12 mezon bo'yicha to'liq tashxis",
-          "30—50 betlik PDF hisobot",
-          "Skor kartochka · 0—100",
-          "Yo'qotilayotgan daromad hisobi",
-          "Vizual moodboard · yangi yo'nalish",
-          "90 kunlik harakat rejasi",
-          "1 soatlik prezentatsiya"
-        ],
-        "featured": true,
-        "cta": "Tashxisni buyurtma qilish"
-      },
-      {
-        "name": "Tashxis + Yo'l xaritasi",
-        "tag": "STRATEGIC · 03",
-        "price": "12M",
-        "unit": "so'm · 4 hafta ichida",
-        "desc": "Tashxis + strategiyani ishga tushirish uchun batafsil brif va konsultatsiya.",
-        "incl": [
-          "Hammasi To'liq tashxis'dan",
-          "Raqobat tahlili · 5 brend",
-          "Mijoz interviyu · 6 odam",
-          "Maqsadli auditoriya kartasi",
-          "Yangi pozitsiya strategiyasi",
-          "Vizual yo'nalish · 2 variant",
-          "3 oy kuratorlik (oyiga 1 sessiya)"
-        ],
-        "featured": false,
-        "cta": "Strategiya buyurtma qilish"
-      }
-    ],
-    "faq": [
-      {
-        "q": "Brend tashxisi — bu aniq nima?",
-        "a": "Bu — sizning brendingizni 12 mezon bo'yicha professional tekshirish (audit emas — biz biznesni emas, brendni tekshiramiz). Logotip, pozitsiya, qadoq, sayt, huquqiy himoya — barchasi ko'rib chiqiladi. Natijada 30—50 betlik hisobot, baholar, yo'qotilayotgan daromad hisobi va 90 kunlik harakat rejasi olasiz."
-      },
-      {
-        "q": "Bu tashxis menga kerakmi? Biznesim ishlayapti.",
-        "a": "Aynan shu sabab kerak. Ishlayotgan biznesda har bir foiz o'sish katta pul. Tashxis — bu ko'rinmas yo'qotishlarni topish. O'rtacha mijozlarimiz auditdan keyin 2—4 hafta ichida birinchi natijani ko'radi (sotuvda yoki konversiyada)."
-      },
-      {
-        "q": "Bepul tashxis bilan to'liqning farqi nima?",
-        "a": "Bepul — 30 daqiqalik suhbat va eng katta 3 ta zaif nuqtani aytib beramiz. To'liq tashxis — 14 kun davomida 12 mezon bo'yicha chuqur tahlil, raqamlar, PDF hisobot va prezentatsiya. Avval bepulini boshlang — keyin xohlasangiz to'liqqa o'tasiz."
-      },
-      {
-        "q": "Tashxis qancha vaqt oladi?",
-        "a": "Bepul — 30 daqiqa. To'liq tashxis — siz materiallarni yuborganingizdan 14 kun ichida. Strategik paket — 4 hafta. Hech qachon kechikmaymiz, kechikkan kunlar uchun 10% chegirma."
-      },
-      {
-        "q": "Tashxisdan keyin sizdan rebrending buyurtma qilish shartmi?",
-        "a": "Yo'q. Tashxis — alohida xizmat. Hisobotni olasiz, o'zingiz qaror qabul qilasiz. Boshqa studiyaga olib borishingiz mumkin yoki o'z jamoangiz bilan qilishingiz mumkin. Biz aniqlik kiritamiz — qaror sizniki."
-      },
-      {
-        "q": "To'lov qanday va kafolat bormi?",
-        "a": "To'lov: Payme, Click yoki bank o'tkazmasi. To'liq tashxis uchun 50% boshida, 50% prezentatsiyada. Yuridik shaxs uchun shartnoma. Kafolat: agar hisobotda hech qanday foydali tavsiya topmasangiz — 100% pulni qaytaramiz. {{years}} yilda 0 ta holat."
-      }
-    ],
-    "hero_eyebrow": "Markaziy Osiyo · Brand atelier · Est. {{founded}}",
-    "hero_pill": "Yangi paketlar endi mavjud",
-    "hero_title": "Brendingiz haqiqatan\nmijozlarni",
-    "hero_title_alt": "ozip boratyapti?",
-    "hero_lede": "Noto'g'ri logo, eskirgan dizayn, ishonchsiz sayt — bu sizga milyonlab so'mlarni xarajat qilmoqda. Biz buning sababini 2 hafta ichida topamiz va tuzatish yo'lini ko'rsatamiz. Bepul mini-diagnosis olish uchun 10 minut vaqt qancha.",
-    "hero_cta": "Bepul mini-tashxis boshlash",
-    "hero_cta_sub": "yoki paketlarni ko'ring",
-    "hero_micro_label": "Iyul oyida 4 joy qoldi",
-    "hero_stat_conducted": "O'tkazildi",
-    "hero_stat_conducted_val": "240+ tashxis",
-    "hero_stat_left": "Bu oyda",
-    "hero_stat_left_val": "4 joy qoldi",
-    "hero_stat_ready": "Hisobot tayyor",
-    "hero_stat_ready_val": "14 kun",
-    "manifesto_label": "Qadriyatimiz",
-    "manifesto_desc": "Birinchi tashxis — keyin habar. Aniq raqamlar, aniq javoblar, aniq reja. Taxmin va his bilan pasos qilmay, ma'lumotga asoslangan qaror qabul qilamiz.",
-    "manifesto_text": "Boshlashdan oldin\ntanlovni qilmaylik.\nAvval haqiqi muammoni topamiz, keyin tuzataishni boshlayalik. Aks holda pul sarflasangiz — raqib manfaat oladi.",
-    "diagnosis_title": "Hozir biznesingizda\naslida nima bo'lyapti?",
-    "diagnosis_lede": "Brendingiz ko'rinmas yo'qotishlar keltiryapti. Mijoz bu yo'qotishlarni sezmaydi — siz ham. Lekin raqib mijozni siz emas, o'ziga olib ketadi.",
-    "diagnosis_bad_title": "Yashirin yo'qotish",
-    "diagnosis_good_title": "Aniq natija",
-    "diagnosis_ogriq": "Sizning biznesingizda qaysi nuqta og'riyapti? 30 daqiqada aniqlaymiz.",
-    "diagnosis_cta": "Belgilarni topish · Bepul",
-    "hero_tagline": "Premium firma uslubi agentligi",
-    "hero_badge": "20 daqiqalik suhbat mavjud",
     "hero_title": "Logotip, brendbuk, qadoq",
+    "hero_tagline": "Premium firma uslubi agentligi",
     "hero_title_accent": "hammasi",
     "hero_title_end": "bitta uslubda.",
     "hero_description": "Vizitkadan qadoqqacha, Instagramdan bannergacha brendingiz bir xil va ishonarli ko'rinadi. ",
@@ -2484,110 +1731,12 @@
     "services_lede": "Logotip, firma uslubi, brendbuk va qadoq. Kerakli xizmatlarni tanlaymiz; neyming va tovar belgisini ro‘yxatdan o‘tkazish alohida qo‘shilishi mumkin.",
     "services_label": "§ 04 Xizmatlar",
     "services_timeline_note": "Muddat loyiha hajmiga qarab belgilanadi",
-    "featured_title": "Asosiy keys",
-    "featured_live": "Davom etmoqda",
-    "showcase_title": "So'nggi 4 ta loyiha · 2023—2025",
-    "brand_system_title": "Logotip emas —\ntizim.",
-    "brand_system_lede": "Rang, shrift, belgi, sayt, qadoq — barchasi bir til, bir ovoz, bir taassurot. Brendbukda har bir foydalanish qoidasi yozilgan.",
-    "brand_system_cta": "Xizmatlar ro'yxati",
-    "brand_system_primary": "Asosiy",
-    "brand_system_siyoh": "Siyoh",
-    "brand_system_accent": "Aksent",
-    "brand_system_issiq": "Issiq",
-    "brand_system_tirik": "Tirik",
-    "brand_system_qogoz": "Qog'oz",
-    "brand_system_typography": "Tipografika",
-    "brand_system_mark": "Belgi",
-    "brand_system_lockup": "Lockup",
     "gallery_title": "Tanlangan\nishlar.",
     "gallery_lede": "Logotip, firma uslubi va qadoq bo‘yicha tanlangan ishlar. Xizmat turiga qarab ko‘ring; barcha loyihalar portfolio sahifasida.",
     "gallery_similar": "O'xshash biznesmisiz? Sizga ham shunday natija mumkin.",
     "gallery_cta": "Shunday loyihani muhokama qilish",
-    "audit_title": "Tashxisda\nnimalarni tekshiramiz.",
-    "audit_lede": "12 mezon · 4 yo'nalish. Har bir nuqta 0—100 baholanadi, yo'qotilayotgan daromad esa aniq raqamda hisoblanadi. Hech bir tomon e'tibordan chetda qolmaydi.",
-    "audit_deliv_title": "Tashxis yakuni · Sizga nima beriladi",
-    "audit_deliv_h3": "6 ta aniq",
-    "audit_deliv_h3_span": "natija.",
-    "audit_cta": "Tashxisni boshlash",
-    "sample_report_title": "Hisobot\nshunday ko'rinadi.",
-    "sample_report_lede": "30—50 betlik PDF. Har sahifada aniq holat, aniq tavsiya, aniq raqam. \"Yaxshilash kerak\" emas — \"filan narsani filan kuni qiling\".",
-    "sample_report_cta": "Namuna so'rash",
-    "loss_calc_title": "Brendingiz\nqancha yo'qotyapti?",
-    "loss_calc_lede": "3 ta savolga javob bering — hozirgi brend tufayli oyiga qancha daromad yo'qolayotganini taxminlaymiz. Bu — biz auditda aniq raqam bilan ko'rsatadigan narsamiz.",
-    "loss_calc_q1": "Oyiga necha mijoz keladi?",
-    "loss_calc_q2": "O'rtacha chek (ming so'm)",
-    "loss_calc_q3": "Brend ta'siri darajasi",
-    "loss_calc_result": "Taxminiy oylik yo'qotish",
-    "loss_calc_result_val": "so'm",
-    "loss_calc_result_note": "yiliga",
-    "loss_calc_result_note_2": "so'm · auditda aniq raqamda hisoblaymiz",
-    "loss_calc_cta": "Mening biznesim uchun aniqlash",
-    "index_title": "Tanlangan ishlar\nindeksi.",
-    "index_lede": "2022–2025 davrida tanlangan {count} ta loyiha. Har biri real biznes, real raqam, real natija.",
-    "index_th_year": "Yil",
-    "index_th_client": "Mijoz",
-    "index_th_sector": "Soha · Joy",
-    "index_th_discipline": "Yo'nalish",
-    "index_th_result": "Natija",
-    "process_title": "3 qadam,\nhech narsa yashirin emas.",
-    "process_lede": "Har bosqichda sizning fikringizni olamiz. Yoqtirmaganingizni qayta ishlaymiz. Mamnun bo'lmasangiz, pulni qaytaramiz.",
-    "pricing_title": "Aniq narx,\nyashirin xarajat yo'q.",
-    "pricing_lede": "Paketni tanlaysiz, to'lov jadvalini kelishamiz, boshlaymiz. Hech qanday tushuntirilmagan summa qo'shilmaydi.",
-    "pricing_payment_schedule": "To'lov jadvali",
-    "pricing_payment_schedule_val": "40% boshida · 30% birinchi variant tasdiqlanganda · 30% topshirishda",
     "quotes_title": "Mijozlar\no'z so'zlari bilan.",
     "quotes_lede": "Har bir gap real biznes egasidan, real loyiha haqida. Yolg'on yoki bo'rttirma yo'q — tekshirishingiz mumkin.",
-    "faq_title": "Tez-tez\nso'raladi.",
-    "faq_lede": "Javob topa olmadingizmi? Yozing — jamoamiz 24 soat ichida javob beradi.",
-    "final_cta_title": "Tashxis qiling —\nkeyin tuzating.",
-    "final_cta_lede": "14 kun ichida hisobot tayyor. 50% boshida, 50% prezentatsiyada. Foydali tavsiya topilmasa — 100% pulni qaytaramiz.",
-    "final_cta_cta": "Bepul mini-tashxis olish",
-    "final_cta_stat_left": "Bu oyda",
-    "final_cta_stat_left_val": "/6 joy qoldi",
-    "final_cta_stat_time": "Tashxis muddati",
-    "final_cta_stat_time_val": "14 kun ichida",
-    "final_cta_stat_dur": "Mini-tashxis davomiyligi",
-    "final_cta_stat_dur_val": "30 daqiqa",
-    "footer_ask": "Sahifa oxirigacha tushdingiz —\nsavol bormi?",
-    "footer_write_tg": "Telegram'da yozish →",
-    "footer_call_phone": "Qo'ng'iroq qilish",
-    "footer_about": "Markaziy Osiyo brending atelyesi. {{founded}}-yildan beri biznesni mijoz xayolida qoldiramiz.",
-    "footer_pages_title": "Sahifalar",
-    "footer_contact_title": "Aloqa",
-    "footer_office_title": "Ofis",
-    "footer_office_days": "Har kuni · 10:00–19:00",
-    "footer_office_weekend": "Yakshanba ham ishlaymiz",
-    "footer_office_status": "Yangi loyihalar uchun ochiq",
-    "footer_copyright": "© MMXIX—MMXXVI · Jon Branding Atelier · Toshkent",
-    "footer_made_in": "Made in Tashkent with care",
-    "sticky_belgilar_text": "Belgilarni ko'ryapsizmi?",
-    "sticky_belgilar_cta": "Tashxis →",
-    "sticky_tashxis_text": "12 mezon · 14 kun · 4.8M dan",
-    "sticky_tashxis_cta": "Boshlash →",
-    "sticky_narxlar_text": "Iyul oyida 4 joy qoldi",
-    "sticky_narxlar_cta": "Buyurtma →",
-    "sticky_jarayon_text": "14 kun · 100% kafolat",
-    "sticky_jarayon_cta": "Tashxis →",
-    "sticky_savol_text": "Savol bormi? 24h ichida javob",
-    "sticky_savol_cta": "Yozish →",
-    "pricing_guarantee_1_lbl": "Kafolat",
-    "pricing_guarantee_1_val": "100% pul qaytarish",
-    "pricing_guarantee_2_lbl": "Muddati",
-    "pricing_guarantee_2_val": "14 kun · 0 ta kechikish",
-    "pricing_guarantee_3_lbl": "Hujjat",
-    "pricing_guarantee_3_val": "30—50 betlik PDF",
-    "pricing_guarantee_4_lbl": "Tajriba",
-    "pricing_guarantee_4_val": "{{years}} yil · 240+ tashxis",
-    "pricing_cta_featured": "Hozir boshlash",
-    "pricing_cta_standard": "Tanlash",
-    "loss_calc_eyebrow": "Yo'qotish kalkulyatori · oraliq hisob",
-    "index_archive_eyebrow": "Arxiv",
-    "process_step_label": "Bosqich",
-    "instagram": {
-      "title": "Instagramda bizni kuzating",
-      "subtitle": "So'nggi loyihalarimiz va jamoa hayoti",
-      "followBtn": "Kuzatish"
-    },
     "gallery_label": "Portfolio",
     "gallery_empty": "Bu xizmat bo‘yicha tanlangan ishlar hozircha yo‘q. Barcha loyihalarni portfolio sahifasida ko‘ring.",
     "gallery_view_all": "Barcha loyihalarni ko‘rish",
@@ -2858,9 +2007,18 @@
     "title": "Mijozlarimiz sharhlari",
     "subtitle": "Natijalar o'zi gapiradi. Ishimiz haqida real insonlarning ovozli va video fikrlari.",
     "back": "Bosh sahifaga",
+    "badge": "Sharhlar",
+    "ctaTitle": "O'z brendingizni hoziroq yaxshilang",
+    "ctaDesc": "15 daqiqada brendingizdagi 3 ta yirik zaiflikni topib beramiz.",
     "ctaText": "Maslahatga yozilish",
-    "voiceLabel": "Ovozli sharh",
-    "videoLabel": "Video sharh"
+    "video": "Video sharhlar",
+    "videoDesc": "Mijozlar o'z natijalari haqida kamera oldida",
+    "audio": "Audio sharhlar",
+    "audioDesc": "Mijozlarning ovozli xabarlari",
+    "text": "Yozma sharhlar",
+    "textDesc": "Mijozlarning yozma fikrlari",
+    "watch": "Videoni ko'rish",
+    "listen": "Tinglash"
   },
   "affiliate": {
     "join": {
@@ -2917,23 +2075,6 @@
   "navigatorErrors": {
     "phoneInvalid": "Telefon raqamini tekshiring: +998 90 123 45 67 ko'rinishida yozing.",
     "generic": "Xatolik yuz berdi. Iltimos qaytadan urinib ko'ring."
-  },
-  "reviewsPage": {
-    "title": "Mijozlarimiz sharhlari",
-    "subtitle": "Natijalar o'zi gapiradi. Ishimiz haqida real insonlarning ovozli va video fikrlari.",
-    "back": "Bosh sahifaga",
-    "badge": "Sharhlar",
-    "ctaTitle": "O'z brendingizni hoziroq yaxshilang",
-    "ctaDesc": "15 daqiqada brendingizdagi 3 ta yirik zaiflikni topib beramiz.",
-    "ctaText": "Maslahatga yozilish",
-    "video": "Video sharhlar",
-    "videoDesc": "Mijozlar o'z natijalari haqida kamera oldida",
-    "audio": "Audio sharhlar",
-    "audioDesc": "Mijozlarning ovozli xabarlari",
-    "text": "Yozma sharhlar",
-    "textDesc": "Mijozlarning yozma fikrlari",
-    "watch": "Videoni ko'rish",
-    "listen": "Tinglash"
   },
   "pwa": {
     "title": "Jon.Branding Ilovasi",

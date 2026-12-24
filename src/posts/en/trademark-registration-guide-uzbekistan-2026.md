@@ -22,7 +22,7 @@ A **Trademark** is a sign (name, logo, or combination of colors) that distinguis
 
 In Uzbekistan, the process typically follows this order:
 
-### Step 1: Expert Check
+### Step 1: Preliminary Check
 Before submitting documents, you need to verify that your brand is not similar to existing ones. This is also called **Step 0**.
 > **Tip:** You can perform this preliminary check by selecting the service in our [Patent Calculator](/en/xizmatlar/patent-kalkulyatori).
 
@@ -30,13 +30,13 @@ Before submitting documents, you need to verify that your brand is not similar t
 The application is submitted to the Intellectual Property Center under the Ministry of Justice. The first state fee is paid at this stage.
 
 ### Step 3: State Examination
-Specialists examine your brand for 7–9 months (standard procedure). If you need it faster, there is an **Accelerated procedure (10–20 days)**.
+Specialists examine your brand for 7 months under the standard procedure. If you need it faster, there is an **Accelerated procedure (20–40 days)**.
 
 ## Prices and Fees (2026)
 
 As of 2026, the BRV (Base Calculation Value) in Uzbekistan is **440,000 UZS**.
 
-- **For legal entities:** Filing application (Step 1) ~2,640,000 UZS (for 1 class).
+- **For legal entities:** Filing the application costs 2,640,000 UZS (for 1 class).
 - **Agency service:** Professional support from Jon Branding — **5,000,000 UZS** (standard) or **7,000,000 UZS** (expedited).
 
 ## Conclusion

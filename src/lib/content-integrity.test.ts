@@ -1,8 +1,10 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { RAW_HTML } from '@/lib/blog-inline';
 import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
 import { getPortfolioFallback, type PortfolioProject } from '@/lib/portfolio-fallbacks';
+import { staticTestimonials, staticTestimonialsEn, staticTestimonialsRu, staticTestimonialsZh } from '@/lib/static-data';
 import uz from '@/locales/uz.json';
 import ru from '@/locales/ru.json';
 import en from '@/locales/en.json';
@@ -44,6 +46,46 @@ describe('content integrity', () => {
     });
     expect(hits).toEqual([]);
   }, 30_000);
+
+  // 2026-12-24 tekshiruvi: noto'g'ri patent muddati, to'qilgan keys natijalari va pul qaytarish va'dasi.
+  it('does not bring back the wrong timelines and invented results removed on 2026-12-24', () => {
+    const RETIRED: RegExp[] = [
+      /\b10\s*[-–—]\s*20\s*(?:kun|дн|day|天)/i,
+      /\b7\s*[-–—]\s*9\s*(?:oy|месяц|month|个月)/i,
+      /9\+? yillik tajriba|500\+ mijoz|1000\+ loyiha/i,
+      /premiumligini yo['‘’]qot|deyarli o['‘’]zgartirmadi/i,
+      /3 yil o['‘’]z logotipi ostida/i,
+      /o['‘’]rtacha chek[^.\n]{0,40}(?:\d|oshdi|oshirdi)/i,
+      /doimiy mehmon[^.\n]{0,30}\d/i,
+      /1 oyda marginani|Natija vizualizatsiyasi|销售成果|赢得了客户的高度信赖/,
+      /"(?:impact|recommend_val|roiNote)":/,
+      /100% (?:pul(?:ni)? qayt|возврат|money-back)|0 ta kechikish/i,
+      /bozorning 80%|90% mijozlar/i,
+    ];
+    const hits = sourceFiles(SRC_DIR).filter((file) => !/\.test\.tsx?$/.test(file)).flatMap((file) => {
+      const text = readFileSync(file, 'utf8');
+      return RETIRED.flatMap((claim) => text.match(claim)?.[0] ?? []).map((claim) => `${path.relative(SRC_DIR, file)}: ${claim}`);
+    });
+    expect(hits).toEqual([]);
+  }, 30_000);
+
+  // Portable Text HTML'ni bilmaydi: maqoladagi teg o'quvchiga kod bo'lib ko'rinadi (Den Aroma keysi).
+  it('blog posts contain no raw HTML, code ticks or GitHub alert marks', () => {
+    const hits = sourceFiles(path.join(SRC_DIR, 'posts')).flatMap((file) => {
+      const body = readFileSync(file, 'utf8').replace(/^---[\s\S]*?\n---/, '');
+      return [RAW_HTML, /`/, /^\s*>\s*\[!/m, /\{\{|\bundefined\b/].flatMap((mark) => body.match(mark)?.[0] ?? []).map((mark) => `${path.relative(SRC_DIR, file)}: ${mark}`);
+    });
+    expect(hits).toEqual([]);
+  });
+
+  // Mijoz gapi bitta tilda bor, o'zbekchasida yo'q bo'lsa — u tarjima emas, to'qima.
+  it('no testimonial has a quote that is missing in Uzbek', () => {
+    const uzQuotes = new Map(staticTestimonials.map((item) => [item.image ?? item.name, item.quote]));
+    for (const [lang, items] of Object.entries({ ru: staticTestimonialsRu, en: staticTestimonialsEn, zh: staticTestimonialsZh })) {
+      const invented = items.filter((item) => item.quote && uzQuotes.get(item.image ?? item.name) === '');
+      expect(invented.map((item) => `${lang}: ${item.name}`)).toEqual([]);
+    }
+  });
 
   // Oldin/Keyin keyslaridagi raqamlar (+178%, 4.2x ROAS, Top-3 ...) tasdiqlanmagan edi —
   // egasi olib tashlashni so'radi. Keys natijasi faqat haqiqiy ma'lumot bilan qaytadi.
