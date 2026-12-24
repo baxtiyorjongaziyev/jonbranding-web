@@ -47,9 +47,8 @@ const cells = (row: string) =>
     .split('|')
     .map((c) => c.trim());
 
-/** Ichi bilan birga olib tashlanadigan HTML elementlar; qolgan teglarning matni saqlanadi. */
-const HTML_ELEMENT = /<(script|style|button|iframe)\b[^>]*>[\s\S]*?<\/\1\b[^>]*>/gi;
-const HTML_TAG = /<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>/gi;
+/** script, style, button va iframe ichi bilan birga ketadi; boshqa teglarning faqat o'zi ketadi, matni qoladi. */
+const HTML = /<(script|style|button|iframe)\b[^>]*>[\s\S]*?<\/\1\b[^>]*>|<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>/gi;
 
 /** O'zgarish qolmaguncha takrorlanadi: ichki teg o'chsa, atrofidagi bo'laklar yangi teg bo'lib yig'ilishi mumkin. */
 function stripHtml(text: string): string {
@@ -57,7 +56,7 @@ function stripHtml(text: string): string {
   let previous: string;
   do {
     previous = current;
-    current = current.replace(HTML_ELEMENT, '').replace(HTML_TAG, '');
+    current = current.replace(HTML, '');
   } while (current !== previous);
   return current;
 }
