@@ -90,7 +90,7 @@ Har kuni bitta post kompaniya sahifasiga, o'zbek + rus tilida (keys yoki maslaha
 ## Lead magnetlar
 
 "Nomingiz patentdan o'tadimi?" chek-listi: ism va aloqa evaziga PDF (neyming, patent sahifalari va nom/patent maqolalari ichida).
-"Bosmaxonaga berishdan oldin" chek-listi: shu tartibda, qadoq sahifasida.
+"Bosmaxonaga berishdan oldin" chek-listi: shu tartibda, qadoq sahifasida va qadoq maqolalari ichida.
 **Batafsil: `docs/LEAD-MAGNETLAR.md`.** O'zi ochiladigan oyna (popup) qo'yilmaydi.
 
 ## Keys nomlari
