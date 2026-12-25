@@ -37,14 +37,28 @@ it('sends a phone lead with its answers to CRM through Oisha, like every other f
   expect(createAmoCrmLead).not.toHaveBeenCalled();
 });
 
-it('falls back to the direct amoCRM writer for a Telegram contact', async () => {
-  vi.stubEnv('OISHA_WEBSITE_LEAD_SECRET', 'fixture');
+it('falls back to the direct amoCRM writer when Oisha is not configured', async () => {
+  vi.stubEnv('OISHA_WEBSITE_LEAD_SECRET', '');
   vi.stubEnv('TELEGRAM_BOT_TOKEN', '');
   vi.stubGlobal('fetch', vi.fn());
   createAmoCrmLead.mockResolvedValue({ ok: true, leadId: 7 });
 
-  const body = await (await submit('@test_user')).json();
+  const body = await (await submit('90 123 45 67')).json();
 
   expect(createAmoCrmLead).toHaveBeenCalledOnce();
+  expect(createAmoCrmLead.mock.calls[0][0]).toMatchObject({ phone: '+998901234567' });
   expect(body.delivery.amoCrm).toBe(true);
+});
+
+it('refuses a Telegram username instead of a phone and sends nothing', async () => {
+  vi.stubEnv('OISHA_WEBSITE_LEAD_SECRET', 'fixture');
+  vi.stubEnv('TELEGRAM_BOT_TOKEN', 'fixture');
+  vi.stubEnv('TELEGRAM_CHAT_ID', '1');
+  const fetchMock = vi.fn();
+  vi.stubGlobal('fetch', fetchMock);
+
+  expect((await submit('@test_user')).status).toBe(400);
+
+  expect(fetchMock).not.toHaveBeenCalled();
+  expect(createAmoCrmLead).not.toHaveBeenCalled();
 });

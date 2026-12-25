@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diagnosticSubmissionSchema, splitContact } from './diagnostics-schema';
+import { diagnosticSubmissionSchema } from './diagnostics-schema';
 
 // Segment B = tarqoq: barcha 8 savol ko'rinadi, hammasi to'ldirilgan.
 const validPayload = {
@@ -38,15 +38,13 @@ describe('diagnosticSubmissionSchema', () => {
     expect(diagnosticSubmissionSchema.safeParse({ ...validPayload, fullName: '   ' }).success).toBe(false);
   });
 
-  it('Telegram username\'ni qabul qiladi', () => {
-    expect(diagnosticSubmissionSchema.safeParse({ ...validPayload, contact: '@azizkarimov' }).success).toBe(true);
-    expect(diagnosticSubmissionSchema.safeParse({ ...validPayload, contact: 'https://t.me/azizkarimov' }).success).toBe(
-      true
-    );
+  // Egasining qarori (2026-12-25): username bilan kelgan ariza CRM'ga tushmay qolishi mumkin edi.
+  it.each(['@azizkarimov', 'azizkarimov', 'https://t.me/azizkarimov'])('Telegram username telefon o\'rniga o\'tmaydi: %s', (contact) => {
+    expect(diagnosticSubmissionSchema.safeParse({ ...validPayload, contact }).success).toBe(false);
   });
 
-  it('mahalliy 9 xonali raqamni qabul qiladi', () => {
-    expect(diagnosticSubmissionSchema.safeParse({ ...validPayload, contact: '901234567' }).success).toBe(true);
+  it.each(['901234567', '+998 (90) 123-45-67', '00998901234567'])('telefonni bitta ko\'rinishga keltiradi: %s', (contact) => {
+    expect(diagnosticSubmissionSchema.parse({ ...validPayload, contact }).contact).toBe('+998901234567');
   });
 
   it('noto\'g\'ri aloqa ma\'lumotini rad etadi', () => {
@@ -54,12 +52,6 @@ describe('diagnosticSubmissionSchema', () => {
     expect(diagnosticSubmissionSchema.safeParse({ ...validPayload, contact: '123' }).success).toBe(false);
     expect(diagnosticSubmissionSchema.safeParse({ ...validPayload, contact: '' }).success).toBe(false);
     expect(diagnosticSubmissionSchema.safeParse({ ...validPayload, contact: 'ali' }).success).toBe(false);
-  });
-
-  // Saytdagi mavjud lead formalari bilan bir xil qoida: @ siz yozilgan 5+ belgili
-  // so'z ham haqiqiy Telegram username bo'lishi mumkin, shuning uchun qabul qilinadi.
-  it('@ siz yozilgan username qabul qilinadi', () => {
-    expect(diagnosticSubmissionSchema.safeParse({ ...validPayload, contact: 'azizkarimov' }).success).toBe(true);
   });
 
   it('kompaniya va soha ixtiyoriy', () => {
@@ -100,21 +92,5 @@ describe('diagnosticSubmissionSchema', () => {
   it('source ixtiyoriy — bo\'lmasa ham qabul qilinadi', () => {
     const { source, ...rest } = validPayload;
     expect(diagnosticSubmissionSchema.safeParse(rest).success).toBe(true);
-  });
-});
-
-describe('splitContact', () => {
-  it('telefonni ajratadi va normalizatsiya qiladi', () => {
-    expect(splitContact('+998 90 123 45 67')).toEqual({ phone: '+998901234567', telegram: '' });
-    expect(splitContact('901234567')).toEqual({ phone: '+998901234567', telegram: '' });
-  });
-
-  it('Telegram username\'ni ajratadi', () => {
-    expect(splitContact('@azizkarimov')).toEqual({ phone: '', telegram: 'azizkarimov' });
-    expect(splitContact('https://t.me/azizkarimov')).toEqual({ phone: '', telegram: 'azizkarimov' });
-  });
-
-  it('noto\'g\'ri qiymatda bo\'sh natija qaytaradi', () => {
-    expect(splitContact('???')).toEqual({ phone: '', telegram: '' });
   });
 });

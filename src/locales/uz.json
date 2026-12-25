@@ -1857,8 +1857,8 @@
       "name": "Ism",
       "company": "Kompaniya yoki biznes nomi",
       "industry": "Faoliyat sohasi",
-      "contact": "Telefon raqami yoki Telegram username",
-      "contactPlaceholder": "+998 90 123 45 67 yoki @username",
+      "contact": "Telefon raqami",
+      "contactPlaceholder": "+998 90 123 45 67",
       "consent": "Javoblarim asosida tavsiya olishga va men bilan bog‘lanishlariga roziman",
       "submitting": "Yuborilmoqda…",
       "showResult": "Natijani ko‘rish",
@@ -1866,7 +1866,7 @@
       "auditCta": "20 daqiqalik bepul brend tahlilini olish",
       "telegramCta": "Natijani Telegram orqali olish",
       "nameError": "Ismingizni kiriting",
-      "contactError": "Telefon raqami yoki Telegram username kiriting",
+      "contactError": "Telefon raqamingizni to‘liq yozing",
       "consentError": "Davom etish uchun rozilik kerak",
       "submitError": "Yuborishda xatolik yuz berdi. Yana bir bor urinib ko‘ring.",
       "progress": "Diagnostika jarayoni"
@@ -2139,7 +2139,7 @@
         "label": "Bepul brend diagnostikasi",
         "title": "Brendingizda avval nimani yaxshilash kerak?",
         "description": "Biznesingiz haqida bir nechta savolga javob bering. Natijada qaysi qadamdan boshlash bo‘yicha tavsiya olasiz.",
-        "note": "2 daqiqa · Natija uchun telefon yoki Telegram kerak",
+        "note": "2 daqiqa · Natija uchun telefon raqami kerak",
         "cta": "Bepul diagnostikani boshlash"
       }
     },

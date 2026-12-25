@@ -90,7 +90,7 @@ function imageRequest(url: URL) {
 function validLead(body: Record<string, unknown>, path: string) {
   if (!validIntakeName(body.fullName) || !safeIntakeObject(body)) return false;
   if (body.companyWebsite !== undefined && (typeof body.companyWebsite !== 'string' || body.companyWebsite.trim())) return false;
-  if (path === '/api/diagnostics') return body.consent === true && Boolean(intakePhone(body.contact) || intakeTelegram(body.contact));
+  if (path === '/api/diagnostics') return body.consent === true && Boolean(intakePhone(body.contact));
   const phone = body.phone === undefined || body.phone === '' ? null : intakePhone(body.phone);
   const telegram = intakeTelegram(body.telegram || body.telegramUsername);
   if (body.phone && !phone) return false;
@@ -100,7 +100,7 @@ function validLead(body: Record<string, unknown>, path: string) {
 }
 
 function contactKey(body: Record<string, unknown>) {
-  return intakePhone(body.phone || body.contact) || intakeTelegram(body.telegram || body.telegramUsername || body.contact);
+  return intakePhone(body.phone || body.contact) || intakeTelegram(body.telegram || body.telegramUsername);
 }
 
 /** Standalone Web API guard runs before Next: rejected requests never touch CRM or Telegram. */

@@ -14,6 +14,13 @@ const requiredUiKeys = [
 ] as const;
 
 describe('diagnostika tarjimalari', () => {
+  it.each(Object.entries(dictionaries))('%s: natija uchun faqat telefon so‘raladi', (_locale, { diagnostics, salesFlow }) => {
+    const { contact, contactPlaceholder, contactError } = diagnostics.ui;
+    for (const text of [contact, contactPlaceholder, contactError, salesFlow.freeOffers.diagnostics.note]) {
+      expect(text).not.toMatch(/telegram|username|@/i);
+    }
+  });
+
   it.each(Object.entries(dictionaries))('%s lug‘ati to‘liq', (_locale, dictionary) => {
     const diagnostics = dictionary.diagnostics;
 

@@ -11,7 +11,7 @@ import {
   visibleQuestions,
   type AnswerSheet,
 } from '@/lib/diagnostics';
-import { diagnosticSubmissionSchema, splitContact } from '@/lib/diagnostics-schema';
+import { diagnosticSubmissionSchema } from '@/lib/diagnostics-schema';
 import { guardLeadRequest } from '@/lib/lead-guard';
 import { createAmoCrmLead } from '@/lib/integrations/amocrm-lead';
 import { deliverPhoneOrder } from '@/lib/services/amocrm-service';
@@ -132,25 +132,19 @@ function buildAmoCrmNote(record: DiagnosticCrmRecord) {
     .join('\n');
 }
 
-async function sendToAmoCrm(
-  record: DiagnosticCrmRecord,
-  contact: { phone: string; telegram: string }
-): Promise<DeliveryResult> {
-  // Productionda amoCRM kaliti yo'q: telefonli lid boshqa formalar kabi Oisha orqali (navbat bilan) ketadi.
-  if (contact.phone) {
-    const delegated = await deliverPhoneOrder({
-      name: record.full_name,
-      phone: contact.phone,
-      note: buildAmoCrmNote(record),
-    });
-    if (delegated) return { ok: delegated.ok || delegated.queued === true, error: delegated.error };
-  }
+async function sendToAmoCrm(record: DiagnosticCrmRecord): Promise<DeliveryResult> {
+  // Productionda amoCRM kaliti yo'q: lid boshqa formalar kabi Oisha orqali (navbat bilan) ketadi.
+  const delegated = await deliverPhoneOrder({
+    name: record.full_name,
+    phone: record.contact,
+    note: buildAmoCrmNote(record),
+  });
+  if (delegated) return { ok: delegated.ok || delegated.queued === true, error: delegated.error };
 
   const result = await createAmoCrmLead({
     name: `Diagnostika: ${record.full_name}${record.company_name ? ` (${record.company_name})` : ''}`,
     contactName: record.full_name,
-    phone: contact.phone,
-    telegram: contact.telegram,
+    phone: record.contact,
     tags: [
       'jonbranding.uz',
       'diagnostika',
@@ -302,11 +296,10 @@ export async function POST(request: Request) {
   const data = parsed.data;
   const scoring = scoreDiagnostic(data.answers as AnswerSheet);
   const record = buildCrmRecord(data, scoring);
-  const { phone, telegram } = splitContact(data.contact);
 
   // CRM yoki Telegram xatosi foydalanuvchini bloklamaydi — natija baribir ko'rsatiladi.
   const [amoCrm, telegramResult] = await Promise.all([
-    sendToAmoCrm(record, { phone, telegram }).catch((error) => ({
+    sendToAmoCrm(record).catch((error) => ({
       ok: false,
       error: String(error),
     })),
@@ -322,7 +315,6 @@ export async function POST(request: Request) {
     total_score: scoring.totalScore,
     result_category: scoring.resultCategory,
     source: record.source,
-    contactType: phone ? 'phone' : telegram ? 'telegram' : 'unknown',
     amoCrm: amoCrm.ok,
     telegram: telegramResult.ok,
   });
