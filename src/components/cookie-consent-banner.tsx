@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FC } from 'react';
 import { usePathname } from 'next/navigation';
+import { hasPostHogConsent, postHogEnabled, POSTHOG_CONSENT_KEY } from '@/lib/analytics/posthog';
 
 export const COOKIE_CONSENT_KEY = 'cookie_consent_accepted';
 export const OPEN_COOKIE_SETTINGS_EVENT = 'open-cookie-settings';
@@ -11,28 +12,28 @@ type Choice = 'true' | 'false';
 const copy = {
   uz: {
     short: "Analitika cookie'larini yoqamizmi?",
-    text: "Saytni yaxshilash va reklama samaradorligini o'lchash uchun analitika cookie'laridan (Google, Yandex, Meta, Clarity, Hotjar) foydalanamiz. Ular faqat roziligingiz bilan yoqiladi.",
+    text: "Saytni yaxshilash va reklama samaradorligini o'lchash uchun analitika cookie'laridan (Google, Yandex, Meta, Clarity, Hotjar, PostHog) foydalanamiz. Ular faqat roziligingiz bilan yoqiladi.",
     accept: 'Qabul qilish',
     reject: 'Rad etish',
     more: 'Batafsil',
   },
   ru: {
     short: 'Включить аналитические cookie?',
-    text: 'Мы используем аналитические cookie (Google, Яндекс, Meta, Clarity, Hotjar), чтобы улучшать сайт и измерять рекламу. Они включаются только с вашего согласия.',
+    text: 'Мы используем аналитические cookie (Google, Яндекс, Meta, Clarity, Hotjar, PostHog), чтобы улучшать сайт и измерять рекламу. Они включаются только с вашего согласия.',
     accept: 'Принять',
     reject: 'Отклонить',
     more: 'Подробнее',
   },
   en: {
     short: 'Allow analytics cookies?',
-    text: 'We use analytics cookies (Google, Yandex, Meta, Clarity, Hotjar) to improve the site and measure advertising. They are enabled only with your consent.',
+    text: 'We use analytics cookies (Google, Yandex, Meta, Clarity, Hotjar, PostHog) to improve the site and measure advertising. They are enabled only with your consent.',
     accept: 'Accept',
     reject: 'Reject',
     more: 'Learn more',
   },
   zh: {
     short: '允许使用分析 Cookie 吗？',
-    text: '我们使用分析 Cookie（Google、Yandex、Meta、Clarity、Hotjar）来改进网站并衡量广告效果。仅在您同意后启用。',
+    text: '我们使用分析 Cookie（Google、Yandex、Meta、Clarity、Hotjar、PostHog）来改进网站并衡量广告效果。仅在您同意后启用。',
     accept: '接受',
     reject: '拒绝',
     more: '了解更多',
@@ -52,6 +53,7 @@ function saveChoice(choice: Choice) {
   try {
     document.cookie = `${COOKIE_CONSENT_KEY}=${choice}; path=/; max-age=31536000; SameSite=Lax`;
     localStorage.setItem(COOKIE_CONSENT_KEY, choice);
+    if (postHogEnabled()) document.cookie = `${POSTHOG_CONSENT_KEY}=${choice}; path=/; max-age=31536000; SameSite=Lax`;
   } catch {}
 }
 
@@ -67,7 +69,8 @@ const CookieConsentBanner: FC = () => {
   const privacyHref = lang === 'uz' ? '/privacy' : `/${lang}/privacy`;
 
   useEffect(() => {
-    if (readChoice() === null) setOpen(true);
+    const choice = readChoice();
+    if (choice === null || (choice === 'true' && postHogEnabled() && !hasPostHogConsent())) setOpen(true);
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, reopen);
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, reopen);

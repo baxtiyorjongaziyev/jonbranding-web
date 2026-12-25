@@ -107,6 +107,7 @@ const cspDirectives = {
     'https://c.bing.com',
     'https://api.amplitude.com',
     'https://api2.amplitude.com',
+    ...(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN?.startsWith('phc_') ? ['https://us.i.posthog.com'] : []),
     // Oisha: /api/call-tracking/config va callback so'rovi
     'https://oisha.jonbranding.uz',
     // Google Ads konversiya pikseli (ad.doubleclick.net va boshqa subdomenlar)
