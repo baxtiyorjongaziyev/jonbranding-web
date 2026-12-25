@@ -32,5 +32,6 @@ export async function validPdfKey(key: string | null, secret: string | undefined
 export function pdfFormPath(path: string): string | null {
   if (!/^\/+magnets(?:\/|$)/i.test(path)) return null;
   const lang = path.match(/-(ru|en|zh)\.pdf$/i)?.[1].toLowerCase();
-  return `${lang ? `/${lang}` : ''}/xizmatlar/neyming#patent-chek-list`;
+  const form = /\/bosmaxona-[a-z]+\.pdf$/i.test(path) ? '/xizmatlar/qadoq-dizayni#bosmaxona-chek-list' : '/xizmatlar/neyming#patent-chek-list';
+  return `${lang ? `/${lang}` : ''}${form}`;
 }

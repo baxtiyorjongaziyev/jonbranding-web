@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import PrintCheckMagnet from '@/components/sections/print-check-magnet';
 import TopicLinks from '@/components/sections/topic-links';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import PackagingClient from './packaging-client';
@@ -59,11 +60,13 @@ export default async function Page(props: Props) {
       {/* Uzbek-first: zamonaviy ServiceLanding sahifasi */}
       {isRich ? (
         <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'}>
+          <PrintCheckMagnet lang={lang as Locale} placement="qadoq" />
           <RelatedSolutions lang={lang as Locale} topic="packaging" />
         </ServiceLanding>
       ) : (
         <>
           <PackagingClient lang={lang as Locale} translations={dictionary.packagingPage} />
+          <PrintCheckMagnet lang={lang as Locale} placement="qadoq" />
           <RelatedSolutions lang={lang as Locale} topic="packaging" />
           {facts && labels && (
             <LocalizedServiceFacts lang={lang as Locale} serviceId="packaging" copy={facts} labels={labels} />

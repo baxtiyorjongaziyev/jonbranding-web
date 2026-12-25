@@ -1,0 +1,122 @@
+{
+  "uz": {
+    "kicker": "Bepul chek-list, PDF",
+    "title": "Bosmaxonaga berishdan oldin",
+    "lead": "Qadoq, yorliq yoki bukletni bosmaga berishdan oldin 8 ta savol bilan o‘zingiz tekshiring. Bosma boshlangach, bitta xato butun tirajga chiqadi.",
+    "points": [
+      "Xaridorga o‘zbekcha yetkazilishi shart bo‘lgan ma’lumotlar",
+      "Dizayner va bosmaxonadan aniq nimani so‘rash kerak, raqamlari bilan",
+      "To‘lovdan oldin bosmaxona bilan kelishib olinadigan 3 ta shart"
+    ],
+    "previewAlt": "“Bosmaxonaga berishdan oldin” chek-listining birinchi sahifasi",
+    "form": {
+      "name": "Ismingiz",
+      "contact": "Telefon raqamingiz",
+      "contactHint": "+998 90 123 45 67",
+      "submit": "PDF’ni olish",
+      "sending": "Yuborilmoqda…",
+      "note": "PDF’ni shu zahoti olasiz. Savolingiz bo‘lsa, yordam berish uchun bog‘lanamiz.",
+      "nameError": "Ismingizni yozing",
+      "contactError": "Telefon raqamingizni to‘liq yozing",
+      "submitError": "Yuborib bo‘lmadi. Bir daqiqadan keyin qayta urinib ko‘ring."
+    },
+    "done": {
+      "title": "Chek-list tayyor",
+      "text": "PDF’ni ochib, maketingizni 8 ta savol bo‘yicha tekshiring.",
+      "download": "PDF’ni ochish",
+      "callText": "Biror savolda ikkilanib qoldingizmi? 20 daqiqalik bepul suhbatda qadog‘ingizni birga ko‘rib chiqamiz.",
+      "call": "Menga qo‘ng‘iroq qiling",
+      "called": "Yozib oldik. Ish vaqtida bog‘lanamiz."
+    }
+  },
+  "ru": {
+    "kicker": "Бесплатный чек-лист, PDF",
+    "title": "Перед сдачей в типографию",
+    "lead": "Проверьте макет упаковки, этикетки или буклета сами по 8 вопросам. Когда печать началась, одна ошибка расходится на весь тираж.",
+    "points": [
+      "Какие сведения покупатель должен получить на узбекском языке",
+      "Что именно спросить у дизайнера и типографии, с цифрами",
+      "О каких 3 условиях договориться с типографией до оплаты"
+    ],
+    "previewAlt": "Первая страница чек-листа «Перед сдачей в типографию»",
+    "form": {
+      "name": "Ваше имя",
+      "contact": "Ваш телефон",
+      "contactHint": "+998 90 123 45 67",
+      "submit": "Получить PDF",
+      "sending": "Отправляем…",
+      "note": "PDF получите сразу. Если будут вопросы, свяжемся и поможем.",
+      "nameError": "Напишите ваше имя",
+      "contactError": "Напишите номер телефона полностью",
+      "submitError": "Не получилось отправить. Попробуйте ещё раз через минуту."
+    },
+    "done": {
+      "title": "Чек-лист готов",
+      "text": "Откройте PDF и проверьте макет по 8 вопросам.",
+      "download": "Открыть PDF",
+      "callText": "Где-то возникли сомнения? Посмотрим вашу упаковку вместе на бесплатной беседе, 20 минут.",
+      "call": "Позвоните мне",
+      "called": "Записали. Свяжемся в рабочее время."
+    }
+  },
+  "en": {
+    "kicker": "Free checklist, PDF",
+    "title": "Before you send it to print",
+    "lead": "Check your packaging, label or leaflet yourself with 8 questions. Once the press is running, one mistake goes out on the whole run.",
+    "points": [
+      "What buyers in Uzbekistan must be told in Uzbek",
+      "What exactly to ask your designer and printer, with the numbers",
+      "3 terms to agree with the printer before you pay"
+    ],
+    "previewAlt": "First page of the checklist “Before you send it to print”",
+    "form": {
+      "name": "Your name",
+      "contact": "Your phone number",
+      "contactHint": "+998 90 123 45 67",
+      "submit": "Get the PDF",
+      "sending": "Sending…",
+      "note": "You get the PDF right away. If you have questions, we will get in touch and help.",
+      "nameError": "Enter your name",
+      "contactError": "Enter your full phone number",
+      "submitError": "It did not go through. Please try again in a minute."
+    },
+    "done": {
+      "title": "Your checklist is ready",
+      "text": "Open the PDF and check your artwork against the 8 questions.",
+      "download": "Open the PDF",
+      "callText": "Not sure about one of the answers? We will look at your packaging together in a free 20-minute call.",
+      "call": "Call me",
+      "called": "Got it. We will contact you during working hours."
+    }
+  },
+  "zh": {
+    "kicker": "免费清单，PDF",
+    "title": "交给印厂之前",
+    "lead": "包装、标签或宣传册付印之前，先用 8 个问题自己检查一遍。一旦开机，一个错误就会印满整批货。",
+    "points": [
+      "哪些信息必须用乌兹别克语告知消费者",
+      "该向设计师和印厂问什么，附具体数字",
+      "付款前要和印厂谈妥的 3 个条件"
+    ],
+    "previewAlt": "“交给印厂之前”清单第一页",
+    "form": {
+      "name": "您的姓名",
+      "contact": "您的电话号码",
+      "contactHint": "+998 90 123 45 67",
+      "submit": "领取 PDF",
+      "sending": "正在发送…",
+      "note": "提交后即可打开 PDF。如有疑问，我们会联系您并提供帮助。",
+      "nameError": "请填写姓名",
+      "contactError": "请填写完整的电话号码",
+      "submitError": "发送失败，请一分钟后再试。"
+    },
+    "done": {
+      "title": "清单已准备好",
+      "text": "打开 PDF，用 8 个问题检查您的设计稿。",
+      "download": "打开 PDF",
+      "callText": "有哪一项拿不准？我们可以用 20 分钟免费通话，和您一起看您的包装。",
+      "call": "请给我打电话",
+      "called": "已记录，我们会在工作时间联系您。"
+    }
+  }
+}

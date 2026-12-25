@@ -16,6 +16,8 @@ const FILES = [
   'src/locales/posm-uz.json',
   'src/locales/solutions/sectors/uz.json',
   'src/locales/resources/shelf.json',
+  'src/locales/resources/print-check.json',
+  'src/locales/resources/print-check-pdf.json',
   'src/lib/sales-content/uz.ts',
   'src/lib/pricing.ts',
   'src/lib/diagnostics.ts',
