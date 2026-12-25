@@ -7,18 +7,19 @@ import { ArrowUpRight } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { getSalesFlow } from '@/lib/sales-flow';
 import { trackEvent } from '@/lib/analytics';
+import { cn } from '@/lib/utils';
 
 const LeadModal = dynamic(() => import('@/components/sales/lead-modal'));
 
 type Props = { lang: Locale } & (
   | { kind: 'logo' | 'naming' | 'packaging' }
-  | { kind: 'diagnostics'; placement: 'narxlar' | 'xizmatlar' }
+  | { kind: 'diagnostics'; placement: 'narxlar' | 'xizmatlar' | 'bosh_sahifa' | 'blog' }
 );
 
 // A guilloché pattern around the price, like the fine lines on a banknote.
-function PricePrint({ price }: { price: string }) {
+function PricePrint({ price, compact }: { price: string; compact: boolean }) {
   return (
-    <div className="relative grid min-h-36 place-items-center overflow-hidden bg-[#2554FF] text-white md:min-h-80">
+    <div className={cn('relative grid min-h-36 place-items-center overflow-hidden bg-[#2554FF] text-white', !compact && 'md:min-h-80')}>
       <svg
         aria-hidden="true"
         viewBox="-180 -180 360 360"
@@ -30,7 +31,12 @@ function PricePrint({ price }: { price: string }) {
           <ellipse key={i} rx="101" ry="174" strokeWidth=".65" transform={`rotate(${i * 3})`} />
         ))}
       </svg>
-      <strong className="relative whitespace-nowrap text-[clamp(2.25rem,4vw,3.125rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums">
+      <strong
+        className={cn(
+          'relative whitespace-nowrap font-semibold leading-none tracking-[-0.04em] tabular-nums',
+          compact ? 'text-4xl md:text-[1.75rem]' : 'text-[clamp(2.25rem,4vw,3.125rem)]',
+        )}
+      >
         {price}
       </strong>
     </div>
@@ -46,6 +52,8 @@ const FreeOffer: FC<Props> = (props) => {
     // The trigger sits outside the lazy-loaded Radix dialog.
     requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
   };
+  // Maqola ustuni tor: katta o'lchamda narx naqshning ustiga chiqib ketadi.
+  const compact = props.kind === 'diagnostics' && props.placement === 'blog';
   const offers = getSalesFlow(lang).freeOffers;
   const offer = offers[kind];
   const source =
@@ -70,18 +78,21 @@ const FreeOffer: FC<Props> = (props) => {
       aria-labelledby="free-offer-heading"
       className="mx-auto grid max-w-6xl scroll-mt-24 overflow-hidden rounded-3xl bg-[#F4F5F7] text-[#0A0B0E] md:grid-cols-[34%_1fr]"
     >
-      <PricePrint price={offers.price} />
-      <div className="flex min-w-0 flex-col items-start justify-center px-5 py-7 sm:p-9 lg:px-14 lg:py-12">
+      <PricePrint price={offers.price} compact={compact} />
+      <div className={cn('flex min-w-0 flex-col items-start justify-center px-5 py-7 sm:p-9', !compact && 'lg:px-14 lg:py-12')}>
         <p className="mb-3 font-[family-name:var(--font-mono)] text-xs font-medium uppercase tracking-[0.1em] text-[#1D4ED8]">
           {offer.label}
         </p>
         <h2
           id="free-offer-heading"
-          className="text-balance text-[clamp(1.75rem,3.3vw,2.875rem)] font-semibold leading-[1.08] tracking-[-0.04em]"
+          className={cn(
+            'text-balance font-semibold leading-[1.08] tracking-[-0.04em]',
+            compact ? 'text-[1.75rem]' : 'text-[clamp(1.75rem,3.3vw,2.875rem)]',
+          )}
         >
           {offer.title}
         </h2>
-        <p className="my-5 max-w-[56ch] text-base leading-relaxed text-[#4B5563] lg:text-lg">
+        <p className={cn('my-5 max-w-[56ch] text-base leading-relaxed text-[#4B5563]', !compact && 'lg:text-lg')}>
           {offer.description}
         </p>
         {kind === 'diagnostics' ? (

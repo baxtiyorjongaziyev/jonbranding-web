@@ -16,12 +16,23 @@ describe('articleMagnet', () => {
   it('keeps the patent checklist in naming and trademark articles', () => {
     expect(articleMagnet({ slug: 'dokonga-nom-tanlash', title: 'Do‘konga nom tanlash' })).toBe('patent');
     expect(articleMagnet({ slug: 'tezkor-patentlash-10-kunda-2026', title: 'Tezkor patentlash' })).toBe('patent');
+    // Nomida "neyming" so'zi yo'q, lekin xizmati neyming.
+    expect(articleMagnet({
+      slug: 'kompaniya-nomi-tanlashda-7-ta-asosiy-xato', title: 'Kompaniya nomi tanlashda 7 ta asosiy xato', relatedService: '/xizmatlar/neyming',
+    })).toBe('patent');
+  });
+
+  it('offers the diagnostic in branding, logo and identity articles', () => {
+    // "Biznes upakovka" brend haqida, bosma haqida emas.
+    for (const slug of [
+      'biznes-upakovka-nima', 'brendbuk-nima', 'startup-uchun-brend-yaratish', 'kichik-biznes-uchun-logo-xatolari', 'brend-uchun-ranglar-palitrasi',
+    ]) expect(articleMagnet({ slug })).toBe('diagnostics');
   });
 
   it('shows nothing where the topic does not match', () => {
-    // "Biznes upakovka" brend haqida, bosma haqida emas.
-    expect(articleMagnet({ slug: 'biznes-upakovka-nima', title: "Biznes 'upakovka'" })).toBeNull();
-    expect(articleMagnet({ slug: 'brendbuk-nima', title: 'Brendbuk nima?' })).toBeNull();
-    expect(articleMagnet({ slug: 'startup-uchun-brend-yaratish', title: 'Startup uchun brend' })).toBeNull();
+    expect(articleMagnet({ slug: 'avtomobil-brendlash', relatedService: '/xizmatlar/car-wrap-design' })).toBeNull();
+    expect(articleMagnet({ slug: 'targeting-reklama-nima', relatedService: '/xizmatlar/targeting' })).toBeNull();
+    // Biznes egasiga emas, brending mutaxassisi bo'lmoqchi odamga yozilgan.
+    expect(articleMagnet({ slug: 'brending-mutaxassisi-bolish-yoli' })).toBeNull();
   });
 });
