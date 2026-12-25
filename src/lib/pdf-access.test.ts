@@ -49,6 +49,8 @@ describe('Lead magnet PDFs', () => {
     ['/magnets/nom-patent-zh.pdf?k=1.2', '/zh/xizmatlar/neyming#patent-chek-list'],
     ['/magnets/%6eom-patent-uz.PDF', '/xizmatlar/neyming#patent-chek-list'],
     ['//magnets//nom-patent-en.pdf', '/en/xizmatlar/neyming#patent-chek-list'],
+    ['/magnets/bosmaxona-uz.pdf', '/xizmatlar/qadoq-dizayni#bosmaxona-chek-list'],
+    ['/magnets/bosmaxona-ru.pdf?k=1.2', '/ru/xizmatlar/qadoq-dizayni#bosmaxona-chek-list'],
   ])('sends a visitor without a key from %s to the form', async (path, form) => {
     const result = await open(path);
     expect(result).toBeInstanceOf(Response);
@@ -65,7 +67,7 @@ describe('Lead magnet PDFs', () => {
     const files = readdirSync('public', { recursive: true, encoding: 'utf8' }).map(file => file.replace(/\\/g, '/'));
     // checklists/: 2025-yildagi bo'sh namuna fayllar, hech qayerdan havola yo'q.
     const pdfs = files.filter(file => /\.pdf$/i.test(file) && !file.startsWith('checklists/')).sort();
-    expect(pdfs).toEqual(locales.flatMap(lang => [`magnets/neyming-${lang}.pdf`, `magnets/nom-patent-${lang}.pdf`]).sort());
+    expect(pdfs).toEqual(locales.flatMap(lang => [`magnets/bosmaxona-${lang}.pdf`, `magnets/neyming-${lang}.pdf`, `magnets/nom-patent-${lang}.pdf`]).sort());
     for (const file of pdfs) expect(readFileSync(`public/${file}`).subarray(0, 5).toString()).toBe('%PDF-');
     // Worker faqat shu ro'yxatda chiqarib tashlanmagan manzillarni tekshiradi.
     expect(readFileSync('wrangler.jsonc', 'utf8')).not.toContain('!/magnets');

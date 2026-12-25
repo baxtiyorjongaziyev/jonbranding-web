@@ -10,12 +10,14 @@ O'zi ochiladigan oyna yo'q, o'ylab topilgan raqam va va'da yo'q.
 |---|---|---|---|
 | "Nomingiz patentdan o'tadimi?" (PDF, 4 til) | `/xizmatlar/neyming`, `/xizmatlar/patent`, nom va patent maqolalari ichida | ha | `magnet_patent_check` |
 | Shu chek-listdan keyin "Menga qo'ng'iroq qiling" | o'sha joyda, PDF berilgach | ha | `magnet_patent_check_call` |
+| "Bosmaxonaga berishdan oldin" (rasmli PDF, 4 til) | `/xizmatlar/qadoq-dizayni` | ha | `magnet_print_check` |
+| Shu chek-listdan keyin "Menga qo'ng'iroq qiling" | o'sha joyda, PDF berilgach | ha | `magnet_print_check_call` |
 | Patent kalkulyatori | `/xizmatlar/patent-kalkulyatori` | ha | kalkulyator |
 | Brend diagnostikasi | `/diagnostika` | ha | `diagnostika` yoki havoladagi `source` |
 | Neyming chek-listi (7 sinov) | `/xizmatlar/neyming`, bitta maqola | sahifada ochiq, PDF'i patent formasi orqali | `magnet_patent_check` |
 | "7 ta xato" chek-listi | `/checklist` | yo'q | yo'q |
 
-Navbatda: qadoq uchun "Bosmaxonaga berishdan oldin" chek-listi, keyin diagnostikani bosh sahifa va blogga chiqarish.
+Navbatda: diagnostikani bosh sahifa va blogga chiqarish.
 
 ## Patent chek-listi
 
@@ -38,6 +40,17 @@ Egasi 2026-12-24 da shunday dedi. Forma faqat telefon qabul qiladi (Telegram use
 - Yangi PDF ham `public/magnets/`ga qo'yiladi. `/assets/` ichidagi fayl tekshiruvsiz beriladi, test buni ushlaydi.
 - Chegarasi: raqamning formati tekshiriladi, egasi emas (SMS kod yo'q). Repo ochiq, fayllar GitHub'da ko'rinadi.
 - Lokal `next dev`da qulf ishlamaydi, u Worker o'ramida (`scripts/website-security-runtime.cjs`).
+
+## Bosma chek-listi
+
+- Ikkala chek-listning formasi bitta: `src/components/sections/lead-magnet.tsx`. Bosma chek-listining CRM belgisi va joyi
+  `print-check-magnet.tsx`da, matni `src/locales/resources/print-check.json`da.
+- PDF: matni `print-check-pdf.json`, chizmalari `scripts/print-check-art.mjs`. O'zgarsa: `node scripts/build-print-check-pdf.mjs`.
+- Manbalar (tekshirilgan: 2026-12-25): 221-I-son Qonun, 6-modda ([lex.uz](https://lex.uz/docs/-4704)); raqamli markirovka, 737-son qaror
+  ([lex.uz](https://lex.uz/uz/docs/-5115923)); shtrix-kod o'lchami va rangi, [GS1 UK](https://gs1uk.org/knowledge-hub/barcodes/how-big-should-a-point-of-sale-barcode-be);
+  bosma talablari, [copy.uz](https://copy.uz/printing-terms/).
+- Oziq-ovqat yorlig'i reglamenti (490-son) 2025-yil sentabrda bekor bo'lgan, o'rniga kelgani topilmadi: shu sabab PDF
+  sertifikatlashtirish organiga yo'llaydi. Yangi reglament chiqsa, matn yangilanadi.
 
 ## Arizalar qayerga tushadi
 
