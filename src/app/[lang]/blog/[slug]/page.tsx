@@ -28,6 +28,7 @@ import TopicLinks from '@/components/sections/topic-links';
 import NamingChecklist from '@/components/sections/naming-checklist';
 import PatentNameMagnet from '@/components/sections/patent-name-magnet';
 import PrintCheckMagnet from '@/components/sections/print-check-magnet';
+import FreeOffer from '@/components/sections/free-offer';
 import { articleMagnet } from '@/lib/article-magnet';
 import { splitBlocksAtHeading, splitHtmlAtHeading } from '@/lib/article-split';
 import { ArticleBody, InlineText } from '@/components/blog/article-body';
@@ -253,7 +254,7 @@ export default async function BlogPostPage(props: Props) {
     label: dictionary.topicLinks[serviceLabel] ?? dictionary.header[serviceLabel],
   } : undefined;
   // Nom va patent haqidagi maqolalarga "Nomingiz patentdan o'tadimi?", qadoq haqidagilarga "Bosmaxonaga berishdan oldin"
-  // chek-listi matn o'rtasida qo'yiladi.
+  // chek-listi, brending haqidagilarga bepul diagnostika matn o'rtasida qo'yiladi.
   // Neyming chek-listi bor maqolada esa uning ketidan turadi.
   const hasNamingChecklist = slug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida';
   const magnetKind = articleMagnet({ slug, title: post.title, relatedService: post.relatedService });
@@ -267,7 +268,8 @@ export default async function BlogPostPage(props: Props) {
   const magnetInside = contentParts.length > 1 || htmlParts.length > 1;
   const magnet = magnetKind === 'patent'
     ? <PatentNameMagnet lang={safeLang} placement="blog" variant="article" withNaming={hasNamingChecklist} />
-    : magnetKind === 'print' ? <PrintCheckMagnet lang={safeLang} placement="blog" variant="article" /> : null;
+    : magnetKind === 'print' ? <PrintCheckMagnet lang={safeLang} placement="blog" variant="article" />
+    : magnetKind === 'diagnostics' ? <div className="my-12"><FreeOffer kind="diagnostics" placement="blog" lang={safeLang} /></div> : null;
   const structuredData = faqJsonLd
     ? { '@context': 'https://schema.org', '@graph': [articleJsonLd, faqJsonLd] }
     : articleJsonLd;
