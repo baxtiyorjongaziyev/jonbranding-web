@@ -56,7 +56,7 @@ describe('Meta browser regression, isolated fake DOM (no network)', () => {
   it('uses the script nonce for the Meta vendor and does not initialize on rejected consent', () => {
     const f = fixture();
     f.run();
-    expect(f.scripts.find(s=>s.src?.includes('connect.facebook.net'))?.nonce).toBe('synthetic-nonce');
+    expect(f.scripts.find(s=>s.src && new URL(s.src, 'https://jonbranding.uz').hostname === 'connect.facebook.net')?.nonce).toBe('synthetic-nonce');
     f.doc.cookie = 'cookie_consent_accepted=false';
     f.win.location.pathname = '/privacy';
     trackMetaPageView();
