@@ -25,12 +25,7 @@ import {
   type AnswerSheet,
   type OptionKey,
 } from '@/lib/diagnostics';
-import {
-  isValidPhone,
-  isValidTelegramUsername,
-  normalizePhone,
-  normalizeTelegramUsername,
-} from '@/lib/lead-contact';
+import { intakePhone, validIntakeName } from '@/lib/intake-validation';
 import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 
@@ -64,10 +59,6 @@ const EMPTY_CONTACT: ContactForm = {
   consent: false,
   companyWebsite: '',
 };
-
-function isContactValid(value: string) {
-  return isValidPhone(normalizePhone(value)) || isValidTelegramUsername(normalizeTelegramUsername(value));
-}
 
 const DiagnosticsClient: FC<{ dictionary: DiagnosticsDictionary; lang: string }> = ({ dictionary, lang }) => {
   const searchParams = useSearchParams();
@@ -184,8 +175,8 @@ const DiagnosticsClient: FC<{ dictionary: DiagnosticsDictionary; lang: string }>
 
   const validateForm = () => {
     const nextErrors: Partial<Record<keyof ContactForm, string>> = {};
-    if (form.fullName.trim().length < 2) nextErrors.fullName = dictionary.ui.nameError;
-    if (!isContactValid(form.contact)) {
+    if (!validIntakeName(form.fullName)) nextErrors.fullName = dictionary.ui.nameError;
+    if (!intakePhone(form.contact)) {
       nextErrors.contact = dictionary.ui.contactError;
     }
     if (!form.consent) nextErrors.consent = dictionary.ui.consentError;
@@ -255,9 +246,10 @@ const DiagnosticsClient: FC<{ dictionary: DiagnosticsDictionary; lang: string }>
       setStage('result');
     } catch (error) {
       // Server xabarlari o'zbekcha va foydalanuvchiga mo'ljallangan (masalan
-      // rate-limit yoki validatsiya). Network xatosida umumiy matn qoladi.
+      // rate-limit yoki validatsiya). Network xatosida va himoya qatlamining
+      // `duplicate_contact` kabi kodida umumiy matn qoladi.
       setSubmitError(
-        lang === 'uz' && error instanceof Error && error.message && !/^HTTP \d+$/.test(error.message)
+        lang === 'uz' && error instanceof Error && error.message && !/^(HTTP \d+|[a-z_]+)$/.test(error.message)
           ? error.message
           : dictionary.ui.submitError
       );
@@ -448,6 +440,8 @@ const DiagnosticsClient: FC<{ dictionary: DiagnosticsDictionary; lang: string }>
                       value={form.contact}
                       onChange={(inputEvent) => setForm((prev) => ({ ...prev, contact: inputEvent.target.value }))}
                       placeholder={dictionary.ui.contactPlaceholder}
+                      type="tel"
+                      inputMode="tel"
                       autoComplete="tel"
                       required
                       aria-invalid={Boolean(errors.contact)}

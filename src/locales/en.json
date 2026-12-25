@@ -1853,8 +1853,8 @@
       "name": "Name",
       "company": "Company or business name",
       "industry": "Industry",
-      "contact": "Phone number or Telegram username",
-      "contactPlaceholder": "+1 202 555 0100 or @username",
+      "contact": "Phone number",
+      "contactPlaceholder": "+1 202 555 0100",
       "consent": "I agree to receive a recommendation and be contacted",
       "submitting": "Sending…",
       "showResult": "View result",
@@ -1862,7 +1862,7 @@
       "auditCta": "Get a free 20-minute brand review",
       "telegramCta": "Get the result on Telegram",
       "nameError": "Enter your name",
-      "contactError": "Enter a valid phone number or Telegram username",
+      "contactError": "Enter your full phone number",
       "consentError": "Consent is required to continue",
       "submitError": "Something went wrong. Please try again.",
       "progress": "Diagnostics progress"
@@ -2135,7 +2135,7 @@
         "label": "Free brand assessment",
         "title": "What should you improve about your brand first?",
         "description": "Answer a few questions about your business and get a recommendation on where to start.",
-        "note": "2 minutes · Phone number or Telegram username required for results",
+        "note": "2 minutes · Phone number required for results",
         "cta": "Start my free assessment"
       }
     },

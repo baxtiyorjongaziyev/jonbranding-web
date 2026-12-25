@@ -57,6 +57,8 @@ Egasi 2026-12-24 da shunday dedi. Forma faqat telefon qabul qiladi (Telegram use
 - Blok: `src/components/sections/free-offer.tsx`, matni lug'atdagi `salesFlow.freeOffers.diagnostics`. U faqat `/diagnostika`ga havola, oyna ochmaydi.
 - Bosh sahifada narxlardan keyin turadi: asosiy taklif "20 daqiqalik bepul maslahat" bo'lib qoladi, diagnostika unga hali tayyor bo'lmagan odam uchun.
 - `/blog` ro'yxatida: dastlabki 4 maqoladan keyin.
+- Natija uchun telefon raqami majburiy (egasining qarori, 2026-12-25), Telegram username qabul qilinmaydi: u bilan kelgan ariza CRM'ga tushmay qolishi mumkin edi.
+  Qoida bitta: `intakePhone` (`src/lib/intake-validation.ts`), uni forma, himoya qatlami (`website-edge-guard.ts`) va `/api/diagnostics` ishlatadi.
 - Maqolalarda: brending, logotip, firma uslubi va brendbuk mavzulari. Avtomobil, POSM, targeting maqolalarida va
   "Brending mutaxassisi bo'lish yo'li"da yo'q (oxirgisi mijozga emas, kasb o'rganuvchiga yozilgan).
 

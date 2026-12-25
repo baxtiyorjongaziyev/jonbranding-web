@@ -1853,8 +1853,8 @@
       "name": "姓名",
       "company": "公司或企业名称",
       "industry": "所属行业",
-      "contact": "电话号码或 Telegram 用户名",
-      "contactPlaceholder": "+86 138 0000 0000 或 @username",
+      "contact": "电话号码",
+      "contactPlaceholder": "+86 138 0000 0000",
       "consent": "我同意接收建议并接受联系",
       "submitting": "正在提交…",
       "showResult": "查看结果",
@@ -1862,7 +1862,7 @@
       "auditCta": "获取20分钟免费品牌分析",
       "telegramCta": "通过 Telegram 获取结果",
       "nameError": "请输入姓名",
-      "contactError": "请输入有效的电话号码或 Telegram 用户名",
+      "contactError": "请填写完整的电话号码",
       "consentError": "继续前需要您的同意",
       "submitError": "提交失败，请重试。",
       "progress": "诊断进度"
@@ -2135,7 +2135,7 @@
         "label": "免费品牌诊断",
         "title": "您的品牌最需要先改善什么？",
         "description": "回答几个与您业务相关的问题，即可获得下一步的行动建议。",
-        "note": "2 分钟 · 查看结果需提供电话号码或 Telegram 用户名",
+        "note": "2 分钟 · 查看结果需提供电话号码",
         "cta": "开始免费诊断"
       }
     },
