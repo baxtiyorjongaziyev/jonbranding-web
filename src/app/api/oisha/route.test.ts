@@ -195,7 +195,7 @@ describe('POST /api/oisha bot defenses', () => {
     process.env.OISHA_API_URL = 'https://oisha.example';
     process.env.OISHA_SECRET_KEY = 'test-secret';
     fetchMock.mockImplementation(async (input) => {
-      if (String(input).startsWith('https://oisha.example')) {
+      if (new URL(String(input), 'https://jonbranding.uz').origin === 'https://oisha.example') {
         return new Response(JSON.stringify({ detail: 'Not Found' }), { status: 404 });
       }
       return defaultFetch();
