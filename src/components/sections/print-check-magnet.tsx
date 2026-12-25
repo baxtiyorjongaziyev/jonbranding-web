@@ -4,7 +4,7 @@ import copy from '@/locales/resources/print-check.json';
 
 export const PRINT_MAGNET_SOURCE = 'magnet_print_check';
 
-/** "Bosmaxonaga berishdan oldin" chek-listi: qadoq sahifasida, ism va telefon raqami evaziga PDF. */
+/** "Bosmaxonaga berishdan oldin" chek-listi: qadoq sahifasida va qadoq maqolalari ichida, ism va telefon raqami evaziga PDF. */
 const PrintCheckMagnet: FC<MagnetPlacement> = (place) => (
   <LeadMagnet
     {...place}

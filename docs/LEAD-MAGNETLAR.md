@@ -10,7 +10,7 @@ O'zi ochiladigan oyna yo'q, o'ylab topilgan raqam va va'da yo'q.
 |---|---|---|---|
 | "Nomingiz patentdan o'tadimi?" (PDF, 4 til) | `/xizmatlar/neyming`, `/xizmatlar/patent`, nom va patent maqolalari ichida | ha | `magnet_patent_check` |
 | Shu chek-listdan keyin "Menga qo'ng'iroq qiling" | o'sha joyda, PDF berilgach | ha | `magnet_patent_check_call` |
-| "Bosmaxonaga berishdan oldin" (rasmli PDF, 4 til) | `/xizmatlar/qadoq-dizayni` | ha | `magnet_print_check` |
+| "Bosmaxonaga berishdan oldin" (rasmli PDF, 4 til) | `/xizmatlar/qadoq-dizayni`, qadoq maqolalari ichida | ha | `magnet_print_check` |
 | Shu chek-listdan keyin "Menga qo'ng'iroq qiling" | o'sha joyda, PDF berilgach | ha | `magnet_print_check_call` |
 | Patent kalkulyatori | `/xizmatlar/patent-kalkulyatori` | ha | kalkulyator |
 | Brend diagnostikasi | `/diagnostika` | ha | `diagnostika` yoki havoladagi `source` |
@@ -25,7 +25,7 @@ Navbatda: diagnostikani bosh sahifa va blogga chiqarish.
 - PDF matni: `src/locales/resources/patent-check-pdf.json`. O'zgarsa: `node scripts/build-patent-check-pdf.mjs`
   (PDF `public/magnets/`, muqova `public/assets/magnets/`; matn sahifaga sig'masa skript to'xtaydi).
   Muqovada faqat dastlabki 2 savol o'qiladi: hammasi ko'rinsa, rasmni saqlab olgan odamga PDF kerak bo'lmaydi.
-- Maqolada joyi: `src/lib/article-split.ts`, o'rtaga eng yaqin bo'lim sarlavhasi oldidan.
+- Qaysi maqolada qaysi chek-list chiqishi: `src/lib/article-magnet.ts`. Maqolada joyi: `src/lib/article-split.ts`, o'rtaga eng yaqin bo'lim sarlavhasi oldidan.
 - Manba: 267-II-son Qonun ([o'zbekcha](https://lex.uz/uz/docs/-24925)). 10-modda — rad etish asoslari;
   15-modda — ekspertiza 14-bandni tekshirmaydi; 24-modda — 13- va 14-bandlar bo'yicha 5 yil ichida bekor qilish mumkin.
   Qonun o'zgarsa, matn va undagi sana yangilanadi. Tekshirilgan: 2026-12-24.

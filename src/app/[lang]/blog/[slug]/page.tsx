@@ -27,8 +27,9 @@ import { articleTopic, serviceTopics, topicDestination } from '@/lib/service-top
 import TopicLinks from '@/components/sections/topic-links';
 import NamingChecklist from '@/components/sections/naming-checklist';
 import PatentNameMagnet from '@/components/sections/patent-name-magnet';
+import PrintCheckMagnet from '@/components/sections/print-check-magnet';
+import { articleMagnet } from '@/lib/article-magnet';
 import { splitBlocksAtHeading, splitHtmlAtHeading } from '@/lib/article-split';
-import { resolveBlogCtaTarget } from '@/lib/blog-cta';
 import { ArticleBody, InlineText } from '@/components/blog/article-body';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
@@ -251,11 +252,12 @@ export default async function BlogPostPage(props: Props) {
     href: topicDestination(topic, safeLang),
     label: dictionary.topicLinks[serviceLabel] ?? dictionary.header[serviceLabel],
   } : undefined;
-  // Nom va patent haqidagi maqolalarga "Nomingiz patentdan o'tadimi?" chek-listi matn o'rtasida qo'yiladi.
+  // Nom va patent haqidagi maqolalarga "Nomingiz patentdan o'tadimi?", qadoq haqidagilarga "Bosmaxonaga berishdan oldin"
+  // chek-listi matn o'rtasida qo'yiladi.
   // Neyming chek-listi bor maqolada esa uning ketidan turadi.
   const hasNamingChecklist = slug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida';
-  const aboutNames = ['patent', 'naming'].includes(resolveBlogCtaTarget({ slug, title: post.title }).cluster);
-  const splitBody = aboutNames && !hasNamingChecklist;
+  const magnetKind = articleMagnet({ slug, title: post.title, relatedService: post.relatedService });
+  const splitBody = magnetKind !== null && !hasNamingChecklist;
   const contentParts = post.content
     ? (splitBody ? splitBlocksAtHeading(post.content) : [post.content]).filter((part) => part.length > 0)
     : [];
@@ -263,7 +265,9 @@ export default async function BlogPostPage(props: Props) {
     ? (splitBody ? splitHtmlAtHeading(post.htmlContent) : [post.htmlContent]).filter(Boolean)
     : [];
   const magnetInside = contentParts.length > 1 || htmlParts.length > 1;
-  const magnet = aboutNames ? <PatentNameMagnet lang={safeLang} placement="blog" variant="article" withNaming={hasNamingChecklist} /> : null;
+  const magnet = magnetKind === 'patent'
+    ? <PatentNameMagnet lang={safeLang} placement="blog" variant="article" withNaming={hasNamingChecklist} />
+    : magnetKind === 'print' ? <PrintCheckMagnet lang={safeLang} placement="blog" variant="article" /> : null;
   const structuredData = faqJsonLd
     ? { '@context': 'https://schema.org', '@graph': [articleJsonLd, faqJsonLd] }
     : articleJsonLd;
