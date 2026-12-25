@@ -13,7 +13,7 @@ const LeadModal = dynamic(() => import('@/components/sales/lead-modal'));
 
 type Props = { lang: Locale } & (
   | { kind: 'logo' | 'naming' | 'packaging' }
-  | { kind: 'diagnostics'; placement: 'narxlar' | 'xizmatlar' | 'bosh_sahifa' | 'blog' }
+  | { kind: 'diagnostics'; placement: 'narxlar' | 'xizmatlar' | 'bosh_sahifa' | 'blog' | 'blog_royxati' }
 );
 
 // A guilloché pattern around the price, like the fine lines on a banknote.

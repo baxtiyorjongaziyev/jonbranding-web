@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -12,10 +13,13 @@ import {
 import { ORGANIZATION_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo';
 import { getSortedPostsData } from '@/lib/blog-posts';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
+import FreeOffer from '@/components/sections/free-offer';
 import { getBlogCoverImage } from '@/lib/blog-cover';
 import { fetchStaticCovers } from '@/lib/blog-static-covers';
 
 export const revalidate = 86400;
+
+const DIAGNOSTIC_AFTER = 4;
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -170,27 +174,35 @@ export default async function BlogPage(props: Props) {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-            {posts.map((post) => (
-              <Link key={post.slug} href={getLocalizedPath(safeLang, `/blog/${post.slug}`)} className="group block">
-                <div className="relative h-56 rounded-2xl overflow-hidden mb-4 border border-slate-200 shadow-sm group-hover:shadow-md transition-shadow">
-                  {post.image ? (
-                    <Image src={post.image} alt={post.title} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                  ) : (
-                    <div className="w-full h-full bg-slate-100" />
+            {posts.map((post, index) => (
+              <Fragment key={post.slug}>
+                {/* Ikki qator maqoladan keyin: hali nimani o'qishni tanlamagan odamga. */}
+                {index === DIAGNOSTIC_AFTER && (
+                  <div className="my-4 sm:col-span-2">
+                    <FreeOffer kind="diagnostics" placement="blog_royxati" lang={safeLang} />
+                  </div>
+                )}
+                <Link href={getLocalizedPath(safeLang, `/blog/${post.slug}`)} className="group block">
+                  <div className="relative h-56 rounded-2xl overflow-hidden mb-4 border border-slate-200 shadow-sm group-hover:shadow-md transition-shadow">
+                    {post.image ? (
+                      <Image src={post.image} alt={post.title} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <div className="w-full h-full bg-slate-100" />
+                    )}
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0A0B0E] group-hover:text-[#2554FF] transition-colors mb-2">
+                    {post.title}
+                  </h3>
+                  {post.description && (
+                    <p className="text-sm text-slate-600 line-clamp-2">{post.description}</p>
                   )}
-                </div>
-                <h3 className="text-xl font-bold text-[#0A0B0E] group-hover:text-[#2554FF] transition-colors mb-2">
-                  {post.title}
-                </h3>
-                {post.description && (
-                  <p className="text-sm text-slate-600 line-clamp-2">{post.description}</p>
-                )}
-                {post.publishedAt && (
-                  <time className="text-xs text-slate-400 mt-2 block font-medium">
-                    {new Date(post.publishedAt).toLocaleDateString(safeLang === 'uz' ? 'uz-UZ' : safeLang === 'ru' ? 'ru-RU' : safeLang === 'zh' ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-                  </time>
-                )}
-              </Link>
+                  {post.publishedAt && (
+                    <time className="text-xs text-slate-400 mt-2 block font-medium">
+                      {new Date(post.publishedAt).toLocaleDateString(safeLang === 'uz' ? 'uz-UZ' : safeLang === 'ru' ? 'ru-RU' : safeLang === 'zh' ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    </time>
+                  )}
+                </Link>
+              </Fragment>
             ))}
           </div>
         )}
