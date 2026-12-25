@@ -13,7 +13,7 @@ O'zi ochiladigan oyna yo'q, o'ylab topilgan raqam va va'da yo'q.
 | "Bosmaxonaga berishdan oldin" (rasmli PDF, 4 til) | `/xizmatlar/qadoq-dizayni`, qadoq maqolalari ichida | ha | `magnet_print_check` |
 | Shu chek-listdan keyin "Menga qo'ng'iroq qiling" | o'sha joyda, PDF berilgach | ha | `magnet_print_check_call` |
 | Patent kalkulyatori | `/xizmatlar/patent-kalkulyatori` | ha | kalkulyator |
-| Brend diagnostikasi | `/diagnostika`; taklif bloki bosh sahifada, `/xizmatlar`, `/narxlar` va brending maqolalari ichida | ha | `diagnostika` yoki havoladagi `source`: `free_diagnostics_bosh_sahifa`, `_xizmatlar`, `_narxlar`, `_blog` |
+| Brend diagnostikasi | `/diagnostika`; taklif bloki bosh sahifada, `/xizmatlar`, `/narxlar`, `/blog` ro'yxatida va brending maqolalari ichida | ha | `diagnostika` yoki havoladagi `source`: `free_diagnostics_bosh_sahifa`, `_xizmatlar`, `_narxlar`, `_blog_royxati`, `_blog` |
 | Neyming chek-listi (7 sinov) | `/xizmatlar/neyming`, bitta maqola | sahifada ochiq, PDF'i patent formasi orqali | `magnet_patent_check` |
 | "7 ta xato" chek-listi | `/checklist` | yo'q | yo'q |
 
@@ -56,6 +56,7 @@ Egasi 2026-12-24 da shunday dedi. Forma faqat telefon qabul qiladi (Telegram use
 
 - Blok: `src/components/sections/free-offer.tsx`, matni lug'atdagi `salesFlow.freeOffers.diagnostics`. U faqat `/diagnostika`ga havola, oyna ochmaydi.
 - Bosh sahifada narxlardan keyin turadi: asosiy taklif "20 daqiqalik bepul maslahat" bo'lib qoladi, diagnostika unga hali tayyor bo'lmagan odam uchun.
+- `/blog` ro'yxatida: dastlabki 4 maqoladan keyin.
 - Maqolalarda: brending, logotip, firma uslubi va brendbuk mavzulari. Avtomobil, POSM, targeting maqolalarida va
   "Brending mutaxassisi bo'lish yo'li"da yo'q (oxirgisi mijozga emas, kasb o'rganuvchiga yozilgan).
 
