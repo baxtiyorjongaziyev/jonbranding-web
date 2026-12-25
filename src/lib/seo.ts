@@ -185,6 +185,7 @@ export function getSiteEntityGraph(locale: Locale) {
         priceRange: '$$$',
         address: {
           '@type': 'PostalAddress',
+          streetAddress: "Shahrisabz ko'chasi 25, Mirobod tumani",
           addressLocality: 'Tashkent',
           addressRegion: 'Toshkent',
           postalCode: '100000',
@@ -192,8 +193,8 @@ export function getSiteEntityGraph(locale: Locale) {
         },
         geo: {
           '@type': 'GeoCoordinates',
-          latitude: 41.2995,
-          longitude: 69.2401,
+          latitude: 41.305274,
+          longitude: 69.281826,
         },
         openingHoursSpecification: {
           '@type': 'OpeningHoursSpecification',
