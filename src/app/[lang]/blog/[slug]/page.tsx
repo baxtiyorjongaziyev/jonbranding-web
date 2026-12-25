@@ -263,7 +263,7 @@ export default async function BlogPostPage(props: Props) {
     ? (splitBody ? splitHtmlAtHeading(post.htmlContent) : [post.htmlContent]).filter(Boolean)
     : [];
   const magnetInside = contentParts.length > 1 || htmlParts.length > 1;
-  const magnet = aboutNames ? <PatentNameMagnet lang={safeLang} placement="blog" variant="article" /> : null;
+  const magnet = aboutNames ? <PatentNameMagnet lang={safeLang} placement="blog" variant="article" withNaming={hasNamingChecklist} /> : null;
   const structuredData = faqJsonLd
     ? { '@context': 'https://schema.org', '@graph': [articleJsonLd, faqJsonLd] }
     : articleJsonLd;

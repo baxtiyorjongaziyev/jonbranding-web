@@ -18,8 +18,10 @@ const read = (name) => JSON.parse(readFileSync(path.join(root, 'src/locales/reso
 const copy = read('patent-check.json');
 const pdfCopy = read('patent-check-pdf.json');
 const logo = readFileSync(path.join(root, 'public/assets/logos/logo-black.svg'), 'utf8');
-const outDir = path.join(root, 'public/assets/magnets');
-mkdirSync(outDir, { recursive: true });
+// Muqova rasmi ochiq, PDF esa telefon qoldirgan odamga (src/lib/pdf-access.ts).
+const coverDir = path.join(root, 'public/assets/magnets');
+const pdfDir = path.join(root, 'public/magnets');
+for (const dir of [coverDir, pdfDir]) mkdirSync(dir, { recursive: true });
 
 /** Har savolning qonundagi bandi (267-II, 10-modda); savollar tartibi bilan bir xil. */
 const LAW_POINTS = ['8', '5–7', '9–10', '1–4', '12', '13', '13', '14'];
@@ -112,9 +114,11 @@ try {
     // Sahifadan toshgan matn PDF'da jimgina kesilib qolmasin.
     const overflow = await page.$$eval('.page', (pages) => pages.map((el) => el.scrollHeight - el.clientHeight));
     if (overflow.some((px) => px > 0)) throw new Error(`${lang}: matn sahifaga sig'madi (${overflow.join(', ')} px)`);
-    await page.pdf({ path: path.join(outDir, `nom-patent-${lang}.pdf`), format: 'A4', printBackground: true, tagged: true });
+    await page.pdf({ path: path.join(pdfDir, `nom-patent-${lang}.pdf`), format: 'A4', printBackground: true, tagged: true });
+    // Muqova ochiq turadi: dastlabki 2 savol o'qiladi, qolgani telefon qoldirgan odamga PDF'da.
+    await page.$$eval('.page:first-child .item', (items) => items.slice(2).forEach((el) => { el.style.filter = 'blur(6px)'; }));
     const shot = await page.locator('.page').first().screenshot();
-    await sharp(shot).resize({ width: 640 }).webp({ quality: 82 }).toFile(path.join(outDir, `nom-patent-${lang}.webp`));
+    await sharp(shot).resize({ width: 640 }).webp({ quality: 82 }).toFile(path.join(coverDir, `nom-patent-muqova-${lang}.webp`));
     console.log(lang, 'ok', overflow);
   }
 } finally {

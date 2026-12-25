@@ -12,7 +12,7 @@ O'zi ochiladigan oyna yo'q, o'ylab topilgan raqam va va'da yo'q.
 | Shu chek-listdan keyin "Menga qo'ng'iroq qiling" | o'sha joyda, PDF berilgach | ha | `magnet_patent_check_call` |
 | Patent kalkulyatori | `/xizmatlar/patent-kalkulyatori` | ha | kalkulyator |
 | Brend diagnostikasi | `/diagnostika` | ha | `diagnostika` yoki havoladagi `source` |
-| Neyming chek-listi (7 sinov) | `/xizmatlar/neyming`, bitta maqola | yo'q | yo'q |
+| Neyming chek-listi (7 sinov) | `/xizmatlar/neyming`, bitta maqola | sahifada ochiq, PDF'i patent formasi orqali | `magnet_patent_check` |
 | "7 ta xato" chek-listi | `/checklist` | yo'q | yo'q |
 
 Navbatda: qadoq uchun "Bosmaxonaga berishdan oldin" chek-listi, keyin diagnostikani bosh sahifa va blogga chiqarish.
@@ -21,17 +21,29 @@ Navbatda: qadoq uchun "Bosmaxonaga berishdan oldin" chek-listi, keyin diagnostik
 
 - Forma: `src/components/sections/patent-name-magnet.tsx`, matni `src/locales/resources/patent-check.json`.
 - PDF matni: `src/locales/resources/patent-check-pdf.json`. O'zgarsa: `node scripts/build-patent-check-pdf.mjs`
-  (fayllar `public/assets/magnets/`; matn sahifaga sig'masa skript to'xtaydi).
+  (PDF `public/magnets/`, muqova `public/assets/magnets/`; matn sahifaga sig'masa skript to'xtaydi).
+  Muqovada faqat dastlabki 2 savol o'qiladi: hammasi ko'rinsa, rasmni saqlab olgan odamga PDF kerak bo'lmaydi.
 - Maqolada joyi: `src/lib/article-split.ts`, o'rtaga eng yaqin bo'lim sarlavhasi oldidan.
 - Manba: 267-II-son Qonun ([o'zbekcha](https://lex.uz/uz/docs/-24925)). 10-modda — rad etish asoslari;
   15-modda — ekspertiza 14-bandni tekshirmaydi; 24-modda — 13- va 14-bandlar bo'yicha 5 yil ichida bekor qilish mumkin.
   Qonun o'zgarsa, matn va undagi sana yangilanadi. Tekshirilgan: 2026-12-24.
 
+## PDF faqat telefon qoldirganga
+
+Egasi 2026-12-24 da shunday dedi. Forma faqat telefon qabul qiladi (Telegram username emas).
+
+- Ariza saqlangach `/api/submit-form` 24 soatlik imzolangan kalit beradi (`pdfKey`, `src/lib/pdf-access.ts`).
+- `/magnets/*` Worker'dan o'tadi (`website-edge-guard.ts`): kalit yo'q, eskirgan yoki soxta bo'lsa, odam formaga yuboriladi.
+- Eski ochiq manzillar (`/assets/neyming-*.pdf`, `/assets/magnets/nom-patent-*.pdf`) ham formaga olib boradi: `public/_redirects`.
+- Yangi PDF ham `public/magnets/`ga qo'yiladi. `/assets/` ichidagi fayl tekshiruvsiz beriladi, test buni ushlaydi.
+- Chegarasi: raqamning formati tekshiriladi, egasi emas (SMS kod yo'q). Repo ochiq, fayllar GitHub'da ko'rinadi.
+- Lokal `next dev`da qulf ishlamaydi, u Worker o'ramida (`scripts/website-security-runtime.cjs`).
+
 ## Arizalar qayerga tushadi
 
 Telefonli ariza Oisha orqali amoCRM'ga ketadi, xato bo'lsa navbatda qayta uriniladi. Sotuvchi manbani lid izohida ko'radi
 (`Manba:`, `Section:`, `Paket:`). Diagnostika ham 2026-12-24 dan shu yo'lda: ungacha u amoCRM'ga to'g'ridan-to'g'ri yozardi,
-productionda esa bunday kalit yo'q. Faqat Telegram username qoldirilgan arizada Oisha yo'li ishlamaydi (telefon talab qiladi),
+productionda esa bunday kalit yo'q. Boshqa formalarda faqat Telegram username qoldirilgan arizada Oisha yo'li ishlamaydi (telefon talab qiladi),
 u Telegram xabari va eski amoCRM yo'liga tayanadi.
 
 **CRM'ga tushmagan ariza.** Raqam CRM'da bir nechta kontaktda bo'lsa, Oisha lid ochmaydi (qaysi biriga yozishni bilmaydi).

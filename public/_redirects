@@ -1,0 +1,10 @@
+# Cloudflare Workers Static Assets: /assets/* Worker'ga kirmaydi, shuning uchun yo'naltirish shu yerda.
+# 2026-12-24 gacha ochiq turgan chek-list PDF'lari endi telefon raqami evaziga beriladi (src/lib/pdf-access.ts).
+/assets/neyming-uz.pdf /xizmatlar/neyming#patent-chek-list 302
+/assets/neyming-ru.pdf /ru/xizmatlar/neyming#patent-chek-list 302
+/assets/neyming-en.pdf /en/xizmatlar/neyming#patent-chek-list 302
+/assets/neyming-zh.pdf /zh/xizmatlar/neyming#patent-chek-list 302
+/assets/magnets/nom-patent-uz.pdf /xizmatlar/neyming#patent-chek-list 302
+/assets/magnets/nom-patent-ru.pdf /ru/xizmatlar/neyming#patent-chek-list 302
+/assets/magnets/nom-patent-en.pdf /en/xizmatlar/neyming#patent-chek-list 302
+/assets/magnets/nom-patent-zh.pdf /zh/xizmatlar/neyming#patent-chek-list 302

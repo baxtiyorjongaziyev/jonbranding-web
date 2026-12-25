@@ -56,7 +56,7 @@ export default async function Page(props: Props) {
         />
         <ServiceLanding content={content} works={works} lang={lang}>
           <NamingChecklist lang={lang} />
-          <PatentNameMagnet lang={lang} placement="neyming" />
+          <PatentNameMagnet lang={lang} placement="neyming" withNaming />
           <RelatedSolutions lang={lang} topic="naming" />
         </ServiceLanding>
         <TopicLinks lang={lang} topic="naming" />
@@ -82,7 +82,7 @@ export default async function Page(props: Props) {
       />
       <NamingClient lang={lang as Locale} translations={dictionary.namingPage} />
       <NamingChecklist lang={lang as Locale} />
-      <PatentNameMagnet lang={lang as Locale} placement="neyming" />
+      <PatentNameMagnet lang={lang as Locale} placement="neyming" withNaming />
       <RelatedSolutions lang={lang as Locale} topic="naming" />
       {facts && labels && (
         <LocalizedServiceFacts lang={lang as Locale} serviceId="naming" copy={facts} labels={labels} />
