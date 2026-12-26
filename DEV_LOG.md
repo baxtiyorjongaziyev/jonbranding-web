@@ -1,3 +1,11 @@
+## 2026-12-26 — GA4 sahifa ko‘rishlari va cookie roziligi
+
+- Google tegini loader har hujjatda bir marta sozlaydi. Ichki o‘tishlarni GA4 Enhanced Measurement kuzatadi. React komponenti endi qayta `config` yubormaydi. `page_viewed` alohida hodisa sifatida saqlandi.
+- Brauzer hodisalari, GTM navbati, GA mijoz ID’si va serverdagi GA4 lead uchun joriy rozilik shart. Arizani yuborish kanali mustaqil ishlaydi.
+- Regressiya testlari yo‘l, query, orqaga qaytish, rad etish, cookie muddati tugashi va o‘qish bloklanishini qamraydi. GA4 oqimi va GTM konteyneri saqlandi.
+- Brauzer Google tegini `GT-PZZS3M84` orqali yuklaydi. Serverdagi Measurement Protocol manzili `G-BTSGJQLMMV` bo‘lib qoladi. Jonli teg testi shu manzilni tasdiqladi.
+- Cloudflare sahifaga cookie tanlovidan oldin teg qo‘shayotgan edi. Faqat asosiy domen va www uchun Worker HTML javobidagi skriptlarni nonce hamda ruxsat etilgan manbalar orqali nazorat qiladi. Yangi mahalliy skript yo‘li qo‘shilsa, ruxsatlar ro‘yxatini tekshiring.
+
 ## 2026-12-26 — 4B asosiy model, markazdagi logo, faqat bepul limit
 
 - Egasi 4B'ni asosiy qilish, logoni ko'k yuza markaziga qo'yish va faqat bepul limitdan foydalanishni so'radi.

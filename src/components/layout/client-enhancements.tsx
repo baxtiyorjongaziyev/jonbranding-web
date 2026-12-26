@@ -1,9 +1,8 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { pageview } from '@/lib/analytics/gtag';
 import { Toaster } from '@/components/ui/toaster';
 import { trackCtaClick, trackEvent, trackMetaPageView } from '@/lib/analytics';
 import LeadModal from '@/components/sales/lead-modal';
@@ -42,24 +41,17 @@ const PwaInstaller = dynamic(() => import('@/components/pwa/pwa-installer'), {
 function AnalyticsTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const isFirstRunRef = useRef(true);
 
   useEffect(() => {
-    // Birinchi yuklanishdagi page_view'ni GA loader'ining `config` chaqiruvi yuboradi;
-    // bu yerda faqat client-side navigatsiyalar — aks holda page_view ikki marta.
-    // Loader initial PageView and route updates share the same deduplication state.
+    // GA4 Enhanced Measurement handles browser history after the loader's one config.
+    // Do not send a second page_view on client-side navigations.
     trackMetaPageView();
-    const isInitialLoad = isFirstRunRef.current;
-    isFirstRunRef.current = false;
     const run = () => {
-      const url = pathname + (searchParams.toString() ? `?${searchParams.toString()}` : '');
-      if (!isInitialLoad) pageview(url);
       trackEvent({
         action: 'page_viewed',
         category: 'Page',
         label: pathname,
         page_path: pathname,
-        page_location: url,
       });
     };
 

@@ -1,7 +1,9 @@
 'use client';
 
+import { consentedCookies, hasAnalyticsConsent } from './consent';
+
 const ADS_CONVERSION_ID = process.env.NEXT_PUBLIC_ADS_CONVERSION_ID || 'AW-389056476';
-export const DEFAULT_GA_ID = 'G-BTSGJQLMMV';
+export { DEFAULT_GA_MEASUREMENT_ID as DEFAULT_GA_ID } from './google-tag';
 
 export type AnalyticsEvent = {
   action: string;
@@ -20,10 +22,8 @@ export const generateEventId = (prefix = 'event') => {
 };
 
 export const getGaClientId = () => {
-  if (typeof document === 'undefined') return undefined;
-
-  const gaCookie = document.cookie
-    .split('; ')
+  const gaCookie = consentedCookies()
+    ?.split(/;\s*/)
     .find((row) => row.startsWith('_ga='))
     ?.split('=')[1];
 
@@ -36,10 +36,8 @@ export const getGaClientId = () => {
 
 // Browser Meta events still require current consent, even if the SDK is already loaded.
 const canTrackMeta = () =>
-  typeof window !== 'undefined' &&
-  typeof document !== 'undefined' &&
+  hasAnalyticsConsent() &&
   /^(www\.)?jonbranding\.uz$/i.test(window.location.hostname) &&
-  /(?:^|;\s*)cookie_consent_accepted=true(?:;|$)/.test(document.cookie) &&
   typeof window.fbq === 'function';
 
 export const trackMetaPageView = () => {
@@ -57,7 +55,8 @@ const trackAmplitudeEvent = (eventName: string, eventProperties?: Record<string,
 };
 
 export const trackEvent = ({ action, category, label, value, ...rest }: AnalyticsEvent) => {
-  if (typeof window === 'undefined') return;
+  // Do not retain activity for GTM to replay after a later acceptance.
+  if (!hasAnalyticsConsent()) return;
 
   const eventPayload = {
     event_category: category,
@@ -120,7 +119,7 @@ export const trackLead = (data: {
   serverTracked?: boolean;
   [key: string]: any;
 }) => {
-  if (typeof window === 'undefined') return;
+  if (!hasAnalyticsConsent()) return;
 
   const { source, value, eventId, serverTracked, ...extraData } = data;
   const leadEventId = eventId || generateEventId('lead');
