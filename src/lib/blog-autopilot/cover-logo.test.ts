@@ -94,6 +94,11 @@ describe('blog cover logo', () => {
     expect(found.cy).toBe(0.5);
   });
 
+  it('refuses a surface whose perspective would flatten the logo', () => {
+    // 2026-12-26 da saytga chiqqan furgon: L shaklidagi plyonkadan topilgan burchaklar (1344x768 → 960x540).
+    expect(place(scene([[[466, 143], [827, 139], [827, 363], [208, 354]]]))).toBeNull();
+  });
+
   it('refuses photos where the logo would look wrong', () => {
     expect(place(scene([])), "ko'k yuza yo'q").toBeNull();
     expect(place(scene([box(450, 200, 60, 80)])), 'juda kichik').toBeNull();

@@ -36,6 +36,8 @@ export interface CloudflareCoverOptions {
   credentials: CloudflareCredentials;
   staticPosts?: StaticPost[];
   dryRun?: boolean;
+  /** Yoqmagan 4B rasmi qayta chiziladigan maqolalar; yangisi chiqmaguncha eskisi turadi. */
+  redo?: string[];
   prepare(bytes: Uint8Array): Promise<Uint8Array | null>;
 }
 
@@ -49,7 +51,9 @@ export async function syncCloudflareCovers(writer: CloudflareCoverWriter, limit:
   const groups = new Map<string, CoverPost[]>();
   for (const post of posts) {
     const key = coverKey(post.slug);
-    groups.set(key, [...(groups.get(key) ?? []), post]);
+    // Faqat avtomat chizgan rasm bekor qilinadi: Drive va qo'lda qo'yilganiga tegilmaydi.
+    const redo = post.coverSource === SOURCE && !post.coverDriveFileId && options.redo?.includes(key);
+    groups.set(key, [...(groups.get(key) ?? []), redo ? { ...post, coverRef: undefined } : post]);
   }
   for (const post of options.staticPosts ?? []) {
     const key = coverKey(post.slug);
@@ -60,7 +64,8 @@ export async function syncCloudflareCovers(writer: CloudflareCoverWriter, limit:
       // Tayyor Drive / qo'lda qo'yilgan rasmga tegilmaydi. 4B tarjimalarining qisman tugagan ishi davom etadi.
       && !group.some((post) => post.coverDriveFileId || (post.coverRef && post.coverSource !== SOURCE))
       && group.some((post) => !post.coverRef))
-    .sort(([, a], [, b]) => Math.max(...b.map((p) => Date.parse(p.date ?? '') || 0)) - Math.max(...a.map((p) => Date.parse(p.date ?? '') || 0)));
+    .sort(([keyA, a], [keyB, b]) => Number(options.redo?.includes(keyB) ?? false) - Number(options.redo?.includes(keyA) ?? false)
+      || Math.max(...b.map((p) => Date.parse(p.date ?? '') || 0)) - Math.max(...a.map((p) => Date.parse(p.date ?? '') || 0)));
   const result: CloudflareCoverResult = { done: [], redraw: [], failed: [], remaining: pending.length, planned: [] };
   for (const [slug, group] of pending.slice(0, Math.max(0, Math.min(10, limit)))) {
     result.planned.push(slug);

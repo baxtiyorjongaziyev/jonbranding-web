@@ -49,6 +49,18 @@ describe('free Cloudflare cover sync', () => {
     expect(w.createIfNotExists).not.toHaveBeenCalled();
   });
 
+  it('redraws a rejected 4B cover first, but never a Drive or manual one', async () => {
+    const w = writer([
+      post({ _id: 'new', slug: 'yangi', date: '2026-12-26' }),
+      post({ _id: 'bad', slug: 'yomon', coverRef: 'image-bad', coverSource: 'cloudflare-4b' }),
+      post({ _id: 'manual', slug: 'manual', coverRef: 'image-manual' }),
+      post({ _id: 'drive', slug: 'drive', coverRef: 'image-drive', coverDriveFileId: 'file:time' }),
+    ]);
+    const result = await run(w, { ...options(), redo: ['yomon', 'manual', 'drive'] });
+    expect(result.done).toEqual(['yomon', 'yangi']);
+    expect(w.patch.mock.calls.map(([id]) => id)).toEqual(['bad', 'new']);
+  });
+
   it('preserves Drive covers, manual covers and the real project photograph', async () => {
     const w = writer([
       post({ coverDriveFileId: 'drive-file:time' }),
