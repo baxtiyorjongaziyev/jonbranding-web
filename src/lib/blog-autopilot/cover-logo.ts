@@ -58,7 +58,9 @@ function blueHue(r: number, g: number, b: number): number {
   const min = Math.min(r, g, b);
   if ((max - min) / max < 0.36) return 0;
   const hue = 240 + (60 * (r - g)) / (max - min);
-  return hue >= 203 && hue <= 246 ? hue : 0;
+  // Kunduzgi yorug'likda kobaltning mayda donalari 200° atrofida: qattiq 203° chegarasi
+  // yuza markazida soxta teshiklar hosil qilib, logoni pastga surib yuborgan.
+  return hue >= 195 && hue <= 246 ? hue : 0;
 }
 
 interface SmallImage {
@@ -237,9 +239,6 @@ function plausible(quad: Quad): boolean {
 }
 
 const WIDTHS = [0.62, 0.54, 0.46, 0.38, 0.31];
-const OFFSETS = [0, -0.05, 0.05, -0.1, 0.1, -0.15, 0.15, -0.2, 0.2, -0.25, 0.25, -0.3, 0.3, -0.35, 0.35];
-/** Markazga eng yaqin joy birinchi. */
-const SPOTS = OFFSETS.flatMap((dx) => OFFSETS.map((dy) => [dx, dy] as Point)).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
 
 /** Logo uchun joy: bo'sh ko'k yuza; topilmasa null. `logoAspect` — logo eni/bo'yi. */
 export function findLogoPlace(image: Raster, logoAspect: number): LogoPlace | null {
@@ -297,26 +296,24 @@ function unevenness(values: number[]): number {
   return Math.sqrt(rest / n) / (mean || 1);
 }
 
-/** Eng katta va markazga eng yaqin bo'sh joy: logo va atrofidagi hoshiya to'liq ko'k va tekis bo'lsin. */
+/** Faqat yuza markazi: kerak bo'lsa logo kichrayadi, markaz yaroqsiz bo'lsa rasm rad etiladi. */
 function fitLogo(matrix: number[], aspect: number, logoAspect: number, lightAt: (x: number, y: number) => number) {
+  const [cx, cy] = [0.5, 0.5];
   for (const width of WIDTHS) {
     const tall = (width * aspect) / logoAspect;
     if (tall > 0.5) continue;
     const halfW = width / 2 + (tall * 0.3) / aspect;
     const halfH = tall * 0.95;
-    for (const [dx, dy] of SPOTS) {
-      const [cx, cy] = [0.5 + dx, 0.5 + dy];
-      if (cx - halfW < 0.03 || cx + halfW > 0.97 || cy - halfH < 0.03 || cy + halfH > 0.97) continue;
-      const values: number[] = [];
-      for (let k = 0; k < (GRID_X + 1) * (GRID_Y + 1); k += 1) {
-        const u = cx + ((k % (GRID_X + 1)) / GRID_X - 0.5) * 2 * halfW;
-        const v = cy + (Math.floor(k / (GRID_X + 1)) / GRID_Y - 0.5) * 2 * halfH;
-        const value = lightAt(...project(matrix, u, v));
-        if (value < 0) break;
-        values.push(value);
-      }
-      if (values.length === (GRID_X + 1) * (GRID_Y + 1) && unevenness(values) <= MAX_UNEVEN) return { cx, cy, width };
+    if (cx - halfW < 0.03 || cx + halfW > 0.97 || cy - halfH < 0.03 || cy + halfH > 0.97) continue;
+    const values: number[] = [];
+    for (let k = 0; k < (GRID_X + 1) * (GRID_Y + 1); k += 1) {
+      const u = cx + ((k % (GRID_X + 1)) / GRID_X - 0.5) * 2 * halfW;
+      const v = cy + (Math.floor(k / (GRID_X + 1)) / GRID_Y - 0.5) * 2 * halfH;
+      const value = lightAt(...project(matrix, u, v));
+      if (value < 0) break;
+      values.push(value);
     }
+    if (values.length === (GRID_X + 1) * (GRID_Y + 1) && unevenness(values) <= MAX_UNEVEN) return { cx, cy, width };
   }
   return null;
 }
