@@ -157,6 +157,10 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
   - Joy topilmasa rasm qo'yilmaydi, maqola navbatda qoladi va rassom qayta chizadi; 2-rasmda ham topilmasa logosiz chiqadi.
     Rad etiladi: qisman to'silgan yuza, cho'zinchoq tasma yoki rulon, buklama, logo ustidan o'tgan qattiq soya.
   - Bitta rasmni kalitsiz sinash: `npx tsx scripts/blog-cover-sync.ts --preview rasm.jpg natija.jpg`.
+- **Bepul rassom sinovi (Cloudflare Workers AI, kuniga 10 000 neyron bepul).** GitHub Actions → **Blog cover trial
+  (Cloudflare AI)**: FLUX.2 klein 9B va 4B bittadan rasm chizadi, natija artifact'da, saytga hech narsa yozilmaydi.
+  Kod: `src/lib/blog-autopilot/cloudflare-image.ts`, `scripts/blog-cover-trial.ts`. `CLOUDFLARE_API_TOKEN` da
+  "Workers AI" ruxsati kerak. Egasi sifatini ma'qullasa, muqova jarayoniga ulanadi.
 - **Zaxira:** generatsiya ishlamasa yoki rasm hali yo'q bo'lsa — chizma muqova
   (`public/images/blog-covers/{belgi}-{1..8}.png`, `src/lib/blog-cover.ts`): xizmat belgini, slug
   variantni tanlaydi.

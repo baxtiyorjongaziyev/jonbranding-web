@@ -1,3 +1,10 @@
+## 2026-12-26 — Blog muqovasi: Cloudflare AI bilan bepul rassom sinovi
+
+- Sabab: muqova chizadigan agent brauzer sessiyasi va kompyuterga bog‘liq, sessiya yopilgani uchun 25 va 26-dekabrda rasm chizilmadi.
+- `src/lib/blog-autopilot/cloudflare-image.ts` Cloudflare Workers AI (FLUX.2 klein 9B va 4B) bilan rasm chizadi. Kunlik bepul limit — 10 000 neyron.
+- «Blog cover trial (Cloudflare AI)» jarayoni faqat qo‘lda ishlaydi: har model bittadan rasm chizadi, logotip bosiladi, natija artifact’da qoladi. Sanity, Drive va saytga hech narsa yozilmaydi.
+- Tekshiruv: `typecheck`, `eslint` va yangi modul testlari o‘tdi. Haqiqiy kalit bilan sinov birlashtirilgandan keyin o‘tkaziladi, saytga ulash egasi sifatini ma’qullagach alohida PR bilan bo‘ladi.
+
 ## 2026-12-23 — Portfolio himoya filtri: belgisiz lid raqamlari ham tozalanadi
 
 - `sanitizePublicText` lid raqamini faqat 👤 belgisi bilan kelganda o‘chirardi: `u` bayrog‘isiz yozilgan `👤?` belgini ixtiyoriy qilmaydi. Endi `Lid: #123`, `Lead #123`, `Lead ID: 45365927`, `Лид: #123` va AmoCRM havolasi belgisiz ham o‘chadi. Xuddi shu xato qo‘ng‘iroq tahlili sarlavhasida ham tuzatildi.
