@@ -1,3 +1,12 @@
+## 2026-12-26 — 4B asosiy model, markazdagi logo, faqat bepul limit
+
+- Egasi 4B'ni asosiy qilish, logoni ko'k yuza markaziga qo'yish va faqat bepul limitdan foydalanishni so'radi.
+- cloudflare-covers.ts: mavjud Actions jarayoniga 4B → logo → Sanity ulanadi; tayyor/manual/Drive rasmlar, tarjimalar, qisman tugagan ish va revision to'qnashuvlari hisobga olinadi. Pullik provayderga o'tish yo'q.
+- cloudflare-image.ts har so'rovdan oldin bepul billing holatini tekshiradi. Tekshiruv noma'lum bo'lsa rasm chizilmaydi. Bepul kunlik chegarani Cloudflare global hisob bo'yicha qo'llaydi. Billing Read ruxsati kerak; tarif va kalitlar o'zgartirilmadi.
+- cover-logo.ts: 203° rang chegarasi haqiqiy 4B suratida markazda soxta teshiklar hosil qilgan. 195° minimum va faqat markazga moslash bilan ayni original suratga logo markazda bosildi.
+- Muqova ishining kesh yangilashi xabarsiz /api/revalidate orqali. Eski BLOG_COVERS=api rasm chaqiruvlari Worker yo'lidan olib tashlandi.
+- Tekshiruvlar va jonli ulanish holati ish yakunida quyiga yoziladi.
+
 ## 2026-12-26 — Blog muqovasi: Cloudflare AI bilan bepul rassom sinovi
 
 - Sabab: muqova chizadigan agent brauzer sessiyasi va kompyuterga bog‘liq, sessiya yopilgani uchun 25 va 26-dekabrda rasm chizilmadi.
