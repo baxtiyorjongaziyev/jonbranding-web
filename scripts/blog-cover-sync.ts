@@ -1,4 +1,5 @@
 // Drive papkasidagi yangi blog muqovalariga original logoni bosib, saytga qo'yadi (docs/BLOG-AVTOMAT.md).
+// Drive'da rasmi yo'q maqolalarga Cloudflare AI chizadi (kunlik bepul limit ichida).
 // GitHub Actions'da ishlaydi (.github/workflows/blog-cover-logo.yml): Worker'ning bepul tarifida CPU yetmaydi.
 //
 //   npx tsx scripts/blog-cover-sync.ts                          — Drive → logo → Sanity
@@ -8,6 +9,8 @@ import { readFileSync } from 'node:fs';
 import { createClient } from '@sanity/client';
 import sharp from 'sharp';
 import { findLogoPlace, printLogo, type LogoMask } from '../src/lib/blog-autopilot/cover-logo';
+import { CLOUDFLARE_COVER_MODELS, drawWithCloudflare } from '../src/lib/blog-autopilot/cloudflare-image';
+import { drawMissingCovers, type DrawnCoverWriter } from '../src/lib/blog-autopilot/drawn-covers';
 import markdownIndex from '../src/lib/blog-markdown-index.json';
 import { DRIVE_COVER_KEY_ENV, syncDriveCovers, type DriveCoverWriter, type DriveSyncResult, type PreparedCover } from '../src/lib/blog-autopilot/drive-covers';
 
@@ -66,6 +69,27 @@ async function reportToSite(result: DriveSyncResult) {
   console.log("::warning::Sayt javob bermadi: muqova kechroq ko'rinadi, Telegram xabari yuborilmadi.");
 }
 
+/** Muqovasiz maqolalarga chizadi. Kalit bo'lmasa — jim o'tmaydi, lekin Drive qismi ishlayveradi. */
+async function drawCovers(writer: DrawnCoverWriter, logo: LogoMask, skip: string[]) {
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
+  const token = process.env.CLOUDFLARE_API_TOKEN?.trim();
+  if (!accountId || !token) {
+    console.log("::warning::CLOUDFLARE_ACCOUNT_ID yoki CLOUDFLARE_API_TOKEN yo'q: rasm chizilmadi.");
+    return null;
+  }
+  const drawn = await drawMissingCovers(writer, {
+    draw: (prompt) => drawWithCloudflare(prompt, CLOUDFLARE_COVER_MODELS['9b'], { accountId, token }),
+    prepare: async (image) => {
+      const printed = await withLogo(image.bytes, logo);
+      return printed && { bytes: printed, mimeType: 'image/jpeg', logo: true };
+    },
+    staticPosts: markdownIndex.uz,
+    skip,
+  });
+  console.log(`Cloudflare AI: qo'yildi ${drawn.done.length}, joy chiqmadi ${drawn.redraw.length}, xato ${drawn.failed.length}, qoldi ${drawn.remaining}`);
+  return drawn;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const logo = await loadLogo();
@@ -103,6 +127,13 @@ async function main() {
     return drawing >= MAX_DRAWINGS ? { ...image, logo: false } : null;
   };
   const result = await syncDriveCovers(writer, PER_RUN, { prepare, staticPosts: markdownIndex.uz });
+
+  // Papkadagi tayyor rasmlar tugagach chiziladi: limit Drive'da rasmi bor maqolaga ketmasin.
+  const drawn = dryRun || result.remaining ? null : await drawCovers(client as unknown as DrawnCoverWriter, logo, result.redraw);
+  if (drawn) {
+    result.done.push(...drawn.done);
+    result.failed.push(...drawn.failed);
+  }
 
   const url = (slug: string) => `${SITE}/blog/${slug}`;
   const lines = [

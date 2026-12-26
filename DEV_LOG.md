@@ -1,3 +1,9 @@
+## 2026-12-26 — Blog muqovasi: bepul rassom avtomatga ulandi
+
+- Drive’da rasmi yo‘q maqolaga muqovani Cloudflare AI (FLUX.2 klein 9B) chizadi: kuniga ko‘pi bilan 6 urinish, logotipga joy chiqmagan rasm saytga qo‘yilmaydi, Drive’dagi rasm ustun qoladi.
+- Kod: `src/lib/blog-autopilot/drawn-covers.ts`, `scripts/blog-cover-sync.ts`, «Blog covers with logo» jarayoni.
+- Tekshiruv: haqiqiy kalit bilan sinovda 9B va 4B bittadan rasm chizdi, logotip bosildi. `typecheck`, `eslint` va blog testlari o‘tdi. Sanity’ga yozish faqat sun’iy mijozda sinaldi.
+
 ## 2026-12-26 — Blog muqovasi: Cloudflare AI bilan bepul rassom sinovi
 
 - Sabab: muqova chizadigan agent brauzer sessiyasi va kompyuterga bog‘liq, sessiya yopilgani uchun 25 va 26-dekabrda rasm chizilmadi.
