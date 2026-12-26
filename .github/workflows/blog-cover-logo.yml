@@ -6,6 +6,13 @@ name: Blog covers with logo
 # (2026-12-24: 05:23 va 07:23 UTC 08:05 gacha ishlamadi), shuning uchun 10:23-20:23 orasida har soat urinadi.
 # Yangi rasm bo'lmasa hech narsa yozmaydi va xabar yubormaydi.
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/blog-cover-logo.yml'
+      - 'scripts/blog-cover-sync.ts'
+      - 'src/lib/blog-autopilot/cloudflare-*.ts'
+      - 'src/lib/blog-autopilot/cover-logo.ts'
   schedule:
     - cron: '23 5-15 * * *'
   workflow_dispatch:
@@ -34,10 +41,22 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: Print the logo and publish covers
+      - name: Generate free 4B covers with a centred logo
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: npx --no-install tsx scripts/blog-cover-sync.ts --cloudflare $DRY_RUN
+      - name: Sync available Drive covers
+        if: ${{ !cancelled() }}
         env:
           BLOG_COVER_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: npx --no-install tsx scripts/blog-cover-sync.ts $DRY_RUN
+        run: |
+          if [ -n "$BLOG_COVER_SERVICE_ACCOUNT_JSON" ]; then
+            npx --no-install tsx scripts/blog-cover-sync.ts --quiet $DRY_RUN
+          fi

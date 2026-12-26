@@ -10,6 +10,8 @@ import sharp from 'sharp';
 import { findLogoPlace, printLogo, type LogoMask } from '../src/lib/blog-autopilot/cover-logo';
 import markdownIndex from '../src/lib/blog-markdown-index.json';
 import { DRIVE_COVER_KEY_ENV, syncDriveCovers, type DriveCoverWriter, type DriveSyncResult, type PreparedCover } from '../src/lib/blog-autopilot/drive-covers';
+import { syncCloudflareCovers, type CloudflareCoverWriter } from '../src/lib/blog-autopilot/cloudflare-covers';
+import { requireCloudflareFreePlan } from '../src/lib/blog-autopilot/cloudflare-image';
 
 const SITE = 'https://www.jonbranding.uz';
 /** GitHub IP'lariga www ba'zan 403 (challenge) beradi — cron-cloudflare.yml bilan bir xil zaxira. */
@@ -48,9 +50,20 @@ async function withLogo(bytes: Uint8Array, logo: LogoMask): Promise<Buffer | nul
  * Sayt keshini yangilaydi va egasiga Telegram xabarini yuboradi — ikkalasini Worker qiladi: Telegram kaliti o'sha yerda,
  * GitHub'da yo'q. `covers=1` shart: usiz /api/blog-agent maqola yozishga o'tib ketadi.
  */
-async function reportToSite(result: DriveSyncResult) {
+async function reportToSite(result: Pick<DriveSyncResult, 'done' | 'plain'>, quiet = false) {
   const secret = process.env.CRON_SECRET?.trim();
   if (!secret) return console.log("::warning::CRON_SECRET yo'q: sayt keshi yangilanmadi, Telegram xabari yuborilmadi.");
+  if (quiet) {
+    // Mavjud cache-only API: maqola/Drive ishlovi va tashqi xabar yuborish yo'q.
+    for (const origin of [SITE, WORKER]) {
+      const response = await fetch(`${origin}/api/revalidate`, {
+        method: 'POST', headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tags: ['sanity:post', 'sanity:all'] }), redirect: 'manual', signal: AbortSignal.timeout(60_000),
+      }).catch(() => null);
+      if (response?.ok && (await response.json().catch(() => null))?.ok === true) return console.log('Muqova keshi yangilandi.');
+    }
+    return console.log("::warning::Muqova saqlandi, lekin sayt keshi yangilanmadi.");
+  }
   const query = new URLSearchParams({
     covers: '1',
     logo: result.done.filter((slug) => !result.plain.includes(slug)).join(','),
@@ -83,11 +96,25 @@ async function main() {
   const dryRun = args.includes('--dry-run');
   const token = process.env.SANITY_TOKEN?.trim();
   if (!token && !dryRun) throw new Error("SANITY_TOKEN yo'q");
+  const client = createClient({ projectId: 'h6ymmj0v', dataset: 'production', apiVersion: '2024-04-14', token, useCdn: false, perspective: 'raw' });
+  if (args.includes('--cloudflare')) {
+    const credentials = { accountId: process.env.CLOUDFLARE_ACCOUNT_ID?.trim() ?? '', token: process.env.CLOUDFLARE_API_TOKEN?.trim() ?? '' };
+    if (!credentials.accountId || !credentials.token) throw new Error('Cloudflare AI kalitlari sozlanmagan');
+    // --dry-run billing va navbatni tekshiradi, rasm chizmaydi va hech narsa yozmaydi.
+    await requireCloudflareFreePlan(credentials);
+    const result = await syncCloudflareCovers(client as unknown as CloudflareCoverWriter, PER_RUN, {
+      credentials, dryRun, staticPosts: markdownIndex.uz, prepare: (bytes) => withLogo(bytes, logo),
+    });
+    console.log(`${dryRun ? 'Sinov: ' : ''}4B: reja ${result.planned.length}, qo'yildi ${result.done.length}, qayta chizilsin ${result.redraw.length}, xato ${result.failed.length}, navbatda ${result.remaining}`);
+    for (const item of result.failed) console.log(`::warning::${clean(item.file)}: ${clean(item.error)}`);
+    if (!dryRun && result.done.length) await reportToSite({ done: result.done, plain: [] }, true);
+    if (result.failed.length) process.exitCode = 1;
+    return;
+  }
   if (!process.env[DRIVE_COVER_KEY_ENV]?.trim()) throw new Error(`${DRIVE_COVER_KEY_ENV} yo'q`);
   // Papka manzili bitta joyda turadi: wrangler.jsonc.
   process.env.BLOG_COVER_DRIVE_FOLDER_ID ||= JSON.parse(readFileSync('wrangler.jsonc', 'utf8')).vars.BLOG_COVER_DRIVE_FOLDER_ID;
 
-  const client = createClient({ projectId: 'h6ymmj0v', dataset: 'production', apiVersion: '2024-04-14', token, useCdn: false, perspective: 'raw' });
   const writer = (dryRun
     ? {
         fetch: client.fetch.bind(client),
@@ -113,7 +140,7 @@ async function main() {
   console.log(`${dryRun ? 'Sinov: ' : ''}qo'yildi ${result.done.length}, qayta chizilsin ${result.redraw.length}, xato ${result.failed.length}, navbatda ${result.remaining}`);
   for (const line of [...lines, ...result.redraw.map((slug) => `qayta chizilsin: ${slug}`)]) console.log(clean(line));
   if (dryRun) return;
-  if (result.done.length) await reportToSite(result);
+  if (result.done.length) await reportToSite(result, args.includes('--quiet'));
   if (result.failed.length) process.exitCode = 1;
 }
 

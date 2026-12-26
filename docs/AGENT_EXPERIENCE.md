@@ -128,3 +128,8 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi:** ekranda yo'q da'vo ("100% pul qaytarish") sahifa manbasida bor.
 - **Sabab:** `dictionary.atelier` kabi butun bo'lim klient komponentga prop bo'lib berilsa, Next uning hamma kalitini RSC ma'lumotiga yozadi.
 - **Saboq:** ishlatilmaydigan kalitni lug'atdan o'chiring. O'chirishdan oldin destrukturizatsiyani ham qidiring (`const { faq } = dictionary`): `getDictionary` `any` qaytaradi, `tsc` buni ko'rmaydi, faqat test ko'rsatdi.
+
+### 4B muqovasida logotip pastga siljishi (2026-12-26)
+- **Belgi:** ko‘k varaq bo‘sh bo‘lsa ham logo markazdan pastga tushadi.
+- **Saboq:** katta logotipga joy qidirishni markazdan siljishdan ustun qo‘ymang. Kobaltning yorug‘likdagi donalari 203° hue chegarasidan pastga tushishi mumkin: bu maskada soxta teshiklar hosil qiladi. 195° minimum bilan markazda kichraytirish yoki rasmni rad etish ishlatiladi.
+- **Dalil:** 17904171985 artifact’dagi original 4b.jpg bilan lokal preview markazga tushdi; cover-logo.test.ts — daylight hue va centre-shadow regressiyalari.

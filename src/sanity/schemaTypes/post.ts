@@ -70,6 +70,12 @@ export const post = defineType({
       readOnly: true,
     }),
     defineField({
+      name: 'coverSource',
+      title: 'Cover generator',
+      type: 'string',
+      readOnly: true,
+    }),
+    defineField({
       name: 'publishedAt',
       title: 'Published at',
       type: 'datetime',
