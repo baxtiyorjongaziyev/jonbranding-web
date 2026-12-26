@@ -11,6 +11,7 @@ export const blogCover = defineType({
     defineField({ name: 'coverImage', title: 'Blog cover (auto)', type: 'image', options: { hotspot: true } }),
     defineField({ name: 'coverGeneratedAt', title: 'Cover generated at', type: 'datetime', readOnly: true }),
     defineField({ name: 'coverDriveFileId', title: 'Cover source (Google Drive)', type: 'string', readOnly: true }),
+    defineField({ name: 'coverSource', title: 'Cover generator', type: 'string', readOnly: true }),
   ],
   preview: { select: { title: 'title', subtitle: 'slug.current', media: 'coverImage' } },
 })
