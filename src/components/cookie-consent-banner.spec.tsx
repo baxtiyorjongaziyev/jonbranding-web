@@ -28,6 +28,12 @@ describe('CookieConsentBanner', () => {
     window.removeEventListener('cookie-consent-accepted', listener)
   })
 
+  it('asks again when a malformed choice starts with true', () => {
+    document.cookie = 'cookie_consent_accepted=trueish; path=/'
+    render(<CookieConsentBanner />)
+    expect(screen.getByRole('dialog')).toBeTruthy()
+  })
+
   it('records acceptance and notifies the analytics loader', () => {
     const listener = vi.fn()
     window.addEventListener('cookie-consent-accepted', listener)

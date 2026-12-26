@@ -41,7 +41,7 @@ const copy = {
 
 function readChoice(): Choice | null {
   try {
-    const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${COOKIE_CONSENT_KEY}=(true|false)`));
+    const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${COOKIE_CONSENT_KEY}=(true|false)(?:;|$)`));
     return match ? (match[1] as Choice) : null;
   } catch {
     return null;

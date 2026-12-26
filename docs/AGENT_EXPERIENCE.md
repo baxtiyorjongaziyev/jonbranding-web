@@ -16,6 +16,10 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+- **Belgi** — rozilik berilmasdan GA4 so‘rovi chiqadi yoki ichki o‘tishda qayta `config` chaqiriladi (2026-12-26).
+- **Saboq** — Google tegini bir marta yuklang. History kuzatuvi yoqilgan bo‘lsa, React ichida GA4’ni qayta sozlamang. DataLayer, mijoz identifikatori va serverdagi Measurement Protocol uchun ham rozilikni tekshiring.
+- **Dalil** — `client-enhancements.test.tsx`, `ga-consent-regression.test.ts`, `analytics-delivery.test.ts` va `website-response-security.test.ts`.
+
 - **Belgi:** Sanity'ga rasm yuklash `Request body must be a string, buffer or stream, got object` bilan yiqiladi (2026-12-24).
 - **Saboq:** `assets.upload` ga `Blob` emas, `Buffer` bering: Node'dagi `@sanity/client` Blob'ni rad etadi. Yuklashni soxta `upload` bilan emas, haqiqiy mijoz va lokal server bilan sinang.
 - **Dalil:** GitHub Actions run 51541864859, `src/lib/blog-autopilot/asset-upload.test.ts`.

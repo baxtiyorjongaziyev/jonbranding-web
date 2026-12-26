@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import { normalizePhone } from './lead-contact.ts';
+import { DEFAULT_GA_MEASUREMENT_ID } from './analytics/google-tag';
 import { deliverOishaCapi } from './oisha-capi-delivery';
 
 const UZS_TO_USD_RATE = 1 / 12700;
-const DEFAULT_GA_MEASUREMENT_ID = 'G-BTSGJQLMMV';
 const DEFAULT_META_PIXEL_ID = '1134785364752294';
 
 type AnalyticsEnvironment = Record<string, string | undefined>;
@@ -192,7 +192,7 @@ export async function runAnalyticsDeliveries(
       })
     : Promise.resolve(skipped());
 
-  const ga4Promise = gaApiSecret
+  const ga4Promise = gaApiSecret && data.analyticsConsent === true
     ? deliver(() => fetcher(
         `https://www.google-analytics.com/mp/collect?measurement_id=${gaMeasurementId}&api_secret=${gaApiSecret}`,
         {
@@ -214,7 +214,7 @@ export async function runAnalyticsDeliveries(
           }),
         },
       ))
-    : Promise.resolve(skipped());
+    : Promise.resolve(skipped(gaApiSecret ? 'consent_required' : 'not_configured'));
 
   const n8nPromise = n8nWebhookUrl
     ? deliver(() => fetcher(n8nWebhookUrl, {
