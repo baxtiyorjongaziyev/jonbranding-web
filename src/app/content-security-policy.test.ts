@@ -42,7 +42,7 @@ describe('Content-Security-Policy', () => {
     const csp = await readCsp();
     for (const url of [
       'https://www.googletagmanager.com/gtm.js?id=GTM-5GRQBW84',
-      'https://www.googletagmanager.com/gtag/js?id=G-BTSGJQLMMV',
+      'https://www.googletagmanager.com/gtag/js?id=GT-PZZS3M84',
       'https://www.clarity.ms/tag/w7knsud9mg',
       'https://static.hotjar.com/c/hotjar-6527829.js?sv=6',
       'https://connect.facebook.net/en_US/fbevents.js',

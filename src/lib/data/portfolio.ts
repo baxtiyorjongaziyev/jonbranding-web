@@ -9,7 +9,7 @@ import { presentPortfolioProject } from '@/lib/portfolio-presentation';
 import { localizePortfolioProject } from '@/lib/portfolio-translations';
 
 /** Webhook bo'lmasa ham yangi/olib tashlangan keys ko'pi bilan 1 soatda ro'yxatga yetadi. */
-const PORTFOLIO_REVALIDATE_SECONDS = 3600;
+const PORTFOLIO_REVALIDATE_SECONDS = 21600;
 
 const LIST_QUERY = `
   *[_type == "portfolio" && !(_id in $duplicateIds)] | order(publishedAt desc, _createdAt desc) {

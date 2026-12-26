@@ -67,13 +67,31 @@ describe('blog cover logo', () => {
     expect(data[(row + 390) * 3]).toBeGreaterThan(data[(row + 570) * 3] + 20);
   });
 
-  it('moves the logo off a hard shadow or a fold instead of printing across it', () => {
-    const found = place(scene([box(300, 120, 360, 280)], (x) => (x < 480 ? 1 : 0.6)))!;
-    const right = 300 + (found.cx + found.width / 2) * 360;
-    const left = 300 + (found.cx - found.width / 2) * 360;
-    expect(right < 480 || left > 480).toBe(true);
+  it('rejects a hard shadow across the centre instead of moving the logo off-centre', () => {
+    expect(place(scene([box(300, 120, 360, 280)], (x) => (x < 480 ? 1 : 0.6)))).toBeNull();
     // Yuza mayda bo'laklarga bo'lingan: logoga tekis joy qolmaydi.
     expect(place(scene([box(300, 120, 360, 280)], (x) => (Math.floor(x / 45) % 2 ? 1 : 0.55)))).toBeNull();
+  });
+
+  it('shrinks the centred logo when a larger logo would cross an edge shadow', () => {
+    const found = place(scene([box(300, 120, 360, 280)], (x) => x < 390 ? 0.6 : 1))!;
+    expect(found).not.toBeNull();
+    expect(found.cx).toBe(0.5);
+    expect(found.cy).toBe(0.5);
+    expect(found.width).toBeLessThan(0.62);
+  });
+
+  it('keeps the centre when daylight shifts the blue hue below 203 degrees', () => {
+    const image = scene([box(300, 120, 360, 280)]);
+    for (let i = 0; i < image.data.length; i += 3) {
+      if (image.data[i] !== BLUE[0]) continue;
+      const colour = i % 9 ? [30, 110, 150] : [30, 120, 155];
+      colour.forEach((value, c) => { image.data[i + c] = value; });
+    }
+    const found = place(image)!;
+    expect(found).not.toBeNull();
+    expect(found.cx).toBe(0.5);
+    expect(found.cy).toBe(0.5);
   });
 
   it('refuses photos where the logo would look wrong', () => {

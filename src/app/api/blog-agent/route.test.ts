@@ -97,19 +97,20 @@ describe('/api/blog-agent autopilot', () => {
 
     process.env.BLOG_COVERS = 'api';
     await call();
-    expect(imageCalls().length).toBeGreaterThan(0);
+    await call('?covers=3');
+    expect(imageCalls()).toHaveLength(0);
   });
 
   it('tells the owner where the cover comes from, or which secret is missing', async () => {
     mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('', topic.serviceHref));
     process.env.BLOG_COVER_DRIVE_FOLDER_ID = '1AbCdEfGhIjKlMnOpQrStUv';
     await call();
-    expect(telegramTexts()[0]).toMatch(/Muqova: .*BLOG_COVER_SERVICE_ACCOUNT_JSON/);
+    expect(telegramTexts()[0]).toMatch(/Muqova: .*Cloudflare 4B/);
 
     fetchMock.mockClear();
     process.env.BLOG_COVER_SERVICE_ACCOUNT_JSON = '{"client_email":"bot@x.iam","private_key":"key"}';
     await call();
-    expect(telegramTexts()[0]).toMatch(/Muqova: .*Drive papkasidan/);
+    expect(telegramTexts()[0]).toMatch(/Muqova: .*Cloudflare 4B/);
     expect(telegramTexts()[0]).not.toContain('BLOG_COVER_SERVICE_ACCOUNT_JSON');
   });
 

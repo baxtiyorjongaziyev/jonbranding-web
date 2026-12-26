@@ -325,7 +325,8 @@ export async function coverQueue(
   const posts = await reader.fetch<QueuePost[]>(
     `*[_type in ["post", "blogCover"] && !(_id in path("drafts.**")) && defined(slug.current)]{
       title, "slug": slug.current, language, relatedService, keywords,
-      "date": coalesce(publishedAt, _createdAt), "covered": defined(coverDriveFileId) }`,
+      "date": coalesce(publishedAt, _createdAt),
+      "covered": defined(coverDriveFileId) || (defined(coverImage.asset._ref) && coverSource == "cloudflare-4b") }`,
   );
   // Bir maqola — bitta rasm: tarjimalar navbatda takrorlanmasin, sarlavha imkon qadar o'zbekcha.
   const groups = new Map<string, QueuePost & { covered: boolean }>();

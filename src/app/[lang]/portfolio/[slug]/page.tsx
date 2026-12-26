@@ -9,7 +9,7 @@ import PortfolioDetailClient from '@/components/portfolio-detail-client';
 import { caseSeoTitle } from '@/lib/case-naming';
 import { getPageAlternates, pageTitle, ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 type Props = {
   params: Promise<{ lang: string; slug: string }>;

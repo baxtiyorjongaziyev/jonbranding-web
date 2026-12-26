@@ -12,6 +12,25 @@ const lead = {
 };
 
 describe('analytics delivery monitoring', () => {
+  it.each([false, undefined, 'true'])('skips GA4 without explicit consent (%s) and keeps lead delivery', async (analyticsConsent) => {
+    const fetcher = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+    const webhook = 'https://example.invalid/lead';
+    const report = await runAnalyticsDeliveries({ ...lead, analyticsConsent }, {
+      env: { GA_API_SECRET: 'synthetic', N8N_WEBHOOK_URL: webhook }, fetcher,
+    });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(fetcher.mock.calls[0][0]).toBe(webhook);
+    expect(report.channels.ga4).toMatchObject({ state: 'skipped', reason: 'consent_required' });
+    expect(report.channels.n8n.state).toBe('delivered');
+    expect(report.ok).toBe(true);
+  });
+
+  it('uses the measurement destination for consented server-side GA4 leads', async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+    const report = await runAnalyticsDeliveries(lead, { env: { GA_API_SECRET: 'synthetic' }, fetcher });
+    expect(report.channels.ga4.state).toBe('delivered');
+    expect(new URL(fetcher.mock.calls[0][0]).searchParams.get('measurement_id')).toBe('G-BTSGJQLMMV');
+  });
 
   it('direct CAPI uses a supported Graph API version and preserves the exact event ID', async () => {
     const fetcher = vi.fn().mockResolvedValue(new Response('{"events_received":1}'));
