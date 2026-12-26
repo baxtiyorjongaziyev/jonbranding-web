@@ -1,6 +1,7 @@
 name: Blog covers with logo
 
 # Drive papkasidagi yangi blog muqovalariga original logoni bosib, saytga qo'yadi.
+# Papkada rasmi yo'q maqolalarga Cloudflare AI chizadi: kuniga ko'pi bilan 6 ta, bepul limit ichida.
 # Kod: scripts/blog-cover-sync.ts. Batafsil: docs/BLOG-AVTOMAT.md ("Muqovadagi logo").
 # Rassom rasmni ertalab ~10:05 (Toshkent) da saqlaydi. GitHub cron soatlab kechikadi yoki tashlab ketadi
 # (2026-12-24: 05:23 va 07:23 UTC 08:05 gacha ishlamadi), shuning uchun 10:23-20:23 orasida har soat urinadi.
@@ -39,5 +40,7 @@ jobs:
           BLOG_COVER_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: npx --no-install tsx scripts/blog-cover-sync.ts $DRY_RUN

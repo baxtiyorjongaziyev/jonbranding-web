@@ -42,7 +42,7 @@ export interface DriveCoverWriter extends CoverWriter {
 }
 
 /** Muqovasi ataylab haqiqiy loyiha surati bo'lgan maqola (getBlogCoverImage) — navbatga qo'yilmaydi. */
-const KEEP_OWN_IMAGE = new Set(['dokonga-nom-tanlash']);
+export const KEEP_OWN_IMAGE = new Set(['dokonga-nom-tanlash']);
 
 /** Manzili boshqa bo'lgan inglizcha va xitoycha tarjimalar (ruschalari — `translatedBlogSlug` da). */
 const OTHER_SLUGS: Record<string, string> = {
@@ -55,7 +55,7 @@ const OTHER_SLUGS: Record<string, string> = {
 };
 
 /** Manzili boshqa bo'lgan tarjima ham o'zbekcha maqola bilan bitta rasmni oladi. */
-const coverKey = (slug: string) => {
+export const coverKey = (slug: string) => {
   const key = slug.toLowerCase();
   return OTHER_SLUGS[key] ?? translatedBlogSlug('uz', key);
 };
