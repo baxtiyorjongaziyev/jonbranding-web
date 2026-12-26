@@ -115,6 +115,35 @@ Telegram'ga xabar yuboradi — `topics.ts`ga yangi seed qo'shing.
 
 ## Muqova
 
+### Asosiy model: Cloudflare FLUX.2 klein 4B (2026-12-26)
+
+Egasi 4B sinovini ma'qulladi. Mavjud **Blog covers with logo** Actions jarayoni har soat
+10:23–20:23 (Toshkent) muqovasi yo'q maqolalarni 4B bilan chizadi, original logoni
+ko'k yuzaning aynan markaziga bosadi va Sanity'ga joylaydi. Bitta ishga tushishda 10 tagacha.
+Markazdagi joy yetmasa logo kichrayadi; markaz to'silgan yoki notekis bo'lsa rasm
+rad etiladi. Logosiz muqova bu yo'l orqali e'lon qilinmaydi.
+
+- Faqat bepul Workers hisobi: har generatsiyadan oldin Cloudflare subscriptions API
+  to'liq tekshiriladi. Token uchun **Billing Read** va **Workers AI** ruxsatlari kerak.
+  Pullik/noma'lum obuna, bo'lingan ro'yxat yoki tekshiruv xatosida generatsiya boshlanmaydi.
+  Hech qanday tarif/obuna/kalit avtomatik o'zgartirilmaydi.
+- Bepul 10 000 neyron/kun chegarasini Cloudflare hisob bo'yicha qo'llaydi; boshqa
+  AI ishlari ham shu limitni sarflaydi. Tugaganda so'rov rad etiladi va navbat saqlanadi.
+  Limit 00:00 UTC / 05:00 Toshkentda yangilanadi. 4B 1344×768 rasm ≈104.2 neyron
+  (1 MP minimum, rasmiy narx sahifasi 2026-12-23). Bu hisob-kitob, haqiqiy metrikasi emas.
+- 9B, OpenAI va Gemini rasm API'siga avtomatik o'tish yo'q. Worker'dagi eski
+  BLOG_COVERS=api sozlamasi ham endi pullik rasm API'sini faollashtirmaydi.
+- Tayyor Drive va qo'lda qo'yilgan rasmlar saqlanadi. 4B muqovasi coverSource=cloudflare-4b
+  bilan belgilanadi; Drive belgisi to'qib yozilmaydi. Bitta asset barcha tarjimalarga
+  qo'yiladi, qisman xatodan keyingi urinish uni qayta chizmaydi. Sanity revision sharti
+  generatsiya paytida kelgan Drive yoki tahrirni bosib ketishdan himoya qiladi.
+- Cache-only /api/revalidate orqali kesh yangilanadi; bu jarayon tashqi xabar yubormaydi.
+- Kalitsiz logo sinovi: node --import tsx scripts/blog-cover-sync.ts --preview input.jpg output.jpg.
+- Faqat billing/navbat tekshiruvi: node --import tsx scripts/blog-cover-sync.ts --cloudflare --dry-run.
+  Bu rejim rasm generatsiyasi va Sanity yozuvlarini bajarmaydi.
+
+Quyidagi obuna/API bo'limlari eski yo'llarning texnik ma'lumotlari; joriy asosiy yo'l yuqorida.
+
 Har maqola fotosuratga o'xshash, bitta uslubdagi muqova oladi: yorug' fon, haqiqiy buyumlar,
 bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
 
