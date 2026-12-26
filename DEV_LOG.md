@@ -5,8 +5,8 @@
 - cloudflare-image.ts har so'rovdan oldin bepul billing holatini tekshiradi. Tekshiruv noma'lum bo'lsa rasm chizilmaydi. Bepul kunlik chegarani Cloudflare global hisob bo'yicha qo'llaydi. Billing Read ruxsati kerak; tarif va kalitlar o'zgartirilmadi.
 - cover-logo.ts: 203° rang chegarasi haqiqiy 4B suratida markazda soxta teshiklar hosil qilgan. 195° minimum va faqat markazga moslash bilan ayni original suratga logo markazda bosildi.
 - Muqova ishining kesh yangilashi xabarsiz /api/revalidate orqali. Eski BLOG_COVERS=api rasm chaqiruvlari Worker yo'lidan olib tashlandi.
-- Tekshiruv: typecheck, lint, to‘liq verify (163 fayl / 1497 test) va 56 tegishli regressiya testi o‘tdi. Bir vaqtda ishlagan verify:fast da uchta 5 soniyalik timeout kuzatildi; alohida qayta tekshiruv bajarilmoqda. Lokal production build tashqi shrift so‘rovida socket hang up bilan qayta urinmoqda.
-- Jonli holat: kod codex/cloudflare-4b-free-covers branch’iga joylandi. PR orqali main’ga ulash hali bajarilmadi; foydalanuvchining tashqi PR yozuvi uchun tasdig‘i kutilmoqda. Billing Read ruxsati va bepul tarif jonli muhitda hali tekshirilmagan.
+- Tekshiruv: typecheck, lint, to‘liq verify (163 fayl / 1497 test) va 56 tegishli regressiya testi o‘tdi. Bir vaqtda ishlagan verify:fast da uchta 5 soniyalik timeout kuzatildi; alohida qayta tekshiruvda 1497 testning barchasi o‘tdi. Lokal production build tashqi shrift so‘rovida socket hang up bilan qayta urinmoqda.
+- Jonli holat: kod codex/cloudflare-4b-free-covers branch’iga joylandi. Foydalanuvchi PR va CI o‘tgach main’ga ulashni tasdiqladi; PR #564 ochildi. Muqova kodi main’ga birlashganda mavjud workflow ilk ishni avtomatik bajaradi. CI va jonli natija kutilmoqda. Billing Read ruxsati va bepul tarif jonli muhitda hali tekshirilmagan.
 
 ## 2026-12-26 — Blog muqovasi: Cloudflare AI bilan bepul rassom sinovi
 
