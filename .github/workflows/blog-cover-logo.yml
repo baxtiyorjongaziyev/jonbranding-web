@@ -6,6 +6,13 @@ name: Blog covers with logo
 # (2026-12-24: 05:23 va 07:23 UTC 08:05 gacha ishlamadi), shuning uchun 10:23-20:23 orasida har soat urinadi.
 # Yangi rasm bo'lmasa hech narsa yozmaydi va xabar yubormaydi.
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/blog-cover-logo.yml'
+      - 'scripts/blog-cover-sync.ts'
+      - 'src/lib/blog-autopilot/cloudflare-*.ts'
+      - 'src/lib/blog-autopilot/cover-logo.ts'
   schedule:
     - cron: '23 5-15 * * *'
   workflow_dispatch:
