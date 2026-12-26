@@ -22,6 +22,19 @@ it.each(locales)('describes the free consultation and opens it from the hero in 
 });
 
 describe('AtHero LCP media', () => {
+  it('removes the showcase and controls when the last featured case is unpublished', () => {
+    const onOpen = vi.fn();
+    const { rerender } = render(<AtHero onOpen={onOpen} portfolioImages={[
+      { src: '/first.webp', name: 'Rash Milk', year: '2026', slug: 'rashmilk' },
+    ]} />);
+    expect(screen.getByRole('link', { name: /Rash Milk/ })).toBeInTheDocument();
+    rerender(<AtHero onOpen={onOpen} portfolioImages={[]} />);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Keyslar slayderi')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Premium brend/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+  });
+
   it('renders one stable preloaded hero image at optimized quality', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0);
     render(

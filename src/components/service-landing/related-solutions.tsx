@@ -28,7 +28,9 @@ const options = {
   packaging: ['food', 'rashMilk'],
 } as const;
 
-const RelatedSolutions: FC<{ lang: Locale; topic: keyof typeof options }> = ({ lang, topic }) => {
+const RelatedSolutions: FC<{ lang: Locale; topic: keyof typeof options; showRashMilk?: boolean }> = ({
+  lang, topic, showRashMilk = false,
+}) => {
   const dictionary = copy[lang];
   const { title, body } = dictionary[topic];
 
@@ -39,7 +41,9 @@ const RelatedSolutions: FC<{ lang: Locale; topic: keyof typeof options }> = ({ l
           <h2 id="related-solutions" className="text-balance text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
             {title}
           </h2>
-          <p className="mt-4 leading-relaxed text-neutral-600">{body}</p>
+          {(topic !== 'packaging' || showRashMilk) && (
+            <p className="mt-4 leading-relaxed text-neutral-600">{body}</p>
+          )}
         </div>
         <div>
           {topic === 'packaging' && (
@@ -57,6 +61,7 @@ const RelatedSolutions: FC<{ lang: Locale; topic: keyof typeof options }> = ({ l
           )}
           <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
             {options[topic].map((key) => {
+              if (key === 'rashMilk' && !showRashMilk) return null;
               return (
                 <li key={key}>
                   <Link

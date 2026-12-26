@@ -1,13 +1,15 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { generateMetadata, generateStaticParams } from '@/app/[lang]/xizmatlar/[solution]/page';
-import SolutionPage from '@/components/solutions/solution-page';
+import Page, { generateMetadata, generateStaticParams } from '@/app/[lang]/xizmatlar/[solution]/page';
+import { fetchAllPortfolioSlugs } from '@/lib/data/portfolio';
 import { getLocalizedPath, locales } from '@/lib/i18n/locale';
 import { getPageAlternates } from '@/lib/seo';
 import { getSalesContent } from '@/lib/sales-content';
 import { getServiceFact } from '@/lib/service-pages/localized-facts';
 import { solutionContent, solutionLinks, solutionPath, solutionSlugs } from './catalog';
 import { servicePrice } from './price';
+
+vi.mock('@/lib/data/portfolio', () => ({ fetchAllPortfolioSlugs: vi.fn() }));
 
 describe('Search intent pages', () => {
   it('enumerates the four distinct, linked solutions', () => {
@@ -16,18 +18,41 @@ describe('Search intent pages', () => {
   });
 
   for (const lang of locales) {
+    it(`removes unpublished proof from ${lang} content, structured data and social previews`, async () => {
+      const solution = 'kafe-va-restoran-brendingi';
+      const params = Promise.resolve({ lang, solution } as const);
+      const { projects, copy } = solutionContent(lang, solution);
+      vi.mocked(fetchAllPortfolioSlugs).mockResolvedValue([projects[1].slug]);
+      const html = renderToStaticMarkup(await Page({ params }));
+      const metadata = JSON.stringify(await generateMetadata({ params }));
+      expect(html).not.toContain(projects[0].name);
+      expect(metadata).not.toContain(projects[0].name);
+      expect(metadata).toContain(projects[1].image);
+      expect(html).toContain(getLocalizedPath(lang, '/portfolio/' + projects[1].slug));
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      expect(doc.querySelector('figcaption')?.textContent).toBe(copy.cases[1]);
+
+      vi.mocked(fetchAllPortfolioSlugs).mockResolvedValue([]);
+      const empty = renderToStaticMarkup(await Page({ params }));
+      expect(empty).not.toContain('/portfolio/');
+      expect(empty).not.toContain('<figure');
+      expect(empty).toContain('id="prices"');
+      expect(JSON.stringify(await generateMetadata({ params }))).toContain('/images/cms/og-image.jpeg');
+    });
+
     it(`shows each ${lang} offer, its proof, localized prices and matching structured data`, async () => {
       const headings = new Set<string>();
       const directory = solutionLinks(lang);
       for (const solution of solutionSlugs) {
         const { copy, services, projects, packageId } = solutionContent(lang, solution);
+        vi.mocked(fetchAllPortfolioSlugs).mockResolvedValue(projects.map(p => p.slug));
         const path = solutionPath(solution);
         expect(directory).toContainEqual({ href: path, label: copy.link });
         const metadata = await generateMetadata({ params: Promise.resolve({ lang, solution }) });
         expect(metadata.alternates).toEqual(getPageAlternates(lang, path));
         expect(metadata.description).toEqual(copy.description);
         const doc = new DOMParser().parseFromString(
-          renderToStaticMarkup(<SolutionPage lang={lang} slug={solution} />), 'text/html'
+          renderToStaticMarkup(await Page({ params: Promise.resolve({ lang, solution }) })), 'text/html'
         );
         expect(doc.querySelectorAll('h1')).toHaveLength(1);
         expect(doc.querySelector('h1')?.textContent).toBe(copy.heading);

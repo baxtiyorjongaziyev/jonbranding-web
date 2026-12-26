@@ -52,7 +52,7 @@ describe('POST /api/revalidate', () => {
     expect(json.ok).toBe(true);
     expect(json.tags).toEqual(['sanity:portfolio']);
     expect(json.paths).toEqual([]);
-    expect(revalidateTagMock).toHaveBeenCalledWith('sanity:portfolio', 'max');
+    expect(revalidateTagMock).toHaveBeenCalledWith('sanity:portfolio', { expire: 0 });
     expect(revalidatePathMock).not.toHaveBeenCalled();
   });
 

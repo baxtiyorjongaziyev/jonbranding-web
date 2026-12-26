@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { getLocalizedPath, locales, type Locale } from '@/lib/i18n/locale';
+import { publishedPortfolioSlug } from '@/lib/portfolio-aliases';
 import type { BeforeAfterDictionary } from '@/lib/types/dictionary';
 
 interface SanityComparison {
@@ -19,6 +20,7 @@ interface BeforeAfterProps {
   lang: string;
   dictionary: BeforeAfterDictionary;
   comparisons?: SanityComparison[];
+  publishedSlugs: ReadonlySet<string>;
 }
 
 interface BrandCase {
@@ -40,25 +42,27 @@ const CASES: BrandCase[] = [
 ];
 
 /** Sanity'da shu brend uchun yangiroq rasmlar bo'lsa, ular ishlatiladi. */
-function mergeWithCms(comparisons: SanityComparison[] = []): BrandCase[] {
-  return CASES.map((item) => {
+function mergeWithCms(publishedSlugs: ReadonlySet<string>, comparisons: SanityComparison[] = []): BrandCase[] {
+  return CASES.flatMap((item) => {
+    const slug = publishedPortfolioSlug(item.slug, publishedSlugs);
+    if (!slug) return [];
     const match = comparisons.find((c) => {
       const cms = c.brand?.toLowerCase() ?? '';
       const own = item.brand.toLowerCase();
       return cms !== '' && (cms.includes(own) || own.includes(cms));
     });
-    if (!match) return item;
-    return {
+    return [{
       ...item,
-      oldImg: match.oldImg || item.oldImg,
-      newImg: match.newImg || item.newImg,
-      order: match.order ?? item.order,
-    };
+      slug,
+      oldImg: match?.oldImg || item.oldImg,
+      newImg: match?.newImg || item.newImg,
+      order: match?.order ?? item.order,
+    }];
   }).sort((a, b) => a.order - b.order);
 }
 
-const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary, comparisons }) => {
-  const cases = useMemo(() => mergeWithCms(comparisons), [comparisons]);
+const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary, comparisons, publishedSlugs }) => {
+  const cases = useMemo(() => mergeWithCms(publishedSlugs, comparisons), [publishedSlugs, comparisons]);
   const [activeId, setActiveId] = useState(cases[0]?.id);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 

@@ -1,0 +1,21 @@
+{
+  "type": "document",
+  "name": "Jon Branding — published content cache",
+  "description": "Prepared template only. Replace the header placeholder privately before any authorized activation.",
+  "url": "https://jonbranding.uz/api/revalidate",
+  "dataset": "production",
+  "rule": {
+    "on": ["create", "update", "delete"],
+    "filter": "coalesce(after()._type, before()._type) in [\"portfolio\",\"post\",\"testimonial\",\"comparison\",\"brand\",\"siteSettings\"] && !(coalesce(after()._id, before()._id) in path(\"drafts.**\")) && !(coalesce(after()._id, before()._id) in path(\"versions.**\"))",
+    "projection": "{\"_type\": coalesce(after()._type, before()._type), \"slug\": coalesce(after().slug.current, before().slug.current)}"
+  },
+  "apiVersion": "v2025-02-19",
+  "httpMethod": "POST",
+  "includeDrafts": false,
+  "includeAllVersions": false,
+  "headers": {
+    "Authorization": "Bearer <REVALIDATE_SECRET>"
+  },
+  "secret": null,
+  "isDisabledByUser": true
+}

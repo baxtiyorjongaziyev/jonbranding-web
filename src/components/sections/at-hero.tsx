@@ -109,16 +109,7 @@ const translations = {
   },
 } as const;
 
-const DEFAULT_IMAGES: PortfolioImage[] = [
-  { src: '/images/cms/portfolio/rashmilk/rashmilk-sut-1.jpg', name: 'Rash Milk', year: '2026' },
-  { src: '/images/cms/portfolio/shirona/Brandbook_Page_44_Outdoor_advertisement.jpeg', name: 'Shirona', year: '2026' },
-  { src: '/images/cms/portfolio/savod/savod-signage.png', name: 'Savod', year: '2025' },
-  { src: '/images/cms/denaroma-hozir.webp', name: 'Den Aroma', year: '2025' },
-  { src: '/images/cms/boyarin-hozir.webp', name: 'Boyarin', year: '2026' },
-  { src: '/images/cms/fidda-hozir.webp', name: 'Fidda', year: '2025' },
-];
-
-const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictionary }) => {
+const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages: pool = [], dictionary }) => {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -141,8 +132,6 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
     cta2: dictionary?.hero_secondary_cta ?? fallback.cta2,
   };
 
-  const pool = portfolioImages.length > 0 ? portfolioImages : DEFAULT_IMAGES;
-
   // Auto-advance portfolio showcase every 3.8s
   useEffect(() => {
     if (pool.length <= 1 || isPaused || reducedMotion) return;
@@ -155,17 +144,16 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
   // Warm only the next slide; downloading every full-size image delays mobile LCP.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (reducedMotion || isPaused) return;
-    [pool[(index + 1) % pool.length]].forEach((item) => {
-      if (item?.src) {
-        const img = new window.Image();
-        img.src = item.src;
-      }
-    });
+    if (pool.length <= 1 || reducedMotion || isPaused) return;
+    const item = pool[(index + 1) % pool.length];
+    if (item?.src) {
+      const img = new window.Image();
+      img.src = item.src;
+    }
   }, [pool, index, reducedMotion, isPaused]);
 
-  const activeItem = pool[index % pool.length] || DEFAULT_IMAGES[0];
-  const activeCaseHref = activeItem.slug
+  const activeItem = pool.length ? pool[index % pool.length] : null;
+  const activeCaseHref = activeItem?.slug
     ? getLocalizedPath(locale, `/portfolio/${encodeURIComponent(activeItem.slug)}`)
     : '#ishlar';
 
@@ -272,7 +260,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
           </div>
 
           {/* RIGHT — Hero Rotating Visual Showcase */}
-          <div
+          {activeItem && <div
             className="flex-1 w-full lg:max-w-[700px] xl:max-w-[800px] flex flex-col items-center justify-center gap-2"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
@@ -348,7 +336,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
                 );
               })}
             </div>
-          </div>
+          </div>}
         </div>
       </div>
     </section>

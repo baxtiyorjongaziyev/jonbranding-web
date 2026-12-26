@@ -113,6 +113,7 @@
     "dotenv": "^17.4.2",
     "eslint": "^9.39.2",
     "eslint-config-next": "^16.3.8",
+    "groq-js": "1.30.3",
     "husky": "^9.0.0",
     "jsdom": "^29.1.1",
     "lint-staged": "^15.0.0",

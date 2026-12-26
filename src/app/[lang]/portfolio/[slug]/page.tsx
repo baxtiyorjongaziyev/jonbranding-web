@@ -3,8 +3,6 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { fetchAllPortfolioSlugs, fetchPortfolioBySlug, findSupersedingSlug } from '@/lib/data/portfolio';
 import { getLocalizedAbsoluteUrl, getLocalizedPath, locales } from '@/lib/i18n/locale';
 import { safeJsonStringify } from '@/lib/security';
-import { getPortfolioFallback, PortfolioProject } from '@/lib/portfolio-fallbacks';
-import { presentPortfolioProject } from '@/lib/portfolio-presentation';
 import PortfolioDetailClient from '@/components/portfolio-detail-client';
 import { caseSeoTitle } from '@/lib/case-naming';
 import { getPageAlternates, pageTitle, ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
@@ -24,7 +22,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { lang, slug } = await props.params;
   const safeLang = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as 'uz' | 'ru' | 'en' | 'zh';
 
-  const project = (await fetchPortfolioBySlug(slug, safeLang)) ?? (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
+  const project = await fetchPortfolioBySlug(slug, safeLang);
 
   if (!project) {
     return { title: 'Keys topilmadi' };
@@ -55,25 +53,14 @@ export default async function PortfolioDetailPage(props: Props) {
   const { lang, slug } = await props.params;
   const safeLang = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as 'uz' | 'ru' | 'en' | 'zh';
 
-  const [dictionary, sanityProject] = await Promise.all([
+  const [dictionary, project] = await Promise.all([
     getDictionarySafe(safeLang),
     fetchPortfolioBySlug(slug, safeLang),
   ]);
 
-  // Shablon keys Sanity'dagi to'liq keys bilan almashtirilgan bo'lsa — eski URL
-  // yangisiga doimiy yo'naltiriladi (bitta keys, bitta manzil).
-  if (!sanityProject) {
-    const supersedingSlug = await findSupersedingSlug(safeLang, slug);
-    if (supersedingSlug) {
-      permanentRedirect(getLocalizedPath(safeLang, `/portfolio/${supersedingSlug}`));
-    }
-  }
-
-  // Sanity keysi `fetchPortfolioBySlug` da tayyorlanadi: ikkinchi marta o'tkazilsa, tarjima matni yo'qoladi.
-  const fallback = sanityProject ? null : (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
-  const project = sanityProject ?? (fallback && presentPortfolioProject(fallback));
-
   if (!project) {
+    const alias = await findSupersedingSlug(safeLang, slug);
+    if (alias) permanentRedirect(getLocalizedPath(safeLang, `/portfolio/${alias}`));
     notFound();
   }
 

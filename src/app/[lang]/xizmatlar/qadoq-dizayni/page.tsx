@@ -8,7 +8,8 @@ import RelatedSolutions from '@/components/service-landing/related-solutions';
 import { PACKAGING_PAGE } from '@/lib/service-pages/packaging';
 import { PACKAGING_PAGE_RU } from '@/lib/service-pages/ru/packaging';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
-import { fetchServiceWorks } from '@/lib/service-pages/works';
+import { fetchPortfolioList } from '@/lib/data/portfolio';
+import { pickServiceWorks } from '@/lib/service-pages/works';
 import { pageTitle } from '@/lib/seo';
 import { fillServiceTokens } from '@/lib/service-pages/localized-facts';
 import LocalizedServiceFacts, { buildServiceFaqs } from '@/components/service-landing/localized-service-facts';
@@ -37,10 +38,18 @@ export default async function Page(props: Props) {
   const { lang } = await props.params;
   const isRich = lang === 'uz' || lang === 'ru';
   const content = lang === 'ru' ? PACKAGING_PAGE_RU : PACKAGING_PAGE;
-  const [dictionary, works] = await Promise.all([
+  const [dictionary, portfolio] = await Promise.all([
     getDictionary(lang as Locale),
-    isRich ? fetchServiceWorks(content.serviceKey, lang) : Promise.resolve([]),
+    fetchPortfolioList(lang),
   ]);
+  const works = isRich ? pickServiceWorks(portfolio, content.serviceKey) : [];
+  const related = (
+    <RelatedSolutions
+      lang={lang as Locale}
+      topic="packaging"
+      showRashMilk={portfolio.some(({ slug }) => slug === 'rashmilk')}
+    />
+  );
 
   const fillPage = (v: string) => fillServiceTokens(v, lang, 'packaging', dictionary.serviceFacts?.currency ?? '');
   const facts = dictionary.packagingPage.facts;
@@ -61,13 +70,13 @@ export default async function Page(props: Props) {
       {isRich ? (
         <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'}>
           <PrintCheckMagnet lang={lang as Locale} placement="qadoq" />
-          <RelatedSolutions lang={lang as Locale} topic="packaging" />
+          {related}
         </ServiceLanding>
       ) : (
         <>
           <PackagingClient lang={lang as Locale} translations={dictionary.packagingPage} />
           <PrintCheckMagnet lang={lang as Locale} placement="qadoq" />
-          <RelatedSolutions lang={lang as Locale} topic="packaging" />
+          {related}
           {facts && labels && (
             <LocalizedServiceFacts lang={lang as Locale} serviceId="packaging" copy={facts} labels={labels} />
           )}

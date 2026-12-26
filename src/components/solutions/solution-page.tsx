@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowDown, Plus } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
+import { publishedPortfolioSlug } from '@/lib/portfolio-aliases';
 import { getSalesContent, type ServiceId } from '@/lib/sales-content';
 import { priceNumber } from '@/lib/sales-content/quote';
 import { getServiceFact } from '@/lib/service-pages/localized-facts';
@@ -23,8 +24,24 @@ const section = 'grid gap-10 border-t border-neutral-200 py-14 sm:py-20 lg:grid-
 const heading = 'text-balance text-3xl font-semibold leading-[1.13] tracking-tight sm:text-4xl';
 const textLink = 'inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--at-accent)] hover:underline focus-visible:outline-offset-4';
 
-export default function SolutionPage({ lang, slug }: { lang: Locale; slug: SolutionSlug }) {
-  const { copy, ui, services, packageId, projects } = solutionContent(lang, slug);
+export function publishedSolutionContent(lang: Locale, slug: SolutionSlug, publishedSlugs: ReadonlySet<string>) {
+  const content = solutionContent(lang, slug);
+  const { copy } = content;
+  const projects = content.projects.flatMap((project, index) => {
+    const target = publishedPortfolioSlug(project.slug, publishedSlugs);
+    return target ? [{ ...project, slug: target, caption: copy.cases[index] }] : [];
+  });
+  // Some localized descriptions name both showcased brands.
+  const description = projects.length === content.projects.length ? copy.description : copy.lead;
+  return { ...content, projects, copy: { ...copy, description } };
+}
+
+export default function SolutionPage({ lang, slug, content }: {
+  lang: Locale;
+  slug: SolutionSlug;
+  content: ReturnType<typeof publishedSolutionContent>;
+}) {
+  const { copy, ui, services, packageId, projects } = content;
   const local = (path: string) => getLocalizedPath(lang, path);
   const { packages, ui: sales } = getSalesContent(lang);
   const bundle = packages.find(p => p.id === packageId);
@@ -37,6 +54,7 @@ export default function SolutionPage({ lang, slug }: { lang: Locale; slug: Solut
 
   function example(index: 0 | 1) {
     const project = projects[index];
+    if (!project) return null;
     return (
       <figure className="min-w-0">
         <Link href={local('/portfolio/' + project.slug)} className="group block focus-visible:outline-offset-4">
@@ -50,7 +68,7 @@ export default function SolutionPage({ lang, slug }: { lang: Locale; slug: Solut
             {project.name}<ArrowUpRight aria-hidden="true" className="size-5 shrink-0" />
           </span>
         </Link>
-        <figcaption className="max-w-lg leading-relaxed text-neutral-600">{copy.cases[index]}</figcaption>
+        <figcaption className="max-w-lg leading-relaxed text-neutral-600">{project.caption}</figcaption>
       </figure>
     );
   }
@@ -60,7 +78,7 @@ export default function SolutionPage({ lang, slug }: { lang: Locale; slug: Solut
       <ServiceJsonLd lang={lang} path={solutionPath(slug)} name={copy.heading}
         description={copy.description} faqs={copy.faqs} />
       <div className="mx-auto max-w-6xl">
-        <header className="grid items-center gap-10 pb-14 pt-24 sm:pb-20 sm:pt-32 lg:grid-cols-2 lg:gap-16">
+        <header className={cn('grid items-center gap-10 pb-14 pt-24 sm:pb-20 sm:pt-32 lg:gap-16', projects[0] && 'lg:grid-cols-2')}>
           <div>
             <Link href={local('/xizmatlar')} className={textLink}>{sales.eyebrows.services}</Link>
             <h1 className="mt-3 text-balance text-[clamp(2.5rem,5.3vw,4.75rem)] font-semibold leading-[1.06] tracking-[-0.04em] [overflow-wrap:anywhere]">
@@ -74,7 +92,7 @@ export default function SolutionPage({ lang, slug }: { lang: Locale; slug: Solut
           </div>
           {example(0)}
         </header>
-        <section className={cn(section, 'items-center')}>
+        <section className={cn(section, 'items-center', !projects[1] && 'lg:grid-cols-1')}>
           <div className="lg:order-last">
             <h2 className={heading}>{copy.guideTitle}</h2>
             <ol className="mt-8 divide-y divide-neutral-200">

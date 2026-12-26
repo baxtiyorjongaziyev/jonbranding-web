@@ -95,6 +95,10 @@ const HomeComponent: FC<{
   }, []);
 
   const homeProjects = useMemo(() => selectHomePortfolioProjects(portfolioProjects), [portfolioProjects]);
+  const publishedSlugs = useMemo(
+    () => new Set<string>(portfolioProjects.map((project) => project.slug)),
+    [portfolioProjects]
+  );
   const heroImages = useMemo(
     () =>
       homeProjects
@@ -137,7 +141,12 @@ const HomeComponent: FC<{
       {/* ── Below-the-fold (lazy) ── */}
       <div className="atelier-theme atelier-home" style={{ background: 'var(--at-bg)', color: 'var(--at-ink)' }}>
         <ATGallery dictionary={dictionary.atelier || dictionary} onOpen={open} lang={lang} projects={homeProjects} />
-        <BeforeAfter lang={lang} dictionary={dictionary.beforeAfter || dictionary} comparisons={comparisons} />
+        <BeforeAfter
+          lang={lang}
+          dictionary={dictionary.beforeAfter || dictionary}
+          comparisons={comparisons}
+          publishedSlugs={publishedSlugs}
+        />
         <ATQuotes dictionary={dictionary.atelier || dictionary} testimonials={testimonials} lang={lang} />
       </div>
 

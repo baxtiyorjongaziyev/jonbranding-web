@@ -1,4 +1,5 @@
 import { publicPortfolioResults } from '@/lib/portfolio-evidence';
+import { publishedPortfolioSlug } from '@/lib/portfolio-aliases';
 import { correctPortfolioProject } from '@/lib/portfolio-corrections';
 import { sanitizePortfolioProject } from '@/lib/sanitize-portfolio-content';
 import type { PortfolioProject } from '@/lib/portfolio-fallbacks';
@@ -194,8 +195,11 @@ const HOME_WORKS = [
 ] as const;
 
 export function selectHomePortfolioProjects<T extends { slug: string; coverImage: string }>(projects: T[]): T[] {
+  const published = new Set(projects.map((project) => project.slug));
   return HOME_WORKS.flatMap(({ slug, image }) => {
-    const project = projects.find((p) => p.slug === slug || p.slug.startsWith(`${slug}-`));
+    const target = publishedPortfolioSlug(slug, published);
+    if (!target) return [];
+    const project = projects.find((p) => p.slug === target);
     if (!project) return [];
     // Prioritize high-resolution curated showcase artwork for the homepage hero & gallery (avoids low-res CMS downscales)
     const coverImage = image || project.coverImage;

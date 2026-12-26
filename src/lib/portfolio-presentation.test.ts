@@ -14,6 +14,13 @@ describe('portfolio presentation', () => {
     expect(selected[0].publishedAt).toBe('2024-03-01');
     expect(input[1].coverImage).toBe('/old.jpg');
   });
+  it('never resurrects old artwork for an empty list or an unrelated slug with the same prefix', () => {
+    expect(selectHomePortfolioProjects([])).toEqual([]);
+    expect(selectHomePortfolioProjects([
+      { slug: 'rashmilk-other', coverImage: '/new.jpg' },
+      { slug: 'den-aroma-other', coverImage: '/other.jpg' },
+    ])).toEqual([]);
+  });
   it('does not invent project years', () => {
     expect(portfolioYear()).toBe('');
     expect(portfolioYear('invalid')).toBe('');

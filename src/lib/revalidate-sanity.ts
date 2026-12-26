@@ -83,7 +83,8 @@ export function resolveRevalidationTargets(payload: RevalidatePayload): {
 export function revalidateSanityContent(payload: RevalidatePayload) {
   const { tags, paths } = resolveRevalidationTargets(payload);
   for (const tag of tags) {
-    revalidateTag(tag, 'max');
+    // Do not serve a withdrawn project once more while stale-while-revalidate runs.
+    revalidateTag(tag, tag === SANITY_TAGS.portfolio ? { expire: 0 } : 'max');
   }
   for (const path of paths) {
     revalidatePath(path, 'page');

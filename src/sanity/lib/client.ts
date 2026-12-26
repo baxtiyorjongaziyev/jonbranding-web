@@ -30,6 +30,8 @@ export async function sanityFetch<T>(
   const tags = options.tags?.length ? [...options.tags] : [SANITY_TAGS.all]
   const revalidate = options.revalidate ?? SANITY_REVALIDATE_SECONDS
   return client.fetch<T>(query, params, {
+    // A webhook cache miss must not refill Next's cache from a stale Sanity CDN response.
+    ...(tags.includes(SANITY_TAGS.portfolio) ? { useCdn: false, perspective: 'published' as const } : {}),
     next: { revalidate, tags },
   })
 }

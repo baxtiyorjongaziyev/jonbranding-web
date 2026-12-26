@@ -280,3 +280,11 @@ Kartalar rasmning asl nisbatidan hisoblanadi. Kulrang bo‘sh joy olib tashlandi
 - The owner uses the Cloudflare production website. The original chat credential was rejected by the storage route. Require a dedicated server-side binding. Block previews, the alternate host and local clients. Chat and lead secrets cannot authorize storage.
 - Verified 131 tests, TypeScript and a synthetic Miniflare transport check for success and rejected redirects. Wait for the matching Hetzner identity check before live verification. No production customer or payment test.
 - Added the blank Worker binding to the tracked public configuration template. Verified the variable inventory, Worker identity and edge guard in synthetic tests. No credential value in the repository.
+
+## 2026-12-27 — Sanity portfolio nashri va webhook
+
+- Portfolio ro‘yxati, sahifa, metadata, SSG va sitemap faqat nashrdagi hujjatlarni oladi. Den Aroma va Fidda eski manzillari faqat nashrdagi yangi manzilga o‘tadi.
+- Bosh sahifa va xizmatlardagi ko‘rgazmalar nashrdagi sluglarga bog‘landi. Yangi service worker keysli sahifalarni oflayn keshdan qaytarmaydi, tarmoq yo‘q bo‘lsa 503 beradi.
+- 21 600 soniyalik ISR saqlandi. Webhook portfolio tegini darhol eskirtiradi. Yangi so‘rov Sanity CDN’dan o‘tmaydi.
+- docs/SANITY-WEBHOOK.md, xavfsiz JSON shablon, tekshirish va faollashtirish skripti, GROQ va HTTP regressiya testlari qo‘shildi. Skript o‘z-o‘zidan ishga tushmaydi.
+- Mahalliy tekshiruvlar va ochiq saytni o‘qish Sanity’dagi webhook faolligini tasdiqlamaydi. Yetkazish tarixini alohida tekshirish kerak.

@@ -1,8 +1,18 @@
 // Service Worker for Jon.Branding PWA
 const CACHE_NAME = 'jonbranding-v3-recovery';
 
+// HTML containing cases cannot be checked for withdrawals while offline.
+const caseServices = new Set([
+  'brandbook', 'firmenniy-stil', 'logo-dizayni', 'neyming', 'qadoq-dizayni',
+  'kafe-va-restoran-brendingi', 'oziq-ovqat-qadoqlari', 'logotip-va-brendbuk', 'neyming-va-logotip',
+]);
+function containsCases(url) {
+  const path = url.pathname.replace(/^\/(uz|ru|en|zh)(?=\/|$)/, '').replace(/\/+$/, '');
+  return !path || /^\/(portfolio|narxlar|tariflar|credentials|presentation|sitemap\.xml)(\/|$)/.test(path)
+    || (path.startsWith('/xizmatlar/') && caseServices.has(path.split('/')[2]));
+}
+
 const STATIC_ASSETS = [
-  '/',
   '/manifest.json',
   '/icon-192-v2.png',
   '/icon-512-v2.png',
@@ -30,6 +40,10 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const current = await caches.open(CACHE_NAME);
+      // Older installs saved HTML (including the home page) in this same cache.
+      for (const request of await current.keys()) {
+        if (containsCases(new URL(request.url))) await current.delete(request, { ignoreVary: true });
+      }
       for (const key of await caches.keys()) {
         if (key === CACHE_NAME || !key.startsWith('jonbranding-')) continue;
         const previous = await caches.open(key);
@@ -68,21 +82,19 @@ self.addEventListener('fetch', (event) => {
 
   // Navigation (HTML pages): Network-First
   if (event.request.mode === 'navigate') {
+    const canCache = !containsCases(url);
     event.respondWith(
       fetch(event.request, { cache: 'no-store' })
         .then((response) => {
-          if (response && response.status === 200) {
+          if (canCache && response.status === 200 && !response.redirected) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
           return response;
         })
         .catch(async () => {
-          const cache = await caches.open(CACHE_NAME);
-          const cached = await cache.match(event.request);
-          if (cached) return cached;
-          const fallback = await cache.match('/');
-          return fallback || new Response('Offline', { status: 503, statusText: 'Offline' });
+          const cached = canCache && await (await caches.open(CACHE_NAME)).match(event.request);
+          return cached || new Response('Offline', { status: 503, statusText: 'Offline' });
         })
     );
     return;

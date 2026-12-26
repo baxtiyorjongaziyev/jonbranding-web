@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { supersedesFallback } from './portfolio';
+import { publishedPortfolioSlug } from '../portfolio-aliases';
 
-describe('supersedesFallback', () => {
-  const denAroma = { slug: 'den-aroma', title: 'Den Aroma' };
-
-  it('treats a longer Sanity slug for the same case as the same project', () => {
-    expect(supersedesFallback({ slug: 'den-aroma-brend-transformatsiyasi', title: 'Den Aroma brendi' }, denAroma)).toBe(true);
-    expect(supersedesFallback({ slug: 'fidda-by-sevara-kumush-brendi', title: 'Fidda' }, { slug: 'fidda', title: 'Fidda' })).toBe(true);
+describe('publishedPortfolioSlug', () => {
+  it.each([
+    ['den-aroma', 'den-aroma-brend-transformatsiyasi'],
+    ['fidda', 'fidda-by-sevara-kumush-brendi'],
+  ])('resolves %s only to a published case', (slug, target) => {
+    expect(publishedPortfolioSlug(slug, new Set([slug, target]))).toBe(slug);
+    expect(publishedPortfolioSlug(slug, new Set([target]))).toBe(target);
+    expect(publishedPortfolioSlug(slug, new Set([slug + '-unrelated']))).toBeNull();
+    expect(publishedPortfolioSlug(slug, new Set())).toBeNull();
   });
 
-  it('does not merge unrelated cases that merely share a prefix', () => {
-    expect(supersedesFallback({ slug: 'den-aromatic', title: 'Den Aromatic' }, denAroma)).toBe(false);
-    expect(supersedesFallback({ slug: 'savod', title: 'Savod' }, denAroma)).toBe(false);
+  it('does not treat arbitrary keys as aliases', () => {
+    expect(publishedPortfolioSlug('constructor', new Set())).toBeNull();
+    expect(publishedPortfolioSlug('den', new Set(['den-aroma']))).toBeNull();
   });
 });
