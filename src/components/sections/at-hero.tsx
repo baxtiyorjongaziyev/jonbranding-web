@@ -4,6 +4,7 @@ import snowfall from './home-snowfall.module.css';
 import { getSalesFlow } from '@/lib/sales-flow';
 import { type FC, useState, useEffect } from 'react';
 import Image, { getImageProps } from 'next/image';
+import heroImageLoader from '@/lib/hero-image-loader';
 import { getLocalizedPath } from '@/lib/i18n/locale';
 import { useReducedMotion } from 'framer-motion';
 import { FOUNDED_YEAR, clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
@@ -120,6 +121,7 @@ const DEFAULT_IMAGES: PortfolioImage[] = [
 
 // Match the gutters, two equal columns at lg and 1400px outer container.
 const slideImage = {
+  loader: heroImageLoader,
   fill: true,
   quality: 75,
   sizes: '(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1399px) calc(50vw - 64px), 636px',

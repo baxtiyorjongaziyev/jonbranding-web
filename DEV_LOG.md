@@ -1,3 +1,10 @@
+## 2026-12-27 — Bosh sahifani tezlashtirish
+
+- #567 jonli saytda. Slayder keyingi suratning ekran uchun mos nusxasini yuklaydi. Oldindan so‘raladigan shriftlar 10 tadan 1 taga, rasmlar 6 tadan 2 taga tushdi. Brauzerga tanlangan 8 ta loyiha uzatiladi. Inglizcha maxfiylik havolasi aniq nomlandi.
+- Cloudflare qoidasi faqat `jonbranding.uz` dagi `/`, `/ru`, `/en`, `/zh` sahifalarida Google tag gateway qo‘shadigan takroriy skriptlarni to‘xtatadi. Saytning rozilik asosidagi analitikasi va CSP saqlandi. To‘rt tilda va rozilikning ikkala holatida HTML tekshirildi.
+- #568 jonli saytda. Bosh sahifaning matni dastlabki HTML ichida ochiq keladi. Ichki bo‘limlarda yuklanish ekrani qoldi. JavaScript o‘chirilgan mobil Chromium testi va GitHub CI o‘tdi. [Google o‘lchovida](https://pagespeed.web.dev/analysis/https-jonbranding-uz/zmgjo4edfdnwv0aii0eho6?use_original_url=true&form_factor=mobile) mobil 100/100/100/100, kompyuter 99/100/100/100. Boshqa sinovda ikkita rasm so‘rovi 429 qaytardi.
+- #569 da birinchi uch slayd uchun 20 ta statik WebP tayyorlandi. Asl surat yangilansa, `rtk node scripts/build-hero-images.mjs` buyrug‘ini bajaring. `src/lib/hero-images.json` va `public/images/home-slides/` ichidagi tegishli fayllarni birga yangilang. Boshqa o‘lchamlar odatdagi rasm xizmatidan keladi. Mahalliy build, TypeScript va 1 527 ta test o‘tdi. Shu yozuv vaqtida #569 ni chiqarish va jonli saytni qayta o‘lchash qoldi.
+
 ## 2026-12-27 — Blog muqovasi: yassilangan logo rad etiladi, rasmni qayta chizdirish mumkin
 
 - Birinchi 10 ta 4B muqovasidan bittasida (furgon) logo yassilanib chiqdi: ko‘k plyonka L shaklida edi, burchaklari noto‘g‘ri topildi. `cover-logo.ts` endi logo asl nisbatidan 2,2 martadan ortiq buzilsa rasmni rad etadi.
