@@ -1,8 +1,10 @@
 'use client'
 
-import { NextStudio } from 'next-sanity/studio'
-import config from '../../../../sanity.config'
+import dynamic from 'next/dynamic'
+
+// Keep the editor and its plugins out of the shared Cloudflare Worker.
+const Studio = dynamic(() => import('./studio'), { ssr: false })
 
 export default function AdminPage() {
-  return <NextStudio config={config} />
+  return <Studio />
 }

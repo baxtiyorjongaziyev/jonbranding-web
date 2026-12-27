@@ -12,9 +12,7 @@ import { MotionConfig } from 'framer-motion';
 import AtHero from '@/components/sections/at-hero';
 import ClientLogos from '@/components/sections/client-logos';
 import AtManifesto from '@/components/sections/at-manifesto';
-import AtServices from '@/components/sections/at-services';
 import AtPatentCta from '@/components/sections/at-patent-cta';
-import AtPriceStrip from '@/components/sections/at-price-strip';
 import FreeOffer from '@/components/sections/free-offer';
 
 // ── Skeleton placeholder ──────────────────────────────────────────────────────
@@ -76,8 +74,9 @@ const HomeComponent: FC<{
   comparisons?: any[];
   testimonials?: any[];
   portfolioProjects?: ATGalleryProject[];
+  servicesAndPrices: React.ReactNode;
   solutions?: React.ReactNode;
-}> = ({ lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [], solutions }) => {
+}> = ({ lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [], servicesAndPrices, solutions }) => {
   // Bosh sahifadagi barcha tugmalar bitta taklifga olib boradi — "20 daqiqalik bepul
   // maslahat" (konversiya auditi, K-3). Avval "Maslahatga yozilish" tugmasi
   // "Ariza qoldirish" (loyiha) formasini ochardi.
@@ -125,8 +124,7 @@ const HomeComponent: FC<{
       <AtHero onOpen={openCallback} lang={lang} portfolioImages={heroImages} dictionary={dictionary.atelier} />
       <ClientLogos title={dictionary.trustedBy.eyebrow} pauseLabel={dictionary.trustedBy.pause} resumeLabel={dictionary.trustedBy.resume} />
       <AtManifesto lang={lang} />
-      <AtServices onOpen={open} lang={lang} dictionary={dictionary.atelier} />
-      <AtPriceStrip lang={lang} dictionary={dictionary.priceStrip} />
+      {servicesAndPrices}
       {/* Narxni ko'rib, qaysi biri kerakligini bilmagan odam uchun: maslahatga tayyor bo'lmasa, o'zi tekshirib ko'radi. */}
       <div className="bg-white px-5 py-14 sm:px-8 md:py-20">
         <FreeOffer kind="diagnostics" placement="bosh_sahifa" lang={lang} />

@@ -3,7 +3,7 @@ import { slugify } from '@/lib/slug';
 import { GEMINI_LITE_MODELS, geminiGenerateContent } from '@/lib/integrations/gemini-api';
 import { DUPLICATE_PORTFOLIO_IDS, resolveCanonicalPortfolioSlug } from '@/lib/portfolio-corrections';
 import { client } from '@/sanity/lib/client';
-import { google } from 'googleapis';
+import * as google from 'googleapis/build/src/apis/drive';
 import { isAuthorizedCronRequest } from '@/lib/cron-auth';
 
 // IG + Telegram + Gemini: post boshiga bir nechta rasm ketma-ket ishlanadi —

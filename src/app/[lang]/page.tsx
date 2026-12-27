@@ -1,5 +1,7 @@
 
 import HomeComponent from '@/components/home-component';
+import AtServices from '@/components/sections/at-services';
+import AtPriceStrip from '@/components/sections/at-price-strip';
 import SolutionDirectory from '@/components/solutions/solution-directory';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { Metadata } from 'next';
@@ -93,7 +95,6 @@ export default async function Page(props: Props) {
     beforeAfter: dictionary.beforeAfter,
     processVideo: dictionary.processVideo,
     founder: dictionary.founder,
-    priceStrip: dictionary.priceStrip,
   };
 
   const safeLang = locales.includes(lang as Locale) ? (lang as Locale) : 'uz';
@@ -153,6 +154,12 @@ export default async function Page(props: Props) {
         comparisons={comparisons}
         testimonials={testimonials}
         portfolioProjects={homeProjects}
+        servicesAndPrices={
+          <>
+            <AtServices lang={safeLang} dictionary={homeDictionary.atelier} />
+            <AtPriceStrip lang={safeLang} dictionary={dictionary.priceStrip} />
+          </>
+        }
         solutions={<SolutionDirectory lang={safeLang} />}
       />
     </>

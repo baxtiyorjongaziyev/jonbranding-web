@@ -1,7 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jonbranding-web",
-  "main": ".open-next/security-worker.mjs",
+  "main": ".open-next/entry/security-worker.mjs",
+  "find_additional_modules": true,
+  "rules": [
+    { "type": "ESModule", "globs": ["./fallback.js", "fallback.js"], "fallthrough": true }
+  ],
   "workers_dev": true,
   "vars": {
     "TRUSTED_PROXY": "cloudflare",

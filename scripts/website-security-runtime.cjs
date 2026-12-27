@@ -112,7 +112,9 @@ function patchSnapshot(source, legacyOrigin) {
 module.exports = { bindings, runtimeSource, wrapperSource, patchSnapshot };
 if (require.main === module) {
   const copiedCache = copyBuildCacheToAssets();
-  const target = path.join(__dirname, '../.open-next/security-worker.mjs');
+  const { bundleWorkerEntry } = require('./bundle-worker-entry.cjs');
+  const entry = bundleWorkerEntry(path.join(__dirname, '..'));
+  const target = path.join(entry, 'security-worker.mjs');
   const buildId = fs.readFileSync(path.join(__dirname, '../.next/BUILD_ID'), 'utf8').trim();
   fs.writeFileSync(target, `import original from './worker.js';\nexport * from './worker.js';\n${wrapperSource('original', '', buildId)}\nexport default original;\n`);
   console.log(`Built security-worker.mjs from tested source guards${copiedCache ? ' and synced build cache into assets' : ''}`);
