@@ -6,6 +6,18 @@ const viewports = [
   { name: 'mobile', width: 375, height: 812 },
 ] as const;
 
+test.describe('first paint', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+
+  test('shows the homepage heading and description without waiting for hydration', async ({ page }) => {
+    await page.goto('/uz', { waitUntil: 'domcontentloaded' });
+    const hero = page.locator('main .home-hero');
+    await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(hero.locator('p').first()).toBeVisible();
+    await expect(hero.getByTestId('hero-audit-trigger')).toBeVisible();
+  });
+});
+
 for (const viewport of viewports) {
   test(`homepage renders through the full scroll on ${viewport.name}`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
