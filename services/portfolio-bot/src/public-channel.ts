@@ -222,6 +222,9 @@ export async function readPublicChannel(
   fetchFn: FetchLike = fetch
 ): Promise<ChannelPost[]> {
   const slug = normalizeChannelSlug(channel);
+  const maxMessages = Number.isFinite(limit) ? Math.floor(limit) : 40;
+  if (maxMessages <= 0) return [];
+
   const byId = new Map<number, ChannelPost>();
   let beforeId: number | null = null;
   let totalMessages = 0;
@@ -247,50 +250,104 @@ export async function readPublicChannel(
       }
     }
 
-    if (totalMessages >= limit || !parsed.beforeId || parsed.beforeId === beforeId || addedOnPage === 0) {
+    if (totalMessages >= maxMessages || !parsed.beforeId || parsed.beforeId === beforeId || addedOnPage === 0) {
       break;
     }
     beforeId = parsed.beforeId;
   }
 
-  return [...byId.values()].sort((a, b) => a.id - b.id);
+  // Oxirgi `maxMessages` xabar chegarasini qo'llaymiz; chegaraga tushgan albom to'liq saqlanadi.
+  const newestFirst = [...byId.values()].sort((a, b) => b.id - a.id);
+  const kept: ChannelPost[] = [];
+  let keptMessages = 0;
+  for (const post of newestFirst) {
+    if (keptMessages >= maxMessages) break;
+    kept.push(post);
+    keptMessages += Math.max(1, post.messageIds.length);
+  }
+  return kept.sort((a, b) => a.id - b.id);
 }
 
-function extFromMime(mime: string): string {
-  if (mime.includes('png')) return '.png';
-  if (mime.includes('webp')) return '.webp';
-  return '.jpg';
+interface VerifiedImageFormat {
+  mime: 'image/jpeg' | 'image/png' | 'image/webp';
+  ext: '.jpg' | '.png' | '.webp';
 }
 
-/** Ochiq kanal albom rasmlarini vaqtinchalik papkaga yuklab oladi. */
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+function detectImageFormat(buf: Buffer): VerifiedImageFormat | null {
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return { mime: 'image/jpeg', ext: '.jpg' };
+  }
+  if (buf.length >= 8 && buf.subarray(0, 8).equals(PNG_MAGIC)) {
+    return { mime: 'image/png', ext: '.png' };
+  }
+  if (buf.length >= 12 && buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP') {
+    return { mime: 'image/webp', ext: '.webp' };
+  }
+  return null;
+}
+
+export interface DownloadAlbumOptions {
+  maxAttempts?: number;
+  retryDelayMs?: number;
+}
+
+async function fetchVerifiedImage(
+  url: string,
+  fetchFn: FetchLike,
+  maxAttempts: number,
+  retryDelayMs: number
+): Promise<{ buf: Buffer; format: VerifiedImageFormat }> {
+  let lastError = 'Noma’lum xato';
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetchFn(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const mime = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      if (mime && !mime.startsWith('image/')) throw new Error(`Rasm emas (${mime})`);
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length === 0 || buf.length > MAX_IMAGE_BYTES) throw new Error(`Yaroqsiz hajm (${buf.length})`);
+      const format = detectImageFormat(buf);
+      if (!format) throw new Error('Yaroqsiz rasm formati');
+      return { buf, format };
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : String(err);
+    }
+    if (attempt < maxAttempts && retryDelayMs > 0) {
+      await new Promise((r) => setTimeout(r, retryDelayMs * attempt));
+    }
+  }
+  throw new Error(lastError);
+}
+
+/** Ochiq kanal albom rasmlarini vaqtinchalik papkaga to'liq yuklab oladi (qisman albomni qabul qilmaydi). */
 export async function downloadPublicAlbum(
   post: ChannelPost,
   dir: string,
-  fetchFn: FetchLike = fetch
+  fetchFn: FetchLike = fetch,
+  options: DownloadAlbumOptions = {}
 ): Promise<Array<{ path: string; mime: string }>> {
-  const urls = post.photoUrls ?? [];
+  const allowedUrls = (post.photoUrls ?? []).filter(isAllowedTelegramCdnUrl);
+  const maxAttempts = Math.max(1, options.maxAttempts ?? 3);
+  const retryDelayMs = Math.max(0, options.retryDelayMs ?? 500);
+  const safeDir = path.resolve(dir);
   const out: Array<{ path: string; mime: string }> = [];
 
-  for (let i = 0; i < urls.length; i++) {
-    const url = urls[i];
-    if (!isAllowedTelegramCdnUrl(url)) continue;
-    try {
-      const res = await fetchFn(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-      if (!res.ok) continue;
-      const mime = (res.headers.get('content-type') || 'image/jpeg').split(';')[0].trim().toLowerCase();
-      if (!mime.startsWith('image/')) continue;
-
-      const buf = Buffer.from(await res.arrayBuffer());
-      if (buf.length === 0 || buf.length > MAX_IMAGE_BYTES) continue;
-
-      const filePath = path.join(dir, `tg_web_${post.id}_${i + 1}${extFromMime(mime)}`);
-      fs.writeFileSync(filePath, buf);
-      out.push({ path: filePath, mime });
-    } catch (err) {
-      console.warn(`[daily] Ochiq albom rasmini yuklashda xato (post ${post.id}, #${i + 1}):`, (err as Error).message);
+  try {
+    for (let i = 0; i < allowedUrls.length; i++) {
+      const { buf, format } = await fetchVerifiedImage(allowedUrls[i], fetchFn, maxAttempts, retryDelayMs);
+      const filePath = path.resolve(safeDir, `tg_web_${i + 1}${format.ext}`);
+      if (!filePath.startsWith(safeDir + path.sep)) throw new Error('Ruxsatsiz fayl manzili');
+      fs.writeFileSync(filePath, Uint8Array.from(buf));
+      out.push({ path: filePath, mime: format.mime });
     }
+    return out;
+  } catch (err) {
+    for (const file of out) fs.rmSync(file.path, { force: true });
+    const reason = err instanceof Error ? err.message : String(err);
+    throw new Error(`Ochiq albom to'liq yuklanmadi (post ${post.id}, ${out.length}/${allowedUrls.length}): ${reason}`);
   }
-  return out;
 }
 
 /** Matnni Telegram Bot API limiti (4096 belgi) ichida qismlarga bo'ladi. */

@@ -78,6 +78,20 @@ test('readPublicChannel sahifalab oqiydi va dublikatlarni birlashtiradi', async 
     assert.deepEqual(calls, ['https://t.me/s/JonBranding', 'https://t.me/s/JonBranding?before=383']);
     assert.deepEqual(posts.map((p) => p.id), [380, 383]);
 });
+test('readPublicChannel oxirgi limit ta xabar bilan cheklaydi va to‘liq albomni saqlaydi', async () => {
+    const pageWithThree = `
+    <div class="tgme_widget_message_wrap"><div class="tgme_widget_message" data-post="JonBranding/100"><div class="tgme_widget_message_text">Post 100</div></div></div>
+    <div class="tgme_widget_message_wrap"><div class="tgme_widget_message" data-post="JonBranding/101"><div class="tgme_widget_message_text">Post 101</div></div></div>
+    <div class="tgme_widget_message_wrap"><div class="tgme_widget_message" data-post="JonBranding/102"><div class="tgme_widget_message_text">Post 102</div></div></div>
+  `;
+    const fakeFetch = (async () => new Response(pageWithThree, { status: 200 }));
+    const onlyLatest = await readPublicChannel('@JonBranding', 1, fakeFetch);
+    assert.deepEqual(onlyLatest.map((p) => p.id), [102]);
+    const latestTwo = await readPublicChannel('@JonBranding', 2, fakeFetch);
+    assert.deepEqual(latestTwo.map((p) => p.id), [101, 102]);
+    const zero = await readPublicChannel('@JonBranding', 0, fakeFetch);
+    assert.deepEqual(zero, []);
+});
 test('downloadPublicAlbum faqat ruxsat etilgan rasm URL larini yuklaydi', async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pub-alb-'));
     try {
@@ -91,10 +105,70 @@ test('downloadPublicAlbum faqat ruxsat etilgan rasm URL larini yuklaydi', async 
             text: 'test',
             mediaCount: 2,
             photoUrls: ['https://cdn4.telesco.pe/file/ok.jpg', 'https://evil.example.com/no.jpg'],
-        }, dir, fakeFetch);
+        }, dir, fakeFetch, { retryDelayMs: 0 });
         assert.equal(files.length, 1);
         assert.equal(files[0].mime, 'image/jpeg');
         assert.equal(fs.existsSync(files[0].path), true);
+    }
+    finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+});
+test('downloadPublicAlbum vaqtinchalik 503 da qayta urinadi va tugallanmagan albomda xato qaytaradi', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pub-alb-retry-'));
+    try {
+        let secondPhotoAttempts = 0;
+        const retryOkFetch = (async (input) => {
+            const url = String(input);
+            if (url.includes('photo2.jpg')) {
+                secondPhotoAttempts += 1;
+                if (secondPhotoAttempts === 1) {
+                    return new Response('Service Unavailable', { status: 503 });
+                }
+            }
+            return new Response(Uint8Array.from([0xff, 0xd8, 0xff, 0xd9]), {
+                status: 200,
+                headers: { 'content-type': 'image/jpeg' },
+            });
+        });
+        const recovered = await downloadPublicAlbum({
+            id: 400,
+            messageIds: [400, 401],
+            text: 'albom',
+            mediaCount: 2,
+            photoUrls: [
+                'https://cdn4.telesco.pe/file/photo1.jpg',
+                'https://cdn4.telesco.pe/file/photo2.jpg',
+            ],
+        }, dir, retryOkFetch, { maxAttempts: 3, retryDelayMs: 0 });
+        assert.equal(recovered.length, 2);
+        assert.equal(secondPhotoAttempts, 2);
+        const partialDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pub-alb-fail-'));
+        try {
+            const partialFailFetch = (async (input) => {
+                if (String(input).includes('photo2.jpg')) {
+                    return new Response('Service Unavailable', { status: 503 });
+                }
+                return new Response(Uint8Array.from([0xff, 0xd8, 0xff, 0xd9]), {
+                    status: 200,
+                    headers: { 'content-type': 'image/jpeg' },
+                });
+            });
+            await assert.rejects(() => downloadPublicAlbum({
+                id: 402,
+                messageIds: [402, 403],
+                text: 'albom',
+                mediaCount: 2,
+                photoUrls: [
+                    'https://cdn4.telesco.pe/file/photo1.jpg',
+                    'https://cdn4.telesco.pe/file/photo2.jpg',
+                ],
+            }, partialDir, partialFailFetch, { maxAttempts: 2, retryDelayMs: 0 }), /503/);
+            assert.deepEqual(fs.readdirSync(partialDir), []);
+        }
+        finally {
+            fs.rmSync(partialDir, { recursive: true, force: true });
+        }
     }
     finally {
         fs.rmSync(dir, { recursive: true, force: true });

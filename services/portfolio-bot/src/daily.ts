@@ -166,9 +166,15 @@ async function main() {
     } else {
       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'daily-'));
       try {
-        const images = client
-          ? await downloadAlbum(client, post, tmp)
-          : await downloadPublicAlbum(post, tmp);
+        let images: Array<{ path: string; mime: string }>;
+        try {
+          images = client
+            ? await downloadAlbum(client, post, tmp)
+            : await downloadPublicAlbum(post, tmp);
+        } catch (err) {
+          console.warn(`[daily] ${key} — albom to'liq yuklanmadi, keyingi safar qayta uriniladi:`, (err as Error).message);
+          continue;
+        }
         const { processPost } = await import('./pipeline.js');
         const res = await processPost(post.text, CHANNEL, images);
         if (!res.success) {
