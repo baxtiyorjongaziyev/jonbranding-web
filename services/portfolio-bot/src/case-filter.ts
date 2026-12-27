@@ -18,6 +18,8 @@ export interface ChannelPost {
   text: string;
   mediaCount: number;
   date?: string;
+  /** Ochiq kanal (t.me/s) fallback rejimida topilgan albom rasm URL'lari */
+  photoUrls?: string[];
 }
 
 /** Albom xabarlarini groupedId bo'yicha bitta postga birlashtiradi, eskidan yangiga. */

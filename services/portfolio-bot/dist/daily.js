@@ -5,6 +5,7 @@ import path from 'path';
 import { groupPosts, isCaseCandidate, matchExistingCase, postKey } from './case-filter.js';
 import { loadState, saveState, isDone } from './state.js';
 import { blogSnippet, linkedInDraft, suggestBlogPost } from './drafts.js';
+import { downloadPublicAlbum, readPublicChannel, sendBotApiMessage } from './public-channel.js';
 /**
  * Kunlik job (systemd timer, kuniga 1 marta):
  *   1. @jonbranding kanalining oxirgi N postini o'qiydi.
@@ -19,7 +20,7 @@ import { blogSnippet, linkedInDraft, suggestBlogPost } from './drafts.js';
  */
 const DRY_RUN = process.env.DRY_RUN === '1' || process.argv.includes('--dry-run');
 const FIXTURE = process.env.FIXTURE || argValue('--fixture');
-const LIMIT = parseInt(process.env.DAILY_LIMIT || '40', 10);
+const LIMIT = Number.parseInt(process.env.DAILY_LIMIT || '40', 10);
 const CHANNEL = (process.env.TG_CHANNEL_IDS || '@JonBranding').split(',')[0].trim();
 const STATE_FILE = process.env.DAILY_STATE_FILE || path.resolve('state/daily-state.json');
 const SITE = process.env.SITE_URL || 'https://jonbranding.uz';
@@ -36,25 +37,39 @@ async function readChannel() {
         const msgs = JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
         return { posts: groupPosts(msgs) };
     }
-    const { TelegramClient } = await import('telegram');
-    const { StringSession } = await import('telegram/sessions/index.js');
-    const apiId = parseInt(process.env.TG_API_ID || '', 10);
+    if (process.env.TG_USE_PUBLIC_WEB === '1') {
+        console.log(`[daily] Ochiq kanal rejimi (TG_USE_PUBLIC_WEB=1): ${CHANNEL}`);
+        return { posts: await readPublicChannel(CHANNEL, LIMIT) };
+    }
+    const apiId = Number.parseInt(process.env.TG_API_ID || '', 10);
     const apiHash = process.env.TG_API_HASH || '';
     const session = process.env.TG_SESSION || '';
-    if (!apiId || !apiHash || !session)
-        throw new Error('TG_API_ID, TG_API_HASH, TG_SESSION kerak (yoki FIXTURE bering)');
+    if (!apiId || !apiHash || !session) {
+        console.warn(`[daily] TG MTProto sirlari to'liq emas — ochiq kanal (t.me/s) rejimiga o'tildi`);
+        return { posts: await readPublicChannel(CHANNEL, LIMIT) };
+    }
+    const { TelegramClient } = await import('telegram');
+    const { StringSession } = await import('telegram/sessions/index.js');
     const client = new TelegramClient(new StringSession(session), apiId, apiHash, { connectionRetries: 3 });
-    await client.connect();
-    const raw = await client.getMessages(CHANNEL, { limit: LIMIT });
-    const msgs = raw.map((m) => ({
-        id: m.id,
-        text: m.message || '',
-        hasMedia: Boolean(m.photo || m.media?.photo),
-        groupedId: m.groupedId ? String(m.groupedId) : null,
-        date: new Date(m.date * 1000).toISOString(),
-    }));
-    readChannel.raw = raw;
-    return { posts: groupPosts(msgs), client };
+    try {
+        await client.connect();
+        const raw = await client.getMessages(CHANNEL, { limit: LIMIT });
+        const msgs = raw.map((m) => ({
+            id: m.id,
+            text: m.message || '',
+            hasMedia: Boolean(m.photo || m.media?.photo),
+            groupedId: m.groupedId ? String(m.groupedId) : null,
+            date: new Date(m.date * 1000).toISOString(),
+        }));
+        readChannel.raw = raw;
+        return { posts: groupPosts(msgs), client };
+    }
+    catch (err) {
+        const reason = err instanceof Error ? err.message : String(err);
+        console.warn(`[daily] MTProto ulanish ishlamadi (${reason}) — ochiq kanal (t.me/s) rejimiga o'tildi`);
+        await client.destroy().catch(() => { });
+        return { posts: await readPublicChannel(CHANNEL, LIMIT) };
+    }
 }
 async function downloadAlbum(client, post, dir) {
     const raw = readChannel.raw || [];
@@ -83,9 +98,18 @@ async function withRetry(fn, tries = 3) {
 }
 async function notify(client, text) {
     const chat = process.env.TG_NOTIFY_CHAT_ID;
-    if (DRY_RUN || !client || !chat)
+    if (DRY_RUN || !chat)
         return;
-    await client.sendMessage(chat, { message: text, linkPreview: false });
+    if (client) {
+        await client.sendMessage(chat, { message: text, linkPreview: false });
+        return;
+    }
+    const botToken = (process.env.TG_BOT_TOKEN || process.env.BOT_TOKEN || '').trim();
+    if (!botToken) {
+        console.warn("[daily] TG_NOTIFY_CHAT_ID bor, lekin MTProto client va BOT_TOKEN yo'q — bildirishnoma yuborilmadi");
+        return;
+    }
+    await sendBotApiMessage(botToken, chat, text);
 }
 async function main() {
     const state = loadState(STATE_FILE);
@@ -133,7 +157,16 @@ async function main() {
         else {
             const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'daily-'));
             try {
-                const images = client ? await downloadAlbum(client, post, tmp) : [];
+                let images;
+                try {
+                    images = client
+                        ? await downloadAlbum(client, post, tmp)
+                        : await downloadPublicAlbum(post, tmp);
+                }
+                catch (err) {
+                    console.warn(`[daily] ${key} — albom to'liq yuklanmadi, keyingi safar qayta uriniladi:`, err.message);
+                    continue;
+                }
                 const { processPost } = await import('./pipeline.js');
                 const res = await processPost(post.text, CHANNEL, images);
                 if (!res.success) {

@@ -5,6 +5,7 @@ import path from 'path';
 import { groupPosts, isCaseCandidate, matchExistingCase, postKey, type ChannelMessage, type ChannelPost, type KnownCase } from './case-filter.js';
 import { loadState, saveState, isDone } from './state.js';
 import { blogSnippet, linkedInDraft, suggestBlogPost } from './drafts.js';
+import { downloadPublicAlbum, readPublicChannel, sendBotApiMessage } from './public-channel.js';
 
 /**
  * Kunlik job (systemd timer, kuniga 1 marta):
@@ -41,24 +42,38 @@ async function readChannel(): Promise<{ posts: ChannelPost[]; client?: any }> {
     const msgs = JSON.parse(fs.readFileSync(FIXTURE, 'utf8')) as ChannelMessage[];
     return { posts: groupPosts(msgs) };
   }
-  const { TelegramClient } = await import('telegram');
-  const { StringSession } = await import('telegram/sessions/index.js');
+  if (process.env.TG_USE_PUBLIC_WEB === '1') {
+    console.log(`[daily] Ochiq kanal rejimi (TG_USE_PUBLIC_WEB=1): ${CHANNEL}`);
+    return { posts: await readPublicChannel(CHANNEL, LIMIT) };
+  }
   const apiId = Number.parseInt(process.env.TG_API_ID || '', 10);
   const apiHash = process.env.TG_API_HASH || '';
   const session = process.env.TG_SESSION || '';
-  if (!apiId || !apiHash || !session) throw new Error('TG_API_ID, TG_API_HASH, TG_SESSION kerak (yoki FIXTURE bering)');
+  if (!apiId || !apiHash || !session) {
+    console.warn(`[daily] TG MTProto sirlari to'liq emas — ochiq kanal (t.me/s) rejimiga o'tildi`);
+    return { posts: await readPublicChannel(CHANNEL, LIMIT) };
+  }
+  const { TelegramClient } = await import('telegram');
+  const { StringSession } = await import('telegram/sessions/index.js');
   const client = new TelegramClient(new StringSession(session), apiId, apiHash, { connectionRetries: 3 });
-  await client.connect();
-  const raw = await client.getMessages(CHANNEL, { limit: LIMIT });
-  const msgs: ChannelMessage[] = raw.map((m: any) => ({
-    id: m.id,
-    text: m.message || '',
-    hasMedia: Boolean(m.photo || m.media?.photo),
-    groupedId: m.groupedId ? String(m.groupedId) : null,
-    date: new Date(m.date * 1000).toISOString(),
-  }));
-  (readChannel as any).raw = raw;
-  return { posts: groupPosts(msgs), client };
+  try {
+    await client.connect();
+    const raw = await client.getMessages(CHANNEL, { limit: LIMIT });
+    const msgs: ChannelMessage[] = raw.map((m: any) => ({
+      id: m.id,
+      text: m.message || '',
+      hasMedia: Boolean(m.photo || m.media?.photo),
+      groupedId: m.groupedId ? String(m.groupedId) : null,
+      date: new Date(m.date * 1000).toISOString(),
+    }));
+    (readChannel as any).raw = raw;
+    return { posts: groupPosts(msgs), client };
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : String(err);
+    console.warn(`[daily] MTProto ulanish ishlamadi (${reason}) — ochiq kanal (t.me/s) rejimiga o'tildi`);
+    await client.destroy().catch(() => {});
+    return { posts: await readPublicChannel(CHANNEL, LIMIT) };
+  }
 }
 
 async function downloadAlbum(client: any, post: ChannelPost, dir: string) {
@@ -88,8 +103,17 @@ async function withRetry<T>(fn: () => Promise<T>, tries = 3): Promise<T> {
 
 async function notify(client: any, text: string) {
   const chat = process.env.TG_NOTIFY_CHAT_ID;
-  if (DRY_RUN || !client || !chat) return;
-  await client.sendMessage(chat, { message: text, linkPreview: false });
+  if (DRY_RUN || !chat) return;
+  if (client) {
+    await client.sendMessage(chat, { message: text, linkPreview: false });
+    return;
+  }
+  const botToken = (process.env.TG_BOT_TOKEN || process.env.BOT_TOKEN || '').trim();
+  if (!botToken) {
+    console.warn("[daily] TG_NOTIFY_CHAT_ID bor, lekin MTProto client va BOT_TOKEN yo'q — bildirishnoma yuborilmadi");
+    return;
+  }
+  await sendBotApiMessage(botToken, chat, text);
 }
 
 async function main() {
@@ -142,7 +166,15 @@ async function main() {
     } else {
       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'daily-'));
       try {
-        const images = client ? await downloadAlbum(client, post, tmp) : [];
+        let images: Array<{ path: string; mime: string }>;
+        try {
+          images = client
+            ? await downloadAlbum(client, post, tmp)
+            : await downloadPublicAlbum(post, tmp);
+        } catch (err) {
+          console.warn(`[daily] ${key} — albom to'liq yuklanmadi, keyingi safar qayta uriniladi:`, (err as Error).message);
+          continue;
+        }
         const { processPost } = await import('./pipeline.js');
         const res = await processPost(post.text, CHANNEL, images);
         if (!res.success) {
