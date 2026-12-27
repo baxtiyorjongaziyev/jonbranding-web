@@ -10,6 +10,7 @@
     "next": "Keyingi sinov",
     "done": "Yetti sinovdan o‘tdingiz. Endi ikkinchi nomni ham shu tartibda tekshirib, natijalarni solishtiring.",
     "more": "Neyming xizmati",
+    "gate": "PDF’ni olish uchun telefon raqamingizni yozing.",
     "notice": "Chek-list tovar belgisini rasmiy tekshirish o‘rnini bosmaydi.",
     "items": [
       [
@@ -53,6 +54,7 @@
     "next": "Следующая проверка",
     "done": "Все семь проверок пройдены. Проверьте второе название и сравните результаты.",
     "more": "Услуга нейминга",
+    "gate": "Чтобы получить PDF, оставьте номер телефона.",
     "notice": "Чек-лист не заменяет официальную проверку товарного знака.",
     "items": [
       [
@@ -96,6 +98,7 @@
     "next": "Next test",
     "done": "You’ve completed all seven checks. Try a second name and compare the results.",
     "more": "Naming services",
+    "gate": "Leave your phone number to get the PDF.",
     "notice": "This checklist does not replace a formal trademark search.",
     "items": [
       [
@@ -139,6 +142,7 @@
     "next": "下一项",
     "done": "七项测试已完成。请用同样的方法测试另一个名称，再比较结果。",
     "more": "品牌命名服务",
+    "gate": "留下电话号码即可领取 PDF。",
     "notice": "这份清单不能替代正式的商标检索。",
     "items": [
       [

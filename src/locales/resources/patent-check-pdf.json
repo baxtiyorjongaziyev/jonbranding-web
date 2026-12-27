@@ -1,0 +1,310 @@
+{
+  "uz": {
+    "how": "Har bir savolga javob bering. Hammasi joyida bo‘lsa “Toza”ni, ishonchingiz komil bo‘lmasa “Shubha bor”ni belgilang.",
+    "field": "Tekshirilayotgan nom",
+    "clean": "Toza",
+    "doubt": "Shubha bor",
+    "law": "Qonun, {article}-modda, {points}-band",
+    "groups": [
+      "Nomning o‘zi",
+      "Boshqalarning huquqi"
+    ],
+    "items": [
+      [
+        "Oddiy tavsif emasmi?",
+        "Nom mahsulotning turi, sifati, vazifasi yoki joyini shunchaki aytib turmaydimi? “Shirin non”, “Toza suv” kabi nomning o‘zi odatda ro‘yxatga olinmaydi."
+      ],
+      [
+        "Umumiy so‘z emasmi?",
+        "Sohangizda hamma ishlatadigan so‘z, belgi yoki atama emasmi? Masalan, kafe uchun “Kafe”."
+      ],
+      [
+        "Xaridorni chalg‘itmaydimi?",
+        "Nom mahsulotda yo‘q narsani aytmaydimi, boshqa joyda ishlab chiqarilgandek ko‘rsatmaydimi? Masalan, Toshkentda tikilgan kiyimga “Italiya fabrikasi” deyish."
+      ],
+      [
+        "Rasmiy belgi yo‘qmi?",
+        "Nom yoki logotipda gerb, bayroq, davlat nomi, xalqaro tashkilot nomi yoki rasmiy muhr ruxsatsiz ishlatilmaganmi?"
+      ],
+      [
+        "Yomon ma’no chiqmaydimi?",
+        "Nomni o‘zbekcha, ruscha va mijozlaringiz gapiradigan boshqa tillarda o‘qib ko‘ring. Axloqqa zid yoki haqoratli ma’no bo‘lsa, o‘tmaydi."
+      ],
+      [
+        "Shu sohada o‘xshashi yo‘qmi?",
+        "Sizga yaqin mahsulot yoki xizmat uchun o‘xshash nom ro‘yxatdan o‘tmaganmi, unga ariza berilmaganmi? Lotincha va kirillcha yozilishini, eshitilishi yaqin variantlarini ham qidiring."
+      ],
+      [
+        "Taniqli brendga o‘xshamaydimi?",
+        "Hammaga ma’lum deb tan olingan brendga o‘xshash nom butunlay boshqa sohada ham o‘tmaydi."
+      ],
+      [
+        "Birovning nomi yoki asari emasmi?",
+        "Taniqli firma nomi, mashhur kishining ismi, kitob yoki kino qahramoni emasmi? Ekspertiza bu bandni tekshirmaydi, lekin guvohnomani e’lon qilingandan keyin 5 yil ichida shu sabab bilan bekor qilish mumkin."
+      ]
+    ],
+    "resultTitle": "Natijani qanday o‘qish kerak",
+    "results": [
+      [
+        "Hammasi “Toza”",
+        "Yaxshi belgi. Hujjat topshirishdan oldin nomni mutaxassis ham tekshirsin: o‘xshashlikni oddiy qidiruv har doim ham ko‘rsatmaydi."
+      ],
+      [
+        "1–5-savollarda shubha bor",
+        "Nomni darrov tashlab yubormang. Tavsiflovchi so‘z, masalan, logotip ichida himoyasiz qism bo‘lib turishi mumkin, asosiy o‘rinni egallamasa."
+      ],
+      [
+        "6–8-savollarda shubha bor",
+        "Topshirishga shoshilmang. Avval o‘xshash belgi kimniki va qaysi sohada ekanini aniqlang. Ba’zi hollarda egasining roziligi kerak bo‘ladi, ba’zida esa nomni o‘zgartirish arzonroq tushadi."
+      ]
+    ],
+    "searchTitle": "6-savol uchun: qayerdan qidiriladi",
+    "search": [
+      [
+        "baza.ima.uz",
+        "O‘zbekistonda ro‘yxatdan o‘tgan tovar belgilari. “Tovar belgilari” bo‘limini oching."
+      ],
+      [
+        "branddb.wipo.int",
+        "Butunjahon intellektual mulk tashkiloti bazasi: xalqaro belgilar."
+      ]
+    ],
+    "searchNote": "Bazada hali ko‘rib chiqilayotgan arizalar chiqmasligi mumkin.",
+    "caseTitle": "Amaliyotdan: Bekmarket → Zayyan",
+    "case": "Supermarket Bekmarket nomi bilan ishlardi, lekin “Bek” nomini boshqa tomon patentlab olgan ekan. Keyin nomni majburan o‘zgartirib yurmaslik uchun yangisini topdik: Zayyan.",
+    "ctaTitle": "Shubha qoldimi?",
+    "cta": "20 daqiqalik bepul suhbatda nomingizni birga ko‘rib chiqamiz.",
+    "source": "Manba: “Tovar belgilari, xizmat ko‘rsatish belgilari va tovar kelib chiqqan joy nomlari to‘g‘risida”gi Qonun (267-II), 10-, 15- va 24-moddalar, lex.uz, 2026-yil dekabr holati. Chek-list rasmiy tekshiruv va yuridik maslahat o‘rnini bosmaydi."
+  },
+  "ru": {
+    "how": "Ответьте на каждый вопрос. Если всё в порядке, отметьте «Чисто», если не уверены, отметьте «Есть сомнение».",
+    "field": "Какое название проверяем",
+    "clean": "Чисто",
+    "doubt": "Есть сомнение",
+    "law": "Закон, статья {article}, пункт {points}",
+    "groups": [
+      "Само название",
+      "Права других"
+    ],
+    "items": [
+      [
+        "Это не простое описание?",
+        "Название не сообщает просто вид, качество, назначение или место товара? Слова вроде «Вкусный хлеб» или «Чистая вода» сами по себе обычно не регистрируют."
+      ],
+      [
+        "Это не общее слово?",
+        "Это не слово, знак или термин, которым пользуется вся ваша отрасль? Например, «Кафе» для кафе."
+      ],
+      [
+        "Не вводит ли в заблуждение?",
+        "Название не обещает того, чего в товаре нет, и не указывает на чужое место производства? Например, «Итальянская фабрика» для одежды, сшитой в Ташкенте."
+      ],
+      [
+        "Нет ли официальных символов?",
+        "В названии или логотипе нет без разрешения герба, флага, названия государства, международной организации или официальной печати?"
+      ],
+      [
+        "Нет ли плохого значения?",
+        "Прочитайте название на узбекском, русском и других языках ваших клиентов. Аморальный или оскорбительный смысл не пройдёт."
+      ],
+      [
+        "Нет ли похожего в вашей сфере?",
+        "Похожее название не зарегистрировано и не подано на регистрацию для близких товаров или услуг? Ищите латиницей, кириллицей и варианты, похожие на слух."
+      ],
+      [
+        "Не похоже ли на известный бренд?",
+        "Название, похожее на признанный общеизвестным бренд, не пройдёт даже в совсем другой сфере."
+      ],
+      [
+        "Это не чужое имя или произведение?",
+        "Это не название известной фирмы, не имя знаменитости, не герой книги или фильма? Экспертиза этот пункт не проверяет, но по этой причине свидетельство могут отменить в течение 5 лет после публикации."
+      ]
+    ],
+    "resultTitle": "Как читать результат",
+    "results": [
+      [
+        "Везде «Чисто»",
+        "Хороший знак. Перед подачей пусть название посмотрит и специалист: обычный поиск показывает сходство не всегда."
+      ],
+      [
+        "Сомнения в вопросах 1–5",
+        "Не спешите отказываться от названия. Описательное слово, например, может остаться в логотипе как неохраняемая часть, если не занимает в нём главного места."
+      ],
+      [
+        "Сомнения в вопросах 6–8",
+        "Не торопитесь подавать документы. Сначала выясните, кому принадлежит похожий знак и в какой сфере. Иногда нужно согласие владельца, а иногда дешевле сменить название."
+      ]
+    ],
+    "searchTitle": "Для вопроса 6: где искать",
+    "search": [
+      [
+        "baza.ima.uz",
+        "Товарные знаки, зарегистрированные в Узбекистане. Откройте раздел «Товарные знаки»."
+      ],
+      [
+        "branddb.wipo.int",
+        "База Всемирной организации интеллектуальной собственности: международные знаки."
+      ]
+    ],
+    "searchNote": "Заявки, которые ещё рассматриваются, в базе могут не отображаться.",
+    "caseTitle": "Из практики: Bekmarket → Zayyan",
+    "case": "Супермаркет работал под названием Bekmarket, но имя «Bek» уже запатентовала другая сторона. Чтобы не менять вывеску вынужденно, мы нашли новое название: Zayyan.",
+    "ctaTitle": "Остались сомнения?",
+    "cta": "Разберём ваше название вместе на бесплатной беседе, 20 минут.",
+    "source": "Источник: Закон «О товарных знаках, знаках обслуживания и наименованиях мест происхождения товаров» (267-II), статьи 10, 15 и 24, lex.uz, по состоянию на декабрь 2026 года. Чек-лист не заменяет официальную проверку и юридическую консультацию."
+  },
+  "en": {
+    "how": "Answer every question. Tick “Clear” if all is fine, or “Not sure” if you have any doubt.",
+    "field": "Name you are checking",
+    "clean": "Clear",
+    "doubt": "Not sure",
+    "law": "Law, Article {article}, item {points}",
+    "groups": [
+      "The name itself",
+      "Other people’s rights"
+    ],
+    "items": [
+      [
+        "Is it more than a description?",
+        "Does the name do more than state the type, quality, purpose or place of the product? Words like “Tasty Bread” or “Clean Water” are usually not registered on their own."
+      ],
+      [
+        "Is it more than a common word?",
+        "Is it something other than a word, sign or term your whole industry uses? For example, “Cafe” for a cafe."
+      ],
+      [
+        "Is it honest with the buyer?",
+        "Does it avoid promising what the product lacks or pointing to the wrong place of origin? For example, “Italian Factory” for clothes sewn in Tashkent."
+      ],
+      [
+        "Is it free of official symbols?",
+        "No coat of arms, flag, state name, international organisation or official seal used in the name or logo without permission?"
+      ],
+      [
+        "Is it free of bad meanings?",
+        "Read the name in Uzbek, Russian and the other languages your customers speak. An immoral or offensive meaning will not pass."
+      ],
+      [
+        "Is there nothing similar in your field?",
+        "Is no similar name registered or filed for related goods or services? Search in Latin and Cyrillic, and try spellings that sound alike."
+      ],
+      [
+        "Is it unlike any well-known brand?",
+        "A name similar to a brand officially recognised as well known will not pass, even in a completely different field."
+      ],
+      [
+        "Is it not someone else’s name or work?",
+        "Not a known company name, a celebrity’s name, or a book or film character? Examiners do not check this item, but the certificate can be cancelled for it within 5 years of publication."
+      ]
+    ],
+    "resultTitle": "How to read the result",
+    "results": [
+      [
+        "Everything is “Clear”",
+        "A good sign. Have a specialist look at the name before you file: a simple search does not always show similarity."
+      ],
+      [
+        "Doubts in questions 1–5",
+        "Do not drop the name yet. A descriptive word, for example, can stay in the logo as an unprotected part if it does not dominate the mark."
+      ],
+      [
+        "Doubts in questions 6–8",
+        "Do not rush to file. First find out who owns the similar mark and in which field. Sometimes you need the owner’s consent, and sometimes a new name costs less."
+      ]
+    ],
+    "searchTitle": "For question 6: where to search",
+    "search": [
+      [
+        "baza.ima.uz",
+        "Trademarks registered in Uzbekistan. Open the trademarks section."
+      ],
+      [
+        "branddb.wipo.int",
+        "The World Intellectual Property Organization database: international marks."
+      ]
+    ],
+    "searchNote": "Applications still under review may not appear in the database.",
+    "caseTitle": "From our work: Bekmarket → Zayyan",
+    "case": "A supermarket traded as Bekmarket, but another party had already registered the name “Bek”. To avoid a forced change later, we found a new name: Zayyan.",
+    "ctaTitle": "Still not sure?",
+    "cta": "We will go through your name together in a free 20-minute call.",
+    "source": "Source: Law “On Trademarks, Service Marks and Appellations of Origin” (No. 267-II), Articles 10, 15 and 24, lex.uz, as of December 2026. This checklist does not replace an official search or legal advice."
+  },
+  "zh": {
+    "how": "请逐题回答。没有问题就勾选“没问题”，拿不准就勾选“有疑问”。",
+    "field": "要检查的名称",
+    "clean": "没问题",
+    "doubt": "有疑问",
+    "law": "商标法第 {article} 条第 {points} 项",
+    "groups": [
+      "名称本身",
+      "他人的权利"
+    ],
+    "items": [
+      [
+        "不只是普通描述吧？",
+        "名称是否只说明了产品的种类、质量、用途或产地？像“好吃的面包”“干净的水”这样的词，单独使用通常不予注册。"
+      ],
+      [
+        "不是通用词吧？",
+        "它是不是整个行业都在用的词、标志或术语？例如咖啡馆取名“咖啡馆”。"
+      ],
+      [
+        "不会误导顾客吧？",
+        "名称是否说了产品没有的特点，或让人误以为产自别处？例如把塔什干缝制的服装叫作“意大利工厂”。"
+      ],
+      [
+        "没有官方标志吧？",
+        "名称或标志中是否未经许可使用了国徽、国旗、国名、国际组织名称或官方印章？"
+      ],
+      [
+        "没有不好的含义吧？",
+        "请用乌兹别克语、俄语以及客户使用的其他语言读一遍。违背道德或带有侮辱含义的名称无法通过。"
+      ],
+      [
+        "同行业没有近似名称吧？",
+        "相近的商品或服务上，是否已有近似名称注册或正在申请？请用拉丁字母、西里尔字母以及读音相近的写法分别查找。"
+      ],
+      [
+        "不像知名品牌吧？",
+        "与已被认定为驰名的品牌近似的名称，即使行业完全不同也无法通过。"
+      ],
+      [
+        "不是他人的名字或作品吧？",
+        "是不是知名公司的名称、名人的姓名，或书籍、电影中的角色？审查时不查这一项，但公告后 5 年内，证书可能因此被宣告无效。"
+      ]
+    ],
+    "resultTitle": "如何看结果",
+    "results": [
+      [
+        "全部“没问题”",
+        "这是好现象。提交前最好再请专业人士看一遍：普通查询不一定能查出近似情况。"
+      ],
+      [
+        "第 1–5 题有疑问",
+        "先别急着放弃。例如，描述性词语只要不占主要位置，可以作为不受保护的部分留在标志中。"
+      ],
+      [
+        "第 6–8 题有疑问",
+        "不要急着提交。先弄清近似商标属于谁、用于哪个行业。有时需要权利人同意，有时换一个名称反而更省钱。"
+      ]
+    ],
+    "searchTitle": "第 6 题：在哪里查",
+    "search": [
+      [
+        "baza.ima.uz",
+        "在乌兹别克斯坦注册的商标。请打开商标栏目。"
+      ],
+      [
+        "branddb.wipo.int",
+        "世界知识产权组织数据库：国际商标。"
+      ]
+    ],
+    "searchNote": "仍在审查中的申请可能不会显示在数据库里。",
+    "caseTitle": "实际案例：Bekmarket → Zayyan",
+    "case": "一家超市原名 Bekmarket，但“Bek”这个名称已由他人注册。为了避免日后被迫改名，我们为它找到了新名称：Zayyan。",
+    "ctaTitle": "还有疑问？",
+    "cta": "用 20 分钟免费通话，我们和您一起看这个名称。",
+    "source": "来源：乌兹别克斯坦《商标、服务标志和原产地名称法》（267-II 号）第 10、15、24 条，lex.uz，截至 2026 年 12 月。本清单不能代替官方查询和法律意见。"
+  }
+}

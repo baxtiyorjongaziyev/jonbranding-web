@@ -171,10 +171,6 @@
     "#08090C",
     "#1C46E6"
   ],
-  "src/components/sections/at-ratings.tsx": [
-    "#3B82F6",
-    "#8B5CF6"
-  ],
   "src/components/sections/cta-block.tsx": [
     "#090B0F"
   ],

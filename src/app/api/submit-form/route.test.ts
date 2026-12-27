@@ -9,6 +9,7 @@ vi.mock('@/lib/firebase-admin', () => ({
   getDb: vi.fn(),
 }));
 
+import { validPdfKey } from '@/lib/pdf-access';
 import { POST } from './route';
 
 function apiResponse(body: unknown, status = 200) {
@@ -93,6 +94,29 @@ describe('POST /api/submit-form', () => {
       field_code: 'PHONE',
       values: [{ value: '+998901234567', enum_code: 'MOB' }],
     });
+  });
+
+  // Chek-list PDF'i faqat telefon raqamini qoldirgan odamga ochiladi (src/lib/pdf-access.ts).
+  it.each([
+    ['a phone in the checklist form', { phone: '90 123 45 67', offerType: 'lead_magnet' }, true],
+    ['only Telegram in the checklist form', { telegram: '@Sardor_uz', offerType: 'lead_magnet' }, false],
+    ['a phone in another form', { phone: '90 123 45 67' }, false],
+  ])('gives the PDF key for %s: %#', async (_label, contact, expected) => {
+    process.env.OISHA_SECRET_KEY = 'synthetic-unit-test-key';
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.endsWith('/api/v4/leads/complex')) return apiResponse([{ id: 101, contact_id: 202, merged: false }]);
+      return apiResponse({ ok: true });
+    }));
+    const response = await POST(new Request('http://localhost/api/submit-form', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'user-agent': `pdf-key-test ${_label}` },
+      body: JSON.stringify({ fullName: 'Sardor', source: 'magnet_patent_check', lang: 'uz', ...contact }),
+    }));
+    expect(response.status).toBe(200);
+    const { pdfKey = '' } = await response.json();
+    expect(await validPdfKey(pdfKey, 'synthetic-unit-test-key')).toBe(expected);
+    expect(await validPdfKey(pdfKey, 'another-key')).toBe(false);
   });
 
   // K-2: reklama manbasi amoCRM'gacha yetib borsin — haftalik "manba → lid → sotuv" jadvali shunga tayanadi.

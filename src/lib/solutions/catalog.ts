@@ -41,7 +41,7 @@ export const solutions: Record<SolutionSlug, Solution> = {
   },
   'oziq-ovqat-qadoqlari': {
     projects: [
-      project('Rash Milk', 'rashmilk', '0ade73524ec821c311f369add86f8db8b28ddbec-1995x2560.jpg'),
+      project('Rash Milk', 'rashmilk', '5ccde5ef2fe891cb0d1126a5f107be1178e36ea0-1995x2560.jpg'),
       project('Sarmilk', 'sarmilk', '07a70f5ac437bccca69653fffb6a1d632d4b6c05-3943x2218.png'),
     ],
     services: ['packaging', 'packaging-extra'],

@@ -3,11 +3,13 @@ import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { locales } from '@/lib/i18n/locale';
 import { getPortfolioFallback, PortfolioProject } from '@/lib/portfolio-fallbacks';
 import { logger } from '@/lib/logger';
+import { withCaseBody } from '@/lib/portfolio-bodies';
 import { DUPLICATE_PORTFOLIO_IDS } from '@/lib/portfolio-corrections';
 import { presentPortfolioProject } from '@/lib/portfolio-presentation';
+import { localizePortfolioProject } from '@/lib/portfolio-translations';
 
 /** Webhook bo'lmasa ham yangi/olib tashlangan keys ko'pi bilan 1 soatda ro'yxatga yetadi. */
-const PORTFOLIO_REVALIDATE_SECONDS = 3600;
+const PORTFOLIO_REVALIDATE_SECONDS = 21600;
 
 const LIST_QUERY = `
   *[_type == "portfolio" && !(_id in $duplicateIds)] | order(publishedAt desc, _createdAt desc) {
@@ -114,7 +116,7 @@ export async function findSupersedingSlug(lang: string, fallbackSlug: string): P
 }
 
 export async function fetchPortfolioList(lang: string): Promise<PortfolioProject[]> {
-  const sanity = await fetchSanityPortfolioList();
+  const sanity = (await fetchSanityPortfolioList()).map((project) => localizePortfolioProject(project, lang));
 
   const fallbacks: PortfolioProject[] = (getPortfolioFallback(lang) as PortfolioProject[]) ?? [];
   const merged = [...sanity];
@@ -146,14 +148,15 @@ export async function fetchPortfolioList(lang: string): Promise<PortfolioProject
 }
 
 
-export const fetchPortfolioBySlug = cache(async (slug: string): Promise<PortfolioProject | null> => {
+export const fetchPortfolioBySlug = cache(async (slug: string, lang: string): Promise<PortfolioProject | null> => {
   try {
     const project = await sanityFetch<PortfolioProject | null>(
       SLUG_QUERY,
       { slug, duplicateIds: DUPLICATE_PORTFOLIO_IDS },
       { tags: [SANITY_TAGS.all, SANITY_TAGS.portfolio], revalidate: PORTFOLIO_REVALIDATE_SECONDS },
     );
-    return project ? presentPortfolioProject(project) : null;
+    if (!project) return null;
+    return withCaseBody(localizePortfolioProject(presentPortfolioProject(project), lang), lang, project.body);
   } catch {
     return null;
   }

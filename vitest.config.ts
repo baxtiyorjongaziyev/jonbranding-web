@@ -11,7 +11,7 @@ export default defineConfig({
     },
   },
   test: {
-    exclude: [...configDefaults.exclude, 'tests/**', '.claude/**', '.kilo/**', '.agents/**', 'services/**'],
+    exclude: [...configDefaults.exclude, 'tmp/**', 'tests/**', '.claude/**', '.kilo/**', '.agents/**', 'services/**'],
     environment: 'jsdom',
     globals: true,
     setupFiles: './tests/setup/setup.ts',

@@ -17,7 +17,7 @@ describe('product book locales', () => {
   it.each<Locale>(['uz', 'ru', 'en', 'zh'])('renders %s controls, content, links and standard package', async (lang) => {
     const { content, labels } = await setup(lang);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(labels.heading);
-    expect(screen.getByRole('link', { name: labels.salesTechniques })).toHaveAttribute('href', `/${lang}/sotuv-texnikalari`);
+    expect(screen.getByRole('link', { name: labels.salesTechniques })).toHaveAttribute('href', `${lang === 'uz' ? '' : `/${lang}`}/sotuv-texnikalari`);
     expect(screen.getByText(content.serviceGroups[0].items[0].name)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: labels.packages }));
     const standard = content.packages.find(p => p.id === 'standard');

@@ -17,13 +17,23 @@ type LeadModalProps = {
   onClose: () => void;
   presetService: string;
   /** Project-specific enquiry with fixed scope, separate from a pre-priced package. */
-  projectScope?: { title: string; serviceKeys: string[] };
+  projectScope?: { title: string; serviceKeys: string[]; audit?: 'logo' | 'naming' | 'packaging' };
   /** Analitikada arizani qaysi sahifa keltirganini ajratish uchun. */
   source?: string;
   /** Xizmatlar ro'yxati va CRM yozuvi shu tilda bo'ladi. */
   lang?: string;
   intent?: 'consultation' | 'project';
 };
+
+function isArtworkLink(value: string) {
+  if (!/^https:\/\/[^/\\\s][^\\\s]*$/i.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
 
 export type ServiceOption = {
   id: string;
@@ -148,6 +158,11 @@ export default function LeadModal({
   const content = getSalesContent(lang);
   const t = content.ui.modal;
   const flow = getSalesFlow(lang);
+  const audit = projectScope?.audit;
+  const offer = audit && flow.freeOffers[audit];
+  const consultation = !offer && intent === 'consultation';
+  const title = offer?.label ?? (consultation ? flow.consultation : t.title);
+  const description = offer?.formIntro ?? (consultation ? flow.consultationDesc : flow.projectDesc);
 
   const { primary: primaryOptions, secondary: secondaryOptions, all: allCoreOptions } = useMemo(() => {
     const opts = getCoreOptions(lang);
@@ -160,6 +175,9 @@ export default function LeadModal({
     parseInitialServices(presetService, allCoreOptions, content.ui.notSure, source)
   );
   const [phoneErr, setPhoneErr] = useState('');
+  const [auditInput, setAuditInput] = useState('');
+  const [auditErr, setAuditErr] = useState('');
+  const auditRef = useRef<HTMLInputElement>(null);
   const [submitErr, setSubmitErr] = useState('');
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
@@ -172,12 +190,14 @@ export default function LeadModal({
       setPhone('');
       setSelectedServices(parseInitialServices(presetService, allCoreOptions, content.ui.notSure, source));
       setPhoneErr('');
+      setAuditInput('');
+      setAuditErr('');
       setSubmitErr('');
       setSending(false);
       setDone(false);
       trackEvent({ action: 'modal_open', category: 'Lead Form', label: source, source: `${source}_modal` });
     }
-  }, [open, presetService, source, content.ui.notSure, allCoreOptions]);
+  }, [open, presetService, source, content.ui.notSure, allCoreOptions, audit]);
 
   const toggleOption = (opt: ServiceOption) => {
     setSelectedServices((prev) => {
@@ -236,6 +256,18 @@ export default function LeadModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Keep the submitted name/link out of the analytics service label and Telegram draft.
+    const material = auditInput.trim();
+    const packageSummary = offer && material ? `${finalServiceString}\n${material}` : finalServiceString;
+    const invalidMaterial = audit === 'naming' ? !material : !!material && !isArtworkLink(material);
+    if (offer && (invalidMaterial || packageSummary.length > 500)) {
+      const limit = 500 - finalServiceString.length - 1;
+      setAuditErr(material.length > limit
+        ? flow.freeOffers.tooLong.replace('{limit}', String(limit))
+        : offer.invalid);
+      auditRef.current?.focus();
+      return;
+    }
     if (!isValidPhone(phone)) {
       setPhoneErr(t.phoneError);
       phoneRef.current?.focus();
@@ -272,8 +304,9 @@ export default function LeadModal({
           ...getLeadAttribution(),
           fullName: name || 'Mijoz',
           phone: normalizedPhone,
-          role: intent === 'consultation' ? `${flow.consultation} — ${finalServiceString}` : finalServiceString,
-          ...(projectScope && { serviceKeys: projectScope.serviceKeys, packageSummary: projectScope.title }),
+          role: consultation ? `${flow.consultation} — ${finalServiceString}` : finalServiceString,
+          ...(projectScope && { serviceKeys: projectScope.serviceKeys, packageSummary }),
+          ...(audit && { offerType: `free_${audit}_audit` }),
           source: `${source}_modal`,
           lang,
           eventId,
@@ -317,15 +350,15 @@ export default function LeadModal({
         <Dialog.Content
           data-mobile-overlay="true"
           className="fixed inset-x-0 bottom-0 top-auto z-50 max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-[28px] rounded-b-none bg-white p-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:max-w-md sm:rounded-2xl sm:p-8"
-          onOpenAutoFocus={(e) => { e.preventDefault(); phoneRef.current?.focus(); }}
+          onOpenAutoFocus={(e) => { e.preventDefault(); (auditRef.current ?? phoneRef.current)?.focus(); }}
         >
           {/* Mobile pull/sheet indicator handle */}
           <div className="mx-auto -mt-2 mb-4 h-1.5 w-12 rounded-full bg-neutral-300 sm:hidden" aria-hidden="true" />
           <Dialog.Title className="mb-1.5 pr-9 text-2xl font-bold text-black" style={{ letterSpacing: '-0.03em' }}>
-            {done ? t.titleDone : intent === 'consultation' ? flow.consultation : t.title}
+            {done ? t.titleDone : title}
           </Dialog.Title>
           <Dialog.Description className="mb-6 text-sm text-neutral-500" style={{ lineHeight: 1.6 }}>
-            {done ? flow.done : intent === 'consultation' ? flow.consultationDesc : flow.projectDesc}
+            {done ? (offer?.done ?? flow.done) : description}
           </Dialog.Description>
           <Dialog.Close asChild>
             <button aria-label={t.close} className="absolute top-3 right-3 w-11 h-11 rounded-full grid place-items-center border border-neutral-200 text-neutral-500 hover:bg-neutral-50">✕</button>
@@ -336,20 +369,40 @@ export default function LeadModal({
             // mijoz Telegram'da yozadi (konversiya auditi, K-7).
             <div className="flex flex-col gap-3">
               <a
-                href={TELEGRAM_CONTACT_URL}
+                href={offer ? `${TELEGRAM_CONTACT_URL}?text=${encodeURIComponent(offer.telegramDraft)}` : TELEGRAM_CONTACT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContactClick('telegram', `${source}_lead_done`)}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#2554FF] hover:bg-[#1D4ED8] text-white font-semibold py-4 text-sm transition-colors"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                {flow.doneTelegram}
+                {offer?.telegramCta ?? flow.doneTelegram}
               </a>
               <button onClick={onClose} className="flex w-full items-center justify-center rounded-full border border-neutral-200 text-black font-semibold py-4 text-sm hover:bg-neutral-50 transition-colors">{t.close}</button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <form onSubmit={handleSubmit} noValidate={!!offer} className="flex flex-col gap-4">
               <HoneypotField value={honeypot} onChange={setHoneypot} />
+              {offer && (
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="audit-material" className="text-sm font-medium text-neutral-700">{offer.field}</label>
+                  <input
+                    ref={auditRef}
+                    id="audit-material"
+                    type={audit === 'naming' ? 'text' : 'url'}
+                    required={audit === 'naming'}
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={auditInput}
+                    onChange={(e) => { setAuditInput(e.target.value); setAuditErr(''); }}
+                    placeholder={offer.placeholder}
+                    aria-invalid={!!auditErr}
+                    aria-describedby={auditErr ? 'audit-error' : undefined}
+                    className="rounded-xl border border-neutral-200 px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-[#2554FF] aria-invalid:border-red-600 md:text-sm"
+                  />
+                  {auditErr && <span id="audit-error" role="alert" className="text-xs text-red-600">{auditErr}</span>}
+                </div>
+              )}
               <div className="flex flex-col gap-1">
                 <label htmlFor="tariflar-name" className="text-sm font-medium text-neutral-700">{t.name}</label>
                 <input
@@ -378,7 +431,7 @@ export default function LeadModal({
                 {phoneErr && <span role="alert" className="text-xs text-red-600">{phoneErr}</span>}
               </div>
 
-              {projectScope ? <p className="mt-4 border-y border-neutral-200 py-4 font-semibold">
+              {offer ? null : projectScope ? <p className="mt-4 border-y border-neutral-200 py-4 font-semibold">
                 {projectScope.title}
               </p> : selectedPackage ? <section className="mt-4 border-y border-neutral-200 py-4">
                 <p className="font-semibold">{selectedPackage.name} · {selectedPackage.price} {content.ui.currency}</p>
@@ -487,7 +540,7 @@ export default function LeadModal({
                 aria-busy={sending}
                 className="flex w-full items-center justify-center rounded-full bg-black text-white font-semibold py-4 text-sm text-center disabled:opacity-60 transition hover:bg-neutral-800"
               >
-                {sending ? t.sending : flow.submit}
+                {sending ? t.sending : offer ? flow.freeOffers.submit : flow.submit}
               </button>
               <p className="text-xs leading-relaxed text-neutral-600">{flow.privacy}</p>
             </form>

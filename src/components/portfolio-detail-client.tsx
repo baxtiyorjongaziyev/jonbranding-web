@@ -8,6 +8,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Trophy, Sparkles, ChevronLeft, ChevronRight, X, ZoomIn, Star, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 
 interface Project {
   _id: string;
@@ -15,7 +16,7 @@ interface Project {
   title: string;
   client: string;
   category: string;
-  tags: string[];
+  tags?: string[] | null;
   coverImage: string;
   beforeImage?: string;
   afterImage?: string;
@@ -146,7 +147,7 @@ export default function PortfolioDetailClient({ project, lang, dictionary }: Por
             variant="ghost"
             className="rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#0A0B0E] hover:text-[#0A0B0E] px-6 h-12 flex items-center gap-2 group transition duration-300"
           >
-            <Link href={`/${lang}/portfolio`}>
+            <Link href={getLocalizedPath(lang as Locale, '/portfolio')}>
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               <span>{dictionary.backBtn}</span>
             </Link>
@@ -174,16 +175,18 @@ export default function PortfolioDetailClient({ project, lang, dictionary }: Por
             {project.description}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2">
-            {project.tags.map((tag, i) => (
-              <span 
-                key={i}
-                className="px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 uppercase tracking-wider"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          {project.tags?.length ? (
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2">
+              {project.tags.map((tag, i) => (
+                <span 
+                  key={i}
+                  className="px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 uppercase tracking-wider"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         {/* Cinematic Cover Widescreen Box */}

@@ -63,7 +63,7 @@ Xarita qidiruvdagi o‘rinni kafolatlamaydi. Har bir hudud yoki kalit so‘z var
 [shelf]: https://www.jonbranding.uz/xizmatlar/posm-materiallar#posm-javon
 [report]: https://www.jonbranding.uz/xizmatlar/targeting#targeting-report
 [checks]: https://www.jonbranding.uz/xizmatlar/neyming#neyming-chek-list
-[checks-pdf]: https://www.jonbranding.uz/assets/neyming-uz.pdf
+[checks-pdf]: https://www.jonbranding.uz/xizmatlar/neyming#patent-chek-list
 [strategy]: https://www.jonbranding.uz/brand-strategy
 [strategy-guide]: https://www.jonbranding.uz/blog/brend-strategiyasi-muvaffaqiyat-poydevori
 [strategy-price]: https://www.jonbranding.uz/narxlar#service-brand-strategy

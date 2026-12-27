@@ -14,6 +14,7 @@ import AtManifesto from '@/components/sections/at-manifesto';
 import AtServices from '@/components/sections/at-services';
 import AtPatentCta from '@/components/sections/at-patent-cta';
 import AtPriceStrip from '@/components/sections/at-price-strip';
+import FreeOffer from '@/components/sections/free-offer';
 
 // ── Skeleton placeholder ──────────────────────────────────────────────────────
 import SectionSkeleton from '@/components/ui/section-skeleton';
@@ -126,6 +127,10 @@ const HomeComponent: FC<{
       <AtManifesto lang={lang} />
       <AtServices onOpen={open} lang={lang} dictionary={dictionary.atelier} />
       <AtPriceStrip lang={lang} dictionary={dictionary.priceStrip} />
+      {/* Narxni ko'rib, qaysi biri kerakligini bilmagan odam uchun: maslahatga tayyor bo'lmasa, o'zi tekshirib ko'radi. */}
+      <div className="bg-white px-5 py-14 sm:px-8 md:py-20">
+        <FreeOffer kind="diagnostics" placement="bosh_sahifa" lang={lang} />
+      </div>
       {solutions}
       <AtPatentCta lang={lang} dictionary={dictionary.patentCta} />
 

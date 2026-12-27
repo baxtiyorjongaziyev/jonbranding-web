@@ -26,8 +26,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const fill = (v: string) => fillServiceTokens(v, lang, 'visual-identity', currency);
 
   return {
-    title: pageTitle(metadata?.title ? fill(metadata.title) : "Firma Uslubi Yaratish | Korporativ Aydentika"),
-    description: metadata?.description ? fill(metadata.description) : "Brendingizni tanitadigan yaxlit korporativ uslub va vizual tizim yaratamiz.",
+    title: pageTitle(metadata?.title ? fill(metadata.title) : "Firma Uslubi Ishlab Chiqish | Korporativ Aydentika"),
+    description: metadata?.description ? fill(metadata.description) : "Brendingizni tanitadigan yaxlit korporativ uslub va vizual tizim ishlab chiqamiz.",
     keywords: metadata?.keywords ? fill(metadata.keywords) : "firma uslubi, korporativ aydentika, brend uslubi, korporativ dizayn",
   };
 }

@@ -3,7 +3,6 @@ import HomeComponent from '@/components/home-component';
 import SolutionDirectory from '@/components/solutions/solution-directory';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { Metadata } from 'next';
-import Script from 'next/script';
 import { fetchComparisons } from '@/lib/data/comparisons';
 import { fetchTestimonials } from '@/lib/data/testimonials';
 import { fetchPortfolioList } from '@/lib/data/portfolio';
@@ -135,12 +134,12 @@ export default async function Page(props: Props) {
 
   return (
     <>
-      <Script
+      <script
         id="json-ld-home-webpage"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(webPageJsonLd) }}
       />
-      <Script
+      <script
         id="json-ld-home-faq"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(faqJsonLd) }}

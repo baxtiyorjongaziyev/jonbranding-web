@@ -8,8 +8,8 @@ function requestFor(url: string) {
 }
 
 describe('proxy locale redirect', () => {
-  it.each(['uz', 'ru', 'en', 'zh'])('keeps %s naming PDFs outside locale routing', lang => {
-    const url = '/assets/neyming-' + lang + '.pdf';
+  it.each(['uz', 'ru', 'en', 'zh'])('keeps %s checklist PDFs outside locale routing', lang => {
+    const url = '/magnets/neyming-' + lang + '.pdf';
     expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(false);
     expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url, cookies: { NEXT_LOCALE: 'ru' } })).toBe(false);
   });

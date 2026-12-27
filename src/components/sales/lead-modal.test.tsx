@@ -4,9 +4,103 @@ import LeadModal from './lead-modal';
 import { getSalesContent } from '@/lib/sales-content';
 import { getSalesFlow } from '@/lib/sales-flow';
 import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { trackEvent, trackLead } from '@/lib/analytics';
+import { submitFormSchema } from '@/lib/validation/submit-form';
 
 vi.mock('@/lib/analytics', () => ({ trackEvent: vi.fn(), trackLead: vi.fn(), trackContactClick: vi.fn(), generateEventId: () => 'test-event', getGaClientId: () => undefined }));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+describe('free service audits', () => {
+  function openAudit(audit: 'logo' | 'packaging' | 'naming', lang = 'uz') {
+    const offers = getSalesFlow(lang).freeOffers;
+    const offer = offers[audit];
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    vi.stubGlobal('fetch', fetch);
+    render(<LeadModal open onClose={() => {}} lang={lang} source={`free_${audit}_audit`}
+      presetService={offer.label} projectScope={{ title: offer.label, serviceKeys: [audit], audit }} />);
+    fireEvent.change(screen.getByLabelText(getSalesContent(lang).ui.modal.phone), { target: { value: '+12025550186' } });
+    return {
+      offer, fetch, field: screen.getByLabelText(offer.field),
+      submit: screen.getByRole('button', { name: offers.submit }),
+    };
+  }
+
+  it.each([
+    ['logo', 'uz', 'https://example.com/logo.svg?version=2'],
+    ['packaging', 'ru', 'https://example.com/pack.jpg'],
+    ['naming', 'en', 'Example 24'],
+    ['naming', 'zh', '示例名称'],
+  ] as const)('preserves %s audit scope and keeps submitted material private in %s', async (audit, lang, material) => {
+    vi.clearAllMocks();
+    const { offer, fetch, field, submit } = openAudit(audit, lang);
+    expect(screen.getByRole('dialog')).toHaveAccessibleName(offer.label);
+    expect(screen.getByRole('dialog')).toHaveAccessibleDescription(offer.formIntro);
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    fireEvent.change(field, { target: { value: `  ${material}  ` } });
+    fireEvent.click(submit);
+    const link = await screen.findByRole('link', { name: offer.telegramCta });
+    expect(link).toHaveAttribute('href', `${TELEGRAM_CONTACT_URL}?text=${encodeURIComponent(offer.telegramDraft)}`);
+    expect(screen.getByText(offer.done)).toBeVisible();
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(fetch.mock.calls[0][0]).toBe('/api/submit-form');
+    const body = submitFormSchema.parse(JSON.parse(fetch.mock.calls[0][1].body));
+    expect(body).toMatchObject({
+      lang, role: offer.label, serviceKeys: [audit], offerType: `free_${audit}_audit`,
+      source: `free_${audit}_audit_modal`, packageSummary: `${offer.label}\n${material}`,
+    });
+    expect(body.totalPrice).toBeUndefined();
+    expect(trackLead).toHaveBeenCalledWith(expect.objectContaining({ service: offer.label }));
+    expect(JSON.stringify([vi.mocked(trackLead).mock.calls, vi.mocked(trackEvent).mock.calls])).not.toContain(material);
+  });
+
+  it.each([
+    ['naming', '   '],
+    ['logo', 'http://example.com/logo.jpg'],
+    ['packaging', 'https://'],
+    ['logo', 'https://user:password@example.com/logo.jpg'],
+  ] as const)('focuses invalid %s material without transmitting it', (audit, value) => {
+    const { field, submit, offer, fetch } = openAudit(audit);
+    fireEvent.change(field, { target: { value } });
+    fireEvent.click(submit);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(field).toHaveFocus();
+    expect(field).toHaveAttribute('aria-invalid', 'true');
+    expect(field).toHaveAccessibleDescription(offer.invalid);
+  });
+
+  it('shows the actual character limit and does not truncate a long artwork link', () => {
+    const { field, submit, offer, fetch } = openAudit('packaging');
+    const value = 'https://example.com/' + 'x'.repeat(500);
+    fireEvent.change(field, { target: { value } });
+    fireEvent.click(submit);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(field).toHaveValue(value);
+    expect(screen.getByRole('alert')).toHaveTextContent(String(500 - offer.label.length - 1));
+  });
+
+  it.each(['logo', 'packaging'] as const)('allows sending the %s photo on Telegram after submission', async audit => {
+    const { field, submit, offer, fetch } = openAudit(audit);
+    expect(field).not.toBeRequired();
+    fireEvent.click(submit);
+    expect(await screen.findByRole('link', { name: offer.telegramCta })).toBeVisible();
+    expect(JSON.parse(fetch.mock.calls[0][1].body).packageSummary).toBe(offer.label);
+  });
+
+  it('retains the required name for retry after a server error', async () => {
+    const { field, submit, offer, fetch } = openAudit('naming');
+    fetch.mockResolvedValueOnce({ ok: false, json: async () => ({ ok: false }) });
+    expect(field).toBeRequired();
+    fireEvent.change(field, { target: { value: 'Example' } });
+    fireEvent.click(submit);
+    await screen.findByRole('alert');
+    expect(field).toHaveValue('Example');
+    expect(submit).toBeEnabled();
+    fireEvent.click(submit);
+    expect(await screen.findByText(offer.done)).toBeVisible();
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('contextual lead form', () => {
   it('keeps the project scope and its source without assuming a package or amount', async () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });

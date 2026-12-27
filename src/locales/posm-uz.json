@@ -26,7 +26,7 @@
     },
     "solution": {
         "title": "Biz savdo nuqtasini brend maydonchasiga aylantiramiz",
-        "description": "Jon Branding jamoasi brendingiz uslubiga mos, o'qiladigan va e'tiborni tortadigan POSM materiallar to'plamini ishlab beradi. Har bir material savdo psixologiyasi va brend qoidalariga asosida yaratiladi."
+        "description": "Jon Branding jamoasi brendingiz uslubiga mos, o'qiladigan va e'tiborni tortadigan POSM materiallar to'plamini ishlab beradi. Har bir material savdo psixologiyasi va brend qoidalari asosida tayyorlanadi."
     },
     "included": {
         "eyebrow": "Xizmat ichida",
@@ -52,7 +52,7 @@
             "Butun savdo maydoni brendingiz rangi va uslubida",
             "Raqobatchilardan vizual ajralib turasiz",
             "Aksiya va chegirmalar to'g'ri o'tadi",
-            "Kassa va javon yonida brend ishlab turadi"
+            "Kassa va polka yonida brend ishlab turadi"
         ]
     },
     "audience": {
@@ -124,7 +124,7 @@
     "cta": {
         "brandLabel": "Jon.Branding",
         "title": "Savdo nuqtangiz brend kuchingizni ko'rsatsin",
-        "description": "POSM materiallar xaridorni to'g'ri joyda tanlov qilishga undaydi. Biz brendingizga mos, chiroyli va samarali materiallar to'plamini yaratib beramiz.",
+        "description": "POSM materiallar xaridorni to'g'ri joyda tanlov qilishga undaydi. Biz brendingizga mos, chiroyli va samarali materiallar to'plamini tayyorlab beramiz.",
         "button": "POSM materiallar buyurtma qilish"
     },
     "faq": {
@@ -132,7 +132,7 @@
         "items": [
             {
                 "question": "Qanday material turlarini yasaysizlar?",
-                "answer": "Wobbler, shelf strip, roll-up banner, poster, table tent, flyer, brochure, totem (standee), pol sticker va boshqa savdo nuqtasi materiallarini yaratamiz."
+                "answer": "Wobbler, shelf strip, roll-up banner, poster, table tent, flyer, brochure, totem (standee), pol sticker va boshqa savdo nuqtasi materiallarini tayyorlaymiz."
             },
             {
                 "question": "Fayllarni qanday formatda berasizlar?",

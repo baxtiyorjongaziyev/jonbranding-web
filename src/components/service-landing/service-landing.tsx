@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { ArrowRight, Check, ChevronDown, X } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/i18n/locale';
 import { trackEvent } from '@/lib/analytics';
+import FreeOffer from '@/components/sections/free-offer';
 import { ServiceLeadForm } from './service-lead-form';
 import type { ServicePageContent, ServiceWork } from './types';
 
@@ -124,6 +125,12 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
           {works.length ? <HeroWorks works={works} lang={lang} /> : null}
         </div>
       </section>
+
+      {(c.serviceKey === 'logo' || c.serviceKey === 'naming' || c.serviceKey === 'packaging') && (
+        <div className="px-5 pb-16 sm:px-8 md:pb-24">
+          <FreeOffer kind={c.serviceKey} lang={lang} />
+        </div>
+      )}
 
       {/* 2. MUAMMO */}
       <Section className="border-y border-neutral-200/80 bg-neutral-50">

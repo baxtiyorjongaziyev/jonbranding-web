@@ -21,7 +21,7 @@ import { blogSnippet, linkedInDraft, suggestBlogPost } from './drafts.js';
 
 const DRY_RUN = process.env.DRY_RUN === '1' || process.argv.includes('--dry-run');
 const FIXTURE = process.env.FIXTURE || argValue('--fixture');
-const LIMIT = parseInt(process.env.DAILY_LIMIT || '40', 10);
+const LIMIT = Number.parseInt(process.env.DAILY_LIMIT || '40', 10);
 const CHANNEL = (process.env.TG_CHANNEL_IDS || '@JonBranding').split(',')[0].trim();
 const STATE_FILE = process.env.DAILY_STATE_FILE || path.resolve('state/daily-state.json');
 const SITE = process.env.SITE_URL || 'https://jonbranding.uz';
@@ -43,7 +43,7 @@ async function readChannel(): Promise<{ posts: ChannelPost[]; client?: any }> {
   }
   const { TelegramClient } = await import('telegram');
   const { StringSession } = await import('telegram/sessions/index.js');
-  const apiId = parseInt(process.env.TG_API_ID || '', 10);
+  const apiId = Number.parseInt(process.env.TG_API_ID || '', 10);
   const apiHash = process.env.TG_API_HASH || '';
   const session = process.env.TG_SESSION || '';
   if (!apiId || !apiHash || !session) throw new Error('TG_API_ID, TG_API_HASH, TG_SESSION kerak (yoki FIXTURE bering)');

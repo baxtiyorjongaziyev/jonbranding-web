@@ -5,6 +5,7 @@ import posmUz from '@/locales/posm-uz.json';
 import posmRu from '@/locales/posm-ru.json';
 import posmEn from '@/locales/posm-en.json';
 import posmZh from '@/locales/posm-zh.json';
+import FreeOffer from '@/components/sections/free-offer';
 import AtMarquee from '@/components/sections/at-marquee';
 import AtManifesto from '@/components/sections/at-manifesto';
 import ServicesOverview from '@/components/service-landing/services-overview';
@@ -94,6 +95,9 @@ const ServicesPage = async (props: { params: Promise<{ lang: Locale }> }) => {
           },
         ]}
       />
+      <div className="bg-white px-5 py-14 sm:px-8 md:py-20">
+        <FreeOffer kind="diagnostics" placement="xizmatlar" lang={safeLang} />
+      </div>
       <AtMarquee lang={safeLang} />
       <AtManifesto lang={safeLang} />
       <XizmatlarServices lang={safeLang} />

@@ -52,6 +52,7 @@
     "mcp-server",
     "mcp-server/**/*",
     "playwright-report",
-    "test-results"
+    "test-results",
+    "tmp"
   ]
 }

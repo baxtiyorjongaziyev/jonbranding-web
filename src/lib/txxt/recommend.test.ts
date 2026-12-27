@@ -3,6 +3,8 @@ import items from '@/data/txxt-items.json';
 import {
   CLASS_TITLES,
   RELATED_CLASSES,
+  buildRolesPrompt,
+  classTitle,
   parseCandidates,
   relatedCandidates,
   searchItems,
@@ -61,6 +63,13 @@ describe('validateRecommendation', () => {
     const result = validateRecommendation(reply, offered);
     expect(result.map((c) => [c.number, c.role])).toEqual([[25, 'asosiy'], [35, 'yordamchi']]);
     expect(result[1].items).toEqual([{ position: 350001, name: 'reklama' }]);
+  });
+  it('en/zh da sarlavha tarjima qilinadi, o\'zbekcha tovar nomi chiqmaydi', () => {
+    const reply = JSON.stringify({ classes: [{ number: 25, role: 'asosiy', reason: 'Clothing', items: [250001] }] });
+    expect(validateRecommendation(reply, offered, 'en')).toMatchObject([{ title: 'Clothing, footwear, headwear', items: [] }]);
+    expect(validateRecommendation(reply, offered, 'zh')).toMatchObject([{ title: '服装、鞋、帽', items: [] }]);
+    for (let n = 1; n <= 45; n++) for (const lang of ['en', 'zh'] as const) expect(classTitle(n, lang), `${lang} ${n}`).toBeTruthy();
+    expect(buildRolesPrompt('Bakery', offered, 'en')).toContain('ingliz tilida');
   });
   it('does not promote an optional class', () => {
     const additional = { number: 35, role: 'yordamchi', reason: 'sotuv', condition: 'Alohida xizmat' };

@@ -45,7 +45,7 @@ const TermsPage = async ({ params }: TermsPageProps) => {
         },
         {
           title: "2. Intellektual mulk",
-          text: "Barcha yaratilgan ma'lumotlar va dizayn loyihalari to'liq to'lovdan so'ng buyurtmachiga topshiriladi. Agentlik o'z ishlarini portfolio sifatida ko'rsatish huquqini o'zida saqlab qoladi."
+          text: "Barcha tayyorlangan ma'lumotlar va dizayn loyihalari to'liq to'lovdan so'ng buyurtmachiga topshiriladi. Agentlik o'z ishlarini portfolio sifatida ko'rsatish huquqini o'zida saqlab qoladi."
         },
         {
           title: "3. Mijoz mas'uliyati",

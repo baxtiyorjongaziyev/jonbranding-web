@@ -161,7 +161,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         cta: '商标咨询',
         name: '商标检索',
         price: '880 000',
-        duration: '2 天',
+        duration: '1 个工作日',
         lead: '提前确认名称是否可用——这是最便宜的一道保险。',
         deliverables: [
           '官方数据库全面检索',

@@ -1,6 +1,5 @@
 import { instagramWork, isPricingWork } from './pricing-work';
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { getDictionary, type Locale } from '@/lib/dictionaries';
 import { getLocalizedAbsoluteUrl, getLocaleAlternates } from '@/lib/i18n/locale';
 import { safeJsonStringify } from '@/lib/security';
@@ -122,7 +121,7 @@ const TariflarPage = async (props: { params: Promise<{ lang: Locale }> }) => {
 
   return (
     <div className="flex-grow">
-      <Script
+      <script
         id="json-ld-breadcrumb-narxlar"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbSchema) }}

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { locales } from '@/lib/i18n/locale';
@@ -6,15 +5,14 @@ import copy from '@/locales/resources/naming.json';
 import NamingChecklist from './naming-checklist';
 
 describe('Free naming checklist', () => {
-  it.each(locales)('offers seven independent checks and the local PDF in %s', lang => {
+  it.each(locales)('offers seven independent checks and sends the PDF through the phone form in %s', lang => {
     const t = copy[lang];
     const { container } = render(<NamingChecklist lang={lang} />);
     expect(container.querySelector('#neyming-chek-list')).toBeTruthy();
     const link = screen.getByRole('link');
-    const href = '/assets/neyming-' + lang + '.pdf';
-    expect(link).toHaveAttribute('href', href);
-    expect(link).toHaveAttribute('download');
-    expect(readFileSync('public' + href).subarray(0, 5).toString()).toBe('%PDF-');
+    expect(link).toHaveAttribute('href', '#patent-chek-list');
+    expect(container.innerHTML).not.toContain('.pdf');
+    expect(screen.getByText(t.gate, { exact: false })).toBeInTheDocument();
     const reset = screen.getByRole('button', { name: t.reset });
     expect(reset).toBeDisabled();
     const boxes = screen.getAllByRole('checkbox');

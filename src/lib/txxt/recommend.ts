@@ -2,6 +2,10 @@
 // yakuniy javob shu fayldagi ro'yxat va qoidalar bilan tekshiriladi.
 // Manba: im.adliya.uz/interactive/classes (2026-12-15 da olingan). Batafsil: docs/TXXT-TAVSIYA.md.
 
+import { CLASS_TITLES_EN, CLASS_TITLES_ZH } from './class-titles';
+
+/** Sahifa tili. Tovar nomlari faqat uz/ru ro'yxatda bor; en/zh uchun ular ko'rsatilmaydi. */
+export type TxxtLang = 'uz' | 'ru' | 'en' | 'zh';
 export type ClassRole = 'asosiy' | 'yordamchi' | 'qoshimcha';
 /** [o'rni, o'zbekcha nom, ruscha nom] */
 export type TxxtItem = [number, string, string];
@@ -16,107 +20,71 @@ export interface ClassRecommendation {
   items: Array<{ position: number; name: string }>;
 }
 
-/** Sinflarning qisqa sarlavhasi (rasmiy tavsifning boshi). */
-export const CLASS_TITLES: Record<number, string> = {
-  1: "Sanoat, fan va qishloq xo'jaligi uchun kimyoviy moddalar; o'g'itlar; sanoat yelimlari",
-  2: "Bo'yoqlar, loklar; zangdan himoya vositalari; bo'yoq moddalar",
-  3: "Kosmetika va pardoz vositalari; parfyumeriya; kir yuvish va tozalash vositalari",
-  4: "Texnik moylar va surtma moylar; yoqilg'ilar; shamlar",
-  5: "Farmatsevtika, veterinariya preparatlari; bolalar ovqati; BAD; dezinfeksiya vositalari",
-  6: "Oddiy metallar va qotishmalar; metall qurilish materiallari; seyflar",
-  7: "Mashinalar, dastgohlar, dvigatellar; qishloq xo'jaligi texnikasi; savdo avtomatlari",
-  8: "Qo'l asboblari; oshxona priborlari; ustaralar",
-  9: "Elektronika, kompyuterlar, dasturiy ta'minot, mobil ilovalar; o'lchov va ilmiy asboblar",
-  10: "Tibbiy, jarrohlik, stomatologiya asboblari; ortopediya buyumlari; uqalash asboblari",
-  11: "Yoritish, isitish, sovutish, ovqat tayyorlash, ventilyatsiya va santexnika uskunalari",
-  12: "Transport vositalari; yerda, suvda va havoda harakatlanadigan apparatlar",
-  13: "Qurol-yarog'lar; o'q-dorilar; mushakbozliklar",
-  14: "Qimmatbaho metallar; zargarlik buyumlari; soatlar",
-  15: "Musiqa-cholg'u asboblari",
-  16: "Qog'oz va karton; bosma mahsulotlar; kanselyariya; o'rash uchun qog'oz va plyonka xaltalar",
-  17: "Kauchuk, rezina, plastmassa yarim tayyor mahsulotlar; izolyatsiya materiallari; shlanglar",
-  18: "Charm va yasama charm; sumkalar, bagaj buyumlari; soyabonlar",
-  19: "Nometall qurilish materiallari; asfalt, bitum; nometall konstruksiyalar",
-  20: "Mebel, ko'zgular, ramkalar; saqlash uchun nometall konteynerlar",
-  21: "Uy-ro'zg'or anjomlari va idish-tovoqlar; shisha, chinni buyumlar; tozalash anjomlari",
-  22: "Arqonlar, to'rlar, palatkalar, tentlar; qoplar; to'qimachilik tolali xom ashyo",
-  23: "To'qimachilik iplari va yigirilgan iplar",
-  24: "Gazlamalar; maishiy belyo (choyshab, sochiq); pardalar",
-  25: "Kiyimlar, poyabzallar, bosh kiyimlar",
-  26: "To'rlar, tasmalar, kashtalar; tugmalar; sun'iy gullar; soch bezaklari",
-  27: "Gilamlar, bo'yralar, linoleum va boshqa pol qoplamalari",
-  28: "O'yinlar, o'yinchoqlar; sport va gimnastika tovarlari",
-  29: "Go'sht, baliq, parranda; konservalangan meva-sabzavot; sut mahsulotlari; oziq-ovqat yog'lari",
-  30: "Qahva, choy, kakao; guruch, un, non, qandolat; shakar, asal; ziravorlar; muzqaymoq",
-  31: "Qayta ishlanmagan qishloq xo'jaligi mahsulotlari; yangi meva-sabzavot; tirik o'simlik va hayvonlar; yem",
-  32: "Pivo; alkogolsiz ichimliklar; mineral suvlar; sharbatlar",
-  33: "Alkogolli ichimliklar (pivodan tashqari)",
-  34: "Tamaki; sigaretalar; elektron sigaretalar; chekish ashyolari",
-  35: "Reklama; biznesni boshqarish; savdo (chakana, ulgurji, onlayn do'kon); ofis xizmati",
-  36: "Moliya, bank va sug'urta xizmatlari; ko'chmas mulk xizmatlari",
-  37: "Qurilish, o'rnatish va ta'mirlash xizmatlari",
-  38: "Telekommunikatsiyalar",
-  39: "Transport va yetkazib berish; tovarlarni o'rash va saqlash; sayohat tashkil qilish",
-  40: "Materiallarga ishlov berish; matbaa xizmatlari; buyurtma asosida ishlab chiqarish",
-  41: "Ta'lim, o'quv kurslari; ko'ngilochar, sport va madaniy tadbirlar",
-  42: "Ilmiy-texnologik xizmatlar; IT, dasturlash, SaaS; sanoat va grafik dizayn",
-  43: "Ovqatlanish xizmatlari (restoran, kafe); vaqtinchalik yashash (mehmonxona)",
-  44: "Tibbiy xizmatlar; go'zallik saloni va gigiyena xizmatlari; veterinariya; qishloq xo'jaligi xizmatlari",
-  45: "Yuridik xizmatlar; xavfsizlik xizmatlari; shaxsiy va ijtimoiy xizmatlar",
+/** Sinflarning qisqa sarlavhasi (rasmiy tavsifning boshi), sahifa tillari bo'yicha. */
+const CLASS_NAMES: Record<number, { uz: string; ru: string }> = {
+  1: { uz: "Sanoat, fan va qishloq xo'jaligi uchun kimyoviy moddalar; o'g'itlar; sanoat yelimlari", ru: "Химические вещества для промышленности, науки и сельского хозяйства; удобрения; клеи" },
+  2: { uz: "Bo'yoqlar, loklar; zangdan himoya vositalari; bo'yoq moddalar", ru: "Краски, лаки; средства против ржавчины; красители" },
+  3: { uz: "Kosmetika va pardoz vositalari; parfyumeriya; kir yuvish va tozalash vositalari", ru: "Косметика и средства для ухода; парфюмерия; моющие и чистящие средства" },
+  4: { uz: "Texnik moylar va surtma moylar; yoqilg'ilar; shamlar", ru: "Технические масла и смазки; топливо; свечи" },
+  5: { uz: "Farmatsevtika, veterinariya preparatlari; bolalar ovqati; BAD; dezinfeksiya vositalari", ru: "Фармацевтические и ветеринарные препараты; детское питание; БАДы; дезинфицирующие средства" },
+  6: { uz: "Oddiy metallar va qotishmalar; metall qurilish materiallari; seyflar", ru: "Простые металлы и сплавы; металлические строительные материалы; сейфы" },
+  7: { uz: "Mashinalar, dastgohlar, dvigatellar; qishloq xo'jaligi texnikasi; savdo avtomatlari", ru: "Машины, станки, двигатели; сельхозтехника; торговые автоматы" },
+  8: { uz: "Qo'l asboblari; oshxona priborlari; ustaralar", ru: "Ручные инструменты; столовые приборы; бритвы" },
+  9: { uz: "Elektronika, kompyuterlar, dasturiy ta'minot, mobil ilovalar; o'lchov va ilmiy asboblar", ru: "Электроника, компьютеры, программное обеспечение, мобильные приложения; измерительные и научные приборы" },
+  10: { uz: "Tibbiy, jarrohlik, stomatologiya asboblari; ortopediya buyumlari; uqalash asboblari", ru: "Медицинские, хирургические и стоматологические инструменты; ортопедические изделия; массажные приборы" },
+  11: { uz: "Yoritish, isitish, sovutish, ovqat tayyorlash, ventilyatsiya va santexnika uskunalari", ru: "Освещение, отопление, охлаждение, приготовление пищи, вентиляция и сантехника" },
+  12: { uz: "Transport vositalari; yerda, suvda va havoda harakatlanadigan apparatlar", ru: "Транспортные средства; аппараты для перемещения по земле, воде и воздуху" },
+  13: { uz: "Qurol-yarog'lar; o'q-dorilar; mushakbozliklar", ru: "Оружие; боеприпасы; пиротехника" },
+  14: { uz: "Qimmatbaho metallar; zargarlik buyumlari; soatlar", ru: "Драгоценные металлы; ювелирные изделия; часы" },
+  15: { uz: "Musiqa-cholg'u asboblari", ru: "Музыкальные инструменты" },
+  16: { uz: "Qog'oz va karton; bosma mahsulotlar; kanselyariya; o'rash uchun qog'oz va plyonka xaltalar", ru: "Бумага и картон; печатная продукция; канцтовары; упаковочная бумага и плёночные пакеты" },
+  17: { uz: "Kauchuk, rezina, plastmassa yarim tayyor mahsulotlar; izolyatsiya materiallari; shlanglar", ru: "Каучук, резина, пластмассовые полуфабрикаты; изоляционные материалы; шланги" },
+  18: { uz: "Charm va yasama charm; sumkalar, bagaj buyumlari; soyabonlar", ru: "Кожа и искусственная кожа; сумки, багаж; зонты" },
+  19: { uz: "Nometall qurilish materiallari; asfalt, bitum; nometall konstruksiyalar", ru: "Неметаллические строительные материалы; асфальт, битум; неметаллические конструкции" },
+  20: { uz: "Mebel, ko'zgular, ramkalar; saqlash uchun nometall konteynerlar", ru: "Мебель, зеркала, рамы; неметаллические контейнеры для хранения" },
+  21: { uz: "Uy-ro'zg'or anjomlari va idish-tovoqlar; shisha, chinni buyumlar; tozalash anjomlari", ru: "Хозяйственная утварь и посуда; изделия из стекла и фарфора; принадлежности для уборки" },
+  22: { uz: "Arqonlar, to'rlar, palatkalar, tentlar; qoplar; to'qimachilik tolali xom ashyo", ru: "Канаты, сети, палатки, тенты; мешки; текстильное волокнистое сырьё" },
+  23: { uz: "To'qimachilik iplari va yigirilgan iplar", ru: "Нити и пряжа для текстильных целей" },
+  24: { uz: "Gazlamalar; maishiy belyo (choyshab, sochiq); pardalar", ru: "Ткани; бытовое бельё (постельное, полотенца); шторы" },
+  25: { uz: "Kiyimlar, poyabzallar, bosh kiyimlar", ru: "Одежда, обувь, головные уборы" },
+  26: { uz: "To'rlar, tasmalar, kashtalar; tugmalar; sun'iy gullar; soch bezaklari", ru: "Кружева, ленты, вышивка; пуговицы; искусственные цветы; украшения для волос" },
+  27: { uz: "Gilamlar, bo'yralar, linoleum va boshqa pol qoplamalari", ru: "Ковры, циновки, линолеум и другие напольные покрытия" },
+  28: { uz: "O'yinlar, o'yinchoqlar; sport va gimnastika tovarlari", ru: "Игры, игрушки; спортивные и гимнастические товары" },
+  29: { uz: "Go'sht, baliq, parranda; konservalangan meva-sabzavot; sut mahsulotlari; oziq-ovqat yog'lari", ru: "Мясо, рыба, птица; консервированные овощи и фрукты; молочные продукты; пищевые масла и жиры" },
+  30: { uz: "Qahva, choy, kakao; guruch, un, non, qandolat; shakar, asal; ziravorlar; muzqaymoq", ru: "Кофе, чай, какао; рис, мука, хлеб, кондитерские изделия; сахар, мёд; специи; мороженое" },
+  31: { uz: "Qayta ishlanmagan qishloq xo'jaligi mahsulotlari; yangi meva-sabzavot; tirik o'simlik va hayvonlar; yem", ru: "Необработанная сельхозпродукция; свежие овощи и фрукты; живые растения и животные; корма" },
+  32: { uz: "Pivo; alkogolsiz ichimliklar; mineral suvlar; sharbatlar", ru: "Пиво; безалкогольные напитки; минеральные воды; соки" },
+  33: { uz: "Alkogolli ichimliklar (pivodan tashqari)", ru: "Алкогольные напитки (кроме пива)" },
+  34: { uz: "Tamaki; sigaretalar; elektron sigaretalar; chekish ashyolari", ru: "Табак; сигареты; электронные сигареты; курительные принадлежности" },
+  35: { uz: "Reklama; biznesni boshqarish; savdo (chakana, ulgurji, onlayn do'kon); ofis xizmati", ru: "Реклама; управление бизнесом; торговля (розница, опт, интернет-магазин); офисные услуги" },
+  36: { uz: "Moliya, bank va sug'urta xizmatlari; ko'chmas mulk xizmatlari", ru: "Финансовые, банковские и страховые услуги; операции с недвижимостью" },
+  37: { uz: "Qurilish, o'rnatish va ta'mirlash xizmatlari", ru: "Строительство, монтаж и ремонт" },
+  38: { uz: "Telekommunikatsiyalar", ru: "Телекоммуникации" },
+  39: { uz: "Transport va yetkazib berish; tovarlarni o'rash va saqlash; sayohat tashkil qilish", ru: "Транспорт и доставка; упаковка и хранение товаров; организация путешествий" },
+  40: { uz: "Materiallarga ishlov berish; matbaa xizmatlari; buyurtma asosida ishlab chiqarish", ru: "Обработка материалов; полиграфические услуги; производство на заказ" },
+  41: { uz: "Ta'lim, o'quv kurslari; ko'ngilochar, sport va madaniy tadbirlar", ru: "Образование, обучающие курсы; развлекательные, спортивные и культурные мероприятия" },
+  42: { uz: "Ilmiy-texnologik xizmatlar; IT, dasturlash, SaaS; sanoat va grafik dizayn", ru: "Научно-технические услуги; IT, программирование, SaaS; промышленный и графический дизайн" },
+  43: { uz: "Ovqatlanish xizmatlari (restoran, kafe); vaqtinchalik yashash (mehmonxona)", ru: "Услуги общественного питания (ресторан, кафе); временное проживание (гостиница)" },
+  44: { uz: "Tibbiy xizmatlar; go'zallik saloni va gigiyena xizmatlari; veterinariya; qishloq xo'jaligi xizmatlari", ru: "Медицинские услуги; салоны красоты и гигиена; ветеринария; услуги в сельском хозяйстве" },
+  45: { uz: "Yuridik xizmatlar; xavfsizlik xizmatlari; shaxsiy va ijtimoiy xizmatlar", ru: "Юридические услуги; услуги охраны; персональные и социальные услуги" },
 };
 
-/** Sinf sarlavhalari rus tilida (ruscha sahifa uchun). */
-export const CLASS_TITLES_RU: Record<number, string> = {
-  1: "Химические вещества для промышленности, науки и сельского хозяйства; удобрения; клеи",
-  2: "Краски, лаки; средства против ржавчины; красители",
-  3: "Косметика и средства для ухода; парфюмерия; моющие и чистящие средства",
-  4: "Технические масла и смазки; топливо; свечи",
-  5: "Фармацевтические и ветеринарные препараты; детское питание; БАДы; дезинфицирующие средства",
-  6: "Простые металлы и сплавы; металлические строительные материалы; сейфы",
-  7: "Машины, станки, двигатели; сельхозтехника; торговые автоматы",
-  8: "Ручные инструменты; столовые приборы; бритвы",
-  9: "Электроника, компьютеры, программное обеспечение, мобильные приложения; измерительные и научные приборы",
-  10: "Медицинские, хирургические и стоматологические инструменты; ортопедические изделия; массажные приборы",
-  11: "Освещение, отопление, охлаждение, приготовление пищи, вентиляция и сантехника",
-  12: "Транспортные средства; аппараты для перемещения по земле, воде и воздуху",
-  13: "Оружие; боеприпасы; пиротехника",
-  14: "Драгоценные металлы; ювелирные изделия; часы",
-  15: "Музыкальные инструменты",
-  16: "Бумага и картон; печатная продукция; канцтовары; упаковочная бумага и плёночные пакеты",
-  17: "Каучук, резина, пластмассовые полуфабрикаты; изоляционные материалы; шланги",
-  18: "Кожа и искусственная кожа; сумки, багаж; зонты",
-  19: "Неметаллические строительные материалы; асфальт, битум; неметаллические конструкции",
-  20: "Мебель, зеркала, рамы; неметаллические контейнеры для хранения",
-  21: "Хозяйственная утварь и посуда; изделия из стекла и фарфора; принадлежности для уборки",
-  22: "Канаты, сети, палатки, тенты; мешки; текстильное волокнистое сырьё",
-  23: "Нити и пряжа для текстильных целей",
-  24: "Ткани; бытовое бельё (постельное, полотенца); шторы",
-  25: "Одежда, обувь, головные уборы",
-  26: "Кружева, ленты, вышивка; пуговицы; искусственные цветы; украшения для волос",
-  27: "Ковры, циновки, линолеум и другие напольные покрытия",
-  28: "Игры, игрушки; спортивные и гимнастические товары",
-  29: "Мясо, рыба, птица; консервированные овощи и фрукты; молочные продукты; пищевые масла и жиры",
-  30: "Кофе, чай, какао; рис, мука, хлеб, кондитерские изделия; сахар, мёд; специи; мороженое",
-  31: "Необработанная сельхозпродукция; свежие овощи и фрукты; живые растения и животные; корма",
-  32: "Пиво; безалкогольные напитки; минеральные воды; соки",
-  33: "Алкогольные напитки (кроме пива)",
-  34: "Табак; сигареты; электронные сигареты; курительные принадлежности",
-  35: "Реклама; управление бизнесом; торговля (розница, опт, интернет-магазин); офисные услуги",
-  36: "Финансовые, банковские и страховые услуги; операции с недвижимостью",
-  37: "Строительство, монтаж и ремонт",
-  38: "Телекоммуникации",
-  39: "Транспорт и доставка; упаковка и хранение товаров; организация путешествий",
-  40: "Обработка материалов; полиграфические услуги; производство на заказ",
-  41: "Образование, обучающие курсы; развлекательные, спортивные и культурные мероприятия",
-  42: "Научно-технические услуги; IT, программирование, SaaS; промышленный и графический дизайн",
-  43: "Услуги общественного питания (ресторан, кафе); временное проживание (гостиница)",
-  44: "Медицинские услуги; салоны красоты и гигиена; ветеринария; услуги в сельском хозяйстве",
-  45: "Юридические услуги; услуги охраны; персональные и социальные услуги",
-};
+export const CLASS_TITLES: Record<number, string> = Object.fromEntries(
+  Object.entries(CLASS_NAMES).map(([number, name]) => [number, name.uz]),
+);
 
 /** Sahifa tiliga mos sinf sarlavhasi. */
-export const classTitle = (number: number, lang: 'uz' | 'ru' = 'uz'): string =>
-  (lang === 'ru' ? CLASS_TITLES_RU[number] : undefined) ?? CLASS_TITLES[number];
+export const classTitle = (number: number, lang: TxxtLang = 'uz'): string => {
+  if (lang === 'en') return CLASS_TITLES_EN[number - 1];
+  if (lang === 'zh') return CLASS_TITLES_ZH[number - 1];
+  return CLASS_NAMES[number]?.[lang];
+};
+
+/** Mijozga ko'rsatiladigan tovar/xizmat nomlari (en/zh tarjimasi yo'q — bo'sh). */
+export const itemNames = (items: TxxtItem[], lang: TxxtLang): ClassRecommendation['items'] =>
+  lang === 'en' || lang === 'zh' ? [] : items.map((item) => ({ position: item[0], name: lang === 'ru' ? item[2] : item[1] }));
+
+const REASON_LANG: Record<TxxtLang, string> = { uz: "o'zbek tilida", ru: 'rus tilida', en: 'ingliz tilida', zh: 'xitoy tilida (soddalashtirilgan)' };
 
 /**
  * Sinflararo bog'liqlik: asosiy sinf -> odatda birga himoyalanadigan sinflar.
@@ -208,7 +176,7 @@ export function relatedCandidates(classes: number[]): number[] {
 export function validateRecommendation(
   reply: string,
   offered: Record<number, TxxtItem[]>,
-  lang: 'uz' | 'ru' = 'uz',
+  lang: TxxtLang = 'uz',
   primaryCandidates?: readonly number[],
 ): ClassRecommendation[] {
   const data = extractJson(reply);
@@ -219,11 +187,10 @@ export function validateRecommendation(
     const role = String(entry?.role ?? '') as ClassRole;
     if (!isClassNumber(number) || !(number in offered) || seen.has(number) || !ROLE_ORDER.includes(role)) continue;
     const byPosition = new Map(offered[number].map((item) => [item[0], item]));
-    const items = [...new Set((Array.isArray(entry.items) ? entry.items : []).map(Number))]
+    const picked = [...new Set((Array.isArray(entry.items) ? entry.items : []).map(Number))]
       .map((position) => byPosition.get(position as number))
       .filter((item): item is TxxtItem => !!item)
-      .slice(0, MAX_ITEMS_PER_CLASS)
-      .map((item) => ({ position: item[0], name: lang === 'ru' ? item[2] : item[1] }));
+      .slice(0, MAX_ITEMS_PER_CLASS);
     const reason = typeof entry.reason === 'string' ? entry.reason.replace(/\s+/g, ' ').trim().slice(0, 240) : '';
     const condition = typeof entry.condition === 'string' ? entry.condition.replace(/\s+/g, ' ').trim().slice(0, 240) : '';
     if (!reason || (role !== 'asosiy' && !condition)) continue;
@@ -235,7 +202,7 @@ export function validateRecommendation(
       role,
       reason,
       ...(role !== 'asosiy' ? { condition } : {}),
-      items,
+      items: itemNames(picked, lang),
     });
   }
   if (!result.some((entry) => entry.role === 'asosiy')) return [];
@@ -263,7 +230,7 @@ Har bir sinf ichidan aniq tovar/xizmatni qidirish uchun o'zbekcha va ruscha kali
 Faqat JSON qaytar: {"classes":[raqamlar],"keywords":["so'z", ...]}`;
 }
 
-export function buildRolesPrompt(industry: string, offered: Record<number, TxxtItem[]>, lang: 'uz' | 'ru'): string {
+export function buildRolesPrompt(industry: string, offered: Record<number, TxxtItem[]>, lang: TxxtLang): string {
   const blocks = Object.entries(offered)
     .map(([n, items]) => {
       const hint = RELATED_CLASSES[Number(n)];
@@ -281,8 +248,8 @@ ${blocks}
 
 Vazifa: har bir mos sinfga rol ber:
 - "asosiy" — matnda ko'rsatilgan joriy asosiy mahsulot/xizmat;
-- "yordamchi" va "qoshimcha" — faqat alohida tovar/xizmat mavjud bo'lsa mos, aniq shartni "condition" maydoniga sabab bilan bir tilda yoz. O'z mahsulotini sotish yoki yetkazishning o'zi 35 yoki 39-sinfga sabab emas. Asosiy sinf aniqlanmasa, bo'sh ro'yxat qaytar.
-Mos kelmaydigan sinfni tashlab ket. Har biriga bir qisqa gapli sabab yoz (15 so'zdan oshmasin, ${lang === 'ru' ? 'rus tilida' : "o'zbek tilida"}, mijozning biznesiga bog'lab).
+- "yordamchi" va "qoshimcha" — faqat alohida tovar/xizmat mavjud bo'lsa mos, aniq shartni "condition" maydoniga sabab bilan bir tilda yoz. O'z mahsulotini sotish yoki yetkazishning o'zi 35 yoki 39-sinfga sabab emas. O'z mahsulotini o'zi ishlab chiqarish (tikish, pishirish, yig'ish) 40-sinfga, uni o'zi loyihalash yoki dizayn qilish 42-sinfga sabab emas: bu sinflar faqat boshqalarga buyurtma asosida xizmat ko'rsatilganda mos. Asosiy sinf aniqlanmasa, bo'sh ro'yxat qaytar.
+Mos kelmaydigan sinfni tashlab ket. Har biriga bir qisqa gapli sabab yoz (15 so'zdan oshmasin, ${REASON_LANG[lang]}, mijozning biznesiga bog'lab).
 Sabab mijozga ko'rsatiladi: unda ro'yxat, o'rin raqami yoki nima topilmagani haqida yozma — faqat biznesga foydasini ayt.
 "items" — faqat yuqorida berilgan o'rin raqamlaridan 1–5 tasi; ro'yxatda yo'q raqam yozma.
 

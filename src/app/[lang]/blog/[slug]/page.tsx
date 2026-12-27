@@ -1,12 +1,10 @@
-import { cache } from 'react';
+import { cache, Fragment } from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import Script from 'next/script';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
-import { PortableText } from '@portabletext/react';
 import { safeJsonStringify } from '@/lib/security';
 import { translatedBlogSlug } from '@/lib/i18n/blog-slugs';
 import solutionLabels from '@/locales/solutions/ui.json';
@@ -28,8 +26,16 @@ import {
 import { articleTopic, serviceTopics, topicDestination } from '@/lib/service-topics';
 import TopicLinks from '@/components/sections/topic-links';
 import NamingChecklist from '@/components/sections/naming-checklist';
+import PatentNameMagnet from '@/components/sections/patent-name-magnet';
+import PrintCheckMagnet from '@/components/sections/print-check-magnet';
+import FreeOffer from '@/components/sections/free-offer';
+import { articleMagnet } from '@/lib/article-magnet';
+import { splitBlocksAtHeading, splitHtmlAtHeading } from '@/lib/article-split';
+import { ArticleBody, InlineText } from '@/components/blog/article-body';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
+import { plainInline } from '@/lib/blog-inline';
+import { fetchStaticCovers } from '@/lib/blog-static-covers';
 import { absoluteBlogImage, BLOG_COVER_HEIGHT, BLOG_COVER_WIDTH, getBlogCoverImage } from '@/lib/blog-cover';
 
 export const revalidate = 86400;
@@ -83,6 +89,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     if (markdownPost) {
       post = {
         ...markdownPost,
+        generatedCover: (await fetchStaticCovers()).get(slug),
         publishedAt: markdownPost.date,
         updatedAt: markdownPost.date,
       };
@@ -169,6 +176,7 @@ export default async function BlogPostPage(props: Props) {
     if (markdownPost) {
       post = {
         ...markdownPost,
+        generatedCover: (await fetchStaticCovers()).get(slug),
         publishedAt: markdownPost.date,
         updatedAt: markdownPost.date,
         keywords: [],
@@ -233,8 +241,8 @@ export default async function BlogPostPage(props: Props) {
         '@id': `${canonical}#faq`,
         mainEntity: faqItems.map((item) => ({
           '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          name: plainInline(item.question),
+          acceptedAnswer: { '@type': 'Answer', text: plainInline(item.answer) },
         })),
       }
     : null;
@@ -245,6 +253,23 @@ export default async function BlogPostPage(props: Props) {
     href: topicDestination(topic, safeLang),
     label: dictionary.topicLinks[serviceLabel] ?? dictionary.header[serviceLabel],
   } : undefined;
+  // Nom va patent haqidagi maqolalarga "Nomingiz patentdan o'tadimi?", qadoq haqidagilarga "Bosmaxonaga berishdan oldin"
+  // chek-listi, brending haqidagilarga bepul diagnostika matn o'rtasida qo'yiladi.
+  // Neyming chek-listi bor maqolada esa uning ketidan turadi.
+  const hasNamingChecklist = slug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida';
+  const magnetKind = articleMagnet({ slug, title: post.title, relatedService: post.relatedService });
+  const splitBody = magnetKind !== null && !hasNamingChecklist;
+  const contentParts = post.content
+    ? (splitBody ? splitBlocksAtHeading(post.content) : [post.content]).filter((part) => part.length > 0)
+    : [];
+  const htmlParts = post.htmlContent
+    ? (splitBody ? splitHtmlAtHeading(post.htmlContent) : [post.htmlContent]).filter(Boolean)
+    : [];
+  const magnetInside = contentParts.length > 1 || htmlParts.length > 1;
+  const magnet = magnetKind === 'patent'
+    ? <PatentNameMagnet lang={safeLang} placement="blog" variant="article" withNaming={hasNamingChecklist} />
+    : magnetKind === 'print' ? <PrintCheckMagnet lang={safeLang} placement="blog" variant="article" />
+    : magnetKind === 'diagnostics' ? <div className="my-12"><FreeOffer kind="diagnostics" placement="blog" lang={safeLang} /></div> : null;
   const structuredData = faqJsonLd
     ? { '@context': 'https://schema.org', '@graph': [articleJsonLd, faqJsonLd] }
     : articleJsonLd;
@@ -252,8 +277,8 @@ export default async function BlogPostPage(props: Props) {
   return (
     <div className="min-h-screen bg-white pt-32 pb-24 text-[#0A0B0E] relative overflow-hidden border-b border-slate-100">
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-500/5 blur-[130px] pointer-events-none z-0" />
-      <Script id="json-ld-breadcrumb-post" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbJsonLd) }} />
-      <Script id="json-ld-article" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(structuredData) }} />
+      <script id="json-ld-breadcrumb-post" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbJsonLd) }} />
+      <script id="json-ld-article" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(structuredData) }} />
 
       <article className="container mx-auto px-4 max-w-3xl relative z-10">
         <Link href={getLocalizedPath(safeLang, '/blog')} className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#0A0B0E] transition-colors mb-8 font-medium">
@@ -295,22 +320,28 @@ export default async function BlogPostPage(props: Props) {
           </div>
         )}
 
-        {post.content && (
-          <div className="prose prose-lg max-w-none [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#0A0B0E] [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-[#0A0B0E] [&_p]:text-slate-700 [&_p]:leading-relaxed [&_p]:mb-4 [&_blockquote]:border-l-2 [&_blockquote]:border-[#2554FF] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]">
-            <PortableText value={post.content} />
-          </div>
-        )}
+        {contentParts.map((part, index) => (
+          <Fragment key={index}>
+            {index > 0 && magnet}
+            <div className="prose prose-lg max-w-none [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#0A0B0E] [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-[#0A0B0E] [&_p]:text-slate-700 [&_p]:leading-relaxed [&_p]:mb-4 [&_blockquote]:border-l-2 [&_blockquote]:border-[#2554FF] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]">
+              <ArticleBody value={part} />
+            </div>
+          </Fragment>
+        ))}
 
-        {post.htmlContent && (
-          <div className={slug === 'dokonga-nom-tanlash' ? '[&_table]:my-6 [&_table]:w-full [&_table]:table-fixed [&_th:first-child]:w-[64%] [&_th]:text-left [&_td]:border [&_th]:border [&_td]:p-2 [&_th]:p-2 [&_table]:text-base [&_table]:[overflow-wrap:anywhere]' : undefined}>
-          <div
-            className="prose prose-lg max-w-none [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#0A0B0E] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0A0B0E] [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]"
-            dangerouslySetInnerHTML={{ __html: post.htmlContent }}
-          />
-          </div>
-        )}
+        {htmlParts.map((part, index) => (
+          <Fragment key={index}>
+            {index > 0 && magnet}
+            <div className={slug === 'dokonga-nom-tanlash' ? '[&_table]:my-6 [&_table]:w-full [&_table]:table-fixed [&_th:first-child]:w-[64%] [&_th]:text-left [&_td]:border [&_th]:border [&_td]:p-2 [&_th]:p-2 [&_table]:text-base [&_table]:[overflow-wrap:anywhere]' : undefined}>
+              <div
+                className="prose prose-lg max-w-none [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#0A0B0E] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0A0B0E] [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]"
+                dangerouslySetInnerHTML={{ __html: part }}
+              />
+            </div>
+          </Fragment>
+        ))}
 
-        {slug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida' && (
+        {hasNamingChecklist && (
           <>
             <NamingChecklist lang={safeLang} />
             <Link href={getLocalizedPath(safeLang, '/blog/dokonga-nom-tanlash')}
@@ -320,6 +351,8 @@ export default async function BlogPostPage(props: Props) {
           </>
         )}
 
+        {!magnetInside && magnet}
+
         {faqItems.length > 0 && (
           <section className="mt-14 border-t border-slate-200 pt-8" aria-labelledby="article-faq">
             <h2 id="article-faq" className="text-2xl font-bold text-[#0A0B0E]">
@@ -328,8 +361,8 @@ export default async function BlogPostPage(props: Props) {
             <dl className="mt-6 space-y-6">
               {faqItems.map((item) => (
                 <div key={item.question}>
-                  <dt className="font-semibold text-[#0A0B0E]">{item.question}</dt>
-                  <dd className="mt-2 leading-relaxed text-slate-700">{item.answer}</dd>
+                  <dt className="font-semibold text-[#0A0B0E]">{plainInline(item.question)}</dt>
+                  <dd className="mt-2 leading-relaxed text-slate-700"><InlineText text={item.answer} /></dd>
                 </div>
               ))}
             </dl>

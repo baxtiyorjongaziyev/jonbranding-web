@@ -1,3 +1,65 @@
+## 2026-12-27 — Blog muqovasi: yassilangan logo rad etiladi, rasmni qayta chizdirish mumkin
+
+- Birinchi 10 ta 4B muqovasidan bittasida (furgon) logo yassilanib chiqdi: ko‘k plyonka L shaklida edi, burchaklari noto‘g‘ri topildi. `cover-logo.ts` endi logo asl nisbatidan 2,2 martadan ortiq buzilsa rasmni rad etadi.
+- «Blog covers with logo» jarayoniga `redo` maydoni qo‘shildi: yoqmagan 4B rasmi qayta chiziladi, Drive va qo‘lda qo‘yilganiga tegilmaydi.
+- PR #563 dagi takror rassom olib tashlandi: shu ish #564 da `main`ga qo‘shilgan edi.
+
+## 2026-12-26 — GA4 sahifa ko‘rishlari va cookie roziligi
+
+- Google tegini loader har hujjatda bir marta sozlaydi. Ichki o‘tishlarni GA4 Enhanced Measurement kuzatadi. React komponenti endi qayta `config` yubormaydi. `page_viewed` alohida hodisa sifatida saqlandi.
+- Brauzer hodisalari, GTM navbati, GA mijoz ID’si va serverdagi GA4 lead uchun joriy rozilik shart. Arizani yuborish kanali mustaqil ishlaydi.
+- Regressiya testlari yo‘l, query, orqaga qaytish, rad etish, cookie muddati tugashi va o‘qish bloklanishini qamraydi. GA4 oqimi va GTM konteyneri saqlandi.
+- Brauzer Google tegini `GT-PZZS3M84` orqali yuklaydi. Serverdagi Measurement Protocol manzili `G-BTSGJQLMMV` bo‘lib qoladi. Jonli teg testi shu manzilni tasdiqladi.
+- Cloudflare sahifaga cookie tanlovidan oldin teg qo‘shayotgan edi. Faqat asosiy domen va www uchun Worker HTML javobidagi skriptlarni nonce hamda ruxsat etilgan manbalar orqali nazorat qiladi. Yangi mahalliy skript yo‘li qo‘shilsa, ruxsatlar ro‘yxatini tekshiring.
+
+## 2026-12-26 — 4B asosiy model, markazdagi logo, faqat bepul limit
+
+- Egasi 4B'ni asosiy qilish, logoni ko'k yuza markaziga qo'yish va faqat bepul limitdan foydalanishni so'radi.
+- cloudflare-covers.ts: mavjud Actions jarayoniga 4B → logo → Sanity ulanadi; tayyor/manual/Drive rasmlar, tarjimalar, qisman tugagan ish va revision to'qnashuvlari hisobga olinadi. Pullik provayderga o'tish yo'q.
+- cloudflare-image.ts har so'rovdan oldin bepul billing holatini tekshiradi. Tekshiruv noma'lum bo'lsa rasm chizilmaydi. Bepul kunlik chegarani Cloudflare global hisob bo'yicha qo'llaydi. Billing Read ruxsati kerak; tarif va kalitlar o'zgartirilmadi.
+- cover-logo.ts: 203° rang chegarasi haqiqiy 4B suratida markazda soxta teshiklar hosil qilgan. 195° minimum va faqat markazga moslash bilan ayni original suratga logo markazda bosildi.
+- Muqova ishining kesh yangilashi xabarsiz /api/revalidate orqali. Eski BLOG_COVERS=api rasm chaqiruvlari Worker yo'lidan olib tashlandi.
+- Tekshiruv: typecheck, lint, to‘liq verify (163 fayl / 1497 test) va 56 tegishli regressiya testi o‘tdi. Bir vaqtda ishlagan verify:fast da uchta 5 soniyalik timeout kuzatildi; alohida qayta tekshiruvda 1497 testning barchasi o‘tdi. Lokal production build tashqi shrift so‘rovida socket hang up bilan qayta urinmoqda.
+- Jonli holat: kod codex/cloudflare-4b-free-covers branch’iga joylandi. Foydalanuvchi PR va CI o‘tgach main’ga ulashni tasdiqladi; PR #564 ochildi. Muqova kodi main’ga birlashganda mavjud workflow ilk ishni avtomatik bajaradi. CI va jonli natija kutilmoqda. Billing Read ruxsati va bepul tarif jonli muhitda hali tekshirilmagan.
+
+## 2026-12-26 — Blog muqovasi: Cloudflare AI bilan bepul rassom sinovi
+
+- Sabab: muqova chizadigan agent brauzer sessiyasi va kompyuterga bog‘liq, sessiya yopilgani uchun 25 va 26-dekabrda rasm chizilmadi.
+- `src/lib/blog-autopilot/cloudflare-image.ts` Cloudflare Workers AI (FLUX.2 klein 9B va 4B) bilan rasm chizadi. Kunlik bepul limit — 10 000 neyron.
+- «Blog cover trial (Cloudflare AI)» jarayoni faqat qo‘lda ishlaydi: har model bittadan rasm chizadi, logotip bosiladi, natija artifact’da qoladi. Sanity, Drive va saytga hech narsa yozilmaydi.
+- Tekshiruv: `typecheck`, `eslint` va yangi modul testlari o‘tdi. Haqiqiy kalit bilan sinov birlashtirilgandan keyin o‘tkaziladi, saytga ulash egasi sifatini ma’qullagach alohida PR bilan bo‘ladi.
+
+## 2026-12-23 — Portfolio himoya filtri: belgisiz lid raqamlari ham tozalanadi
+
+- `sanitizePublicText` lid raqamini faqat 👤 belgisi bilan kelganda o‘chirardi: `u` bayrog‘isiz yozilgan `👤?` belgini ixtiyoriy qilmaydi. Endi `Lid: #123`, `Lead #123`, `Lead ID: 45365927`, `Лид: #123` va AmoCRM havolasi belgisiz ham o‘chadi. Xuddi shu xato qo‘ng‘iroq tahlili sarlavhasida ham tuzatildi.
+- `Bog‘lanish` so‘zidagi tutuq belgisi `‘`, `ʻ` yoki `ʼ` bo‘lsa ham telefon raqami o‘chiriladi.
+- "Lead: 120 ta" kabi oddiy natija matni saqlanadi: panjarasiz raqam 6 xonadan boshlab o‘chiriladi.
+- Jonli Sanity’dagi 2 267 ta matn, zaxira portfolio, blog va sayt matnlarida eski va yangi filtr natijasi bir xil: oshkor bo‘lgan lid raqami topilmadi.
+
+## 2026-12-23 — SonarCloud: takror kod va ishonchlilik xatolari tozalandi
+
+- Asosiy tarmoqdagi SonarCloud tekshiruvi ikki sabab bilan qizil edi: yangi kodning ishonchlilik bahosi C va takror kod 5,1% (me’yor 3%).
+- `telegram.ts` da tayyor funksiya `.filter()` ga to‘g‘ridan-to‘g‘ri berilgan edi, endi alohida chaqiriladi. Sekin ishlashi mumkin bo‘lgan 11 ta matn qolipi soddalashtirildi: 📞 belgisi va 3 000 ta bo‘sh joydan iborat matn himoya filtrini 14 soniya band qilardi, endi darhol o‘tadi.
+- Takror kod: sotuv texnikalari va brend strategiyasi matnlari `sales-techniques.json` va `content.json` ga ko‘chirildi, tovar belgisi sinflarining o‘zbekcha va ruscha nomlari bitta jadvalga birlashtirildi, uchta ESVIRO skripti va portfolio ko‘chirish skripti `scripts/lib/sanity-portfolio.mts` dan foydalanadi. Matnlar o‘zgarmadi.
+- Yagona ataylab qilingan farq: `[[matn](havola)]` yozuvida ortiqcha `[` endi havola matniga qo‘shilmaydi.
+- `widget-eng-muhim/widget.js` ga tegilmadi: `widget = {` vidjet formatining talabi.
+- Tekshiruv: eski va yangi kod 109 ta blog matnida va tasodifiy matnlarda (deyarli har qolip uchun 45 000 dan ortiq) solishtirildi, skriptlar soxta Sanity mijozi bilan bir xil so‘rov yubordi. `typecheck`, `lint`, `build`, `verify:fast` o‘tdi, ichki sotuv matnlari ochiq fayllarda yo‘q.
+
+## 2026-12-20 — Jon Branding xizmatlari uchun beshta bepul taklif
+
+- Bosh sahifada 20 daqiqalik maslahat shartlari, logotip, nom va qadoq xizmatlarida alohida tahlil takliflari ko‘rsatildi. Narxlar va xizmatlar sahifalaridagi diagnostika mavjud savolnomani tegishli til va manba bilan ochadi.
+- To‘rt tilda matn va tugmalar tayyorlandi. Nom tahlilida bitta nom so‘raladi. Logotip va qadoq uchun HTTPS havolasi ixtiyoriy, suratni ariza qabul qilingach Telegram orqali yuborish mumkin. Nom va havola analitika yorlig‘iga kirmaydi.
+- Mavjud ariza shakli taklif va xizmat kalitini uzatadi. Pulli xizmatlarning narxlari, paketlari va patent tekshiruvi o‘zgarmadi.
+- `npm run verify:fast`, `npm run verify`, TypeScript, ESLint va Next.js yig‘ilishi muvaffaqiyatli yakunlandi. 138 ta fayldagi 1 183 ta test o‘tdi, 520 ta statik sahifa yaratildi. Impeccable CLI o‘zgargan komponentlarda muammo topmadi.
+- Chromium’da 4 tilda 6 tadan sahifa tekshirildi. Ariza API javobi sinovda taqlid qilindi. CRM va Telegram’ga haqiqiy ariza yuborilmadi.
+
+## 2026-12-20 — Blog Google manba bloki dizayni va Cookie banner to‘qnashuvi tuzatildi
+
+- Blog va maqola sahifalaridagi `PreferredSourcesCard` (`src/components/blog/preferred-sources-card.tsx`) 60-30-10 dizayn tizimiga moslab qayta yig‘ildi: tor maqola ustunida (`max-w-3xl`) matnni 115 px ga siqib qo‘yadigan `sm:flex-row` + `shrink-0` maketi vertikal editorial tarkibga o‘tkazildi, takroriy `GOOGLE SEARCH` ustki yorlig‘i va ko‘zga tashlanuvchi ortiqcha ko‘k CTA foni olib tashlandi (`#F8F9FB` neytral yuza + `#E5E7EB` chiziq).
+- Google `publisher.js` tugmasi yuklanganda dublikat zaxira havola (`[data-preferred-fallback]`) avtomatik yashiriladi; yuklanmaguncha SDK joyi bo‘sh oraliq olmaydi (`src/app/globals.css`).
+- Desktop sahifalarda pastki chapdagi `CookieConsentBanner` (`[data-cookie-consent-banner]`) ochiq payti «Qo‘ng‘iroq qiling» vidjeti (`[data-oisha-callback-host]`) ustma-ust tushmasligi ta’minlandi (`src/components/cookie-consent-banner.tsx`, `src/app/globals.css`).
+- Tekshiruv: `typecheck` — 0 xato, `eslint` — 0 xato, `security:secrets` — 0 sizish, Impeccable `detect.mjs` — 0 qoidabuzarlik, `verify:fast` — 136 fayl / 1 145 test yashil, Chromium `1366px` / `768px` / `375px` skrinshot va geometriya o‘lchovlari tasdiqlandi.
+
 ## 2026-12-20 — SEO xaritasidagi to‘rtta material va bepul neyming chek-listi
 
 - #516 dan keyingi holat tekshirildi. Yangi taqqoslashlar blogga, javon namunalari va hisobot tegishli xizmat sahifalariga, bepul chek-list esa neyming sahifasi va “7 qoida” maqolasiga mo‘ljallandi.

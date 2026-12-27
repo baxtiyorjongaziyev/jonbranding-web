@@ -67,7 +67,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
   qadoq: {
     label: 'Qadoq dizayni',
     what: "Mahsulot qadog'i va yorlig'ining dizayni.",
-    why: "Do'kon javonida mijoz avval qadoqni ko'radi, keyin mahsulotni.",
+    why: "Do'kon rastasida mijoz avval qadoqni ko'radi, keyin mahsulotni.",
   },
 };
 

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import TopicLinks from '@/components/sections/topic-links';
-import Script from 'next/script';
 import { Locale } from '@/lib/dictionaries';
 import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
 import { safeJsonStringify } from '@/lib/security';
@@ -82,12 +81,12 @@ const BrandStrategyPage = async (props: { params: Promise<{ lang: Locale }> }) =
 
   return (
     <div className="flex-grow">
-      <Script
+      <script
         id="json-ld-breadcrumb-brand-strategy"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbSchema) }}
       />
-      <Script
+      <script
         id="json-ld-service-brand-strategy"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(serviceSchema) }}

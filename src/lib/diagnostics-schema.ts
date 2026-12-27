@@ -1,27 +1,16 @@
 import { z } from 'zod';
-import {
-  isValidPhone,
-  isValidTelegramUsername,
-  normalizePhone,
-  normalizeTelegramUsername,
-} from './lead-contact';
+import { intakePhone } from './intake-validation';
 import { isAnswerSheetComplete, TOTAL_QUESTIONS, type AnswerSheet } from './diagnostics';
 
 const answerKeySchema = z.enum(['A', 'B', 'C']);
 
-/**
- * Aloqa maydoni bitta: telefon raqami YOKI Telegram username.
- * Ikkalasi ham normalizatsiya qilinadi, keyin qaysi biri to'g'ri kelsa o'sha qabul qilinadi.
- */
-const contactSchema = z
-  .string()
-  .trim()
-  .min(3, 'Aloqa maʼlumoti juda qisqa')
-  .max(120)
-  .refine(
-    (value) => isValidPhone(normalizePhone(value)) || isValidTelegramUsername(normalizeTelegramUsername(value)),
-    'Telefon raqami yoki Telegram username notoʻgʻri'
-  );
+/** Faqat telefon (egasining qarori, 2026-12-25): username bilan kelgan ariza CRM'ga tushmay qolishi mumkin edi. */
+const contactSchema = z.string().transform((value, context) => {
+  const phone = intakePhone(value);
+  if (phone) return phone;
+  context.addIssue({ code: 'custom', message: 'Telefon raqami notoʻgʻri' });
+  return z.NEVER;
+});
 
 export const diagnosticSubmissionSchema = z.object({
   fullName: z.string().trim().min(2, 'Ism juda qisqa').max(100),
@@ -59,14 +48,3 @@ export const diagnosticSubmissionSchema = z.object({
 });
 
 export type DiagnosticSubmission = z.infer<typeof diagnosticSubmissionSchema>;
-
-/** Aloqa satrini telefon/telegram sifatida ajratadi. */
-export function splitContact(contact: string) {
-  const phone = normalizePhone(contact);
-  if (isValidPhone(phone)) return { phone, telegram: '' };
-
-  const telegram = normalizeTelegramUsername(contact);
-  if (isValidTelegramUsername(telegram)) return { phone: '', telegram };
-
-  return { phone: '', telegram: '' };
-}

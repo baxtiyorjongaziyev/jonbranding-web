@@ -70,6 +70,21 @@ export function caseBrandName(title: string): string {
   return title.split(CASE_TITLE_SEPARATOR)[0].split(':')[0].trim();
 }
 
+/**
+ * Google va AI uchun sarlavha. Kartochkadagi qisqa nom yetmaydi: bitta brendning ikki keysi
+ * bir xil chiqib qoladi. Qo'lda yozilgan ish turi faqat o'zbekcha, boshqa tillarda kategoriya nomi.
+ */
+export function caseSeoTitle(
+  project: Pick<PortfolioProject, 'title' | 'category'> & Partial<Pick<PortfolioProject, 'fullTitle' | 'metaTitle'>>,
+  lang: CaseLang,
+): string {
+  if (project.metaTitle) return project.metaTitle;
+  const brand = caseBrandName(project.title);
+  const written = project.fullTitle ?? project.title;
+  if (lang === 'uz' && validateCaseTitle(written, brand).length === 0) return written;
+  return CASE_CATEGORY_LABELS[lang][project.category] ? buildCaseTitle(brand, project.category, lang) : brand;
+}
+
 /** Sarlavhani standartga tekshiradi; bo'sh massiv — xato yo'q. */
 export function validateCaseTitle(title: string, brand: string): string[] {
   const errors: string[] = [];

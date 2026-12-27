@@ -110,6 +110,12 @@ describe('website edge boundary', () => {
     const result = await guardWebsiteRequest(post(path, { ...lead, fullName: '(select 198766*667891 from DUAL)' }), environment());
     expect((result as Response).status).toBe(400);
   });
+  it('lets a diagnostic through with a phone number, never with a Telegram username', async () => {
+    const env = environment();
+    const send = async (contact: string) => guardWebsiteRequest(post('/api/diagnostics', { fullName: 'Synthetic Unit Test', consent: true, contact }, { cookie: await cookie(env) }), env);
+    expect(await send('90 123 45 67')).toBeInstanceOf(Request);
+    expect((await send('@synthetic_user') as Response).status).toBe(400);
+  });
   it('checks every metadata field, not just the name', async () => {
     expect((await guardWebsiteRequest(post('/api/submit-form', { ...lead, utmSource: '%253Cscript%253Ealert(1)' }), environment()) as Response).status).toBe(400);
   });

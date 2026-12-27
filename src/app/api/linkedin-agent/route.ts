@@ -4,7 +4,8 @@ import { safeCompare } from '@/lib/security';
 import { logger } from '@/lib/logger';
 import { escapeTelegramHtml, opsChatId, sendTelegramIfConfigured } from '@/lib/services/telegram-service';
 import { getSanityWriteToken, SANITY_WRITE_TOKEN_ENV } from '@/lib/sanity-write';
-import { DUPLICATE_PORTFOLIO_IDS } from '@/lib/portfolio-corrections';
+import { correctPortfolioProject, DUPLICATE_PORTFOLIO_IDS } from '@/lib/portfolio-corrections';
+import type { PortfolioProject } from '@/lib/portfolio-fallbacks';
 import { publishOrganizationPost } from '@/lib/linkedin-autopilot/linkedin-api';
 import { checkPost, generatePost, pickSource, type CaseSource, type LinkedInPost, type PostIssue } from '@/lib/linkedin-autopilot/post';
 
@@ -63,7 +64,8 @@ export async function GET(req: NextRequest) {
       ),
       writer.fetch<string[]>('*[_type == "linkedinPost"] | order(_createdAt desc)[0...200].sourceId'),
     ]);
-    const source = pickSource(cases, used, now);
+    // Post saytdagi tuzatilgan tavsifga tayanadi: CMS'da eski reklama matni turgan keyslar bor (masalan Revo).
+    const source = pickSource(cases.map((item) => correctPortfolioProject(item as unknown as PortfolioProject) as unknown as CaseSource), used, now);
 
     let post: LinkedInPost | null = null;
     let issues: PostIssue[] = [];

@@ -49,12 +49,19 @@ Bitta muammo bo'lsa ham e'lon qilinmaydi:
 | BANNED_VERB | "yaratamiz", "yaratib beramiz", "yaratdik" |
 | JAVON | "javon" (o'rniga polka / rasta) |
 | FAKE_CLIENT | `src/lib/fabricated-clients.ts` ro'yxati |
-| UNVERIFIED_NUMBER / INVENTED_STAT | mijoz/loyiha/yil raqami company-facts.ts dan farq qilsa; har qanday foiz |
+| UNVERIFIED_NUMBER / INVENTED_STAT | mijoz/loyiha/yil raqami company-facts.ts dan farq qilsa; har qanday foiz (so'z bilan yozilsa ham), "3 soniyada" kabi raqam |
+| WRONG_DURATION | ish muddati narxlar sahifasidagidan farq qilsa yoki "bir necha hafta" deyilsa (`official-durations.ts`) |
+| GUARANTEE | natija, sotuv yoki patent chiqishini kafolatlash |
+| GARBLED | model buzib yozgan so'z: "bo mezon", "ko mevalib" |
+| RAW_HTML | matnda HTML teg |
 | TOO_SHORT | 900 so'zdan kam |
 | FAQ_MISSING / ANSWER_FIRST | FAQ < 3, javob-paragraf yo'q |
 | NO_SERVICE_LINK | xizmat sahifasiga havola yo'q |
 | CALQUE / NOT_LATIN | 3+ tarjima kalkasi iborasi; kirill aralashgan |
 | TITLE_LENGTH / DESCRIPTION_LENGTH | 20–90 / 70–200 belgi |
+
+Muddatlar qo'lda yozilmaydi: prompt ham, tekshiruv ham ularni `src/lib/sales-content/uz.ts` dan oladi.
+Narxlar sahifasida muddat o'zgarsa, avtomat ham o'zi yangilanadi.
 
 Ohang tekshiruvi qoidalarga asoslangan (kalka iboralar ro'yxati) — u "tabiiy o'zbekcha"ni
 to'liq kafolatlamaydi. Ro'yxatni `CALQUE_PHRASES`ga qo'shib boyiting.
@@ -108,45 +115,94 @@ Telegram'ga xabar yuboradi — `topics.ts`ga yangi seed qo'shing.
 
 ## Muqova
 
-Har maqola fotosuratga o'xshash, bitta uslubdagi muqova oladi: yorug' fon, haqiqiy buyumlar,
-bitta ko'k aksent, yozuv va odam yo'q. Rasmni Gemini rasm modeli chizadi.
+### Asosiy model: Cloudflare FLUX.2 klein 4B (2026-12-26)
 
-- **Yangi maqola:** e'lon paytida `attachCover` (`src/lib/blog-autopilot/cover.ts`) rasm generatsiya
-  qiladi, Sanity'ga yuklaydi va postning `coverImage` maydoniga yozadi. Telegram xabarida
-  "Muqova: AI surat" yoki "chizma zaxira — sabab" chiqadi.
-- **Eski maqolalar:** kunlik cron'ning 11:00 va 13:00 dagi chaqiruvlari (maqola allaqachon yozilgan
-  bo'lsa) `coverImage`si yo'q maqolalardan 2 tadan oladi. Tezlashtirish:
-  `GET /api/blog-agent?covers=5` (Bearer CRON_SECRET, bir chaqiruvda ko'pi bilan 5 ta).
-- **Kim chizadi:** `OPENAI_API_KEY` bo'lsa — ChatGPT'dagi rasm modeli (OpenAI API,
-  `OPENAI_COVER_MODELS`, 1536x1024, `quality: high`); u yiqilsa yoki kalit yo'q bo'lsa — Gemini
-  (`COVER_MODELS`). Kalit: `npx wrangler secret put OPENAI_API_KEY`.
-- **Shart:** ikkalasi ham **pullik API**. OpenAI API hisobi ChatGPT obunasidan (Plus/Pro) alohida
-  to'lanadi va tashkilot tasdig'ini (Organization Verification) so'rashi mumkin; taxminiy narx
-  1 ta rasm ≈ $0.17 (high). Gemini — bepul tarifda yo'q, 1 ta rasm ≈ $0.05. Billing yoqilmagan
-  bo'lsa generatsiya 4xx qaytaradi.
+Egasi 4B sinovini ma'qulladi. Mavjud **Blog covers with logo** Actions jarayoni har soat
+10:23–20:23 (Toshkent) muqovasi yo'q maqolalarni 4B bilan chizadi, original logoni
+ko'k yuzaning aynan markaziga bosadi va Sanity'ga joylaydi. Bitta ishga tushishda 10 tagacha.
+Markazdagi joy yetmasa logo kichrayadi; markaz to'silgan yoki notekis bo'lsa rasm
+rad etiladi. Logosiz muqova bu yo'l orqali e'lon qilinmaydi.
+
+- Faqat bepul Workers hisobi: har generatsiyadan oldin Cloudflare subscriptions API
+  to'liq tekshiriladi. Token uchun **Billing Read** va **Workers AI** ruxsatlari kerak.
+  Pullik/noma'lum obuna, bo'lingan ro'yxat yoki tekshiruv xatosida generatsiya boshlanmaydi.
+  Hech qanday tarif/obuna/kalit avtomatik o'zgartirilmaydi.
+- Bepul 10 000 neyron/kun chegarasini Cloudflare hisob bo'yicha qo'llaydi; boshqa
+  AI ishlari ham shu limitni sarflaydi. Tugaganda so'rov rad etiladi va navbat saqlanadi.
+  Limit 00:00 UTC / 05:00 Toshkentda yangilanadi. 4B 1344×768 rasm ≈104.2 neyron
+  (1 MP minimum, rasmiy narx sahifasi 2026-12-23). Bu hisob-kitob, haqiqiy metrikasi emas.
+- 9B, OpenAI va Gemini rasm API'siga avtomatik o'tish yo'q. Worker'dagi eski
+  BLOG_COVERS=api sozlamasi ham endi pullik rasm API'sini faollashtirmaydi.
+- Tayyor Drive va qo'lda qo'yilgan rasmlar saqlanadi. 4B muqovasi coverSource=cloudflare-4b
+  bilan belgilanadi; Drive belgisi to'qib yozilmaydi. Bitta asset barcha tarjimalarga
+  qo'yiladi, qisman xatodan keyingi urinish uni qayta chizmaydi. Sanity revision sharti
+  generatsiya paytida kelgan Drive yoki tahrirni bosib ketishdan himoya qiladi.
+- Cache-only /api/revalidate orqali kesh yangilanadi; bu jarayon tashqi xabar yubormaydi.
+- Kalitsiz logo sinovi: node --import tsx scripts/blog-cover-sync.ts --preview input.jpg output.jpg.
+- Faqat billing/navbat tekshiruvi: node --import tsx scripts/blog-cover-sync.ts --cloudflare --dry-run.
+  Bu rejim rasm generatsiyasi va Sanity yozuvlarini bajarmaydi.
+
+Quyidagi obuna/API bo'limlari eski yo'llarning texnik ma'lumotlari; joriy asosiy yo'l yuqorida.
+
+Har maqola fotosuratga o'xshash, bitta uslubdagi muqova oladi: yorug' fon, haqiqiy buyumlar,
+bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
+
+- **Asosiy yo'l — obuna, API emas (egasining qarori, 2026-12-23).** ChatGPT obunasi rasmni chizib Drive
+  papkasiga saqlaydi, sayt o'sha yerdan oladi. Pullik rasm API'si o'zi ishga tushmaydi.
+- **Yangi maqola:** 09:00 da chizma muqovada chiqadi; rasm papkaga tushgach o'sha kuni logo
+  bosilib almashadi ("Muqovadagi logo"). Telegram xabaridagi "Muqova:" qatori shuni yoki yetishmayotgan secret nomini aytadi.
+- **API rejimi (standart o'chiq):** `BLOG_COVERS=api` bo'lsa `attachCover` (`src/lib/blog-autopilot/cover.ts`)
+  rasmni o'zi chizadi, eski maqolalardan 2 tadan oladi. Navbat: `OPENAI_API_KEY` bo'lsa OpenAI, keyin Gemini.
+  Ikkalasi ham obunadan alohida to'lanadi; Gemini'ning bepul tarifida rasm limiti 0 (`429 ... limit: 0 on Free Tier`).
 - **Drive'dan muqova (rassom agenti):** tashqi agent (masalan ChatGPT) rasm chizib Google Drive
-  papkasiga `{slug}.jpg` (yoki png/webp) nomi bilan saqlaydi; avtomat 11:00 va 13:00 dagi chaqiruvda
-  (yoki `?covers=1`) papkani o'qib, rasmni Sanity'ga yuklaydi va `coverImage`ga qo'yadi
-  (`src/lib/blog-autopilot/drive-covers.ts`, bir chaqiruvda 5 tagacha). **Drive rasmi doim ustun** —
+  papkasiga `{slug}.jpg` (yoki png/webp) nomi bilan saqlaydi; GitHub Actions uni logo bilan Sanity'ga yuklaydi va
+  `coverImage`ga qo'yadi (`src/lib/blog-autopilot/drive-covers.ts`). Worker'ning 11:00 va 13:00 dagi chaqiruvi
+  (yoki `?covers=1`) — zaxira: 48 soat olinmagan rasmni logosiz qo'yadi va Telegram'da aytadi. **Drive rasmi doim ustun** —
   AI yoki chizma muqovani almashtiradi; fayl qayta chizilsa (yangi fayl yoki o'zgargan vaqt) muqova
   ham yangilanadi (`coverDriveFileId` belgisi). Slug'ga to'g'ri kelmagan nomlar javobda `unmatched`.
   - Sozlash: `BLOG_COVER_DRIVE_FOLDER_ID` — `wrangler.jsonc` `vars`da (papka "Jon Branding — Blog
-    muqovalari", egasining Drive'ida) + `GOOGLE_SERVICE_ACCOUNT_JSON` secret'i; papka servis
-    hisobining `client_email`iga **Viewer** qilib ulashiladi.
+    muqovalari", egasining Drive'ida) + `BLOG_COVER_SERVICE_ACCOUNT_JSON` secret'i
+    (servis hisobining JSON kaliti); papka uning `client_email`iga **Viewer** qilib ulashiladi. Papka hozir
+    `oisha-os-backup@jonbranding-85662071-ea38e` hisobiga ochiq — shu hisobning kaliti kerak.
+    Kalitni qo'yish: GitHub Actions → **Blog cover Drive key -> Cloudflare** → Run workflow (GitHub'dagi
+    `GOOGLE_SERVICE_ACCOUNT_JSON` ni avval papkada sinaydi, keyin Worker'ga to'g'ri nom bilan ko'chiradi).
+  - **Umumiy `GOOGLE_SERVICE_ACCOUNT_JSON` ni Worker'ga qo'ymang:** `/api/content-agent` ham uni o'qiydi va
+    Drive'dagi keyslarni tasdiqsiz e'lon qila boshlaydi.
   - Agent nima chizishini `GET /api/blog-covers/queue` dan oladi (ochiq): Drive'dan muqova olmagan
     maqolalar, har biriga `fileName` va `prompt`.
   - Nom qisqartirilgan bo'lsa ham topiladi (kamida 12 belgi va yagona maqola). Mos kelmagan yangi fayl va papka o'qilmagan holat egasiga Telegram'da aytiladi — jim o'tkazilmaydi.
   - **Tasdiqsiz chiqadi — egasining qarori (2026-12-14).** `AGENTS.md`dagi "Drive'dan olingan narsa
     avval tasdiqlanadi" qoidasidan faqat blog muqovasi uchun istisno: rasm darhol qo'yiladi, egasiga
     Telegram xabari boradi. Bu istisno matn, keys yoki boshqa Drive kontentiga taalluqli emas.
+- **Muqovadagi logo (egasining talabi, 2026-12-23: original logo, ultra realistik).** Logoni rasm modeli chizmaydi
+  (harflari buziladi). `prompt` har sahnada bitta bo'sh kobalt ko'k yuza so'raydi (`LOGO_SURFACE`),
+  `src/lib/blog-autopilot/cover-logo.ts` uni topib, `public/assets/logos/logo-white.svg` ni perspektiva, mato donasi
+  va soyasi bilan bosadi. API va kutubxona to'lovi yo'q.
+  - Ishga tushishi: GitHub Actions → **Blog covers with logo** (`.github/workflows/blog-cover-logo.yml`), har soat
+    10:23-20:23; GitHub cron soatlab kechikishi yoki tashlab ketishi mumkin. Darhol kerak bo'lsa — Run workflow (`dry_run` — sinov).
+    Worker'da emas: bepul tarifda 10 ms CPU, bitta rasm esa ~0,1-0,4 soniya.
+  - Rasm qo'yilgach jarayon `/api/blog-agent?covers=1&logo=…&plain=…` ni chaqiradi: Worker keshni yangilaydi va egasiga
+    Telegram xabari yuboradi (Telegram kaliti Worker'da, GitHub'da yo'q).
+  - Joy topilmasa rasm qo'yilmaydi, maqola navbatda qoladi va rassom qayta chizadi; 2-rasmda ham topilmasa logosiz chiqadi.
+    Rad etiladi: qisman to'silgan yuza, cho'zinchoq tasma yoki rulon, buklama, logo ustidan o'tgan qattiq soya.
+  - Bitta rasmni kalitsiz sinash: `npx tsx scripts/blog-cover-sync.ts --preview rasm.jpg natija.jpg`.
+- **Bepul rassom sinovi (Cloudflare Workers AI, kuniga 10 000 neyron bepul).** GitHub Actions → **Blog cover trial
+  (Cloudflare AI)**: FLUX.2 klein 9B va 4B bittadan rasm chizadi, natija artifact'da, saytga hech narsa yozilmaydi.
+  Kod: `src/lib/blog-autopilot/cloudflare-image.ts`, `scripts/blog-cover-trial.ts`. `CLOUDFLARE_API_TOKEN` da
+  "Workers AI" ruxsati kerak. Egasi sifatini ma'qullasa, muqova jarayoniga ulanadi.
+- **Bitta 4B rasmi yoqmasa:** Actions → «Blog covers with logo» → Run workflow → `redo` ga maqola slug'ini yozing. Yangi
+  rasm chiqmaguncha eskisi turadi; Drive va qo'lda qo'yilgan rasmga tegilmaydi. Logo 2,2 martadan ortiq yassilansa rasm rad etiladi.
 - **Zaxira:** generatsiya ishlamasa yoki rasm hali yo'q bo'lsa — chizma muqova
   (`public/images/blog-covers/{belgi}-{1..8}.png`, `src/lib/blog-cover.ts`): xizmat belgini, slug
-  variantni tanlaydi. `src/posts/` dagi markdown maqolalar Sanity'da yo'q — ular doim chizma muqovada.
+  variantni tanlaydi.
+- **Faqat kodda turgan maqolalar** (`src/posts/`, Sanity'da `post`i yo'q) ham navbatga kiradi; rasmi Sanity'ning
+  `blogCover` hujjatida saqlanadi (`src/lib/blog-static-covers.ts`). Istisno: `dokonga-nom-tanlash` — unda
+  maqoladagi haqiqiy loyiha surati turadi. Manzili boshqa ruscha/inglizcha tarjima o'zbekchasining rasmini oladi.
 - **Ulashish:** OG / Twitter / JSON-LD rasmi — o'sha muqova (Sanity surati 1200x630 qilib kesiladi).
   Telegram, Facebook va LinkedIn havola rasmini keshlaydi: eski havolalarda yangi rasm kesh
   yangilangach ko'rinadi.
-- **Sozlash:** `BLOG_COVERS=off` — generatsiyani to'xtatadi; `BLOG_COVER_MODEL` — ustun model
+- **API rejimi sozlamasi:** `BLOG_COVER_MODEL` — ustun model
   (`gpt-`/`chatgpt-` bilan boshlansa OpenAI navbatiga, aks holda Gemini navbatiga qo'shiladi). Uslub — `buildCoverPrompt` va `SCENES`.
 - **Bitta rasm yoqmasa:** Sanity Studio'da postning "Blog cover (auto)" maydonini o'chiring —
-  avtomat keyingi chaqiruvda qayta generatsiya qiladi; yoki o'sha maydonga o'z rasmingizni yuklang.
+  chizma zaxira qaytadi; yoki o'sha maydonga o'z rasmingizni yuklang, yoxud Drive'dagi faylni almashtiring.
 - Chizma zaxirani qayta chizish: `node scripts/generate-blog-covers.mjs`.

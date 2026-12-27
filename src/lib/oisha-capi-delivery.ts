@@ -13,6 +13,7 @@ export async function deliverOishaCapi(
   const secret = env.OISHA_CAPI_INGEST_SECRET?.trim();
   if (!endpoint || !secret) return result('failed', 'oisha_not_configured');
   if (data.analyticsConsent !== true) return result('skipped', 'consent_required');
+  if (typeof data.eventId !== 'string' || !data.eventId.trim()) return result('skipped', 'missing_event_id');
   try {
     const target = new URL(endpoint);
     if (target.protocol !== 'https:' || target.username || target.password) {

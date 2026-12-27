@@ -14,8 +14,7 @@ import {
   getSanityWriteToken,
   SANITY_WRITE_TOKEN_ENV,
 } from '@/lib/sanity-write';
-import { attachCover, backfillCovers, type BackfillResult } from '@/lib/blog-autopilot/cover';
-import { driveCoversConfigured, driveNoticeSince, syncDriveCovers, type DriveSyncResult } from '@/lib/blog-autopilot/drive-covers';
+import { DRIVE_COVER_KEY_ENV, driveCoversConfigured, driveNoticeSince, logoGraceBefore, syncDriveCovers, type DriveSyncResult } from '@/lib/blog-autopilot/drive-covers';
 import { generateArticle } from '@/lib/blog-autopilot/generate';
 import { pingIndexNow, resubmitGoogleSitemap } from '@/lib/blog-autopilot/indexing';
 import { markdownToPortableText } from '@/lib/blog-autopilot/portable-text';
@@ -28,9 +27,6 @@ import { isDuplicateTopic, normalizeTitle, pickTopic, topicFromTitle, type BlogT
 export const maxDuration = 300;
 
 const MAX_ATTEMPTS = 2;
-/** Har chaqiruvda eski maqolalardan nechtasiga muqova generatsiya qilinadi (kuniga 3 chaqiruv). */
-const BACKFILL_PER_RUN = 2;
-const BACKFILL_MAX = 5;
 /** Har chaqiruvda Google Drive papkasidan nechta tayyor muqova olinadi. */
 const DRIVE_PER_RUN = 5;
 const AUTHOR = 'Baxtiyorjon Gaziyev';
@@ -45,19 +41,22 @@ function isBlogCronRequest(req: NextRequest): boolean {
 
 type SanityWriter = ReturnType<typeof client.withConfig>;
 
-/** BLOG_COVERS=off — rasm generatsiyasini to'xtatadi (maqolalar chizma zaxira muqovada chiqadi). */
-function coversEnabled(): boolean {
-  return process.env.BLOG_COVERS?.trim().toLowerCase() !== 'off';
-}
-
 /** Telegram xabari 4096 belgidan oshmasin: mos kelmagan fayllardan shunchasi nomma-nom yoziladi. */
 const UNMATCHED_SHOWN = 10;
 
-/** Drive papkasidagi tayyor muqovalar (rassom agenti chizgan); sozlanmagan bo'lsa — null. */
+/**
+ * Drive papkasidagi tayyor muqovalar — zaxira yo'l; sozlanmagan bo'lsa null.
+ * Asosiy yo'l GitHub Actions: u logoni bosib qo'yadi. Bu yerda faqat ikki kundan beri olinmagan fayllar.
+ */
 async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | { error: string } | null> {
   if (!driveCoversConfigured()) return null;
   try {
-    const result = await syncDriveCovers(writer, DRIVE_PER_RUN, driveNoticeSince(new Date()));
+    const now = new Date();
+    const result = await syncDriveCovers(writer, DRIVE_PER_RUN, {
+      since: driveNoticeSince(now),
+      before: logoGraceBefore(now),
+      staticPosts: markdownIndex.uz,
+    });
     if (result.done.length) {
       revalidateTag(SANITY_TAGS.post, 'max');
       revalidateTag(SANITY_TAGS.all, 'max');
@@ -66,7 +65,7 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
     // Egasi nazorati: saytga qo'yilgan har bir Drive muqovasi haqida darhol xabar.
     if (result.done.length || result.failed.length || result.unmatchedNew.length) {
       const lines = [
-        ...result.done.map((slug) => `✅ ${escapeTelegramHtml(getLocalizedAbsoluteUrl(SITE_URL, 'uz', `/blog/${slug}`))}`),
+        ...result.done.map((slug) => `⚠️ logosiz: ${escapeTelegramHtml(getLocalizedAbsoluteUrl(SITE_URL, 'uz', `/blog/${slug}`))}`),
         ...result.failed.map((item) => `⚠️ ${escapeTelegramHtml(item.file)} — ${escapeTelegramHtml(item.error)}`),
         // Jim o'tkazib yuborilmasin: nomi hech bir maqolaga to'g'ri kelmagan fayl.
         ...result.unmatchedNew
@@ -79,8 +78,9 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
       const hint = result.unmatchedNew.length
         ? `\n\nFayl nomi maqola manzili bilan bir xil bo'lsin (to'g'ri nomlar: ${SITE_URL}/api/blog-covers/queue).`
         : '';
+      const plainHint = result.done.length ? "\n\nIkki kunda logo bosilmadi: rasmda bo'sh ko'k yuza yo'q yoki jarayon ishlamayapti (GitHub → Actions → Blog covers with logo)." : '';
       await notifyOwner(
-        `<b>Blog muqovasi: Drive papkasi</b>\n${lines.join('\n')}${hint}\n\nYoqmasa: Drive'dagi faylni almashtiring yoki Sanity'da "Blog cover (auto)" maydonini o'zgartiring.`,
+        `<b>Blog muqovasi: Drive papkasi</b>\n${lines.join('\n')}${plainHint}${hint}\n\nYoqmasa: Drive'dagi faylni almashtiring yoki Sanity'da "Blog cover (auto)" maydonini o'zgartiring.`,
       ).catch((error) => logger.warn('[blog-agent] drive covers notify failed', error));
     }
     return result;
@@ -89,27 +89,28 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
     const message = error instanceof Error ? error.message : String(error);
     // Papka o'qilmasa (ruxsat, kalit) egasi bilsin — aks holda rasm saqlanadi-yu, hech narsa bo'lmaydi.
     await notifyOwner(
-      `<b>Blog muqovasi: Drive papkasi o'qilmadi</b>\n${escapeTelegramHtml(message.slice(0, 300))}\n\nTekshiring: papka servis hisobiga ulashilganmi, GOOGLE_SERVICE_ACCOUNT_JSON to'g'rimi.`,
+      `<b>Blog muqovasi: Drive papkasi o'qilmadi</b>\n${escapeTelegramHtml(message.slice(0, 300))}\n\nTekshiring: papka servis hisobiga ulashilganmi, ${DRIVE_COVER_KEY_ENV} to'g'rimi.`,
     ).catch((notifyError) => logger.warn('[blog-agent] drive covers notify failed', notifyError));
     return { error: message };
   }
 }
 
-/** Eski maqolalar muqovasi; xato maqola e'lonini to'xtatmaydi. */
-async function runCoverBackfill(writer: SanityWriter, limit: number): Promise<BackfillResult | null> {
-  if (!coversEnabled() || limit <= 0) return null;
-  try {
-    const result = await backfillCovers(writer, Math.min(limit, BACKFILL_MAX));
-    if (result.done.length) {
-      revalidateTag(SANITY_TAGS.post, 'max');
-      revalidateTag(SANITY_TAGS.all, 'max');
-    }
-    if (result.failed.length) logger.warn('[blog-agent] cover backfill failed', result.failed);
-    return result;
-  } catch (error) {
-    logger.warn('[blog-agent] cover backfill error', error);
-    return null;
-  }
+/** `logo=a,b&plain=c` dagi slug'lar; begona belgi o'tmaydi. */
+const reportedSlugs = (value: string | null) => (value ?? '').split(',').filter((slug) => /^[\w-]{1,150}$/.test(slug)).slice(0, 20);
+
+/** GitHub Actions logoni bosib, muqovani qo'ydi (scripts/blog-cover-sync.ts): kesh yangilanadi, egasiga xabar boradi. */
+async function reportLogoCovers(logo: string[], plain: string[]) {
+  revalidateTag(SANITY_TAGS.post, 'max');
+  revalidateTag(SANITY_TAGS.all, 'max');
+  const url = (slug: string) => escapeTelegramHtml(getLocalizedAbsoluteUrl(SITE_URL, 'uz', `/blog/${slug}`));
+  const lines = [
+    ...logo.map((slug) => `✅ logo bilan: ${url(slug)}`),
+    ...plain.map((slug) => `⚠️ logosiz (rasmda bo'sh ko'k yuza topilmadi): ${url(slug)}`),
+  ];
+  if (!lines.length) return;
+  await notifyOwner(
+    `<b>Blog muqovasi qo'yildi</b>\n${lines.join('\n')}\n\nYoqmasa: Drive'dagi faylni almashtiring yoki Sanity'da "Blog cover (auto)" maydonini o'zgartiring.`,
+  ).catch((error) => logger.warn('[blog-agent] logo covers notify failed', error));
 }
 
 async function notifyOwner(text: string) {
@@ -147,6 +148,13 @@ export async function GET(req: NextRequest) {
   const dryRun = params.get('dryRun') === '1';
   const force = params.get('force') === '1';
 
+  // Logo jarayonining hisoboti: maqola ham, rasm ham yozilmaydi, avtomat o'chiq bo'lsa ham qabul qilinadi.
+  if (params.has('logo') || params.has('plain')) {
+    const [logo, plain] = [reportedSlugs(params.get('logo')), reportedSlugs(params.get('plain'))];
+    await reportLogoCovers(logo, plain);
+    return NextResponse.json({ reported: logo.length + plain.length });
+  }
+
   // To'xtatish: Workers secret/var BLOG_AUTOPILOT=off (deploy shart emas).
   if (process.env.BLOG_AUTOPILOT?.trim().toLowerCase() === 'off' && !dryRun) {
     return NextResponse.json({ skipped: true, reason: 'BLOG_AUTOPILOT=off' });
@@ -167,8 +175,7 @@ export async function GET(req: NextRequest) {
   const coversOnly = Number.parseInt(params.get('covers') || '', 10);
   if (Number.isFinite(coversOnly) && coversOnly > 0 && !dryRun) {
     const drive = await runDriveCovers(writer);
-    if (!coversEnabled()) return NextResponse.json({ skipped: true, reason: 'BLOG_COVERS=off', drive });
-    return NextResponse.json({ drive, covers: await runCoverBackfill(writer, coversOnly) });
+    return NextResponse.json({ drive, covers: null, provider: 'cloudflare-4b' });
   }
 
   try {
@@ -182,8 +189,7 @@ export async function GET(req: NextRequest) {
         // Kunlik qayta urinish chaqiruvlari bekor ketmasin: eski maqolalarga muqova qo'yamiz.
         // Avval Drive: rassom chizgan muqova AI muqovadan ustun.
         const drive = await runDriveCovers(writer);
-        const covers = await runCoverBackfill(writer, BACKFILL_PER_RUN);
-        return NextResponse.json({ skipped: true, reason: 'Bugun maqola allaqachon yozilgan', drive, covers });
+        return NextResponse.json({ skipped: true, reason: 'Bugun maqola allaqachon yozilgan', drive, covers: null });
       }
     }
 
@@ -252,17 +258,8 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ published: false, draft: true, slug, issues });
     }
 
-    // Muqova e'londan oldin: havola birinchi marta ulashilganda ham to'g'ri rasm chiqsin.
-    let coverNote = 'chizma zaxira (BLOG_COVERS=off)';
-    if (coversEnabled()) {
-      try {
-        await attachCover(writer, { _id: doc._id, title: article.title, slug, relatedService: topic.serviceHref, keywords: article.keywords });
-        coverNote = 'AI surat';
-      } catch (error) {
-        logger.warn('[blog-agent] cover generation failed', error);
-        coverNote = `chizma zaxira — ${String(error).slice(0, 160)}`;
-      }
-    }
+    // 4B va markazdagi logo GitHub Actions'da: bu Worker pullik rasm API'sini chaqirmaydi.
+    const coverNote = 'hozircha chizma; muqova Cloudflare 4B bepul limiti doirasida, markazdagi original logo bilan qo‘yiladi';
 
     revalidateTag(SANITY_TAGS.post, 'max');
     revalidateTag(SANITY_TAGS.all, 'max');

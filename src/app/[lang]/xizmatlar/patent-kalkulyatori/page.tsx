@@ -1,7 +1,6 @@
 import { Check } from 'lucide-react';
 import TopicLinks from '@/components/sections/topic-links';
 import TrademarkCalculator from '@/components/sections/trademark-calculator';
-import Script from 'next/script';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
 import { safeJsonStringify } from '@/lib/security';
@@ -74,7 +73,7 @@ export default async function PatentCalculatorPage({ params }: Props) {
 
   return (
     <div className="flex-grow pt-20">
-      <Script
+      <script
         id="json-ld-patent-calculator"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(jsonLd) }}

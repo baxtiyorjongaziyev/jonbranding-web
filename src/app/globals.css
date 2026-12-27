@@ -222,6 +222,29 @@ body[data-callback-open="true"] [data-oisha-callback-host] {
   transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Keep the bottom-left callback FAB clear while the bottom-left cookie dialog is visible */
+body:has([data-cookie-consent-banner]:not([data-pricing-cookie])):not([data-callback-open="true"]) [data-oisha-callback-host] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+/* Google Preferred Sources: take zero flex space until publisher.js mounts, and hide fallback link once mounted */
+[data-preferred-sources-actions] > [data-google-sdk-slot]:not(:has([google-add-preferred-source-btn]:not(:empty), iframe, button, a)) {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+[data-preferred-sources-actions]:has([data-google-sdk-slot] [google-add-preferred-source-btn]:not(:empty)) [data-preferred-fallback],
+[data-preferred-sources-actions]:has([data-google-sdk-slot] iframe) [data-preferred-fallback],
+[data-preferred-sources-actions]:has([data-google-sdk-slot] button) [data-preferred-fallback],
+[data-preferred-sources-actions]:has([data-google-sdk-slot] a) [data-preferred-fallback] {
+  display: none;
+}
+
 /* ── Jon Atelier Design Tokens (60-30-10 Daylight-First System) ── */
 :root {
   --at-bg:      #FFFFFF;   /* 60% Pure White Canvas */

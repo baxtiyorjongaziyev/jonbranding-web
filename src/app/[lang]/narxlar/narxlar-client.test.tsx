@@ -60,6 +60,15 @@ const precedes = (a: Element, b: Element) =>
   Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
 describe('/narxlar layout (conversion audit K-5)', () => {
+  it.each(['uz', 'ru', 'en', 'zh'] as const)('links to localized diagnostics from pricing in %s', (lang) => {
+    const { container } = renderPage(lang);
+    const prefix = lang === 'uz' ? '' : '/' + lang;
+    const link = el(container, '#free-offer a');
+    expect(link).toHaveAttribute('href', prefix + '/diagnostika?source=free_diagnostics_narxlar');
+    expect(precedes(el(container, '#offer-vip'), link)).toBe(true);
+    expect(precedes(link, el(container, '#services'))).toBe(true);
+  });
+
   it('prioritizes packages and opens the exact offer selected', () => {
     const { container } = renderPage();
     expect(precedes(el(container, '#packages'), el(container, '#services'))).toBe(true);

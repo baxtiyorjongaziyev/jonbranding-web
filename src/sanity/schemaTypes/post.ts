@@ -52,7 +52,7 @@ export const post = defineType({
     defineField({
       name: 'coverImage',
       title: 'Blog cover (auto)',
-      description: 'Blog avtomati generatsiya qiladi. Bo‘sh bo‘lsa saytda chizma zaxira muqova chiqadi; o‘chirsangiz avtomat qayta generatsiya qiladi.',
+      description: 'Blog avtomati Drive papkasidagi tayyor rasmdan qo‘yadi. Bo‘sh bo‘lsa saytda chizma zaxira muqova chiqadi; o‘z rasmingizni ham yuklashingiz mumkin.',
       type: 'image',
       options: { hotspot: true }
     }),
@@ -66,6 +66,12 @@ export const post = defineType({
       name: 'coverDriveFileId',
       title: 'Cover source (Google Drive)',
       description: 'Muqova Drive papkasidan olingan bo‘lsa — fayl belgisi. O‘chirsangiz avtomat faylni qayta oladi.',
+      type: 'string',
+      readOnly: true,
+    }),
+    defineField({
+      name: 'coverSource',
+      title: 'Cover generator',
       type: 'string',
       readOnly: true,
     }),

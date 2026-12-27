@@ -13,6 +13,8 @@ import { safeJsonStringify } from '@/lib/security';
 import { locales, defaultLocale } from '@/lib/i18n/locale';
 import { getSiteEntityGraph } from '@/lib/seo';
 import MainLayout from '@/components/layout/main-layout';
+import { ANALYTICS_CONSENT } from '@/lib/analytics/consent';
+import { DEFAULT_GA_MEASUREMENT_ID } from '@/lib/analytics/google-tag';
 import { getAnalyticsLoaderScript } from '@/lib/analytics/loader-script';
 import OishaPhoneSync from '@/components/layout/oisha-callback-script';
 import NoncedScript from '@/components/layout/nonced-script';
@@ -164,7 +166,15 @@ export default async function LocalizedLayout({ children, params }: Props) {
           title="Jon.Branding Blog"
           href={`${BASE_URL}/feed.xml`}
         />
-        <Script
+      </head>
+      <body className={`${hankenGrotesk.variable} font-body bg-brand-paper antialiased`} suppressHydrationWarning>
+        <LeadAttributionCapture />
+        <a href="#main-content" className="skip-link">
+          {dictionary.layout?.skipToMainContent ?? 'Skip to main content'}
+        </a>
+        {/* JSON-LD oddiy <script>: next/script uni faqat brauzerda qo'shadi, JS'siz botlar ko'rmaydi.
+            <head>da emas: Google first-party skripti u yerga tugun qo'shadi, hydration siljiydi (React #418). */}
+        <script
           id="json-ld-site-entity-graph"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -173,16 +183,10 @@ export default async function LocalizedLayout({ children, params }: Props) {
         />
         {/* FAQPage bu yerda yo'q: savollar faqat FAQ ko'rinadigan sahifalarda (bosh sahifa) beriladi.
             AggregateRating olib tashlandi: o'z saytidagi o'z-o'ziga reyting Google qoidalariga zid. */}
-      </head>
-      <body className={`${hankenGrotesk.variable} font-body bg-brand-paper antialiased`} suppressHydrationWarning>
-        <LeadAttributionCapture />
-        <a href="#main-content" className="skip-link">
-          {dictionary.layout?.skipToMainContent ?? 'Skip to main content'}
-        </a>
         <NoncedScript id="analytics-delayed-load" strategy="lazyOnload">
           {getAnalyticsLoaderScript({
             gtmId: 'GTM-5GRQBW84',
-            gaId: process.env.NEXT_PUBLIC_GA_ID || 'G-BTSGJQLMMV',
+            gaId: process.env.NEXT_PUBLIC_GA_ID || DEFAULT_GA_MEASUREMENT_ID,
             adsId: process.env.NEXT_PUBLIC_ADS_CONVERSION_ID || 'AW-389056476',
           })}
         </NoncedScript>
@@ -204,7 +208,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
           {/* Yandex.Metrika counter */}
         <NoncedScript id="yandex-metrika" strategy="lazyOnload">
           {`
-if(document.cookie.includes('cookie_consent_accepted=true')){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(91628105,'init',{webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true})}
+if(${ANALYTICS_CONSENT}.test(document.cookie)){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(91628105,'init',{webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true})}
           `}
         </NoncedScript>
         {/* Yandex <noscript> pikseli yo'q: skript rozilikni tekshiradi, JS'siz mehmon esa rozilik bera olmaydi. */}

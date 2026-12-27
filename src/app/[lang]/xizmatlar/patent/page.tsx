@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import TopicLinks from '@/components/sections/topic-links';
+import PatentNameMagnet from '@/components/sections/patent-name-magnet';
 import CertificateCard from '@/components/credentials/certificate-card';
 import ServiceLanding from '@/components/service-landing/service-landing';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
@@ -30,6 +31,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 /** Ommaviy patent xizmati sahifasi. Ruscha versiya o‘zbekcha bilan bitta tuzilmada. */
 export default async function PatentPage(props: Props) {
   const { lang } = await props.params;
+  const safeLang: Locale = (['uz', 'ru', 'en', 'zh'] as const).includes(lang as Locale) ? (lang as Locale) : 'uz';
   const ru = lang === 'ru';
   const content = ru ? PATENT_PAGE_RU : PATENT_PAGE;
   const certs = PATENT_CERTIFICATES.filter((cert) => cert.logo);
@@ -53,6 +55,7 @@ export default async function PatentPage(props: Props) {
             </div>
           </div>
         </section>
+        <PatentNameMagnet lang={safeLang} placement="patent" />
       </ServiceLanding>
       <TopicLinks lang={lang} topic="patent" />
     </>

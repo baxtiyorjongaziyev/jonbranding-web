@@ -44,6 +44,7 @@ const CANONICAL_SHORT_TITLES: Record<string, string> = {
   'r-studio-brend-logotipi': 'R Studio',
   'perfona-logotip-va-brending': 'Perfona',
   'diletta': 'Diletta',
+  'muborak': 'Muborak Club',
 };
 
 export const CATEGORY_LABEL_MAP: Record<string, string> = {
@@ -112,7 +113,13 @@ export function presentPortfolioProject<T extends PortfolioProject>(project: T):
   // Sarlavhani ixcham va taqdimotbop holatga keltirish
   const shortTitle = cleanPortfolioTitle(current.title, current.client, current.slug);
   if (shortTitle && shortTitle !== current.title) {
-    current = { ...current, title: shortTitle };
+    current = { ...current, title: shortTitle, fullTitle: current.fullTitle ?? current.title };
+    modified = true;
+  }
+
+  // Sanity'da teglar bo'sh qoldirilsa null qaytishi mumkin; mijozda .map yiqilmasin.
+  if (!Array.isArray(current.tags)) {
+    current = { ...current, tags: [] };
     modified = true;
   }
 

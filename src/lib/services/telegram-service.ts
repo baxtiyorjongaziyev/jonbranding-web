@@ -1,4 +1,5 @@
 import { logger } from '@/lib/logger';
+import { pickOpsChatId } from '@/lib/ops-chat';
 import { type LeadData } from './lead-types';
 
 export function escapeTelegramHtml(value: unknown): string {
@@ -14,16 +15,9 @@ function cleanSecret(value: string | undefined): string {
     .trim();
 }
 
-// "Biznes asisstant" guruhi: xato va avtomat xabarlari shu yerga boradi (egasining qarori, 2026-12-07).
-const BUSINESS_ASSISTANT_CHAT_ID = '-1003792973489';
-
 /** Xato/avtomat xabarlari manzili. Sotuv chati (TELEGRAM_CHAT_ID) hech qachon tanlanmaydi. */
 export function opsChatId(preferred?: string): string {
-  const sales = cleanSecret(process.env.TELEGRAM_CHAT_ID);
-  return (
-    [preferred, process.env.TELEGRAM_ERROR_CHAT_ID].map(cleanSecret).find((id) => id && id !== sales) ||
-    BUSINESS_ASSISTANT_CHAT_ID
-  );
+  return pickOpsChatId(process.env, preferred);
 }
 
 export function hasTelegramConfig(botToken: string, chatId: string): boolean {

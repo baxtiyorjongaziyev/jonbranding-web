@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { Locale } from '@/lib/dictionaries';
 import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
 import { safeJsonStringify } from '@/lib/security';
@@ -59,7 +58,7 @@ const ExpertCheckPage = async (props: { params: Promise<{ lang: Locale }> }) => 
 
   return (
     <div className="flex-grow">
-      <Script
+      <script
         id="json-ld-breadcrumb-expert-tekshiruv"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbSchema) }}

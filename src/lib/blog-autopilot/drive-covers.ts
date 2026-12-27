@@ -1,9 +1,10 @@
 // Tashqi rassom (masalan ChatGPT agenti) chizgan muqovalar: Google Drive papkasi → Sanity.
 // Fayl nomi = maqola slug'i (`logo-nima.jpg`). Papka servis hisobiga "Viewer" qilib ulashiladi.
 // Drive'dagi rasm har doim ustun: AI yoki chizma muqovani almashtiradi. docs/BLOG-AVTOMAT.md.
+import { translatedBlogSlug } from '@/lib/i18n/blog-slugs';
 import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
 import { slugify } from '@/lib/slug';
-import { buildCoverPrompt, type CoverWriter } from './cover';
+import { buildCoverPrompt, uploadCover, type CoverWriter } from './cover';
 import { googleAccessToken } from './indexing';
 
 const DRIVE_API = 'https://www.googleapis.com/drive/v3/files';
@@ -24,7 +25,40 @@ interface DrivePost {
   title: string;
   slug: string;
   coverDriveFileId?: string | null;
+  coverRef?: string | null;
+  /** Hujjat hali yo'q: rasm qo'yishdan oldin `blogCover` ochiladi. */
+  create?: boolean;
 }
+
+/** Faqat kodda (src/posts) turgan maqola — Sanity'da `post` hujjati yo'q. */
+export interface StaticPost {
+  slug: string;
+  title: string;
+  date?: string;
+}
+
+export interface DriveCoverWriter extends CoverWriter {
+  createIfNotExists(doc: { _id: string; _type: string } & Record<string, unknown>): Promise<unknown>;
+}
+
+/** Muqovasi ataylab haqiqiy loyiha surati bo'lgan maqola (getBlogCoverImage) — navbatga qo'yilmaydi. */
+export const KEEP_OWN_IMAGE = new Set(['dokonga-nom-tanlash']);
+
+/** Manzili boshqa bo'lgan inglizcha va xitoycha tarjimalar (ruschalari — `translatedBlogSlug` da). */
+const OTHER_SLUGS: Record<string, string> = {
+  'how-to-protect-brand-from-theft-2026': 'brendni-ogrilikdan-himoya-qilish',
+  'how-much-does-patent-cost-2026': 'patentlash-narxi-qancha-2026',
+  'trademark-registration-guide-uzbekistan-2026': 'tovar-belgisini-royxatdan-otkazish-qollanma',
+  'expedited-trademark-registration-2026': 'tezkor-patentlash-10-kunda-2026',
+  'international-trademark-madrid-system-2026': 'xalqaro-patentlash-madrid-tizimi-2026',
+  'logo-trademark-registration-why-cant-wait-2026': 'logotipni-patentlash-kechiktirib-bolmaydi-2026',
+};
+
+/** Manzili boshqa bo'lgan tarjima ham o'zbekcha maqola bilan bitta rasmni oladi. */
+export const coverKey = (slug: string) => {
+  const key = slug.toLowerCase();
+  return OTHER_SLUGS[key] ?? translatedBlogSlug('uz', key);
+};
 
 export interface DriveSyncResult {
   done: string[];
@@ -34,6 +68,28 @@ export interface DriveSyncResult {
   /** Shulardan `since` dan keyin qo'yilganlari — egasiga bir marta xabar qilish uchun. */
   unmatchedNew: string[];
   remaining: number;
+  /** Saytga logosiz chiqqan muqovalar. */
+  plain: string[];
+  /** Logo uchun joy topilmadi: maqola navbatda qoladi, rassom qayta chizadi. */
+  redraw: string[];
+}
+
+export interface PreparedCover {
+  bytes: Uint8Array;
+  mimeType: string;
+  /** Original logo bosildimi. */
+  logo: boolean;
+}
+
+export interface DriveSyncOptions {
+  /** Mos kelmagan fayllardan shundan keyingilari `unmatchedNew` ga tushadi. */
+  since?: Date;
+  /** Shu vaqtdan keyin qo'yilgan fayllarga tegilmaydi. */
+  before?: Date;
+  /** Faqat kodda turgan maqolalar (blog-markdown-index.json → uz). */
+  staticPosts?: StaticPost[];
+  /** Saytga chiqishdan oldingi ishlov (logo). null — bu rasm yaramaydi, qayta chizilsin. */
+  prepare?: (image: { bytes: Uint8Array; mimeType: string }, attempt: number) => Promise<PreparedCover | null>;
 }
 
 /** Papka ID'si: to'liq havola berilsa ham ichidan ajratib oladi. */
@@ -45,16 +101,22 @@ export function driveFolderId(raw = process.env.BLOG_COVER_DRIVE_FOLDER_ID): str
   return /^[\w-]{10,}$/.test(id) ? id : null;
 }
 
+/**
+ * Faqat muqova papkasini o'qiydigan kalit. Umumiy GOOGLE_SERVICE_ACCOUNT_JSON ataylab ishlatilmaydi:
+ * Worker'da u bo'lsa, kunlik content-agent ham Drive'ga kirib, keyslarni tasdiqsiz e'lon qila boshlaydi.
+ */
+export const DRIVE_COVER_KEY_ENV = 'BLOG_COVER_SERVICE_ACCOUNT_JSON';
+
 export function driveCoversConfigured(): boolean {
-  return !!driveFolderId() && !!process.env.GOOGLE_SERVICE_ACCOUNT_JSON?.trim();
+  return !!driveFolderId() && !!process.env[DRIVE_COVER_KEY_ENV]?.trim();
 }
 
 function serviceAccount(): { client_email: string; private_key: string } {
-  let raw = (process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '').trim();
-  if (!raw) throw new Error('GOOGLE_SERVICE_ACCOUNT_JSON sozlanmagan');
+  let raw = (process.env[DRIVE_COVER_KEY_ENV] || '').trim();
+  if (!raw) throw new Error(`${DRIVE_COVER_KEY_ENV} sozlanmagan`);
   if (!raw.startsWith('{')) raw = atob(raw);
   const account = JSON.parse(raw) as { client_email?: string; private_key?: string };
-  if (!account.client_email || !account.private_key) throw new Error('GOOGLE_SERVICE_ACCOUNT_JSON noto‘g‘ri');
+  if (!account.client_email || !account.private_key) throw new Error(`${DRIVE_COVER_KEY_ENV} noto‘g‘ri`);
   return { client_email: account.client_email, private_key: account.private_key };
 }
 
@@ -115,6 +177,15 @@ export function driveNoticeSince(now: Date): Date {
   return new Date(now.getTime() - hours * 3_600_000);
 }
 
+/**
+ * Logoni GitHub Actions bosadi (scripts/blog-cover-sync.ts): Worker'ning bepul tarifida CPU yetmaydi.
+ * Worker esa zaxira: fayl shuncha vaqt olinmay tursa, uni logosiz qo'yadi — maqola suratsiz qolmasin.
+ * Ikki kun: joy topilmagan rasmni rassom ertasi kuni qayta chizishga ulgursin.
+ */
+export const LOGO_GRACE_HOURS = 48;
+
+export const logoGraceBefore = (now: Date) => new Date(now.getTime() - LOGO_GRACE_HOURS * 3_600_000);
+
 /** Nom to'liq yozilmagan bo'lsa ham topilsin: kamida shuncha belgi va yagona maqola. */
 const MIN_PREFIX = 12;
 
@@ -134,26 +205,34 @@ export function matchSlug(fileSlug: string, slugs: Iterable<string>): string | n
  * Papkadagi yangi yoki almashtirilgan rasmlarni maqolalarga biriktiradi.
  * Bir slug uchun bir nechta fayl bo'lsa — eng oxirgi o'zgartirilgani olinadi.
  */
-export async function syncDriveCovers(writer: CoverWriter, limit: number, since?: Date): Promise<DriveSyncResult> {
+export async function syncDriveCovers(writer: DriveCoverWriter, limit: number, options: DriveSyncOptions = {}): Promise<DriveSyncResult> {
+  const { since, before, prepare, staticPosts = [] } = options;
   const folderId = driveFolderId();
   if (!folderId) throw new Error('BLOG_COVER_DRIVE_FOLDER_ID sozlanmagan');
   const token = await googleAccessToken(serviceAccount(), DRIVE_SCOPE);
   const files = await listDriveImages(token, folderId);
   const posts = await writer.fetch<DrivePost[]>(
-    '*[_type == "post" && !(_id in path("drafts.**")) && defined(slug.current)]{ _id, title, "slug": slug.current, coverDriveFileId }',
+    '*[_type in ["post", "blogCover"] && !(_id in path("drafts.**")) && defined(slug.current)]{ _id, title, "slug": slug.current, coverDriveFileId, "coverRef": coverImage.asset._ref }',
   );
   // Tarjimalar bitta slug'ni bo'lishadi (uz/ru/en/zh alohida hujjat) — rasm hammasiga qo'yiladi.
   const bySlug = new Map<string, DrivePost[]>();
   for (const post of posts) {
-    const key = post.slug.toLowerCase();
+    const key = coverKey(post.slug);
     bySlug.set(key, [...(bySlug.get(key) ?? []), post]);
   }
+  for (const post of staticPosts) {
+    const key = coverKey(post.slug);
+    if (bySlug.has(key) || KEEP_OWN_IMAGE.has(key)) continue;
+    // ID'da nuqta bo'lmasin: Sanity nuqtali hujjatni tokensiz o'qishga bermaydi.
+    bySlug.set(key, [{ _id: `blogCover-${key}`, title: post.title, slug: key, create: true }]);
+  }
 
-  const result: DriveSyncResult = { done: [], failed: [], unmatched: [], unmatchedNew: [], remaining: 0 };
-  const seen = new Set<string>();
-  const pending: Array<{ file: DriveCoverFile; slug: string; targets: DrivePost[] }> = [];
+  const result: DriveSyncResult = { done: [], failed: [], unmatched: [], unmatchedNew: [], remaining: 0, plain: [], redraw: [] };
+  /** Slug bo'yicha papkadagi fayllar soni: nechanchi marta chizilgani. */
+  const attempts = new Map<string, number>();
+  const pending: Array<{ file: DriveCoverFile; slug: string; targets: DrivePost[]; ready?: string }> = [];
   for (const file of files) {
-    const slug = matchSlug(slugFromFileName(file.name), bySlug.keys());
+    const slug = matchSlug(coverKey(slugFromFileName(file.name)), bySlug.keys());
     const group = slug ? bySlug.get(slug) : undefined;
     if (!slug || !group) {
       result.unmatched.push(file.name);
@@ -161,36 +240,59 @@ export async function syncDriveCovers(writer: CoverWriter, limit: number, since?
       if (!since || !Number.isFinite(modified) || modified >= since.getTime()) result.unmatchedNew.push(file.name);
       continue;
     }
-    if (seen.has(slug)) continue; // eskiroq nusxa
-    seen.add(slug);
+    attempts.set(slug, (attempts.get(slug) ?? 0) + 1);
+    if (attempts.get(slug)! > 1) continue; // eskiroq nusxa
+    if (before && !(Date.parse(file.modifiedTime || '') < before.getTime())) continue;
     const targets = group.filter((post) => post.coverDriveFileId !== driveMarker(file));
-    if (targets.length) pending.push({ file, slug, targets });
+    // Shu fayl tarjimalardan birida allaqachon tursa (logo bilan) — o'sha rasmning o'zi qo'yiladi.
+    const ready = group.find((post) => post.coverRef && post.coverDriveFileId === driveMarker(file))?.coverRef ?? undefined;
+    if (targets.length) pending.push({ file, slug, targets, ready });
   }
 
-  for (const { file, slug, targets } of pending.slice(0, Math.max(0, limit))) {
-    try {
-      const bytes = await downloadDriveImage(token, file);
-      const extension = file.mimeType.includes('png') ? 'png' : file.mimeType.includes('webp') ? 'webp' : 'jpg';
-      const asset = await writer.assets.upload('image', new Blob([bytes as BlobPart], { type: file.mimeType }), {
-        filename: `blog-cover-${slug}.${extension}`,
-        contentType: file.mimeType,
-      });
-      for (const post of targets) {
-        await writer
-          .patch(post._id)
-          .set({
-            coverImage: { _type: 'image', asset: { _type: 'reference', _ref: asset._id } },
-            coverGeneratedAt: new Date().toISOString(),
-            coverDriveFileId: driveMarker(file),
-          })
-          .commit();
+  const attach = async (file: DriveCoverFile, targets: DrivePost[], assetId: string) => {
+    for (const post of targets) {
+      if (post.create) {
+        await writer.createIfNotExists({
+          _id: post._id,
+          _type: 'blogCover',
+          title: post.title,
+          slug: { _type: 'slug', current: post.slug },
+        });
       }
+      await writer
+        .patch(post._id)
+        .set({
+          coverImage: { _type: 'image', asset: { _type: 'reference', _ref: assetId } },
+          coverGeneratedAt: new Date().toISOString(),
+          coverDriveFileId: driveMarker(file),
+        })
+        .commit();
+    }
+  };
+
+  for (const { file, slug, targets, ready } of pending.slice(0, Math.max(0, limit))) {
+    try {
+      if (ready) {
+        await attach(file, targets, ready);
+        result.done.push(slug);
+        continue;
+      }
+      const original = { bytes: await downloadDriveImage(token, file), mimeType: file.mimeType };
+      const cover = prepare ? await prepare(original, attempts.get(slug) ?? 1) : { ...original, logo: false };
+      if (!cover) {
+        result.redraw.push(slug);
+        continue;
+      }
+      const extension = cover.mimeType.includes('png') ? 'png' : cover.mimeType.includes('webp') ? 'webp' : 'jpg';
+      const asset = await uploadCover(writer, cover.bytes, cover.mimeType, `blog-cover-${slug}.${extension}`);
+      await attach(file, targets, asset._id);
       result.done.push(slug);
+      if (!cover.logo) result.plain.push(slug);
     } catch (error) {
       result.failed.push({ file: file.name, error: error instanceof Error ? error.message : String(error) });
     }
   }
-  result.remaining = Math.max(0, pending.length - result.done.length - result.failed.length);
+  result.remaining = Math.max(0, pending.length - result.done.length - result.failed.length - result.redraw.length);
   return result;
 }
 
@@ -206,24 +308,47 @@ export interface CoverQueueItem {
 interface QueuePost {
   title: string;
   slug: string;
+  language?: string | null;
   relatedService?: string | null;
   keywords?: string[] | null;
+  date?: string | null;
+  covered?: boolean;
 }
 
 /** Rassom uchun navbat: Drive'dan muqova olmagan maqolalar, yangisi birinchi. */
-export async function coverQueue(reader: Pick<CoverWriter, 'fetch'>, siteUrl: string, limit = 20): Promise<CoverQueueItem[]> {
+export async function coverQueue(
+  reader: Pick<CoverWriter, 'fetch'>,
+  siteUrl: string,
+  limit = 20,
+  staticPosts: StaticPost[] = [],
+): Promise<CoverQueueItem[]> {
   const posts = await reader.fetch<QueuePost[]>(
-    `*[_type == "post" && !(_id in path("drafts.**")) && defined(slug.current) && !defined(coverDriveFileId)]
-      | order(coalesce(publishedAt, _createdAt) desc)[0...$limit]{ title, "slug": slug.current, relatedService, keywords }`,
-    { limit },
+    `*[_type in ["post", "blogCover"] && !(_id in path("drafts.**")) && defined(slug.current)]{
+      title, "slug": slug.current, language, relatedService, keywords,
+      "date": coalesce(publishedAt, _createdAt),
+      "covered": defined(coverDriveFileId) || (defined(coverImage.asset._ref) && coverSource == "cloudflare-4b") }`,
   );
-  // Bir slug — bitta rasm: tarjimalar navbatda takrorlanmasin.
-  const unique = posts.filter((post, index) => posts.findIndex((other) => other.slug === post.slug) === index);
-  return unique.map((post) => ({
-    slug: post.slug,
-    title: post.title,
-    fileName: `${post.slug}.jpg`,
-    url: getLocalizedAbsoluteUrl(siteUrl, 'uz', `/blog/${post.slug}`),
-    prompt: buildCoverPrompt(post),
-  }));
+  // Bir maqola — bitta rasm: tarjimalar navbatda takrorlanmasin, sarlavha imkon qadar o'zbekcha.
+  const groups = new Map<string, QueuePost & { covered: boolean }>();
+  for (const post of posts) {
+    const key = coverKey(post.slug);
+    const known = groups.get(key);
+    const main = !known || (post.language === 'uz' && known.language !== 'uz') ? post : known;
+    groups.set(key, { ...main, slug: key, covered: !!post.covered || !!known?.covered });
+  }
+  for (const post of staticPosts) {
+    const key = coverKey(post.slug);
+    if (!groups.has(key) && !KEEP_OWN_IMAGE.has(key)) groups.set(key, { ...post, slug: key, covered: false });
+  }
+  return [...groups.values()]
+    .filter((post) => !post.covered)
+    .sort((a, b) => (Date.parse(b.date || '') || 0) - (Date.parse(a.date || '') || 0))
+    .slice(0, limit)
+    .map((post) => ({
+      slug: post.slug,
+      title: post.title,
+      fileName: `${post.slug}.jpg`,
+      url: getLocalizedAbsoluteUrl(siteUrl, 'uz', `/blog/${post.slug}`),
+      prompt: buildCoverPrompt(post),
+    }));
 }

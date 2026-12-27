@@ -1,26 +1,26 @@
 {
   "uz": {
-    "title": "Javonda qaysi belgi yaxshiroq ko‘rinadi?",
-    "intro": "Bir xil qadoq ustida uchta variantni almashtirib ko‘ring. Xaridor javonga qaysi tomondan yaqinlashishini hisobga oling.",
+    "title": "Polkada qaysi belgi yaxshiroq ko‘rinadi?",
+    "intro": "Bir xil qadoq ustida uchta variantni almashtirib ko‘ring. Xaridor polkaga qaysi tomondan yaqinlashishini hisobga oling.",
     "caption": "ESVIRO shampuni qadog‘i asosida tayyorlangan namoyish maketlari. Do‘kondagi o‘rnatish surati emas.",
-    "alt": "Javonda yonma-yon turgan uchta ESVIRO shampuni",
+    "alt": "Polkada yonma-yon turgan uchta ESVIRO shampuni",
     "label": "Lavanda",
     "more": "POSM turlarini solishtirish",
     "variants": [
       [
-        "Javon tasmasi",
+        "Polka tasmasi",
         "Bir turkum mahsulotni birlashtirish",
         "Tasma qator bo‘ylab ketadi. Uni mahsulotlar egallagan joy bilan teng qiling va narx yorliqlari uchun joy qoldiring."
       ],
       [
         "Vobler",
         "Bitta xususiyatga e’tibor qaratish",
-        "Dumaloq belgi javon chetidan chiqib turadi. Bu yerda u shampunning hidini ko‘rsatadi. Yozuvni qisqa qiling va qadoq nomini to‘sib qo‘ymang."
+        "Dumaloq belgi polka chetidan chiqib turadi. Bu yerda u shampunning hidini ko‘rsatadi. Yozuvni qisqa qiling va qadoq nomini to‘sib qo‘ymang."
       ],
       [
         "Stoper",
         "Yo‘lakdan ko‘rinish",
-        "Belgi javonga ko‘ndalang turadi. Xaridor yo‘lak bo‘ylab yurganda brend nomini ko‘radi. Maketni yo‘lakning ikki tomonidan tekshiring."
+        "Belgi polkaga ko‘ndalang turadi. Xaridor yo‘lak bo‘ylab yurganda brend nomini ko‘radi. Maketni yo‘lakning ikki tomonidan tekshiring."
       ]
     ]
   },

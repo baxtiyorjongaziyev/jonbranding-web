@@ -1,3 +1,5 @@
+import FreeOffer from '@/components/sections/free-offer';
+import type { Locale } from '@/lib/i18n/locale';
 import { FC } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
@@ -11,7 +13,7 @@ const ServiceSections = dynamic(() => import('@/components/sections/service-sect
 });
 
 interface PackagingClientProps {
-  lang: string;
+  lang: Locale;
   translations: any;
 }
 
@@ -40,6 +42,10 @@ const PackagingClient: FC<PackagingClientProps> = ({ lang, translations }) => {
             </div>
             </section>
 
+        <div className="bg-white px-5 pb-16 sm:px-8">
+            <FreeOffer kind="packaging" lang={lang} />
+        </div>
+
         <section className="py-16 sm:py-24">
             <div className="container mx-auto px-4">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -58,7 +64,7 @@ const PackagingClient: FC<PackagingClientProps> = ({ lang, translations }) => {
                                 width={800}
                                 height={600}
                                 data-ai-hint="product packaging shelf"
-                                alt="Mahsulot qadoq dizayni va javondagi ko'rinishi"
+                                alt="Mahsulot qadoq dizayni va rastadagi ko'rinishi"
                                 className="w-full h-auto object-cover"
                                 priority
                             />

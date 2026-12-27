@@ -12,9 +12,12 @@ import {
   validateRecommendation,
   type TxxtItem,
   type TxxtItems,
+  type TxxtLang,
 } from '@/lib/txxt/recommend';
 import { txxtLlm } from '@/lib/txxt/llm';
 import { localRecommendation } from '@/lib/txxt/local';
+
+const LANGS: TxxtLang[] = ['uz', 'ru', 'en', 'zh'];
 
 const schema = z.object({
   industry: z.string().trim().min(3).max(300),
@@ -31,7 +34,7 @@ export async function POST(request: Request) {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
   const { industry } = parsed.data;
-  const lang = parsed.data.lang === 'ru' ? 'ru' : 'uz';
+  const lang = LANGS.find((code) => code === parsed.data.lang) ?? 'uz';
 
   try {
     const candidates = parseCandidates(await txxtLlm(buildCandidatesPrompt(industry)));

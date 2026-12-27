@@ -47,10 +47,13 @@ describe('SEO entity and AI referral helpers', () => {
     expect(organization).toEqual(
       expect.objectContaining({
         founder: { '@id': FOUNDER_ID },
+        address: expect.objectContaining({
+          streetAddress: "Shahrisabz ko'chasi 25, Mirobod tumani",
+        }),
         geo: expect.objectContaining({
           '@type': 'GeoCoordinates',
-          latitude: 41.2995,
-          longitude: 69.2401,
+          latitude: 41.305274,
+          longitude: 69.281826,
         }),
         openingHoursSpecification: expect.objectContaining({
           '@type': 'OpeningHoursSpecification',

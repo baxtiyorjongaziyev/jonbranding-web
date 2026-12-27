@@ -16,9 +16,22 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+- **Belgi** — rozilik berilmasdan GA4 so‘rovi chiqadi yoki ichki o‘tishda qayta `config` chaqiriladi (2026-12-26).
+- **Saboq** — Google tegini bir marta yuklang. History kuzatuvi yoqilgan bo‘lsa, React ichida GA4’ni qayta sozlamang. DataLayer, mijoz identifikatori va serverdagi Measurement Protocol uchun ham rozilikni tekshiring.
+- **Dalil** — `client-enhancements.test.tsx`, `ga-consent-regression.test.ts`, `analytics-delivery.test.ts` va `website-response-security.test.ts`.
+
+- **Belgi:** Sanity'ga rasm yuklash `Request body must be a string, buffer or stream, got object` bilan yiqiladi (2026-12-24).
+- **Saboq:** `assets.upload` ga `Blob` emas, `Buffer` bering: Node'dagi `@sanity/client` Blob'ni rad etadi. Yuklashni soxta `upload` bilan emas, haqiqiy mijoz va lokal server bilan sinang.
+- **Dalil:** GitHub Actions run 51541864859, `src/lib/blog-autopilot/asset-upload.test.ts`.
+
 - **Belgi:** public ichidagi PDF ochilganda til prefiksi qo‘shilib, manzil topilmaydi (2026-12-20).
 - **Sabab:** /downloads/ yo‘li src/middleware.ts dagi lokalizatsiya qoidasiga tushadi. /assets/ Next va Cloudflare tomonidan statik fayl sifatida beriladi.
 - **Dalil:** PR #517, src/proxy.test.ts dagi to‘rt til va cookie holatlari, wrangler.jsonc dagi run_worker_first ro‘yxati.
+
+- **Belgi:** blog yoki LinkedIn avtomati `SyntaxError: Bad control character in string literal in JSON` bilan to‘xtaydi (2026-12-20).
+- **Sabab:** Gemini `responseMimeType: application/json` bilan ham satr ichida xom yangi qator yoki tab qoldirishi mumkin; `JSON.parse` buni rad etadi.
+- **Yechim:** LLM javobini to‘g‘ridan-to‘g‘ri `JSON.parse` qilmang — `parseLlmJson` (`src/lib/llm-json.ts`) ishlating, u satr ichidagi boshqaruv belgilarini qochirib qayta o‘qiydi.
+- **Dalil:** `src/lib/llm-json.test.ts`.
 
 - **Belgi:** blog avtomati avval qo‘llanma yozilgan savolni yana tanlaydi (2026-12-20).
 - **Saboq:** blog ikki manbadan yig‘iladi. Avtomat faqat Sanity’ni tekshirgan. Endi `src/app/api/blog-agent/route.ts` Markdown indeksini ham tekshiradi. Avvalgi qo‘llanmalar `GUIDE_BY_TOPIC` orqali mavzuga bog‘langan.
@@ -28,6 +41,11 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi:** kodda Gemini chaqiruvi bor yoki `Gemini API 404` / `503` chiqdi.
 - **Saboq:** bitta modelga tayanmang. 404, 429 va 5xx da keyingi modelga o'ting, xatoda har model statusini ko'rsating. Namuna: `src/lib/blog-autopilot/generate.ts`.
 - **Dalil:** `83f2f3dc` (#418, `gemini-2.5-flash` 404), `c9154ff0` (#424, uch model 503).
+
+### Drive muqovalari jim turishi
+- **Belgi:** Drive papkasida tayyor blog muqovalari bor, saytda esa hamma maqola chizma muqovada.
+- **Saboq:** secret yo'q bo'lsa Drive o'qish jim o'tkazib yuborilardi. Endi Telegram xabari yetishmayotgan nomni aytadi. Kalit alohida: `BLOG_COVER_SERVICE_ACCOUNT_JSON`. Umumiy `GOOGLE_SERVICE_ACCOUNT_JSON` Worker'ga qo'yilmasin — `content-agent` ham uni o'qiydi va keyslarni tasdiqsiz e'lon qiladi.
+- **Dalil:** 2026-12-23: papkada 22 ta rasm, Sanity'da `coverImage` 0 ta, Worker secret'lari ro'yxatida Drive kaliti yo'q. Test: `src/app/api/blog-agent/route.test.ts`, `src/lib/blog-autopilot/drive-covers.test.ts`.
 
 ### Blog posti Cloudflare'da ko'rinmasligi
 - **Belgi:** `src/posts` dagi markdown qo'shildi yoki o'zgardi.
@@ -92,3 +110,30 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi:** Node OAuth works but Workers returns Portfolio queue failed before the request. Run 50280252781.
 - **Sabab:** workerd rejects redirect error. Reproduced with Miniflare and the portfolio queue module.
 - **Yechim:** Use manual and check response.ok before processing OAuth and Firestore responses. Never follow redirects with credentials.
+
+### JSON-LD HTML'da yo'q — 2026-12-23
+- **Belgi:** brauzerda JSON-LD bor, `curl` olgan HTML'da `<script type="application/ld+json">` 0 ta.
+- **Sabab:** `next/script` (`<Script>`) App Router'da tegni faqat brauzerda qo'shadi; JS ishlatmaydigan botlar uni ko'rmaydi. Next.js hujjati JSON-LD uchun oddiy `<script>` ni tavsiya qiladi.
+- **Saboq:** JSON-LD'ni oddiy `<script>` bilan, `<head>` da emas, `<body>` ichida bering (yuqoridagi React #418).
+- **Dalil:** production'da `/`, `/narxlar`, `/blog/...` HTML'ida 0 ta edi; `src/lib/crawlable-markup.test.ts` qo'riqlaydi (`/uz/...` ichki havolalarni ham).
+
+### SonarCloud asosiy tarmoqda qizil — 2026-12-23
+- **Belgi:** PR tekshiruvlari yashil, lekin `main` da "Quality Gate failed": yangi kodda ishonchlilik C, takror kod 3% dan ko'p.
+- **Sabab:** `main` bahosi 2026-11-25 dan beri yig'ilgan butun yangi kod bo'yicha chiqadi. Bitta BUG bahoni C ga tushiradi, bir xil shakldagi uzun matn massivlari takror hisoblanadi (satr qiymatlari farq qilsa ham).
+- **Saboq:** yangi kod muammolarini `api/issues/search?sinceLeakPeriod=true` bilan oling, `inNewCodePeriod=true` e'tiborsiz qoldiriladi. Uzun sahifa matnlarini komponentda emas, JSON'da saqlang. `widget-eng-muhim/widget.js` dagi S2703 ni "tuzatmang": `widget = {` format talabi.
+- **Dalil:** 868 ta takror qatordan 507 tasi 7 ta faylda edi.
+
+### Maqolada HTML kod bo'lib ko'rindi — 2026-12-24
+- **Belgi:** blog maqolasida `<div style=...>`, `<script>` yoki tugma kodi matn bo'lib chiqadi.
+- **Sabab:** Portable Text HTML'ni bilmaydi: markdown ichidagi teg oddiy `block` matniga tushib, ekranda ko'rinadi. Den Aroma keysida 5 ta blok shunday edi.
+- **Saboq:** video uchun alohida qatorga Vimeo havolasini yozing (`src/components/blog/article-body.tsx` uni pleyerga aylantiradi). `content-integrity.test.ts` `src/posts` dagi HTML'ni ushlaydi.
+
+### Lug'atdagi "o'lik" kalit HTML'ga tushadi — 2026-12-24
+- **Belgi:** ekranda yo'q da'vo ("100% pul qaytarish") sahifa manbasida bor.
+- **Sabab:** `dictionary.atelier` kabi butun bo'lim klient komponentga prop bo'lib berilsa, Next uning hamma kalitini RSC ma'lumotiga yozadi.
+- **Saboq:** ishlatilmaydigan kalitni lug'atdan o'chiring. O'chirishdan oldin destrukturizatsiyani ham qidiring (`const { faq } = dictionary`): `getDictionary` `any` qaytaradi, `tsc` buni ko'rmaydi, faqat test ko'rsatdi.
+
+### 4B muqovasida logotip pastga siljishi (2026-12-26)
+- **Belgi:** ko‘k varaq bo‘sh bo‘lsa ham logo markazdan pastga tushadi.
+- **Saboq:** katta logotipga joy qidirishni markazdan siljishdan ustun qo‘ymang. Kobaltning yorug‘likdagi donalari 203° hue chegarasidan pastga tushishi mumkin: bu maskada soxta teshiklar hosil qiladi. 195° minimum bilan markazda kichraytirish yoki rasmni rad etish ishlatiladi.
+- **Dalil:** 17904171985 artifact’dagi original 4b.jpg bilan lokal preview markazga tushdi; cover-logo.test.ts — daylight hue va centre-shadow regressiyalari.

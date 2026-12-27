@@ -1,0 +1,67 @@
+name: Blog covers with logo
+
+# Drive papkasidagi yangi blog muqovalariga original logoni bosib, saytga qo'yadi.
+# Kod: scripts/blog-cover-sync.ts. Batafsil: docs/BLOG-AVTOMAT.md ("Muqovadagi logo").
+# Rassom rasmni ertalab ~10:05 (Toshkent) da saqlaydi. GitHub cron soatlab kechikadi yoki tashlab ketadi
+# (2026-12-24: 05:23 va 07:23 UTC 08:05 gacha ishlamadi), shuning uchun 10:23-20:23 orasida har soat urinadi.
+# Yangi rasm bo'lmasa hech narsa yozmaydi va xabar yubormaydi.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/blog-cover-logo.yml'
+      - 'scripts/blog-cover-sync.ts'
+      - 'src/lib/blog-autopilot/cloudflare-*.ts'
+      - 'src/lib/blog-autopilot/cover-logo.ts'
+  schedule:
+    - cron: '23 5-15 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Sinov: hech narsa yozilmaydi'
+        type: boolean
+        default: false
+      redo:
+        description: "Qayta chizilsin: maqola slug'lari, vergul bilan"
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-cover-logo
+  cancel-in-progress: false
+
+jobs:
+  covers:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Generate free 4B covers with a centred logo
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          REDO_SLUGS: ${{ inputs.redo }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: npx --no-install tsx scripts/blog-cover-sync.ts --cloudflare $DRY_RUN
+      - name: Sync available Drive covers
+        if: ${{ !cancelled() }}
+        env:
+          BLOG_COVER_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          if [ -n "$BLOG_COVER_SERVICE_ACCOUNT_JSON" ]; then
+            npx --no-install tsx scripts/blog-cover-sync.ts --quiet $DRY_RUN
+          fi

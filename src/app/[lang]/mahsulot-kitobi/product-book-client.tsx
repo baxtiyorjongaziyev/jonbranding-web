@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState, type FC } from 'react';
 import { BookOpen, Calculator, Check, ChevronDown, Copy, Package as PackageIcon, Search, ShieldAlert } from 'lucide-react';
 import type { SalesContent, Service, ServiceId } from '@/lib/sales-content';
 import type { Locale } from '@/lib/dictionaries';
+import { getLocalizedPath } from '@/lib/i18n/locale';
 import type uz from '@/locales/uz.json';
 import { productBookQuote, priceNumber, payable } from '@/lib/sales-content/quote';
 import { cn } from '@/lib/utils';
@@ -182,7 +183,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
           </h1>
           <p className="mt-5 max-w-3xl text-lg text-[#4B5563]">
             {labels.intro}{' '}
-            <Link href={`/${lang}/sotuv-texnikalari`} className="font-semibold text-[#2554FF] underline-offset-4 hover:underline">{labels.salesTechniques}</Link>
+            <Link href={getLocalizedPath(lang, '/sotuv-texnikalari')} className="font-semibold text-[#2554FF] underline-offset-4 hover:underline">{labels.salesTechniques}</Link>
           </p>
           <a href="#product-book-navigation" className="mt-2 inline-flex min-h-11 items-center font-semibold text-[#2554FF] underline underline-offset-4">{labels.skipLesson}</a>
           <BookLesson lesson="savod" copy={labels.lesson} lang={lang} />

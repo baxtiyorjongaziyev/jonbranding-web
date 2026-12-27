@@ -17,8 +17,8 @@ O'zbekiston Madrid tizimiga **2006-yildan** a'zo.
 
 ## Qanday Ishlaydi?
 
-1. Avvalo, brendingiz O'zbekistonda (milliy) ro'yxatdan o'tgan bo'lishi kerak.
-2. Keyin milliy ariza asosida xalqaro ariza beriladi.
+1. Avvalo, brendingiz O'zbekistonda ro'yxatdan o'tgan yoki milliy ariza topshirilgan bo'lishi kerak.
+2. Shu asosda xalqaro ariza beriladi.
 3. WIPO arizani qabul etib, tanlangan mamlakatlarga yuboradi.
 4. Har bir mamlakat 12-18 oy ichida o'z qarorini beradi.
 

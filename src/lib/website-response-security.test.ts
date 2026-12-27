@@ -114,6 +114,28 @@ describe('script nonce (Report-Only phase)', () => {
     expect(second.headers.get('content-security-policy-report-only')).not.toBe(reportOnly);
     expect(selectors).toEqual(expect.arrayContaining(['script', 'link[rel="preload"][as="script"]', 'link[rel="modulepreload"]']));
   });
+  it.each(['https://www.jonbranding.uz', site])('only lets the app start analytics on %s', async origin => {
+    stubRewriter();
+    const response = secureWebsiteResponse(new Request(origin), html());
+    const nonce = /nonce="([^"]+)"/.exec(await response.text())?.[1];
+    expect(nonce).toBeTruthy();
+    const elem = response.headers.get('content-security-policy')?.split('; ')
+      .find(d => d.startsWith('script-src-elem '));
+    expect(elem).toContain(`'nonce-${nonce}'`);
+    expect(elem).toContain(`${origin}/_next/`);
+    expect(elem).toContain(`${origin}/cdn-cgi/`);
+    expect(elem).toContain('https://challenges.cloudflare.com');
+    expect(elem).not.toContain("'self'");
+    expect(elem).not.toContain("'unsafe-inline'");
+    expect(elem).not.toContain('/ewxr/');
+  });
+
+  it('keeps the original script policy on preview hosts', () => {
+    stubRewriter();
+    const response = secureWebsiteResponse(new Request('https://preview.example.org'), html());
+    expect(response.headers.get('content-security-policy')).not.toContain('script-src-elem');
+  });
+
   it('skips non-HTML, HEAD and 304 responses so a cached body never meets a new nonce', () => {
     stubRewriter();
     const skipped = [
