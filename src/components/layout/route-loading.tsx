@@ -3,7 +3,6 @@
  * Ichki bo‘limlar o‘z loading.tsx faylidan shu komponentni chiqaradi.
  * [lang] darajasida qo‘yilsa, bosh sahifa matni React skriptini kutib qoladi.
  *
- * Atelier palitrasida: qog'oz foni (#F4F5F7) va siyoh rangi (#0E1015).
  * Logo asta-sekin ko'rinadi, ostida ingichka progress chizig'i yuradi.
  * Matn yo'q — til tanlangan sahifadan oldin ishga tushadi.
  */

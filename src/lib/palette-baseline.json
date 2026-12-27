@@ -12,9 +12,6 @@
   "src/app/[lang]/layout.tsx": [
     "#1B4DFF"
   ],
-  "src/app/[lang]/loading.tsx": [
-    "#0E1015"
-  ],
   "src/app/[lang]/online-brief/page.tsx": [
     "#0B0F17",
     "#1A2333",
