@@ -1,3 +1,9 @@
+## 2026-12-28 — Bosh sahifaning birinchi ko‘rinishi
+
+- Bosh sahifada mobil aloqa paneli dastlabki HTML bilan chiqadi. Ilk bosish saqlanadi. Cookie oynasi foydalanuvchining oldingi tanlovini brauzerda tekshiradi. Boshqa sahifalarda yuklanish tartibi o‘zgarmadi.
+- Portfolio kartasining kamida yarmi ko‘ringanda keyingi rasm yuklanadi va avtomatik almashish ishlaydi. Boshqa holatda foydalanuvchi nuqtalar orqali loyihani tanlay oladi. Havola nomi loyihaning ko‘rinadigan sarlavhasidan olinadi.
+- Mahalliy Chrome sinovida to‘rtta tilda aloqa oynasi bittadan ochildi, cookie tanlovi saqlandi. Kompyuterda slayd almashishi va havolaning o‘qiladigan nomi tekshirildi. Haqiqiy ariza yuborilmadi.
+
 ## 2026-12-28 — Yangi ulanishdagi birinchi javob
 
 - #571 da 12 ta yangi HTTP/2 ulanishining har birida ayni paytda bosh sahifa va statik WebP so‘raldi. Oltita holatda HTML sarlavhasi 1 soniyadan kechroq keldi. Xuddi shu ulanishlarda statik rasm javobi 93–179 ms edi. Keyingi HTML so‘rovi 84–199 ms oldi. Bu vaqtlarga DNS va TLS kirmaydi. Boshqa sinovda oddiy til yo‘naltirishi ham 1 194 ms kutdi.

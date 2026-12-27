@@ -68,6 +68,7 @@ test('Russian hero CTA opens the Oisha callback form, not a second site form', a
     })
   );
   await page.goto(`${baseUrl}/ru`, { waitUntil: 'domcontentloaded' });
+  await page.getByRole('dialog', { name: 'Cookie' }).getByRole('button', { name: 'Отклонить' }).click();
 
   const script = page.locator('script[src="https://oisha.jonbranding.uz/api/callback-widget.js"]');
   await expect(script).toHaveCount(1, { timeout: 15_000 });
@@ -91,6 +92,7 @@ test('English hero CTA opens the site lead form in English, without the Oisha wi
   await page.route('https://oisha.jonbranding.uz/**', (route) => route.fulfill({ status: 404, body: '' }));
   await page.goto(`${baseUrl}/en`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('script[src*="oisha.jonbranding.uz/api/callback-widget.js"]')).toHaveCount(0);
+  await page.getByRole('dialog', { name: 'Cookie' }).getByRole('button', { name: 'Reject' }).click();
 
   const trigger = page.getByTestId('hero-audit-trigger');
   await expect(trigger).toBeVisible({ timeout: 15_000 });
