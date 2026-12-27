@@ -41,7 +41,18 @@ function runtimeSource() {
   return `(() => {\nconst JB_PRERENDER_REVALIDATE_ID = ${previewModeId};\n${code}\nreturn {handleWebsiteQueue, guardWebsiteRequest, guardOishaRequest, fetchHomeDocument, attachIntakeSession, secureWebsiteResponse};\n})()`;
 }
 
-function wrapperSource(originalName, legacyOrigin = '', buildId = '') {
+// Only advertise hashed, same-origin styles present in every homepage.
+// A changed Next output format should simply fall back to normal HTML discovery.
+function homeStyleLinks(documents) {
+  if (!documents.length) return '';
+  const styles = documents.map(html => new Set(
+    Array.from(html.matchAll(/<link rel="stylesheet" href="(\/_next\/static\/css\/[a-f0-9]+\.css)"[^>]*>/g), m => m[1])
+  ));
+  return [...styles[0]].filter(href => styles.every(set => set.has(href)))
+    .map(href => `<${href}>; rel=preload; as=style`).join(', ');
+}
+
+function wrapperSource(originalName, legacyOrigin = '', buildId = '', styleLinks = '') {
   return `
 const __jbRuntime = ${runtimeSource()};
 ${originalName}.queue = __jbRuntime.handleWebsiteQueue;
@@ -74,7 +85,7 @@ ${originalName}.fetch = async function(request, env, ctx) {
   const __isInternalRevalidate = checked.headers.get('x-isr') === '1' && checked.headers.has('x-prerender-revalidate');
   const render = input => __jbOriginalFetch(input, env, ctx);
   let response = ['/', '/en', '/ru', '/zh'].includes(assetPath)
-    ? await __jbRuntime.fetchHomeDocument(request, ${JSON.stringify(buildId)}, ctx, render, started)
+    ? await __jbRuntime.fetchHomeDocument(request, ${JSON.stringify(buildId)}, ctx, render, started, ${JSON.stringify(styleLinks)})
     : await render(request);
   const __revalidated = __isInternalRevalidate ? response.headers.get('x-nextjs-cache') : null;
   response = await __jbRuntime.attachIntakeSession(request, response, env);
@@ -109,13 +120,17 @@ function patchSnapshot(source, legacyOrigin) {
   return source + wrapperSource('worker_default', legacyOrigin);
 }
 
-module.exports = { bindings, runtimeSource, wrapperSource, patchSnapshot };
+module.exports = { bindings, runtimeSource, wrapperSource, patchSnapshot, homeStyleLinks };
 if (require.main === module) {
   const copiedCache = copyBuildCacheToAssets();
   const { bundleWorkerEntry } = require('./bundle-worker-entry.cjs');
   const entry = bundleWorkerEntry(path.join(__dirname, '..'));
   const target = path.join(entry, 'security-worker.mjs');
   const buildId = fs.readFileSync(path.join(__dirname, '../.next/BUILD_ID'), 'utf8').trim();
-  fs.writeFileSync(target, `import original from './worker.js';\nexport * from './worker.js';\n${wrapperSource('original', '', buildId)}\nexport default original;\n`);
+  const styleLinks = homeStyleLinks(['uz', 'ru', 'en', 'zh'].map(locale => {
+    const file = path.join(__dirname, '../.next/server/app', locale + '.html');
+    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  }));
+  fs.writeFileSync(target, `import original from './worker.js';\nexport * from './worker.js';\n${wrapperSource('original', '', buildId, styleLinks)}\nexport default original;\n`);
   console.log(`Built security-worker.mjs from tested source guards${copiedCache ? ' and synced build cache into assets' : ''}`);
 }

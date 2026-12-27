@@ -4,6 +4,16 @@ import { expect, it } from 'vitest';
 import ts from 'typescript';
 
 const { workerEntry } = createRequire(import.meta.url)('../../scripts/bundle-worker-entry.cjs');
+const { homeStyleLinks } = createRequire(import.meta.url)('../../scripts/website-security-runtime.cjs');
+
+it('preloads only shared same-origin hashed styles and tolerates missing output', () => {
+  const css = (url: string) => `<link rel="stylesheet" href="${url}" data-precedence="next"/>`;
+  const common = css('/_next/static/css/12ab.css') + css('https://example.org/theme.css') + css('/app.css');
+  expect(homeStyleLinks([common + common, common + css('/_next/static/css/cdef.css')]))
+    .toBe('</_next/static/css/12ab.css>; rel=preload; as=style');
+  expect(homeStyleLinks([common, ''])).toBe('');
+  expect(homeStyleLinks([])).toBe('');
+});
 
 it('keeps middleware and Durable Objects in the entry and the Next server in its own module', () => {
   const original = [

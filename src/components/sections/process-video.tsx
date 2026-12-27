@@ -53,8 +53,8 @@ const ProcessVideo: FC<{ dictionary: ProcessVideoDictionary }> = ({ dictionary }
                 <button
                   type="button"
                   data-testid="process-video-play"
-                  onClick={() => setShowVideo(true)}
                   aria-label={dictionary.play}
+                  onClick={() => setShowVideo(true)}
                   className="group absolute inset-0 block h-full w-full overflow-hidden text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#2554FF]"
                 >
                   <Image
@@ -67,7 +67,9 @@ const ProcessVideo: FC<{ dictionary: ProcessVideoDictionary }> = ({ dictionary }
                   <span className="absolute inset-0 bg-slate-950/45 transition-colors motion-reduce:transition-none group-hover:bg-slate-950/35" />
                   <span className="absolute inset-0 grid place-items-center">
                     <span className="inline-flex items-center gap-3 rounded-full border border-white/40 bg-black/50 px-6 py-4 text-sm font-bold backdrop-blur-md transition-transform duration-200 motion-reduce:transition-none group-hover:scale-105 group-hover:bg-[#2554FF] group-hover:border-[#2554FF] motion-reduce:group-hover:scale-100">
-                      <span aria-hidden="true" className="text-lg">▶</span>
+                      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                        <path d="M3 1.5 16 9 3 16.5Z" />
+                      </svg>
                       {dictionary.play}
                     </span>
                   </span>
