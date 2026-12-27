@@ -1,11 +1,7 @@
 'use client';
 import { getSalesFlow } from '@/lib/sales-flow';
-import { useState, useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { useState } from 'react';
+import { useRowReveal } from '@/hooks/use-row-reveal';
 
 
 interface Props { lang?: string; onOpen?: () => void; }
@@ -15,30 +11,7 @@ interface Props { lang?: string; onOpen?: () => void; }
 export default function AtProcess({ lang = 'uz', onOpen }: Props) {
   const [open, setOpen] = useState<string | null>('01');
   const l = getSalesFlow(lang).process;
-  const stepsRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!stepsRef.current) return;
-    const steps = stepsRef.current.querySelectorAll('.process-step');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(steps, { opacity: 1, y: 0 });
-      return;
-    }
-    gsap.fromTo(steps,
-      { opacity: 0, y: 20 },
-      {
-        opacity: 1, y: 0,
-        duration: 0.5,
-        stagger: 0.12,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: stepsRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      }
-    );
-  }, { scope: stepsRef });
+  const stepsRef = useRowReveal(20, 120);
 
   return (
     <section className="py-16 md:py-24 border-b border-[var(--at-line)]" id="process" style={{ background: 'var(--at-bg)' }}>

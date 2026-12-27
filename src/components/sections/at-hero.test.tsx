@@ -45,7 +45,7 @@ describe('AtHero LCP media', () => {
     expect(images[0]).toHaveAttribute('loading', 'eager');
     expect(images[0]).toHaveAttribute('fetchpriority', 'high');
     expect(images[0]).toHaveAttribute('data-quality', '75');
-    expect(screen.getByRole('link', { name: /Premium brend: Birinchi/ })).toHaveAttribute('href', '#ishlar');
+    expect(screen.getByRole('link', { name: 'Birinchi Premium brend · 2026' })).toHaveAttribute('href', '#ishlar');
     expect(screen.getByText('aslida')).toBeInTheDocument();
     expect(screen.queryByText('aslida*')).not.toBeInTheDocument();
   });
