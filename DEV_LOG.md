@@ -1,3 +1,8 @@
+## 2026-12-28 — Versiya almashganda statik fayllar
+
+- #574 ishga tushgach, #573 hujjati so‘ragan eski CSS va webpack JS fayllari 404 qaytardi. Buni yangi sahifada takrorlab bo‘lmadi. Google mobil hisobotida konsol xatosi qayd etilgan, lekin uning aniq URL manzili berilmagan.
+- Asosiy tarmoq nashrida GitHub Actions avvalgi muvaffaqiyatli nashrning xeshlangan JS, CSS va WOFF2 fayllarini saqlaydi. Yangi fayllar ustidan yozilmaydi. Har safar faqat joriy nashr kelgusi safar uchun saqlanadi. Birinchi ishga tushirish yoki kesh topilmaganida yangi nusxa yaratiladi. HTML, API, maxfiy kalitlar va server kodi bu nusxaga kirmaydi.
+
 ## 2026-12-28 — Dastlabki uslublarni yuklash
 
 - Bosh sahifadagi bloklovchi atelier.css manbasi 88 178 baytdan 16 064 baytga qisqardi. Eski dizaynning ishlatilmaydigan selektorlari olib tashlandi. Filtrdan keyin chiqadigan tugma strelkasi, galereya va taqqoslash elementlari saqlandi.
