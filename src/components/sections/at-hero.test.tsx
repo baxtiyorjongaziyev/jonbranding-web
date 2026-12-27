@@ -6,7 +6,7 @@ import AtHero from './at-hero';
 
 vi.mock('next/image', async (importOriginal) => ({
   ...await importOriginal<typeof import('next/image')>(),
-  default: ({ quality, fill: _fill, alt = '', ...props }: any) => (
+  default: ({ quality, fill: _fill, loader: _loader, alt = '', ...props }: any) => (
     <img alt={alt} {...props} data-quality={String(quality)} />
   ),
 }));
