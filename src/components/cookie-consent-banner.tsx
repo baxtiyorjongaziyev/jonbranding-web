@@ -28,7 +28,7 @@ const copy = {
     text: 'We use analytics cookies (Google, Yandex, Meta, Clarity, Hotjar) to improve the site and measure advertising. They are enabled only with your consent.',
     accept: 'Accept',
     reject: 'Reject',
-    more: 'Learn more',
+    more: 'Privacy policy',
   },
   zh: {
     short: '允许使用分析 Cookie 吗？',

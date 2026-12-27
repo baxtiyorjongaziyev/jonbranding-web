@@ -10,7 +10,9 @@ export const Logo = ({ isWhite = false, className }: { isWhite?: boolean, classN
             alt="Jon Branding"
             width={149}
             height={24}
-            priority
+            loading="eager"
+            fetchPriority="high"
+            unoptimized
             className="h-6 w-auto object-contain sm:h-7"
         />
     </div>

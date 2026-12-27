@@ -21,7 +21,9 @@ export default function Loading() {
           alt="Jon Branding"
           width={149}
           height={24}
-          priority
+          loading="eager"
+          fetchPriority="high"
+          unoptimized
           className="jb-load-logo h-6 w-auto sm:h-7"
         />
         <div className="jb-load-track">

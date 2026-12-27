@@ -32,14 +32,15 @@ export function generateStaticParams() {
 
 const hankenGrotesk = Hanken_Grotesk({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  weight: 'variable',
   variable: '--font-hanken',
   display: 'swap',
 });
 
 const interTight = Inter_Tight({
   subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: 'variable',
+  preload: false,
   variable: '--font-sans-tight',
   display: 'swap',
 });
@@ -48,13 +49,15 @@ const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
   weight: ['400'],
   style: ['normal', 'italic'],
+  preload: false,
   variable: '--font-serif',
   display: 'swap',
 });
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ['latin', 'cyrillic'],
-  weight: ['400', '600', '700'],
+  weight: 'variable',
+  preload: false,
   style: ['normal', 'italic'],
   variable: '--font-serif-cyrillic',
   display: 'swap',
@@ -62,7 +65,8 @@ const cormorantGaramond = Cormorant_Garamond({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: 'variable',
+  preload: false,
   variable: '--font-mono',
   display: 'swap',
 });

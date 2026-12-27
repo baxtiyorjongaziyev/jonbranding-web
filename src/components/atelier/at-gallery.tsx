@@ -104,7 +104,7 @@ export const ATGallery: FC<ATGalleryProps> = ({ dictionary, onOpen, lang, projec
           ))}
         </div>
         <div className="gal-grid">
-          {tiles.map((t, i) => (
+          {tiles.map((t) => (
             <Link
               key={t.slug}
               href={`${lang === 'uz' ? '' : `/${lang}`}/portfolio/${t.slug}`}
@@ -119,8 +119,7 @@ export const ATGallery: FC<ATGalleryProps> = ({ dictionary, onOpen, lang, projec
                   alt={t.name}
                   fill
                   quality={75}
-                  priority={i < 2}
-                  loading={i < 4 ? 'eager' : 'lazy'}
+                  loading="lazy"
                   unoptimized={t.img.startsWith('https://cdn.sanity.io/')}
                   className="object-cover transition-transform duration-500 hover:scale-105"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
