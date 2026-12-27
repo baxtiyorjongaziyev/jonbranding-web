@@ -96,6 +96,19 @@ jobs:
           NEXT_PUBLIC_SANITY_PROJECT_ID: h6ymmj0v
           NEXT_PUBLIC_SANITY_DATASET: production
           NEXT_TELEMETRY_DISABLED: '1'
+      # A client can receive the previous HTML just as a new release goes live.
+      # Cache only a clean snapshot from a successful main deployment. Each run
+      # gets a new key, so the post-job save never overwrites a prior snapshot.
+      - name: Restore last public Next assets and save this release on success
+        if: steps.verify.outputs.run == 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache@v5
+        with:
+          path: .open-next/public-static-snapshot
+          key: jb-public-static-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: jb-public-static-v1-
+      - name: Retain one release of hashed files for open pages
+        if: steps.verify.outputs.run == 'true' && github.ref == 'refs/heads/main'
+        run: node scripts/retain-next-assets.cjs
       - name: Deploy
         if: steps.verify.outputs.run == 'true'
         run: npx wrangler deploy
