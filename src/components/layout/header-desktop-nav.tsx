@@ -22,6 +22,7 @@ type NavItem = { href: string; label: string };
 type Service = { title: string; href: string; description: string };
 
 interface DesktopNavProps {
+  isHome?: boolean;
   lang: string;
   navItems: NavItem[];
   services: Service[];
@@ -123,6 +124,7 @@ const ExpandingButton = ({
 };
 
 export function DesktopNav({
+  isHome = false,
   lang,
   navItems,
   services,
@@ -131,6 +133,8 @@ export function DesktopNav({
   onContactClick,
   dictionary,
 }: DesktopNavProps) {
+  // Keep the first view free of background requests for unrelated pages.
+  const [requestedHref, setRequestedHref] = React.useState<string>();
   const navTextClass = useDarkHeaderText
     ? 'text-foreground hover:bg-secondary hover:text-foreground'
     : 'text-white/88 hover:bg-white/10 hover:text-white';
@@ -174,7 +178,14 @@ export function DesktopNav({
                     navTextClass
                   )}
                 >
-                  <Link href={item.href}>{item.label}</Link>
+                  <Link
+                    href={item.href}
+                    prefetch={isHome && requestedHref !== item.href ? false : null}
+                    onPointerEnter={() => setRequestedHref(item.href)}
+                    onFocus={() => setRequestedHref(item.href)}
+                  >
+                    {item.label}
+                  </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             ))}

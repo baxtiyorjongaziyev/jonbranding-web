@@ -1,5 +1,7 @@
 ## 2026-12-28 — Bosh sahifaning birinchi ko‘rinishi
 
+- #572 sinovida kompyuter bosh sahifani ochish bilan yuqori menyu uchun yettita qo‘shimcha so‘rov yubordi. Bosh sahifada logotip o‘z manzilini qayta yuklamaydi. Menyu havolasi ustiga kursor kelganda yoki klaviaturada tanlanganda keyingi sahifani tayyorlash boshlanadi.
+
 - Bosh sahifada mobil aloqa paneli dastlabki HTML bilan chiqadi. Ilk bosish saqlanadi. Cookie oynasi foydalanuvchining oldingi tanlovini brauzerda tekshiradi. Boshqa sahifalarda yuklanish tartibi o‘zgarmadi.
 - Portfolio kartasining kamida yarmi ko‘ringanda keyingi rasm yuklanadi va avtomatik almashish ishlaydi. Boshqa holatda foydalanuvchi nuqtalar orqali loyihani tanlay oladi. Havola nomi loyihaning ko‘rinadigan sarlavhasidan olinadi.
 - Mahalliy Chrome sinovida to‘rtta tilda aloqa oynasi bittadan ochildi, cookie tanlovi saqlandi. Kompyuterda slayd almashishi va havolaning o‘qiladigan nomi tekshirildi. Haqiqiy ariza yuborilmadi.

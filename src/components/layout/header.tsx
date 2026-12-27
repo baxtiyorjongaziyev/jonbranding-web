@@ -187,6 +187,7 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
         >
           <Link
             href={getLocalizedPath('/')}
+            prefetch={pathnameWithoutLocale === '/' ? false : null}
             className="flex min-w-0 items-center shrink [&_img]:max-[360px]:h-5"
             aria-label="Jon Branding - Bosh sahifa"
           >
@@ -194,6 +195,7 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
           </Link>
 
           <DesktopNav
+            isHome={pathnameWithoutLocale === '/'}
             lang={lang}
             navItems={navItems}
             services={services}
