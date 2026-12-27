@@ -4,12 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { getSalesContent } from '@/lib/sales-content';
 import type { FC } from 'react';
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { useRowReveal } from '@/hooks/use-row-reveal';
 
 interface Props { onOpen: () => void; lang?: Locale; dictionary?: any; }
 interface ServiceItem { num: string; name: string; desc: string; time: string; }
@@ -34,30 +29,7 @@ const AtServices: FC<Props> = ({ lang = 'uz', dictionary }) => {
   const sectionLabel = dictionary?.services_label ?? h.sub;
   const sectionDescription = dictionary?.services_lede ?? h.desc;
   const timelineNote = dictionary?.services_timeline_note ?? '';
-  const listRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!listRef.current) return;
-    const rows = listRef.current.querySelectorAll('.service-row');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(rows, { opacity: 1, y: 0 });
-      return;
-    }
-    gsap.fromTo(rows,
-      { opacity: 0, y: 24 },
-      {
-        opacity: 1, y: 0,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: listRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      }
-    );
-  }, { scope: listRef });
+  const listRef = useRowReveal(24, 80);
 
   return (
   <section className="py-20 md:py-[120px] relative z-[2] border-b border-[var(--at-line)]" id="xizmat">

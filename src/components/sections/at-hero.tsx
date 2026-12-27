@@ -187,6 +187,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
   const activeCaseHref = activeItem.slug
     ? getLocalizedPath(locale, `/portfolio/${encodeURIComponent(activeItem.slug)}`)
     : '#ishlar';
+  const caseBadge = activeItem.year ? `${l.portfolioBadge} · ${activeItem.year}` : l.portfolioBadge;
 
   return (
     <section
@@ -298,7 +299,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
           >
             <a
               href={activeCaseHref}
-              aria-label={`${l.portfolioBadge}: ${activeItem.name}`}
+              aria-label={`${activeItem.name} ${caseBadge}`}
               className="home-hero-project relative block w-full aspect-[4/3] lg:aspect-[4/3] xl:aspect-[5/4] overflow-hidden rounded-3xl bg-[#0A0B0E] border border-slate-200 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.14)] group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2554FF] focus-visible:ring-offset-4"
             >
               <div className="absolute inset-0">
@@ -321,7 +322,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
                       {activeItem.name}
                     </h2>
                     <span className="inline-block px-4 py-1.5 bg-black/60 backdrop-blur-md text-white/95 text-xs md:text-sm font-[family-name:var(--font-mono)] uppercase tracking-widest rounded-full border border-white/20">
-                      {l.portfolioBadge}{activeItem.year ? ` · ${activeItem.year}` : ''}
+                      {caseBadge}
                     </span>
                   </div>
 
