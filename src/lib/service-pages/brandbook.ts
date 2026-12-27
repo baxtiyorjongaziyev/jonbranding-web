@@ -121,6 +121,9 @@ export const BRANDBOOK_PAGE: ServicePageContent = {
     { q: 'Brendbuk narxi qancha va unga nimalar kiradi?', a: `Brendbuk ishlab chiqish narxi ${brandbook.price} so‘m. Unga 60 dan ortiq sahifali to‘liq PDF qo‘llanma, barcha qoidalar, xato misollari, rang va shrift spetsifikatsiyalari kiradi.` },
     { q: 'Qancha vaqtda tayyor bo‘ladi?', a: `Firma uslubi tayyor bo‘lsa, brendbuk ${brandbook.duration} ichida to‘liq tayyorlab topshiriladi.` },
     { q: 'Yangi dizayner kelsa bu kitob unga yetarlimi?', a: 'Ha, brendbuk aynan shu maqsad uchun qilinadi: yangi dizayner yoki bosmaxonaga ushbu faylni yuborasiz va ular hech qanday ortiqcha savolsiz brendingizni to‘g‘ri ishlatishadi.' },
+    { q: 'Brendbuk nima va u nima uchun kerak?', a: 'Brendbuk — brendingizning yozma qoidalari: logotipni qayerda va qanday ishlatish, qaysi ranglar va shriftlar, mijoz bilan qanday gaplashish. U brend har xil dizayner, bosmaxona va xodim qo‘lida ham bir xil ko‘rinishda qolishi uchun kerak.' },
+    { q: 'Brendbuk har bir biznesga kerakmi?', a: 'Bir kishi hamma materialni o‘zi chiqarsa, shart emas. Filial, franshiza, bir nechta dizayner yoki bosmaxona bilan ishlasangiz, brendbuk bo‘lmasa brend tezda tarqalib ketadi. Avval logotip va firma uslubi bo‘lishi kerak.' },
+    { q: 'Brendbuk, gaydlayn va brend kitobi — farqi bormi?', a: 'Amalda bu bir narsa: brend qoidalari yig‘ilgan hujjat. Nomlar har xil, mazmuni — logotip, ranglar, shriftlar va qo‘llash qoidalari.' },
     { q: 'Brendbuk bosma shaklda ham beriladimi?', a: 'Asosiy fayl — yuqori sifatli interaktiv PDF (linklar va qidiruv bilan). Shuningdek, bosmaxonada qattiq muqovali kitob qilib chop etish uchun tayyor fayl ham beriladi.' },
   ],
 
