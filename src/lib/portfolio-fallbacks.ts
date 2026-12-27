@@ -12,6 +12,7 @@ export interface PortfolioProject {
   industry?: 'food' | 'fmcg' | 'fintech' | 'fashion';
   tags: string[];
   coverImage: string;
+  publishedAt?: string;
   beforeImage?: string;
   afterImage?: string;
   oldHint?: string;

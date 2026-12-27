@@ -1,7 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
+import { usePathname } from 'next/navigation'
+
+vi.mock('next/navigation', () => ({ usePathname: vi.fn(() => '/') }))
 
 import CookieConsentBanner from './cookie-consent-banner'
 
@@ -14,6 +16,7 @@ describe('CookieConsentBanner', () => {
     localStorage.clear()
     clearConsentCookie()
     vi.clearAllMocks()
+    vi.mocked(usePathname).mockReturnValue('/')
   })
 
   it('does not record consent or fire the accept event before a choice', () => {
@@ -26,6 +29,12 @@ describe('CookieConsentBanner', () => {
     expect(localStorage.getItem('cookie_consent_accepted')).toBeNull()
     expect(listener).not.toHaveBeenCalled()
     window.removeEventListener('cookie-consent-accepted', listener)
+  })
+
+  it('names the English privacy destination explicitly', () => {
+    vi.mocked(usePathname).mockReturnValue('/en')
+    render(<CookieConsentBanner />)
+    expect(screen.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '/en/privacy')
   })
 
   it('asks again when a malformed choice starts with true', () => {

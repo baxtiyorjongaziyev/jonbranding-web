@@ -3,7 +3,10 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { ATGallery } from './atelier-sections';
 import uz from '@/locales/uz.json';
 
-vi.mock('next/image', () => ({ default: () => null }));
+vi.mock('next/image', () => ({
+  default: ({ alt, loading, priority }: { alt: string; loading?: 'lazy' | 'eager'; priority?: boolean }) =>
+    <img alt={alt} loading={loading} data-priority={String(Boolean(priority))} />,
+}));
 vi.mock('next/link', () => ({ default: ({ children, ...props }: any) => <a {...props}>{children}</a> }));
 
 describe('home portfolio filters', () => {
@@ -13,6 +16,11 @@ describe('home portfolio filters', () => {
       { _id: '2', title: 'Sut qadog‘i', slug: 'milk', client: 'Sut', category: 'packaging', coverImage: '/milk.png' },
     ]} />);
     expect(screen.getAllByRole('link').filter((link) => link.classList.contains('gal-tile'))).toHaveLength(2);
+    expect(screen.getAllByRole('img')).toHaveLength(2);
+    for (const image of screen.getAllByRole('img')) {
+      expect(image).toHaveAttribute('loading', 'lazy');
+      expect(image).toHaveAttribute('data-priority', 'false');
+    }
     fireEvent.click(screen.getByRole('button', { name: 'Qadoq' }));
     expect(screen.queryByText('IT mahsulot')).toBeNull();
     expect(screen.getByText('Sut qadog‘i')).toBeTruthy();

@@ -6,6 +6,7 @@ import { Metadata } from 'next';
 import { fetchComparisons } from '@/lib/data/comparisons';
 import { fetchTestimonials } from '@/lib/data/testimonials';
 import { fetchPortfolioList } from '@/lib/data/portfolio';
+import { selectHomePortfolioProjects } from '@/lib/portfolio-presentation';
 import { safeJsonStringify } from '@/lib/security';
 import {
   getLocalizedAbsoluteUrl,
@@ -61,19 +62,23 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Page(props: Props) {
   const { lang } = await props.params;
 
-  let dictionary;
-  try {
-    dictionary = await getDictionary(lang as Locale);
-  } catch (e) {
-    console.error("Page dictionary load error, falling back to 'uz':", e);
-    dictionary = await getDictionary('uz');
-  }
-
-  const [comparisons, testimonials, portfolioProjects] = await Promise.all([
+  const [dictionary, comparisons, testimonials, portfolioProjects] = await Promise.all([
+    getDictionary(lang as Locale).catch((e) => {
+      console.error("Page dictionary load error, falling back to 'uz':", e);
+      return getDictionary('uz');
+    }),
     fetchComparisons(),
     fetchTestimonials(lang),
     fetchPortfolioList(lang),
   ]);
+
+  // Send only the visible case cards, never the complete CMS archive and galleries.
+  const homeProjects = selectHomePortfolioProjects(portfolioProjects).map(
+    ({ _id, slug, title, client, coverImage, category, city, publishedAt, results }) => ({
+      _id, slug, title, client, coverImage, category, city, publishedAt,
+      results: results?.slice(0, 1),
+    }),
+  );
 
   // HomeComponent klient komponent: unga berilgan hamma narsa HTML ichidagi RSC
   // ma'lumotiga yoziladi. Butun lug'at (ru ~95 KB) o'rniga faqat bosh sahifa
@@ -88,8 +93,6 @@ export default async function Page(props: Props) {
     beforeAfter: dictionary.beforeAfter,
     processVideo: dictionary.processVideo,
     founder: dictionary.founder,
-    answerHub: dictionary.answerHub,
-    contactModal: dictionary.contactModal,
     priceStrip: dictionary.priceStrip,
   };
 
@@ -149,7 +152,7 @@ export default async function Page(props: Props) {
         dictionary={homeDictionary}
         comparisons={comparisons}
         testimonials={testimonials}
-        portfolioProjects={portfolioProjects}
+        portfolioProjects={homeProjects}
         solutions={<SolutionDirectory lang={safeLang} />}
       />
     </>

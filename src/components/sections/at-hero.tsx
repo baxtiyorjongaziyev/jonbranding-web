@@ -3,7 +3,7 @@ import { ArrowUpRight, Clock3 } from 'lucide-react';
 import snowfall from './home-snowfall.module.css';
 import { getSalesFlow } from '@/lib/sales-flow';
 import { type FC, useState, useEffect } from 'react';
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import { getLocalizedPath } from '@/lib/i18n/locale';
 import { useReducedMotion } from 'framer-motion';
 import { FOUNDED_YEAR, clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
@@ -118,9 +118,17 @@ const DEFAULT_IMAGES: PortfolioImage[] = [
   { src: '/images/cms/fidda-hozir.webp', name: 'Fidda', year: '2025' },
 ];
 
+// Match the gutters, two equal columns at lg and 1400px outer container.
+const slideImage = {
+  fill: true,
+  quality: 75,
+  sizes: '(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1399px) calc(50vw - 64px), 636px',
+} as const;
+
 const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictionary }) => {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [settledSrc, setSettledSrc] = useState<string>();
   const reducedMotion = useReducedMotion();
 
   const locale = Object.hasOwn(translations, lang) ? (lang as Lang) : 'uz';
@@ -142,29 +150,38 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
   };
 
   const pool = portfolioImages.length > 0 ? portfolioImages : DEFAULT_IMAGES;
-
-  // Auto-advance portfolio showcase every 3.8s
-  useEffect(() => {
-    if (pool.length <= 1 || isPaused || reducedMotion) return;
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % pool.length);
-    }, 3800);
-    return () => clearInterval(timer);
-  }, [pool.length, isPaused, reducedMotion]);
-
-  // Warm only the next slide; downloading every full-size image delays mobile LCP.
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (reducedMotion || isPaused) return;
-    [pool[(index + 1) % pool.length]].forEach((item) => {
-      if (item?.src) {
-        const img = new window.Image();
-        img.src = item.src;
-      }
-    });
-  }, [pool, index, reducedMotion, isPaused]);
-
   const activeItem = pool[index % pool.length] || DEFAULT_IMAGES[0];
+  const nextSrc = pool[(index + 1) % pool.length].src;
+
+  // Give each slide its full dwell time, even on a slow first visit.
+  useEffect(() => {
+    if (pool.length < 2 || isPaused || reducedMotion || settledSrc !== activeItem.src) return;
+
+    let timer: number | undefined;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (document.hidden || document.readyState !== 'complete') return;
+
+      // Use the same responsive candidate as <Image>, never the full-size original.
+      const { props } = getImageProps({ ...slideImage, src: nextSrc, alt: '' });
+      const img = new window.Image();
+      img.fetchPriority = 'low';
+      if (props.sizes) img.sizes = props.sizes;
+      if (props.srcSet) img.srcset = props.srcSet;
+      img.src = props.src;
+      timer = window.setTimeout(() => setIndex((prev) => (prev + 1) % pool.length), 3800);
+    };
+
+    schedule();
+    window.addEventListener('load', schedule);
+    document.addEventListener('visibilitychange', schedule);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('load', schedule);
+      document.removeEventListener('visibilitychange', schedule);
+    };
+  }, [activeItem.src, nextSrc, pool.length, isPaused, reducedMotion, settledSrc]);
+
   const activeCaseHref = activeItem.slug
     ? getLocalizedPath(locale, `/portfolio/${encodeURIComponent(activeItem.slug)}`)
     : '#ishlar';
@@ -287,11 +304,12 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
                   key={activeItem.src}
                   src={activeItem.src}
                   alt={activeItem.name}
-                  fill
-                  quality={85}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1400px) 50vw, 1000px"
+                  {...slideImage}
+                  loading="eager"
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
+                  onLoad={() => setSettledSrc(activeItem.src)}
+                  onError={() => setSettledSrc(activeItem.src)}
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out"
-                  priority={index === 0}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
 

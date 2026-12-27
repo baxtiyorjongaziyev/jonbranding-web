@@ -1,12 +1,13 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { locales } from '@/lib/i18n/locale';
 import { getDictionary } from '@/lib/dictionaries';
 import AtHero from './at-hero';
 
-vi.mock('next/image', () => ({
-  default: ({ priority, quality, fill: _fill, alt = '', ...props }: any) => (
-    <img alt={alt} {...props} data-priority={String(Boolean(priority))} data-quality={String(quality)} />
+vi.mock('next/image', async (importOriginal) => ({
+  ...await importOriginal<typeof import('next/image')>(),
+  default: ({ quality, fill: _fill, alt = '', ...props }: any) => (
+    <img alt={alt} {...props} data-quality={String(quality)} />
   ),
 }));
 
@@ -22,8 +23,7 @@ it.each(locales)('describes the free consultation and opens it from the hero in 
 });
 
 describe('AtHero LCP media', () => {
-  it('renders one stable preloaded hero image at optimized quality', () => {
-    vi.spyOn(Math, 'random').mockReturnValue(0);
+  it('renders one stable high-priority hero image at optimized quality', () => {
     render(
       <AtHero
         onOpen={vi.fn()}
@@ -42,11 +42,50 @@ describe('AtHero LCP media', () => {
     const images = screen.getAllByRole('img');
     expect(images).toHaveLength(1);
     expect(images[0]).toHaveAttribute('src', '/first.webp');
-    expect(images[0]).toHaveAttribute('data-priority', 'true');
-    expect(images[0]).toHaveAttribute('data-quality', '85');
+    expect(images[0]).toHaveAttribute('loading', 'eager');
+    expect(images[0]).toHaveAttribute('fetchpriority', 'high');
+    expect(images[0]).toHaveAttribute('data-quality', '75');
     expect(screen.getByRole('link', { name: /Premium brend: Birinchi/ })).toHaveAttribute('href', '#ishlar');
     expect(screen.getByText('aslida')).toBeInTheDocument();
     expect(screen.queryByText('aslida*')).not.toBeInTheDocument();
+  });
+  it('waits for the visible image and page, then warms the next responsive variant before rotating', () => {
+    vi.useFakeTimers();
+    const warm = document.createElement('img');
+    const image = vi.spyOn(window, 'Image').mockImplementation(function () { return warm; });
+    const ready = vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading');
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+    try {
+      render(<AtHero onOpen={vi.fn()} portfolioImages={[
+        { src: '/first.jpg', name: 'First', year: '2026' },
+        { src: '/large.jpg', name: 'Second', year: '2025' },
+      ]} />);
+      act(() => { vi.advanceTimersByTime(5000); });
+      const first = screen.getByRole('img', { name: 'First' });
+      fireEvent.load(first);
+      expect(image).not.toHaveBeenCalled();
+      ready.mockReturnValue('complete');
+      fireEvent(window, new Event('load'));
+      expect(image).toHaveBeenCalledTimes(1);
+      expect(warm.fetchPriority).toBe('low');
+      expect(warm.sizes).toBe(first.getAttribute('sizes'));
+      expect(warm.srcset).toContain('/_next/image?url=%2Flarge.jpg&w=750&q=75 750w');
+      expect(warm.src).toContain('/_next/image?url=%2Flarge.jpg');
+
+      hidden.mockReturnValue(true);
+      fireEvent(document, new Event('visibilitychange'));
+      act(() => { vi.advanceTimersByTime(5000); });
+      expect(first).toBeInTheDocument();
+      hidden.mockReturnValue(false);
+      fireEvent(document, new Event('visibilitychange'));
+      act(() => { vi.advanceTimersByTime(3800); });
+      expect(screen.getByRole('img', { name: 'Second' })).toHaveAttribute('fetchpriority', 'auto');
+    } finally {
+      image.mockRestore();
+      ready.mockRestore();
+      hidden.mockRestore();
+      vi.useRealTimers();
+    }
   });
   it.each([
     ['uz', '/portfolio'],

@@ -3,7 +3,8 @@ import type { FC } from 'react';
 import type { Locale } from '@/lib/i18n/locale';
 import dynamic from 'next/dynamic';
 import { useMemo, useCallback } from 'react';
-import { selectHomePortfolioProjects, portfolioYear } from '@/lib/portfolio-presentation';
+import { portfolioYear } from '@/lib/portfolio-presentation';
+import type { ATGalleryProject } from '@/components/atelier/at-gallery';
 
 import { MotionConfig } from 'framer-motion';
 
@@ -74,7 +75,7 @@ const HomeComponent: FC<{
   };
   comparisons?: any[];
   testimonials?: any[];
-  portfolioProjects?: any[];
+  portfolioProjects?: ATGalleryProject[];
   solutions?: React.ReactNode;
 }> = ({ lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [], solutions }) => {
   // Bosh sahifadagi barcha tugmalar bitta taklifga olib boradi — "20 daqiqalik bepul
@@ -94,18 +95,17 @@ const HomeComponent: FC<{
     window.dispatchEvent(new CustomEvent('openContactModal', { detail: { section: 'homepage_consultation', source: 'homepage_consultation', intent: 'consultation' } }));
   }, []);
 
-  const homeProjects = useMemo(() => selectHomePortfolioProjects(portfolioProjects), [portfolioProjects]);
   const heroImages = useMemo(
     () =>
-      homeProjects
-        .filter((p: any) => p.coverImage)
-        .map((p: any) => ({
+      portfolioProjects
+        .filter((p) => p.coverImage)
+        .map((p) => ({
           src: p.coverImage,
           slug: p.slug,
           name: p.title?.split(':')[0] || p.client,
           year: portfolioYear(p.publishedAt),
         })),
-    [homeProjects]
+    [portfolioProjects]
   );
 
 
@@ -136,7 +136,7 @@ const HomeComponent: FC<{
 
       {/* ── Below-the-fold (lazy) ── */}
       <div className="atelier-theme atelier-home" style={{ background: 'var(--at-bg)', color: 'var(--at-ink)' }}>
-        <ATGallery dictionary={dictionary.atelier || dictionary} onOpen={open} lang={lang} projects={homeProjects} />
+        <ATGallery dictionary={dictionary.atelier || dictionary} onOpen={open} lang={lang} projects={portfolioProjects} />
         <BeforeAfter lang={lang} dictionary={dictionary.beforeAfter || dictionary} comparisons={comparisons} />
         <ATQuotes dictionary={dictionary.atelier || dictionary} testimonials={testimonials} lang={lang} />
       </div>
