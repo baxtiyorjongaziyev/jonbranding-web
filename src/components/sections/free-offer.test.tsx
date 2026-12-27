@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import HomeComponent from '@/components/home-component';
+import AtServices from './at-services';
+import AtPriceStrip from './at-price-strip';
 import { getDictionary } from '@/lib/dictionaries';
 import { locales } from '@/lib/i18n/locale';
 import FreeOffer from './free-offer';
@@ -22,12 +24,23 @@ describe.each(locales)('diagnostic offer in %s', (lang) => {
   it('stands on the home page between the prices and the solutions', async () => {
     const dictionary = await getDictionary(lang);
     const page = parse(renderToStaticMarkup(
-      <HomeComponent lang={lang} dictionary={dictionary as never} solutions={<p id="solutions" />} />,
+      <HomeComponent
+        lang={lang}
+        dictionary={dictionary as never}
+        servicesAndPrices={
+          <>
+            <AtServices lang={lang} dictionary={dictionary.atelier} />
+            <AtPriceStrip lang={lang} dictionary={dictionary.priceStrip} />
+          </>
+        }
+        solutions={<p id="solutions" />}
+      />,
     ));
     const offers = page.querySelectorAll('#free-offer');
     expect(offers).toHaveLength(1);
     expect(offers[0].querySelector('a')?.getAttribute('href')).toBe(`${prefix}/diagnostika?source=free_diagnostics_bosh_sahifa`);
-    const prices = page.querySelector('a[href*="/narxlar"]')!;
+    expect(page.querySelectorAll('#xizmat .service-row')).toHaveLength(3);
+    const prices = page.querySelector(`a[href="${prefix}/narxlar#service-logo"]`)!;
     expect(prices.compareDocumentPosition(offers[0])).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(offers[0].compareDocumentPosition(page.querySelector('#solutions')!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });

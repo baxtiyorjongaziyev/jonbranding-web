@@ -15,7 +15,7 @@ import { getSalesFlow } from '@/lib/sales-flow';
 type LeadModalProps = {
   open: boolean;
   onClose: () => void;
-  presetService: string;
+  presetService?: string;
   /** Project-specific enquiry with fixed scope, separate from a pre-priced package. */
   projectScope?: { title: string; serviceKeys: string[]; audit?: 'logo' | 'naming' | 'packaging' };
   /** Analitikada arizani qaysi sahifa keltirganini ajratish uchun. */
@@ -149,13 +149,14 @@ function isOptionChecked(opt: ServiceOption, selected: string[]): boolean {
 export default function LeadModal({
   open,
   onClose,
-  presetService,
+  presetService: requestedService,
   projectScope,
   source = 'narxlar',
   lang = 'uz',
   intent = 'project',
 }: LeadModalProps) {
   const content = getSalesContent(lang);
+  const presetService = requestedService ?? content.ui.notSure;
   const t = content.ui.modal;
   const flow = getSalesFlow(lang);
   const audit = projectScope?.audit;

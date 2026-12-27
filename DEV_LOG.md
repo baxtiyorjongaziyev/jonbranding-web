@@ -1,3 +1,10 @@
+## 2026-12-28 — Yangi ulanishdagi birinchi javob
+
+- #571 da 12 ta yangi HTTP/2 ulanishining har birida ayni paytda bosh sahifa va statik WebP so‘raldi. Oltita holatda HTML sarlavhasi 1 soniyadan kechroq keldi. Xuddi shu ulanishlarda statik rasm javobi 93–179 ms edi. Keyingi HTML so‘rovi 84–199 ms oldi. Bu vaqtlarga DNS va TLS kirmaydi. Boshqa sinovda oddiy til yo‘naltirishi ham 1 194 ms kutdi.
+- OpenNext tayyor sahifani qaytara olsa, katta Next serveri ishga tushmaydi. Wrangler yig‘ishda uni alohida fallback.js moduliga ajratadi. Faqat shu modulni yig‘ish uchun deploy --dry-run ishlatiladi. Ishlab turgan domenlar, sozlamalar va bog‘lanishlar o‘zgarmaydi. Oldingi tartibga qaytish uchun o‘zgarishni to‘liq qaytaring.
+- Google paketidan faqat Drive qismi olinadi. Sanity Studio muharriri brauzerda yuklanadi. Xizmatlar va narxlar serverda tayyorlanadi. Murojaat oynasi so‘rov bo‘lganda ochiladi. Dastlabki JS gzip bilan mahalliy sinovda 353 776 bayt.
+- Mahalliy Wrangler yig‘uvida kirish moduli 39 975 555 baytdan 675 458 baytga tushdi. Alohida Next serveri 18 770 799 bayt. Worker sinovida to‘rt til, /uz, /narxlar, /portfolio, /admin va forma uchun GET rad etilishi tekshirildi. So‘rov yuborilmadi. 43 ta tanlangan test o‘tdi. Jonli natijalar relizdan so‘ng o‘lchanadi.
+
 ## 2026-12-28 — Bosh sahifaning server javobi
 
 - #570 Cloudflare orqali chiqdi. Mobil PageSpeed 94/100/100/100, kompyuter 93/100/100/100 bo‘ldi. Alohida Chrome tekshiruvida birinchi bayt 438–2895 ms oralig‘ida keldi. OpenNext HIT holatida ham bevosita so‘rovlar 319–2503 ms oldi.

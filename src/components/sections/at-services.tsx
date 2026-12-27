@@ -1,12 +1,11 @@
-'use client';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { getSalesContent } from '@/lib/sales-content';
 import type { FC } from 'react';
-import { useRowReveal } from '@/hooks/use-row-reveal';
+import ServiceRows from './service-rows';
 
-interface Props { onOpen: () => void; lang?: Locale; dictionary?: any; }
+interface Props { onOpen?: () => void; lang?: Locale; dictionary?: any; }
 interface ServiceItem { num: string; name: string; desc: string; time: string; }
 
 const HEADING: Record<string, { h: string; italic: string; sub: string; desc: string }> = {
@@ -29,7 +28,6 @@ const AtServices: FC<Props> = ({ lang = 'uz', dictionary }) => {
   const sectionLabel = dictionary?.services_label ?? h.sub;
   const sectionDescription = dictionary?.services_lede ?? h.desc;
   const timelineNote = dictionary?.services_timeline_note ?? '';
-  const listRef = useRowReveal(24, 80);
 
   return (
   <section className="py-20 md:py-[120px] relative z-[2] border-b border-[var(--at-line)]" id="xizmat">
@@ -61,7 +59,7 @@ const AtServices: FC<Props> = ({ lang = 'uz', dictionary }) => {
         </div>
       </div>
 
-      <div ref={listRef} className="border-t border-[var(--at-ink)]">
+      <ServiceRows>
         {SERVICES.map((s, i) => (
           <Link
             key={s.num}
@@ -101,7 +99,7 @@ const AtServices: FC<Props> = ({ lang = 'uz', dictionary }) => {
             </div>
           </Link>
         ))}
-      </div>
+      </ServiceRows>
     </div>
   </section>
   );

@@ -5,8 +5,8 @@ import dynamic from 'next/dynamic';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Toaster } from '@/components/ui/toaster';
 import { trackCtaClick, trackEvent, trackMetaPageView } from '@/lib/analytics';
-import LeadModal from '@/components/sales/lead-modal';
-import { getSalesContent } from '@/lib/sales-content';
+
+const LeadModal = dynamic(() => import('@/components/sales/lead-modal'), { ssr: false });
 
 const OishaWidget = dynamic(() => import('@/components/oisha-widget'), {
   ssr: false,
@@ -85,7 +85,7 @@ export default function ClientEnhancements({
   const [quickActionsReady, setQuickActionsReady] = useState(false);
   const [installRequest, setInstallRequest] = useState(0);
   const [chatRequest, setChatRequest] = useState(0);
-  const [leadRequest, setLeadRequest] = useState<{ service: string; source: string; intent: 'consultation' | 'project' } | null>(null);
+  const [leadRequest, setLeadRequest] = useState<{ service?: string; source: string; intent: 'consultation' | 'project' } | null>(null);
 
   // Capture clicks before the lazy widgets have downloaded and mounted.
   useEffect(() => {
@@ -153,7 +153,7 @@ export default function ClientEnhancements({
       // yuklanmagan bo'lsa (bloklangan/o'chirilgan) tugma "o'lik" qolmasin —
       // o'rniga sayt formasi ochiladi. Ikkala forma bir vaqtda ochilmaydi.
       if (detail.via === 'oisha' && window.OishaCallback) return;
-      setLeadRequest({ service: detail.service || getSalesContent(lang).ui.notSure, source: detail.source || detail.section || 'website', intent: detail.intent === 'project' ? 'project' : 'consultation' });
+      setLeadRequest({ service: detail.service || undefined, source: detail.source || detail.section || 'website', intent: detail.intent === 'project' ? 'project' : 'consultation' });
     };
     const listener = (event: Event) => {
       delete (window as any).__pendingContactModal;
@@ -172,7 +172,7 @@ export default function ClientEnhancements({
       window.removeEventListener('openContactModal', listener);
       window.removeEventListener('error', reportError);
     };
-  }, [trackCtaRequest, reportError, lang]);
+  }, [trackCtaRequest, reportError]);
 
   useEffect(() => {
     const quickActions = window.setTimeout(() => setQuickActionsReady(true), 100);
