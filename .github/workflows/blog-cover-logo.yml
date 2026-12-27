@@ -21,6 +21,10 @@ on:
         description: 'Sinov: hech narsa yozilmaydi'
         type: boolean
         default: false
+      redo:
+        description: "Qayta chizilsin: maqola slug'lari, vergul bilan"
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -44,6 +48,7 @@ jobs:
       - name: Generate free 4B covers with a centred logo
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          REDO_SLUGS: ${{ inputs.redo }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}

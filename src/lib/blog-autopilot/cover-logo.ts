@@ -48,6 +48,11 @@ const INK_FILL = 0.92;
 const MAX_UNEVEN = 0.08;
 /** 1920 px enli rasmda logo shundan kichik bo'lsa o'qilmaydi. */
 const MIN_LOGO_PIXELS = 105;
+/**
+ * Logo rasmda asl nisbatidan shuncha marta yassi ko'rinsa — yuza burchaklari noto'g'ri topilgan
+ * (2026-12-26, furgon: L shaklidagi ko'k plyonka logoni 3,3 barobar yassilagan). Yaxshi chiqqan 9 ta haqiqiy rasmda ko'pi 1,94.
+ */
+export const MAX_SQUASH = 2.2;
 /** 50 mm linza, to'liq kadr (cover.ts ko'rsatmasi): fokus = 50/36 × rasm eni. */
 const FOCAL = 50 / 36;
 
@@ -228,6 +233,16 @@ function realAspect(quad: Quad, width: number, height: number): number {
   return Math.hypot(m[0], m[3], m[6]) / Math.hypot(m[1], m[4], m[7]);
 }
 
+/** Logo ekranda asl eni/bo'yi nisbatidan necha marta yassi (yoki cho'ziq) chiqadi; 1 — buzilmagan. */
+export function logoSquash(place: Pick<LogoPlace, 'quad' | 'aspect' | 'cx' | 'cy' | 'width'>, logoAspect: number): number {
+  const matrix = homography(place.quad);
+  const tall = (place.width * place.aspect) / logoAspect;
+  const across = length(project(matrix, place.cx - place.width / 2, place.cy), project(matrix, place.cx + place.width / 2, place.cy));
+  const down = length(project(matrix, place.cx, place.cy - tall / 2), project(matrix, place.cx, place.cy + tall / 2));
+  const ratio = across / down / logoAspect;
+  return Math.max(ratio, 1 / ratio);
+}
+
 function plausible(quad: Quad): boolean {
   for (let i = 0; i < 4; i += 1) {
     const [p, a, b] = [quad[i], quad[(i + 3) % 4], quad[(i + 1) % 4]];
@@ -263,6 +278,7 @@ export function findLogoPlace(image: Raster, logoAspect: number): LogoPlace | nu
     const matrix = homography(quad);
     const place = fitLogo(matrix, aspect, logoAspect, lightAt);
     if (!place) continue;
+    if (logoSquash({ quad, aspect, ...place }, logoAspect) > MAX_SQUASH) continue;
     const pixels = length(project(matrix, place.cx - place.width / 2, place.cy), project(matrix, place.cx + place.width / 2, place.cy)) * scale;
     if (pixels < (MIN_LOGO_PIXELS * image.width) / 1920) continue;
     const score = pixels * fill;

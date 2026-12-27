@@ -190,6 +190,8 @@ bitta ko'k aksent, yozuv va odam yo'q. Rasmni ChatGPT (obuna) chizadi.
   (Cloudflare AI)**: FLUX.2 klein 9B va 4B bittadan rasm chizadi, natija artifact'da, saytga hech narsa yozilmaydi.
   Kod: `src/lib/blog-autopilot/cloudflare-image.ts`, `scripts/blog-cover-trial.ts`. `CLOUDFLARE_API_TOKEN` da
   "Workers AI" ruxsati kerak. Egasi sifatini ma'qullasa, muqova jarayoniga ulanadi.
+- **Bitta 4B rasmi yoqmasa:** Actions → «Blog covers with logo» → Run workflow → `redo` ga maqola slug'ini yozing. Yangi
+  rasm chiqmaguncha eskisi turadi; Drive va qo'lda qo'yilgan rasmga tegilmaydi. Logo 2,2 martadan ortiq yassilansa rasm rad etiladi.
 - **Zaxira:** generatsiya ishlamasa yoki rasm hali yo'q bo'lsa — chizma muqova
   (`public/images/blog-covers/{belgi}-{1..8}.png`, `src/lib/blog-cover.ts`): xizmat belgini, slug
   variantni tanlaydi.

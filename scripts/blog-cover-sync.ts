@@ -102,10 +102,12 @@ async function main() {
     if (!credentials.accountId || !credentials.token) throw new Error('Cloudflare AI kalitlari sozlanmagan');
     // --dry-run billing va navbatni tekshiradi, rasm chizmaydi va hech narsa yozmaydi.
     await requireCloudflareFreePlan(credentials);
+    const redo = (process.env.REDO_SLUGS ?? '').split(',').map((slug) => slug.trim()).filter((slug) => /^[\w-]{1,150}$/.test(slug));
     const result = await syncCloudflareCovers(client as unknown as CloudflareCoverWriter, PER_RUN, {
-      credentials, dryRun, staticPosts: markdownIndex.uz, prepare: (bytes) => withLogo(bytes, logo),
+      credentials, dryRun, redo, staticPosts: markdownIndex.uz, prepare: (bytes) => withLogo(bytes, logo),
     });
     console.log(`${dryRun ? 'Sinov: ' : ''}4B: reja ${result.planned.length}, qo'yildi ${result.done.length}, qayta chizilsin ${result.redraw.length}, xato ${result.failed.length}, navbatda ${result.remaining}`);
+    for (const slug of result.redraw) console.log(clean(`qayta chizilsin: ${slug}`));
     for (const item of result.failed) console.log(`::warning::${clean(item.file)}: ${clean(item.error)}`);
     if (!dryRun && result.done.length) await reportToSite({ done: result.done, plain: [] }, true);
     if (result.failed.length) process.exitCode = 1;

@@ -1,3 +1,9 @@
+## 2026-12-27 — Blog muqovasi: yassilangan logo rad etiladi, rasmni qayta chizdirish mumkin
+
+- Birinchi 10 ta 4B muqovasidan bittasida (furgon) logo yassilanib chiqdi: ko‘k plyonka L shaklida edi, burchaklari noto‘g‘ri topildi. `cover-logo.ts` endi logo asl nisbatidan 2,2 martadan ortiq buzilsa rasmni rad etadi.
+- «Blog covers with logo» jarayoniga `redo` maydoni qo‘shildi: yoqmagan 4B rasmi qayta chiziladi, Drive va qo‘lda qo‘yilganiga tegilmaydi.
+- PR #563 dagi takror rassom olib tashlandi: shu ish #564 da `main`ga qo‘shilgan edi.
+
 ## 2026-12-26 — GA4 sahifa ko‘rishlari va cookie roziligi
 
 - Google tegini loader har hujjatda bir marta sozlaydi. Ichki o‘tishlarni GA4 Enhanced Measurement kuzatadi. React komponenti endi qayta `config` yubormaydi. `page_viewed` alohida hodisa sifatida saqlandi.
