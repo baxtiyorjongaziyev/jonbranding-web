@@ -1,5 +1,7 @@
 
 import HomeComponent from '@/components/home-component';
+import CookieConsentBanner from '@/components/cookie-consent-banner';
+import MobileNavBar from '@/components/layout/mobile-nav-bar';
 import AtServices from '@/components/sections/at-services';
 import AtPriceStrip from '@/components/sections/at-price-strip';
 import SolutionDirectory from '@/components/solutions/solution-directory';
@@ -162,6 +164,8 @@ export default async function Page(props: Props) {
         }
         solutions={<SolutionDirectory lang={safeLang} />}
       />
+      <MobileNavBar lang={safeLang} dictionary={dictionary.header} initiallyVisible />
+      <CookieConsentBanner />
     </>
   );
 }

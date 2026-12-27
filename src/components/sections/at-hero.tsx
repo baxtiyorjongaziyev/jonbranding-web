@@ -2,7 +2,7 @@
 import { ArrowUpRight, Clock3 } from 'lucide-react';
 import snowfall from './home-snowfall.module.css';
 import { getSalesFlow } from '@/lib/sales-flow';
-import { type FC, useState, useEffect } from 'react';
+import { type FC, useState, useEffect, useRef } from 'react';
 import Image, { getImageProps } from 'next/image';
 import heroImageLoader from '@/lib/hero-image-loader';
 import { getLocalizedPath } from '@/lib/i18n/locale';
@@ -130,6 +130,7 @@ const slideImage = {
 const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictionary }) => {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const project = useRef<HTMLAnchorElement>(null);
   const [settledSrc, setSettledSrc] = useState<string>();
   const reducedMotion = useReducedMotion();
 
@@ -159,10 +160,13 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
   useEffect(() => {
     if (pool.length < 2 || isPaused || reducedMotion || settledSrc !== activeItem.src) return;
 
+    const link = project.current;
+    if (!link) return;
     let timer: number | undefined;
+    let inView = typeof IntersectionObserver === 'undefined';
     const schedule = () => {
       window.clearTimeout(timer);
-      if (document.hidden || document.readyState !== 'complete') return;
+      if (!inView || document.hidden || document.readyState !== 'complete') return;
 
       // Use the same responsive candidate as <Image>, never the full-size original.
       const { props } = getImageProps({ ...slideImage, src: nextSrc, alt: '' });
@@ -174,11 +178,19 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
       timer = window.setTimeout(() => setIndex((prev) => (prev + 1) % pool.length), 3800);
     };
 
+    // Don't download or rotate through more projects while the card is below
+    // the fold or scrolled away. Give it a full interval when it returns.
+    const observer = inView ? null : new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+      schedule();
+    }, { threshold: 0.5 });
+    observer?.observe(link);
     schedule();
     window.addEventListener('load', schedule);
     document.addEventListener('visibilitychange', schedule);
     return () => {
       window.clearTimeout(timer);
+      observer?.disconnect();
       window.removeEventListener('load', schedule);
       document.removeEventListener('visibilitychange', schedule);
     };
@@ -298,15 +310,16 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], dictiona
             onMouseLeave={() => setIsPaused(false)}
           >
             <a
+              ref={project}
               href={activeCaseHref}
-              aria-label={`${activeItem.name} ${caseBadge}`}
               className="home-hero-project relative block w-full aspect-[4/3] lg:aspect-[4/3] xl:aspect-[5/4] overflow-hidden rounded-3xl bg-[#0A0B0E] border border-slate-200 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.14)] group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2554FF] focus-visible:ring-offset-4"
             >
               <div className="absolute inset-0">
+                {/* The visible caption already names this project link. */}
                 <Image
                   key={activeItem.src}
                   src={activeItem.src}
-                  alt={activeItem.name}
+                  alt=""
                   {...slideImage}
                   loading="eager"
                   fetchPriority={index === 0 ? 'high' : 'auto'}

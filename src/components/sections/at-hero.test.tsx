@@ -39,8 +39,9 @@ describe('AtHero LCP media', () => {
     expect(snowfall).toHaveAttribute('aria-hidden', 'true');
     expect(snowfall.children).toHaveLength(10);
 
-    const images = screen.getAllByRole('img');
+    const images = screen.getByRole('link', { name: 'Birinchi Premium brend · 2026' }).querySelectorAll('img');
     expect(images).toHaveLength(1);
+    expect(images[0]).toHaveAttribute('alt', '');
     expect(images[0]).toHaveAttribute('src', '/first.webp');
     expect(images[0]).toHaveAttribute('loading', 'eager');
     expect(images[0]).toHaveAttribute('fetchpriority', 'high');
@@ -61,7 +62,7 @@ describe('AtHero LCP media', () => {
         { src: '/large.jpg', name: 'Second', year: '2025' },
       ]} />);
       act(() => { vi.advanceTimersByTime(5000); });
-      const first = screen.getByRole('img', { name: 'First' });
+      const first = screen.getByRole('link', { name: /First/ }).querySelector('img')!;
       fireEvent.load(first);
       expect(image).not.toHaveBeenCalled();
       ready.mockReturnValue('complete');
@@ -79,11 +80,46 @@ describe('AtHero LCP media', () => {
       hidden.mockReturnValue(false);
       fireEvent(document, new Event('visibilitychange'));
       act(() => { vi.advanceTimersByTime(3800); });
-      expect(screen.getByRole('img', { name: 'Second' })).toHaveAttribute('fetchpriority', 'auto');
+      expect(screen.getByRole('link', { name: /Second/ }).querySelector('img')).toHaveAttribute('fetchpriority', 'auto');
     } finally {
       image.mockRestore();
       ready.mockRestore();
       hidden.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+  it('saves the next image and rotation for when the project is in view', () => {
+    vi.useFakeTimers();
+    let visible!: (ratio: number) => void;
+    const disconnect = vi.fn();
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {
+        visible = ratio => callback([{ isIntersecting: ratio > 0, intersectionRatio: ratio }]);
+      }
+      observe() {}
+      disconnect = disconnect;
+    });
+    const image = vi.spyOn(window, 'Image').mockImplementation(function () { return document.createElement('img'); });
+    try {
+      const view = render(<AtHero onOpen={vi.fn()} portfolioImages={[
+        { src: '/a.jpg', name: 'First', year: '2026' },
+        { src: '/b.jpg', name: 'Second', year: '2025' },
+      ]} />);
+      const link = screen.getByRole('link', { name: /First/ });
+      fireEvent.load(link.querySelector('img')!);
+      act(() => { visible(0.1); vi.advanceTimersByTime(5000); });
+      expect(image).not.toHaveBeenCalled();
+      act(() => { visible(0.7); vi.advanceTimersByTime(2000); });
+      expect(image).toHaveBeenCalledOnce();
+      act(() => { visible(0); vi.advanceTimersByTime(5000); });
+      expect(link).toHaveAccessibleName(/First/);
+      act(() => { visible(1); vi.advanceTimersByTime(3800); });
+      expect(link).toHaveAccessibleName(/Second/);
+      view.unmount();
+      expect(disconnect).toHaveBeenCalled();
+    } finally {
+      image.mockRestore();
+      vi.unstubAllGlobals();
       vi.useRealTimers();
     }
   });

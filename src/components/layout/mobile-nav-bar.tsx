@@ -11,6 +11,7 @@ import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
 interface MobileNavBarProps {
   lang: string;
+  initiallyVisible?: boolean;
   dictionary?: {
     call?: string;
     telegram?: string;
@@ -23,7 +24,7 @@ interface MobileNavBarProps {
   };
 }
 
-export default function MobileNavBar({ lang, dictionary }: MobileNavBarProps) {
+export default function MobileNavBar({ lang, dictionary, initiallyVisible = false }: MobileNavBarProps) {
   // Panel scroll paytida yashirinmaydi: mobilda Oisha formasining doim ko'rinadigan
   // yagona kirish nuqtasi shu yerdagi `data-oisha-callback` tugma (vidjetning suzuvchi
   // tugmasi globals.css'da mobilda yashirilgan).
@@ -49,16 +50,15 @@ export default function MobileNavBar({ lang, dictionary }: MobileNavBarProps) {
   };
 
   const openConsultation = () => {
-    window.dispatchEvent(
-      new CustomEvent('openContactModal', {
-        detail: {
-          section: 'mobile_quick_actions',
-          ctaText: labels.consultation,
-          source: 'mobile_nav_bar',
-          via: 'oisha',
-        },
-      })
-    );
+    const detail = {
+      section: 'mobile_quick_actions',
+      ctaText: labels.consultation,
+      source: 'mobile_nav_bar',
+      via: 'oisha',
+    };
+    // The homepage can hydrate before the layout's lazy widget listeners mount.
+    if (initiallyVisible) Object.assign(window, { __pendingContactModal: detail });
+    window.dispatchEvent(new CustomEvent('openContactModal', { detail }));
   };
 
   const toggleOisha = () => {
@@ -68,6 +68,7 @@ export default function MobileNavBar({ lang, dictionary }: MobileNavBarProps) {
       label: 'mobile_nav_bar',
       section: 'mobile_quick_actions',
     });
+    if (initiallyVisible) Object.assign(window, { __pendingOisha: true });
     window.dispatchEvent(new CustomEvent('toggleOisha'));
   };
 
@@ -77,7 +78,7 @@ export default function MobileNavBar({ lang, dictionary }: MobileNavBarProps) {
         <motion.div
           key="mobile-nav-bar"
           data-mobile-quick-actions=""
-          initial={{ y: 100, opacity: 0 }}
+          initial={initiallyVisible ? false : { y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 340, damping: 32 }}
