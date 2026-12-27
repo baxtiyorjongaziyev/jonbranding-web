@@ -1,14 +1,29 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useRef, useState, type FC } from 'react';
 import { staticBrands } from '@/lib/static-data';
+import cloudflareImageLoader from '@/lib/image-loader';
+
+// The two displayed widths are 96px and 128px. Resolve each logo once,
+// including the high-density options, and reuse it for the scrolling copy.
+function logoProps(src: string) {
+  if (/\.svg(?:$|\?)/i.test(src)) return { src };
+  const widths = src.startsWith('https://cdn.sanity.io/images/')
+    ? [96, 128, 192, 256, 384, 512]
+    : [96, 128, 256, 384, 640];
+  const candidates = widths.map(width => cloudflareImageLoader({ src, width, quality: 75 }));
+  return {
+    sizes: '(max-width: 767px) 96px, 128px',
+    srcSet: candidates.map((url, i) => `${url} ${widths[i]}w`).join(', '),
+    src: candidates[widths.indexOf(256)],
+  };
+}
 
 const names = ['Rash Milk', 'Goodwell', 'Rahimov School', 'Savod'];
 const brands = [
   ...names.map((name) => staticBrands.find((brand) => brand.name === name)),
   ...staticBrands.filter((brand) => !names.includes(brand.name) && !brand.hiddenInHero),
-].filter((brand) => brand !== undefined && brand.logo);
+].flatMap(brand => brand?.logo ? [{ name: brand.name, image: logoProps(brand.logo) }] : []);
 const rows = [0, 1, 2].map((row) => brands.filter((_, index) => index % 3 === row));
 
 const ClientLogos: FC<{ title: string; pauseLabel: string; resumeLabel: string }> = ({ title, pauseLabel, resumeLabel }) => {
@@ -33,9 +48,9 @@ const ClientLogos: FC<{ title: string; pauseLabel: string; resumeLabel: string }
             <div className="client-logos-track">
               {[false, true].map((clone) => (
                 <div key={String(clone)} className={`client-logos-group${clone ? ' client-logos-clone' : ''}`} aria-hidden={clone || undefined}>
-                  {row.map((brand) => brand?.logo && (
+                  {row.map((brand) => (
                     <div key={brand.name} className="flex h-14 w-24 shrink-0 items-center justify-center md:h-16 md:w-32">
-                      <Image src={brand.logo} alt={clone ? '' : brand.name} width={180} height={100} sizes="(max-width: 767px) 96px, 128px" className="h-full w-full object-contain" />
+                      <img alt={clone ? '' : brand.name} width={180} height={100} loading="lazy" decoding="async" className="h-full w-full object-contain" {...brand.image} />
                     </div>
                   ))}
                 </div>

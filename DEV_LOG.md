@@ -1,3 +1,8 @@
+## 2026-12-28 — Mijozlar logotiplari
+
+- Logotiplar ekranda 96 yoki 128 piksel kenglikda chiqadi. Sanity rasmlariga faqat 96–512 piksel variantlari hisoblanadi. SVG asl holida ishlaydi. Har bir logotip uchun manzillar bir marta tuziladi va aylanma qatordagi nusxaga ham beriladi.
+- Rasm yuklagich, kechiktirilgan yuklash, o‘lchamlar va matnli tavsif saqlandi. Takroriy nusxalarda tavsif o‘qilmaydi.
+
 ## 2026-12-28 — Versiya almashganda statik fayllar
 
 - #574 ishga tushgach, #573 hujjati so‘ragan eski CSS va webpack JS fayllari 404 qaytardi. Buni yangi sahifada takrorlab bo‘lmadi. Google mobil hisobotida konsol xatosi qayd etilgan, lekin uning aniq URL manzili berilmagan.
