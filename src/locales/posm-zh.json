@@ -79,6 +79,7 @@
         ]
     },
     "pricing": {
+        "recommended": "推荐",
         "eyebrow": "价格",
         "title": "POSM 物料设计价格",
         "tiers": [

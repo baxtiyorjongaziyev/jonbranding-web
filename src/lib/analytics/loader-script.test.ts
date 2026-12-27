@@ -67,6 +67,7 @@ describe('analytics loader script', () => {
 
   it('loads each vendor once even if consent fires again', () => {
     run();
+    document.cookie = 'cookie_consent_accepted=true; path=/';
     window.dispatchEvent(new CustomEvent('cookie-consent-accepted'));
     window.dispatchEvent(new CustomEvent('cookie-consent-accepted'));
 
@@ -88,19 +89,6 @@ describe('analytics loader script', () => {
     expect(nonProdSrcs.some((src) => isFacebookPixel(src))).toBe(false);
     expect(typeof window.fbq).toBe('function'); // safe noop
 
-    // Production host
-    reset();
-    Object.defineProperty(window, 'location', {
-      value: { hostname: 'jonbranding.uz' },
-      writable: true,
-      configurable: true,
-    });
-    document.cookie = 'cookie_consent_accepted=true; path=/';
-    run();
-
-    const prodSrcs = Array.from(document.head.querySelectorAll('script[src]'), (s) =>
-      s.getAttribute('src'),
-    );
-    expect(prodSrcs.some((src) => isFacebookPixel(src))).toBe(true);
+    // Production and route behavior covered in meta-regression.test.ts (isolated DOM).
   });
 });

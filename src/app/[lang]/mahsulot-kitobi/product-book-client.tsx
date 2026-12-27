@@ -7,9 +7,9 @@ import { useEffect, useMemo, useRef, useState, type FC } from 'react';
 import { BookOpen, Calculator, Check, ChevronDown, Copy, Package as PackageIcon, Search, ShieldAlert } from 'lucide-react';
 import type { SalesContent, Service, ServiceId } from '@/lib/sales-content';
 import type { Locale } from '@/lib/dictionaries';
+import { getLocalizedPath } from '@/lib/i18n/locale';
 import type uz from '@/locales/uz.json';
-import { productBookQuote, priceNumber } from '@/lib/sales-content/quote';
-import { VALID_PROMO_CODES } from '@/lib/pricing';
+import { productBookQuote, priceNumber, payable } from '@/lib/sales-content/quote';
 import { cn } from '@/lib/utils';
 
 export type ProductBookLabels = typeof uz.productBook;
@@ -132,9 +132,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
   const [qty, setQty] = useState<Partial<Record<ServiceId, number>>>({});
   const [extraClasses, setExtraClasses] = useState(0);
   const [prepay, setPrepay] = useState(false);
-  const [promoCode, setPromoCode] = useState('');
   const [selectedPackageId, setSelectedPackageId] = useState<import('@/lib/sales-content').Package['id'] | null>(null);
-  const promo = VALID_PROMO_CODES.includes(promoCode.trim().toUpperCase());
 
   const tabs = [
     { id: 'services', label: labels.services },
@@ -159,17 +157,15 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
 
   const addonPrice = toNumber(byId.get('trademark-search')?.addon?.price ?? '0');
   const quote = productBookQuote(services, content.packages, qty, extraClasses, selectedPackageId);
-  const { subtotal, base, appliedPackage: bestPackage } = quote;
+  const { subtotal, appliedPackage: bestPackage } = quote;
   const amount = (n: number) => `${quote.estimate ? labels.estimate + ' ' : ''}${fmt(n)}`;
-  const step1 = base * 0.9;
-  const step2 = prepay ? step1 * 0.9 : step1;
-  const step3 = promo ? step2 * 0.9 : step2;
+  const total = payable(quote, prepay);
 
   const setService = (id: ServiceId, n: number) => setQty((prev) => ({ ...prev, [id]: Math.max(0, n) }));
   const applyPackage = (id: import('@/lib/sales-content').Package['id']) => {
     const selected = content.packages.find(p => p.id === id);
     if (!selected) return;
-    setSelectedPackageId(id);
+    setPrepay(false); setSelectedPackageId(id);
     setQty({ ...selected.services });
     setExtraClasses(0);
     setTab('calc');
@@ -187,7 +183,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
           </h1>
           <p className="mt-5 max-w-3xl text-lg text-[#4B5563]">
             {labels.intro}{' '}
-            <Link href={`/${lang}/sotuv-texnikalari`} className="font-semibold text-[#2554FF] underline-offset-4 hover:underline">{labels.salesTechniques}</Link>
+            <Link href={getLocalizedPath(lang, '/sotuv-texnikalari')} className="font-semibold text-[#2554FF] underline-offset-4 hover:underline">{labels.salesTechniques}</Link>
           </p>
           <a href="#product-book-navigation" className="mt-2 inline-flex min-h-11 items-center font-semibold text-[#2554FF] underline underline-offset-4">{labels.skipLesson}</a>
           <BookLesson lesson="savod" copy={labels.lesson} lang={lang} />
@@ -259,7 +255,7 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
         ) : null}
 
         {tab === 'packages' ? (
-          <section role="tabpanel" id="product-book-panel-packages" aria-labelledby="product-book-tab-packages" className="grid gap-4 md:grid-cols-3">
+          <section role="tabpanel" id="product-book-panel-packages" aria-labelledby="product-book-tab-packages" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {content.packages.map((p) => (
               <article key={p.name} className={cn('flex flex-col rounded-2xl border p-6', p.featured ? 'border-[#2554FF]' : 'border-[#E5E7EB]')}>
                 <div className="flex items-center justify-between">
@@ -319,25 +315,14 @@ const ProductBookClient: FC<Props> = ({ content, lang, labels }) => {
                   <PackageIcon className="mr-1 inline h-4 w-4" /> {bestPackage.name}: <b className="tabular-nums">{bestPackage.price} {currency}</b>{quote.extras > 0 ? <> + {amount(quote.extras)} {currency}</> : null}. {labels.packageSuggestion}
                 </p>
               ) : null}
-              <div className="mt-6 space-y-3 border-t border-white/10 pt-4 text-sm">
-                <p className="font-semibold">{labels.cascade}</p>
-                <div className="flex justify-between"><span>{labels.exception}</span><span className="tabular-nums">{amount(step1)}</span></div>
-                <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-2">
-                  <span><input type="checkbox" checked={prepay} onChange={(e) => { setPrepay(e.target.checked); }} className="mr-2" />{labels.prepay}</span>
-                  <span className="tabular-nums">{amount(step2)}</span>
-                </label>
-                <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-2">
-                  <span>{labels.promo}<input value={promoCode} onChange={(e) => { setPromoCode(e.target.value); }} aria-label={labels.promoCode} placeholder={labels.promoCode} className="mt-2 min-h-[44px] w-full rounded-lg border border-white/30 bg-transparent px-2" />{promoCode && !promo ? <span role="status">{labels.invalidPromo}</span> : null}</span>
-                  <span className="tabular-nums">{amount(step3)}</span>
-                </label>
-              </div>
+              {!bestPackage && <label className="mt-4 flex min-h-11 items-center gap-3">
+                <input type="checkbox" checked={prepay} onChange={e=>setPrepay(e.target.checked)} />{labels.prepay}
+              </label>}
               <div className="mt-4 border-t border-white/10 pt-4">
                 <p className="text-sm text-slate-400">{labels.total}</p>
-                <p className="text-4xl font-bold tabular-nums">{amount(step3)} <span className="text-base font-normal">{currency}</span></p>
-                {!prepay ? <p className="mt-2 text-sm text-slate-300">{labels.installments.replace('{amount}', amount(step3 / 2))}</p> : null}
-                <p className="mt-3 text-xs text-slate-400">{labels.arboun.replace('{fee}', content.arbounFee)}</p>
+                <p className="text-4xl font-bold tabular-nums">{amount(total)} <span className="text-base font-normal">{currency}</span></p>
               </div>
-              <button type="button" onClick={() => { setQty({}); setExtraClasses(0); setPrepay(false); setPromoCode(''); setSelectedPackageId(null); }} className="mt-5 min-h-[44px] w-full rounded-xl border border-white/20 text-sm hover:bg-white/10">{labels.clear}</button>
+              <button type="button" onClick={() => { setQty({}); setExtraClasses(0); setPrepay(false); setSelectedPackageId(null); }} className="mt-5 min-h-[44px] w-full rounded-xl border border-white/20 text-sm hover:bg-white/10">{labels.clear}</button>
             </aside>
           </section>
         ) : null}

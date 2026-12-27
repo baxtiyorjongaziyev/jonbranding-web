@@ -3,6 +3,7 @@
 import { clientsLabel, CLIENTS_COUNT, FOUNDED_YEAR, PROJECTS_COUNT, projectsLabel, yearsLabel, yearsOfExperience } from '@/lib/company-facts';
 import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
 import { geminiGenerateContent } from '@/lib/integrations/gemini-api';
+import { parseLlmJson } from '@/lib/llm-json';
 
 export const SITE = 'https://www.jonbranding.uz';
 /** LinkedIn chegarasi 3000; ikki til + havola + xeshteglar uchun. */
@@ -101,9 +102,7 @@ export function assemblePost(uz: string, ru: string, hashtags: string[], link: s
 }
 
 export function parsePost(reply: string, link: string): LinkedInPost {
-  const json = reply.match(/\{[\s\S]*\}/)?.[0];
-  if (!json) throw new Error('Gemini javobi JSON emas');
-  const data = JSON.parse(json) as { uz?: unknown; ru?: unknown; hashtags?: unknown };
+  const data = parseLlmJson<{ uz?: unknown; ru?: unknown; hashtags?: unknown }>(reply);
   const tags = Array.isArray(data.hashtags) ? data.hashtags.map(String) : [];
   return assemblePost(String(data.uz ?? '').trim(), String(data.ru ?? '').trim(), tags, link);
 }
@@ -122,7 +121,7 @@ export async function generatePost(source: PostSource, previousIssues: PostIssue
 }
 
 const BANNED_VERB = /yarat(?:amiz|ib\s+beramiz|ib\s+berdik|dik)/i;
-const PERCENT = /\d+(?:[.,]\d+)?\s?(?:%|процент|foiz)/i;
+const PERCENT = /\d\s?(?:%|процент|foiz)/i;
 const CYRILLIC = /[а-яё]/i;
 
 /** Bitta muammo bo'lsa ham post chiqmaydi: qoralama + Telegram. */

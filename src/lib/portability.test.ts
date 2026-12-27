@@ -26,8 +26,8 @@ describe('hosting portability', () => {
     expect(offenders).toEqual([]);
   });
 
-  it("libsql faqat web transport orqali (@libsql/client/web)", () => {
-    const offenders = files.filter((f) => /from\s+['"]@libsql\/client['"]/.test(read(f)));
+  it("production site storage must go through the Oisha API", () => {
+    const offenders = files.filter((f) => /@libsql\/client|TURSO_(?:DATABASE_URL|AUTH_TOKEN)/.test(read(f)));
     expect(offenders).toEqual([]);
   });
 

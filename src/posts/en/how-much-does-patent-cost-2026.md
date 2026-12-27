@@ -12,13 +12,13 @@ One of the most important questions for entrepreneurs: "**How much will it cost 
 ## What Are the Costs?
 
 Payments during trademark registration in Uzbekistan can be broken down into three main parts:
-1. **Initial Check (Expert Check)**
+1. **Initial Check**
 2. **Government Fees (Application and Certificate)**
 3. **Agency Service (Professional Support)**
 
 ### 1. Initial Check (Step 0)
 Before submitting documents, it's critical to ensure your brand is "clean." If your brand is similar to an existing one, state fees **will not be refunded**.
-- **Cost:** 2 × BRV (~880,000 UZS).
+- **Cost:** 2 × BRV (880,000 UZS).
 
 ### 2. Government Fees (2026)
 The BRV in Uzbekistan is **440,000 UZS**.
@@ -28,13 +28,13 @@ The BRV in Uzbekistan is **440,000 UZS**.
 ### 3. Agency Service (Jon Branding)
 We handle all technical and legal aspects of the process, saving you time and stress. Our price is fixed and does not increase.
 - **Standard procedure (7 months):** 5,000,000 UZS.
-- **Expedited procedure (10–20 days):** 7,000,000 UZS.
+- **Expedited procedure (20–40 days):** 7,000,000 UZS.
 
 > **Important:** At Jon Branding, there are no hidden fees. Our fixed agency price guarantees your peace of mind.
 
 ## How Can You Save Money?
 
-The biggest "savings" is submitting correctly **the first time**. A mistaken application costs you not only money, but **7–9 months of your time**. Working with a professional patent attorney is a safe investment.
+The biggest "savings" is submitting correctly **the first time**. A mistaken application costs you not only money, but **7 months of your time**. Working with a professional patent attorney is a safe investment.
 
 ## Want to Know the Exact Price?
 

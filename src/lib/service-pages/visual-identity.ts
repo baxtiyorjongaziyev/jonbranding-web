@@ -89,13 +89,13 @@ export const VISUAL_IDENTITY_PAGE: ServicePageContent = {
 
   proof: {
     title: 'Firma uslubini ishlab chiqqan loyihalarimiz',
-    lead: 'Yagona vizual tizim brendning bozor qiymatini va mijozlar ishonchini bir necha barobar oshiradi.',
+    lead: 'Yagona vizual tizim bilan brend har bir tashuvchida birdek taniladi.',
     chips: ['Den Aroma', 'Perfona', 'Fidda', 'Barakah', 'Almaz Shoes', 'Zayyan', 'Savod', 'Arfadel'],
     quotes: [quoteFrom('Perfona'), quoteFrom('Barakah')].filter((q): q is NonNullable<typeof q> => q !== null),
   },
 
   process: {
-    title: `Firma uslubi qanday yaratiladi — ${visualIdentity.duration}`,
+    title: `Firma uslubi qanday ishlab chiqiladi — ${visualIdentity.duration}`,
     steps: [
       { title: 'Brif va tahlil', desc: 'Biznes maqsadlari, raqobatchilar va auditoriyani o‘rganamiz.' },
       { title: 'Vizual konsepsiya', desc: 'Ranglar palitrasi, shrift juftliklari va grafik elementlar taklif qilinadi.' },

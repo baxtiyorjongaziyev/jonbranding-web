@@ -43,7 +43,7 @@ Study the market. Who are your competitors?
 Choosing a name is an extremely responsible process. A good name:
 *   Is memorable and easy to pronounce.
 *   Indicates your activity.
-*   Has available domains (`.uz`, `.com`) and social media handles.
+*   Has available domains (.uz, .com) and social media handles.
 *   Is legally clean (not taken by another brand).
 
 ### Step 5: Create a brand identity

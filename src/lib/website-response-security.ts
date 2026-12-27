@@ -15,8 +15,30 @@ export function strictScriptSrc(csp: string, nonce: string): string | null {
 }
 
 /**
- * Phase 1 of the nonce migration: stamp a fresh nonce on every script in an HTML response and
- * announce the strict policy as Report-Only. The enforced policy is untouched. Pages are
+ * The gateway inserts inline GA config and a first-party script after the Worker
+ * has returned HTML. Only allow inline scripts stamped by this Worker and the
+ * site's actual local script paths. External vendors keep the original allowlist.
+ * This prevents the gateway from starting analytics before the cookie choice.
+ */
+function restrictProductionScripts(request: Request, headers: Headers, nonce: string) {
+  const { origin } = new URL(request.url);
+  if (origin !== 'https://jonbranding.uz' && origin !== 'https://www.jonbranding.uz') return;
+  const policy = headers.get('Content-Security-Policy');
+  if (!policy) return;
+  const directives = policy.split(';').map(part => part.trim());
+  if (directives.some(part => /^script-src-elem\s/i.test(part))) return;
+  const scripts = directives.find(part => /^script-src\s/i.test(part));
+  if (!scripts) return;
+  const sources = scripts.split(/\s+/).slice(1).flatMap(source => {
+    if (source === "'self'") return [`${origin}/_next/`, `${origin}/cdn-cgi/`, `${origin}/sw.js`];
+    if (source === "'unsafe-inline'") return [`'nonce-${nonce}'`];
+    return [source];
+  });
+  headers.set('Content-Security-Policy', `${policy}; script-src-elem ${sources.join(' ')}`);
+}
+
+/**
+ * Stamp a fresh nonce on every script and keep strict-dynamic in Report-Only. Pages are
  * static/ISR, so the nonce is added here at the edge, after the cache, never at render time.
  * A 304 carries no new nonce: the browser keeps the headers stored with the cached body.
  * Without HTMLRewriter (Node, Vitest, Vercel) the response passes through unchanged.
@@ -28,6 +50,7 @@ function withScriptNonce(request: Request, response: Response, headers: Headers,
   const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
   const scriptSrc = strictScriptSrc(csp, nonce);
   if (!scriptSrc) return null;
+  restrictProductionScripts(request, headers, nonce);
   headers.set('Content-Security-Policy-Report-Only', scriptSrc);
   headers.delete('content-length');
   const stamp = { element(element: { setAttribute(name: string, value: string): unknown }) { element.setAttribute('nonce', nonce); } };

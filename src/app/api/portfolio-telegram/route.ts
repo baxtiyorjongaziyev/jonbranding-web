@@ -6,13 +6,13 @@ import { listSubfolders, listFiles, downloadFileBuffer } from '@/lib/google-driv
 import { parsePortfolioMetadata } from '@/lib/gemini';
 import { safeCompare } from '@/lib/security';
 import { isAuthorizedCronRequest } from '@/lib/cron-auth';
-import { getDb } from '@/lib/firebase-admin';
+import { portfolioQueue, type QueuedGroup } from '@/lib/portfolio-queue';
 import { portfolioDocId } from '@/lib/portfolio-dedup';
 import { logger } from '@/lib/logger';
 
 export const maxDuration = 60;
 
-const QUEUE = 'telegram_portfolio_queue';
+type Queue = Awaited<ReturnType<typeof portfolioQueue>>;
 const TG_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 
 /** Albomning qolgan rasmlari yetib kelishi uchun kutiladigan vaqt. */
@@ -36,15 +36,6 @@ type ChannelPost = {
   chat: { id: number; username?: string };
   photo?: { file_id: string; width: number }[];
 };
-
-type QueuedGroup = {
-  caption: string;
-  photos: string[];
-  updatedAt: number;
-  processed?: boolean;
-  claimedAt?: number | null;
-};
-
 
 /** Drive papka nomlari post nomiga aniq mos kelmaydi, shuning uchun yumshoq solishtirish. */
 function normalizeForMatch(value: string) {
@@ -117,25 +108,26 @@ async function imagesFromTelegram(fileIds: string[]) {
  * Bir nechta webhook chaqiruvi bitta albomni baravar ko'rishi mumkin — faqat
  * bittasi ishlov berishi uchun tranzaksiya bilan "band qilamiz".
  */
-async function claimGroup(key: string): Promise<QueuedGroup | null> {
-  const ref = getDb().collection(QUEUE).doc(key);
-
-  return getDb().runTransaction(async (tx) => {
-    const snapshot = await tx.get(ref);
-    if (!snapshot.exists) return null;
-
-    const data = snapshot.data() as QueuedGroup;
+async function claimGroup(queue: Queue, key: string): Promise<QueuedGroup | null> {
+  return queue.change(key, (data) => {
+    if (!data) return null;
     if (data.processed) return null;
     if (data.claimedAt && Date.now() - data.claimedAt < CLAIM_TTL_MS) return null;
     if (Date.now() - data.updatedAt < ALBUM_SETTLE_MS - 1000) return null;
 
-    tx.update(ref, { claimedAt: Date.now() });
-    return data;
+    return { claimedAt: Date.now() };
   });
 }
 
-async function publishGroup(key: string, group: QueuedGroup) {
-  const ref = getDb().collection(QUEUE).doc(key);
+async function draftGroup(queue: Queue, key: string, group: QueuedGroup) {
+  const ref = {
+    update: (changes: Record<string, string | boolean | null>) =>
+      queue.change(key, (current) => {
+        if (!current || current.updatedAt !== group.updatedAt)
+          throw new Error('Album changed during processing');
+        return changes;
+      }),
+  };
 
   try {
     // Post matnidan barqaror ID — portfolio-bot ham aynan shu ID'ni hisoblaydi,
@@ -147,15 +139,19 @@ async function publishGroup(key: string, group: QueuedGroup) {
     }
 
     // Rasmlarni yuklashdan oldin tekshiramiz — bekorga upload qilmaslik uchun.
-    const already = await sanity.fetch<string | null>('*[_id == $id][0]._id', { id: docId });
+    const draftId = 'drafts.' + docId;
+    const already = await sanity.fetch<string | null>('*[_id in $ids][0]._id', { ids: [docId, draftId] });
     if (already) {
-      await ref.update({ processed: true, skippedReason: 'bu post allaqachon joylangan' });
+      await ref.update({ processed: true, skippedReason: 'hujjat mavjud' });
       return { title: group.caption.slice(0, 60), status: 'skipped' };
     }
 
     const meta = await parsePortfolioMetadata(group.caption);
     if (!meta.isPortfolioCase) {
-      await ref.update({ processed: true, skippedReason: 'portfolio keys emas (kontent/reklama/maslahat posti)' });
+      await ref.update({
+        processed: true,
+        skippedReason: 'portfolio keys emas (kontent/reklama/maslahat posti)',
+      });
       return { title: meta.title, status: 'skipped', reason: 'Not a portfolio case' };
     }
 
@@ -163,22 +159,30 @@ async function publishGroup(key: string, group: QueuedGroup) {
 
     const existing = await sanity.fetch<{
       _id: string;
+      _type: string;
       tags?: string[];
       results?: Array<{ _key: string; metric: string; value: string }>;
       description?: string;
       coverImage?: { asset?: { _ref?: string } };
       galleryImages?: Array<{ _key?: string; asset?: { _ref?: string } }>;
     } | null>(
-      '*[_type == "portfolio" && slug.current == $slug && !(_id in $duplicateIds)][0] { _id, tags, results, description, coverImage, galleryImages }',
+      '*[_type == "portfolio" && slug.current == $slug && !(_id in $duplicateIds) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))][0]',
       { slug, duplicateIds: DUPLICATE_PORTFOLIO_IDS }
     );
+
+    if (
+      existing &&
+      (await sanity.fetch<boolean>('defined(*[_id == $id][0])', { id: 'drafts.' + existing._id }))
+    ) {
+      throw new Error('Existing editorial draft requires review');
+    }
 
     let images = await imagesFromDrive(meta.title, meta.client);
     const source = images.length > 0 ? 'drive' : 'telegram';
     if (images.length === 0) images = await imagesFromTelegram(group.photos);
 
     if (images.length === 0 && !existing) {
-      await ref.update({ processed: true, skippedReason: 'rasm topilmadi' });
+      await ref.update({ claimedAt: null, lastError: 'rasm topilmadi' });
       return { title: meta.title, status: 'failed', reason: 'Na Drive papkasi, na postda rasm topilmadi' };
     }
 
@@ -195,6 +199,7 @@ async function publishGroup(key: string, group: QueuedGroup) {
       }
     }
 
+    if (images.length && !assets.length) throw new Error('Image upload failed');
     if (existing) {
       // Mavjud portfolio boyitiladi (enrich)
       const patchData: Record<string, any> = {};
@@ -227,7 +232,9 @@ async function publishGroup(key: string, group: QueuedGroup) {
       }
 
       // Teglar
-      const mergedTags = Array.from(new Set([...(existing.tags || []), ...(meta.tags || [])])).filter(Boolean);
+      const mergedTags = Array.from(new Set([...(existing.tags || []), ...(meta.tags || [])])).filter(
+        Boolean
+      );
       if (mergedTags.length > 0 && mergedTags.length !== (existing.tags || []).length) {
         patchData.tags = mergedTags;
       }
@@ -235,7 +242,9 @@ async function publishGroup(key: string, group: QueuedGroup) {
       // Natijalar
       const currentResults = existing.results || [];
       const existingMetrics = new Set(currentResults.map((r) => r.metric.toLowerCase().trim()));
-      const newResults = (meta.results || []).filter((r) => !existingMetrics.has(r.metric.toLowerCase().trim()));
+      const newResults = (meta.results || []).filter(
+        (r) => !existingMetrics.has(r.metric.toLowerCase().trim())
+      );
       if (newResults.length > 0) {
         patchData.results = [
           ...currentResults,
@@ -248,22 +257,30 @@ async function publishGroup(key: string, group: QueuedGroup) {
       }
 
       // Tavsif
-      if (!existing.description || (meta.description && meta.description.length > existing.description.length)) {
+      if (
+        !existing.description ||
+        (meta.description && meta.description.length > existing.description.length)
+      ) {
         patchData.description = meta.description;
       }
 
       if (Object.keys(patchData).length > 0) {
-        await sanity.patch(existing._id).set(patchData).commit();
+        // create fails on a race with an editor. Never patch a published document.
+        const copy: Record<string, unknown> = { ...existing };
+        for (const field of ['_id', '_rev', '_createdAt', '_updatedAt', '_system']) delete copy[field];
+        await sanity.create({ ...copy, ...patchData, _type: 'portfolio', _id: 'drafts.' + existing._id });
       }
-
-      await ref.update({ processed: true, sanityId: existing._id, action: 'enriched' });
-      return { title: meta.title, status: `enriched (${source})`, imageCount: images.length };
+      const changed = Object.keys(patchData).length > 0;
+      await ref.update({
+        processed: true,
+        sanityId: changed ? 'drafts.' + existing._id : existing._id,
+        action: changed ? 'draft' : 'unchanged',
+      });
+      return { title: meta.title, status: changed ? 'draft' : 'unchanged', imageCount: images.length };
     }
 
-    // `createIfNotExists` — ikkala tizim baravar ishga tushsa ham ikkinchisi
-    // mavjud hujjatni qaytaradi, yangisini yaratmaydi.
     const created = await sanity.createIfNotExists({
-      _id: docId,
+      _id: draftId,
       _type: 'portfolio',
       title: meta.title,
       slug: { _type: 'slug', current: slug },
@@ -277,17 +294,19 @@ async function publishGroup(key: string, group: QueuedGroup) {
         _key: `gallery_${i}`,
         asset: { _type: 'reference', _ref: id },
       })),
-      results: meta.results.map((item, i) => ({ _key: `result_${i}`, metric: item.metric, value: item.value })),
+      results: meta.results.map((item, i) => ({
+        _key: `result_${i}`,
+        metric: item.metric,
+        value: item.value,
+      })),
       featured: false,
-      publishedAt: new Date().toISOString(),
     });
 
     await ref.update({ processed: true, sanityId: created._id });
-    return { title: meta.title, status: `created (${source})`, imageCount: images.length };
-  } catch (error) {
-    // Band qilishni bo'shatamiz — keyingi urinish (yoki cron) qayta ko'radi.
-    await ref.update({ claimedAt: null, lastError: error instanceof Error ? error.message : String(error) });
-    return { title: group.caption.slice(0, 60), status: 'failed', reason: error instanceof Error ? error.message : String(error) };
+    return { title: meta.title, status: `draft (${source})`, imageCount: images.length };
+  } catch {
+    await ref.update({ claimedAt: null, lastError: 'Portfolio draft failed' });
+    return { status: 'failed' };
   }
 }
 
@@ -301,102 +320,93 @@ async function handleWebhook(request: NextRequest) {
   if ((post.chat.username ?? '').toLowerCase() !== channel) return NextResponse.json({ ok: true });
 
   const key = post.media_group_id ?? `msg_${post.chat.id}_${post.message_id}`;
-  const ref = getDb().collection(QUEUE).doc(key);
+  const queue = await portfolioQueue();
   const caption = post.caption ?? post.text ?? '';
   const largest = post.photo?.length ? post.photo.reduce((a, b) => (a.width > b.width ? a : b)) : null;
 
-  await getDb().runTransaction(async (tx) => {
-    const snapshot = await tx.get(ref);
-    const existing = snapshot.exists ? (snapshot.data() as QueuedGroup) : null;
-
+  await queue.change(key, (existing) => {
     const photos = existing?.photos ?? [];
     if (largest && !photos.includes(largest.file_id)) photos.push(largest.file_id);
 
-    tx.set(
-      ref,
-      {
-        caption: caption.length > (existing?.caption.length ?? 0) ? caption : existing?.caption ?? '',
-        photos,
-        updatedAt: Date.now(),
-        processed: existing?.processed ?? false,
-        claimedAt: existing?.claimedAt ?? null,
-      },
-      { merge: true }
-    );
+    return {
+      caption: caption.length > (existing?.caption.length ?? 0) ? caption : (existing?.caption ?? ''),
+      photos,
+      updatedAt: Date.now(),
+      processed: existing?.processed ?? false,
+      claimedAt: existing?.claimedAt ?? null,
+    };
   });
 
   // Albomning qolgan rasmlarini kutamiz, keyin bandlab ishlov beramiz.
   await sleep(ALBUM_SETTLE_MS);
 
-  const group = await claimGroup(key);
+  const group = await claimGroup(queue, key);
   if (!group) return NextResponse.json({ ok: true });
   if (group.caption.trim().length < 20) {
-    await ref.update({ processed: true, skippedReason: 'matn juda qisqa' });
+    await queue.change(key, (current) =>
+      current?.updatedAt === group.updatedAt ? { processed: true, skippedReason: 'matn juda qisqa' } : null
+    );
     return NextResponse.json({ ok: true });
   }
 
-  const result = await publishGroup(key, group);
+  const result = await draftGroup(queue, key, group);
+  if (result.status === 'failed') return NextResponse.json({ ok: false }, { status: 500 });
   return NextResponse.json({ ok: true, result });
 }
 
 /** Zaxira: webhook o'tkazib yuborgan yozuvlarni kunlik cron yoki qo'lda tozalaydi. */
 async function handleSweep() {
   const cutoff = Date.now() - 2 * 60 * 1000;
-  const snapshot = await getDb()
-    .collection(QUEUE)
-    .where('processed', '==', false)
-    .limit(5)
-    .get();
-
+  const queue = await portfolioQueue();
   const results = [];
-  for (const doc of snapshot.docs) {
-    const data = doc.data() as QueuedGroup;
+  for (const { id, data } of await queue.pending()) {
     if (data.updatedAt > cutoff) continue;
     if (data.caption.trim().length < 20) {
-      await doc.ref.update({ processed: true, skippedReason: 'matn juda qisqa' });
+      await queue.change(id, (current) =>
+        current?.updatedAt === data.updatedAt ? { processed: true, skippedReason: 'matn juda qisqa' } : null
+      );
       continue;
     }
-    const group = await claimGroup(doc.id);
-    if (group) results.push(await publishGroup(doc.id, group));
+    const group = await claimGroup(queue, id);
+    if (group) results.push(await draftGroup(queue, id, group));
   }
 
-  return NextResponse.json({ success: true, swept: results.length, results });
+  const success = !results.some((result) => result.status === 'failed');
+  return NextResponse.json({ success, swept: results.length, results }, { status: success ? 200 : 500 });
 }
 
-function isAuthorizedSweep(request: NextRequest) {
-  return isAuthorizedCronRequest(request);
-}
-
-function missingConfig() {
-  return ['TELEGRAM_BOT_TOKEN', 'SANITY_TOKEN', 'GEMINI_API_KEY'].filter((key) => !process.env[key]);
+async function dispatch(request: NextRequest, post: boolean) {
+  const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+  const header = request.headers.get('x-telegram-bot-api-secret-token');
+  const webhook = post && secret && header && safeCompare(header, secret);
+  if (!webhook && !isAuthorizedCronRequest(request)) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
+  const missing = ['TELEGRAM_BOT_TOKEN', 'SANITY_TOKEN', 'GEMINI_API_KEY', 'PORTFOLIO_FIREBASE_JSON'].filter(
+    (key) => !process.env[key]?.trim()
+  );
+  if (missing.length) {
+    return NextResponse.json(
+      { success: false, error: 'Sozlanmagan: ' + missing.join(', ') },
+      { status: 500 }
+    );
+  }
+  try {
+    return webhook ? await handleWebhook(request) : await handleSweep();
+  } catch (error) {
+    const message =
+      error instanceof Error && /^Portfolio (OAuth|queue (query|read|write)) [0-9]{3}$/.test(error.message)
+        ? error.message
+        : 'Portfolio queue failed';
+    logger.error('[portfolio-telegram]', message);
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
+  }
 }
 
 export async function POST(request: NextRequest) {
-  const missing = missingConfig();
-  if (missing.length > 0) {
-    return NextResponse.json({ success: false, error: `Sozlanmagan: ${missing.join(', ')}` }, { status: 500 });
-  }
-
-  const webhookSecret = process.env.TELEGRAM_WEBHOOK_SECRET;
-  const headerSecret = request.headers.get('x-telegram-bot-api-secret-token');
-
-  if (webhookSecret && headerSecret && safeCompare(headerSecret, webhookSecret)) {
-    return handleWebhook(request);
-  }
-
-  if (!isAuthorizedSweep(request)) {
-    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-  }
-  return handleSweep();
+  return dispatch(request, true);
 }
 
 export async function GET(request: NextRequest) {
-  const missing = missingConfig();
-  if (missing.length > 0) {
-    return NextResponse.json({ success: false, error: `Sozlanmagan: ${missing.join(', ')}` }, { status: 500 });
-  }
-  if (!isAuthorizedSweep(request)) {
-    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-  }
-  return handleSweep();
+  return dispatch(request, false);
 }

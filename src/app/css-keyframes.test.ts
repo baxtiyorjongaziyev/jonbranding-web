@@ -10,9 +10,11 @@ import { describe, expect, it } from 'vitest';
  * Yo'llar literal: yangi CSS fayl qo'shilsa, birinchi test uni shu ro'yxatga qo'shishni talab qiladi.
  */
 const STYLESHEETS: Record<string, string> = {
+  'components/sections/home-snowfall.module.css': readFileSync('src/components/sections/home-snowfall.module.css', 'utf8'),
   'app/globals.css': readFileSync('src/app/globals.css', 'utf8'),
   'app/atelier.css': readFileSync('src/app/atelier.css', 'utf8'),
   'app/[lang]/pro-preview/pro-preview.module.css': readFileSync('src/app/[lang]/pro-preview/pro-preview.module.css', 'utf8'),
+  'app/[lang]/xizmatlar/veb-sayt/studio.module.css': readFileSync('src/app/[lang]/xizmatlar/veb-sayt/studio.module.css', 'utf8'),
 };
 
 const TAILWIND_ANIMATIONS = new Set(['spin', 'ping', 'pulse', 'bounce']);

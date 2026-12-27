@@ -5,7 +5,7 @@ import { getDictionary, Locale } from '@/lib/dictionaries';
 import PortfolioListClient from '@/components/portfolio-list-client';
 import { getPageAlternates } from '@/lib/seo';
 
-export const revalidate = 86400;
+export const revalidate = 21600;
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -23,7 +23,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   };
 
   const descriptions = {
-    uz: "Markaziy Osiyodagi premium brendlar uchun yaratilgan brend-strategiyalar, logotip, firma uslubi va sotuvchi qadoq dizayni keyslari.",
+    uz: "Markaziy Osiyodagi premium brendlar uchun ishlab chiqilgan brend-strategiyalar, logotip, firma uslubi va sotuvchi qadoq dizayni keyslari.",
     ru: "Реальные кейсы брендинга, дизайна упаковки и логотипов для лидеров рынка в Центральной Азии с окупаемостью инвестиций.",
     en: "Real-world branding, packaging, and logo design case studies for market leaders in Central Asia with proven ROI.",
     zh: "中亚市场领导者的真实品牌、包装和标志设计案例研究，具有经证实的投资回报率。",
@@ -113,7 +113,7 @@ export default async function PortfolioPage(props: Props) {
           
           <p className="text-base md:text-lg text-[#4B5563] leading-relaxed max-w-2xl mx-auto font-medium">
             {safeLang === 'uz'
-              ? '15 daqiqalik Brand Auditda sizning mahsulotingizni qanday premium qilishni rejalashtiramiz.'
+              ? '20 daqiqalik Brand Auditda sizning mahsulotingizni qanday premium qilishni rejalashtiramiz.'
               : safeLang === 'ru'
                 ? 'Реальные результаты ребрендинга и создания продающей визуальной упаковки лидеров рынка.'
                 : safeLang === 'zh'

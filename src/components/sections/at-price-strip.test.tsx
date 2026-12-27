@@ -17,7 +17,7 @@ describe('home price strip', () => {
       'service-logo',
       'service-visual-identity',
       'service-packaging',
-      'packages',
+      'offer-standard',
     ]);
     for (const id of ['logo', 'visual-identity', 'packaging']) {
       const service = services.find((s) => s.id === id);

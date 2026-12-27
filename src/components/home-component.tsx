@@ -1,5 +1,6 @@
 'use client';
 import type { FC } from 'react';
+import type { Locale } from '@/lib/i18n/locale';
 import dynamic from 'next/dynamic';
 import { useMemo, useCallback } from 'react';
 import { selectHomePortfolioProjects, portfolioYear } from '@/lib/portfolio-presentation';
@@ -13,6 +14,7 @@ import AtManifesto from '@/components/sections/at-manifesto';
 import AtServices from '@/components/sections/at-services';
 import AtPatentCta from '@/components/sections/at-patent-cta';
 import AtPriceStrip from '@/components/sections/at-price-strip';
+import FreeOffer from '@/components/sections/free-offer';
 
 // ── Skeleton placeholder ──────────────────────────────────────────────────────
 import SectionSkeleton from '@/components/ui/section-skeleton';
@@ -65,7 +67,7 @@ const AtStickyCta = dynamic(() => import('@/components/sections/at-sticky-cta'),
 // ─────────────────────────────────────────────────────────────────────────────
 
 const HomeComponent: FC<{
-  lang: string;
+  lang: Locale;
   dictionary: {
     trustedBy: { eyebrow: string; pause: string; resume: string };
     [section: string]: any;
@@ -73,7 +75,8 @@ const HomeComponent: FC<{
   comparisons?: any[];
   testimonials?: any[];
   portfolioProjects?: any[];
-}> = ({ lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [] }) => {
+  solutions?: React.ReactNode;
+}> = ({ lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [], solutions }) => {
   // Bosh sahifadagi barcha tugmalar bitta taklifga olib boradi — "20 daqiqalik bepul
   // maslahat" (konversiya auditi, K-3). Avval "Maslahatga yozilish" tugmasi
   // "Ariza qoldirish" (loyiha) formasini ochardi.
@@ -98,6 +101,7 @@ const HomeComponent: FC<{
         .filter((p: any) => p.coverImage)
         .map((p: any) => ({
           src: p.coverImage,
+          slug: p.slug,
           name: p.title?.split(':')[0] || p.client,
           year: portfolioYear(p.publishedAt),
         })),
@@ -123,6 +127,11 @@ const HomeComponent: FC<{
       <AtManifesto lang={lang} />
       <AtServices onOpen={open} lang={lang} dictionary={dictionary.atelier} />
       <AtPriceStrip lang={lang} dictionary={dictionary.priceStrip} />
+      {/* Narxni ko'rib, qaysi biri kerakligini bilmagan odam uchun: maslahatga tayyor bo'lmasa, o'zi tekshirib ko'radi. */}
+      <div className="bg-white px-5 py-14 sm:px-8 md:py-20">
+        <FreeOffer kind="diagnostics" placement="bosh_sahifa" lang={lang} />
+      </div>
+      {solutions}
       <AtPatentCta lang={lang} dictionary={dictionary.patentCta} />
 
       {/* ── Below-the-fold (lazy) ── */}

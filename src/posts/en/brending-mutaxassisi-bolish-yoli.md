@@ -1,5 +1,5 @@
 ---
-title: "9 Years of Experience: What is the Path to Becoming a Branding Specialist?"
+title: "8+ Years of Experience: What is the Path to Becoming a Branding Specialist?"
 description: "The field of branding may seem glamorous from the outside, but what lies beneath? Get to know the secrets of this field through the personal experience of the founder of Jon.Branding."
 date: "2025-07-27"
 author: "Bakhtiyorjon Gaziyev"
@@ -9,7 +9,7 @@ imageHint: "expert journey path"
 
 ## It's not just "drawing pretty pictures"
 
-Often, people think that a branding specialist is a designer who just draws logos. My 9 years of experience have shown that the logo is just the tip of the iceberg. Branding is a complex field at the intersection of strategy, psychology, marketing, and design. How is this path traveled?
+Often, people think that a branding specialist is a designer who just draws logos. My 8+ years of experience have shown that the logo is just the tip of the iceberg. Branding is a complex field at the intersection of strategy, psychology, marketing, and design. How is this path traveled?
 
 ### The Beginning: From Designer to Strategist
 Like many, I began my career as a graphic designer. I created logos, business cards, and banners for clients. But soon, one question began to trouble me: "Why do some logos 'work' while others don't?".
@@ -22,7 +22,7 @@ After that, I began to study marketing, business strategies, psychology, and neu
 
 The work of a branding specialist is not limited to sitting in Adobe Illustrator. The process of a typical project looks something like this:
 
-1.  **In-depth client interview (Briefing):** We spend 2-3 hours listening to the client's business, goals, problems, and dreams. It's like a session with a psychologist.
+1.  **In-depth client interview (Briefing):** We listen closely to the client's business, goals, problems, and dreams. It's like a session with a psychologist.
 2.  **Market analysis:** We spend hours studying competitors' websites, social media, and advertisements. We analyze their strengths and weaknesses.
 3.  **Strategy development:** Based on the collected information, we create the brand platform: its positioning, archetype, tone of voice. At this stage, we often don't touch the design at all.
 4.  **Visual concepts:** Only after the strategy is clear do we start thinking about the design. We create dozens of sketches and "mood boards".

@@ -22,22 +22,21 @@ O'zbekistonda har yili minglab yangi tadbirkorlik subyektlari ro'yxatdan o'tadi.
 
 O'zbekistonda jarayon odatda quyidagi tartibda kechadi:
 
-### 1-bosqich: Ekspertiza (Check)
-Hujjatlarni topshirishdan oldin, sizning brendingiz boshqa brendlar bilan o'xshash emasligini tekshirish kerak. Bu **0-bosqich** deb ham ataladi. 
-> [!TIP]
-> Bizning [Patent Kalkulyatorimizda](/uz/xizmatlar/patent-kalkulyatori) ushbu xizmatni tanlab, dastlabki tekshiruvni amalga oshirishingiz mumkin.
+### 1-bosqich: Dastlabki tekshiruv
+Hujjatlarni topshirishdan oldin, sizning brendingiz boshqa brendlar bilan o'xshash emasligini tekshirish kerak. Bu **0-bosqich** deb ham ataladi.
+> **Maslahat:** Bizning [Patent Kalkulyatorimizda](/uz/xizmatlar/patent-kalkulyatori) ushbu xizmatni tanlab, dastlabki tekshiruvni amalga oshirishingiz mumkin.
 
 ### 2-bosqich: Ariza topshirish
 Adliya vazirligi huzuridagi Intellektual mulk markaziga ariza beriladi. Shu bosqichda birinchi davlat boji to'lanadi.
 
 ### 3-bosqich: Davlat ekspertizasi
-Mutaxassislar sizning brendingizni 7-9 oy davomida (oddiy tartibda) o'rganib chiqishadi. Agar sizga tezroq kerak bo'lsa, **Tezkor tartibda (10-20 kun)** ro'yxatdan o'tkazish imkoniyati mavjud.
+Mutaxassislar sizning brendingizni oddiy tartibda 7 oy davomida o'rganib chiqishadi. Agar sizga tezroq kerak bo'lsa, **Tezkor tartibda (20–40 kun)** ro'yxatdan o'tkazish imkoniyati mavjud.
 
 ## Narxlar va Bojlar (2026)
 
 2026-yil holatiga ko'ra, O'zbekistonda BHM (Bazaviy hisoblash miqdori) **440 000 so'm**ni tashkil etadi. 
 
-- **Yuridik shaxslar uchun:** Ariza topshirish (Step 1) ~2,640,000 so'm (1 ta klass uchun).
+- **Yuridik shaxslar uchun:** Ariza topshirish 2,640,000 so'm (1 ta klass uchun).
 - **Agentlik xizmati:** Jon Branding orqali professional hamrohlik — **5 000 000 so'm** (oddiy) yoki **7 000 000 so'm** (tezkor).
 
 ## Xulosa

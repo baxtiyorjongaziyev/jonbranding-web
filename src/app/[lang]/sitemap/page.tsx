@@ -3,6 +3,8 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { getPageAlternates, pageTitle } from '@/lib/seo';
+import { solutionLinks } from '@/lib/solutions/catalog';
+import { getLocalizedPath } from '@/lib/i18n/locale';
 import { Home, List, PenSquare, Rss, Settings, Package, BrainCircuit, ScanText, Paintbrush, Fingerprint, Book, Truck, Target } from 'lucide-react';
 import fs from 'fs';
 import path from 'path';
@@ -90,10 +92,12 @@ const SitemapPage = async (props: Props) => {
         { href: '/xizmatlar/brandbook', label: t.links?.brandbook || 'Brendbuk', icon: Book },
         { href: '/xizmatlar/qadoq-dizayni', label: t.links?.packaging_design || 'Qadoq dizayni', icon: Package },
         { href: '/xizmatlar/car-wrap-design', label: t.links?.car_wrap_design || 'Creative Car Wrap Design', icon: Truck },
+        { href: '/xizmatlar/veb-sayt', label: dictionary.websiteDevelopment.title, icon: Target },
         { href: '/xizmatlar/targeting', label: t.links?.targeting || 'Targeting reklama', icon: Target },
         { href: '/xizmatlar', label: t.links?.services_prices || 'Xizmatlar va narxlar', icon: List },
         { href: '/brand-strategy', label: t.links?.brand_strategy || 'Brend strategiyasi', icon: BrainCircuit },
         { href: '/xizmatlar/patent-kalkulyatori', label: t.links?.patent_calculator || 'Patent kalkulyatori', icon: PenSquare },
+        ...solutionLinks(lang as Locale).map(link => ({ ...link, icon: List })),
       ],
     },
     {
@@ -127,7 +131,7 @@ const SitemapPage = async (props: Props) => {
                   {section.links.map((link, linkIndex) => (
                     <li key={linkIndex}>
                       <Link
-                        href={`/${lang}${link.href}`}
+                        href={getLocalizedPath(lang as Locale, link.href)}
                         className="group flex items-start gap-2 text-gray-700 hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-sm"
                         aria-label={link.label}
                       >

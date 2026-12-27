@@ -1,0 +1,2 @@
+# LF on every OS: tests and shell scripts read these files byte for byte.
+* text=auto eol=lf

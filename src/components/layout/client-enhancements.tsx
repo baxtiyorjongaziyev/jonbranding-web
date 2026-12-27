@@ -1,11 +1,10 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { pageview } from '@/lib/analytics/gtag';
 import { Toaster } from '@/components/ui/toaster';
-import { trackCtaClick, trackEvent } from '@/lib/analytics';
+import { trackCtaClick, trackEvent, trackMetaPageView } from '@/lib/analytics';
 import LeadModal from '@/components/sales/lead-modal';
 import { getSalesContent } from '@/lib/sales-content';
 
@@ -42,22 +41,17 @@ const PwaInstaller = dynamic(() => import('@/components/pwa/pwa-installer'), {
 function AnalyticsTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const isFirstRunRef = useRef(true);
 
   useEffect(() => {
-    // Birinchi yuklanishdagi page_view'ni GA loader'ining `config` chaqiruvi yuboradi;
-    // bu yerda faqat client-side navigatsiyalar — aks holda page_view ikki marta.
-    const isInitialLoad = isFirstRunRef.current;
-    isFirstRunRef.current = false;
+    // GA4 Enhanced Measurement handles browser history after the loader's one config.
+    // Do not send a second page_view on client-side navigations.
+    trackMetaPageView();
     const run = () => {
-      const url = pathname + (searchParams.toString() ? `?${searchParams.toString()}` : '');
-      if (!isInitialLoad) pageview(url);
       trackEvent({
         action: 'page_viewed',
         category: 'Page',
         label: pathname,
         page_path: pathname,
-        page_location: url,
       });
     };
 
@@ -113,6 +107,7 @@ export default function ClientEnhancements({
   // Taqdimot sahifasi: chat widget, popup va mobil nav slaydlar ustiga
   // tushib, ekran ulashuvda ko'rinib qoladi.
   const isDeck = pathnameWithoutLocale === '/credentials' || pathnameWithoutLocale.startsWith('/credentials/');
+  const isPricing = /^\/narxlar\/?$/.test(pathnameWithoutLocale);
   const isTeamBook = /^\/(?:mahsulot-kitobi|sotuv-texnikalari)\/?$/.test(pathnameWithoutLocale);
 
   // One contextual form owns website CTAs; the external widget keeps call tracking.
@@ -196,11 +191,11 @@ export default function ClientEnhancements({
       <Toaster />
       {leadRequest && <LeadModal open onClose={() => setLeadRequest(null)} presetService={leadRequest.service} source={leadRequest.source} intent={leadRequest.intent} lang={lang} />}
       {quickActionsReady && tabNotificationMessage && <TabNotification message={tabNotificationMessage} />}
-      {quickActionsReady && !isDeck && !isTeamBook && headerDictionary && <MobileNavBar lang={lang} dictionary={headerDictionary} />}
+      {quickActionsReady && !isDeck && !isPricing && !isTeamBook && headerDictionary && <MobileNavBar lang={lang} dictionary={headerDictionary} />}
       {quickActionsReady && !isDeck && <PwaInstaller lang={lang} dictionary={pwaDictionary} installRequest={installRequest} />}
       {enhancementsReady && !isDeck && <CookieConsentBanner />}
       {enhancementsReady && !isDeck && <OishaWidget lang={lang} chatRequest={chatRequest} />}
-      {enhancementsReady && !isDeck && !isTeamBook && <ProactiveTrigger lang={lang} />}
+      {enhancementsReady && !isDeck && !isPricing && !isTeamBook && <ProactiveTrigger lang={lang} />}
 
     </>
   );

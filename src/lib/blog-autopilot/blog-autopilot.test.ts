@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CLIENTS_COUNT, PROJECTS_COUNT } from '@/lib/company-facts';
 import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
+import markdownIndex from '@/lib/blog-markdown-index.json';
 import { buildPrompt, generateArticle, parseArticle } from './generate';
 import { pingIndexNow } from './indexing';
 import { markdownToPortableText } from './portable-text';
@@ -40,6 +41,47 @@ describe('quality gate', () => {
     expect(extra("Narxi 5 000 000 so'm.")).toContain('INVENTED_PRICE');
   });
 
+  const withLine = (line: string) => codes(goodArticle({ content: `${goodArticle().content}\n\n${line}` }));
+
+  // 2026-12: avtomat neymingni 7–15 kun, brendbukni 3–8 hafta deb yozgan edi (rasmiysi 10 va 7 kun).
+  it.each([
+    'Neyming jarayoni odatda 7 dan 15 ish kunigacha vaqt oladi.',
+    'Brendbuk tayyorlash 3 haftadan 8 haftagacha davom etadi.',
+    'Brendbuk muddati 3 hafta – 2 oy.',
+    'Firma uslubini ishlab chiqish odatda bir necha hafta vaqt oladi.',
+    'Tezkor patent 10–20 kunda tayyor bo‘ladi.',
+    'Tovar belgisini oddiy tartibda ro‘yxatdan o‘tkazish 7-9 oy davom etadi.',
+    'POSM dizayni 3 kundan 7 kungacha vaqt oladi.',
+  ])('rejects a timeline that differs from the price list: %s', (line) => {
+    expect(withLine(line)).toContain('WRONG_DURATION');
+  });
+
+  it.each([
+    'Neyming 10 kun vaqt oladi.',
+    'Brendbukning o‘zi 7 kunda tayyor bo‘ladi.',
+    'Neyming va logotip bilan birga paketda jami muddat 20–45 kun.',
+    'Tovar belgisi oddiy tartibda 7 oy, tezkor tartibda 20–40 kunda ro‘yxatdan o‘tadi, muddat shunga qarab tanlanadi.',
+    'Vobler oyoqchasi qancha vaqt xizmat qiladi? Odatda ikki oy.',
+  ])('accepts official timelines and unrelated periods: %s', (line) => {
+    expect(withLine(line)).toEqual([]);
+  });
+
+  it('checks the FAQ question together with its answer', () => {
+    const faq = [...goodArticle().faq, { question: 'Neyming qancha vaqt oladi?', answer: 'Odatda 10 dan 15 ish kunigacha.' }];
+    expect(codes(goodArticle({ faq }))).toContain('WRONG_DURATION');
+  });
+
+  it.each([
+    ['Nom esda qoladigan bo mezon bo‘lishi shart.', 'GARBLED'],
+    ['Arzon plyonka tez ko mevalib ketadi.', 'GARBLED'],
+    ['Xaridor aynan 3 soniyada qaror qiladi.', 'INVENTED_STAT'],
+    ['Ranglar orasida yetmish foizlik farq bo‘lsin.', 'INVENTED_STAT'],
+    ['Bu usul sotuv natijasini kafolatlaydi.', 'GUARANTEE'],
+    ['<div class="cta">Aloqa</div>', 'RAW_HTML'],
+  ])('rejects %s', (line, code) => {
+    expect(withLine(line)).toContain(code);
+  });
+
   it('requires length, FAQ, answer-first, service link', () => {
     const result = codes(goodArticle({ content: '## Sarlavha\n\nQisqa matn.', faq: [] }));
     expect(result).toEqual(expect.arrayContaining(['TOO_SHORT', 'FAQ_MISSING', 'ANSWER_FIRST', 'NO_SERVICE_LINK']));
@@ -55,10 +97,10 @@ describe('quality gate', () => {
 });
 
 describe('topics', () => {
-  it('covers all 8 services with a /xizmatlar link and unique ids', () => {
-    expect(TOPIC_CLUSTERS.map((c) => c.id)).toHaveLength(8);
+  it('covers all 9 services with a /xizmatlar link and unique ids', () => {
+    expect(TOPIC_CLUSTERS.map((c) => c.id)).toHaveLength(9);
     expect(new Set(TOPIC_CLUSTERS.map((c) => c.serviceHref))).toEqual(
-      new Set(['logo-dizayni', 'qadoq-dizayni', 'patent', 'brandbook', 'neyming', 'firmenniy-stil', 'posm-materiallar', 'car-wrap-design'].map((slug) => `/xizmatlar/${slug}`)),
+      new Set(['logo-dizayni', 'qadoq-dizayni', 'patent', 'brandbook', 'neyming', 'firmenniy-stil', 'posm-materiallar', 'car-wrap-design', 'targeting'].map((slug) => `/xizmatlar/${slug}`)),
     );
     const ids = allTopics().map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -70,6 +112,39 @@ describe('topics', () => {
     expect(isDuplicateTopic(first, [{ title: first.title }])).toBe(true);
     const next = pickTopic([{ autopilotTopicId: first.id }], new Date('2026-12-01T04:00:00Z'))!;
     expect(next.id).not.toBe(first.id);
+  });
+
+  it('recognizes the intent of older Uzbek guides despite different titles', () => {
+    const topics = allTopics();
+    for (const id of ['neyming-1', 'neyming-2', 'neyming-8', 'car-wrap-4', 'brendbuk-1', 'firma-uslubi-1', 'firma-uslubi-3', 'patent-1', 'patent-8']) {
+      const topic = topics.find((item) => item.id === id)!;
+      expect(isDuplicateTopic(topic, markdownIndex.uz), id).toBe(true);
+      expect(isDuplicateTopic(topic, []), id).toBe(false);
+      expect(isDuplicateTopic(topicFromTitle(topic.title), markdownIndex.uz), id).toBe(true);
+    }
+  });
+
+  it('keeps separate questions and industry-specific guides available', () => {
+    const topics = allTopics();
+    for (const id of ['neyming-3', 'brendbuk-2', 'brendbuk-4', 'patent-2', 'patent-soha-3']) {
+      expect(isDuplicateTopic(topics.find((item) => item.id === id)!, markdownIndex.uz), id).toBe(false);
+    }
+    expect(isDuplicateTopic(topicFromTitle('Brendbuk narxi'), markdownIndex.uz)).toBe(false);
+  });
+
+  it('does not treat the same industry angle of another service as a duplicate', () => {
+    const angles = allTopics().filter((t) => t.id.includes('-soha-'));
+    for (const topic of angles) {
+      const others = angles.filter((other) => other.clusterId !== topic.clusterId).map((other) => ({ title: other.title }));
+      expect(isDuplicateTopic(topic, others), topic.id).toBe(false);
+      expect(isDuplicateTopic(topic, [{ title: topic.title }]), topic.id).toBe(true);
+    }
+  });
+
+  it('maps every seed title given manually to its own cluster', () => {
+    for (const cluster of TOPIC_CLUSTERS) {
+      for (const seed of cluster.seeds) expect(topicFromTitle(seed).clusterId, seed).toBe(cluster.id);
+    }
   });
 
   it('rotates clusters day by day and returns null when exhausted', () => {
@@ -91,6 +166,8 @@ describe('generation helpers', () => {
     expect(prompt).toContain('polka');
     expect(prompt).toContain(`${CLIENTS_COUNT}+`);
     expect(prompt).toContain(HREF);
+    expect(prompt).toContain('neyming — 10 kun');
+    expect(prompt).toContain('tezkor — 20–40 kun');
   });
 
   it('parses JSON reply defensively', () => {
@@ -105,6 +182,26 @@ describe('generation helpers', () => {
     expect(blocks[0].children.some((c) => c.marks.includes('strong'))).toBe(true);
     expect(blocks.slice(2).map((b) => b.listItem)).toEqual(['bullet', 'bullet', 'number']);
     expect(blocks.slice(2).map((b) => b.children.map((c) => c.text).join(''))).toEqual(['bir', 'ikki', 'birinchi']);
+  });
+
+  // Bir marta tozalash yetmaydi: ichki teg o'chsa, tashqi bo'laklar yangi teg bo'lib yig'iladi.
+  it.each([
+    '<scr<script>x</script>ipt>alert(1)</script>',
+    '<ifr<iframe></iframe>ame src="https://example.com"></iframe>',
+    '<<b>script>alert(1)</script >',
+    '<script>alert(1)</script\t\n bar>',
+  ])('leaves no HTML behind when tags are nested: %s', (html) => {
+    const text = markdownToPortableText(`Boshi ${html} oxiri`).flatMap((block) => block.children.map((child) => child.text)).join('');
+    expect(text).not.toMatch(/<\/?[a-z]/i);
+    expect(text.startsWith('Boshi ') && text.endsWith('oxiri')).toBe(true);
+  });
+
+  // Den Aroma keysida iframe, script va tugma HTML'i ekranda kod bo'lib chiqqan edi.
+  it('never turns HTML, code ticks or GitHub alerts into visible text', () => {
+    const blocks = markdownToPortableText(
+      'Boshi.\n\n<div style="padding:56% 0 0 0"><iframe src="https://player.vimeo.com/video/1"></iframe></div>\n<script src="x.js"></script>\n<button onclick="go()">Bosing</button>\n\n> [!TIP]\n> `.uz` domenini oling.\n\n5 < 7 va 9 > 3',
+    );
+    expect(blocks.map((b) => b.children.map((c) => c.text).join(''))).toEqual(['Boshi.', '.uz domenini oling.', '5 < 7 va 9 > 3']);
   });
 });
 
@@ -167,6 +264,12 @@ describe('Gemini model zaxirasi', () => {
 });
 
 describe('markdownToPortableText — blog migration features', () => {
+  it('keeps a stray opening bracket out of the link text', () => {
+    const [block] = markdownToPortableText('Qarang [[logotip](/xizmatlar/logo-dizayni)].');
+    expect(block.markDefs.map((def) => def.href)).toEqual(['/xizmatlar/logo-dizayni']);
+    expect(block.children.map((child) => child.text)).toEqual(['Qarang [', 'logotip', '].']);
+  });
+
   it('handles quotes, italics, h4, nested lists, tables and skips comments/rules', () => {
     const md = [
       '<!-- real-cases -->',

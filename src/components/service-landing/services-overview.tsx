@@ -17,8 +17,7 @@ type Props = {
 const ServicesOverview: FC<Props> = ({ lang, copy, currency }) => {
   const content = getSalesContent(lang);
   const faqs = buildOverviewFaqs(lang, copy, currency);
-  // docs/NARXLAR.md: paketlar VIP, PREMIUM, STANDART tartibida — arzonidan boshlab ko'rsatamiz.
-  const packages = [...content.packages].reverse();
+  const packages = [...content.packages].sort((a,b)=>a.price.localeCompare(b.price));
 
   return (
     <section className="bg-white py-16 sm:py-24" aria-labelledby="services-overview">
@@ -29,7 +28,7 @@ const ServicesOverview: FC<Props> = ({ lang, copy, currency }) => {
         <p className="mt-4 text-lg text-gray-700">{copy.intro}</p>
 
         <h3 className="mt-10 text-xl font-bold text-[#0A0B0E]">{copy.packagesTitle}</h3>
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {packages.map((p) => (
             <div key={p.name} className="rounded-2xl border border-gray-200 p-6">
               <p className="text-sm font-semibold text-gray-600">{p.name}</p>

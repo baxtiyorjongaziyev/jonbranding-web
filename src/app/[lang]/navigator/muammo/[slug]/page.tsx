@@ -88,31 +88,6 @@ export default async function PainPresentationPage(props: { params: Promise<{ sl
           </div>
         </div>
 
-        {/* Case Studies / Proof */}
-        <div className="space-y-6 pt-8">
-          <h2 className="text-3xl font-bold text-slate-900 text-center">Xuddi shunday holatdagi natijalar</h2>
-          <Card className="bg-slate-900 text-white overflow-hidden border-0">
-            <div className="grid grid-cols-1 md:grid-cols-2">
-              <div className="p-8 sm:p-12 space-y-6 flex flex-col justify-center">
-                <div className="space-y-2">
-                  <div className="text-blue-400 font-semibold">B2B Xizmat ko'rsatish</div>
-                  <h3 className="text-2xl font-bold">1 oyda marginani 15% ga oshirish</h3>
-                </div>
-                <p className="text-slate-300 leading-relaxed">
-                  Mijozlar doimiy chegirma so'rashidan charchagan kompaniya o'zining "qiymat taklifi"ni o'zgartirdi. Sotuv skriptiga kiritilgan kichik o'zgarish orqali narx tushirmasdan sotishga erishildi.
-                </p>
-              </div>
-              <div className="bg-slate-800 flex items-center justify-center p-8 border-l border-slate-700/50">
-                 {/* Placeholder for case study visual */}
-                 <div className="text-center text-slate-500">
-                    <div className="text-6xl mb-2">📈</div>
-                    <div className="font-medium">Natija vizualizatsiyasi (grafik)</div>
-                 </div>
-              </div>
-            </div>
-          </Card>
-        </div>
-
         {/* CTAs */}
         <div className="pt-12 grid grid-cols-1 sm:grid-cols-2 gap-6">
           <Button asChild size="lg" className="h-16 text-lg bg-blue-900 hover:bg-blue-800">

@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
-import { locales, localeNames, setLocaleCookie } from '@/lib/i18n/locale';
+import { locales, localeNames, setLocaleCookie, switchLocalePath } from '@/lib/i18n/locale';
 import type { Locale } from '@/lib/i18n/locale';
 import { UzFlagIcon } from './icons/uz-flag';
 import { RuFlagIcon } from './icons/ru-flag';
@@ -49,6 +49,10 @@ const useHover = () => {
   return { open, handleOpen, handleClose, handleContentMouseEnter, setOpen };
 };
 
+const languageLabels: Record<Locale, string> = {
+  uz: 'Tilni o‘zgartirish', ru: 'Сменить язык', en: 'Change language', zh: '更改语言',
+};
+
 const localeIcons: Record<Locale, React.FC<{ className?: string }>> = {
   uz: UzFlagIcon,
   ru: RuFlagIcon,
@@ -73,16 +77,8 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ lang, isInverted = 
 
   const handleLanguageChange = (newLocale: Locale) => {
     setLocaleCookie(newLocale);
-    const currentPathWithoutLocale = pathname.startsWith(`/${lang}/`) 
-      ? pathname.substring(`/${lang}`.length) 
-      : (pathname === `/${lang}` ? '/' : pathname);
-    
-    // For Uzbek, we want prefix-less root
-    const newPath = newLocale === 'uz' 
-      ? (currentPathWithoutLocale || '/')
-      : `/${newLocale}${currentPathWithoutLocale === '/' ? '' : currentPathWithoutLocale}`;
-      
-    router.push(newPath || '/');
+    const { search, hash } = window.location;
+    router.push(switchLocalePath(newLocale, pathname, search, hash));
     setOpen(false);
   };
   
@@ -107,14 +103,15 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ lang, isInverted = 
     return (
       <Button
         variant="ghost"
+        aria-label={languageLabels[lang]}
         className={cn(
             "h-11 min-w-11 px-2 sm:px-4 w-auto justify-start gap-1 sm:gap-2 font-semibold !ring-0 !ring-offset-0 !outline-none !shadow-none rounded-full",
             triggerTone
         )}
         style={{ border: 'none', boxShadow: 'none' }}
       >
-        <UzFlagIcon />
-        <span className="hidden sm:inline">O‘zbekcha</span>
+        <CurrentLangIcon />
+        <span className="hidden sm:inline">{localeNames[lang]}</span>
         <ChevronsUpDown className="ml-1 h-4 w-4 shrink-0 opacity-50" />
       </Button>
     );
@@ -127,7 +124,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ lang, isInverted = 
             variant="ghost"
             role="combobox"
             aria-expanded={open}
-            aria-label="Tilni o'zgartirish / Change language"
+            aria-label={languageLabels[lang]}
             className={cn(
                 "h-11 min-w-11 px-2 sm:px-4 w-auto justify-start gap-1 sm:gap-2 font-semibold !ring-0 !ring-offset-0 !outline-none !shadow-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full",
                 triggerTone

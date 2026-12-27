@@ -7,6 +7,7 @@ import { ArrowRight, Lock, Share2, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ContactModal from '@/components/contact-modal';
 import { event as gtagEvent } from '@/lib/analytics/gtag';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 
 type Type = '01' | '19';
 
@@ -148,7 +149,7 @@ const RESULTS: Record<ResultKey, {
     subtitle: 'Sizning tabiiy kuchingiz — yangi imkoniyat va harakatni boshlash. Siz hayajon va tezlik bilan yashaysiz, boshqalar hali o‘ylab turganda siz allaqachon yo‘lda bo‘lasiz.',
     strengthsIntro: 'Sizda tabiiy ravishda kuchli:',
     strengths: ['Sotuv va muzokara', 'Networking', 'Yangi loyiha boshlash', 'Tez qaror qabul qilish', 'Risk olish', 'Imkoniyatni ko‘ra bilish'],
-    rolesIntro: 'Bu uslub bilan siz eng ko‘p qiymatni shu rollarda yaratasiz:',
+    rolesIntro: 'Bu uslub bilan siz eng ko‘p qiymatni shu rollarda berasiz:',
     roles: ['Founder', 'Business Development', 'Sales', 'Closer', 'Marketing', 'Partnership', 'Creative Lead'],
     slowdownsIntro: 'Lekin bu kuch bir narsani yashiradi:',
     slowdowns: ['Tizim, nazorat va yakunlash sizni tez charchatishi mumkin — g‘oya 10 ta, lekin oxirigacha yetgani 2 ta bo‘lishi mumkin. Buning oqibati: mijozlar tushib qoladi, sifat notekis bo‘ladi, jamoa sizdan keyingi qadamni kutib qoladi.'],
@@ -161,7 +162,7 @@ const RESULTS: Record<ResultKey, {
     subtitle: 'Sizda 0.1 kuchli, lekin kerak bo‘lganda tizim bilan ham ishlay olasiz — bu sizni ancha moslashuvchan qiladi.',
     strengthsIntro: 'Sizda tabiiy ravishda kuchli:',
     strengths: ['Yangi imkoniyatlarni sezish', 'Tez qaror qabul qilish', 'Muzokara va savdo', 'Kerak bo‘lsa tizim bilan ham ishlash'],
-    rolesIntro: 'Bu uslub bilan siz eng ko‘p qiymatni shu rollarda yaratasiz:',
+    rolesIntro: 'Bu uslub bilan siz eng ko‘p qiymatni shu rollarda berasiz:',
     roles: ['Founder', 'Business Development', 'Sales', 'Marketing', 'Partnership'],
     slowdownsIntro: 'Lekin bu kuch bir narsani yashiradi:',
     slowdowns: ['Katta tizim va uzoq nazoratga vaqt sarflash sizni charchatadi — shuning uchun ko‘pincha yaxshi jarayonlar boshlab, oxirigacha etkazilmay qoladi.'],
@@ -174,7 +175,7 @@ const RESULTS: Record<ResultKey, {
     subtitle: 'Siz tizim, nazorat va struktura tarafida kuchliroqsiz, lekin tashabbus ham qila olasiz — bu kamdan-kam uchraydigan muvozanat.',
     strengthsIntro: 'Sizda tabiiy ravishda kuchli:',
     strengths: ['Tizimlashtirish', 'Operatsion boshqaruv', 'Deadline va nazorat', 'Kerak bo‘lsa tashabbus ko‘rsatish'],
-    rolesIntro: 'Bu uslub bilan siz eng ko‘p qiymatni shu rollarda yaratasiz:',
+    rolesIntro: 'Bu uslub bilan siz eng ko‘p qiymatni shu rollarda berasiz:',
     roles: ['COO', 'Integrator', 'Project Manager', 'Operations', 'Finance'],
     slowdownsIntro: 'Lekin bu kuch bir narsani yashiradi:',
     slowdowns: ['Ba’zan yangi imkoniyatlarga sekinroq kirishasiz — raqamlar va tartib hali aniq bo‘lmagan g‘oyani "yo‘q" deb qaytarib yuborishi mumkin.'],
@@ -187,7 +188,7 @@ const RESULTS: Record<ResultKey, {
     subtitle: 'Sizning tabiiy kuchingiz — tartibsizlikni tizimga aylantirish. Boshqalar tartibsizlikdan qochsa, siz aynan shu yerda ishlaysiz — va yaxshi ishlaysiz.',
     strengthsIntro: 'Sizda tabiiy ravishda kuchli:',
     strengths: ['Tizimlashtirish', 'Operatsion boshqaruv', 'Deadline', 'Nazorat', 'SOP', 'Moliya va raqam', 'Yakunlash'],
-    rolesIntro: 'Bu uslub bilan siz eng ko‘p qiymatni shu rollarda yaratasiz:',
+    rolesIntro: 'Bu uslub bilan siz eng ko‘p qiymatni shu rollarda berasiz:',
     roles: ['COO', 'Integrator', 'Project Manager', 'Finance', 'Operations', 'Administrator', 'Quality Control'],
     slowdownsIntro: 'Lekin bu kuch bir narsani yashiradi:',
     slowdowns: ['Juda ko‘p analiz qilib, yangi imkoniyatlarga sekin kirishingiz mumkin — raqam va tizim to‘liq aniq bo‘lgunicha "yo‘q" deb javob berish odat bo‘lib qolishi mumkin, va shu payt raqobatchi tezroq harakat qiladi.'],
@@ -423,7 +424,7 @@ const StyleTestPage: FC = () => {
             {copied ? 'Nusxalandi!' : 'Testni ulashish'}
           </Button>
           <Button asChild size="lg" className="w-full sm:w-auto h-14 rounded-full text-base font-bold">
-            <Link href={`/${lang}/aloqa`}>
+            <Link href={getLocalizedPath(lang as Locale, '/aloqa')}>
               Jamoamni tahlil qilish
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>

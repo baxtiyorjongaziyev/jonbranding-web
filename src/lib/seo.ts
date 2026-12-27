@@ -88,7 +88,7 @@ const SERVICE_CATALOG: readonly ServiceCatalogEntry[] = [
   {
     path: '/xizmatlar/neyming',
     names: {
-      uz: 'Neyming — brend nomi yaratish',
+      uz: 'Neyming — brend nomini tanlash',
       ru: 'Нейминг — разработка названия',
       en: 'Brand naming',
       zh: '品牌命名',
@@ -115,7 +115,7 @@ const SERVICE_CATALOG: readonly ServiceCatalogEntry[] = [
   {
     path: '/xizmatlar/brandbook',
     names: {
-      uz: 'Brendbuk yaratish',
+      uz: 'Brendbuk ishlab chiqish',
       ru: 'Разработка брендбука',
       en: 'Brand guidelines',
       zh: '品牌手册',
@@ -157,6 +157,7 @@ const SERVICE_CATALOG: readonly ServiceCatalogEntry[] = [
       zh: '车身广告设计',
     },
   },
+  { path: '/xizmatlar/veb-sayt', names: { uz: 'Veb-sayt ishlab chiqish', ru: 'Разработка сайтов', en: 'Website development', zh: '网站开发' } },
   { path: '/xizmatlar/targeting', names: { uz: 'Targeting reklama', ru: 'Таргетированная реклама', en: 'Targeted advertising', zh: '定向广告' } },
 ];
 
@@ -184,6 +185,7 @@ export function getSiteEntityGraph(locale: Locale) {
         priceRange: '$$$',
         address: {
           '@type': 'PostalAddress',
+          streetAddress: "Shahrisabz ko'chasi 25, Mirobod tumani",
           addressLocality: 'Tashkent',
           addressRegion: 'Toshkent',
           postalCode: '100000',
@@ -191,8 +193,8 @@ export function getSiteEntityGraph(locale: Locale) {
         },
         geo: {
           '@type': 'GeoCoordinates',
-          latitude: 41.2995,
-          longitude: 69.2401,
+          latitude: 41.305274,
+          longitude: 69.281826,
         },
         openingHoursSpecification: {
           '@type': 'OpeningHoursSpecification',

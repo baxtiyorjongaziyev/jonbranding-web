@@ -17,7 +17,7 @@ describe('SEO operational assets', () => {
     expect(llms).toContain('https://www.jonbranding.uz/expert-tekshiruv');
     expect(llms).toContain('8 000 000');
     expect(llms).toContain('10 000 000');
-    expect(llms).toContain('20 000 000');
+    expect(llms).toContain('22 000 000');
     expect(llms).toContain('@baxtiyorjongaziyev');
     expect(llms).toContain('https://www.jonbranding.uz/feed.xml');
     expect(llms).toContain('https://www.jonbranding.uz/blog');

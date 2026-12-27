@@ -26,6 +26,12 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
   X-Content-Type-Options: nosniff
 
+# Chek-list PDF'lari faqat formada telefon qoldirgan odamga ochiladi (src/lib/pdf-access.ts).
+/magnets/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff

@@ -7,7 +7,8 @@ describe('portfolio presentation', () => {
     const input = ['other', 'den-aroma-brend-transformatsiyasi', 'fidda-by-sevara-kumush-brendi', 'boyarin', 'arfadel', 'enros', 'beyaz', 'unrelated']
       .map((slug) => ({ slug, coverImage: '/old.jpg', category: 'naming', publishedAt: '2024-03-01' }));
     const selected = selectHomePortfolioProjects(input);
-    expect(selected).toHaveLength(6);
+    expect(selected).toHaveLength(5);
+    expect(selected.some((p) => p.slug === 'beyaz')).toBe(false);
     expect(selected[0].slug).toBe('den-aroma-brend-transformatsiyasi');
     expect(selected[0].coverImage).toBe('/images/cms/denaroma-hozir.webp');
     expect(selected[0].publishedAt).toBe('2024-03-01');
@@ -30,6 +31,14 @@ describe('portfolio presentation', () => {
     expect(cleanPortfolioTitle('Enros — Nom, Logo, Firma uslubini ishlab chiqdik.', 'Enros', 'enros')).toBe('Enros');
     expect(cleanPortfolioTitle('Sarmilk loyihasi haqida 🧈', 'Sarmilk', 'sarmilk')).toBe('Sarmilk');
     expect(cleanPortfolioTitle('Shirona Café & Bakery - Naming, Logo, Firma uslubi, Brandbook, Patent', 'Shirona', 'shirona')).toBe('Shirona Café & Bakery');
+  });
+  it('normalizes null tags from Sanity to an empty array', () => {
+    const project = {
+      ...(getPortfolioFallback('uz', 'boyarin') as PortfolioProject),
+      slug: 'custom-case',
+      tags: null as any,
+    };
+    expect(presentPortfolioProject(project).tags).toEqual([]);
   });
   it('normalizes missing categoryLabel from project category', () => {
     const project = {

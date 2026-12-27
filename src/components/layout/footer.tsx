@@ -23,6 +23,7 @@ type Dictionary = {
     naming: string;
     brandbook: string;
     packaging_design: string;
+    webDevelopment?: string;
     targeting?: string;
     logo_design: string;
     corporate_style: string;
@@ -113,6 +114,9 @@ const Footer: FC<{ lang: string, dictionary: Dictionary, contacts?: SiteContacts
             <h3 className="text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">{copy.solutions}</h3>
             <ul className="space-y-4 text-sm text-gray-400">
               <li><Link href={getLocalizedPath('/xizmatlar/qadoq-dizayni')} className="hover:text-white transition-colors">{copy.packaging_design}</Link></li>
+              {copy.webDevelopment && (
+                <li><Link href={getLocalizedPath('/xizmatlar/veb-sayt')} className="hover:text-white transition-colors">{copy.webDevelopment}</Link></li>
+              )}
               {copy.targeting && (
                 <li><Link href={getLocalizedPath('/xizmatlar/targeting')} className="hover:text-white transition-colors">{copy.targeting}</Link></li>
               )}

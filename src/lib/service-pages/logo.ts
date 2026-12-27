@@ -92,7 +92,7 @@ export const LOGO_PAGE: ServicePageContent = {
   },
 
   process: {
-    title: `Logotip qanday yaratiladi — ${logo.duration}`,
+    title: `Logotip qanday ishlab chiqiladi — ${logo.duration}`,
     steps: [
       { title: 'Brif', desc: 'Biznes, auditoriya, raqobatchilar va sizga yoqadigan/yoqmaydigan uslublar haqida suhbat.' },
       { title: 'Tahlil', desc: 'Kategoriyadagi raqobatchilar logotiplari va ajralib turish yo‘nalishlari.' },

@@ -25,7 +25,7 @@ Har bir rang o'ziga xos ma'no va hissiyotlarni uyg'otadi. Brendingiz uchun rang 
 3.  **Raqobatchilaringizni tahlil qiling:** Raqobatchilaringiz qanday ranglardan foydalanayotganini o'rganing. Siz ulardan ajralib turishingiz kerak, lekin toifangizga yot bo'lgan ranglardan ham qoching.
 4.  **60-30-10 qoidasidan foydalaning:** Muvaffaqiyatli ranglar palitrasi odatda uchta rangdan iborat bo'ladi:
     *   **60% Asosiy rang:** Brendingizning asosiy hissiyotini ifodalaydi.
-    *   **30% Ikkinchi darajali rang:** Asosiy rangni to'ldiradi va kontrast yaratadi.
+    *   **30% Ikkinchi darajali rang:** Asosiy rangni to'ldiradi va kontrast beradi.
     *   **10% Aktsent rang:** E'tiborni tortish, harakatga chaqirish (CTA) tugmalari uchun ishlatiladi.
 
 Unutmang, ranglar brendingizning eng kuchli va esda qolarli elementlaridan biridir. Ularni strategik jihatdan to'g'ri tanlash orqali siz o'z brendingizni sezilarli darajada kuchaytira olasiz.

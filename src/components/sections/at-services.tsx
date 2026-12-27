@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { getSalesContent } from '@/lib/sales-content';
 import type { FC } from 'react';
 import { useRef } from 'react';
@@ -9,7 +11,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface Props { onOpen: () => void; lang?: string; dictionary?: any; }
+interface Props { onOpen: () => void; lang?: Locale; dictionary?: any; }
 interface ServiceItem { num: string; name: string; desc: string; time: string; }
 
 const HEADING: Record<string, { h: string; italic: string; sub: string; desc: string }> = {
@@ -75,6 +77,15 @@ const AtServices: FC<Props> = ({ lang = 'uz', dictionary }) => {
             <span>{sectionLabel}</span>
           </span>
           <p className="text-[var(--at-ink-2)] text-sm leading-[1.55]">{sectionDescription}</p>
+          {dictionary?.services_overview_link && (
+            <Link
+              href={getLocalizedPath(lang, '/xizmatlar')}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--at-accent)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--at-accent)]"
+            >
+              {dictionary.services_overview_link}
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          )}
         </div>
       </div>
 
@@ -82,7 +93,7 @@ const AtServices: FC<Props> = ({ lang = 'uz', dictionary }) => {
         {SERVICES.map((s, i) => (
           <Link
             key={s.num}
-            href={`/${lang}/narxlar#service-${['visual-identity', 'brandbook', 'packaging'][i]}`}
+            href={getLocalizedPath(lang, `/narxlar#service-${['visual-identity', 'brandbook', 'packaging'][i]}`)}
             className="service-row group block w-full border-b border-[var(--at-line)] cursor-pointer text-left hover:bg-[var(--at-paper)] transition-[background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--at-accent)]"
           >
             <div

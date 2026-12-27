@@ -1,8 +1,11 @@
 import { Metadata } from 'next';
+import TopicLinks from '@/components/sections/topic-links';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import BrandbookClient from './brandbook-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
+import RelatedSolutions from '@/components/service-landing/related-solutions';
 import { BRANDBOOK_PAGE } from '@/lib/service-pages/brandbook';
+import { BRANDBOOK_PAGE_RU } from '@/lib/service-pages/ru/brandbook';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
 import { fetchServiceWorks } from '@/lib/service-pages/works';
 import { pageTitle } from '@/lib/seo';
@@ -31,16 +34,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Page(props: Props) {
   const { lang } = await props.params;
+  const isRich = lang === 'uz' || lang === 'ru';
+  const content = lang === 'ru' ? BRANDBOOK_PAGE_RU : BRANDBOOK_PAGE;
   const [dictionary, works] = await Promise.all([
     getDictionary(lang as Locale),
-    lang === 'uz' ? fetchServiceWorks(BRANDBOOK_PAGE.serviceKey, lang) : Promise.resolve([]),
+    isRich ? fetchServiceWorks(content.serviceKey, lang) : Promise.resolve([]),
   ]);
 
   const fill = (v: string) => fillServiceTokens(v, lang, 'brandbook', dictionary.serviceFacts?.currency ?? '');
   const facts = dictionary.brandbookPage.facts;
   const labels = dictionary.serviceFacts;
-  const isUz = lang === 'uz';
-  const localizedFaqs = !isUz && facts && labels ? buildServiceFaqs(lang as Locale, 'brandbook', facts, labels) : undefined;
+  const localizedFaqs = !isRich && facts && labels ? buildServiceFaqs(lang as Locale, 'brandbook', facts, labels) : undefined;
 
   return (
     <>
@@ -49,20 +53,24 @@ export default async function Page(props: Props) {
         path="/xizmatlar/brandbook"
         name={dictionary.header.brandbook}
         description={fill(dictionary.brandbookPage.metadata.description)}
-        faqs={isUz ? BRANDBOOK_PAGE.faqs : localizedFaqs}
+        faqs={isRich ? content.faqs : localizedFaqs}
         faqLang={lang as Locale}
       />
       {/* Uzbek-first: batafsil sahifa avval o'zbekchada. */}
-      {isUz ? (
-        <ServiceLanding content={BRANDBOOK_PAGE} works={works} />
+      {isRich ? (
+        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'}>
+          <RelatedSolutions lang={lang as Locale} topic="brandbook" />
+        </ServiceLanding>
       ) : (
         <>
           <BrandbookClient lang={lang as Locale} translations={dictionary.brandbookPage} />
+          <RelatedSolutions lang={lang as Locale} topic="brandbook" />
           {facts && labels && (
             <LocalizedServiceFacts lang={lang as Locale} serviceId="brandbook" copy={facts} labels={labels} />
           )}
         </>
       )}
+      <TopicLinks lang={lang} topic="brandbook" />
     </>
   );
 }

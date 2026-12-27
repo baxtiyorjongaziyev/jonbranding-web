@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FALLBACK_PORTFOLIO } from './portfolio-fallbacks';
-import { buildCaseTitle, caseBrandName, validateCaseTitle } from './case-naming';
+import { buildCaseTitle, caseBrandName, caseSeoTitle, validateCaseTitle } from './case-naming';
+import { presentPortfolioProject } from './portfolio-presentation';
 
 describe('keys nomlari standarti', () => {
   it('builds titles in every language', () => {
@@ -38,5 +39,29 @@ describe('keys nomlari standarti', () => {
       for (const p of projects) bySlug.set(p.slug, (bySlug.get(p.slug) ?? new Set()).add(p.client));
     }
     for (const [slug, brands] of bySlug) expect([slug, brands.size]).toEqual([slug, 1]);
+  });
+});
+
+describe('Google sarlavhasi (caseSeoTitle)', () => {
+  const base = { ...FALLBACK_PORTFOLIO.uz[0], metaTitle: undefined, client: 'Doctor Fresh' };
+  const balm = presentPortfolioProject({ ...base, slug: 'doctor-fresh', category: 'packaging', title: 'Doctor Fresh — balzam idishlari' });
+  const catalog = presentPortfolioProject({ ...base, slug: 'doctor-fresh-katalog', category: 'corporate-style', title: 'Doctor Fresh — mahsulot katalogi' });
+
+  it("bitta brendning ikki keysi har tilda farqlanadi, kartochkada esa brend qoladi", () => {
+    expect([balm.title, catalog.title]).toEqual(['Doctor Fresh', 'Doctor Fresh']);
+    expect(caseSeoTitle(balm, 'uz')).toBe('Doctor Fresh — balzam idishlari');
+    expect(caseSeoTitle(catalog, 'uz')).toBe('Doctor Fresh — mahsulot katalogi');
+    expect(caseSeoTitle(balm, 'ru')).toBe('Doctor Fresh — дизайн упаковки');
+    expect(caseSeoTitle(catalog, 'ru')).toBe('Doctor Fresh — фирменный стиль');
+    expect(caseSeoTitle(catalog, 'zh')).toBe('Doctor Fresh — 企业形象');
+  });
+
+  it('sahifa sarlavhani qayta tayyorlasa ham ish turi yo\'qolmaydi', () => {
+    expect(caseSeoTitle(presentPortfolioProject(catalog), 'uz')).toBe('Doctor Fresh — mahsulot katalogi');
+  });
+
+  it('metaTitle ustun; standartga mos bo\'lmagan sarlavha kategoriyadan yasaladi', () => {
+    expect(caseSeoTitle({ ...balm, metaTitle: "Qo'lda yozilgan" }, 'uz')).toBe("Qo'lda yozilgan");
+    expect(caseSeoTitle({ title: 'Coloray', category: 'packaging' }, 'uz')).toBe('Coloray — qadoq dizayni');
   });
 });

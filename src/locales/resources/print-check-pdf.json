@@ -1,0 +1,414 @@
+{
+  "uz": {
+    "how": "Har bir savolga javob bering. Hammasi joyida bo‘lsa “Tayyor”ni, ishonchingiz komil bo‘lmasa “Aniqlash kerak”ni belgilang.",
+    "field": "Mahsulot va maket versiyasi",
+    "clean": "Tayyor",
+    "doubt": "Aniqlash kerak",
+    "items": [
+      [
+        "Hamma yozuv o‘qib chiqilganmi?",
+        "Maketni qog‘ozga chiqarib, uni chizmagan odamga o‘qiting. Nom, tarkib, og‘irlik, telefon va manzilni hujjatdagisi bilan bittalab solishtiring.",
+        "O‘zingiz tekshiring"
+      ],
+      [
+        "Majburiy ma’lumot o‘zbekchami?",
+        "Mahsulot nomi, ishlab chiqaruvchi nomi va manzili, qaysi davlatda ishlangani, saqlash va ishlatish tartibi, yaroqlilik muddati o‘zbekcha bormi? Boshqa tillar qo‘shimcha bo‘ladi.",
+        "Qonun, 6-modda"
+      ],
+      [
+        "Shtrix-kod o‘qiladimi?",
+        "Chiziqlari to‘q, foni och bo‘lsin: qizil va jigarrang chiziqni skaner o‘qimaydi. EAN-13 kodi kamida 30 × 18 mm bo‘lsin, ikki yoni bo‘sh qolsin. 1:1 o‘lchamda chiqarib, skanerda o‘qitib ko‘ring.",
+        "O‘zingiz tekshiring"
+      ],
+      [
+        "Maket bosmaxona chizmasidami?",
+        "Kesish va buklash chizmasini (“razvyortka”, dieline) bosmaxonadan oling. Maketni 1:1 chiqarib qirqing, buklang va ichiga mahsulotni solib ko‘ring.",
+        "Bosmaxonadan so‘rang"
+      ],
+      [
+        "Chetlarda zaxira bormi?",
+        "Fon kesish chizig‘idan kamida 3 mm tashqariga chiqsin (“vilet”). Yozuv va logotip kesish va buklash chizig‘idan kamida 3 mm ichkarida tursin. Yelimlanadigan joyda bo‘yoq ham, lak ham bo‘lmasin.",
+        "Dizaynerdan so‘rang"
+      ],
+      [
+        "Ranglar bosma uchunmi?",
+        "Fayl CMYK’da bo‘lsin: ekrandagi RGB rang qog‘ozda boshqacha chiqadi. Brend rangi aniq chiqishi muhim bo‘lsa, Pantone raqamini bering va bosmaxona uni bosa olishini so‘rang.",
+        "Dizayner va bosmaxonadan so‘rang"
+      ],
+      [
+        "Mayda yozuv va rasm tiniqmi?",
+        "Yozuv kamida 6 pt, plyonkada va to‘q fonda undan yirikroq bo‘lsin. Mayda qora matn faqat qora bo‘yoqda (K100), rasm haqiqiy o‘lchamida 300 dpi, shriftlar konturga o‘tkazilgan bo‘lsin.",
+        "Dizaynerdan so‘rang"
+      ],
+      [
+        "Rang namunasini ko‘rdingizmi?",
+        "Namunani o‘sha material va o‘sha lak yoki laminatsiya bilan so‘rang. Ma’qul bo‘lsa, imzo va sana qo‘yib, bittasini o‘zingizda qoldiring: tirajni shu bilan solishtirasiz.",
+        "Bosmaxonadan so‘rang"
+      ]
+    ],
+    "resultTitle": "Natijani qanday o‘qish kerak",
+    "results": [
+      [
+        "Hammasi “Tayyor”",
+        "Bosmaxonaga bitta yakuniy PDF bering va aynan shu versiya bosilishini yozma tasdiqlating. Eski fayllar chatda qolib ketsa, adashtirib qo‘yadi."
+      ],
+      [
+        "1–3-savollarni aniqlash kerak",
+        "Bosmani boshlatmang. Matn yoki kod o‘zgarsa, maket ham o‘zgaradi. Bosma formalar tayyor bo‘lib qolgan bo‘lsa, ularni qayta qilishga to‘g‘ri kelishi mumkin."
+      ],
+      [
+        "4–8-savollarni aniqlash kerak",
+        "Matn joyida, endi faylni to‘g‘rilash kerak. Shu savollarni dizaynerga va bosmaxonaga bitta xabarda yuboring, javobi yozma qolsin."
+      ]
+    ],
+    "termsTitle": "To‘lovdan oldin bosmaxona bilan kelishing",
+    "terms": [
+      [
+        "Tiraj soni",
+        "Buyurtmadan qancha kam yoki ko‘p chiqishi mumkin? Ortiqchasiga pul olinadimi?"
+      ],
+      [
+        "Brak",
+        "Nima brak hisoblanadi, rang qancha farq qilishi mumkin, kim qayta bosib beradi?"
+      ],
+      [
+        "Qolip va formalar",
+        "Kesish qolipi va bosma formalar kimda qoladi? Keyingi tirajda ularga yana to‘laysizmi?"
+      ]
+    ],
+    "termsNote": "Oziq-ovqat, kosmetika yoki bolalar mahsulotida qo‘shimcha talab bo‘lishi mumkin, sertifikatlashtirish organidan so‘rang. Mahsulotingiz raqamli markirovka ro‘yxatida bo‘lsa (suv, salqin ichimlik, pivo va boshqa alkogol, dori, maishiy texnika va hokazo), shu kod uchun ham joy qoldiring.",
+    "caseTitle": "Amaliyotdan: MIRO siroklari",
+    "case": "Rash Milk’ning MIRO siroklari uchun 4 ta ta’m bitta oila bo‘lib ko‘rinadigan qadoq chizganmiz. Sizda ham bir nechta ta’m yoki hajm bo‘lsa, shu ro‘yxatni har biri uchun alohida to‘ldiring: tarkib va shtrix-kod har birida boshqacha bo‘ladi.",
+    "ctaTitle": "Savol qoldimi?",
+    "cta": "20 daqiqalik bepul suhbatda qadog‘ingizni birga ko‘rib chiqamiz.",
+    "source": "Manba: “Iste’molchilarning huquqlarini himoya qilish to‘g‘risida”gi Qonun (221-I), 6-modda; Vazirlar Mahkamasining 737-son qarori (raqamli markirovka), lex.uz, 2026-yil dekabr holati; GS1 shtrix-kod tavsiyalari. O‘lchamlar ko‘p uchraydigan talablar asosida berilgan: bosmaxonangiz boshqa raqam aytsa, o‘shanga amal qiling.",
+    "art": {
+      "g": "g",
+      "cut": "kesish chizig‘i",
+      "fold": "buklash chizig‘i",
+      "bleed": "fon zaxirasi",
+      "safe": "yozuv shu chiziqdan ichkarida",
+      "bleedW": 54
+    },
+    "mapTitle": "Bitta qutida 8 ta savol",
+    "map": [
+      "Matn",
+      "Majburiy ma’lumot",
+      "Shtrix-kod",
+      "Kesish va buklash",
+      "Chet zaxirasi",
+      "Rang",
+      "Mayda yozuv",
+      "Namuna"
+    ]
+  },
+  "ru": {
+    "how": "Ответьте на каждый вопрос. Если всё в порядке, отметьте «Готово», если не уверены, отметьте «Уточнить».",
+    "field": "Продукт и версия макета",
+    "clean": "Готово",
+    "doubt": "Уточнить",
+    "items": [
+      [
+        "Весь текст вычитан?",
+        "Распечатайте макет и дайте прочитать тому, кто его не делал. Название, состав, вес, телефон и адрес сверьте с документами по одному.",
+        "Проверьте сами"
+      ],
+      [
+        "Обязательные сведения есть на узбекском?",
+        "Название товара, имя и адрес производителя, страна происхождения, правила хранения и использования, срок годности. Другие языки можно добавить к узбекскому.",
+        "Закон, статья 6"
+      ],
+      [
+        "Штрихкод считывается?",
+        "Тёмные штрихи на светлом фоне: красные и коричневые сканер не видит. EAN-13 не меньше 30 × 18 мм, по бокам пустое поле. Распечатайте в масштабе 1:1 и проверьте сканером.",
+        "Проверьте сами"
+      ],
+      [
+        "Макет сделан по развёртке типографии?",
+        "Возьмите у типографии развёртку с линиями реза и сгиба. Распечатайте макет 1:1, вырежьте, сложите и вложите внутрь продукт.",
+        "Спросите в типографии"
+      ],
+      [
+        "Есть запас по краям?",
+        "Фон выходит за линию реза минимум на 3 мм (вылет). Текст и логотип стоят минимум в 3 мм от линий реза и сгиба. На клапане склейки нет ни краски, ни лака.",
+        "Спросите у дизайнера"
+      ],
+      [
+        "Цвета подготовлены для печати?",
+        "Файл в CMYK: экранный RGB на бумаге выглядит иначе. Если фирменный цвет должен совпасть точно, дайте номер Pantone и спросите, печатает ли им типография.",
+        "Спросите у дизайнера и в типографии"
+      ],
+      [
+        "Мелкий текст и фото чёткие?",
+        "Текст не мельче 6 pt, на плёнке и на тёмном фоне крупнее. Мелкий чёрный текст только чёрной краской (K100), фото 300 dpi в реальном размере, шрифты в кривых.",
+        "Спросите у дизайнера"
+      ],
+      [
+        "Вы видели цветопробу?",
+        "Попросите образец на том же материале, с тем же лаком или ламинацией. Если всё устраивает, поставьте подпись и дату и оставьте один экземпляр себе: по нему сверите тираж.",
+        "Спросите в типографии"
+      ]
+    ],
+    "resultTitle": "Как читать результат",
+    "results": [
+      [
+        "Везде «Готово»",
+        "Отдайте типографии один финальный PDF и получите письменное подтверждение, что в печать идёт именно эта версия. Старые файлы в переписке легко перепутать."
+      ],
+      [
+        "Уточнить вопросы 1–3",
+        "Не запускайте печать. Изменится текст или код, изменится и макет. Если печатные формы уже готовы, их, возможно, придётся делать заново."
+      ],
+      [
+        "Уточнить вопросы 4–8",
+        "С текстом порядок, осталось поправить файл. Отправьте эти вопросы дизайнеру и типографии одним сообщением, чтобы ответ остался в письменном виде."
+      ]
+    ],
+    "termsTitle": "О чём договориться с типографией до оплаты",
+    "terms": [
+      [
+        "Количество",
+        "На сколько тираж может быть меньше или больше заказа? Берут ли деньги за лишнее?"
+      ],
+      [
+        "Брак",
+        "Что считается браком, насколько может отличаться цвет и кто перепечатывает?"
+      ],
+      [
+        "Штамп и формы",
+        "У кого остаются вырубной штамп и печатные формы? Платить ли за них снова при повторном тираже?"
+      ]
+    ],
+    "termsNote": "Для продуктов питания, косметики и детских товаров бывают дополнительные требования, уточните их в органе по сертификации. Если товар входит в список цифровой маркировки (вода, напитки, пиво и другой алкоголь, лекарства, бытовая техника и др.), оставьте место и под этот код.",
+    "caseTitle": "Из практики: сырки MIRO",
+    "case": "Для сырков MIRO компании Rash Milk мы сделали упаковку, в которой 4 вкуса смотрятся одной семьёй. Если у вас тоже несколько вкусов или объёмов, заполните этот список для каждого отдельно: состав и штрихкод у них разные.",
+    "ctaTitle": "Остались вопросы?",
+    "cta": "Посмотрим вашу упаковку вместе на бесплатной беседе, 20 минут.",
+    "source": "Источники: Закон «О защите прав потребителей» (221-I), статья 6; постановление Кабинета Министров № 737 (цифровая маркировка), lex.uz, по состоянию на декабрь 2026 года; рекомендации GS1 по штрихкодам. Размеры указаны по распространённым требованиям: если ваша типография называет другие, следуйте им.",
+    "art": {
+      "g": "г",
+      "cut": "линия реза",
+      "fold": "линия сгиба",
+      "bleed": "вылет фона",
+      "safe": "текст внутри этой линии",
+      "bleedW": 54
+    },
+    "mapTitle": "Все 8 вопросов на одной коробке",
+    "map": [
+      "Текст",
+      "Обязательные данные",
+      "Штрихкод",
+      "Рез и сгиб",
+      "Вылет",
+      "Цвет",
+      "Мелкий текст",
+      "Цветопроба"
+    ]
+  },
+  "en": {
+    "how": "Answer every question. Tick “Ready” if all is fine, or “To check” if you are not sure.",
+    "field": "Product and artwork version",
+    "clean": "Ready",
+    "doubt": "To check",
+    "items": [
+      [
+        "Has every word been proofread?",
+        "Print the artwork and give it to someone who did not work on it. Compare the name, ingredients, weight, phone and address with your documents one by one.",
+        "Check it yourself"
+      ],
+      [
+        "Are the required details in Uzbek?",
+        "Product name, maker’s name and address, country of origin, storage and use, and shelf life. Other languages can be added next to the Uzbek text.",
+        "Law, Article 6"
+      ],
+      [
+        "Does the barcode scan?",
+        "Use dark bars on a light background: scanners cannot read red or brown bars. Keep EAN-13 at least 30 × 18 mm with clear space on both sides. Print it at full size and scan it.",
+        "Check it yourself"
+      ],
+      [
+        "Is the artwork on the printer’s dieline?",
+        "Get the dieline, the drawing with cut and fold lines, from your printer. Print the artwork at full size, cut it out, fold it and put the product inside.",
+        "Ask the printer"
+      ],
+      [
+        "Is there enough margin at the edges?",
+        "The background runs at least 3 mm past the cut line (bleed). Text and logo stay at least 3 mm inside the cut and fold lines. The glue flap has no ink or varnish on it.",
+        "Ask the designer"
+      ],
+      [
+        "Are the colours set for print?",
+        "The file is in CMYK, because RGB colours on a screen look different on paper. If your brand colour must match exactly, give its Pantone number and ask if the printer can run it.",
+        "Ask the designer and the printer"
+      ],
+      [
+        "Are small text and photos sharp?",
+        "Text is at least 6 pt, and larger on film or a dark background. Small black text uses black ink only (K100), photos are 300 dpi at real size, and fonts are converted to outlines.",
+        "Ask the designer"
+      ],
+      [
+        "Have you seen a colour proof?",
+        "Ask for a sample on the same material with the same varnish or lamination. If you are happy with it, sign and date it and keep one copy to compare with the finished run.",
+        "Ask the printer"
+      ]
+    ],
+    "resultTitle": "How to read the result",
+    "results": [
+      [
+        "Everything is “Ready”",
+        "Give the printer one final PDF and get written confirmation that this exact version goes to press. Old files left in a chat are easy to mix up."
+      ],
+      [
+        "Questions 1–3 to check",
+        "Do not start printing. If the text or the code changes, the artwork changes too. If the plates are already made, they may have to be made again."
+      ],
+      [
+        "Questions 4–8 to check",
+        "The text is fine and the file needs fixing. Send these questions to the designer and the printer in one message, so you have the answer in writing."
+      ]
+    ],
+    "termsTitle": "Agree this with the printer before you pay",
+    "terms": [
+      [
+        "Quantity",
+        "How far under or over your order can the run be? Do you pay for the extra?"
+      ],
+      [
+        "Defects",
+        "What counts as a defect, how much can the colour differ, and who pays for a reprint?"
+      ],
+      [
+        "Die and plates",
+        "Who keeps the cutting die and the printing plates? Will you pay for them again next time?"
+      ]
+    ],
+    "termsNote": "Food, cosmetics and children’s products can have extra requirements, so ask a certification body. If your product is on Uzbekistan’s digital marking list (water, soft drinks, beer and other alcohol, medicines, home appliances and more), leave room for that code as well.",
+    "caseTitle": "From our work: MIRO curd snacks",
+    "case": "For Rash Milk’s MIRO curd snacks we designed packs in which 4 flavours look like one family. If you have several flavours or sizes too, fill in this list for each one: the ingredients and the barcode are different every time.",
+    "ctaTitle": "Any questions left?",
+    "cta": "We will look at your packaging together in a free 20-minute call.",
+    "source": "Sources: Law of Uzbekistan “On Protection of Consumers’ Rights” (No. 221-I), Article 6; Cabinet of Ministers Resolution No. 737 (digital marking), lex.uz, as of December 2026; GS1 barcode guidance. Sizes follow common print requirements: if your printer gives other numbers, use theirs.",
+    "art": {
+      "g": "g",
+      "cut": "cut line",
+      "fold": "fold line",
+      "bleed": "background bleed",
+      "safe": "text stays inside this line",
+      "bleedW": 86
+    },
+    "mapTitle": "All 8 questions on one box",
+    "map": [
+      "Text",
+      "Required details",
+      "Barcode",
+      "Cuts and folds",
+      "Bleed",
+      "Colour",
+      "Small text",
+      "Proof"
+    ]
+  },
+  "zh": {
+    "how": "请逐题回答。没有问题就勾选“已就绪”，拿不准就勾选“待确认”。",
+    "field": "产品与稿件版本",
+    "clean": "已就绪",
+    "doubt": "待确认",
+    "items": [
+      [
+        "所有文字都校对过了吗？",
+        "把设计稿打印出来，请没有参与设计的人读一遍。名称、成分、重量、电话和地址，请逐项与文件核对。",
+        "自己检查"
+      ],
+      [
+        "必要信息有乌兹别克语吗？",
+        "产品名称、生产商名称和地址、原产国、储存与使用方法、保质期。其他语言可以在乌兹别克语之外添加。",
+        "法律第 6 条"
+      ],
+      [
+        "条形码扫得出来吗？",
+        "条要深、底要浅：红色和棕色的条，扫描器读不出来。EAN-13 不小于 30 × 18 毫米，左右留白。按 1:1 打印后用扫描器试扫。",
+        "自己检查"
+      ],
+      [
+        "设计稿用的是印厂的刀线图吗？",
+        "请向印厂索取标有裁切线和折线的刀线图。按 1:1 打印设计稿，剪下、折好，把产品放进去试试。",
+        "询问印厂"
+      ],
+      [
+        "边缘留够了吗？",
+        "底色至少超出裁切线 3 毫米（出血）。文字和标志距裁切线、折线至少 3 毫米。粘口处不能有油墨和上光油。",
+        "询问设计师"
+      ],
+      [
+        "颜色是印刷用的吗？",
+        "文件应为 CMYK：屏幕上的 RGB 颜色印到纸上会不一样。如果品牌色必须准确，请提供 Pantone 色号，并问印厂能否印这个专色。",
+        "询问设计师和印厂"
+      ],
+      [
+        "小字和图片清晰吗？",
+        "文字不小于 6 pt，印在薄膜或深色底上要更大。黑色小字只用单色黑（K100），图片在实际尺寸下为 300 dpi，字体已转曲。",
+        "询问设计师"
+      ],
+      [
+        "看过打样了吗？",
+        "请印厂用同样的材料、同样的上光或覆膜做样品。满意就签字并写上日期，自己留一份，用来核对成品。",
+        "询问印厂"
+      ]
+    ],
+    "resultTitle": "如何看结果",
+    "results": [
+      [
+        "全部“已就绪”",
+        "只交给印厂一份最终 PDF，并请对方书面确认就印这一版。聊天记录里的旧文件很容易弄混。"
+      ],
+      [
+        "第 1–3 题待确认",
+        "先不要开印。文字或条码一改，设计稿也要改。如果印版已经做好，可能还得重做。"
+      ],
+      [
+        "第 4–8 题待确认",
+        "文字没问题，需要修改文件。把这些问题用一条消息同时发给设计师和印厂，留下书面答复。"
+      ]
+    ],
+    "termsTitle": "付款前和印厂谈妥",
+    "terms": [
+      [
+        "数量",
+        "成品可以比订单少多少、多多少？多出来的要付钱吗？"
+      ],
+      [
+        "次品",
+        "什么算次品？颜色允许差多少？由谁负责重印？"
+      ],
+      [
+        "刀模和印版",
+        "刀模和印版归谁保管？下次加印还要再付钱吗？"
+      ]
+    ],
+    "termsNote": "食品、化妆品和儿童用品可能有额外要求，请向认证机构咨询。如果产品在乌兹别克斯坦的数字标识目录内（饮用水、软饮料、啤酒及其他酒类、药品、家用电器等），还要给这个码留出位置。",
+    "caseTitle": "实际案例：MIRO 奶酪棒",
+    "case": "我们为 Rash Milk 的 MIRO 奶酪棒设计了包装，4 种口味看起来像一家人。如果您也有多种口味或规格，请为每一种单独填一份清单：成分和条形码各不相同。",
+    "ctaTitle": "还有问题？",
+    "cta": "用 20 分钟免费通话，我们和您一起看您的包装。",
+    "source": "来源：乌兹别克斯坦《消费者权益保护法》（221-I 号）第 6 条；内阁第 737 号决议（数字标识），lex.uz，截至 2026 年 12 月；GS1 条形码指南。尺寸按常见印刷要求给出：如果您的印厂给出其他数字，请以印厂为准。",
+    "art": {
+      "g": "g",
+      "cut": "裁切线",
+      "fold": "折线",
+      "bleed": "底色出血",
+      "safe": "文字在此线以内",
+      "bleedW": 42
+    },
+    "mapTitle": "一个盒子看懂 8 个问题",
+    "map": [
+      "文字",
+      "必备信息",
+      "条形码",
+      "裁切与折叠",
+      "出血",
+      "颜色",
+      "小字",
+      "打样"
+    ]
+  }
+}

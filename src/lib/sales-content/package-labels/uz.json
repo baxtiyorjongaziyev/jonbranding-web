@@ -1,38 +1,47 @@
 {
   "vip": {
     "name": "VIP",
-    "audience": "Eksportga chiqayotgan, marketplace yoki tarmoq do‘konga kirayotgan ishlab chiqaruvchilar uchun",
+    "audience": "Mahsulotini uch xil qadoqda bozorga olib chiqayotgan ishlab chiqaruvchilar uchun.",
     "features": [
       "Neyming",
       "Logotip",
       "Firma uslubi",
       "Brendbuk",
-      "Patent",
-      "Qadoq dizayni (3 mahsulot turi)"
+      "Tezkor patent",
+      "Qadoq dizayni va 2 ta moslashtirish"
     ],
     "duration": "35–45 kun"
   },
   "premium": {
     "name": "PREMIUM",
-    "audience": "Brendini to‘liq tartibga solmoqchi bo‘lgan, o‘sayotgan biznes uchun",
+    "audience": "Yangi brend uchun nomdan tortib jamoa ishlatadigan dizayn qoidalarigacha.",
     "features": [
       "Neyming",
       "Logotip",
       "Firma uslubi",
       "Brendbuk",
-      "Patent"
+      "Tezkor patent"
     ],
-    "duration": "30–35 kun",
-    "badge": "Ko‘p tanlanadi"
+    "duration": "30–35 kun"
   },
   "standard": {
-    "name": "STANDART",
-    "audience": "Endi boshlayotgan yoki brendi hali yo‘q biznes uchun",
+    "name": "START",
+    "audience": "Yangi biznes uchun nom, belgi va huquqiy himoya.",
     "features": [
       "Neyming",
       "Logotip",
-      "Patent"
+      "Tezkor patent"
     ],
     "duration": "20–25 kun"
+  },
+  "identity": {
+    "name": "Visual Identity System",
+    "audience": "Nomingiz bor. Endi logotip, ranglar va barcha materiallarni bir uslubga keltiring.",
+    "features": [
+      "Logotip",
+      "Firma uslubi",
+      "Brendbuk"
+    ],
+    "duration": "Brifdan so‘ng"
   }
 }

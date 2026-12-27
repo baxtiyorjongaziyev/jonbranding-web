@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Locale } from '@/lib/dictionaries';
+import { getDictionary, type Locale } from '@/lib/dictionaries';
 import { fetchPortfolioList } from '@/lib/data/portfolio';
 import { optimizeSanityUrl } from '@/lib/portfolio-presentation';
 import { fetchTestimonials } from '@/lib/data/testimonials';
@@ -56,7 +56,7 @@ const CredentialsPage = async (props: { params: Promise<{ lang: Locale }> }) => 
     jobs: content.jobs,
     processSteps: content.processSteps,
     currency: content.ui.currency,
-    payment: content.ui.payment,
+    payment: (await getDictionary(safeLang)).pricingPolicy.payment,
     packageSeparate: content.ui.packages.separate,
     packageSuffix: content.ui.modal.packageSuffix,
     notSure: content.ui.notSure,

@@ -6,9 +6,10 @@ import { safeJsonStringify } from '@/lib/security';
 import { getPortfolioFallback, PortfolioProject } from '@/lib/portfolio-fallbacks';
 import { presentPortfolioProject } from '@/lib/portfolio-presentation';
 import PortfolioDetailClient from '@/components/portfolio-detail-client';
+import { caseSeoTitle } from '@/lib/case-naming';
 import { getPageAlternates, pageTitle, ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
 
-export const revalidate = 86400;
+export const revalidate = 21600;
 
 type Props = {
   params: Promise<{ lang: string; slug: string }>;
@@ -23,14 +24,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { lang, slug } = await props.params;
   const safeLang = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as 'uz' | 'ru' | 'en' | 'zh';
 
-  const project = (await fetchPortfolioBySlug(slug)) ?? (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
+  const project = (await fetchPortfolioBySlug(slug, safeLang)) ?? (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
 
   if (!project) {
     return { title: 'Keys topilmadi' };
   }
 
   return {
-    title: pageTitle(project.metaTitle || `${project.title} — Keys`),
+    title: pageTitle(caseSeoTitle(project, safeLang)),
     description: project.metaDescription || project.description,
     keywords: project.seoKeywords?.length
       ? project.seoKeywords.join(', ')
@@ -56,7 +57,7 @@ export default async function PortfolioDetailPage(props: Props) {
 
   const [dictionary, sanityProject] = await Promise.all([
     getDictionarySafe(safeLang),
-    fetchPortfolioBySlug(slug),
+    fetchPortfolioBySlug(slug, safeLang),
   ]);
 
   // Shablon keys Sanity'dagi to'liq keys bilan almashtirilgan bo'lsa — eski URL
@@ -68,7 +69,9 @@ export default async function PortfolioDetailPage(props: Props) {
     }
   }
 
-  const project = sanityProject ?? (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
+  // Sanity keysi `fetchPortfolioBySlug` da tayyorlanadi: ikkinchi marta o'tkazilsa, tarjima matni yo'qoladi.
+  const fallback = sanityProject ? null : (getPortfolioFallback(safeLang, slug) as PortfolioProject | null);
+  const project = sanityProject ?? (fallback && presentPortfolioProject(fallback));
 
   if (!project) {
     notFound();
@@ -92,7 +95,7 @@ export default async function PortfolioDetailPage(props: Props) {
       '@context': 'https://schema.org',
       '@type': 'CreativeWork',
       '@id': `${url}#case`,
-      name: project.metaTitle || project.title,
+      name: caseSeoTitle(project, safeLang),
       headline: project.title,
       description: project.metaDescription || project.description,
       url,
@@ -118,7 +121,7 @@ export default async function PortfolioDetailPage(props: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(jsonLd) }} />
       <PortfolioDetailClient
-        project={presentPortfolioProject(project)}
+        project={project}
         lang={safeLang}
         dictionary={{ backBtn, resultsTitle, transformTitle, ctaTitle, ctaDesc, ctaBtn }}
       />

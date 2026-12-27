@@ -22,7 +22,7 @@ Aydentika bir nechta asosiy komponentlardan tashkil topgan yaxlit tizimdir:
 3.  **Tipografika (Shriftlar):** Sarlavhalar, matnlar va boshqa elementlar uchun tanlangan shriftlar to'plami brendning jiddiy, do'stona, zamonaviy yoki an'anaviy ekanligini ko'rsatadi.
 4.  **Tasvirlar uslubi (Image style):** Siz ishlatadigan fotosuratlar, illustratsiyalar va videolar uslubi ham brendingiz haqida ko'p narsa aytadi. Ular yorqin va jonlimi yoki vazmin va minimalistmi?
 5.  **Brend ovozi (Brand Voice):** Kompaniyangizning mijozlar bilan muloqot tili — u rasmiy, do'stona, hazilomus yoki jiddiy bo'lishi mumkin.
-6.  **Grafik elementlar:** Brendingiz uchun maxsus yaratilgan patternlar, ikonikalar yoki boshqa shakllar ham aydentikaning bir qismi bo'lishi mumkin.
+6.  **Grafik elementlar:** Brendingiz uchun maxsus chizilgan patternlar, ikonikalar yoki boshqa shakllar ham aydentikaning bir qismi bo'lishi mumkin.
 
 ## Kuchli aydentika biznesga qanday yordam beradi?
 

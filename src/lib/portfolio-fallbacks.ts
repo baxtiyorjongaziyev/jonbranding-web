@@ -3,6 +3,8 @@ export interface PortfolioProject {
   _id: string;
   slug: string;
   title: string;
+  /** Qisqartirilmagan sarlavha (`title` kartochka uchun brendgacha qisqartirilganda saqlanadi). */
+  fullTitle?: string;
   client: string;
   category: 'brand-strategy' | 'logo-design' | 'brandbook' | 'corporate-style' | 'packaging' | 'naming';
   categoryLabel: string;
@@ -44,11 +46,11 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
         },
         {
                 "heading": "Dizayn Konsepsiyasi va Yechim",
-                "paragraph": "Jon Branding jamoasi tomonidan mahsulot liniyalari uchun maxsus ranglar va tipografiya uyg'unligi yaratildi. 110 gr va 200 gr o'lchamdagi choklar va shtrixkodlar to'liq ishlab chiqarish talablariga moslandi."
+                "paragraph": "Jon Branding jamoasi tomonidan mahsulot liniyalari uchun maxsus ranglar va tipografiya uyg'unligi ishlab chiqildi. 110 gr va 200 gr o'lchamdagi choklar va shtrixkodlar to'liq ishlab chiqarish talablariga moslandi."
         },
         {
                 "heading": "Natija va FMCG Muvaffaqiyati",
-                "paragraph": "Tayyorlangan qadoq dizaynlari xaridorlarda ishonch uyg'otuvchi va do'kon javonlarida raqobatchilardan yaqqol ajralib turuvchi professional ko'rinishga ega bo'ldi."
+                "paragraph": "Tayyorlangan qadoq dizaynlari xaridorlarda ishonch uyg'otuvchi va do'kon rastalarida raqobatchilardan yaqqol ajralib turuvchi professional ko'rinishga ega bo'ldi."
         }
 ],
       galleryImages: ["/images/cms/portfolio/rashmilk/rashmilk-sut-2.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-3.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-4.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-5.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-6.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-7.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-8.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sut-9.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-1.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-2.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-3.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-4.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-5.jpg", "/images/cms/portfolio/rashmilk/rashmilk-sirok-6.jpg"],
@@ -112,7 +114,7 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
       categoryLabel: "Firma uslubi",
       tags: ["Samarqand", "Kafe", "Shirinliklar uyi", "Brending", "Firma uslubi", "Brandbook", "Qadoq dizayni", "Logo dizayn", "Patent"],
       coverImage: '/images/cms/portfolio/shirona/Brandbook_Page_44_Outdoor_advertisement.jpeg',
-      description: "Shirona Café & Bakery uchun Jon Branding Samarqand ruhini aks ettiruvchi noyob nom, logo, toʻliq firma uslubi va brendbook yaratdi. Loyiha brendning oʻziga xosligini taʼminlab, isteʼmolchilarning qalbidan joy olishga yordam beruvchi hissiy va esda qolarli identikani taqdim etdi. Natijada, Shirona nafaqat shirinliklar uyi, balki madaniy meʼros aksini topgan, tan olinadigan brendga aylandi.",
+      description: "Shirona Café & Bakery uchun Jon Branding Samarqand ruhini aks ettiruvchi noyob nom, logo, toʻliq firma uslubi va brendbook ishlab chiqdi. Loyiha brendning oʻziga xosligini taʼminlab, isteʼmolchilarning qalbidan joy olishga yordam beruvchi hissiy va esda qolarli identikani taqdim etdi. Natijada, Shirona nafaqat shirinliklar uyi, balki madaniy meʼros aksini topgan, tan olinadigan brendga aylandi.",
       body: [
         {
                 "heading": "Vazifa va Muammo",
@@ -120,7 +122,7 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
         },
         {
                 "heading": "Konseptsiya va Yechim",
-                "paragraph": "Ushbu vazifani hal qilish maqsadida, Jon Branding jamoasi Shirona brendining asosiga Samarqandning madaniy merosi, xususan, Registon me'morchiligini yashirdi. Logotipdagi 'n' harfi va ustidagi chiziq Registon madrasasining peshtoqini eslatib, brendga chuqur ma'no bag'ishladi. Milliy naqshlar piksel uslubida qayta chizilib, zamonaviy va milliy uyg'unlik yaratildi. Kruassan, shokolad, qaymoq ranglari brendga ishtahani ochuvchi joziba berdi. 'Har bir shirinlikda mehr bor!' shiori esa brendning asosiy falsafasiga aylandi."
+                "paragraph": "Ushbu vazifani hal qilish maqsadida, Jon Branding jamoasi Shirona brendining asosiga Samarqandning madaniy merosi, xususan, Registon me'morchiligini yashirdi. Logotipdagi 'n' harfi va ustidagi chiziq Registon madrasasining peshtoqini eslatib, brendga chuqur ma'no bag'ishladi. Milliy naqshlar piksel uslubida qayta chizilib, zamonaviylik va milliylik uyg'unlashdi. Kruassan, shokolad, qaymoq ranglari brendga ishtahani ochuvchi joziba berdi. 'Har bir shirinlikda mehr bor!' shiori esa brendning asosiy falsafasiga aylandi."
         },
         {
                 "heading": "Natija va Tatbiq",
@@ -144,7 +146,7 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
       afterImage: '/images/cms/denaroma-hozir.webp',
       oldHint: '3 Atirchi (Eski brending)',
       newHint: 'Den Aroma (Yangi premium brending)',
-      description: 'Selective parfyumeriya tarmog\'i uchun yaratilgan global brend strategiyasi, nafis vizual aydentika va mukammal brendbuk loyihasi.',
+      description: 'Selective parfyumeriya tarmog\'i uchun ishlab chiqilgan global brend strategiyasi, nafis vizual aydentika va mukammal brendbuk loyihasi.',
       body: [
         {
           heading: "Vazifa va Muammo",
@@ -183,7 +185,7 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
         },
         {
           heading: "Strategik Yechim",
-          paragraph: "Biz kumush va zargarlik san'atining nafisligini aks ettiruvchi ingichka, nafis chiziqli logotip tizimi, unikal naqshlar va premium qadoqlash vizualizatsiyasini yaratdik. Vizual til o'ziga xoslik, go'zallik va ishonch tuyg'usini beradi."
+          paragraph: "Biz kumush va zargarlik san'atining nafisligini aks ettiruvchi ingichka, nafis chiziqli logotip tizimi, unikal naqshlar va premium qadoqlash vizualizatsiyasini ishlab chiqdik. Vizual til o'ziga xoslik, go'zallik va ishonch tuyg'usini beradi."
         }
       ],
       galleryImages: [
@@ -204,11 +206,11 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
       afterImage: '/images/cms/boyarin-hozir.webp',
       oldHint: 'Eski mahsulot uslubi',
       newHint: 'Boyarin (Premium qadoq)',
-      description: 'Saryog\' va sut mahsulotlari uchun supermarket javonlarida darhol ajralib turadigan, premium vizual til va qadoqlar.',
+      description: 'Saryog\' va sut mahsulotlari uchun supermarket rastalarida darhol ajralib turadigan, premium vizual til va qadoqlar.',
       body: [
         {
           heading: "Vazifa va Muammo",
-          paragraph: "Boyarin saryog' va sut mahsulotlari juda yuqori ta'm va sifatga ega bo'lishiga qaramay, uning qadog'i juda oddiy va bozordagi boshqa yuzlab brendlardan farq qilmas edi. Bu javonda mijoz e'tiborini tortish va sotuvni ko'paytirishga to'sqinlik qilardi."
+          paragraph: "Boyarin saryog' va sut mahsulotlari juda yuqori ta'm va sifatga ega bo'lishiga qaramay, uning qadog'i juda oddiy va bozordagi boshqa yuzlab brendlardan farq qilmas edi. Bu rastada mijoz e'tiborini tortish va sotuvni ko'paytirishga to'sqinlik qilardi."
         },
         {
           heading: "Strategik Yechim",
@@ -244,28 +246,6 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
       order: 5
     },
     {
-      _id: 'fallback-beyaz',
-      slug: 'beyaz',
-      title: "Beyaz — logotip dizayni",
-      client: "Beyaz",
-      category: 'logo-design',
-      categoryLabel: "Logotip dizayni",
-      tags: ['Logotip', 'Belgi', 'Premium'],
-      coverImage: '/images/cms/beyaz-cover.webp',
-      description: "Kuch va obro'ni ifodalovchi sher belgisi asosidagi premium logotip va belgi tizimi; oltin va to'q yashil palitrada.",
-      body: [
-        { heading: "Vazifa va Muammo", paragraph: "Brendga jiddiy, obro'li va esda qoladigan belgi kerak edi — raqobatchilar orasida darhol ajralib turadigan va ishonch uyg'otadigan." },
-        { heading: "Strategik Yechim", paragraph: "Sher boshi asosidagi nafis va yaxlit belgi yaratdik. Oltin va to'q yashil ranglar hashamat va ishonchni ifodalaydi. Belgi turli fonlarda — oltin, yashil, oq va qora — bir xil kuchli ko'rinadigan qilib ishlandi." },
-        { heading: "Yakuniy Natija", paragraph: "O'ziga xos, kuchli va moslashuvchan logotip — kichik ikonkadan katta bannergacha aniq o'qiladi va brendning premium xarakterini namoyon etadi." }
-      ],
-      galleryImages: [
-        '/images/cms/beyaz-gold.webp',
-        '/images/cms/beyaz-symbol-green.webp',
-        '/images/cms/beyaz-symbol-gold.webp'
-      ],
-      order: 6
-    },
-    {
       _id: 'fallback-enros',
       slug: 'enros',
       title: "Enros — logotip dizayni",
@@ -299,7 +279,7 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
       description: "Moda atelyesi uchun nafis \"D\" monogrammasi asosidagi premium aydentika — bordo va oltin uyg'unligida.",
       body: [
         { heading: "Vazifa va Muammo", paragraph: "Moda atelyesiga ayollarcha nafislik va premium hissni beruvchi, esda qoladigan brend qiyofasi kerak edi." },
-        { heading: "Strategik Yechim", paragraph: "Qo'lda yozilgan uslubdagi nafis \"D\" monogrammasini yaratdik. Bordo va oltin palitra; logotip, vizitka, paket, do'kon belgisi, yorliq va ijtimoiy tarmoq shablonlari — barchasi yagona uslubda ishlandi." },
+        { heading: "Strategik Yechim", paragraph: "Qo'lda yozilgan uslubdagi nafis \"D\" monogrammasini chizdik. Bordo va oltin palitra; logotip, vizitka, paket, do'kon belgisi, yorliq va ijtimoiy tarmoq shablonlari — barchasi yagona uslubda ishlandi." },
         { heading: "Yakuniy Natija", paragraph: "Brend nafis, qimmatbaho va o'ziga xos ko'rinish oldi. Har bir detal — yorliqdan paketgacha — bitta Diletta tilida gapiradi." }
       ],
       galleryImages: [
@@ -451,28 +431,6 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
         '/images/cms/arfadel-card.webp'
       ],
       order: 5
-    },
-    {
-      _id: 'fallback-beyaz',
-      slug: 'beyaz',
-      title: "Beyaz — дизайн логотипа",
-      client: "Beyaz",
-      category: 'logo-design',
-      categoryLabel: "Дизайн логотипа",
-      tags: ['Логотип', 'Знак', 'Премиум'],
-      coverImage: '/images/cms/beyaz-cover.webp',
-      description: "Премиальная система логотипа и знака на основе образа льва, символизирующего силу и престиж; в золотой и тёмно-зелёной палитре.",
-      body: [
-        { heading: "Задача", paragraph: "Бренду требовался серьёзный, престижный и запоминающийся знак, мгновенно выделяющийся среди конкурентов и вызывающий доверие." },
-        { heading: "Решение", paragraph: "Мы создали изящный цельный знак на основе головы льва. Золотой и тёмно-зелёный цвета передают роскошь и доверие. Знак одинаково сильно смотрится на разных фонах — золотом, зелёном, белом и чёрном." },
-        { heading: "Результат", paragraph: "Уникальный, сильный и гибкий логотип, который чётко читается от маленькой иконки до большого баннера и раскрывает премиальный характер бренда." }
-      ],
-      galleryImages: [
-        '/images/cms/beyaz-gold.webp',
-        '/images/cms/beyaz-symbol-green.webp',
-        '/images/cms/beyaz-symbol-gold.webp'
-      ],
-      order: 6
     },
     {
       _id: 'fallback-enros',
@@ -662,28 +620,6 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
       order: 5
     },
     {
-      _id: 'fallback-beyaz',
-      slug: 'beyaz',
-      title: "Beyaz — logo design",
-      client: "Beyaz",
-      category: 'logo-design',
-      categoryLabel: "Logo design",
-      tags: ['Logo', 'Mark', 'Premium'],
-      coverImage: '/images/cms/beyaz-cover.webp',
-      description: "A premium logo and mark system built around a lion that embodies strength and prestige; in a gold and deep-green palette.",
-      body: [
-        { heading: "The Challenge", paragraph: "The brand needed a serious, prestigious and memorable mark that instantly stands out among competitors and inspires trust." },
-        { heading: "The Solution", paragraph: "We crafted a refined, unified mark based on a lion's head. Gold and deep green convey luxury and trust. The mark was built to look equally strong on different backgrounds — gold, green, white and black." },
-        { heading: "The Result", paragraph: "A distinctive, strong and flexible logo that reads clearly from a tiny icon to a large banner and expresses the brand's premium character." }
-      ],
-      galleryImages: [
-        '/images/cms/beyaz-gold.webp',
-        '/images/cms/beyaz-symbol-green.webp',
-        '/images/cms/beyaz-symbol-gold.webp'
-      ],
-      order: 6
-    },
-    {
       _id: 'fallback-enros',
       slug: 'enros',
       title: "Enros — logo design",
@@ -869,28 +805,6 @@ export const FALLBACK_PORTFOLIO: Record<string, PortfolioProject[]> = {
         '/images/cms/arfadel-card.webp'
       ],
       order: 5
-    },
-    {
-      _id: 'fallback-beyaz',
-      slug: 'beyaz',
-      title: "Beyaz — 标志设计",
-      client: "Beyaz",
-      category: 'logo-design',
-      categoryLabel: "标志设计",
-      tags: ['标志', '符号', '高端'],
-      coverImage: '/images/cms/beyaz-cover.webp',
-      description: "以象征力量与尊贵的狮子形象为核心的高端标志与符号系统；采用金色与深绿色调。",
-      body: [
-        { heading: "挑战", paragraph: "品牌需要一个庄重、尊贵且令人难忘的标志，在竞争者中立刻脱颖而出并赢得信任。" },
-        { heading: "解决方案", paragraph: "我们以狮头为基础打造了精致而完整的符号。金色与深绿传达奢华与信赖。该符号在金色、绿色、白色和黑色等不同背景上都同样有力。" },
-        { heading: "成果", paragraph: "一个独特、有力且灵活的标志——从小图标到大横幅都清晰可辨，彰显品牌的高端气质。" }
-      ],
-      galleryImages: [
-        '/images/cms/beyaz-gold.webp',
-        '/images/cms/beyaz-symbol-green.webp',
-        '/images/cms/beyaz-symbol-gold.webp'
-      ],
-      order: 6
     },
     {
       _id: 'fallback-enros',

@@ -1,0 +1,15 @@
+{
+  "level": 2,
+  "use": "office",
+  "core": "bugungi eng muhim ishlar ro'yxati: nechta qoldi, har bir ish nomi va belgisi, yangi ish qo'shish, yangi kun uchun tozalash",
+  "asked": "none",
+  "theme": null,
+  "manner": null,
+  "build": "groceries",
+  "ideas": [
+    {"name": "Uch ustuvor ish", "body": "list: qolgan ishlar soni, tagida ishlar qatori", "move": "digits", "holds": "katta raqam qolgan ishlar sonini ko'rsatadi", "own": true, "ground": "#FFFFFF #0A0B0E #2554FF, dark #0A0B0E #FFFFFF #7C98FF", "rows": "bo'sh doira, ish nomi 15", "fit": 5},
+    {"name": "Kun chizig'i", "body": "level: bajarilgan ulush chizig'i, tagida ishlar", "move": "level", "holds": "chiziq bajarilgan ishlar ulushini ko'rsatadi", "own": true, "ground": "#FFFFFF #0A0B0E #2554FF, dark #0A0B0E #FFFFFF #7C98FF", "rows": "belgi va ish nomi", "fit": 4},
+    {"name": "Nuqtalar qatori", "body": "count: har ish bitta nuqta, tagida ishlar", "move": "dots", "holds": "to'la nuqta bajarilgan ish, bo'sh nuqta qolgan ish", "own": true, "ground": "#FFFFFF #0A0B0E #2554FF, dark #0A0B0E #FFFFFF #7C98FF", "rows": "belgi va ish nomi", "fit": 3},
+    {"name": "Sokin ro'yxat", "body": "list: sarlavha va bitta quti ichida ishlar", "move": "keys", "holds": "sarlavha qolgan sonni, qatorlar ishlarni ko'rsatadi", "own": true, "ground": "#FFFFFF #0A0B0E #2554FF, dark #0A0B0E #FFFFFF #7C98FF", "rows": "belgi va ish nomi", "fit": 4, "calm": true}
+  ]
+}

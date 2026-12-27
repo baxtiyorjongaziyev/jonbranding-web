@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { fetchPortfolioList } from '@/lib/data/portfolio';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
 import { getAllPostSlugs } from '@/lib/blog-posts';
+import { solutionPath, solutionSlugs } from '@/lib/solutions/catalog';
 import {
   defaultLocale,
   getLocalizedAbsoluteUrl,
@@ -33,10 +34,12 @@ const staticRoutes = [
   '/xizmatlar/qadoq-dizayni',
   '/xizmatlar/car-wrap-design',
   '/xizmatlar/posm-materiallar',
+  '/xizmatlar/veb-sayt',
   '/xizmatlar/targeting',
   '/xizmatlar/brandbook',
   '/xizmatlar/patent',
   '/xizmatlar/patent-kalkulyatori',
+  ...solutionSlugs.map(solutionPath),
 ] as const;
 
 function localizedUrl(lang: Locale, route: string) {
@@ -183,7 +186,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   // Faqat o'zbekcha tarjimasi bor sahifalar.
-  const uzOnlyPages = ['/expert-tekshiruv', '/brand-strategy', '/pricing/sotuvchi-kartochka'].map((route) => ({
+  const localizedStandalonePages = ['/expert-tekshiruv', '/brand-strategy'].flatMap((route) =>
+    (['uz', 'ru'] as const).map((lang) => ({
+      url: localizedUrl(lang, route),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+      alternates: getAlternates(route, ['uz', 'ru']),
+    })),
+  );
+  const uzOnlyPages = ['/pricing/sotuvchi-kartochka'].map((route) => ({
     url: localizedUrl('uz', route),
     changeFrequency: 'weekly' as const,
     priority: 0.8,
@@ -198,7 +209,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     new Map(blogEntries.map((entry) => [entry.url, entry])).values(),
   );
 
-  return [...staticPages, ...uzOnlyPages, ...uniqueBlogEntries, ...(await getPortfolioEntries())];
+  return [...staticPages, ...localizedStandalonePages, ...uzOnlyPages, ...uniqueBlogEntries, ...(await getPortfolioEntries())];
 }
 
 export const revalidate = 86400;

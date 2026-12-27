@@ -32,7 +32,7 @@ import { AudienceDots, ReportVisual } from './targeting-visuals';
 import type targetingUz from '@/locales/targeting-uz.json';
 
 type Copy = typeof targetingUz;
-type Props = { copy: Copy; tiers: TargetingTier[]; currency: string };
+type Props = { copy: Copy; tiers: TargetingTier[]; currency: string; reportLink?: string };
 
 const includedIcons = [Settings2, Users, Rocket, SlidersHorizontal, Crosshair, BarChart3];
 const platformIcons = [Instagram, Send, Search, Music2, Bot];
@@ -43,7 +43,7 @@ const RECOMMENDED_TIER = 'targeting-premium';
 function openContactModal(service: string) {
   window.dispatchEvent(
     new CustomEvent('openContactModal', {
-      detail: { via: 'oisha', service, source: 'targeting_page', section: 'targeting_page' },
+      detail: { intent: 'project', service, source: 'targeting_page', section: 'targeting_page' },
     })
   );
 }
@@ -53,7 +53,7 @@ const eyebrowClass =
 const primaryButtonClass =
   'group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#2554FF] px-8 text-base font-semibold text-white hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2554FF]';
 
-const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
+const TargetingClient: FC<Props> = ({ copy: t, tiers, currency, reportLink }) => {
   const tierNames = new Map(Object.entries(t.pricing.tierNames));
 
   return (
@@ -79,7 +79,7 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="button"
-                  data-oisha-callback=""
+
                   onClick={() => openContactModal(t.hero.eyebrow)}
                   className={primaryButtonClass}
                 >
@@ -97,10 +97,17 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
                 </Link>
               </div>
             </div>
-            <ReportVisual
-              labels={t.hero.report}
-              platforms={t.platforms.items.map((platform) => platform.name)}
-            />
+            <div>
+              <ReportVisual
+                labels={t.hero.report}
+                platforms={t.platforms.items.map((platform) => platform.name)}
+              />
+              {reportLink && (
+                <a href="#targeting-report" className="mt-2 inline-flex min-h-12 items-center gap-2 font-semibold text-[#1D4ED8] underline underline-offset-4">
+                  {reportLink} <ArrowRight aria-hidden="true" size={18} />
+                </a>
+              )}
+            </div>
           </div>
 
           <h2 className="mt-16 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
@@ -190,7 +197,7 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
                   </ul>
                   <button
                     type="button"
-                    data-oisha-callback=""
+
                     onClick={() =>
                       openContactModal(`${t.hero.eyebrow} — ${tierNames.get(tier.id) ?? tier.id}`)
                     }
@@ -329,7 +336,7 @@ const TargetingClient: FC<Props> = ({ copy: t, tiers, currency }) => {
             </div>
             <button
               type="button"
-              data-oisha-callback=""
+
               onClick={() => openContactModal(t.hero.eyebrow)}
               className={primaryButtonClass}
             >
