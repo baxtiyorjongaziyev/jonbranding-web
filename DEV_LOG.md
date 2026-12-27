@@ -4,6 +4,7 @@
 - Cloudflare Worker jonbranding.uz bosh sahifasining to‘rtta tilida faqat anonim, yangi va ochiq HTML nusxasini ko‘pi bilan 30 soniya saqlaydi. Kalit til va build bo‘yicha ajratiladi. Keshdan o‘qish muddatni uzaytirmaydi. So‘rov cheklovi oldin tekshiriladi, sessiya va CSP har javobga alohida qo‘shiladi. Server-Timing orqali tekshirish, kesh va ilova vaqtlari o‘lchanadi.
 - Dastlabki 29 ta skriptning gzip hajmi jonli versiyada 509 755 bayt edi. Brauzer uchun savdo, PWA va Oisha lug‘atlarining kerakli bo‘limlari alohida olindi. Lug‘atlarning yagona manbasi avvalgidek src/locales bo‘lib qoladi.
 - Kesh va xavfsizlik sinovlari hamda to‘rt tilda mijoz matnlari bo‘yicha testlar o‘tdi. Relizdan so‘ng bosh sahifa uchun Server-Timing, sessiya, CSP, tarjimalar va PageSpeed qayta tekshiriladi.
+- Mahalliy Webpack sinovida boshlang‘ich skriptlar 28 ta va gzip bilan 383 264 bayt bo‘ldi. OpenNext qayta yo‘naltirish va ISR uchun Host sarlavhasini ishlatishi tekshirildi. Shablon so‘rovida Host tasdiqlangan kanonik URL’dan olinadi.
 
 ## 2026-12-27 — Bosh sahifani tezlashtirish
 

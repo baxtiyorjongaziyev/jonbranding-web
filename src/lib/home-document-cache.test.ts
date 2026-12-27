@@ -55,7 +55,9 @@ function setup(page = () => html()) {
 it('isolates builds and locales, strips viewer headers and never extends a hit', async () => {
   const { get, load, put } = setup();
   const miss = await get(request('/', { cookie: '__Host-jb-intake=first', 'x-custom': 'first' }));
-  expect(Object.fromEntries(load.mock.calls[0][0].headers)).toEqual({ accept: 'text/html', 'accept-language': 'uz' });
+  expect(Object.fromEntries(load.mock.calls[0][0].headers)).toEqual({
+    host: 'jonbranding.uz', accept: 'text/html', 'accept-language': 'uz',
+  });
   expect(miss.headers.get('server-timing')).toContain('MISS');
   const hit = await get();
   expect(hit.headers.get('server-timing')).toContain('HIT');

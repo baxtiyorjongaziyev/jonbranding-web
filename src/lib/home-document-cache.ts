@@ -66,9 +66,10 @@ export async function fetchHomeDocument(
   const lookup = Date.now();
   const hit = !!response;
   if (!response) {
-    // No user-specific headers or cookies are ever sent to the template renderer.
+    // OpenNext uses the canonical Host for same-origin rewrites and ISR jobs.
+    // No user-specific headers or cookies are sent to the template renderer.
     response = await load(new Request(request.url, {
-      headers: { accept: 'text/html', 'accept-language': locale },
+      headers: { host: new URL(request.url).host, accept: 'text/html', 'accept-language': locale },
     }));
     const ttl = templateLifetime(response);
     if (ttl) {
