@@ -47,7 +47,7 @@ export const zh: CredentialsCopy = {
     eyebrow: '命名 · 名称开发',
     title: '我们开发的名称',
     intro:
-      '名称会陪伴品牌多年。因此，我们会事先在商标数据库中检索每个名称，并选择客户容易记住的那一个。',
+      '我们在商标数据库中初步筛查候选名称，并查看域名和社交媒体账号名称是否可用。初步筛查不保证商标注册成功。',
     fields: {
       SAVOD: '教育与培训中心',
       SHIRONA: '咖啡馆与烘焙',
@@ -70,7 +70,7 @@ export const zh: CredentialsCopy = {
       VITON: '供暖锅炉',
     },
     facts: [
-      { value: '100%', label: '每个名称均经商标库（IMA）检索' },
+      { value: 'IMA', label: '商标初步筛查' },
       { value: '.uz / .com', label: '域名与用户名可用性' },
       { value: '10 天', label: '名称开发与提案周期' },
     ],

@@ -47,7 +47,7 @@ export const en: CredentialsCopy = {
     eyebrow: 'Naming · Name development',
     title: 'Names we developed',
     intro:
-      'A name stays with a brand for years. So we check every name against the patent database first and choose the one buyers remember easily.',
+      'We screen name options against the trademark database and check domain and social handle availability. Preliminary screening does not guarantee trademark registration.',
     fields: {
       SAVOD: 'Education & learning centre',
       SHIRONA: 'Cafe & bakery',
@@ -70,7 +70,7 @@ export const en: CredentialsCopy = {
       VITON: 'Heating boilers',
     },
     facts: [
-      { value: '100%', label: 'Every name is checked in the patent database (IMA)' },
+      { value: 'IMA', label: 'Preliminary trademark screening' },
       { value: '.uz / .com', label: 'Domain and username availability' },
       { value: '10 days', label: 'Name development and presentation' },
     ],
