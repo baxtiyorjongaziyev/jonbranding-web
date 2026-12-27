@@ -5,10 +5,10 @@ import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Download, X, Share2, PlusSquare, MoreVertical } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
-import uz from '@/locales/uz.json';
-import ru from '@/locales/ru.json';
-import en from '@/locales/en.json';
-import zh from '@/locales/zh.json';
+import uz from '@/locales/uz.json?client-pwa.json';
+import ru from '@/locales/ru.json?client-pwa.json';
+import en from '@/locales/en.json?client-pwa.json';
+import zh from '@/locales/zh.json?client-pwa.json';
 
 interface PwaInstallerProps {
   installRequest?: number;
@@ -26,8 +26,10 @@ interface PwaInstallerProps {
   };
 }
 
+const guides = { uz: uz.pwa, ru: ru.pwa, en: en.pwa, zh: zh.pwa };
+
 export default function PwaInstaller({ lang = 'uz', dictionary, installRequest }: PwaInstallerProps) {
-  const guideCopy = ({ uz, ru, en, zh }[lang as 'uz' | 'ru' | 'en' | 'zh'] || uz).pwa;
+  const guideCopy = Object.hasOwn(guides, lang) ? guides[lang as keyof typeof guides] : guides.uz;
   const reduceMotion = useReducedMotion();
   const externallyTriggered = installRequest !== undefined;
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);

@@ -1,9 +1,9 @@
 import type { Locale } from '@/lib/dictionaries';
 import { getSalesContent } from '@/lib/sales-content';
-import uz from '@/locales/uz.json';
-import ru from '@/locales/ru.json';
-import en from '@/locales/en.json';
-import zh from '@/locales/zh.json';
+import uz from '@/locales/uz.json?client-oisha.json';
+import ru from '@/locales/ru.json?client-oisha.json';
+import en from '@/locales/en.json?client-oisha.json';
+import zh from '@/locales/zh.json?client-oisha.json';
 import posmUz from '@/locales/posm-uz.json';
 import posmRu from '@/locales/posm-ru.json';
 import posmEn from '@/locales/posm-en.json';
@@ -24,17 +24,21 @@ const aliases: Record<string, RegExp> = {
   car: /car.wrap|mashina|avtomobil|авто|车身/i,
 };
 
+const webOffers = {
+  uz: uz.websiteDevelopment, ru: ru.websiteDevelopment, en: en.websiteDevelopment, zh: zh.websiteDevelopment,
+};
+const carOffers = { uz: uz.carWrapPage, ru: ru.carWrapPage, en: en.carWrapPage, zh: zh.carWrapPage };
+
 export function offersFor(lang: Locale): Offer[] {
   const sales = getSalesContent(lang);
-  const dict = { uz, ru, en, zh }[lang];
   const posm = { uz: posmUz, ru: posmRu, en: posmEn, zh: posmZh }[lang];
-  const web = dict.websiteDevelopment;
+  const web = webOffers[lang];
   const items: Offer[] = sales.serviceGroups.flatMap(g => g.items).map(s => ({
     id: s.id, serviceKey: s.id, name: s.name,
     summary: [s.name, s.price + ' ' + sales.ui.currency, s.duration, s.note].filter(Boolean).join(' · '),
     details: [s.lead, ...s.deliverables].join('\n'),
   }));
-  for (const [key, page] of [['posm', posm], ['car', dict.carWrapPage]] as const) {
+  for (const [key, page] of [['posm', posm], ['car', carOffers[lang]]] as const) {
     page.pricing.tiers.forEach((tier, i) => {
       const name = page.hero.title + ' — ' + tier.name;
       items.push({ id: key + '-' + i, name, summary: name + ' · ' + tier.price, details: tier.features.join('\n') });

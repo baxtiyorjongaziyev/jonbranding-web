@@ -33,19 +33,21 @@ function copyBuildCacheToAssets() {
 
 function runtimeSource() {
   const modules = ['logger', 'ops-chat', 'telegram-html', 'website-crm', 'oisha-input', 'intake-validation', 'intake-session', 'pdf-access', 'human-verification', 'website-admin-session', 'website-response-security', 'website-edge-guard', 'oisha-edge-guard'];
+  modules.push('home-document-cache');
   const code = modules.map(name => ts.transpileModule(fs.readFileSync(path.join(__dirname, `../src/lib/${name}.ts`), 'utf8'), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
   }).outputText.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '')).join('\n');
   const previewModeId = JSON.stringify(readPreviewModeId());
-  return `(() => {\nconst JB_PRERENDER_REVALIDATE_ID = ${previewModeId};\n${code}\nreturn {handleWebsiteQueue, guardWebsiteRequest, guardOishaRequest, attachIntakeSession, secureWebsiteResponse};\n})()`;
+  return `(() => {\nconst JB_PRERENDER_REVALIDATE_ID = ${previewModeId};\n${code}\nreturn {handleWebsiteQueue, guardWebsiteRequest, guardOishaRequest, fetchHomeDocument, attachIntakeSession, secureWebsiteResponse};\n})()`;
 }
 
-function wrapperSource(originalName, legacyOrigin = '') {
+function wrapperSource(originalName, legacyOrigin = '', buildId = '') {
   return `
 const __jbRuntime = ${runtimeSource()};
 ${originalName}.queue = __jbRuntime.handleWebsiteQueue;
 const __jbOriginalFetch = ${originalName}.fetch;
 ${originalName}.fetch = async function(request, env, ctx) {
+  const started = Date.now();
   const checked = await __jbRuntime.guardWebsiteRequest(request, env);
   if (checked instanceof Response) return __jbRuntime.secureWebsiteResponse(request, checked);
   const chat = await __jbRuntime.guardOishaRequest(checked, env);
@@ -70,7 +72,10 @@ ${originalName}.fetch = async function(request, env, ctx) {
   env = {...env, ASSETS: {async fetch(input, init) {const response = await assets.fetch(input, init); return response.status === 404 ? legacyAsset(new Request(input, init)) : response;}}};
   ` : ''}
   const __isInternalRevalidate = checked.headers.get('x-isr') === '1' && checked.headers.has('x-prerender-revalidate');
-  let response = await __jbOriginalFetch(request, env, ctx);
+  const render = input => __jbOriginalFetch(input, env, ctx);
+  let response = ['/', '/en', '/ru', '/zh'].includes(assetPath)
+    ? await __jbRuntime.fetchHomeDocument(request, ${JSON.stringify(buildId)}, ctx, render, started)
+    : await render(request);
   const __revalidated = __isInternalRevalidate ? response.headers.get('x-nextjs-cache') : null;
   response = await __jbRuntime.attachIntakeSession(request, response, env);
   if (new URL(request.url).pathname.startsWith('/api/')) {
@@ -108,6 +113,7 @@ module.exports = { bindings, runtimeSource, wrapperSource, patchSnapshot };
 if (require.main === module) {
   const copiedCache = copyBuildCacheToAssets();
   const target = path.join(__dirname, '../.open-next/security-worker.mjs');
-  fs.writeFileSync(target, `import original from './worker.js';\nexport * from './worker.js';\n${wrapperSource('original')}\nexport default original;\n`);
+  const buildId = fs.readFileSync(path.join(__dirname, '../.next/BUILD_ID'), 'utf8').trim();
+  fs.writeFileSync(target, `import original from './worker.js';\nexport * from './worker.js';\n${wrapperSource('original', '', buildId)}\nexport default original;\n`);
   console.log(`Built security-worker.mjs from tested source guards${copiedCache ? ' and synced build cache into assets' : ''}`);
 }

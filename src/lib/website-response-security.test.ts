@@ -1,4 +1,5 @@
 import { webcrypto, createHmac } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { secureWebsiteResponse, strictScriptSrc } from './website-response-security';
 import { verifiedWebsiteRole } from './website-admin-session';
@@ -89,6 +90,40 @@ describe('script nonce (Report-Only phase)', () => {
     vi.stubGlobal('HTMLRewriter', FakeRewriter);
     return selectors;
   }
+
+  it('applies rate limits, session and CSP to every request even on a template hit', async () => {
+    stubRewriter();
+    const { wrapperSource } = createRequire(import.meta.url)('../../scripts/website-security-runtime.cjs');
+    const origin = vi.fn(async () => html({ headers: {
+      'cache-control': 's-maxage=60', 'x-opennext-cache': 'HIT',
+    } }));
+    const worker: { fetch: (req: Request, bindings: object, ctx: object) => Promise<Response> } = { fetch: origin };
+    new Function('worker', wrapperSource('worker', '', 'unit-build'))(worker);
+    const limit = vi.fn(async () => ({ success: true }));
+    const bindings = { ...env(), OISHA_SECRET_KEY: secret, JB_PAGE_LIMIT: { limit } };
+    let stored: Response | undefined;
+    vi.stubGlobal('caches', { open: async () => ({
+      match: async () => stored?.clone(),
+      put: async (_key: Request, value: Response) => { stored = value; },
+    }) });
+    const visit = () => worker.fetch(new Request(site), bindings, { waitUntil: vi.fn() });
+    const a = await visit();
+    const b = await visit();
+    expect(origin).toHaveBeenCalledOnce();
+    expect(a.headers.get('server-timing')).toContain('MISS');
+    expect(b.headers.get('server-timing')).toContain('HIT');
+    expect(b.headers.get('cache-control')).toBe('private, no-store');
+    expect(b.headers.get('set-cookie')).toContain('__Host-jb-intake=');
+    expect(b.headers.get('set-cookie')).not.toEqual(a.headers.get('set-cookie'));
+    expect(b.headers.get('content-security-policy')).not.toEqual(a.headers.get('content-security-policy'));
+    expect(await b.text()).not.toEqual(await a.text());
+    expect(stored?.headers.has('set-cookie')).toBe(false);
+    expect(await stored?.text()).toEqual('<script>1</script>');
+
+    limit.mockResolvedValueOnce({ success: false });
+    expect((await visit()).status).toBe(429);
+    expect(limit).toHaveBeenCalledTimes(3);
+  });
 
   it('drops unsafe-inline and adds nonce + strict-dynamic, keeping host fallbacks', () => {
     expect(strictScriptSrc(policy, 'abc')).toBe("script-src 'nonce-abc' 'strict-dynamic' 'self' https://challenges.cloudflare.com");
