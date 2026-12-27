@@ -1,0 +1,94 @@
+{
+  "uz": {
+    "link": "Hisobot va kalkulyator",
+    "kicker": "Shaxsiy ma’lumotlarsiz hisobot namunasi",
+    "title": "Qaysi reklama sifatli murojaat olib keldi?",
+    "lead": "Meta’da suratli va video reklamani solishtirdik. Quyidagi farqlar video uchun hisoblangan. Taqqoslash asosi — suratli reklama.",
+    "cost": "Bitta murojaat xarajati",
+    "qualified": "Bitta sifatli murojaat xarajati",
+    "note": "2026-yil 4-dekabrgacha yig‘ilgan ma’lumotlar. Takroriy murojaatlar chiqarilgan, foizlar yaxlitlangan.",
+    "explain": "Suratli reklama orqali arzonroq murojaatlar kelgan. Sotuv jamoasi talabga mos deb topgan har bir murojaat esa video orqali arzonroqqa tushgan. Bu bir tahlil natijasi. Keyingi sinovda ikkala formatni bir xil auditoriya va teng budjetda solishtirish kerak.",
+    "calc": "O‘z reklamangizni hisoblang",
+    "hint": "Bir davr uchun raqamlarni kiriting. Faqat shu murojaatlardan kelgan buyurtmalarni sanang. Natija qurilmangizda hisoblanadi.",
+    "fields": [
+      "Reklama xarajati (so‘m)",
+      "Takrorlanmagan murojaatlar",
+      "Shundan sifatli murojaatlar",
+      "Shundan buyurtma berganlar"
+    ],
+    "order": "Bitta xaridor xarajati",
+    "rate": "Xarid qilganlar ulushi",
+    "error": "Xarajatni manfiy bo‘lmagan son bilan kiriting. Murojaat va xaridorlar soni butun bo‘lsin. Har bir keyingi guruh oldingisidan oshmasligi kerak.",
+    "reset": "Tozalash",
+    "empty": "Chiziqcha hisoblash uchun ma’lumot yetishmasligini bildiradi."
+  },
+  "ru": {
+    "link": "Отчёт и калькулятор",
+    "kicker": "Пример обезличенного отчёта",
+    "title": "Какая реклама привлекла целевые заявки?",
+    "lead": "Сравнили видео и статичные объявления в Meta. Цифры показывают, как изменилась стоимость для видео относительно статичных объявлений.",
+    "cost": "Стоимость одной заявки",
+    "qualified": "Стоимость целевой заявки",
+    "note": "Данные по 4 декабря 2026 года. Повторные обращения исключены, проценты округлены.",
+    "explain": "Объявления с фото дали более дешёвые заявки. Но если учитывать только заявки, которые отдел продаж признал целевыми, дешевле оказалось видео. Вывод относится к этой выборке. В следующем тесте стоит сравнить форматы на одной аудитории с равными бюджетами.",
+    "calc": "Рассчитайте свои показатели",
+    "hint": "Введите данные за один период. Учитывайте только заказы по этим заявкам. Расчёт выполняется на вашем устройстве.",
+    "fields": [
+      "Расходы на рекламу (сум)",
+      "Уникальные заявки",
+      "Из них целевые",
+      "Из них сделали заказ"
+    ],
+    "order": "Стоимость привлечения покупателя",
+    "rate": "Доля покупателей среди заявок",
+    "error": "Расходы не могут быть отрицательными. Укажите целое число заявок и покупателей. Каждая следующая группа не должна превышать предыдущую.",
+    "reset": "Очистить",
+    "empty": "Прочерк означает, что данных для расчёта недостаточно."
+  },
+  "en": {
+    "link": "Report and calculator",
+    "kicker": "Anonymized sample report",
+    "title": "Which ads brought in qualified leads?",
+    "lead": "We compared video and static image ads on Meta. The figures show how video costs differed from the static image baseline.",
+    "cost": "Cost per lead",
+    "qualified": "Cost per qualified lead",
+    "note": "Data through December 4, 2026. Duplicate leads are excluded and percentages are rounded.",
+    "explain": "Image ads brought in cheaper leads overall. When we counted only the leads the sales team qualified, video cost less per lead. This finding applies to this sample. A follow-up test should compare both formats with the same audience and equal budgets.",
+    "calc": "Check your own campaign",
+    "hint": "Use a single reporting period. Count only the buyers among these qualified leads. Calculations run on your device.",
+    "fields": [
+      "Ad spend (UZS)",
+      "Unique leads",
+      "Of those, qualified leads",
+      "Of those, buyers"
+    ],
+    "order": "Cost per buyer",
+    "rate": "Leads who became buyers",
+    "error": "Use nonnegative spend and whole numbers for leads and buyers. Each group must be no larger than the one before it.",
+    "reset": "Clear inputs",
+    "empty": "A dash means there is not enough data to calculate the result."
+  },
+  "zh": {
+    "link": "报告与计算器",
+    "kicker": "匿名报告示例",
+    "title": "哪种广告带来的有效线索成本更低？",
+    "lead": "我们对比了 Meta 上的视频和图片广告。以下数据以图片广告为基准，显示视频广告的成本差异。",
+    "cost": "单条线索成本",
+    "qualified": "单条有效线索成本",
+    "note": "数据截至 2026 年 12 月 4 日。已剔除重复线索，百分比为四舍五入后的结果。",
+    "explain": "从全部线索来看，图片广告的单条线索成本更低。但只计算销售团队认定的有效线索时，视频广告的成本更低。该结果仅适用于本次样本。下一次测试建议在受众和预算相同的条件下比较两种形式。",
+    "calc": "计算自己的广告效果",
+    "hint": "请输入同一期间的数据。仅统计这些有效线索中实际下单的人数。计算在您的设备上完成。",
+    "fields": [
+      "广告支出（乌兹别克斯坦苏姆）",
+      "去重后的线索数",
+      "其中有效线索数",
+      "其中下单人数"
+    ],
+    "order": "单个客户获取成本",
+    "rate": "线索转化为客户的比例",
+    "error": "支出不能为负数。线索数和下单人数必须为非负整数，且每组人数不能超过上一组。",
+    "reset": "清空",
+    "empty": "横线表示数据不足，暂时无法计算。"
+  }
+}

@@ -1,4 +1,4 @@
-name: Daily Off-site Backup (Sanity & Encrypted Turso)
+name: Daily Off-site Backup (Sanity)
 
 on:
   schedule:
@@ -27,23 +27,9 @@ jobs:
       - name: Verify backup security controls
         run: node --test scripts/backup-offsite.node-test.mjs
 
-      - name: Install database client when encrypted Turso backup is configured
+      # Site database snapshots run on Hetzner. Keep CRM data out of CI artifacts.
+      - name: Export public Sanity content
         env:
-          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
-          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
-          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
-        run: |
-          if [ -n "$TURSO_DATABASE_URL" ] && [ -n "$TURSO_AUTH_TOKEN" ] && [ -n "$BACKUP_ENCRYPTION_KEY" ]; then
-            npm ci --omit=dev --ignore-scripts
-          else
-            echo "Running in Sanity-only backup mode (Node 22 built-ins, Turso skipped without encryption key)."
-          fi
-
-      - name: Export off-site backup (--ci-public-safe)
-        env:
-          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
-          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
-          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
           NEXT_PUBLIC_SANITY_PROJECT_ID: h6ymmj0v
           NEXT_PUBLIC_SANITY_DATASET: production
         run: node scripts/backup-offsite.mjs --ci-public-safe
@@ -53,7 +39,6 @@ jobs:
         with:
           name: jonbranding-offsite-backup-${{ github.run_number }}
           path: |
-            backups/*.json.gz.enc
             backups/*-sanity-public.json.gz
             backups/latest.json
           retention-days: 90

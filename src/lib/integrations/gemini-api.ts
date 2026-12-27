@@ -28,13 +28,20 @@ export async function geminiGenerateContent(
   const failures: string[] = [];
   let detail = '';
   for (const model of queue) {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: payload,
-      redirect: 'manual', // Workers 'error'ni qo'llamaydi (fetch_redirect_error flag); 3xx ok emas — xato bo'ladi
-      signal: timeoutMs ? AbortSignal.timeout(timeoutMs) : undefined,
-    });
+    let response: Response;
+    try {
+      response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: payload,
+        redirect: 'manual', // Workers 'error'ni qo'llamaydi (fetch_redirect_error flag); 3xx ok emas — xato bo'ladi
+        signal: timeoutMs ? AbortSignal.timeout(timeoutMs) : undefined,
+      });
+    } catch (error) {
+      // Timeout yoki tarmoq uzilishi — model band: 5xx kabi keyingisiga o'tamiz.
+      failures.push(`${model}: ${error instanceof Error ? error.name : 'xato'}`);
+      continue;
+    }
     if (response.ok) return (await response.json()) as GeminiResponse;
     failures.push(`${model}: ${response.status}`);
     detail = (await response.text()).slice(0, 300);

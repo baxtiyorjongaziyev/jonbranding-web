@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import TopicLinks from '@/components/sections/topic-links';
+import PosmShelf from '@/components/sections/posm-shelf';
 import { LandingServiceJsonLd } from '@/components/structured-data/service-json-ld';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import PosmMateriallarClient from './posm-materiallar-client';
@@ -36,7 +38,10 @@ export default async function Page(props: Props) {
   return (
     <>
       <LandingServiceJsonLd lang={lang} path="/xizmatlar/posm-materiallar" copy={translations} />
-      <PosmMateriallarClient translations={translations} />
+      <PosmMateriallarClient translations={translations}>
+        <PosmShelf lang={toLandingLocale(lang)} />
+      </PosmMateriallarClient>
+      <TopicLinks lang={lang} topic="posm" />
     </>
   );
 }

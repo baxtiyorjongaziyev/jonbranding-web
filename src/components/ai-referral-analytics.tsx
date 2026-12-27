@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { hasAnalyticsConsent } from '@/lib/analytics/consent';
 import { identifyAiReferrer } from '@/lib/seo';
 
 export default function AiReferralAnalytics() {
@@ -10,7 +11,7 @@ export default function AiReferralAnalytics() {
 
     let attempts = 0;
     const report = () => {
-      if (typeof window.gtag === 'function') {
+      if (hasAnalyticsConsent() && typeof window.gtag === 'function') {
         window.gtag('event', 'ai_referral', {
           ai_source: source,
           page_path: window.location.pathname,

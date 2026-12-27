@@ -1,3 +1,4 @@
+import { useBrandStrategyLocale } from '../brand-strategy-locale';
 import { getLeadAttribution } from '@/lib/lead-attribution';
 import React, { FC, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
@@ -5,7 +6,7 @@ import { HoneypotField } from '@/components/ui/honeypot-field';
 import { generateEventId, getGaClientId, trackEvent, trackLead } from '@/lib/analytics';
 import { isValidPhone, normalizePhone } from '@/lib/lead-contact';
 import { BRAND_STRATEGY_SERVICE } from '@/lib/sales-content';
-import { mono, PRICE, PRICE_VALUE, SOURCE } from '../data';
+import { mono, PRICE_VALUE, SOURCE } from '../data';
 
 interface FormState {
   name: string;
@@ -22,6 +23,7 @@ export const BrandStrategyForm: FC<{
   formRef: React.RefObject<HTMLDivElement | null>;
   phoneRef: React.RefObject<HTMLInputElement | null>;
 }> = ({ formRef, phoneRef }) => {
+  const { t, PRICE, isRu } = useBrandStrategyLocale();
   const [step, setStep] = useState<1 | 2>(1);
   const [f, setF] = useState<FormState>({
     name: '',
@@ -60,13 +62,13 @@ export const BrandStrategyForm: FC<{
     e.preventDefault();
     let hasErr = false;
     if (f.name.trim().length < 2) {
-      setNameErr('Ismingizni kiriting');
+      setNameErr(t('Ismingizni kiriting'));
       hasErr = true;
     } else {
       setNameErr('');
     }
     if (!isValidPhone(f.phone)) {
-      setPhoneErr('Telefon raqamini to‘g‘ri kiriting (+998...)');
+      setPhoneErr(t('Telefon raqamini to‘g‘ri kiriting (+998...)'));
       hasErr = true;
     } else {
       setPhoneErr('');
@@ -121,9 +123,10 @@ export const BrandStrategyForm: FC<{
       value: PRICE_VALUE,
     });
 
-    let result: { eventId?: string } = {};
+    let result: { ok?: boolean; eventId?: string } = {};
     try {
       const res = await fetch('/api/submit-form', {
+        signal: AbortSignal.timeout(15000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -135,7 +138,7 @@ export const BrandStrategyForm: FC<{
           serviceKeys: ['brand-strategy'],
           totalPrice: PRICE_VALUE,
           source: SOURCE,
-          lang: 'uz',
+          lang: isRu ? 'ru' : 'uz',
           eventId,
           gaClientId,
           pageLocation,
@@ -144,9 +147,9 @@ export const BrandStrategyForm: FC<{
         }),
       });
       result = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error('submit failed');
+      if (!res.ok || result.ok !== true) throw new Error('submit failed');
     } catch {
-      setSubmitErr('Xatolik yuz berdi. Iltimos qayta urinib ko‘ring yoki to‘g‘ridan-to‘g‘ri qo‘ng‘iroq qiling.');
+      setSubmitErr(t('Xatolik yuz berdi. Iltimos qayta urinib ko‘ring yoki to‘g‘ridan-to‘g‘ri qo‘ng‘iroq qiling.'));
       setSending(false);
       return;
     }
@@ -179,10 +182,10 @@ export const BrandStrategyForm: FC<{
           <Check className="h-7 w-7" />
         </div>
         <p className="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">
-          Arizangiz qabul qilindi!
+          {t('Arizangiz qabul qilindi!')}
         </p>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-neutral-600">
-          Brand Strategy bo‘yicha dastlabki ma’lumotlarni o‘rganib, taqdimot va strategik uchrashuv vaqtini kelishish uchun siz bilan bog‘lanamiz.
+          {t('Brand Strategy bo‘yicha dastlabki ma’lumotlarni o‘rganib, taqdimot va strategik uchrashuv vaqtini kelishish uchun siz bilan bog‘lanamiz.')}
         </p>
       </div>
     );
@@ -197,10 +200,10 @@ export const BrandStrategyForm: FC<{
       <div className="mb-8 flex items-center justify-between border-b border-neutral-100 pb-5">
         <div>
           <span className="text-[11px] font-semibold uppercase text-blue-700" style={mono}>
-            Ariza formasi · {step}-bosqich / 2
+            {isRu ? `Заявка · этап ${step} из 2` : `Ariza formasi · ${step}-bosqich / 2`}
           </span>
           <h3 className="mt-1 text-xl font-bold tracking-tight text-neutral-900">
-            {step === 1 ? 'Kontakt ma’lumotlari' : 'Biznes va strategik ehtiyoj'}
+            {step === 1 ? t('Kontakt ma’lumotlari') : t('Biznes va strategik ehtiyoj')}
           </h3>
         </div>
         <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-700">
@@ -213,14 +216,14 @@ export const BrandStrategyForm: FC<{
           <HoneypotField value={honeypot} onChange={setHoneypot} />
           <div>
             <label htmlFor="bs-name" className="mb-1.5 block text-xs font-semibold uppercase text-neutral-600" style={mono}>
-              Ismingiz *
+              {t('Ismingiz *')}
             </label>
             <input
               id="bs-name"
               autoComplete="name"
               value={f.name}
               onChange={setField('name')}
-              placeholder="Masalan: Baxtiyor"
+              placeholder={t('Masalan: Baxtiyor')}
               className={inputCls}
               aria-invalid={Boolean(nameErr)}
               aria-describedby={nameErr ? 'bs-name-err' : undefined}
@@ -230,7 +233,7 @@ export const BrandStrategyForm: FC<{
 
           <div>
             <label htmlFor="bs-phone" className="mb-1.5 block text-xs font-semibold uppercase text-neutral-600" style={mono}>
-              Telefon raqamingiz *
+              {t('Telefon raqamingiz *')}
             </label>
             <input
               id="bs-phone"
@@ -254,13 +257,13 @@ export const BrandStrategyForm: FC<{
 
           <div>
             <label htmlFor="bs-company" className="mb-1.5 block text-xs font-semibold uppercase text-neutral-600" style={mono}>
-              Kompaniya yoki brend nomi
+              {t('Kompaniya yoki brend nomi')}
             </label>
             <input
               id="bs-company"
               value={f.company}
               onChange={setField('company')}
-              placeholder="Masalan: Safia, Korzinka yoki yangi loyiha"
+              placeholder={t('Masalan: Safia, Korzinka yoki yangi loyiha')}
               className={inputCls}
             />
           </div>
@@ -269,7 +272,7 @@ export const BrandStrategyForm: FC<{
             type="submit"
             className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-black py-4 text-sm font-semibold text-white transition hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
-            Keyingi bosqichga o‘tish
+            {t('Keyingi bosqichga o‘tish')}
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
@@ -279,26 +282,26 @@ export const BrandStrategyForm: FC<{
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="bs-activity" className="mb-1.5 block text-xs font-semibold uppercase text-neutral-600" style={mono}>
-                Faoliyat turi / soha
+                {t('Faoliyat turi / soha')}
               </label>
               <input
                 id="bs-activity"
                 value={f.activity}
                 onChange={setField('activity')}
-                placeholder="Masalan: ishlab chiqarish, retail, fintech"
+                placeholder={t('Masalan: ishlab chiqarish, retail, fintech')}
                 className={inputCls}
               />
             </div>
 
             <div>
               <label htmlFor="bs-website" className="mb-1.5 block text-xs font-semibold uppercase text-neutral-600" style={mono}>
-                Veb-sayt yoki Instagram
+                {t('Veb-sayt yoki Instagram')}
               </label>
               <input
                 id="bs-website"
                 value={f.website}
                 onChange={setField('website')}
-                placeholder="@brendingiz yoki sayt.uz"
+                placeholder={t('@brendingiz yoki sayt.uz')}
                 className={inputCls}
               />
             </div>
@@ -306,40 +309,40 @@ export const BrandStrategyForm: FC<{
 
           <div>
             <label htmlFor="bs-problem" className="mb-1.5 block text-xs font-semibold uppercase text-neutral-600" style={mono}>
-              Hozirgi asosiy muammo
+              {t('Hozirgi asosiy muammo')}
             </label>
             <textarea
               id="bs-problem"
               rows={2}
               value={f.problem}
               onChange={setField('problem')}
-              placeholder="Masalan: Raqobatchilardan farqimiz yo‘qolgan, marketing va sotuv har xil gapiryapti"
+              placeholder={t('Masalan: Raqobatchilardan farqimiz yo‘qolgan, marketing va sotuv har xil gapiryapti')}
               className={inputCls}
             />
           </div>
 
           <div>
             <label htmlFor="bs-reason" className="mb-1.5 block text-xs font-semibold uppercase text-neutral-600" style={mono}>
-              Brand Strategy nima uchun kerak?
+              {t('Brand Strategy nima uchun kerak?')}
             </label>
             <textarea
               id="bs-reason"
               rows={2}
               value={f.reason}
               onChange={setField('reason')}
-              placeholder="Masalan: Yangi bozorga chiqyapmiz yoki to‘liq rebranding qilyapmiz"
+              placeholder={t('Masalan: Yangi bozorga chiqyapmiz yoki to‘liq rebranding qilyapmiz')}
               className={inputCls}
             />
           </div>
 
           <div>
             <label htmlFor="bs-decision" className="mb-1.5 block text-xs font-semibold uppercase text-neutral-600" style={mono}>
-              Qaror qiluvchi shaxs sizmisiz?
+              {t('Qaror qiluvchi shaxs sizmisiz?')}
             </label>
             <select id="bs-decision" value={f.isDecisionMaker} onChange={setField('isDecisionMaker')} className={inputCls}>
-              <option>Ha, yakuniy qaror qiluvchiman (Founder / CEO)</option>
-              <option>Marketing yoki tijorat rahbariman</option>
-              <option>Boshqaruv jamoasi bilan birgalikda qaror qilamiz</option>
+              <option value={'Ha, yakuniy qaror qiluvchiman (Founder / CEO)'}>{t('Ha, yakuniy qaror qiluvchiman (Founder / CEO)')}</option>
+              <option value={'Marketing yoki tijorat rahbariman'}>{t('Marketing yoki tijorat rahbariman')}</option>
+              <option value={'Boshqaruv jamoasi bilan birgalikda qaror qilamiz'}>{t('Boshqaruv jamoasi bilan birgalikda qaror qilamiz')}</option>
             </select>
           </div>
 
@@ -351,7 +354,7 @@ export const BrandStrategyForm: FC<{
               onClick={() => setStep(1)}
               className="rounded-full border border-neutral-200 py-3.5 px-6 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"
             >
-              Orqaga
+              {t('Orqaga')}
             </button>
             <button
               type="submit"
@@ -359,7 +362,7 @@ export const BrandStrategyForm: FC<{
               aria-busy={sending}
               className="flex flex-1 items-center justify-center gap-2 rounded-full bg-black py-4 text-sm font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-60"
             >
-              {sending ? 'Yuborilmoqda…' : 'Brand Strategy bo‘yicha uchrashuv belgilash'}
+              {sending ? t('Yuborilmoqda…') : t('Brand Strategy bo‘yicha uchrashuv belgilash')}
             </button>
           </div>
         </form>

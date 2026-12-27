@@ -13,11 +13,11 @@ The Uzbek market is becoming increasingly competitive. In such conditions, creat
 
 *(This article is not for commercial purposes and is purely analytical. Brand names are provided as examples.)*
 
-### Case Study #1: "Korzinka.uz" — A brand of trust and convenience
+### Case Study #1: "Korzinka" — A brand of trust and convenience
 
 **Success factors:**
-1.  **Consistency:** For many years, "Korzinka" has hardly changed its green color scheme, logo, and service standards. This has formed a sense of stability and trust in the minds of customers.
-2.  **Customer-centricity:** A loyalty card program, constant promotions, and quick response to customer feedback have strengthened brand loyalty.
+1.  **Consistency:** In 2021 "Korzinka" rebranded: the cart symbol was redrawn, ".uz" was dropped from the name, and the brand got its own typefaces ([Spot, 2021, in Russian](https://www.spot.uz/ru/2021/10/09/korzinka/)). The cart and the core of the name stayed, so shoppers still recognised the brand.
+2.  **Customer-centricity:** A loyalty card and regular promotions give shoppers a clear reason to come back.
 3.  **Brand architecture:** By creating sub-brands under the main "Korzinka" brand, such as "Smart" (economy format), they were able to cover different audience segments.
 
 **What can be learned?** A brand is a long-term marathon. Consistency, quality service, and attention to the customer always pay off.
@@ -26,10 +26,8 @@ The Uzbek market is becoming increasingly competitive. In such conditions, creat
 
 **Success factors:**
 1.  **Clear positioning:** EVOS clearly positioned itself as a brand of "fast and tasty lavash." They did not try to offer everything at once.
-2.  **Brand identity:** The red and white colors, a memorable logo, and corporate style were applied uniformly in all branches and on packaging. This allowed for instant brand recognition.
+2.  **Brand identity:** The green color, a memorable logo, and corporate style were applied uniformly in all branches and on packaging. This allowed for instant brand recognition.
 3.  **Scalability:** The standardization of branding (design, menu, service) made it easy to expand the business throughout the republic.
-
-**Mistakes made (subjective opinion):** Over time, the brand has lost some of its "premium" feel. With the emergence of new and stronger competitors ("Oqtepa Lavash", "Street77"), EVOS has faced difficulties in maintaining its innovative image.
 
 **What can be learned?** Strong and clear initial branding becomes the foundation for rapid growth. But it is also important to adapt to market changes and constantly update.
 

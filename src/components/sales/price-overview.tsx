@@ -16,7 +16,7 @@ export default function PriceOverview({ lang, local = false }: { lang: string; l
     { label: flow.logoPath, item: services.find((item) => item.id === 'logo')!, anchor: 'service-logo' },
     { label: flow.identityPath, item: services.find((item) => item.id === 'visual-identity')!, anchor: 'service-visual-identity' },
     { label: flow.packagingPath, item: services.find((item) => item.id === 'packaging')!, anchor: 'service-packaging' },
-    { label: flow.newPath, item: content.packages[2], anchor: 'packages' },
+    { label: flow.newPath, item: content.packages.find(pkg=>pkg.id==='standard')!, anchor: 'offer-standard' },
   ];
   const base = local ? '' : `/${lang}/narxlar`;
   const href = (anchor: string) => `${base}#${anchor}`;

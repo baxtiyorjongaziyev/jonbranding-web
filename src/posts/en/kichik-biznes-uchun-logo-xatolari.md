@@ -30,7 +30,7 @@ Using too many (more than 2) or hard-to-read decorative fonts undermines the pro
 **Solution:** Choose 1-2 easy-to-read fonts that match the character of your brand. There should be harmony between the fonts.
 
 ### 5. Using meaningless or template images
-Template signs from free logo generators do not reflect the uniqueness of your brand. In Uzbekistan, every other training center's logo features a book or a graduation cap. This will not set you apart.
+Template signs from free logo generators do not reflect the uniqueness of your brand. For example, many training centers' logos feature a book or a graduation cap. This will not set you apart.
 **Solution:** Develop a unique sign based on your brand's unique history, values, and philosophy. Involving a professional designer or branding agency in this process is the best investment.
 
 <!-- real-cases -->

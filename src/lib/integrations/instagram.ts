@@ -1,5 +1,5 @@
 import { getDb } from './firebase';
-import { getTursoClient, isTursoConfigured } from '@/lib/turso';
+import { websiteStorage, isWebsiteStorageConfigured } from '@/lib/website-storage';
 import { logger } from '@/lib/logger';
 
 interface InstagramTokenDoc {
@@ -8,14 +8,9 @@ interface InstagramTokenDoc {
   updatedAt: number; // timestamp in ms
 }
 
-async function readInstagramFromTurso(): Promise<InstagramTokenDoc | null> {
-  const client = getTursoClient();
-  if (!client) return null;
+async function readInstagramFromWebsiteStorage(): Promise<InstagramTokenDoc | null> {
   try {
-    const res = await client.execute({
-      sql: `SELECT access_token, expires_at FROM oauth_tokens WHERE service_name = 'instagram' LIMIT 1`,
-      args: [],
-    });
+    const res = await websiteStorage('oauth.instagramRead');
     if (res.rows.length === 0) return null;
     const row = res.rows[0];
     const token = String(row.access_token || '').trim();
@@ -27,44 +22,34 @@ async function readInstagramFromTurso(): Promise<InstagramTokenDoc | null> {
       expiresAt: Number.isNaN(exp) ? Date.now() + 60 * 86400 * 1000 : exp,
       updatedAt: Date.now(),
     };
-  } catch (err) {
-    logger.error('[Turso] Error reading Instagram token:', err);
+  } catch {
+    logger.error('[Storage] Error reading Instagram token');
     return null;
   }
 }
 
-async function saveInstagramToTurso(data: InstagramTokenDoc): Promise<void> {
-  const client = getTursoClient();
-  if (!client) return;
+async function saveInstagramToWebsiteStorage(data: InstagramTokenDoc): Promise<void> {
   try {
-    await client.execute({
-      sql: `INSERT INTO oauth_tokens (service_name, access_token, refresh_token, expires_at, updated_at, extra_data)
-            VALUES ('instagram', ?, '', ?, ?, ?)
-            ON CONFLICT(service_name) DO UPDATE SET
-              access_token = excluded.access_token,
-              expires_at = excluded.expires_at,
-              updated_at = excluded.updated_at`,
-      args: [
-        data.accessToken,
-        new Date(data.expiresAt).toISOString(),
-        new Date().toISOString(),
-        JSON.stringify({ source: 'instagram_oauth' }),
-      ],
-    });
-  } catch (err) {
-    logger.error('[Turso] Error saving Instagram token:', err);
+    await websiteStorage('oauth.instagramWrite', [
+      data.accessToken,
+      new Date(data.expiresAt).toISOString(),
+      new Date().toISOString(),
+      JSON.stringify({ source: 'instagram_oauth' }),
+    ]);
+  } catch {
+    logger.error('[Storage] Error saving Instagram token');
   }
 }
 
 /**
- * Turso/Firebase'dan Instagram OAuth tokenini oladi va kerak bo'lsa uni avtomatik yangilaydi (Refresh).
+ * Read the Instagram credential and refresh it before expiration.
  */
 export async function getInstagramToken(): Promise<string | null> {
   try {
     let data: InstagramTokenDoc | null = null;
 
-    if (isTursoConfigured()) {
-      data = await readInstagramFromTurso();
+    if (isWebsiteStorageConfigured()) {
+      data = await readInstagramFromWebsiteStorage();
     }
 
     if (!data && process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim()) {
@@ -76,7 +61,7 @@ export async function getInstagramToken(): Promise<string | null> {
     }
 
     if (!data) {
-      logger.info('[Instagram API] No token stored in Turso or Firestore');
+      logger.info('[Instagram API] No token stored in Oisha or Firestore');
       return null;
     }
 
@@ -94,8 +79,8 @@ export async function getInstagramToken(): Promise<string | null> {
           updatedAt: Date.now(),
         };
 
-        if (isTursoConfigured()) {
-          await saveInstagramToTurso(updated);
+        if (isWebsiteStorageConfigured()) {
+          await saveInstagramToWebsiteStorage(updated);
         }
 
         if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim()) {

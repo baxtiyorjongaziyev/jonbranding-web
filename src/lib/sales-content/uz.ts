@@ -1,4 +1,5 @@
 import { getPackages } from './packages';
+import { getTargetingGroup } from './targeting';
 /**
  * Sotuv kontenti — O'ZBEK (asosiy til).
  *
@@ -80,7 +81,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         cta: 'Firma uslubi bo‘yicha maslahat',
         name: "Firma uslubi",
         price: '18 000 000',
-        duration: '10 kun',
+        duration: '7 kun',
         lead: 'Logotip — bitta belgi. Firma uslubi — ranglar, shriftlar va grafik elementlarning turli materiallarda bir xil ishlashi.',
         deliverables: [
           'Rang palitrasi (Pantone, CMYK, RGB, HEX)',
@@ -89,7 +90,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
           'Foto va rasm uslubi',
           '10 dan ortiq tashuvchi maketi: vizitka, blank, konvert, forma, banner, ijtimoiy tarmoq shablonlari',
         ],
-        benefit: "Ranglar, shriftlar va maketlar turli materiallarda bir xil ko‘rinish yaratishga yordam beradi.",
+        benefit: "Ranglar, shriftlar va maketlar turli materiallarda bir xil ko‘rinadi.",
         audience: 'Logosi bor, lekin har joyda har xil ko‘rinayotgan biznes uchun',
       },
       {
@@ -114,7 +115,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   },
   {
     title: 'Qadoq',
-    intro: 'Do‘kon javonida mahsulotingizni qo‘lga oldiradigan qadoq.',
+    intro: 'Do‘kon rastasida mahsulotingizni qo‘lga oldiradigan qadoq.',
     items: [
       {
         id: 'packaging',
@@ -124,7 +125,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         duration: '7 kun',
         lead: 'Bitta mahsulot uchun to‘liq qadoq dizayni — tipografiyaga tayyor holda.',
         deliverables: [
-          'Qadoq dizayni va javondagi ko‘rinishi hisobga olinadi',
+          'Qadoq dizayni va rastadagi ko‘rinishi hisobga olinadi',
           'Dieline — texnik chizma bilan birga',
           '3D vizualizatsiya (taqdimot va marketplace uchun)',
           'Shtrix-kod, tarkib, muddat va belgilarning to‘g‘ri joylashuvi',
@@ -145,7 +146,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
           'Ta’m, hajm va turlarni ajratib turadigan yechim',
           'Tayyor dieline va tipografiya fayllari',
         ],
-        benefit: 'Butun liniyangiz javonda bitta oila bo‘lib turadi — bittasini olgan xaridor qolganini ham taniydi.',
+        benefit: 'Butun liniyangiz rastada bitta oila bo‘lib turadi — bittasini olgan xaridor qolganini ham taniydi.',
         audience: 'Bir nechta mahsulot turi bor ishlab chiqaruvchilar uchun',
         note: 'Aniq narx qadoq turining murakkabligiga qarab belgilanadi.',
       },
@@ -188,6 +189,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         ],
         benefit: "Ro‘yxatdan o‘tkazish uchun hujjatlar tayyorlanadi va jarayon kuzatiladi. Qaror ekspertiza natijasiga bog‘liq.",
         audience: 'Shoshilmayotgan, lekin nomini himoyalamoqchi bo‘lganlar uchun',
+        note: 'Narx faqat agentlik xizmati uchun. Davlat boji alohida to‘lanadi.',
       },
       {
         id: 'trademark-express',
@@ -203,9 +205,11 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         ],
         benefit: "Tezlashtirilgan tartibda ariza tayyorlash va jarayonni kuzatish. Yakuniy muddat rasmiy jarayonga bog‘liq.",
         audience: 'Tender, marketplace yoki eksport muddati siqib turganlar uchun',
+        note: 'Narx faqat agentlik xizmati uchun. Davlat boji alohida to‘lanadi.',
       },
     ],
   },
+  getTargetingGroup('uz'),
 ];
 
 /** Ekspert tekshiruv (`/expert-tekshiruv`) — narx va muddat shu yozuvdan olinadi. */
@@ -235,7 +239,7 @@ export const FAQS = [
   },
   {
     q: 'To‘lovni bo‘lib to‘lasam bo‘ladimi?',
-    a: 'Ha, to‘lov ikki bosqichda: 50% shartnoma imzolanganda, 50% loyiha topshirilganda. Ya‘ni yarmini oldindan, yarmini natijani ko‘rgach to‘laysiz.',
+    a: "Tekshiruv va patent uchun 100% oldindan. Neyming, logotip va START uchun 50/50. Visual Identity System, PREMIUM va VIP uchun 50% boshida, 30% konsepsiya tasdiqlanganda, 20% yakuniy fayllardan oldin.",
   },
   {
     q: 'Patent chiqmay qolsa-chi?',
@@ -272,7 +276,7 @@ export const GUARANTEES = [
 
 export const JOBS = [
   {
-    pain: 'Mahsulotingiz raqobatchinikidan yaxshi, lekin xaridor javondan chiroyliroq qadoqni oladi.',
+    pain: 'Mahsulotingiz raqobatchinikidan yaxshi, lekin xaridor rastadan chiroyliroq qadoqni oladi.',
     gain: "Mahsulotni ajratib ko‘rsatadigan va ma’lumotlarini tushunarli beradigan qadoq.",
   },
   {
@@ -359,7 +363,7 @@ export const uz: SalesContent = {
       sub: '20 daqiqalik bepul suhbatda aytamiz. Sotmaymiz — maslahat beramiz.',
       button: 'Suhbatga yozilish',
     },
-    footnote: 'Narxlar 2026 yil sentyabr holatiga. Yakuniy narx loyiha hajmiga qarab aniqlanadi.',
+    footnote: 'Narxlar 2026 yil dekabr holatiga. Yakuniy narx loyiha hajmiga qarab aniqlanadi.',
     modal: {
       title: 'Ariza qoldirish',
       titleDone: 'Rahmat!',

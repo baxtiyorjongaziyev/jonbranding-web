@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { Metadata } from 'next';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { fetchTestimonials } from '@/lib/data/testimonials';
@@ -7,7 +6,7 @@ import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
 import { ORGANIZATION_ID, SITE_URL, getPageAlternates, pageTitle } from '@/lib/seo';
 import { safeJsonStringify } from '@/lib/security';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -95,7 +94,7 @@ export default async function ReviewsPage(props: Props) {
 
   return (
     <>
-      <Script
+      <script
         id="json-ld-otzivlar"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(reviewsSchema) }}

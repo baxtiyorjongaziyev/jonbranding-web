@@ -1,7 +1,7 @@
 import { logger } from '@/lib/logger';
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/integrations/firebase';
-import { getTursoClient, isTursoConfigured } from '@/lib/turso';
+import { websiteStorage, isWebsiteStorageConfigured } from '@/lib/website-storage';
 import {
   INSTAGRAM_OAUTH_STATE_COOKIE,
   isValidInstagramOAuthState,
@@ -107,25 +107,16 @@ export async function GET(request: NextRequest) {
     const now = Date.now();
     const expiresAt = now + expiresInSeconds * 1000;
 
-    if (isTursoConfigured()) {
+    if (isWebsiteStorageConfigured()) {
       try {
-        const client = getTursoClient();
-        await client?.execute({
-          sql: `INSERT INTO oauth_tokens (service_name, access_token, refresh_token, expires_at, updated_at, extra_data)
-                VALUES ('instagram', ?, '', ?, ?, ?)
-                ON CONFLICT(service_name) DO UPDATE SET
-                  access_token = excluded.access_token,
-                  expires_at = excluded.expires_at,
-                  updated_at = excluded.updated_at`,
-          args: [
-            longLivedToken,
-            new Date(expiresAt).toISOString(),
-            new Date(now).toISOString(),
-            JSON.stringify({ source: 'instagram_callback' }),
-          ],
-        });
-      } catch (tursoErr) {
-        logger.error('[Instagram Callback] Failed to save token to Turso:', tursoErr);
+        await websiteStorage('oauth.instagramWrite', [
+          longLivedToken,
+          new Date(expiresAt).toISOString(),
+          new Date(now).toISOString(),
+          JSON.stringify({ source: 'instagram_callback' }),
+        ]);
+      } catch {
+        logger.error('[Instagram Callback] Website storage write failed');
       }
     }
 

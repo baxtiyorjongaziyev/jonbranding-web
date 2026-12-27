@@ -37,7 +37,7 @@ export function getPriceStripItems(lang: string): PriceStripItem[] {
       name: lang === 'zh' ? `${entry.name}${suffix}` : `${entry.name} ${suffix}`,
       price: entry.price,
       duration: entry.duration,
-      anchor: 'packages',
+      anchor: 'offer-' + entry.id,
     });
   }
   return items;

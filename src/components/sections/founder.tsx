@@ -18,6 +18,7 @@ import { renderHeadline } from '@/components/ui/headline-renderer';
 import { sanitizeRichText } from '@/lib/sanitize-html';
 import type { FounderDictionary } from '@/lib/types/dictionary';
 import { getSalesFlow } from '@/lib/sales-flow';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import Link from 'next/link';
 
 const icons: { [key: string]: FC<LucideProps> } = { Medal, Globe, Zap, Users };
@@ -202,7 +203,7 @@ const Founder: FC<{ lang: string; dictionary: FounderDictionary; onOpen?: () => 
                 {flow.team}
               </button>
               <Link
-                href={`/${lang}/narxlar`}
+                href={getLocalizedPath(lang as Locale, '/narxlar')}
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition hover:opacity-90"
                 style={{ background: 'var(--at-paper)', border: '1px solid var(--at-line)', color: 'var(--at-ink)' }}
               >

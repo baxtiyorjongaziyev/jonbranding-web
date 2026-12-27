@@ -1,0 +1,38 @@
+name: Blog cover Drive key -> Cloudflare
+
+# Qo'lda ishga tushiriladi. GitHub'dagi GOOGLE_SERVICE_ACCOUNT_JSON ni Worker'ga
+# BLOG_COVER_SERVICE_ACCOUNT_JSON nomi bilan qo'yadi (docs/BLOG-AVTOMAT.md, "Muqova").
+# Umumiy nom bilan QO'YILMAYDI: content-agent uni o'qib, keyslarni tasdiqsiz e'lon qilardi.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  sync-key:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # Kalit muqova papkasini o'qiy olmasa, Worker'ga hech narsa yozilmaydi.
+      - name: Check that the key can read the cover folder
+        env:
+          SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/check-blog-cover-key.mjs
+      - name: Put the Worker secret
+        env:
+          SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: printf '%s' "$SA_JSON" | npx wrangler secret put BLOG_COVER_SERVICE_ACCOUNT_JSON

@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "title": "Targeted advertising — Instagram, Telegram, Google, TikTok",
+    "description": "Targeted ad setup and management: Instagram, Facebook, Telegram Ads, Google, YouTube, TikTok and ChatGPT Ads. Monthly plans from {standardPrice} {currency}. Ad budget is separate.",
+    "keywords": ["targeting", "targeted advertising", "paid social management", "instagram ads", "telegram ads", "google ads", "tiktok ads", "chatgpt ads", "Jon Branding"]
+  },
+  "hero": {
+    "eyebrow": "Targeted advertising",
+    "title": "Put your ads in front of the right people",
+    "subtitle": "Instagram, Telegram, Google, TikTok and ChatGPT Ads with one team",
+    "description": "We set up the ad account, choose the audience, watch the ads every day and show the result in numbers. Every month you know exactly where the money went.",
+    "primaryCta": "Talk about targeting",
+    "secondaryCta": "See the plans",
+    "report": { "label": "Sample report", "spend": "Spend", "leads": "Leads", "costPerLead": "Cost per lead", "byPlatform": "By platform" }
+  },
+  "platforms": {
+    "title": "Platforms we work with",
+    "items": [
+      { "name": "Instagram and Facebook", "description": "Feed, Stories and Reels ads" },
+      { "name": "Telegram Ads", "description": "Official ads in channels" },
+      { "name": "Google and YouTube", "description": "Search, display and video ads" },
+      { "name": "TikTok", "description": "Short-video ads" },
+      { "name": "ChatGPT Ads", "description": "Ad placements inside ChatGPT" }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Plans",
+    "title": "Monthly plans",
+    "perMonth": "per month",
+    "recommended": "Recommended",
+    "note": "The price is our fee for one month of work. You pay the ad budget to the platform yourself; it is not part of the plan. You provide banners and videos or order them separately.",
+    "tierNames": {
+      "targeting-standard": "Standard",
+      "targeting-premium": "Premium",
+      "targeting-vip": "VIP"
+    }
+  },
+  "problem": {
+    "title": "Spending on ads but not getting customers?",
+    "description": "Many businesses run ads with a single Boost button. The ad is shown to everyone, and nobody knows who saw it or who wrote in. By the end of the month the budget is gone and the result cannot be measured."
+  },
+  "solution": {
+    "title": "We turn your ads into a system",
+    "description": "First we work out who you are selling to. Then we set up the account, the pixel and the campaigns. We check the ads every day, stop the ones that do not work and add budget to the ones that do. The report shows spend, number of leads and cost per lead."
+  },
+  "included": {
+    "eyebrow": "Scope",
+    "title": "What the service includes",
+    "items": [
+      { "title": "Ad account setup", "description": "Business account, payment method and access put in order." },
+      { "title": "Audience selection", "description": "Clear segments by age, location, interests and behaviour." },
+      { "title": "Campaign launch", "description": "Campaign type and placements that match your goal." },
+      { "title": "Daily management", "description": "We check every day and move budget to the ads that work." },
+      { "title": "Pixel and analytics", "description": "We install the pixel on your site and track leads and purchases." },
+      { "title": "Report", "description": "Spend, number of leads and cost per lead in one document." }
+    ]
+  },
+  "notIncluded": {
+    "title": "What the plan does not include",
+    "items": [
+      "Ad budget. You pay it to the platform yourself.",
+      "Banners, videos and ad copy. You provide ready materials or order them separately.",
+      "Sales team work. Your team talks to the leads that come in."
+    ]
+  },
+  "audience": {
+    "title": "Who it is for",
+    "items": [
+      "Businesses that ran ads themselves but could not measure the result",
+      "Companies launching a new product or branch",
+      "Online shops and marketplace sellers",
+      "Service businesses: clinics, training centres, salons, restaurants",
+      "Brands that want to be on several platforms at once"
+    ]
+  },
+  "process": {
+    "title": "How the work goes",
+    "steps": [
+      "Brief: we define the product, the customer and the goal",
+      "We set up the account, pixel and analytics",
+      "We launch the campaigns",
+      "We check the ads every day and keep improving them",
+      "We report according to your plan and agree on next month"
+    ]
+  },
+  "cta": {
+    "brandLabel": "Jon.Branding · Targeting",
+    "title": "Let’s look at your ads together",
+    "description": "In a short call we will tell you which platform and which plan fit your business.",
+    "button": "Get a consultation"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      { "question": "How much does targeting cost?", "answer": "There are three plans: Standard {standardPrice} {currency}, Premium {premiumPrice} {currency}, VIP {vipPrice} {currency}. The price covers one month of work." },
+      { "question": "Is the ad budget included in the price?", "answer": "No. The plan is our fee. You pay the ad budget to the platform yourself and decide its size." },
+      { "question": "Who prepares the banners and videos?", "answer": "You provide ready materials. If needed, you can order them separately." },
+      { "question": "How often do you report?", "answer": "Once a month on Standard, every two weeks on Premium, every week on VIP." },
+      { "question": "Do you guarantee results?", "answer": "We do not promise an exact number of sales, because it also depends on the product, the price and the sales team. We openly show spend, number of leads and cost per lead, and improve the ads based on those numbers." },
+      { "question": "Which platform should I start with?", "answer": "It depends on your product and your customer. Standard covers Instagram, Premium covers Facebook, Instagram and Telegram, VIP covers every platform. After the brief we will tell you which one fits." }
+    ]
+  }
+}

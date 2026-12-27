@@ -17,7 +17,7 @@ describe('product book locales', () => {
   it.each<Locale>(['uz', 'ru', 'en', 'zh'])('renders %s controls, content, links and standard package', async (lang) => {
     const { content, labels } = await setup(lang);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(labels.heading);
-    expect(screen.getByRole('link', { name: labels.salesTechniques })).toHaveAttribute('href', `/${lang}/sotuv-texnikalari`);
+    expect(screen.getByRole('link', { name: labels.salesTechniques })).toHaveAttribute('href', `${lang === 'uz' ? '' : `/${lang}`}/sotuv-texnikalari`);
     expect(screen.getByText(content.serviceGroups[0].items[0].name)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: labels.packages }));
     const standard = content.packages.find(p => p.id === 'standard');
@@ -26,18 +26,18 @@ describe('product book locales', () => {
     if (!card) throw new Error('Package card missing');
     fireEvent.click(within(card).getByRole('button', { name: labels.calculate }));
     expect(screen.getByRole('tab', { name: labels.calc })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByText(labels.total).nextElementSibling).toHaveTextContent('18 000 000');
-    expect(screen.getByText(labels.arboun.replace('{fee}', content.arbounFee))).toBeInTheDocument();
+    expect(screen.getByText(labels.total).nextElementSibling).toHaveTextContent('22 000 000');
+    expect(screen.queryByText(labels.arboun.replace('{fee}', content.arbounFee))).toBeNull();
     fireEvent.click(screen.getByRole('tab', { name: labels.process }));
     expect(screen.getByRole('heading', { name: labels.guarantees })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: labels.faq }));
     expect(screen.getByText(content.faqs[0].q)).toBeInTheDocument();
   });
 
-  it('reads the Arboun amount from supplied sales content', async () => {
+  it('does not show legacy reservation fees', async () => {
     const { labels } = await setup('en', 'TEST FEE');
     fireEvent.click(screen.getByRole('tab', { name: labels.calc }));
-    expect(screen.getByText(labels.arboun.replace('{fee}', 'TEST FEE'))).toBeInTheDocument();
+    expect(screen.queryByText(labels.arboun.replace('{fee}', 'TEST FEE'))).toBeNull();
   });
 
   it('navigates tabs with arrow, Home and End keys', async () => {
@@ -53,15 +53,13 @@ describe('product book locales', () => {
     expect(services).toHaveFocus();
   });
 
-  it('applies the promo discount only for a valid code', async () => {
+  it('never stacks a promo or prepayment discount on a package', async () => {
     const { labels } = await setup();
     fireEvent.click(screen.getByRole('tab', { name: labels.packages }));
     fireEvent.click(screen.getAllByRole('button', { name: labels.calculate })[2]);
-    fireEvent.change(screen.getByRole('textbox', { name: labels.promoCode }), { target: { value: 'invalid' } });
-    expect(screen.getByText(labels.total).nextElementSibling).toHaveTextContent('18 000 000');
-    expect(screen.getByRole('status')).toHaveTextContent(labels.invalidPromo);
-    fireEvent.change(screen.getByRole('textbox', { name: labels.promoCode }), { target: { value: ' salom ' } });
-    expect(screen.getByText(labels.total).nextElementSibling).toHaveTextContent('16 200 000');
+    expect(screen.queryByRole('textbox', {name: labels.promoCode})).toBeNull();
+    expect(screen.queryByRole('checkbox',{name:labels.prepay})).toBeNull();
+    expect(screen.getByText(labels.total).nextElementSibling).toHaveTextContent('22 000 000');
   });
 });
 

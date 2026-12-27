@@ -2,7 +2,7 @@ import { createClient } from 'next-sanity'
 
 export const sanityProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'h6ymmj0v'
 export const sanityDataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'
-export const SANITY_REVALIDATE_SECONDS = 3600
+export const SANITY_REVALIDATE_SECONDS = 86400
 
 export const SANITY_TAGS = {
   all: 'sanity',

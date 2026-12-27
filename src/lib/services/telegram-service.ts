@@ -1,4 +1,5 @@
 import { logger } from '@/lib/logger';
+import { pickOpsChatId } from '@/lib/ops-chat';
 import { type LeadData } from './lead-types';
 
 export function escapeTelegramHtml(value: unknown): string {
@@ -12,6 +13,11 @@ function cleanSecret(value: string | undefined): string {
   return String(value || '')
     .replace(/^\uFEFF/, '')
     .trim();
+}
+
+/** Xato/avtomat xabarlari manzili. Sotuv chati (TELEGRAM_CHAT_ID) hech qachon tanlanmaydi. */
+export function opsChatId(preferred?: string): string {
+  return pickOpsChatId(process.env, preferred);
 }
 
 export function hasTelegramConfig(botToken: string, chatId: string): boolean {

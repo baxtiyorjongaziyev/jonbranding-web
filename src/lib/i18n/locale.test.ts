@@ -54,3 +54,25 @@ describe('getLocalizedPath', () => {
     });
   });
 });
+
+describe('language switch keeps the page, query and section', () => {
+  it('switches a Russian service quote back to canonical Uzbek', async () => {
+    const { switchLocalePath } = await import('./locale');
+    expect(switchLocalePath('uz', '/ru/narxlar', '?service=logo', '#service-logo'))
+      .toBe('/narxlar?service=logo#service-logo');
+  });
+  it('opens the same Russian case from an Uzbek-prefixed link', async () => {
+    const { switchLocalePath } = await import('./locale');
+    expect(switchLocalePath('ru', '/uz/portfolio/rash-milk', '', '#gallery'))
+      .toBe('/ru/portfolio/rash-milk#gallery');
+    expect(switchLocalePath('ru', '/')).toBe('/ru');
+  });
+});
+
+it('switches translated blog articles even when the slugs differ', async () => {
+  const { switchLocalePath } = await import('./locale');
+  expect(switchLocalePath('ru', '/blog/patentlash-narxi-qancha-2026', '', '#calculator'))
+    .toBe('/ru/blog/skolko-stoit-patent-2026#calculator');
+  expect(switchLocalePath('uz', '/ru/blog/mezhdunarodnaya-registraciya-madrid-2026'))
+    .toBe('/blog/xalqaro-patentlash-madrid-tizimi-2026');
+});

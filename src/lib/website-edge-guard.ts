@@ -1,6 +1,7 @@
 import { readChatBody } from './oisha-input';
 import { canonicalText, intakePhone, intakeTelegram, isMaliciousHeaderValue, isScannerInput, safeIntakeObject, validChatMessage, validIntakeName } from './intake-validation';
 import { validIntakeSession } from './intake-session';
+import { pdfFormPath, validPdfKey } from './pdf-access';
 import { verifiedWebsiteRole } from './website-admin-session';
 import { humanConfiguration, humanVerificationRequired, validHumanSession, verifyHumanChallenge } from './human-verification';
 
@@ -19,11 +20,11 @@ export type WebsiteGuardEnv = {
   JB_LOGIN_LIMIT: EdgeLimiter; JB_PAGE_LIMIT: EdgeLimiter;
 };
 
-const browserPosts = new Set(['/api/submit-form', '/api/diagnostics', '/api/navigator-lead', '/api/affiliate/register', '/api/affiliate/validate-code', '/api/report-error', '/api/oisha', '/api/admin/login', '/api/admin/logout', '/api/security/verify']);
+const browserPosts = new Set(['/api/submit-form', '/api/diagnostics', '/api/navigator-lead', '/api/affiliate/register', '/api/affiliate/validate-code', '/api/report-error', '/api/oisha', '/api/admin/login', '/api/admin/logout', '/api/security/verify', '/api/trademark-classes']);
 const leadPosts = new Set(['/api/submit-form', '/api/diagnostics', '/api/navigator-lead', '/api/affiliate/register']);
 const cronRoutes = new Set(['/api/content-agent', '/api/blog-agent', '/api/linkedin-agent', '/api/portfolio-sync', '/api/reviews-sync', '/api/cron/lead-retry']);
 const serviceRoutes = new Set(['/api/amocrm-health', '/api/amocrm-refresh', '/api/amocrm-process-calls']);
-const knownRoutes = new Set([...browserPosts, ...cronRoutes, ...serviceRoutes, '/api/revalidate', '/api/comparisons', '/api/testimonials', '/api/amocrm-webhook', '/api/vimeo-webhook', '/api/portfolio-telegram', '/api/admin/retry-amocrm-leads', '/api/auth/instagram', '/api/auth/instagram/callback']);
+const knownRoutes = new Set([...browserPosts, ...cronRoutes, ...serviceRoutes, '/api/health/storage', '/api/revalidate', '/api/comparisons', '/api/testimonials', '/api/blog-covers/queue', '/api/amocrm-webhook', '/api/vimeo-webhook', '/api/portfolio-telegram', '/api/admin/retry-amocrm-leads', '/api/auth/instagram', '/api/auth/instagram/callback']);
 const publicHosts = new Set(['jonbranding.uz', 'www.jonbranding.uz', 'patent.jonbranding.uz']);
 const imageHosts = new Set(['cdn.sanity.io', 'cdn.prod.website-files.com', 'images.unsplash.com']);
 const blockedScannerIps = new Set(['213.230.125.2']);
@@ -89,7 +90,7 @@ function imageRequest(url: URL) {
 function validLead(body: Record<string, unknown>, path: string) {
   if (!validIntakeName(body.fullName) || !safeIntakeObject(body)) return false;
   if (body.companyWebsite !== undefined && (typeof body.companyWebsite !== 'string' || body.companyWebsite.trim())) return false;
-  if (path === '/api/diagnostics') return body.consent === true && Boolean(intakePhone(body.contact) || intakeTelegram(body.contact));
+  if (path === '/api/diagnostics') return body.consent === true && Boolean(intakePhone(body.contact));
   const phone = body.phone === undefined || body.phone === '' ? null : intakePhone(body.phone);
   const telegram = intakeTelegram(body.telegram || body.telegramUsername);
   if (body.phone && !phone) return false;
@@ -99,7 +100,7 @@ function validLead(body: Record<string, unknown>, path: string) {
 }
 
 function contactKey(body: Record<string, unknown>) {
-  return intakePhone(body.phone || body.contact) || intakeTelegram(body.telegram || body.telegramUsername || body.contact);
+  return intakePhone(body.phone || body.contact) || intakeTelegram(body.telegram || body.telegramUsername);
 }
 
 /** Standalone Web API guard runs before Next: rejected requests never touch CRM or Telegram. */
@@ -164,6 +165,11 @@ export async function guardWebsiteRequest(request: Request, env: WebsiteGuardEnv
       if (pageAllowed === null) return denied(503, 'protection_unavailable', '10');
       if (!pageAllowed) return denied(429, 'rate_limited', '60');
     }
+    // Chek-list PDF'lari: faqat formada telefon qoldirgan odamga berilgan kalit bilan.
+    const pdfForm = pdfFormPath(path);
+    if (pdfForm && !(await validPdfKey(url.searchParams.get('k'), env.OISHA_SECRET_KEY))) {
+      return new Response(null, { status: 302, headers: { Location: pdfForm, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+    }
     return request;
   }
   if (!knownRoutes.has(path) && path !== '/api/security/challenge' && !/^\/api\/admin\/payouts\/[a-zA-Z0-9_-]{1,80}\/mark-paid$/.test(path)) return denied(404, 'not_found');
@@ -227,6 +233,7 @@ export async function guardWebsiteRequest(request: Request, env: WebsiteGuardEnv
     if (!validChatMessage(data.text) || !safeIntakeObject(data)) return denied(400, 'invalid_chat_message');
   }
   if (path === '/api/affiliate/validate-code' && (typeof data.code !== 'string' || !/^[\p{L}\p{N}_-]{1,40}$/u.test(data.code))) return denied(400, 'invalid_code');
+  if (path === '/api/trademark-classes' && (typeof data.industry !== 'string' || data.industry.trim().length < 3 || data.industry.length > 300 || !safeIntakeObject(data))) return denied(400, 'invalid_industry');
   if (path === '/api/report-error' && (typeof data.message !== 'string' || !data.message.trim() || data.message.length > 2000)) return denied(400, 'invalid_error_report');
   if (!tokenAuth && !(await validIntakeSession(request, env))) return denied(403, 'reload_required');
 

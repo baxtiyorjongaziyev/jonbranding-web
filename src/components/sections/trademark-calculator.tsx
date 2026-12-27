@@ -18,6 +18,7 @@ import { Checkbox } from '../ui/checkbox';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '../ui/form';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import TrademarkClassAdvisor from './trademark-class-advisor';
 import { z } from 'zod';
 
 
@@ -33,7 +34,10 @@ const STEP1_EXTRA_LEGAL = 1 * BHM;
 const EXPEDITE_BASE = Math.round(12 * BHM * 1.12);
 const EXPEDITE_EXTRA = Math.round(1 * BHM * 1.12);
 
-// State Fees - Step 2 (Certificate)
+// State Fees - Step 2 (Certificate) — O'RQ-600 ilovasi, 12-band (lex.uz/docs/4680944).
+// b) ro'yxatdan o'tkazish + e'lon + guvohnoma: jismoniy 1,2+0,4+1,2 = 2,8 BHM; yuridik 2,4+0,8+2,4 = 5,6 BHM.
+// v) guvohnomani amalda saqlash: jismoniy 4 BHM (+1/sinf), yuridik 6 BHM (+4/sinf). Izohga ko'ra birinchi
+//    to'lov b) bilan BIR VAQTDA to'lanadi. Shuning uchun 6,8 va 11,6: faqat 5,6 deb "tuzatmang".
 const BASE_STEP2_INDIVIDUAL = 6.8 * BHM;
 const BASE_STEP2_LEGAL = 11.6 * BHM;
 const STEP2_EXTRA_INDIVIDUAL = 1 * BHM;
@@ -149,9 +153,11 @@ const DynamicToggle = ({ id, options, selected, onSelect }: {
 export default function TrademarkCalculator({
   translations,
   alwaysUnlocked = false,
+  lang = 'uz',
 }: {
   translations: any;
   alwaysUnlocked?: boolean;
+  lang?: 'uz' | 'ru' | 'en' | 'zh';
 }) {
   const { toast } = useToast();
 
@@ -189,6 +195,8 @@ export default function TrademarkCalculator({
   });
   
   const [loading, setLoading] = useState(false);
+  const [classNumbers, setClassNumbers] = useState<number[]>([]);
+  const [advisorKey, setAdvisorKey] = useState(0);
   const [success, setSuccess] = useState(false);
   const [honeypot, setHoneypot] = useState('');
 
@@ -218,6 +226,7 @@ export default function TrademarkCalculator({
       '---',
       `${translations?.personTypeLabel ?? 'Shaxs'}: ${data.isYuridik ? ((translations?.personTypeOptions && translations.personTypeOptions[1]?.label) || 'Yuridik') : ((translations?.personTypeOptions && translations.personTypeOptions[0]?.label) || 'Jismoniy')}`,
       `${translations?.classCountLabel ?? 'Klasslar'}: ${fees?.classCount ?? 1}`,
+      ...(classNumbers.length ? [`${translations?.advisorLeadLabel ?? 'Tanlangan sinflar (AI tavsiya)'}: ${classNumbers.join(', ')}`] : []),
       `${translations?.speedLabel ?? 'Speed'}: ${data.speed === 'tez' ? ((translations?.speedOptions && translations.speedOptions[1]?.label) || 'Tez') : ((translations?.speedOptions && translations.speedOptions[0]?.label) || 'Oddiy')}`,
       `${translations?.expertCheckLabel ?? 'Ekspert'}: ${data.hasEkspert ? ((translations?.expertCheckOptions && translations.expertCheckOptions[0]?.label) || 'Ha') : ((translations?.expertCheckOptions && translations.expertCheckOptions[1]?.label) || 'Yoq')}`,
       '---',
@@ -230,6 +239,7 @@ export default function TrademarkCalculator({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...getLeadAttribution(),
+            ...(lang === 'ru' ? { lang } : {}),
             fullName: data.name,
             phone: data.phone,
             packageSummary: telegramMessage,
@@ -295,7 +305,8 @@ export default function TrademarkCalculator({
     ], total: [t.step2Total ?? '', fees.step2Total] });
 
     const meta = [
-      `${fees.classCount} ${t.classLabel ?? ''}`,
+      // Son keyin qo'lda o'zgartirilgan bo'lsa, raqamlar unga mos kelmaydi — ko'rsatilmaydi.
+      `${fees.classCount} ${t.classLabel ?? ''}${classNumbers.length === fees.classCount ? ` (${classNumbers.join(', ')})` : ''}`,
       watchFields.isYuridik ? opt(t.personTypeOptions, 1, 'Yuridik') : opt(t.personTypeOptions, 0, 'Jismoniy'),
       watchFields.speed === 'tez' ? opt(t.speedOptions, 1, 'Tez') : opt(t.speedOptions, 0, 'Oddiy'),
     ];
@@ -318,6 +329,8 @@ export default function TrademarkCalculator({
 
   const resetForm = () => {
     setSuccess(false);
+    setClassNumbers([]);
+    setAdvisorKey((key) => key + 1);
     form.reset();
   };
   
@@ -335,6 +348,26 @@ export default function TrademarkCalculator({
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <HoneypotField value={honeypot} onChange={setHoneypot} />
+                <FormField control={form.control} name="activity" render={({ field, fieldState }) => (
+                    <FormItem>
+                        <FormLabel className="font-medium">{translations.activityLabel}</FormLabel>
+                        <FormControl>
+                            <Textarea className="mt-1" rows={3} placeholder={translations.activityPlaceholder} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                )} />
+                <TrademarkClassAdvisor
+                  key={advisorKey}
+                  activity={watchFields.activity ?? ''}
+                  translations={translations}
+                  onActivityChange={(activity) => form.setValue('activity', activity)}
+                  onSelect={(numbers) => {
+                    setClassNumbers(numbers);
+                    form.setValue('classCount', clampClassCount(numbers.length));
+                  }}
+                />
+
                 <FormField control={form.control} name="classCount" render={({ field }) => (
                     <FormItem>
                          <div className="flex items-center justify-between mb-2">
@@ -394,15 +427,6 @@ export default function TrademarkCalculator({
                     </FormItem>
                 )} />
 
-                <FormField control={form.control} name="activity" render={({ field, fieldState }) => (
-                    <FormItem>
-                        <FormLabel className="font-medium">{translations.activityLabel}</FormLabel>
-                        <FormControl>
-                            <Textarea className="mt-1" rows={3} placeholder={translations.activityPlaceholder} {...field} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                )} />
                 {isManager ? (
                   <>
                     <FormField control={form.control} name="brand" render={({ field }) => ( <FormItem><FormLabel>{translations?.managerBrandLabel ?? 'Brend nomi'}</FormLabel><FormControl><Input placeholder={translations?.brandNamePlaceholder ?? ''} {...field} /></FormControl></FormItem> )} />
@@ -525,7 +549,7 @@ export default function TrademarkCalculator({
                 <Row label={translations?.expediteBaseFee ?? 'Tezlashtirish boji'} value={fees?.expediteBase ?? 0} currency={translations?.currency ?? 'UZS'} masked={!isUnlocked} />
                 {fees.expediteExtra > 0 && (
                    <Row
-                    label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1} ta)`}
+                    label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1}${lang === 'ru' ? '' : ' ta'})`}
                     value={fees.expediteExtra} currency={translations?.currency ?? 'UZS'} masked={!isUnlocked}
                   />
                 )}
@@ -542,7 +566,7 @@ export default function TrademarkCalculator({
               />
               {fees?.step2Extra > 0 && (
                 <Row
-                  label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1} ta)`}
+                  label={`${translations?.extraClassesFeeLabel ?? 'Qo\'shimcha klasslar'} (${fees.classCount - 1}${lang === 'ru' ? '' : ' ta'})`}
                   value={fees?.step2Extra ?? 0} currency={translations?.currency ?? 'UZS'} masked={!isUnlocked}
                 />
               )}

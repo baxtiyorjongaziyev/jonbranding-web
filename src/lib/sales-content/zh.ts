@@ -1,4 +1,5 @@
 import { getPackages } from './packages';
+import { getTargetingGroup } from './targeting';
 /**
  * Sotuv kontenti — XITOY tili.
  *
@@ -80,7 +81,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         cta: '视觉识别咨询',
         name: "视觉识别系统",
         price: '18 000 000',
-        duration: '10 天',
+        duration: '7 天',
         lead: '标志只是一个符号。视觉识别系统让品牌在任何地方都被认出来。',
         deliverables: [
           '色彩体系（Pantone、CMYK、RGB、HEX）',
@@ -160,7 +161,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         cta: '商标咨询',
         name: '商标检索',
         price: '880 000',
-        duration: '2 天',
+        duration: '1 个工作日',
         lead: '提前确认名称是否可用——这是最便宜的一道保险。',
         deliverables: [
           '官方数据库全面检索',
@@ -188,6 +189,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         ],
         benefit: "准备文件并跟进注册。决定取决于审查结果。",
         audience: '适合不赶时间，但希望保护名称的经营者',
+        note: '价格仅为代理服务费，国家规费另行支付。',
       },
       {
         id: 'trademark-express',
@@ -203,9 +205,11 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         ],
         benefit: "按加急程序准备申请并跟进。最终周期取决于官方流程。",
         audience: '适合受投标、电商平台或出口期限压力的企业',
+        note: '价格仅为代理服务费，国家规费另行支付。',
       },
     ],
   },
+  getTargetingGroup('zh'),
 ];
 
 const PACKAGES = getPackages('zh');
@@ -228,7 +232,7 @@ export const zh: SalesContent = {
     },
     {
       q: '可以分期付款吗？',
-      a: '可以，分两期：签订合同时付 50%，项目交付时付 50%。即一半预付，一半在看到成果后支付。',
+      a: "检索和商标申请全额预付。命名、标志和 START 分两次各付 50%。Visual Identity System、PREMIUM 和 VIP 首付 50%，确认方案后付 30%，交付文件前付 20%。",
     },
     {
       q: '如果商标没通过呢？',
@@ -337,7 +341,7 @@ export const zh: SalesContent = {
       sub: '20 分钟免费沟通即可告知。我们不推销——只给建议。',
       button: '预约沟通',
     },
-    footnote: '价格截至 2026 年 9 月。最终价格根据项目规模确定。',
+    footnote: '价格截至 2026 年 12 月。最终价格根据项目规模确定。',
     modal: {
       title: '提交需求',
       titleDone: '谢谢',

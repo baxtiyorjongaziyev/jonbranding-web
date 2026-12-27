@@ -47,15 +47,18 @@ describe('SEO entity and AI referral helpers', () => {
     expect(organization).toEqual(
       expect.objectContaining({
         founder: { '@id': FOUNDER_ID },
+        address: expect.objectContaining({
+          streetAddress: "Shahrisabz ko'chasi 25, Mirobod tumani",
+        }),
         geo: expect.objectContaining({
           '@type': 'GeoCoordinates',
-          latitude: 41.2995,
-          longitude: 69.2401,
+          latitude: 41.305274,
+          longitude: 69.281826,
         }),
         openingHoursSpecification: expect.objectContaining({
           '@type': 'OpeningHoursSpecification',
-          opens: '09:00',
-          closes: '20:00',
+          opens: '10:00',
+          closes: '19:00',
         }),
       }),
     );
@@ -92,6 +95,8 @@ describe('SEO entity and AI referral helpers', () => {
         'https://www.jonbranding.uz/xizmatlar/patent',
         'https://www.jonbranding.uz/xizmatlar/posm-materiallar',
         'https://www.jonbranding.uz/xizmatlar/car-wrap-design',
+        'https://www.jonbranding.uz/xizmatlar/veb-sayt',
+        'https://www.jonbranding.uz/xizmatlar/targeting',
       ]),
     );
   });

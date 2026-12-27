@@ -23,3 +23,10 @@ describe('homepage testimonials in restricted browser storage', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 });
+
+it('labels the shared testimonial section in Russian', () => {
+  vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} });
+  render(<ATQuotes lang="ru" dictionary={{ quotes_title: 'Отзывы клиентов' }} testimonials={[]} />);
+  expect(screen.getByText('Отзывы', { exact: true, selector: '.eb span' })).toBeInTheDocument();
+  expect(screen.queryByText('Sharhlar', { exact: true })).not.toBeInTheDocument();
+});

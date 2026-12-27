@@ -45,7 +45,7 @@ export const staticTestimonials: Testimonial[] = [
     avatar: "IM",
     image: "https://cdn.sanity.io/images/h6ymmj0v/production/a7036b241bf2b285df4b970561d47b0f5bc41b4f-1074x1909.jpg",
     imageHint: "male founder portrait",
-    quote: "Den Aroma asoschisi brend yangilanishidan keyingi ishonch va natija haqida fikr bildirdi.",
+    quote: "Den Aroma asoschisi biz bilan ishlagani haqida videoda gapiradi.",
     videoUrl: "https://player.vimeo.com/video/1141138719?h=fdc64d08aa"
   },
   {
@@ -295,7 +295,7 @@ export const staticTestimonialsEn: Testimonial[] = [
     avatar: "IM",
     image: "https://cdn.sanity.io/images/h6ymmj0v/production/a7036b241bf2b285df4b970561d47b0f5bc41b4f-1074x1909.jpg",
     imageHint: "male founder portrait",
-    quote: "Hear how the Den Aroma team feels about their brand after working with us.",
+    quote: "The founder of Den Aroma talks about working with us in this video.",
     videoUrl: "https://player.vimeo.com/video/1141138719?h=fdc64d08aa"
   },
   {
@@ -474,7 +474,7 @@ export const staticTestimonialsZh: Testimonial[] = [
     avatar: "IM",
     image: "https://cdn.sanity.io/images/h6ymmj0v/production/a7036b241bf2b285df4b970561d47b0f5bc41b4f-1074x1909.jpg",
     imageHint: "male founder portrait",
-    quote: "Den Aroma 创始人分享了品牌升级带来的商业信心与销售成果。",
+    quote: "Den Aroma 创始人在视频中谈与我们合作的感受。",
     videoUrl: "https://player.vimeo.com/video/1141138719?h=fdc64d08aa"
   },
   {
@@ -483,7 +483,7 @@ export const staticTestimonialsZh: Testimonial[] = [
     avatar: "SB",
     image: "https://cdn.sanity.io/images/h6ymmj0v/production/1cb59ff629f31dd2721b4a978bd2cde4bccf2621-640x640.png",
     imageHint: "male business owner",
-    quote: "专业的品牌定位与设计体系，为我们企业赢得了客户的高度信赖。",
+    quote: "",
     videoUrl: "https://player.vimeo.com/video/1109892890?badge=0&autopause=0&player_id=0&app_id=58479"
   },
   {
@@ -492,7 +492,7 @@ export const staticTestimonialsZh: Testimonial[] = [
     avatar: "SX",
     image: "https://cdn.sanity.io/images/h6ymmj0v/production/0485c3ac7efb8043632c9bb57db90cca1223fbe0-219x71.png",
     imageHint: "female entrepreneur portrait",
-    quote: "我与这个团队合作过，非常满意。工作非常高效，成果超出了预期。我订购了品牌设计、贴纸包装和商标专利申请。一切准备得非常迅速完善。非常感谢你们的专业与诚信！"
+    quote: "我和这个团队合作过，非常满意。效率很高，成果甚至比我预期的还要好。我订购了品牌设计、贴纸和商标注册。7个月后，如果真主愿意，一切都会办好。你们做事诚实，愿真主喜悦你们。我非常高兴，祝你们工作顺利。谢谢。",
   },
   {
     name: "Nodirbek",

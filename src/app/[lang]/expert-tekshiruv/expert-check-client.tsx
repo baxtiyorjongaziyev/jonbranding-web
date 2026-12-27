@@ -7,16 +7,21 @@ import { HoneypotField } from '@/components/ui/honeypot-field';
 import { generateEventId, getGaClientId, trackEvent, trackLead } from '@/lib/analytics';
 import { isValidPhone, normalizePhone } from '@/lib/lead-contact';
 import { EXPERT_CHECK_SERVICE } from '@/lib/sales-content';
+import { expertCheckRu } from './expert-check-ru';
 
+// Instantiate once for each language so the shared component tree remains stable.
+function createExpertCheckClient(isRu: boolean) {
+const t = (copy: string) => isRu ? expertCheckRu[copy] ?? copy : copy;
 const SOURCE = 'expert_check_page';
-const PRICE = `${EXPERT_CHECK_SERVICE.price} so‘m`;
-const DURATION = EXPERT_CHECK_SERVICE.duration;
-const ADDON = EXPERT_CHECK_SERVICE.addon;
+const PRICE = `${EXPERT_CHECK_SERVICE.price} ${isRu ? 'сумов' : 'so‘m'}`;
+const DURATION = isRu ? '1 рабочий день' : EXPERT_CHECK_SERVICE.duration;
+const addon = EXPERT_CHECK_SERVICE.addon;
+const ADDON = addon && isRu ? { label: t(addon.label), price: addon.price.replace('so‘m', 'сумов') } : addon;
 const PRICE_VALUE = Number(EXPERT_CHECK_SERVICE.price.replace(/\D/g, ''));
 
 const h2Style = { fontSize: 'clamp(26px, 3.6vw, 42px)', letterSpacing: '-0.03em', lineHeight: 1.1 } as const;
 const mono = { fontFamily: 'var(--font-mono), "JetBrains Mono", monospace', letterSpacing: '0.12em' } as const;
-const EXAMPLE_NOTE = 'Misol faqat tekshiruv mezonini tushuntirish uchun keltirilgan. Bu real brend yoki gipotetik nom bo‘yicha patent xulosasi emas.';
+const EXAMPLE_NOTE = t('Misol faqat tekshiruv mezonini tushuntirish uchun keltirilgan. Bu real brend yoki gipotetik nom bo‘yicha patent xulosasi emas.');
 
 type CheckType = 'expert' | 'free';
 
@@ -44,9 +49,9 @@ const Tag: FC<{ children: ReactNode; tone?: 'real' | 'hypo' }> = ({ children, to
 );
 
 const RISK = {
-  low: { label: 'Past risk', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-  mid: { label: 'O‘rta risk', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
-  high: { label: 'Yuqori risk', cls: 'bg-rose-50 text-rose-800 border-rose-200' },
+  low: { label: t('Past risk'), cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+  mid: { label: t('O‘rta risk'), cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+  high: { label: t('Yuqori risk'), cls: 'bg-rose-50 text-rose-800 border-rose-200' },
 } as const;
 
 const RiskPill: FC<{ level: keyof typeof RISK }> = ({ level }) => (
@@ -86,79 +91,79 @@ const ReportRow: FC<{ label: string; children: ReactNode }> = ({ label, children
 
 const HeroReport: FC = () => (
   <figure
-    aria-label="Ekspert xulosa namunasi"
+    aria-label={t('Ekspert xulosa namunasi')}
     className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)] sm:p-6"
   >
     <div className="mb-4 flex items-center justify-between">
-      <span className="text-[11px] font-semibold uppercase text-neutral-400" style={mono}>Expert report</span>
-      <Tag>Namuna</Tag>
+      <span className="text-[11px] font-semibold uppercase text-neutral-400" style={mono}>{t('Expert report')}</span>
+      <Tag>{t('Namuna')}</Tag>
     </div>
-    <ReportRow label="Brend nomi">«NOMINGIZ»</ReportRow>
-    <ReportRow label="Klass">30, 43</ReportRow>
-    <ReportRow label="O‘xshash belgilar">3 ta topildi</ReportRow>
-    <ReportRow label="Fonetik risk"><RiskPill level="mid" /></ReportRow>
-    <ReportRow label="Grafik risk"><RiskPill level="low" /></ReportRow>
-    <ReportRow label="Semantik risk"><RiskPill level="low" /></ReportRow>
-    <ReportRow label="Umumiy risk"><RiskPill level="mid" /></ReportRow>
+    <ReportRow label={t('Brend nomi')}>{t('«NOMINGIZ»')}</ReportRow>
+    <ReportRow label={t('Klass')}>30, 43</ReportRow>
+    <ReportRow label={t('O‘xshash belgilar')}>{t('3 ta topildi')}</ReportRow>
+    <ReportRow label={t('Fonetik risk')}><RiskPill level="mid" /></ReportRow>
+    <ReportRow label={t('Grafik risk')}><RiskPill level="low" /></ReportRow>
+    <ReportRow label={t('Semantik risk')}><RiskPill level="low" /></ReportRow>
+    <ReportRow label={t('Umumiy risk')}><RiskPill level="mid" /></ReportRow>
     <div className="mt-4 rounded-xl bg-neutral-50 p-4">
-      <p className="mb-1 text-[11px] font-semibold uppercase text-neutral-400" style={mono}>Mutaxassis tavsiyasi</p>
+      <p className="mb-1 text-[11px] font-semibold uppercase text-neutral-400" style={mono}>{t('Mutaxassis tavsiyasi')}</p>
       <p className="text-[13px] leading-relaxed text-neutral-700">
-        Nomni qisman o‘zgartirib qayta tekshirish tavsiya etiladi. Sabablar xulosada izohlangan.
+        {t('Nomni qisman o‘zgartirib qayta tekshirish tavsiya etiladi. Sabablar xulosada izohlangan.')}
       </p>
     </div>
-    <figcaption className="sr-only">Ekspert xulosada nimalar bo‘lishini ko‘rsatuvchi namuna. Qiymatlar misol uchun.</figcaption>
+    <figcaption className="sr-only">{t('Ekspert xulosada nimalar bo‘lishini ko‘rsatuvchi namuna. Qiymatlar misol uchun.')}</figcaption>
   </figure>
 );
 
 /* ─────────────── Ma'lumotlar ─────────────── */
 
-const FLOW = ['Nom', 'Domen va ijtimoiy tarmoqlar', 'Hujjatlar', 'Qadoq va etiketka', 'Peshlavha', 'Reklama', 'Savdo', 'Tanilish'];
+const FLOW = [t('Nom'), t('Domen va ijtimoiy tarmoqlar'), t('Hujjatlar'), t('Qadoq va etiketka'), t('Peshlavha'), t('Reklama'), t('Savdo'), t('Tanilish')];
 
 const CONSEQUENCES = [
-  'nomni qayta ko‘rib chiqishga to‘g‘ri kelishi mumkin;',
-  'qadoq va etiketkalarni yangilash kerak bo‘lishi mumkin;',
-  'peshlavha va tashqi reklama o‘zgarishi mumkin;',
-  'domen yoki social username’lar qayta ko‘rib chiqilishi mumkin;',
-  'reklama materiallari qayta ishlanishi mumkin;',
-  'marketplace va distribyutorlardagi materiallar yangilanishi mumkin;',
-  'oldin yig‘ilgan tanilishga ta’sir qilishi mumkin;',
-  'qo‘shimcha vaqt va xarajat paydo bo‘lishi mumkin.',
+  t('nomni qayta ko‘rib chiqishga to‘g‘ri kelishi mumkin;'),
+  t('qadoq va etiketkalarni yangilash kerak bo‘lishi mumkin;'),
+  t('peshlavha va tashqi reklama o‘zgarishi mumkin;'),
+  t('domen yoki social username’lar qayta ko‘rib chiqilishi mumkin;'),
+  t('reklama materiallari qayta ishlanishi mumkin;'),
+  t('marketplace va distribyutorlardagi materiallar yangilanishi mumkin;'),
+  t('oldin yig‘ilgan tanilishga ta’sir qilishi mumkin;'),
+  t('qo‘shimcha vaqt va xarajat paydo bo‘lishi mumkin.'),
 ];
 
 const FREE_ITEMS = [
-  'dastlabki screening',
-  'ko‘rinib turgan asosiy to‘siqlar',
-  'juda yaqin nomlarga dastlabki qarash',
-  'keyingi bosqich kerak yoki kerak emasligini tushunish',
+  t('dastlabki screening'),
+  t('ko‘rinib turgan asosiy to‘siqlar'),
+  t('juda yaqin nomlarga dastlabki qarash'),
+  t('keyingi bosqich kerak yoki kerak emasligini tushunish'),
 ];
 
 const EXPERT_ITEMS = [
-  'mijoz faoliyatini tahlil qilish',
-  'qaysi mahsulot/xizmatlar uchun nom ishlatilishini aniqlash',
-  'kerakli klasslarni aniqlash',
-  'o‘xshash belgilarni chuqur ko‘rib chiqish',
-  'fonetik o‘xshashlik',
-  'grafik o‘xshashlik',
-  'semantik o‘xshashlik',
-  'transliteration (boshqa alifboda yozilishi)',
-  'umumiy taassurot',
-  'farqlash qobiliyati',
-  'asosiy huquqiy risklar',
-  'umumiy risk darajasi',
-  'mutaxassis izohi',
-  'keyingi qadam tavsiyasi',
-  'yozma ekspert xulosa',
+  t('mijoz faoliyatini tahlil qilish'),
+  t('qaysi mahsulot/xizmatlar uchun nom ishlatilishini aniqlash'),
+  t('kerakli klasslarni aniqlash'),
+  t('o‘xshash belgilarni chuqur ko‘rib chiqish'),
+  t('fonetik o‘xshashlik'),
+  t('grafik o‘xshashlik'),
+  t('semantik o‘xshashlik'),
+  t('transliteration (boshqa alifboda yozilishi)'),
+  t('umumiy taassurot'),
+  t('farqlash qobiliyati'),
+  t('asosiy huquqiy risklar'),
+  t('umumiy risk darajasi'),
+  t('mutaxassis izohi'),
+  t('keyingi qadam tavsiyasi'),
+  t('yozma ekspert xulosa'),
 ];
 
 const UZUM_BRANCHES = [
-  'Qanday eshitiladi?',
-  'Qanday yoziladi?',
-  'Nimani anglatadi?',
-  'Boshqa alifboda qanday ko‘rinadi?',
-  'Qaysi klasslarda?',
-  'Qaysi mahsulot yoki xizmatlarda?',
-  'Umumiy taassurot qanchalik o‘xshash?',
-  'Farqlash qobiliyati bormi?',
+  t('Qanday eshitiladi?'),
+  t('Qanday yoziladi?'),
+  t('Nimani anglatadi?'),
+  t('Boshqa alifboda qanday ko‘rinadi?'),
+  t('Qaysi klasslarda?'),
+  t('Qaysi mahsulot yoki xizmatlarda?'),
+  t('Umumiy taassurot qanchalik o‘xshash?'),
+  t('Farqlash qobiliyati bormi?'),
 ];
 
 type Criterion = {
@@ -177,91 +182,91 @@ type Criterion = {
 
 const CRITERIA: Criterion[] = [
   {
-    n: '01', label: 'Fonetik o‘xshashlik', title: 'Nom qanday eshitiladi?',
+    n: '01', label: t('Fonetik o‘xshashlik'), title: t('Nom qanday eshitiladi?'),
     real: ['UZUM'], hypo: ['UZUN', 'UZUMM'],
-    body: 'Yozilishi boshqacha bo‘lsa ham, quyidagilar bir-biriga yaqin bo‘lishi mumkin:',
-    points: ['tovushlar', 'bo‘g‘inlar', 'talaffuz', 'urg‘u', 'umumiy eshitilish'],
-    highlight: 'Ko‘z boshqa nomni ko‘rishi mumkin. Quloq esa o‘xshash nomni eshitishi mumkin.',
+    body: t('Yozilishi boshqacha bo‘lsa ham, quyidagilar bir-biriga yaqin bo‘lishi mumkin:'),
+    points: [t('tovushlar'), t('bo‘g‘inlar'), t('talaffuz'), t('urg‘u'), t('umumiy eshitilish')],
+    highlight: t('Ko‘z boshqa nomni ko‘rishi mumkin. Quloq esa o‘xshash nomni eshitishi mumkin.'),
   },
   {
-    n: '02', label: 'Grafik / vizual o‘xshashlik', title: 'Nom yoki belgi qanday ko‘rinadi?',
+    n: '02', label: t('Grafik / vizual o‘xshashlik'), title: t('Nom yoki belgi qanday ko‘rinadi?'),
     real: ['Korzinka'], hypo: ['KORZ1NKA'],
-    body: 'Tahlil qilinadi:',
-    points: ['yozilish', 'harf tuzilishi', 'shakllar', 'kompozitsiya', 'shrift', 'umumiy vizual taassurot'],
+    body: t('Tahlil qilinadi:'),
+    points: [t('yozilish'), t('harf tuzilishi'), t('shakllar'), t('kompozitsiya'), t('shrift'), t('umumiy vizual taassurot')],
     visual: 'wordmarks',
   },
   {
-    n: '03', label: 'Semantik o‘xshashlik', title: 'Nom nimani anglatadi?',
+    n: '03', label: t('Semantik o‘xshashlik'), title: t('Nom nimani anglatadi?'),
     real: ['Oqtepa'], hypo: ['WHITE HILL'],
-    body: 'So‘zlar boshqa tilda bo‘lishi yoki boshqacha yozilishi mumkin. Lekin ma’nosi bir xil yoki juda yaqin bo‘lishi mumkin.',
-    highlight: 'Ekspert faqat harflarga emas, nom nimani anglatishiga ham qaraydi.',
+    body: t('So‘zlar boshqa tilda bo‘lishi yoki boshqacha yozilishi mumkin. Lekin ma’nosi bir xil yoki juda yaqin bo‘lishi mumkin.'),
+    highlight: t('Ekspert faqat harflarga emas, nom nimani anglatishiga ham qaraydi.'),
   },
   {
-    n: '04', label: 'Transliteration', title: 'Boshqa alifboda qanday yoziladi va o‘qiladi?',
-    real: ['Safia'], realLabel: 'Tanish misol',
-    body: 'Nom lotin va kirillda turlicha ko‘rinishi mumkin, lekin talaffuzi bir xil yoki juda yaqin bo‘lishi mumkin. Ekspert tekshiruv faqat bitta yozuv variantiga qaram bo‘lmasligi kerak.',
+    n: '04', label: t('Transliteration'), title: t('Boshqa alifboda qanday yoziladi va o‘qiladi?'),
+    real: ['Safia'], realLabel: t('Tanish misol'),
+    body: t('Nom lotin va kirillda turlicha ko‘rinishi mumkin, lekin talaffuzi bir xil yoki juda yaqin bo‘lishi mumkin. Ekspert tekshiruv faqat bitta yozuv variantiga qaram bo‘lmasligi kerak.'),
     visual: 'translit',
   },
   {
-    n: '05', label: 'Umumiy taassurot', title: 'Odam bu ikki belgini bir-biri bilan bog‘lab yuborishi mumkinmi?',
+    n: '05', label: t('Umumiy taassurot'), title: t('Odam bu ikki belgini bir-biri bilan bog‘lab yuborishi mumkinmi?'),
     real: ['EVOS'], hypo: ['EVOSS'],
-    body: '«Nechta harf bir xil?» deb qaralmaydi. Umumiy eshitilish, ko‘rinish, tuzilish va iste’molchida qoladigan taassurot ham hisobga olinadi.',
-    highlight: 'Bitta harf o‘zgarsa, nom avtomatik ravishda butunlay boshqa bo‘lib qolmaydi.',
+    body: t('«Nechta harf bir xil?» deb qaralmaydi. Umumiy eshitilish, ko‘rinish, tuzilish va iste’molchida qoladigan taassurot ham hisobga olinadi.'),
+    highlight: t('Bitta harf o‘zgarsa, nom avtomatik ravishda butunlay boshqa bo‘lib qolmaydi.'),
   },
   {
-    n: '06', label: 'Klass va faoliyat', title: 'Nom aynan qaysi mahsulot yoki xizmatlar uchun ishlatiladi?',
-    real: ['ARTEL'], realLabel: 'Tanish misol',
-    body: 'Bir xil nom turli faoliyatlarda ishlatilishi mumkin. Patentda «qanday biznes?» degan umumiy savol yetarli emas. «Shu brend ostida aynan nima sotasiz yoki qanday xizmat ko‘rsatasiz?» degan savol kerak.',
+    n: '06', label: t('Klass va faoliyat'), title: t('Nom aynan qaysi mahsulot yoki xizmatlar uchun ishlatiladi?'),
+    real: ['ARTEL'], realLabel: t('Tanish misol'),
+    body: t('Bir xil nom turli faoliyatlarda ishlatilishi mumkin. Patentda «qanday biznes?» degan umumiy savol yetarli emas. «Shu brend ostida aynan nima sotasiz yoki qanday xizmat ko‘rsatasiz?» degan savol kerak.'),
     visual: 'classes',
   },
   {
-    n: '07', label: 'Farqlash qobiliyati', title: 'Nom biznesni boshqalardan ajratib turadimi?',
-    body: 'Nom mahsulot nomining o‘zi, sifati, turi, xususiyati yoki geografiyasi haqida juda oddiy tavsif berayotgan bo‘lsa, bu ham alohida tekshiriladi.',
+    n: '07', label: t('Farqlash qobiliyati'), title: t('Nom biznesni boshqalardan ajratib turadimi?'),
+    body: t('Nom mahsulot nomining o‘zi, sifati, turi, xususiyati yoki geografiyasi haqida juda oddiy tavsif berayotgan bo‘lsa, bu ham alohida tekshiriladi.'),
     visual: 'distinct',
   },
   {
-    n: '08', label: 'Huquqiy va chalg‘ituvchi risk', title: 'Nom noto‘g‘ri taassurot uyg‘otadimi?',
-    hypo: ['SWISS ORIGINAL'], hypoLabel: 'O‘zbekistonda ishlab chiqarilgan mahsulot',
-    body: 'Nom mahsulot qayerda ishlab chiqarilgani, sifati, ishlab chiqaruvchisi yoki xususiyati haqida noto‘g‘ri taassurot uyg‘otishi mumkinmi — shu ham ko‘rib chiqiladi.',
+    n: '08', label: t('Huquqiy va chalg‘ituvchi risk'), title: t('Nom noto‘g‘ri taassurot uyg‘otadimi?'),
+    hypo: ['SWISS ORIGINAL'], hypoLabel: t('O‘zbekistonda ishlab chiqarilgan mahsulot'),
+    body: t('Nom mahsulot qayerda ishlab chiqarilgani, sifati, ishlab chiqaruvchisi yoki xususiyati haqida noto‘g‘ri taassurot uyg‘otishi mumkinmi — shu ham ko‘rib chiqiladi.'),
   },
 ];
 
 const PROCESS = [
-  { n: '01', title: 'Ma’lumot olamiz', body: 'Brend nomi, faoliyat, mahsulotlar va xizmatlar.' },
-  { n: '02', title: 'Klasslarni aniqlaymiz', body: 'Qaysi yo‘nalishlarda tekshiruv kerakligi belgilanadi.' },
-  { n: '03', title: 'Ekspert tahlil', body: 'Nom turli mezonlar bo‘yicha tekshiriladi.' },
-  { n: '04', title: 'Xulosa beriladi', body: 'Risk darajasi, mutaxassis izohi va keyingi qadam.' },
+  { n: '01', title: t('Ma’lumot olamiz'), body: t('Brend nomi, faoliyat, mahsulotlar va xizmatlar.') },
+  { n: '02', title: t('Klasslarni aniqlaymiz'), body: t('Qaysi yo‘nalishlarda tekshiruv kerakligi belgilanadi.') },
+  { n: '03', title: t('Ekspert tahlil'), body: t('Nom turli mezonlar bo‘yicha tekshiriladi.') },
+  { n: '04', title: t('Xulosa beriladi'), body: t('Risk darajasi, mutaxassis izohi va keyingi qadam.') },
 ];
 
 const AUDIENCE = [
-  'Yangi biznesga nom tanlaganlar',
-  'Nomi bor, lekin hali patentga topshirmaganlar',
-  'Qadoq chiqarishni boshlayotgan ishlab chiqaruvchilar',
-  'Peshlavha o‘rnatish arafasidagi bizneslar',
-  'Reklamaga faol investitsiya qilishni boshlayotganlar',
-  'Marketplace’ga chiqayotganlar',
-  'Yangi mahsulot liniyasi ochayotganlar',
-  'Franchayzingni rejalashtirayotganlar',
-  'Eksportni rejalashtirayotganlar',
+  t('Yangi biznesga nom tanlaganlar'),
+  t('Nomi bor, lekin hali patentga topshirmaganlar'),
+  t('Qadoq chiqarishni boshlayotgan ishlab chiqaruvchilar'),
+  t('Peshlavha o‘rnatish arafasidagi bizneslar'),
+  t('Reklamaga faol investitsiya qilishni boshlayotganlar'),
+  t('Marketplace’ga chiqayotganlar'),
+  t('Yangi mahsulot liniyasi ochayotganlar'),
+  t('Franchayzingni rejalashtirayotganlar'),
+  t('Eksportni rejalashtirayotganlar'),
 ];
 
 const FAQ: { q: string; a: ReactNode }[] = [
-  { q: 'Ekspert tekshiruv 100% patent chiqishini kafolatlaydimi?', a: 'Yo‘q. Ekspert tekshiruv patentga topshirishdan oldingi risklarni baholaydi. Yakuniy qarorni vakolatli organ beradi.' },
-  { q: 'Umumiy tekshiruv nega bepul?', a: 'Umumiy tekshiruv dastlabki screening bo‘lib, ko‘rinib turgan asosiy risklarni aniqlashga yordam beradi.' },
-  { q: 'Ekspert tekshiruv nega pullik?', a: 'Chunki bunda patent mutaxassisi faoliyat, klasslar, o‘xshash belgilar va risklarni chuqur tahlil qilib, yozma xulosa beradi.' },
-  { q: 'Nom xavfli chiqsa nima bo‘ladi?', a: 'Risk sababi tushuntiriladi va keyingi qadam tavsiya qilinadi.' },
-  { q: 'Tekshiruv qancha vaqt oladi?', a: `${DURATION}.` },
+  { q: t('Ekspert tekshiruv 100% patent chiqishini kafolatlaydimi?'), a: t('Yo‘q. Ekspert tekshiruv patentga topshirishdan oldingi risklarni baholaydi. Yakuniy qarorni vakolatli organ beradi.') },
+  { q: t('Umumiy tekshiruv nega bepul?'), a: t('Umumiy tekshiruv dastlabki screening bo‘lib, ko‘rinib turgan asosiy risklarni aniqlashga yordam beradi.') },
+  { q: t('Ekspert tekshiruv nega pullik?'), a: t('Chunki bunda patent mutaxassisi faoliyat, klasslar, o‘xshash belgilar va risklarni chuqur tahlil qilib, yozma xulosa beradi.') },
+  { q: t('Nom xavfli chiqsa nima bo‘ladi?'), a: t('Risk sababi tushuntiriladi va keyingi qadam tavsiya qilinadi.') },
+  { q: t('Tekshiruv qancha vaqt oladi?'), a: `${DURATION}.` },
   {
-    q: 'Narxi qancha?',
+    q: t('Narxi qancha?'),
     a: (
       <>
-        1 klass — {PRICE}.{ADDON && <> {ADDON.label} — {ADDON.price}.</>}
+        {t('1 klass —')} {PRICE}.{ADDON && <> {ADDON.label} — {ADDON.price}.</>}
       </>
     ),
   },
-  { q: 'Bir nechta faoliyatim bo‘lsa nima bo‘ladi?', a: 'Har bir faoliyat bo‘yicha qaysi mahsulot yoki xizmatlar himoya qilinishi kerakligi aniqlanadi. Shundan keyin kerakli klasslar belgilanadi.' },
-  { q: 'Naming xizmatida ham alohida ekspert tekshiruv kerakmi?', a: 'Yo‘q. Naming xizmatiga bu tekshiruv allaqachon kiritilgan.' },
-  { q: 'Logo ham tekshiriladimi?', a: 'Mijoz nimani huquqiy himoya qilmoqchi ekaniga qarab aniqlanadi. Nom va logo alohida topshirilsa — alohida ariza, demak alohida xarajat.' },
+  { q: t('Bir nechta faoliyatim bo‘lsa nima bo‘ladi?'), a: t('Har bir faoliyat bo‘yicha qaysi mahsulot yoki xizmatlar himoya qilinishi kerakligi aniqlanadi. Shundan keyin kerakli klasslar belgilanadi.') },
+  { q: t('Naming xizmatida ham alohida ekspert tekshiruv kerakmi?'), a: t('Yo‘q. Naming xizmatiga bu tekshiruv allaqachon kiritilgan.') },
+  { q: t('Logo ham tekshiriladimi?'), a: t('Mijoz nimani huquqiy himoya qilmoqchi ekaniga qarab aniqlanadi. Nom va logo alohida topshirilsa — alohida ariza, demak alohida xarajat.') },
 ];
 
 /* ─────────────── Mezon kartasi ─────────────── */
@@ -272,11 +277,11 @@ const CriterionVisual: FC<{ c: Criterion }> = ({ c }) => {
       <div className="grid grid-cols-2 gap-2">
         <div className="rounded-xl border border-neutral-200 p-3 text-center">
           <span className="block text-lg font-bold">Korzinka</span>
-          <span className="mt-1 block"><Tag tone="real">Tanish brend</Tag></span>
+          <span className="mt-1 block"><Tag tone="real">{t('Tanish brend')}</Tag></span>
         </div>
         <div className="rounded-xl border border-dashed border-blue-300 p-3 text-center">
           <span className="block text-lg font-bold">KORZ1NKA</span>
-          <span className="mt-1 block"><Tag>Misol</Tag></span>
+          <span className="mt-1 block"><Tag>{t('Misol')}</Tag></span>
         </div>
       </div>
     );
@@ -293,7 +298,7 @@ const CriterionVisual: FC<{ c: Criterion }> = ({ c }) => {
   if (c.visual === 'classes') {
     return (
       <div className="flex flex-wrap gap-1.5">
-        {['Maishiy texnika', 'Kiyim', 'Restoran', 'Ta’lim', 'Marketing'].map((v) => (
+        {[t('Maishiy texnika'), t('Kiyim'), t('Restoran'), t('Ta’lim'), t('Marketing')].map((v) => (
           <span key={v} className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700">{v}</span>
         ))}
       </div>
@@ -303,12 +308,12 @@ const CriterionVisual: FC<{ c: Criterion }> = ({ c }) => {
     return (
       <div className="grid grid-cols-2 gap-2 text-sm">
         <div className="rounded-xl border border-neutral-200 p-3">
-          <span className="mb-2 block"><Tag tone="real">Tanish brend nomlari</Tag></span>
+          <span className="mb-2 block"><Tag tone="real">{t('Tanish brend nomlari')}</Tag></span>
           <ul className="space-y-0.5 font-semibold">{['Uzum', 'Korzinka', 'Artel', 'Safia'].map((v) => <li key={v}>{v}</li>)}</ul>
         </div>
         <div className="rounded-xl border border-dashed border-blue-300 p-3">
-          <span className="mb-2 block"><Tag>Gipotetik tavsiflovchi</Tag></span>
-          <ul className="space-y-0.5 font-semibold">{['Sifatli Sut', 'Toshkent Non', 'Yaxshi Mebel'].map((v) => <li key={v}>{v}</li>)}</ul>
+          <span className="mb-2 block"><Tag>{t('Gipotetik tavsiflovchi')}</Tag></span>
+          <ul className="space-y-0.5 font-semibold">{[t('Sifatli Sut'), t('Toshkent Non'), t('Yaxshi Mebel')].map((v) => <li key={v}>{v}</li>)}</ul>
         </div>
       </div>
     );
@@ -318,14 +323,14 @@ const CriterionVisual: FC<{ c: Criterion }> = ({ c }) => {
       {c.real?.map((v) => (
         <span key={v} className="inline-flex items-center gap-2">
           <span className="text-xl font-bold">{v}</span>
-          <Tag tone="real">{c.realLabel || 'Tanish brend'}</Tag>
+          <Tag tone="real">{c.realLabel || t('Tanish brend')}</Tag>
         </span>
       ))}
-      {c.real && c.hypo && <span aria-hidden="true" className="text-neutral-300">vs</span>}
+      {c.real && c.hypo && <span aria-hidden="true" className="text-neutral-300">{t('vs')}</span>}
       {c.hypo?.map((v) => (
         <span key={v} className="inline-flex items-center gap-2">
           <span className="text-xl font-bold text-blue-800">{v}</span>
-          <Tag>Misol</Tag>
+          <Tag>{t('Misol')}</Tag>
         </span>
       ))}
       {c.hypoLabel && <span className="w-full text-xs text-neutral-500">{c.hypoLabel}</span>}
@@ -379,7 +384,7 @@ const ExpertForm: FC<{ type: CheckType; setType: (t: CheckType) => void; phoneRe
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isValidPhone(f.phone)) {
-      setPhoneErr('Telefon raqamini to‘g‘ri kiriting');
+      setPhoneErr(t('Telefon raqamini to‘g‘ri kiriting'));
       phoneRef.current?.focus();
       return;
     }
@@ -387,10 +392,10 @@ const ExpertForm: FC<{ type: CheckType; setType: (t: CheckType) => void; phoneRe
     setSubmitErr('');
     setSending(true);
 
-    const service = type === 'expert' ? EXPERT_CHECK_SERVICE.name : 'Bepul umumiy tekshiruv';
+    const service = type === 'expert' ? EXPERT_CHECK_SERVICE.name : t('Bepul umumiy tekshiruv');
     const totalPrice = type === 'expert' ? PRICE_VALUE : 0;
     const summary = [
-      `Tur: ${type === 'expert' ? `Ekspert tekshiruv (${PRICE})` : 'Bepul umumiy tekshiruv'}`,
+      `Tur: ${type === 'expert' ? `Ekspert tekshiruv (${PRICE})` : t('Bepul umumiy tekshiruv')}`,
       f.brand && `Brend: ${f.brand}`,
       f.activity && `Faoliyat: ${f.activity}`,
       f.sells && `Sotadi: ${f.sells}`,
@@ -427,7 +432,7 @@ const ExpertForm: FC<{ type: CheckType; setType: (t: CheckType) => void; phoneRe
           packageSummary: summary.slice(0, 900),
           totalPrice,
           source: SOURCE,
-          lang: 'uz',
+          lang: isRu ? 'ru' : 'uz',
           eventId,
           gaClientId,
           pageLocation,
@@ -438,7 +443,7 @@ const ExpertForm: FC<{ type: CheckType; setType: (t: CheckType) => void; phoneRe
       result = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error('submit failed');
     } catch {
-      setSubmitErr('Xatolik yuz berdi. Qayta urinib ko‘ring.');
+      setSubmitErr(t('Xatolik yuz berdi. Qayta urinib ko‘ring.'));
       setSending(false);
       return;
     }
@@ -460,8 +465,8 @@ const ExpertForm: FC<{ type: CheckType; setType: (t: CheckType) => void; phoneRe
   if (done) {
     return (
       <div role="status" className="rounded-2xl bg-white p-8 text-center text-black">
-        <p className="text-2xl font-bold" style={{ letterSpacing: '-0.03em' }}>Rahmat!</p>
-        <p className="mt-2 text-sm text-neutral-600">Arizangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz.</p>
+        <p className="text-2xl font-bold" style={{ letterSpacing: '-0.03em' }}>{t('Rahmat!')}</p>
+        <p className="mt-2 text-sm text-neutral-600">{t('Arizangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz.')}</p>
       </div>
     );
   }
@@ -470,11 +475,11 @@ const ExpertForm: FC<{ type: CheckType; setType: (t: CheckType) => void; phoneRe
     <form onSubmit={handleSubmit} className="rounded-2xl bg-white p-5 text-black sm:p-8" noValidate>
       <HoneypotField value={honeypot} onChange={setHoneypot} />
       <fieldset className="mb-5">
-        <legend className="mb-2 text-sm font-medium text-neutral-700">Tekshiruv turi</legend>
+        <legend className="mb-2 text-sm font-medium text-neutral-700">{t('Tekshiruv turi')}</legend>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {([
-            ['expert', 'Ekspert tekshiruv', `${PRICE} · ${DURATION}`],
-            ['free', 'Umumiy tekshiruv', '0 so‘m · dastlabki screening'],
+            ['expert', t('Ekspert tekshiruv'), `${PRICE} · ${DURATION}`],
+            ['free', t('Umumiy tekshiruv'), t('0 so‘m · dastlabki screening')],
           ] as const).map(([val, title, sub]) => (
             <label
               key={val}
@@ -491,10 +496,10 @@ const ExpertForm: FC<{ type: CheckType; setType: (t: CheckType) => void; phoneRe
       </fieldset>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="ec-name" label="Ism">
-          <input id="ec-name" autoComplete="name" value={f.name} onChange={set('name')} placeholder="Ismingiz" className={inputCls} />
+        <Field id="ec-name" label={t('Ism')}>
+          <input id="ec-name" autoComplete="name" value={f.name} onChange={set('name')} placeholder={t('Ismingiz')} className={inputCls} />
         </Field>
-        <Field id="ec-phone" label="Telefon *">
+        <Field id="ec-phone" label={t('Telefon *')}>
           <input
             id="ec-phone"
             ref={phoneRef}
@@ -512,33 +517,33 @@ const ExpertForm: FC<{ type: CheckType; setType: (t: CheckType) => void; phoneRe
           />
           {phoneErr && <span id="ec-phone-err" role="alert" className="text-xs text-red-600">{phoneErr}</span>}
         </Field>
-        <Field id="ec-brand" label="Brend nomi">
-          <input id="ec-brand" value={f.brand} onChange={set('brand')} placeholder="Tekshiriladigan nom" className={inputCls} />
+        <Field id="ec-brand" label={t('Brend nomi')}>
+          <input id="ec-brand" value={f.brand} onChange={set('brand')} placeholder={t('Tekshiriladigan nom')} className={inputCls} />
         </Field>
-        <Field id="ec-activity" label="Faoliyat">
-          <input id="ec-activity" value={f.activity} onChange={set('activity')} placeholder="Masalan: qandolatchilik" className={inputCls} />
+        <Field id="ec-activity" label={t('Faoliyat')}>
+          <input id="ec-activity" value={f.activity} onChange={set('activity')} placeholder={t('Masalan: qandolatchilik')} className={inputCls} />
         </Field>
-        <Field id="ec-sells" label="Shu brend ostida aynan nima sotasiz?">
-          <input id="ec-sells" value={f.sells} onChange={set('sells')} placeholder="Masalan: tort va pishiriqlar" className={inputCls} />
+        <Field id="ec-sells" label={t('Shu brend ostida aynan nima sotasiz?')}>
+          <input id="ec-sells" value={f.sells} onChange={set('sells')} placeholder={t('Masalan: tort va pishiriqlar')} className={inputCls} />
         </Field>
-        <Field id="ec-services" label="Yoki qanday xizmat ko‘rsatasiz?">
-          <input id="ec-services" value={f.services} onChange={set('services')} placeholder="Masalan: kafe, yetkazib berish" className={inputCls} />
+        <Field id="ec-services" label={t('Yoki qanday xizmat ko‘rsatasiz?')}>
+          <input id="ec-services" value={f.services} onChange={set('services')} placeholder={t('Masalan: kafe, yetkazib berish')} className={inputCls} />
         </Field>
-        <Field id="ec-directions" label="Nechta faoliyat yo‘nalishi bor?">
+        <Field id="ec-directions" label={t('Nechta faoliyat yo‘nalishi bor?')}>
           <select id="ec-directions" value={f.directions} onChange={set('directions')} className={inputCls}>
-            <option value="">Tanlang</option>
-            <option>1 ta</option>
-            <option>2 ta</option>
-            <option>3 ta va undan ko‘p</option>
-            <option>Bilmayman</option>
+            <option value="">{t('Tanlang')}</option>
+            <option value={'1 ta'}>{t('1 ta')}</option>
+            <option value={'2 ta'}>{t('2 ta')}</option>
+            <option value={'3 ta va undan ko‘p'}>{t('3 ta va undan ko‘p')}</option>
+            <option value={'Bilmayman'}>{t('Bilmayman')}</option>
           </select>
         </Field>
-        <Field id="ec-checked" label="Nom oldin tekshirilganmi?">
+        <Field id="ec-checked" label={t('Nom oldin tekshirilganmi?')}>
           <select id="ec-checked" value={f.checked} onChange={set('checked')} className={inputCls}>
-            <option value="">Tanlang</option>
-            <option>Yo‘q</option>
-            <option>Ha, o‘zim qidirib ko‘rganman</option>
-            <option>Ha, mutaxassis tekshirgan</option>
+            <option value="">{t('Tanlang')}</option>
+            <option value={'Yo‘q'}>{t('Yo‘q')}</option>
+            <option value={'Ha, o‘zim qidirib ko‘rganman'}>{t('Ha, o‘zim qidirib ko‘rganman')}</option>
+            <option value={'Ha, mutaxassis tekshirgan'}>{t('Ha, mutaxassis tekshirgan')}</option>
           </select>
         </Field>
       </div>
@@ -550,7 +555,7 @@ const ExpertForm: FC<{ type: CheckType; setType: (t: CheckType) => void; phoneRe
         aria-busy={sending}
         className="mt-6 w-full rounded-full bg-black py-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:opacity-60"
       >
-        {sending ? 'Yuborilmoqda…' : type === 'expert' ? 'Ekspert tekshiruvga ariza qoldirish' : 'Bepul umumiy tekshiruvga ariza qoldirish'}
+        {sending ? t('Yuborilmoqda…') : type === 'expert' ? t('Ekspert tekshiruvga ariza qoldirish') : t('Bepul umumiy tekshiruvga ariza qoldirish')}
       </button>
     </form>
   );
@@ -575,29 +580,29 @@ const ExpertCheckClient: FC = () => {
       <section aria-labelledby="ec-hero" className="px-5 pb-16 pt-24 sm:px-8 md:pb-24 md:pt-32">
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <Eyebrow>Ekspert tekshiruv</Eyebrow>
+            <Eyebrow>{t('Ekspert tekshiruv')}</Eyebrow>
             <h1 id="ec-hero" className="font-bold" style={{ fontSize: 'clamp(32px, 5vw, 58px)', letterSpacing: '-0.04em', lineHeight: 1.04 }}>
-              Brend nomiga katta mablag‘ sarflashdan oldin, <span className="serif-highlight">patent riskini</span> bilib oling
+              {t('Brend nomiga katta mablag‘ sarflashdan oldin,')} <span className="serif-highlight">{t('patent riskini')}</span> {t('bilib oling')}
             </h1>
             <p className="mt-6 max-w-[54ch] text-neutral-600" style={{ fontSize: 17, lineHeight: 1.65 }}>
-              Ekspert tekshiruv — brend nomingizni patentga topshirishdan oldin faoliyatingiz, klasslar va o‘xshash belgilar bo‘yicha chuqur tahlil qilib, mavjud risklarni aniqlash xizmati.
+              {t('Ekspert tekshiruv — brend nomingizni patentga topshirishdan oldin faoliyatingiz, klasslar va o‘xshash belgilar bo‘yicha chuqur tahlil qilib, mavjud risklarni aniqlash xizmati.')}
             </p>
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-neutral-200 pt-6">
               <div>
-                <dt className="text-[11px] uppercase text-neutral-400" style={mono}>Narx · 1 klass</dt>
+                <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{t('Narx · 1 klass')}</dt>
                 <dd className="mt-1 text-3xl font-bold" style={{ letterSpacing: '-0.03em' }}>{PRICE}</dd>
               </div>
               <div>
-                <dt className="text-[11px] uppercase text-neutral-400" style={mono}>Muddat</dt>
+                <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{t('Muddat')}</dt>
                 <dd className="mt-1 text-3xl font-bold" style={{ letterSpacing: '-0.03em' }}>{DURATION}</dd>
               </div>
             </dl>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <PrimaryBtn onClick={() => goToForm('expert', 'hero_expert')}>Nomimni ekspert tekshiruvdan o‘tkazish</PrimaryBtn>
-              <SecondaryBtn onClick={() => goToForm('free', 'hero_free')}>Avval bepul umumiy tekshiruv</SecondaryBtn>
+              <PrimaryBtn onClick={() => goToForm('expert', 'hero_expert')}>{t('Nomimni ekspert tekshiruvdan o‘tkazish')}</PrimaryBtn>
+              <SecondaryBtn onClick={() => goToForm('free', 'hero_free')}>{t('Avval bepul umumiy tekshiruv')}</SecondaryBtn>
             </div>
             <p className="mt-6 max-w-[60ch] text-xs leading-relaxed text-neutral-500">
-              Ekspert tekshiruv 100% patent chiqishini kafolatlamaydi. Uning vazifasi — patentga topshirishdan oldin mavjud risklarni aniqlash va qarorni aniqroq qilish.
+              {t('Ekspert tekshiruv 100% patent chiqishini kafolatlamaydi. Uning vazifasi — patentga topshirishdan oldin mavjud risklarni aniqlash va qarorni aniqroq qilish.')}
             </p>
           </div>
           <HeroReport />
@@ -608,12 +613,12 @@ const ExpertCheckClient: FC = () => {
       <Section labelledBy="ec-problem" className="bg-neutral-50">
         <div className="grid gap-12 md:grid-cols-2">
           <div>
-            <Eyebrow>Muammo</Eyebrow>
-            <h2 id="ec-problem" className="font-bold" style={h2Style}>Tekshirilmagan nomga biznesni bog‘lab qo‘yish qanday risk tug‘diradi?</h2>
+            <Eyebrow>{t('Muammo')}</Eyebrow>
+            <h2 id="ec-problem" className="font-bold" style={h2Style}>{t('Tekshirilmagan nomga biznesni bog‘lab qo‘yish qanday risk tug‘diradi?')}</h2>
             <p className="mt-5 text-neutral-600" style={{ fontSize: 16, lineHeight: 1.65 }}>
-              Tadbirkor nom tanlagandan keyin biznes asta-sekin shu nomga bog‘lana boshlaydi.
+              {t('Tadbirkor nom tanlagandan keyin biznes asta-sekin shu nomga bog‘lana boshlaydi.')}
             </p>
-            <h3 className="mt-10 text-lg font-bold">Agar nom bo‘yicha huquqiy risk keyinroq aniqlansa nima bo‘ladi?</h3>
+            <h3 className="mt-10 text-lg font-bold">{t('Agar nom bo‘yicha huquqiy risk keyinroq aniqlansa nima bo‘ladi?')}</h3>
             <ul className="mt-4 space-y-2.5">
               {CONSEQUENCES.map((c) => (
                 <li key={c} className="flex gap-3 text-[15px] leading-snug text-neutral-700">
@@ -623,7 +628,7 @@ const ExpertCheckClient: FC = () => {
               ))}
             </ul>
           </div>
-          <ol aria-label="Biznes nomga qanday bog‘lanadi" className="flex flex-col items-start gap-1 md:items-center">
+          <ol aria-label={t('Biznes nomga qanday bog‘lanadi')} className="flex flex-col items-start gap-1 md:items-center">
             {FLOW.map((step, i) => (
               <li key={step} className="flex flex-col items-start md:items-center">
                 <span className={`rounded-full border px-4 py-2 text-sm font-semibold ${i === 0 ? 'border-black bg-black text-white' : 'border-neutral-200 bg-white'}`}>{step}</span>
@@ -634,33 +639,33 @@ const ExpertCheckClient: FC = () => {
         </div>
         <div className="mt-14 rounded-2xl bg-black p-7 text-white sm:p-10">
           <p className="font-bold" style={{ fontSize: 'clamp(22px, 2.8vw, 32px)', letterSpacing: '-0.03em', lineHeight: 1.2 }}>
-            Muammo patent arizasining o‘zida emas. Muammo — tekshirilmagan nomga biznesni bog‘lab qo‘yishda.
+            {t('Muammo patent arizasining o‘zida emas. Muammo — tekshirilmagan nomga biznesni bog‘lab qo‘yishda.')}
           </p>
           <p className="mt-4 text-neutral-300" style={{ fontSize: 16, lineHeight: 1.6 }}>
-            Ekspert tekshiruvning vazifasi — bu risklarni biznes nomga chuqur bog‘lanib ketishidan oldin aniqlash.
+            {t('Ekspert tekshiruvning vazifasi — bu risklarni biznes nomga chuqur bog‘lanib ketishidan oldin aniqlash.')}
           </p>
         </div>
       </Section>
 
       {/* 3. UMUMIY vs EKSPERT */}
       <Section labelledBy="ec-compare">
-        <Eyebrow>Farqi</Eyebrow>
-        <h2 id="ec-compare" className="max-w-2xl font-bold" style={h2Style}>Umumiy tekshiruv va ekspert tekshiruv</h2>
+        <Eyebrow>{t('Farqi')}</Eyebrow>
+        <h2 id="ec-compare" className="max-w-2xl font-bold" style={h2Style}>{t('Umumiy tekshiruv va ekspert tekshiruv')}</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-[1fr_1.4fr]">
           <div className="rounded-2xl border border-neutral-200 p-6 sm:p-7">
-            <h3 className="text-lg font-bold">Umumiy tekshiruv</h3>
-            <p className="mt-1 text-3xl font-bold" style={{ letterSpacing: '-0.03em' }}>0 so‘m</p>
-            <p className="mt-3 text-sm text-neutral-500">Maqsad: dastlabki holatni ko‘rish</p>
+            <h3 className="text-lg font-bold">{t('Umumiy tekshiruv')}</h3>
+            <p className="mt-1 text-3xl font-bold" style={{ letterSpacing: '-0.03em' }}>{t('0 so‘m')}</p>
+            <p className="mt-3 text-sm text-neutral-500">{t('Maqsad: dastlabki holatni ko‘rish')}</p>
             <ul className="mt-5 space-y-2">
               {FREE_ITEMS.map((i) => (
                 <li key={i} className="flex gap-2.5 text-[15px] text-neutral-700"><Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" />{i}</li>
               ))}
             </ul>
-            <p className="mt-6 rounded-xl bg-neutral-50 p-3 text-sm font-medium text-neutral-700">Muhim: bu yozma ekspert xulosa emas.</p>
+            <p className="mt-6 rounded-xl bg-neutral-50 p-3 text-sm font-medium text-neutral-700">{t('Muhim: bu yozma ekspert xulosa emas.')}</p>
           </div>
           <div className="rounded-2xl border-2 border-black p-6 sm:p-7">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-bold">Ekspert tekshiruv</h3>
+              <h3 className="text-lg font-bold">{t('Ekspert tekshiruv')}</h3>
               <span className="text-sm text-neutral-500">{DURATION}</span>
             </div>
             <p className="mt-1 text-3xl font-bold" style={{ letterSpacing: '-0.03em' }}>{PRICE}</p>
@@ -673,24 +678,24 @@ const ExpertCheckClient: FC = () => {
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           <p className="rounded-2xl bg-neutral-50 p-6 text-[17px] leading-snug">
-            <span className="mb-1 block text-xs font-semibold uppercase text-neutral-400" style={mono}>Umumiy tekshiruv</span>
-            «Ko‘rinib turgan muammo bormi?»
+            <span className="mb-1 block text-xs font-semibold uppercase text-neutral-400" style={mono}>{t('Umumiy tekshiruv')}</span>
+            {t('«Ko‘rinib turgan muammo bormi?»')}
           </p>
           <p className="rounded-2xl bg-blue-50 p-6 text-[17px] font-semibold leading-snug text-blue-950">
-            <span className="mb-1 block text-xs font-semibold uppercase text-blue-700" style={mono}>Ekspert tekshiruv</span>
-            «Shu nom bilan davom etishdagi risk qayerda va nima qilish kerak?»
+            <span className="mb-1 block text-xs font-semibold uppercase text-blue-700" style={mono}>{t('Ekspert tekshiruv')}</span>
+            {t('«Shu nom bilan davom etishdagi risk qayerda va nima qilish kerak?»')}
           </p>
         </div>
       </Section>
 
       {/* 4. FAQAT BIR XIL NOMNI QIDIRMAYMIZ */}
       <Section labelledBy="ec-uzum" className="bg-black text-white">
-        <Eyebrow light>Faqat bir xil nomni qidirmaymiz</Eyebrow>
+        <Eyebrow light>{t('Faqat bir xil nomni qidirmaymiz')}</Eyebrow>
         <div className="grid items-center gap-10 md:grid-cols-2">
           <div>
             <p aria-hidden="true" className="font-bold" style={{ fontSize: 'clamp(64px, 11vw, 132px)', letterSpacing: '-0.05em', lineHeight: 1 }}>UZUM</p>
-            <h2 id="ec-uzum" className="mt-6 font-bold text-white" style={h2Style}>«Uzum aynan bormi?»</h2>
-            <p className="mt-3 text-neutral-300" style={{ fontSize: 17 }}>Bu tekshiruvning faqat boshlanishi.</p>
+            <h2 id="ec-uzum" className="mt-6 font-bold text-white" style={h2Style}>{t('«Uzum aynan bormi?»')}</h2>
+            <p className="mt-3 text-neutral-300" style={{ fontSize: 17 }}>{t('Bu tekshiruvning faqat boshlanishi.')}</p>
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {UZUM_BRANCHES.map((b) => (
@@ -699,15 +704,15 @@ const ExpertCheckClient: FC = () => {
           </ul>
         </div>
         <p className="mt-12 max-w-3xl border-l-2 border-blue-400 pl-5 font-semibold" style={{ fontSize: 'clamp(18px, 2.2vw, 24px)', lineHeight: 1.4 }}>
-          Ekspert tekshiruv — nomni bazada Ctrl+F qilib qidirish emas. Nomni biznes va huquqiy kontekstda bir nechta mezon bo‘yicha tahlil qilish.
+          {t('Ekspert tekshiruv — nomni bazada Ctrl+F qilib qidirish emas. Nomni biznes va huquqiy kontekstda bir nechta mezon bo‘yicha tahlil qilish.')}
         </p>
         <p className="mt-6 text-xs text-neutral-400">{EXAMPLE_NOTE}</p>
       </Section>
 
       {/* 5. 8 MEZON */}
       <Section labelledBy="ec-criteria" className="bg-neutral-50">
-        <Eyebrow>8 mezon</Eyebrow>
-        <h2 id="ec-criteria" className="max-w-2xl font-bold" style={h2Style}>Ekspert tekshiruvda nimalar ko‘riladi?</h2>
+        <Eyebrow>{t('8 mezon')}</Eyebrow>
+        <h2 id="ec-criteria" className="max-w-2xl font-bold" style={h2Style}>{t('Ekspert tekshiruvda nimalar ko‘riladi?')}</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {CRITERIA.map((c) => <CriterionCard key={c.n} c={c} />)}
         </div>
@@ -717,27 +722,27 @@ const ExpertCheckClient: FC = () => {
       <Section labelledBy="ec-report">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div>
-            <Eyebrow>{PRICE}ga nima olasiz?</Eyebrow>
-            <h2 id="ec-report" className="font-bold" style={h2Style}>Oddiy tekshiruv emas — yozma ekspert xulosa</h2>
-            <h3 className="mt-8 text-sm font-semibold uppercase text-neutral-400" style={mono}>Risk status</h3>
+            <Eyebrow>{PRICE}{t('ga nima olasiz?')}</Eyebrow>
+            <h2 id="ec-report" className="font-bold" style={h2Style}>{t('Oddiy tekshiruv emas — yozma ekspert xulosa')}</h2>
+            <h3 className="mt-8 text-sm font-semibold uppercase text-neutral-400" style={mono}>{t('Risk status')}</h3>
             <div className="mt-3 flex flex-wrap gap-2"><RiskPill level="low" /><RiskPill level="mid" /><RiskPill level="high" /></div>
-            <h3 className="mt-8 text-sm font-semibold uppercase text-neutral-400" style={mono}>Tavsiya variantlari</h3>
+            <h3 className="mt-8 text-sm font-semibold uppercase text-neutral-400" style={mono}>{t('Tavsiya variantlari')}</h3>
             <ul className="mt-3 space-y-2 text-[15px]">
-              <li className="rounded-xl border border-neutral-200 px-4 py-3">Patentga topshirishni davom ettirish</li>
-              <li className="rounded-xl border border-neutral-200 px-4 py-3">Nomni qisman o‘zgartirib qayta tekshirish</li>
-              <li className="rounded-xl border border-neutral-200 px-4 py-3">Boshqa nom variantini ko‘rib chiqish</li>
+              <li className="rounded-xl border border-neutral-200 px-4 py-3">{t('Patentga topshirishni davom ettirish')}</li>
+              <li className="rounded-xl border border-neutral-200 px-4 py-3">{t('Nomni qisman o‘zgartirib qayta tekshirish')}</li>
+              <li className="rounded-xl border border-neutral-200 px-4 py-3">{t('Boshqa nom variantini ko‘rib chiqish')}</li>
             </ul>
-            <p className="mt-5 text-xs text-neutral-500">Muhim: ushbu statuslar davlat organining yakuniy qarori emas.</p>
+            <p className="mt-5 text-xs text-neutral-500">{t('Muhim: ushbu statuslar davlat organining yakuniy qarori emas.')}</p>
           </div>
           <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.3)] sm:p-8">
             <div className="mb-6 flex items-center justify-between border-b border-neutral-100 pb-4">
-              <span className="text-sm font-bold">Ekspert xulosa</span>
-              <Tag>Tuzilma</Tag>
+              <span className="text-sm font-bold">{t('Ekspert xulosa')}</span>
+              <Tag>{t('Tuzilma')}</Tag>
             </div>
             {[
-              { t: 'Brend haqida', items: ['brend nomi', 'faoliyat', 'mahsulot/xizmatlar', 'tekshirilgan klasslar'] },
-              { t: 'O‘xshashlik tahlili', items: ['topilgan o‘xshash belgilar', 'fonetik risk', 'grafik risk', 'semantik risk', 'umumiy taassurot'] },
-              { t: 'Xulosa', items: ['umumiy risk darajasi', 'mutaxassis izohi', 'keyingi qadam'] },
+              { t: t('Brend haqida'), items: [t('brend nomi'), t('faoliyat'), t('mahsulot/xizmatlar'), t('tekshirilgan klasslar')] },
+              { t: t('O‘xshashlik tahlili'), items: [t('topilgan o‘xshash belgilar'), t('fonetik risk'), t('grafik risk'), t('semantik risk'), t('umumiy taassurot')] },
+              { t: t('Xulosa'), items: [t('umumiy risk darajasi'), t('mutaxassis izohi'), t('keyingi qadam')] },
             ].map((block, idx) => (
               <div key={block.t} className={idx > 0 ? 'mt-6' : ''}>
                 <p className="mb-2 text-[11px] font-semibold uppercase text-blue-700" style={mono}>{String(idx + 1).padStart(2, '0')} · {block.t}</p>
@@ -755,57 +760,57 @@ const ExpertCheckClient: FC = () => {
       {/* 7. BAND CHIQSA */}
       <Section labelledBy="ec-objection" className="bg-neutral-50">
         <div className="mx-auto max-w-3xl">
-          <Eyebrow>Eng ko‘p beriladigan savol</Eyebrow>
-          <h2 id="ec-objection" className="font-bold" style={h2Style}>Nom xavfli chiqsa, {PRICE} bekorga ketadimi?</h2>
+          <Eyebrow>{t('Eng ko‘p beriladigan savol')}</Eyebrow>
+          <h2 id="ec-objection" className="font-bold" style={h2Style}>{t('Nom xavfli chiqsa,')} {PRICE} {t('bekorga ketadimi?')}</h2>
           <p className="mt-6 text-[18px] leading-relaxed text-neutral-800">
-            Siz {PRICE}ni nom «bo‘sh chiqishi» uchun emas, patent mutaxassisining tahlili va ekspert xulosasi uchun to‘laysiz.
+            {t('Siz')} {PRICE}{t('ni nom «bo‘sh chiqishi» uchun emas, patent mutaxassisining tahlili va ekspert xulosasi uchun to‘laysiz.')}
           </p>
           <p className="mt-4 text-[17px] leading-relaxed text-neutral-600">
-            Agar nom bo‘yicha yuqori risk aniqlansa, ekspert tekshiruvning qiymati aynan shunda ko‘rinadi: siz bu riskni biznes nomga yanada chuqurroq bog‘lanib ketishidan oldin bilib olasiz.
+            {t('Agar nom bo‘yicha yuqori risk aniqlansa, ekspert tekshiruvning qiymati aynan shunda ko‘rinadi: siz bu riskni biznes nomga yanada chuqurroq bog‘lanib ketishidan oldin bilib olasiz.')}
           </p>
           <p className="mt-8 rounded-2xl bg-black p-7 font-bold text-white" style={{ fontSize: 'clamp(20px, 2.6vw, 28px)', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
-            «Risk yuqori» degan xulosa ham ekspert tekshiruv natijasidir.
+            {t('«Risk yuqori» degan xulosa ham ekspert tekshiruv natijasidir.')}
           </p>
           <p className="mt-6 text-[15px] leading-relaxed text-neutral-600">
-            Ekspert xulosaning vazifasi siz xohlagan javobni berish emas. Vazifasi — mavjud holatni professional tahlil qilib berish.
+            {t('Ekspert xulosaning vazifasi siz xohlagan javobni berish emas. Vazifasi — mavjud holatni professional tahlil qilib berish.')}
           </p>
         </div>
       </Section>
 
       {/* 8. NIMA UCHUN PULLIK */}
       <Section labelledBy="ec-why">
-        <Eyebrow>Nima uchun pullik?</Eyebrow>
-        <h2 id="ec-why" className="max-w-2xl font-bold" style={h2Style}>Nega umumiy tekshiruv bepul, ekspert tekshiruv esa pullik?</h2>
+        <Eyebrow>{t('Nima uchun pullik?')}</Eyebrow>
+        <h2 id="ec-why" className="max-w-2xl font-bold" style={h2Style}>{t('Nega umumiy tekshiruv bepul, ekspert tekshiruv esa pullik?')}</h2>
         <div className="mt-10 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1.3fr]">
           <div className="rounded-2xl border border-neutral-200 p-6">
-            <h3 className="mb-4 font-bold">Bepul umumiy tekshiruv</h3>
+            <h3 className="mb-4 font-bold">{t('Bepul umumiy tekshiruv')}</h3>
             <ul className="space-y-2 text-[15px] text-neutral-600">
-              {['Qidiruv', 'Dastlabki screening', 'Ko‘rinib turgan risk'].map((i) => <li key={i}>{i}</li>)}
+              {[t('Qidiruv'), t('Dastlabki screening'), t('Ko‘rinib turgan risk')].map((i) => <li key={i}>{i}</li>)}
             </ul>
           </div>
-          <span aria-hidden="true" className="self-center text-center text-sm font-semibold text-neutral-400">vs</span>
+          <span aria-hidden="true" className="self-center text-center text-sm font-semibold text-neutral-400">{t('vs')}</span>
           <div className="rounded-2xl border-2 border-black p-6">
-            <h3 className="mb-4 font-bold">Ekspert tekshiruv</h3>
+            <h3 className="mb-4 font-bold">{t('Ekspert tekshiruv')}</h3>
             <ul className="grid gap-2 text-[15px] text-neutral-900 sm:grid-cols-2">
-              {['Patent mutaxassisi', 'Faoliyat tahlili', 'Klasslarni aniqlash', 'Bir nechta o‘xshashlik mezoni', 'Risk bahosi', 'Yozma xulosa', 'Keyingi qadam tavsiyasi'].map((i) => (
+              {[t('Patent mutaxassisi'), t('Faoliyat tahlili'), t('Klasslarni aniqlash'), t('Bir nechta o‘xshashlik mezoni'), t('Risk bahosi'), t('Yozma xulosa'), t('Keyingi qadam tavsiyasi')].map((i) => (
                 <li key={i} className="flex gap-2"><Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />{i}</li>
               ))}
             </ul>
           </div>
         </div>
-        <p className="mt-8 text-center text-[18px] font-semibold">Mijoz qidiruv uchun emas, professional tahlil va qaror aniqligi uchun to‘laydi.</p>
+        <p className="mt-8 text-center text-[18px] font-semibold">{t('Mijoz qidiruv uchun emas, professional tahlil va qaror aniqligi uchun to‘laydi.')}</p>
       </Section>
 
       {/* 9. JTBD */}
       <Section labelledBy="ec-jtbd" className="bg-black text-white">
         <h2 id="ec-jtbd" className="mx-auto max-w-4xl text-center font-bold text-white" style={{ fontSize: 'clamp(26px, 4vw, 48px)', letterSpacing: '-0.035em', lineHeight: 1.12 }}>
-          Siz «tekshiruv» sotib olmayapsiz. Siz nom bilan davom etishdan oldin qaror uchun kerakli aniqlikni sotib olyapsiz.
+          {t('Siz «tekshiruv» sotib olmayapsiz. Siz nom bilan davom etishdan oldin qaror uchun kerakli aniqlikni sotib olyapsiz.')}
         </h2>
         <dl className="mt-12 grid gap-4 md:grid-cols-3">
           {[
-            ['Qachon', 'Brend nomimni tanlaganimda'],
-            ['Men xohlayman', 'Nomni mutaxassis chuqur tekshirib bersin'],
-            ['Shunda', 'Shu nom bilan davom etishdagi risklarni bilib, keyingi qarorni aniqroq qabul qilaman'],
+            [t('Qachon'), t('Brend nomimni tanlaganimda')],
+            [t('Men xohlayman'), t('Nomni mutaxassis chuqur tekshirib bersin')],
+            [t('Shunda'), t('Shu nom bilan davom etishdagi risklarni bilib, keyingi qarorni aniqroq qabul qilaman')],
           ].map(([k, v]) => (
             <div key={k} className="rounded-2xl border border-white/15 p-6">
               <dt className="text-[11px] uppercase text-blue-300" style={mono}>{k}</dt>
@@ -817,8 +822,8 @@ const ExpertCheckClient: FC = () => {
 
       {/* 10. JARAYON */}
       <Section labelledBy="ec-process">
-        <Eyebrow>Jarayon</Eyebrow>
-        <h2 id="ec-process" className="font-bold" style={h2Style}>4 bosqich</h2>
+        <Eyebrow>{t('Jarayon')}</Eyebrow>
+        <h2 id="ec-process" className="font-bold" style={h2Style}>{t('4 bosqich')}</h2>
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS.map((p) => (
             <li key={p.n} className="rounded-2xl border border-neutral-200 p-6">
@@ -828,13 +833,13 @@ const ExpertCheckClient: FC = () => {
             </li>
           ))}
         </ol>
-        <p className="mt-6 inline-flex rounded-full bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-900">Natija — {DURATION}</p>
+        <p className="mt-6 inline-flex rounded-full bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-900">{t('Natija —')} {DURATION}</p>
       </Section>
 
       {/* 11. KIMLAR UCHUN */}
       <Section labelledBy="ec-audience" className="bg-neutral-50">
-        <Eyebrow>Kimlar uchun?</Eyebrow>
-        <h2 id="ec-audience" className="font-bold" style={h2Style}>Nomga pul tikishdan oldingi bosqichdagilar uchun</h2>
+        <Eyebrow>{t('Kimlar uchun?')}</Eyebrow>
+        <h2 id="ec-audience" className="font-bold" style={h2Style}>{t('Nomga pul tikishdan oldingi bosqichdagilar uchun')}</h2>
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {AUDIENCE.map((a) => (
             <li key={a} className="rounded-2xl border border-neutral-200 bg-white px-5 py-4 text-[15px] font-medium">{a}</li>
@@ -846,7 +851,7 @@ const ExpertCheckClient: FC = () => {
       <Section labelledBy="ec-faq">
         <div className="mx-auto max-w-3xl">
           <Eyebrow>FAQ</Eyebrow>
-          <h2 id="ec-faq" className="font-bold" style={h2Style}>Ko‘p so‘raladigan savollar</h2>
+          <h2 id="ec-faq" className="font-bold" style={h2Style}>{t('Ko‘p so‘raladigan savollar')}</h2>
           <div className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200">
             {FAQ.map((item) => (
               <details key={item.q} className="group">
@@ -865,16 +870,16 @@ const ExpertCheckClient: FC = () => {
       <section id="ariza" aria-labelledby="ec-final" className="scroll-mt-20 bg-black px-5 py-16 text-white sm:px-8 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <h2 id="ec-final" className="font-bold text-white" style={h2Style}>Nomga biznesni bog‘lashdan oldin, riskni bilib oling.</h2>
+            <h2 id="ec-final" className="font-bold text-white" style={h2Style}>{t('Nomga biznesni bog‘lashdan oldin, riskni bilib oling.')}</h2>
             <p className="mt-5 text-neutral-300" style={{ fontSize: 17, lineHeight: 1.6 }}>
-              Brend nomingizni yuboring. Avval umumiy holatni ko‘rib chiqamiz, kerak bo‘lsa ekspert tekshiruvga o‘tamiz.
+              {t('Brend nomingizni yuboring. Avval umumiy holatni ko‘rib chiqamiz, kerak bo‘lsa ekspert tekshiruvga o‘tamiz.')}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-              <PrimaryBtn dark onClick={() => goToForm('expert', 'final_expert')}>Ekspert tekshiruvga ariza qoldirish</PrimaryBtn>
-              <SecondaryBtn dark onClick={() => goToForm('free', 'final_free')}>Bepul umumiy tekshiruv</SecondaryBtn>
+              <PrimaryBtn dark onClick={() => goToForm('expert', 'final_expert')}>{t('Ekspert tekshiruvga ariza qoldirish')}</PrimaryBtn>
+              <SecondaryBtn dark onClick={() => goToForm('free', 'final_free')}>{t('Bepul umumiy tekshiruv')}</SecondaryBtn>
             </div>
             <p className="mt-8 text-sm text-neutral-400">
-              {PRICE} · 1 klass{ADDON && <> · {ADDON.label.toLowerCase()} {ADDON.price}</>} · {DURATION}
+              {PRICE} {t('· 1 klass')}{ADDON && <> · {ADDON.label.toLowerCase()} {ADDON.price}</>} · {DURATION}
             </p>
           </div>
           <ExpertForm type={type} setType={setType} phoneRef={phoneRef} />
@@ -884,4 +889,12 @@ const ExpertCheckClient: FC = () => {
   );
 };
 
-export default ExpertCheckClient;
+return ExpertCheckClient;
+}
+
+const DefaultExpertCheck = createExpertCheckClient(false);
+const RussianExpertCheck = createExpertCheckClient(true);
+
+export default function ExpertCheck({ language }: { language?: string }) {
+  return language === 'ru' ? <RussianExpertCheck /> : <DefaultExpertCheck />;
+}

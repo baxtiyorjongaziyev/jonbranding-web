@@ -150,9 +150,7 @@ export const ATQuotes: FC<ATQuotesProps> = ({
           <span className="eb" style={{ marginBottom: 14, display: 'inline-flex' }}>
             <span className="dot" />
             <span>
-              {dictionary?.footer_pages_title?.includes('Sharh')
-                ? dictionary.footer_pages_title
-                : 'Sharhlar'}
+              {lang === 'ru' ? 'Отзывы' : lang === 'en' ? 'Reviews' : lang === 'zh' ? '客户评价' : 'Sharhlar'}
             </span>
           </span>
         </div>

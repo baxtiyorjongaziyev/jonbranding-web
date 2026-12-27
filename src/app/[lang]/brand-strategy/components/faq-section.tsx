@@ -1,17 +1,19 @@
+import { useBrandStrategyLocale } from '../brand-strategy-locale';
 import { FC, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { FAQS, h2Style } from '../data';
+import { h2Style } from '../data';
 import { Eyebrow, Section } from './ui';
 
 export const FaqSection: FC = () => {
+  const { t, FAQS } = useBrandStrategyLocale();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
     <Section labelledBy="bs-faq-heading">
       <div className="max-w-2xl">
-        <Eyebrow>FAQ</Eyebrow>
+        <Eyebrow>{t('FAQ')}</Eyebrow>
         <h2 id="bs-faq-heading" className="font-bold tracking-tight text-neutral-950" style={h2Style}>
-          Ko‘p beriladigan savollar
+          {t('Ko‘p beriladigan savollar')}
         </h2>
       </div>
 

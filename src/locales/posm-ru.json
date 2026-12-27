@@ -79,6 +79,7 @@
         ]
     },
     "pricing": {
+        "recommended": "Рекомендуем",
         "eyebrow": "Тарифы",
         "title": "Тарифы на дизайн POSM-материалов",
         "tiers": [

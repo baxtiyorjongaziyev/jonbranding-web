@@ -38,6 +38,18 @@ describe('credentials copy', () => {
     }
   });
 
+  // Bu sohalar avval taxminan yozilgan edi (Revo — "Fintex", Viton — "Farmatsevtika", Melamus — "Qandolat", Estem — "Stomatologiya").
+  it('states the real industry of the brands that were once guessed', () => {
+    const { fields } = getCredentialsCopy('uz').naming;
+    expect(fields).toMatchObject({
+      REVO: 'Podshipnik savdosi',
+      VITON: 'Isitish qozonlari',
+      MELAMUS: 'Pardalar',
+      BELIF: 'Kafe & Novvoyxona',
+      ESTEM: 'Matras uchun xomashyo',
+    });
+  });
+
   it('falls back to Uzbek for unknown locales', () => {
     expect(getCredentialsCopy('de')).toBe(getCredentialsCopy('uz'));
     expect(getCredentialsCopy()).toBe(getCredentialsCopy('uz'));

@@ -27,6 +27,13 @@ describe('geminiGenerateContent', () => {
     expect(modelsCalled(fetchMock)).toEqual(GEMINI_MODELS.slice(0, 2));
   });
 
+  it('timeout boʻlsa keyingi modelga oʻtadi', async () => {
+    fetchMock.mockRejectedValueOnce(new DOMException('aborted', 'TimeoutError')).mockResolvedValueOnce(reply('ok'));
+    const data = await geminiGenerateContent({}, { apiKey: 'test-key', timeoutMs: 10 });
+    expect(data.candidates?.[0]?.content?.parts?.[0]?.text).toBe('ok');
+    expect(modelsCalled(fetchMock)).toEqual(GEMINI_MODELS.slice(0, 2));
+  });
+
   it.each([400, 403])('%i da boshqa modelni sinamaydi', async (status) => {
     fetchMock.mockResolvedValue(new Response('sabab', { status }));
     await expect(geminiGenerateContent({}, { apiKey: 'test-key' })).rejects.toThrow(`${status} — sabab`);

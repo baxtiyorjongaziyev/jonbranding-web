@@ -1,38 +1,47 @@
 {
   "vip": {
     "name": "VIP",
-    "audience": "For producers going into export, marketplaces or retail chains",
+    "audience": "For manufacturers launching three product variants.",
     "features": [
       "Naming",
       "Logo",
       "Visual identity",
       "Brandbook",
-      "Trademark",
-      "Packaging (3 SKU)"
+      "Expedited trademark registration",
+      "Packaging design and 2 adaptations"
     ],
     "duration": "35–45 days"
   },
   "premium": {
     "name": "PREMIUM",
-    "audience": "For a growing business that wants the brand fully in order",
+    "audience": "Launch a brand with a name, an identity and a guide for your team.",
     "features": [
       "Naming",
       "Logo",
       "Visual identity",
       "Brandbook",
-      "Trademark"
+      "Expedited trademark registration"
     ],
-    "duration": "30–35 days",
-    "badge": "Most chosen"
+    "duration": "30–35 days"
   },
   "standard": {
-    "name": "STANDARD",
-    "audience": "For those just starting out, or with no brand yet",
+    "name": "START",
+    "audience": "A name, logo and trademark filing for a new business.",
     "features": [
       "Naming",
       "Logo",
-      "Trademark"
+      "Expedited trademark registration"
     ],
     "duration": "20–25 days"
+  },
+  "identity": {
+    "name": "Visual Identity System",
+    "audience": "Unify your logo, colours and materials under your existing name.",
+    "features": [
+      "Logo",
+      "Visual identity",
+      "Brandbook"
+    ],
+    "duration": "After briefing"
   }
 }

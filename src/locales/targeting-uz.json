@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "title": "Targeting xizmati — Instagram, Telegram, Google, TikTok reklama",
+    "description": "Targeting reklamani sozlash va boshqarish: Instagram, Facebook, Telegram Ads, Google, YouTube, TikTok va ChatGPT Ads. Oylik tariflar {standardPrice} {currency}dan. Reklama byudjeti alohida.",
+    "keywords": ["targeting", "target reklama", "targetolog xizmati", "instagram reklama", "telegram ads", "google ads", "tiktok reklama", "chatgpt ads", "Jon Branding"]
+  },
+  "hero": {
+    "eyebrow": "Targeting reklama",
+    "title": "Reklamangiz kerakli odamga yetib borsin",
+    "subtitle": "Instagram, Telegram, Google, TikTok va ChatGPT Ads bitta jamoada",
+    "description": "Reklama kabinetini sozlaymiz, auditoriyani tanlaymiz, har kuni kuzatamiz va natijani raqamlar bilan ko‘rsatamiz. Har oy pulingiz qayerga ketganini aniq bilasiz.",
+    "primaryCta": "Targeting bo‘yicha maslahat",
+    "secondaryCta": "Tariflarni ko‘rish",
+    "report": { "label": "Hisobot namunasi", "spend": "Sarf", "leads": "Arizalar", "costPerLead": "Ariza narxi", "byPlatform": "Platformalar bo‘yicha" }
+  },
+  "platforms": {
+    "title": "Qaysi platformalarda ishlaymiz",
+    "items": [
+      { "name": "Instagram va Facebook", "description": "Lenta, Stories va Reels reklamasi" },
+      { "name": "Telegram Ads", "description": "Kanallardagi rasmiy reklama" },
+      { "name": "Google va YouTube", "description": "Qidiruv, banner va video reklama" },
+      { "name": "TikTok", "description": "Qisqa video formatidagi reklama" },
+      { "name": "ChatGPT Ads", "description": "ChatGPT ichidagi reklama joylashuvi" }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Tariflar",
+    "title": "Oylik tariflar",
+    "perMonth": "oyiga",
+    "recommended": "Tavsiya etamiz",
+    "note": "Narx bizning bir oylik ish haqimiz. Reklama byudjetini platformaga o‘zingiz to‘laysiz, u tarifga kirmaydi. Banner va videolarni siz berasiz yoki alohida buyurtma qilasiz.",
+    "tierNames": {
+      "targeting-standard": "Standart",
+      "targeting-premium": "Premium",
+      "targeting-vip": "VIP"
+    }
+  },
+  "problem": {
+    "title": "Reklamaga pul ketyapti, lekin mijoz kelmayaptimi?",
+    "description": "Ko‘p biznes reklamani bitta tugma bilan “ko‘taradi”. Reklama hammaga ko‘rsatiladi, kim ko‘rgani va kim yozgani noma’lum qoladi. Oy oxirida byudjet tugaydi, natijani esa o‘lchab bo‘lmaydi."
+  },
+  "solution": {
+    "title": "Biz reklamani tizimga solamiz",
+    "description": "Avval kimga sotishingizni aniqlaymiz. Keyin kabinet, piksel va kampaniyalarni sozlaymiz. Har kuni kuzatib, ishlamayotgan reklamani to‘xtatamiz, ishlayotganiga byudjet qo‘shamiz. Hisobotda sarf, arizalar soni va bitta ariza narxi ko‘rinadi."
+  },
+  "included": {
+    "eyebrow": "Tarkib",
+    "title": "Xizmatga nimalar kiradi",
+    "items": [
+      { "title": "Reklama kabinetini sozlash", "description": "Biznes kabinet, to‘lov usuli va ruxsatlar tartibga keltiriladi." },
+      { "title": "Auditoriya tanlash", "description": "Yosh, hudud, qiziqish va xulq bo‘yicha aniq segmentlar." },
+      { "title": "Kampaniyalarni ishga tushirish", "description": "Maqsadga mos kampaniya turi va joylashuvlar." },
+      { "title": "Kundalik boshqaruv", "description": "Har kuni kuzatamiz, byudjetni ishlayotgan reklamaga o‘tkazamiz." },
+      { "title": "Piksel va analitika", "description": "Saytga piksel o‘rnatamiz, ariza va xaridlarni kuzatamiz." },
+      { "title": "Hisobot", "description": "Sarf, arizalar soni va bitta ariza narxi bitta hujjatda." }
+    ]
+  },
+  "notIncluded": {
+    "title": "Nimalar tarifga kirmaydi",
+    "items": [
+      "Reklama byudjeti. Uni platformaga o‘zingiz to‘laysiz.",
+      "Banner, video va reklama matnlari. Tayyor materialni siz berasiz yoki alohida buyurtma qilasiz.",
+      "Sotuv bo‘limi ishi. Kelgan arizalar bilan sizning jamoangiz gaplashadi."
+    ]
+  },
+  "audience": {
+    "title": "Kimlar uchun",
+    "items": [
+      "Reklamani o‘zi berib ko‘rgan, lekin natijani o‘lchay olmagan biznes",
+      "Yangi mahsulot yoki filial ochayotgan kompaniya",
+      "Onlayn do‘kon va marketplace sotuvchilari",
+      "Xizmat ko‘rsatuvchi biznes: klinika, o‘quv markaz, salon, restoran",
+      "Bir nechta platformada bir vaqtda ko‘rinmoqchi bo‘lgan brend"
+    ]
+  },
+  "process": {
+    "title": "Ish qanday boradi",
+    "steps": [
+      "Brif: mahsulot, mijoz va maqsadni aniqlaymiz",
+      "Kabinet, piksel va analitikani sozlaymiz",
+      "Kampaniyalarni ishga tushiramiz",
+      "Har kuni kuzatib, reklamani yaxshilab boramiz",
+      "Tarifga ko‘ra hisobot beramiz va keyingi oy rejasini kelishamiz"
+    ]
+  },
+  "cta": {
+    "brandLabel": "Jon.Branding · Targeting",
+    "title": "Reklamangizni birga ko‘rib chiqaylik",
+    "description": "Qisqa suhbatda biznesingizga qaysi platforma va qaysi tarif mos kelishini aytamiz.",
+    "button": "Maslahat olish"
+  },
+  "faq": {
+    "title": "Ko‘p beriladigan savollar",
+    "items": [
+      { "question": "Targeting xizmati narxi qancha?", "answer": "Uch tarif bor: Standart {standardPrice} {currency}, Premium {premiumPrice} {currency}, VIP {vipPrice} {currency}. Narx bir oylik ish uchun." },
+      { "question": "Reklama byudjeti narxga kiradimi?", "answer": "Yo‘q. Tarif bizning ish haqimiz. Reklama byudjetini platformaga o‘zingiz to‘laysiz va hajmini o‘zingiz belgilaysiz." },
+      { "question": "Banner va videolarni kim tayyorlaydi?", "answer": "Tayyor materiallarni siz berasiz. Kerak bo‘lsa, ularni alohida buyurtma qilishingiz mumkin." },
+      { "question": "Hisobot qanchalik tez-tez beriladi?", "answer": "Standart tarifda oyiga bir marta, Premiumda ikki haftada bir marta, VIPda har hafta." },
+      { "question": "Natija kafolatlanadimi?", "answer": "Aniq sotuv sonini va’da qilmaymiz, chunki u mahsulot, narx va sotuv bo‘limiga ham bog‘liq. Biz sarf, arizalar soni va ariza narxini ochiq ko‘rsatamiz va shu raqamlar asosida reklamani yaxshilab boramiz." },
+      { "question": "Qaysi platformadan boshlash kerak?", "answer": "Bu mahsulot va mijozingizga bog‘liq. Standart tarif Instagramda, Premium Facebook, Instagram va Telegramda, VIP barcha platformalarda ishlaydi. Brifdan keyin qaysi biri mos kelishini aytamiz." }
+    ]
+  }
+}

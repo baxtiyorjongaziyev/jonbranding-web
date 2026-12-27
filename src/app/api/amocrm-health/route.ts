@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getValidAccessToken } from '@/lib/amocrm-token';
 import { getDb } from '@/lib/firebase-admin';
-import { getTursoClient, isTursoConfigured } from '@/lib/turso';
+import { websiteStorage, isWebsiteStorageConfigured } from '@/lib/website-storage';
 import { safeCompare } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
@@ -111,8 +111,8 @@ export async function GET(request: Request) {
     accessToken = await getValidAccessToken();
     const source = process.env.AMOCRM_ACCESS_TOKEN?.trim()
       ? 'env'
-      : isTursoConfigured()
-        ? 'turso'
+      : isWebsiteStorageConfigured()
+        ? 'hetzner'
         : 'firestore';
     checks.token = { ok: true, source };
   } catch (error) {
@@ -123,16 +123,25 @@ export async function GET(request: Request) {
     problems.push('token');
   }
 
-  // Turso DB ping check
-  if (isTursoConfigured()) {
+  // The host measures its own queue without claiming or replaying any lead.
+  let queue: QueueCheck;
+  if (isWebsiteStorageConfigured()) {
     try {
-      const client = getTursoClient();
-      const dbRes = await client?.execute('SELECT 1 as ping');
-      checks.turso = { ok: Boolean(dbRes && dbRes.rows.length > 0) };
-    } catch (dbErr) {
-      checks.turso = { ok: false, error: String(dbErr) };
-      problems.push('turso');
+      const dbRes = await websiteStorage('health.ping');
+      const row = dbRes.rows[0];
+      const pending = row?.pending;
+      if (row?.ok !== 1 || typeof pending !== 'number' || !Number.isSafeInteger(pending) || pending < 0) {
+        throw new Error('Missing queue status');
+      }
+      checks.storage = { ok: true };
+      queue = { ok: true, pending, newest: typeof row.newest === 'string' ? row.newest : null };
+    } catch {
+      checks.storage = { ok: false, error: 'Storage unavailable' };
+      problems.push('storage');
+      queue = { ok: false, reason: 'Website queue unavailable' };
     }
+  } else {
+    queue = await countPendingFailedLeads();
   }
 
   // 2. Host resolution — configured vs token vs refresh flow.
@@ -192,7 +201,6 @@ export async function GET(request: Request) {
   }
 
   // 4. Backup queue — pending entries mean leads were dropped.
-  const queue = await countPendingFailedLeads();
   checks.failedLeadQueue = queue;
   if (queue.ok && queue.pending > 0) {
     problems.push('pending-failed-leads');

@@ -22,7 +22,7 @@ If your brand is not officially registered, you may face the following problems:
 This is the primary and only legal path. Only the certificate from the Ministry of Justice confirms you as the true owner of the name.
 
 ### 2. Control Your Domain and Social Media
-Immediately reserve the `.uz` domain and Instagram/Telegram accounts under your brand name. If you have a patent, reclaiming your name on social media through a complaint ("Report") or court is much easier.
+Immediately reserve the .uz domain and Instagram/Telegram accounts under your brand name. If you have a patent, reclaiming your name on social media through a complaint ("Report") or court is much easier.
 
 ### 3. Ongoing Monitoring
 Continuously watch for new brands appearing on the market that look suspiciously similar to your logo or name. Early action means cheaper resolution.

@@ -1,7 +1,7 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
 import { getServiceClient } from '@/lib/supabase/service';
-import { ensureTursoSchema, getTursoClient, isTursoConfigured } from '@/lib/turso';
+import { websiteStorage, isWebsiteStorageConfigured } from '@/lib/website-storage';
 import { logger } from '@/lib/logger';
 import { payoutAmount, type PayoutService } from '@/lib/affiliate/payouts';
 
@@ -116,14 +116,8 @@ function mapPayout(r: any): Payout {
 
 export async function findAffiliateByPromoCode(code: string): Promise<Affiliate | null> {
   const cleanCode = code.trim().toUpperCase();
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return null;
-    const res = await client.execute({
-      sql: 'SELECT * FROM affiliates WHERE promo_code = ? LIMIT 1',
-      args: [cleanCode],
-    });
+  if (isWebsiteStorageConfigured()) {
+    const res = await websiteStorage('affiliate.byPromo', [cleanCode]);
     if (!res.rows.length) return null;
     return mapAffiliate(res.rows[0]);
   }
@@ -141,14 +135,8 @@ export async function findAffiliateByPromoCode(code: string): Promise<Affiliate 
 
 export async function findAffiliateByToken(token: string): Promise<Affiliate | null> {
   const cleanToken = token.trim();
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return null;
-    const res = await client.execute({
-      sql: 'SELECT * FROM affiliates WHERE access_token = ? LIMIT 1',
-      args: [cleanToken],
-    });
+  if (isWebsiteStorageConfigured()) {
+    const res = await websiteStorage('affiliate.byToken', [cleanToken]);
     if (!res.rows.length) return null;
     return mapAffiliate(res.rows[0]);
   }
@@ -162,14 +150,8 @@ export async function findAffiliateByToken(token: string): Promise<Affiliate | n
 
 export async function findAffiliateByPhone(phone: string): Promise<Affiliate | null> {
   const cleanPhone = phone.trim();
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return null;
-    const res = await client.execute({
-      sql: 'SELECT * FROM affiliates WHERE phone = ? LIMIT 1',
-      args: [cleanPhone],
-    });
+  if (isWebsiteStorageConfigured()) {
+    const res = await websiteStorage('affiliate.byPhone', [cleanPhone]);
     if (!res.rows.length) return null;
     return mapAffiliate(res.rows[0]);
   }
@@ -183,14 +165,8 @@ export async function findAffiliateByPhone(phone: string): Promise<Affiliate | n
 
 export async function isPromoCodeTaken(code: string): Promise<boolean> {
   const cleanCode = code.trim().toUpperCase();
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return false;
-    const res = await client.execute({
-      sql: 'SELECT id FROM affiliates WHERE promo_code = ? LIMIT 1',
-      args: [cleanCode],
-    });
+  if (isWebsiteStorageConfigured()) {
+    const res = await websiteStorage('affiliate.promoExists', [cleanCode]);
     return res.rows.length > 0;
   }
 
@@ -211,25 +187,19 @@ export async function createAffiliate(input: {
   promoCode: string;
   accessToken: string;
 }): Promise<Affiliate | null> {
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return null;
+  if (isWebsiteStorageConfigured()) {
     const id = randomUUID();
     const now = new Date().toISOString();
     try {
-      await client.execute({
-        sql: `INSERT INTO affiliates (id, full_name, phone, telegram_username, promo_code, access_token, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        args: [
-          id,
-          input.fullName,
-          input.phone,
-          input.telegramUsername ?? null,
-          input.promoCode,
-          input.accessToken,
-          now,
-        ],
-      });
+      await websiteStorage('affiliate.create', [
+        id,
+        input.fullName,
+        input.phone,
+        input.telegramUsername ?? null,
+        input.promoCode,
+        input.accessToken,
+        now,
+      ]);
       return {
         id,
         fullName: input.fullName,
@@ -239,10 +209,8 @@ export async function createAffiliate(input: {
         accessToken: input.accessToken,
         createdAt: now,
       };
-    } catch (err: any) {
-      if (!String(err?.message || '').includes('UNIQUE constraint failed')) {
-        logger.error('Affiliate insert failed (Turso)', { message: err?.message });
-      }
+    } catch {
+      logger.error('Affiliate insert failed');
       return null;
     }
   }
@@ -277,25 +245,19 @@ export async function createReferral(input: {
   leadPhone: string;
   serviceHint: string | null;
 }): Promise<Referral | null> {
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return null;
+  if (isWebsiteStorageConfigured()) {
     const id = randomUUID();
     const now = new Date().toISOString();
     try {
-      await client.execute({
-        sql: `INSERT INTO referrals (id, affiliate_id, amocrm_lead_id, lead_name, lead_phone, service_hint, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'new', ?)`,
-        args: [
-          id,
-          input.affiliateId,
-          input.amocrmLeadId,
-          input.leadName,
-          input.leadPhone,
-          input.serviceHint,
-          now,
-        ],
-      });
+      await websiteStorage('referral.create', [
+        id,
+        input.affiliateId,
+        input.amocrmLeadId,
+        input.leadName,
+        input.leadPhone,
+        input.serviceHint,
+        now,
+      ]);
       return {
         id,
         affiliateId: input.affiliateId,
@@ -307,8 +269,8 @@ export async function createReferral(input: {
         createdAt: now,
         wonAt: null,
       };
-    } catch (err: any) {
-      logger.error('Referral insert failed (Turso)', { message: err?.message });
+    } catch {
+      logger.error('Referral insert failed');
       return null;
     }
   }
@@ -331,14 +293,8 @@ export async function createReferral(input: {
 }
 
 export async function findReferralByLeadId(amocrmLeadId: number): Promise<Referral | null> {
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return null;
-    const res = await client.execute({
-      sql: 'SELECT * FROM referrals WHERE amocrm_lead_id = ? LIMIT 1',
-      args: [amocrmLeadId],
-    });
+  if (isWebsiteStorageConfigured()) {
+    const res = await websiteStorage('referral.byLead', [amocrmLeadId]);
     if (!res.rows.length) return null;
     return mapReferral(res.rows[0]);
   }
@@ -356,14 +312,8 @@ export async function findReferralByLeadId(amocrmLeadId: number): Promise<Referr
 
 export async function markReferralWon(referralId: string): Promise<void> {
   const wonAt = new Date().toISOString();
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return;
-    await client.execute({
-      sql: `UPDATE referrals SET status = 'won', won_at = ? WHERE id = ?`,
-      args: [wonAt, referralId],
-    });
+  if (isWebsiteStorageConfigured()) {
+    await websiteStorage('referral.won', [wonAt, referralId]);
     return;
   }
 
@@ -376,14 +326,8 @@ export async function markReferralWon(referralId: string): Promise<void> {
 }
 
 export async function markReferralLost(referralId: string): Promise<void> {
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return;
-    await client.execute({
-      sql: `UPDATE referrals SET status = 'lost' WHERE id = ?`,
-      args: [referralId],
-    });
+  if (isWebsiteStorageConfigured()) {
+    await websiteStorage('referral.lost', [referralId]);
     return;
   }
 
@@ -399,23 +343,14 @@ export async function createPayoutIfAbsent(input: {
 }): Promise<Payout | null> {
   const amount = payoutAmount(input.service);
 
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return null;
-    const existing = await client.execute({
-      sql: 'SELECT * FROM payouts WHERE referral_id = ? LIMIT 1',
-      args: [input.referralId],
-    });
+  if (isWebsiteStorageConfigured()) {
+    const existing = await websiteStorage('payout.byReferral', [input.referralId]);
     if (existing.rows.length) return null;
 
     const id = randomUUID();
     const now = new Date().toISOString();
     try {
-      await client.execute({
-        sql: `INSERT INTO payouts (id, referral_id, affiliate_id, service, amount, paid, created_at) VALUES (?, ?, ?, ?, ?, 0, ?)`,
-        args: [id, input.referralId, input.affiliateId, input.service, amount, now],
-      });
+      await websiteStorage('payout.create', [id, input.referralId, input.affiliateId, input.service, amount, now]);
       return {
         id,
         referralId: input.referralId,
@@ -426,10 +361,8 @@ export async function createPayoutIfAbsent(input: {
         paidAt: null,
         createdAt: now,
       };
-    } catch (err: any) {
-      if (!String(err?.message || '').includes('UNIQUE constraint failed')) {
-        logger.error('Payout insert failed (Turso)', { message: err?.message });
-      }
+    } catch {
+      logger.error('Payout insert failed');
       return null;
     }
   }
@@ -477,20 +410,11 @@ export async function getAffiliateDashboard(affiliateId: string): Promise<{
   payouts: Payout[];
   stats: DashboardStats;
 }> {
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return { referrals: [], payouts: [], stats: computeStats([], []) };
+  if (isWebsiteStorageConfigured()) {
 
     const [refRes, payRes] = await Promise.all([
-      client.execute({
-        sql: 'SELECT * FROM referrals WHERE affiliate_id = ? ORDER BY created_at DESC',
-        args: [affiliateId],
-      }),
-      client.execute({
-        sql: 'SELECT * FROM payouts WHERE affiliate_id = ?',
-        args: [affiliateId],
-      }),
+      websiteStorage('referral.byAffiliate', [affiliateId]),
+      websiteStorage('payout.byAffiliate', [affiliateId]),
     ]);
     const referrals = refRes.rows.map(mapReferral);
     const payouts = payRes.rows.map(mapPayout);
@@ -511,15 +435,12 @@ export async function getAffiliateDashboard(affiliateId: string): Promise<{
 }
 
 export async function listAffiliatesWithStats(): Promise<AffiliateWithStats[]> {
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return [];
+  if (isWebsiteStorageConfigured()) {
 
     const [affRes, refRes, payRes] = await Promise.all([
-      client.execute('SELECT id, full_name, phone, promo_code, created_at FROM affiliates ORDER BY created_at DESC'),
-      client.execute('SELECT affiliate_id FROM referrals'),
-      client.execute('SELECT affiliate_id, amount FROM payouts'),
+      websiteStorage('admin.affiliates'),
+      websiteStorage('admin.referrals'),
+      websiteStorage('admin.payouts'),
     ]);
 
     const affiliates = affRes.rows.map(mapAffiliateSafe);
@@ -563,29 +484,9 @@ export async function listAffiliatesWithStats(): Promise<AffiliateWithStats[]> {
 }
 
 export async function listPayouts(filter: 'all' | 'unpaid' | 'paid'): Promise<PayoutRow[]> {
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return [];
+  if (isWebsiteStorageConfigured()) {
 
-    let sql = `
-      SELECT 
-        p.id, p.referral_id, p.affiliate_id, p.service, p.amount, p.paid, p.paid_at, p.created_at,
-        a.promo_code as affiliate_promo_code, a.full_name as affiliate_name,
-        r.lead_name
-      FROM payouts p
-      LEFT JOIN affiliates a ON p.affiliate_id = a.id
-      LEFT JOIN referrals r ON p.referral_id = r.id
-    `;
-    const args: any[] = [];
-    if (filter === 'unpaid') {
-      sql += ' WHERE p.paid = 0';
-    } else if (filter === 'paid') {
-      sql += ' WHERE p.paid = 1';
-    }
-    sql += ' ORDER BY p.created_at DESC';
-
-    const res = await client.execute({ sql, args });
+    const res = await websiteStorage('payout.list', [filter]);
     return res.rows.map((r: any) => ({
       id: String(r.id),
       referralId: String(r.referral_id),
@@ -623,14 +524,8 @@ export async function listPayouts(filter: 'all' | 'unpaid' | 'paid'): Promise<Pa
 
 export async function markPayoutPaid(payoutId: string): Promise<void> {
   const paidAt = new Date().toISOString();
-  if (isTursoConfigured()) {
-    await ensureTursoSchema();
-    const client = getTursoClient();
-    if (!client) return;
-    await client.execute({
-      sql: 'UPDATE payouts SET paid = 1, paid_at = ? WHERE id = ?',
-      args: [paidAt, payoutId],
-    });
+  if (isWebsiteStorageConfigured()) {
+    await websiteStorage('payout.markPaid', [paidAt, payoutId]);
     return;
   }
 

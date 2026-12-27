@@ -3,7 +3,6 @@ import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
 
 import { Check, Send } from 'lucide-react';
-import Script from 'next/script';
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useParams } from 'next/navigation';
@@ -220,7 +219,7 @@ const FaqSchema = {
         "name": "Nega faqat sotuvchi kartochka rasmi dizayn qilamiz?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Chunki marketplace sotuvlarining 80% birinchi rasmga bog'liq. Biz aynan shu eng muhim nuqtaga e'tibor qaratib, maksimal natija berishni maqsad qilganmiz."
+          "text": "Chunki marketplace'da xaridor avval birinchi rasmni ko'radi va shunga qarab mahsulotni ochadi. Shuning uchun asosiy e'tiborni shu rasmga qaratamiz."
         }
       },
       {
@@ -288,12 +287,12 @@ export default function SotuvchiKartochkaPricingPage() {
 
   return (
     <>
-      <Script
+      <script
         id="product-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(ProductSchema) }}
       />
-      <Script
+      <script
         id="faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(FaqSchema) }}
@@ -418,7 +417,7 @@ export default function SotuvchiKartochkaPricingPage() {
                     <div className="mt-8 space-y-4">
                         <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4">
                             <h3 className="font-semibold text-slate-800 dark:text-white">Nega faqat sotuvchi kartochka rasmi dizayn qilamiz?</h3>
-                            <p className="text-slate-600 dark:text-slate-300 mt-2">Chunki marketplace sotuvlarining 80% birinchi rasmga bog'liq. Biz aynan shu eng muhim nuqtaga e'tibor qaratib, maksimal natija berishni maqsad qilganmiz.</p>
+                            <p className="text-slate-600 dark:text-slate-300 mt-2">Chunki marketplace'da xaridor avval birinchi rasmni ko'radi va shunga qarab mahsulotni ochadi. Shuning uchun asosiy e'tiborni shu rasmga qaratamiz.</p>
                         </div>
                         <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4">
                             <h3 className="font-semibold text-slate-800 dark:text-white">Lightbox suratlar yetarlimi yoki studio kerakmi?</h3>

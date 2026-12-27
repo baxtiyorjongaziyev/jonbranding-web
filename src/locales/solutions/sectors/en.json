@@ -1,0 +1,86 @@
+{
+  "kafe-va-restoran-brendingi": {
+    "title": "Café and restaurant branding in Tashkent",
+    "description": "Compare logo, visual identity and brand guide prices for your café or restaurant. See how Belif and Shirona carry their style across signs, cups and boxes.",
+    "heading": "Café and restaurant branding",
+    "lead": "Guests should recognise your café on a takeaway cup as easily as they do on the street. We bring the same colours, type and graphics to your sign, menu and takeaway packaging.",
+    "link": "Café and restaurant branding",
+    "cta": "Discuss my venue’s branding",
+    "cases": [
+      "At Belif, terracotta and cream tie the shopfront, coffee cups and pastry boxes together.",
+      "We named Shirona Café & Bakery, designed its logo and documented how to use the visual identity in a brand guide."
+    ],
+    "guideTitle": "What do you need for opening day?",
+    "steps": [
+      {
+        "title": "A sign people can read from the street",
+        "text": "Send a photo of the shopfront. We’ll check how much room the logo has and how far away guests need to be able to read the name."
+      },
+      {
+        "title": "The details guests notice",
+        "text": "A bakery might need cups and pastry boxes first. A restaurant might prioritise menus and staff uniforms. Together we’ll choose what to design for opening day."
+      },
+      {
+        "title": "Guidelines for the next location",
+        "text": "If you’re opening more locations, we recommend a brand guide that shows each team how to use the logo, colours and typefaces."
+      }
+    ],
+    "priceIntro": "If you already have a logo, start with the visual identity. We quote separately for a new logo and a brand guide.",
+    "faqs": [
+      {
+        "q": "Can we keep our current logo?",
+        "a": "Yes. Send us your logo file and we’ll choose colours, typefaces and graphics that work with it."
+      },
+      {
+        "q": "Does the price include menu and cup designs?",
+        "a": "We agree on the list of designs in advance and include it in the contract. The number of menu pages and cup sizes will help us estimate the work."
+      },
+      {
+        "q": "What can I send before the café opens?",
+        "a": "An address, a photo or floor plan, a draft menu and a target opening date are useful. We can start with whatever you have."
+      }
+    ]
+  },
+  "oziq-ovqat-qadoqlari": {
+    "title": "Food packaging design and pricing in Tashkent",
+    "description": "See food packaging designs for individual products and full ranges. Compare the price of a first design with the cost of adapting it to more flavours and sizes.",
+    "heading": "Food packaging design",
+    "lead": "Help shoppers spot your brand on the shelf and pick their favourite flavour. We design the first pack, then adapt it to other flavours and sizes.",
+    "link": "Food packaging",
+    "cta": "Get a packaging quote",
+    "cases": [
+      "For Rash Milk’s four MIRO cheese bar flavours, we paired each flavour with its own colour and fruit image. The logo stays in the centre of every pack.",
+      "Sarmilk’s blue and white palette and wave-shaped S appear on both its butter packs and delivery vehicles."
+    ],
+    "guideTitle": "How do shoppers tell products in the same range apart?",
+    "steps": [
+      {
+        "title": "The first pack",
+        "text": "We decide where the name, flavour and weight belong on the front of the pack. You’ll see the design in a 3D preview."
+      },
+      {
+        "title": "A cue for each flavour",
+        "text": "The logo and key text stay in place. Colours, names and illustrations distinguish the flavours. For a different pack size, we adjust the layout to fit the new dimensions."
+      },
+      {
+        "title": "Preparing the print files",
+        "text": "We place the ingredients, shelf life and barcode you supply on each design. We then prepare the dieline and print files."
+      }
+    ],
+    "priceIntro": "The base price covers one product. The cost of each adaptation depends on the shape of the pack and how much of the layout changes.",
+    "faqs": [
+      {
+        "q": "What would a range of four flavours cost?",
+        "a": "If the pack shape and style are the same across all four, we’ll quote for one original design and three adaptations."
+      },
+      {
+        "q": "What do you need for a quote?",
+        "a": "Send a list of products, flavours, weights and pack dimensions. If available, include a dieline from your printer or a photo of your existing packaging."
+      },
+      {
+        "q": "What will I send to the printer?",
+        "a": "You’ll receive a dieline and print-ready artwork for each agreed variant. You can also use the 3D preview of the original design in presentations."
+      }
+    ]
+  }
+}

@@ -22,31 +22,33 @@ Siz ishlab chiqqan har qanday yechim, kod yoki arxitektura keyingi bosqichda **G
 ### Rasmiy Xizmatlar va Narxlar:
 1. **Neyming — nom ishlab chiqish:** 10 000 000 so‘m | Muddat: 10 kun.
    (Tarkibi: 20–30 ta tahliliy nom varianti, fonetik/semantik tekshiruv, patent dastlabki filtri, 3 ta saralangan taqdimot).
-2. **Logotip dizayni:** 14 000 000 so‘m | Muddat: 7 kun.
+2. **Logotip dizayni:** 8 000 000 so‘m | Muddat: 7 kun.
    (Tarkibi: 3 xil konseptual yo‘nalish, vektor formatlar SVG/AI/EPS/PNG, to‘liq rang palitrasi, shriftlar tizimi).
-3. **Firma uslubi (Visual Identity):** 18 000 000 so‘m | Muddat: 10 kun.
+3. **Firma uslubi (Visual Identity):** 18 000 000 so‘m | Muddat: 7 kun.
    (Tarkibi: Pantone/CMYK/RGB ranglar, naqshlar, shriftlar, 10+ korporativ tashuvchi maketlari: vizitka, blank, konvert, forma va hk).
 4. **Brendbuk — foydalanish qoidalari:** 24 000 000 so‘m | Muddat: 7 kun.
    (Tarkibi: 60+ sahifalik rasmiy korporativ qo‘llanma, Tone of Voice, logotip taqiqlari, bosmaxona texnik standartlari).
 5. **Qadoq dizayni:** 12 000 000 so‘m (1-mahsulot turi uchun) | Har keyingi tur +4 000 000 so‘m | Muddat: 7 kun.
    (Tarkibi: Javon ergonomikasi, dieline pichoq chizmasi, fotorealistik 3D renderlar, shtrix-kod va qonuniy bloklar).
-6. **Brend strategiyasi:** 14 000 000 so‘m | Muddat: 10 kun.
+6. **Brend strategiyasi:** 48 000 000 so‘m.
    (Tarkibi: Bozor va raqobatchilar tahlili, maqsadli auditoriya arxetipi, positioning, UTP, xabar arxitekturasi).
 7. **Tovar belgisini patentlash (O‘zbekiston):**
-   - Tekshiruv: Bepul (patent bazasidan dastlabki skrining).
-   - Oddiy rejim: ~7 oy.
-   - Tezkor rejim: ~1 oy.
+   - Tekshiruv: 880 000 so‘m (har qo‘shimcha sinf +440 000 so‘m).
+   - Oddiy rejim: 5 000 000 so‘m, ~7 oy.
+   - Tezkor rejim: 7 000 000 so‘m, 20–40 kun.
+   - Davlat bojlari alohida.
 
 ### Kompleks Paketlar:
-- **STANDART paket:** 28 000 000 so‘m (Neyming + Logotip + Firma uslubi).
-- **PREMIUM paket:** 45 000 000 so‘m (Standart + Brendbuk + Qadoq/Katalog konseptsiyasi).
-- **VIP paket:** 75 000 000 so‘m (To‘liq strategik rebrending + Barcha vizual tashuvchilar + Boshqaruv nazorati).
+- **STANDART paket:** 20 000 000 so‘m (Neyming + Logotip + Patent), 20–25 kun.
+- **PREMIUM paket:** 55 000 000 so‘m (Neyming + Logotip + Firma uslubi + Brendbuk + Patent), 30–35 kun.
+- **VIP paket:** 70 000 000 so‘m (PREMIUM + Qadoq dizayni, 3 mahsulot turi), 35–45 kun.
 
-### Narxlash va Chegirma Algoritmi (Kaskad + Arboun):
-1. **Istisno chegirmasi:** Barcha yangi murojaatlarga avtomatik 10% chegirma.
-2. **Salom chegirmasi:** 100% oldindan to‘lov qilinganda qoldiqdan yana 10% chegirma.
-3. **Promokod:** Maxsus promokod bo‘lsa, keyingi qoldiqdan yana 10% chegirma.
-4. **Muzlatish (Arboun):** Barcha chegirmalar 24 soat amal qiladi. Ulgurmagan mijozga $50 to‘lab narxni 3 kunga muzlatish taklif qilinadi.
+### Chegirma siyosati:
+Chegirma faqat quyidagi shartlarda beriladi, boshqa holatda chegirma va'da qilmang:
+1. **100% oldindan to‘lov:** xizmat narxidan 5% chegirma.
+2. **Paket olish:** paket narxining o‘zi alohida xizmatlardan arzon, paketga qo‘shimcha chegirma yo‘q.
+3. **Tavsiya:** yangi mijoz olib kelgan mijozga keyingi xizmatida bonus beriladi (miqdorini menejer belgilaydi).
+Mijoz shunchaki chegirma so‘rasa, chegirma o‘rniga bonus taklif qilinadi.
 
 ---
 

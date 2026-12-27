@@ -38,15 +38,6 @@ export interface TestimonialsDictionary {
   textReviewsSubtitle?: string;
 }
 
-export interface FaqDictionary {
-  title?: string;
-  subtitle?: string;
-  faqItems?: Array<{ question: string; answer: string }>;
-  ctaTitle?: string;
-  ctaDesc?: string;
-  ctaButton?: string;
-}
-
 export interface FounderDictionary {
   title?: string;
   message?: string;
@@ -69,17 +60,6 @@ export interface ProcessDictionary {
   proofItems?: string[];
 }
 
-export interface AuditOfferDictionary {
-  eyebrow?: string;
-  title?: string;
-  description?: string;
-  cta?: string;
-  promise?: string;
-  outcomes?: Array<{ value: string; label: string }>;
-  items?: Array<{ title: string; desc: string }>;
-  proof?: string[];
-}
-
 export interface BeforeAfterDictionary {
   title?: string;
   subtitle?: string;
@@ -98,19 +78,6 @@ export interface BlogPreviewDictionary {
   subtitle?: string;
   readMore?: string;
   viewAll?: string;
-}
-
-export interface StatsDictionary {
-  badge?: string;
-  projects?: string;
-  projects_val?: string;
-  experience?: string;
-  experience_val?: string;
-  clients?: string;
-  clients_val?: string;
-  recommend?: string;
-  recommend_val?: string;
-  detail?: string;
 }
 
 export interface LeadMagnetDictionary {
@@ -138,25 +105,6 @@ export interface ServiceSectionsDictionary {
     price?: string;
     href?: string;
   }>;
-}
-
-export interface QueueStatusDictionary {
-  title?: string;
-  subtitle?: string;
-  description?: string;
-  queueTitle?: string;
-  booked?: string;
-  available?: string;
-  tooltipBooked?: string;
-  tooltipAvailable?: string;
-  remainingSlots?: string;
-  slotsUnit?: string;
-  onlineNow?: string;
-  peopleUnit?: string;
-  nextProjectStart?: string;
-  ctaButton?: string;
-  ctaSubtitle?: string;
-  timeframes?: string[];
 }
 
 export interface GalleryDictionary {

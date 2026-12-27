@@ -80,8 +80,8 @@ export const BRANDBOOK_PAGE: ServicePageContent = {
   },
 
   proof: {
-    title: 'Biz tayyorlagan brendbuklar asosida ishlayotgan kompaniyalar',
-    lead: 'Tartibli brend tizimi tufayli ushbu brendlar ko‘plab filiallar va jamoalar bilan xatosiz kengaymoqda.',
+    title: 'Biz brendbuk tayyorlagan kompaniyalar',
+    lead: 'Yagona qoidalar yangi filial ochilganda ham, jamoa kengayganda ham uslubni saqlashga yordam beradi.',
     chips: ['Perfona', 'Den Aroma', 'Fidda by Sevara', 'Almaz Shoes', 'Barakah', 'Zayyan', 'Savod'],
     quotes: [quoteFrom('Perfona'), quoteFrom('Incontrol')].filter((q): q is NonNullable<typeof q> => q !== null),
   },

@@ -42,7 +42,7 @@ describe('Content-Security-Policy', () => {
     const csp = await readCsp();
     for (const url of [
       'https://www.googletagmanager.com/gtm.js?id=GTM-5GRQBW84',
-      'https://www.googletagmanager.com/gtag/js?id=G-BTSGJQLMMV',
+      'https://www.googletagmanager.com/gtag/js?id=GT-PZZS3M84',
       'https://www.clarity.ms/tag/w7knsud9mg',
       'https://static.hotjar.com/c/hotjar-6527829.js?sv=6',
       'https://connect.facebook.net/en_US/fbevents.js',
@@ -50,6 +50,14 @@ describe('Content-Security-Policy', () => {
     ]) {
       expect(allows(csp.get('script-src'), url), url).toBe(true);
     }
+  });
+
+
+  it('allows the Meta Pixel beacon via image and connect transports', async () => {
+    const csp = await readCsp();
+    const url = 'https://www.facebook.com/tr/?id=synthetic&ev=PageView';
+    expect(allows(csp.get('img-src'), url)).toBe(true);
+    expect(allows(csp.get('connect-src'), url)).toBe(true);
   });
 
   it('allows Google Ads conversion and remarketing endpoints', async () => {

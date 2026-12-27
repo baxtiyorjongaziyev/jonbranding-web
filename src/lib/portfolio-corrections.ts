@@ -1,3 +1,5 @@
+import caseDescriptionsUz from '@/data/case-descriptions-uz.json';
+import caseMetaTitles from '@/data/case-meta-titles.json';
 import type { PortfolioProject } from '@/lib/portfolio-fallbacks';
 
 /**
@@ -12,6 +14,8 @@ export const DUPLICATE_PORTFOLIO_IDS = [
   '2aWf3QCMOiMohdaXTauWx1', // sarmilk-brend-identikasini-yaratish
   'V2a6kRsf39b2Ai1A2vNenW', // feel-it-sat-uchun-logo
   'v2QPAS0EbzGFgyFjtc1BJR', // savod-rebrending-keys
+  'Ev2lTaexZt4bJi6UGbKYpA', // arfadel (shablon matn, to'liq keys: portfolio-arfadel)
+  '67DdE3aKx6xHZlkgkBGaUC', // geonest (shablon matn, to'liq keys: portfolio-geonest)
 ];
 
 const CANONICAL_PORTFOLIO_SLUGS: Readonly<Record<string, string>> = {
@@ -28,11 +32,12 @@ export function resolveCanonicalPortfolioSlug(slug: string): string {
 type Correction = {
   /** CMS tavsifida shu parcha turgandagina almashtiriladi: CMS tuzatilsa, CMS matni ustun. */
   marker: string;
-  text: Pick<PortfolioProject, 'title' | 'description' | 'metaTitle' | 'metaDescription' | 'tags' | 'body'>;
+  text: Pick<PortfolioProject, 'title' | 'description' | 'metaTitle' | 'metaDescription' | 'tags' | 'body'>
+    & Partial<Pick<PortfolioProject, 'client'>>;
 };
 
 // Faktlar manbasi: t.me/JonBranding 98, 199, 246, 258 va keyslarning o'z rasmlari.
-const CORRECTIONS: Readonly<Record<string, Correction>> = {
+export const CORRECTIONS: Readonly<Record<string, Correction>> = {
   rashmilk: {
     marker: 'saytga muvaffaqiyatli joylandi',
     text: {
@@ -42,7 +47,7 @@ const CORRECTIONS: Readonly<Record<string, Correction>> = {
       metaDescription: "Rash Milk'ning MIRO suti va siroklari uchun qadoq dizayni: to'rt xil sirok, bitta uslub va bosmaga tayyor maketlar.",
       tags: ['Rash Milk', 'MIRO', 'Qadoq dizayni', 'Sut', 'Sirok'],
       body: [
-        { heading: 'Vazifa', paragraph: "MIRO siroki do'kon javonida ajralib turishi kerak edi. Yana bir shart: to'rt xil ta'm bitta oila bo'lib ko'rinsin." },
+        { heading: 'Vazifa', paragraph: "MIRO siroki do'kon rastasida ajralib turishi kerak edi. Yana bir shart: to'rt xil ta'm bitta oila bo'lib ko'rinsin." },
         { heading: 'Yechim', paragraph: "Sirok qadog'iga qora rangni tanladik, u mahsulotga premium ko'rinish beradi. MIRO logosi markazda turadi. Har bir ta'mning o'z rangi va mevasi bor, mahsulotning o'zi esa ishtaha ochadigan qilib ko'rsatilgan. Sut qadoqlari oq fonda, ko'za va tog' tasviri bilan ishlangan." },
         { heading: 'Nima topshirdik', paragraph: "Qadoq konsepsiyasini ishlab chiqdik, uni to'rt xil ta'mga moslashtirdik va bosmaga tayyor maketlarni topshirdik." },
       ],
@@ -59,6 +64,23 @@ const CORRECTIONS: Readonly<Record<string, Correction>> = {
       body: [
         { heading: 'Nom', paragraph: "Mijozimiz uchun xalqaro darajadagi brend nomi — Revo'ni ishlab chiqdik." },
         { heading: 'Qadoq', paragraph: "Qutilar bitta uslubda: qora fon, tepada Revo logosi, yonida podshipnikning o'zi. Har bir tur o'z rangi va rasmi bilan ajratilgan. Qora qutilar yonida karton rangli variant ham bor." },
+      ],
+    },
+  },
+  // CMS matni boshqa mijoz (MELAMUS pardalari) haqida, 12 ta rasmning hammasi esa Muborak Club'niki.
+  muborak: {
+    marker: 'MELAMUS',
+    text: {
+      title: 'Muborak Club',
+      client: 'Muborak Club',
+      description: "Tadbirkorlar klubi Muborak Club uchun logotip va firma uslubi: “M” harflaridan yig'ilgan quyosh belgisi, a'zolik kartasidan do'ppi va bayroqqacha.",
+      metaTitle: 'Muborak Club — firma uslubi: tadbirkorlar klubi',
+      metaDescription: "Tadbirkorlar klubi Muborak Club uchun logotip va firma uslubi: “M” harflaridan yig'ilgan quyosh belgisi, a'zolik kartasidan do'ppi va bayroqqacha.",
+      tags: ['Muborak Club', 'Logotip', 'Firma uslubi', 'Tadbirkorlar klubi'],
+      body: [
+        { heading: 'Vazifa', paragraph: "Muborak Club — tadbirkorlar klubi, shiori “Tadbirkorlar uyi”. Unga a'zolik kartasida, peshtoqda va sahnada bir xil yaxshi ko'rinadigan belgi kerak edi." },
+        { heading: 'Logotip', paragraph: "“M” harflari aylana bo'lib turadi va quyosh shaklini hosil qiladi. Belgi nom bilan birga ham, yolg'iz ham ishlaydi." },
+        { heading: 'Firma uslubi', paragraph: "Oq va tillarang-qum rang vizitka, a'zolik kartasi, tasma, daftar, ruchka, krujka, do'ppi, futbolka, mikrofon, tabela va bayroqqa o'tdi." },
       ],
     },
   },
@@ -110,7 +132,28 @@ const CORRECTIONS: Readonly<Record<string, Correction>> = {
   },
 };
 
+/**
+ * Standartga mos bo'lmagan Google sarlavhalari (docs/KEYS-NOMLARI.md, 6-bo'lim). `from` — CMS'dagi
+ * eski qiymat: CMS'da sarlavha o'zgartirilsa, bu yozuv ishlamaydi va CMS matni ustun.
+ */
+export const CASE_META_TITLES: Readonly<Record<string, { from: string; to: string }>> = caseMetaTitles;
+
+/** Dalilsiz yoki uzuq o'zbekcha tavsiflar. `from` — CMS'dagi eski tavsif parchasi, qoida yuqoridagidek. */
+export const CASE_DESCRIPTIONS_UZ: Readonly<Record<string, { from: string; to: string }>> = caseDescriptionsUz;
+
 export function correctPortfolioProject<T extends PortfolioProject>(project: T): T {
+  const metaTitle = CASE_META_TITLES[project.slug];
+  const description = CASE_DESCRIPTIONS_UZ[project.slug];
+  const patch: Partial<PortfolioProject> = {};
+  if (metaTitle && project.metaTitle === metaTitle.from) patch.metaTitle = metaTitle.to;
+  if (description && project.description?.includes(description.from)) {
+    patch.description = description.to;
+    patch.metaDescription = description.to;
+  }
+  return correctStaleText(Object.keys(patch).length ? { ...project, ...patch } : project);
+}
+
+function correctStaleText<T extends PortfolioProject>(project: T): T {
   const correction = CORRECTIONS[project.slug];
   if (!correction) return project;
 

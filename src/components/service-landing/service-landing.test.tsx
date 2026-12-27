@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LOGO_PAGE } from '@/lib/service-pages/logo';
 import { ServiceLanding } from './service-landing';
@@ -15,7 +15,23 @@ function heroWorks(container: HTMLElement): HTMLElement | null {
   return container.querySelector<HTMLElement>('[data-service-hero-works]');
 }
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+it('includes the selected task and does not confirm an unaccepted request', async () => {
+  const submit = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: false }) });
+  vi.stubGlobal('fetch', submit);
+  const { container } = render(<ServiceLanding content={LOGO_PAGE} />);
+  const goal = screen.getByRole('button', { name: 'Logotipni yangilash' });
+  fireEvent.click(goal);
+  fireEvent.change(screen.getByPlaceholderText('Ismingiz'), { target: { value: 'Test' } });
+  fireEvent.change(screen.getByPlaceholderText('+998 __ ___ __ __'), { target: { value: '+998901234567' } });
+  fireEvent.submit(container.querySelector('form')!);
+  await screen.findByRole('alert');
+  expect(JSON.parse(submit.mock.calls[0][1].body).packageSummary).toContain(goal.textContent);
+});
 
 describe('service page first screen and proof (conversion audit K-9)', () => {
   it('shows real portfolio work next to the price, linked to the case', () => {

@@ -27,6 +27,10 @@ on:
       - 'eslint.config.mjs'
       - 'postcss.config.mjs'
       - 'tailwind.config.ts'
+      # Deploy sozlamalari: bularsiz o'zgarish main'da CI'ni ishga tushirmaydi va
+      # Cloudflare deploy (CI'dan keyin ishlaydi) umuman boshlanmaydi.
+      - 'wrangler.jsonc'
+      - 'open-next.config.ts'
       - '.github/workflows/test.yml'
   pull_request:
     branches: [ main, master ]

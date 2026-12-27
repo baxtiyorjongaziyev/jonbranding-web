@@ -1,8 +1,8 @@
 
 import HomeComponent from '@/components/home-component';
+import SolutionDirectory from '@/components/solutions/solution-directory';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { Metadata } from 'next';
-import Script from 'next/script';
 import { fetchComparisons } from '@/lib/data/comparisons';
 import { fetchTestimonials } from '@/lib/data/testimonials';
 import { fetchPortfolioList } from '@/lib/data/portfolio';
@@ -15,7 +15,7 @@ import {
 import { ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
 import { getSalesFlow } from '@/lib/sales-flow';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -80,7 +80,10 @@ export default async function Page(props: Props) {
   // ishlatadigan bo'limlar beriladi.
   const homeDictionary = {
     trustedBy: { eyebrow: dictionary.trustedBy.eyebrow, pause: dictionary.trustedBy.pause, resume: dictionary.trustedBy.resume },
-    atelier: dictionary.atelier,
+    atelier: {
+      ...dictionary.atelier,
+      services_overview_link: dictionary.sitemapPage.links.services_prices,
+    },
     patentCta: dictionary.patentCta,
     beforeAfter: dictionary.beforeAfter,
     processVideo: dictionary.processVideo,
@@ -131,12 +134,12 @@ export default async function Page(props: Props) {
 
   return (
     <>
-      <Script
+      <script
         id="json-ld-home-webpage"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(webPageJsonLd) }}
       />
-      <Script
+      <script
         id="json-ld-home-faq"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(faqJsonLd) }}
@@ -147,6 +150,7 @@ export default async function Page(props: Props) {
         comparisons={comparisons}
         testimonials={testimonials}
         portfolioProjects={portfolioProjects}
+        solutions={<SolutionDirectory lang={safeLang} />}
       />
     </>
   );

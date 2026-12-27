@@ -7,7 +7,7 @@ image: "https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=1080&q=80
 imageHint: "logo design brand identity creative"
 ---
 
-Many entrepreneurs spend thousands of dollars creating a logo. But they don't think about legally protecting it. The result? A competitor can use that logo or create something similar — and you can't do anything about it.
+Many entrepreneurs put money and time into a logo but don't think about protecting it legally. The result? A competitor can use that logo or create something similar — and you can't do anything about it.
 
 ## What Does It Mean to Patent a Logo?
 
@@ -36,7 +36,7 @@ Trademark:
 
 **As early as possible.** Uzbekistan operates on a "first to file" principle. This means whoever files first gets the rights to the logo — even if you created it years ago.
 
-Real case: A restaurant operated under its logo for 3 years. Then a competitor registered a similar mark. The result — the restaurant was forced to completely redesign its logo.
+**Real example:** the word "Bek" in the name of the Bekmarket supermarket had already been registered by another party. To spare the business a forced rename later, we developed a new name, Zayyan, and helped with its registration. [See the case →](/en/portfolio/bekmarket-zayyan-naming-branding)
 
 ## How Much Does It Cost?
 
