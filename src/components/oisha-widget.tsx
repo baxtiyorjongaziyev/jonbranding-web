@@ -15,10 +15,10 @@ import { useOishaOrder } from './use-oisha-order';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { isOishaWebUserId } from '@/lib/oisha';
-import uz from '@/locales/uz.json';
-import ru from '@/locales/ru.json';
-import en from '@/locales/en.json';
-import zh from '@/locales/zh.json';
+import uz from '@/locales/uz.json?client-oisha.json';
+import ru from '@/locales/ru.json?client-oisha.json';
+import en from '@/locales/en.json?client-oisha.json';
+import zh from '@/locales/zh.json?client-oisha.json';
 import type { Locale } from '@/lib/dictionaries';
 import { useVisualViewport } from '@/hooks/use-visual-viewport';
 

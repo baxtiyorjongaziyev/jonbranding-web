@@ -1,3 +1,11 @@
+## 2026-12-28 — Bosh sahifaning server javobi
+
+- #570 Cloudflare orqali chiqdi. Mobil PageSpeed 94/100/100/100, kompyuter 93/100/100/100 bo‘ldi. Alohida Chrome tekshiruvida birinchi bayt 438–2895 ms oralig‘ida keldi. OpenNext HIT holatida ham bevosita so‘rovlar 319–2503 ms oldi.
+- Cloudflare Worker jonbranding.uz bosh sahifasining to‘rtta tilida faqat anonim, yangi va ochiq HTML nusxasini ko‘pi bilan 30 soniya saqlaydi. Kalit til va build bo‘yicha ajratiladi. Keshdan o‘qish muddatni uzaytirmaydi. So‘rov cheklovi oldin tekshiriladi, sessiya va CSP har javobga alohida qo‘shiladi. Server-Timing orqali tekshirish, kesh va ilova vaqtlari o‘lchanadi.
+- Dastlabki 29 ta skriptning gzip hajmi jonli versiyada 509 755 bayt edi. Brauzer uchun savdo, PWA va Oisha lug‘atlarining kerakli bo‘limlari alohida olindi. Lug‘atlarning yagona manbasi avvalgidek src/locales bo‘lib qoladi.
+- Kesh va xavfsizlik sinovlari hamda to‘rt tilda mijoz matnlari bo‘yicha testlar o‘tdi. Relizdan so‘ng bosh sahifa uchun Server-Timing, sessiya, CSP, tarjimalar va PageSpeed qayta tekshiriladi.
+- Mahalliy Webpack sinovida boshlang‘ich skriptlar 28 ta va gzip bilan 383 264 bayt bo‘ldi. OpenNext qayta yo‘naltirish va ISR uchun Host sarlavhasini ishlatishi tekshirildi. Shablon so‘rovida Host tasdiqlangan kanonik URL’dan olinadi.
+
 ## 2026-12-27 — Bosh sahifani tezlashtirish
 
 - #569 [Cloudflare orqali chiqdi](https://github.com/baxtiyorjongaziyev/jonbranding-web/actions/runs/52126866690). Barcha 20 ta WebP manbadagi fayl bilan baytma-bayt mos keldi. 18:50 UTC da PageSpeed Insights mobil 99/100/100/100 va kompyuterda 96/100/100/100 ko‘rsatdi. Asosiy rasm 1,4 va 0,5 soniyada ko‘rindi.
