@@ -48,6 +48,7 @@ export async function fetchHomeDocument(
   ctx: TemplateContext,
   load: FetchPage,
   started: number,
+  styleLinks = '',
 ): Promise<Response> {
   if (!buildId || typeof caches === 'undefined') return load(request);
   const locale = homeDocumentLocale(request);
@@ -89,6 +90,9 @@ export async function fetchHomeDocument(
   headers.delete('etag');
   headers.set('cache-control', 'private, no-store');
   headers.set('cdn-cache-control', 'no-store');
+  if (styleLinks && response.status === 200 && headers.get('content-type')?.startsWith('text/html')) {
+    headers.append('link', styleLinks);
+  }
   headers.append('server-timing', [
     `guard;dur=${guarded - started}`,
     `template;dur=${lookup - guarded};desc="${hit ? 'HIT' : 'MISS'}"`,

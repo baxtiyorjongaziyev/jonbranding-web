@@ -1,3 +1,9 @@
+## 2026-12-28 — Dastlabki uslublarni yuklash
+
+- Bosh sahifadagi bloklovchi atelier.css manbasi 88 178 baytdan 16 064 baytga qisqardi. Eski dizaynning ishlatilmaydigan selektorlari olib tashlandi. Filtrdan keyin chiqadigan tugma strelkasi, galereya va taqqoslash elementlari saqlandi.
+- Chrome orqali to‘rtta til, to‘rtta yo‘nalish va uchta kenglikda 48 ta taqqoslash o‘tkazildi. Dinamik galereya, filtr va “Oldin / keyin” bo‘limi alohida tekshirildi. Video tugmasining belgisi bezak sifatida SVG bilan chiqadi.
+- Bosh sahifaning to‘rtta tilida ham ishlatilgan xeshlangan CSS fayllari yig‘ish vaqtida topiladi. Worker ularni HTML javobining Link sarlavhasida preload sifatida ko‘rsatadi. HTTP 103 berilishi Cloudflare sozlamasiga bog‘liq. Shaxsiy javoblar va kesh muddati o‘zgarmadi.
+
 ## 2026-12-28 — Bosh sahifaning birinchi ko‘rinishi
 
 - #572 sinovida kompyuter bosh sahifani ochish bilan yuqori menyu uchun yettita qo‘shimcha so‘rov yubordi. Bosh sahifada logotip o‘z manzilini qayta yuklamaydi. Menyu havolasi ustiga kursor kelganda yoki klaviaturada tanlanganda keyingi sahifani tayyorlash boshlanadi.

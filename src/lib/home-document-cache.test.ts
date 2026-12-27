@@ -48,9 +48,21 @@ function setup(page = () => html()) {
   vi.stubGlobal('caches', { open: async () => ({ match, put }) });
   const ctx = { waitUntil: vi.fn() };
   const load = vi.fn(async (_req: Request) => page());
-  const get = (req = request(), build = 'a') => fetchHomeDocument(req, build, ctx, load, Date.now());
+  const get = (req = request(), build = 'a', links = '') => fetchHomeDocument(req, build, ctx, load, Date.now(), links);
   return { get, load, match, put, ctx };
 }
+
+it('announces this build’s styles on fresh and cached HTML without modifying the template', async () => {
+  const links = '</_next/static/css/aa.css>; rel=preload; as=style';
+  const { get, put } = setup();
+  for (let i = 0; i < 2; i++) {
+    const page = await get(request(), 'a', links);
+    expect(page.headers.get('link')).toBe(links);
+  }
+  expect(put.mock.calls[0][1].headers.has('link')).toBe(false);
+  expect((await get(request('/?q=1'), 'a', links)).headers.has('link')).toBe(false);
+  expect((await setup(() => html({}, 500)).get(request(), 'a', links)).headers.has('link')).toBe(false);
+});
 
 it('isolates builds and locales, strips viewer headers and never extends a hit', async () => {
   const { get, load, put } = setup();
