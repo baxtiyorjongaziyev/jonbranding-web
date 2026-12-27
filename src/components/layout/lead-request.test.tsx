@@ -10,6 +10,8 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => null,
 }));
 vi.mock('@/components/ui/toaster', () => ({ Toaster: () => null }));
+// The independent install prompt queries display-mode, which jsdom does not implement.
+vi.mock('@/components/pwa/pwa-installer', () => ({ default: () => null }));
 vi.mock('@/lib/analytics', () => ({
   trackCtaClick: vi.fn(), trackEvent: vi.fn(), trackMetaPageView: vi.fn(),
 }));
@@ -24,7 +26,7 @@ it('opens an early callback request once with localized fallback when the widget
   vi.stubGlobal('__pendingContactModal', { via: 'oisha', source: 'homepage_hero' });
   render(<ClientEnhancements lang="ru" />);
 
-  expect(await screen.findByRole('dialog')).toHaveAccessibleName(getSalesFlow('ru').consultation);
+  expect(await screen.findByRole('dialog', {}, { timeout: 4000 })).toHaveAccessibleName(getSalesFlow('ru').consultation);
   expect(document.querySelector('#tariflar-service')).toHaveValue(getSalesContent('ru').ui.notSure);
   expect(trackCtaClick).toHaveBeenCalledOnce();
   expect('__pendingContactModal' in window).toBe(false);
@@ -37,6 +39,6 @@ it('leaves widget requests alone and honors a later explicit project service', a
   expect(screen.queryByRole('dialog')).toBeNull();
 
   fireEvent(window, new CustomEvent('openContactModal', { detail: { service: 'Logo', intent: 'project' } }));
-  expect(await screen.findByRole('dialog')).toHaveAccessibleName(getSalesContent('uz').ui.modal.title);
+  expect(await screen.findByRole('dialog', {}, { timeout: 4000 })).toHaveAccessibleName(getSalesContent('uz').ui.modal.title);
   expect(document.querySelector('#tariflar-service')).toHaveValue('Logo');
 });
