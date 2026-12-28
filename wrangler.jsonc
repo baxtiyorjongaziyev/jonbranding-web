@@ -4,7 +4,7 @@
   "main": ".open-next/entry/security-worker.mjs",
   "find_additional_modules": true,
   "rules": [
-    { "type": "ESModule", "globs": ["./fallback.js", "fallback.js"], "fallthrough": true }
+    { "type": "ESModule", "globs": ["./fallback.js", "fallback.js", "./middleware-lazy.js", "middleware-lazy.js"], "fallthrough": true }
   ],
   "workers_dev": true,
   "vars": {

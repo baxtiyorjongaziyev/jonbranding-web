@@ -57,7 +57,12 @@ function wrapperSource(originalName, legacyOrigin = '', buildId = '', styleLinks
 const __jbRuntime = ${runtimeSource()};
 ${originalName}.queue = __jbRuntime.handleWebsiteQueue;
 const __jbOriginalFetch = ${originalName}.fetch;
+// This flag distinguishes the first fetch in an isolate, not the first
+// visitor or TCP connection. Never retain any request data here.
+let __jbFirstFetch = true;
 ${originalName}.fetch = async function(request, env, ctx) {
+  const firstFetch = __jbFirstFetch;
+  __jbFirstFetch = false;
   const started = Date.now();
   const checked = await __jbRuntime.guardWebsiteRequest(request, env);
   if (checked instanceof Response) return __jbRuntime.secureWebsiteResponse(request, checked);
@@ -103,6 +108,7 @@ ${originalName}.fetch = async function(request, env, ctx) {
       headers.append('server-timing', 'render;dur=' + (rendered - started));
     }
     headers.append('server-timing', 'finalize;dur=' + (Date.now() - rendered));
+    headers.append('server-timing', 'isolate;desc="' + (firstFetch ? 'first' : 'reused') + '"');
     secured = new Response(secured.body, { status: secured.status, statusText: secured.statusText, headers });
   }
   if (__revalidated) {

@@ -114,6 +114,8 @@ describe('script nonce (Report-Only phase)', () => {
     expect(origin).toHaveBeenCalledOnce();
     expect(a.headers.get('server-timing')).toContain('MISS');
     expect(b.headers.get('server-timing')).toContain('HIT');
+    expect(a.headers.get('server-timing')).toContain('isolate;desc="first"');
+    expect(b.headers.get('server-timing')).toContain('isolate;desc="reused"');
     expect(b.headers.get('server-timing')).toMatch(/finalize;dur=\d+/);
     expect(b.headers.get('server-timing')).not.toContain('render;dur=');
     expect(b.headers.get('cache-control')).toBe('private, no-store');
