@@ -1,3 +1,9 @@
+## 2026-12-28 — Early Hints va takroriy ulanish
+
+- Bir xil HTTP/2 ulanishlarida faqat User-Agent almashgan sinovda Chromium sarlavhasi bilan 8/8, umumiy diagnostika sarlavhasi bilan 0/8 marta 103 qaytdi. 103 va 200 javoblarida bir xil to‘rtta CSS fayli bor edi. Alohida Chromium sinovi ham oraliq javobni qayd etdi.
+- To‘rt brauzer sinovida qayta kirishda cf_clearance borligi sababli OpenNext sahifani 194–210 ms davomida qayta tayyorladi. Endi Cloudflare tekshiruv belgisi va analitika roziligining aniq true/false qiymatlari umumiy HTML shablonidan foydalanishga to‘sqinlik qilmaydi. Bu cookie qiymatlari ruxsat berish uchun ishlatilmaydi, shablon yaratuvchiga ham yuborilmaydi.
+- Til tanlovi, begona cookie, autentifikatsiya, qayta yuklash, RSC va oldindan ko‘rish so‘rovlari avvalgidek OpenNext orqali o‘tadi. Kesh chegarasi 30 soniya. Har javobda sessiya va CSP alohida qo‘llanadi. 147 ta maqsadli test va Miniflare orqali 7 so‘rov tekshirildi.
+
 ## 2026-12-28 — Menyularning birinchi yuklanishi
 
 - Til tugmasi va mobil menyu tugmasi server HTML hujjatida saqlandi. Til ro‘yxati va mobil panel alohida yuklanadi. Fokus va bosish paytida kerakli kod yuklanishni boshlaydi. Ochilish so‘rovi bekor qilinsa, kech kelgan javob menyuni qayta ochmaydi.

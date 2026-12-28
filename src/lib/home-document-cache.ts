@@ -11,13 +11,23 @@ function isHomeNavigation(request: Request, url: URL): boolean {
   return /(?:^|,\s*)(?:text\/html|\*\/\*)(?:\s*[,;]|$)/i.test(h.get('accept') || '*/*');
 }
 
+// These cookies never affect the public HTML. Cloudflare handles clearance
+// before the Worker, consent is read in the browser, and intake is checked
+// independently for every response. None are forwarded to the renderer.
+function templateNeutralCookie(part: string): boolean {
+  const cookie = part.trim();
+  return cookie.startsWith('__Host-jb-intake=') ||
+    /^cf_clearance=[^\s;,]+$/.test(cookie) ||
+    cookie === 'cookie_consent_accepted=true' || cookie === 'cookie_consent_accepted=false';
+}
+
 export function homeDocumentLocale(request: Request): string | undefined {
   const url = new URL(request.url);
   const h = request.headers;
   if (!isHomeNavigation(request, url) || h.has('pragma') ||
     /no-(?:store|cache)|max-age\s*=\s*0/i.test(h.get('cache-control') || '')) return;
   const cookies = h.get('cookie');
-  if (cookies && !cookies.split(';').every(part => /^__Host-jb-intake=/.test(part.trim()))) return;
+  if (cookies && !cookies.split(';').every(templateNeutralCookie)) return;
   if (url.pathname !== '/') return url.pathname.slice(1);
 
   // A chosen locale is handled above via the cookie bypass. Match getLocale's

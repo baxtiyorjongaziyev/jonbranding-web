@@ -106,9 +106,11 @@ describe('script nonce (Report-Only phase)', () => {
       match: async () => stored?.clone(),
       put: async (_key: Request, value: Response) => { stored = value; },
     }) });
-    const visit = () => worker.fetch(new Request(site), bindings, { waitUntil: vi.fn() });
+    const visit = (cookie = '') => worker.fetch(
+      new Request(site, { headers: cookie ? { cookie } : {} }), bindings, { waitUntil: vi.fn() },
+    );
     const a = await visit();
-    const b = await visit();
+    const b = await visit('cf_clearance=example; cookie_consent_accepted=false');
     expect(origin).toHaveBeenCalledOnce();
     expect(a.headers.get('server-timing')).toContain('MISS');
     expect(b.headers.get('server-timing')).toContain('HIT');
@@ -123,7 +125,7 @@ describe('script nonce (Report-Only phase)', () => {
     expect(await stored?.text()).toEqual('<script>1</script>');
 
     limit.mockResolvedValueOnce({ success: false });
-    expect((await visit()).status).toBe(429);
+    expect((await visit('cf_clearance=example; cookie_consent_accepted=true')).status).toBe(429);
     expect(limit).toHaveBeenCalledTimes(3);
   });
 

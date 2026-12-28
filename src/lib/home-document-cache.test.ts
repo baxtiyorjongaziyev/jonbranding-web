@@ -116,6 +116,33 @@ it('isolates builds and locales, strips viewer headers and never extends a hit',
   expect(load).toHaveBeenCalledTimes(3);
 });
 
+it('shares only cookie-free HTML across clearance and consent changes', async () => {
+  const { get, load, put } = setup();
+  for (const [choice, cache] of [['false', 'MISS'], ['true', 'HIT']]) {
+    const cookie = `__Host-jb-intake=example; cf_clearance=opaque; cookie_consent_accepted=${choice}`;
+    const response = await get(request('/', { cookie }));
+    expect(response.headers.get('server-timing')).toContain(cache);
+    expect(response.headers.get('cache-control')).toBe('private, no-store');
+    expect(response.headers.has('set-cookie')).toBe(false);
+  }
+  expect(load).toHaveBeenCalledOnce();
+  expect(load.mock.calls[0][0].headers.has('cookie')).toBe(false);
+  expect(put).toHaveBeenCalledOnce();
+  expect(put.mock.calls[0][0].headers.has('cookie')).toBe(false);
+  expect(put.mock.calls[0][1].headers.has('set-cookie')).toBe(false);
+});
+
+it('keeps mixed, unknown, preview, locale and malformed cookies out of the template cache', () => {
+  for (const value of [
+    'cookie_consent_accepted=trueish', 'cookie_consent_accepted=0', 'cf_clearance=',
+    'cf_clearance_extra=x', 'NEXT_LOCALE=ru', '__prerender_bypass=x', 'session=x',
+  ]) {
+    const cookie = `cf_clearance=example; ${value}`;
+    expect(homeDocumentLocale(request('/', { cookie }))).toBeUndefined();
+  }
+  expect(homeDocumentLocale(request('/', { cookie: 'cf_clearance=example', 'accept-language': 'en' }))).toBeUndefined();
+});
+
 it('respects the remaining OpenNext lifetime', async () => {
   const { get, put } = setup(() => html({ 'cache-control': 's-maxage=7' }));
   await get();
