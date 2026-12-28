@@ -6,12 +6,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useScroll, useMotionValueEvent } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { locales, localeNames, setLocaleCookie, switchLocalePath } from '@/lib/i18n/locale';
 import type { Locale } from '@/lib/i18n/locale';
@@ -21,9 +15,15 @@ import { GbFlagIcon } from './icons/gb-flag';
 import { CnFlagIcon } from './icons/cn-flag';
 import { ChevronsUpDown } from 'lucide-react';
 
+const loadMenu = () => import('@/components/ui/dropdown-menu');
+const warmMenu = () => { void loadMenu().catch(() => {}); };
+
 const useHover = () => {
   const [open, setOpen] = useState(false);
   const timeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+  useEffect(() => () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+  }, []);
 
   const handleOpen = useCallback(() => {
     if (timeoutRef.current) {
@@ -34,6 +34,7 @@ const useHover = () => {
   }, []);
 
   const handleClose = useCallback(() => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => {
       setOpen(false);
     }, 100);
@@ -69,11 +70,19 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ lang, isInverted = 
   const { open, handleOpen, handleClose, handleContentMouseEnter, setOpen } = useHover();
   const pathname = usePathname();
   const router = useRouter();
-  const [mounted, setMounted] = useState(false);
+  const [menu, setMenu] = useState<Awaited<ReturnType<typeof loadMenu>> | null>(null);
 
+  // Preserve the server button and its focus until an actual open request.
+  // Discard a pending open if focus leaves or Escape wins the network race.
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    if (!open || menu) return;
+    let active = true;
+    loadMenu().then(
+      controls => { if (active) setMenu(controls); },
+      () => { if (active) setOpen(false); },
+    );
+    return () => { active = false; };
+  }, [open, menu, setOpen]);
 
   const handleLanguageChange = (newLocale: Locale) => {
     setLocaleCookie(newLocale);
@@ -99,45 +108,44 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ lang, isInverted = 
       ? "bg-black/5 text-foreground hover:bg-black/10"
       : "bg-black/5 text-foreground hover:bg-black/10";
 
-  if (!mounted) {
-    return (
-      <Button
-        variant="ghost"
-        aria-label={languageLabels[lang]}
-        className={cn(
-            "h-11 min-w-11 px-2 sm:px-4 w-auto justify-start gap-1 sm:gap-2 font-semibold !ring-0 !ring-offset-0 !outline-none !shadow-none rounded-full",
-            triggerTone
-        )}
-        style={{ border: 'none', boxShadow: 'none' }}
-      >
-        <CurrentLangIcon />
-        <span className="hidden sm:inline">{localeNames[lang]}</span>
-        <ChevronsUpDown className="ml-1 h-4 w-4 shrink-0 opacity-50" />
-      </Button>
-    );
-  }
+  const trigger = (
+    <Button
+      type="button"
+      variant="ghost"
+      aria-haspopup="menu"
+      aria-expanded={!!menu && open}
+      aria-busy={!menu && open || undefined}
+      aria-label={languageLabels[lang]}
+      className={cn(
+        "h-11 min-w-11 px-2 sm:px-4 w-auto justify-start gap-1 sm:gap-2 font-semibold !shadow-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full",
+        triggerTone
+      )}
+      style={{ border: 'none', boxShadow: 'none' }}
+      onPointerEnter={event => { if (event.pointerType === 'mouse') handleOpen(); }}
+      onPointerLeave={event => { if (event.pointerType === 'mouse') handleClose(); }}
+      onPointerDown={menu ? undefined : warmMenu}
+      onFocus={menu ? undefined : warmMenu}
+      onClick={menu ? undefined : handleOpen}
+      onBlur={menu ? undefined : () => setOpen(false)}
+      onKeyDown={menu ? undefined : event => {
+        if (event.key === 'Escape') setOpen(false);
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          handleOpen();
+        }
+      }}
+    >
+      <CurrentLangIcon />
+      <span className="hidden sm:inline">{localeNames[lang]}</span>
+      <ChevronsUpDown className="ml-1 h-4 w-4 shrink-0 opacity-50" />
+    </Button>
+  );
+  if (!menu) return trigger;
+  const { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } = menu;
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
-      <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            role="combobox"
-            aria-expanded={open}
-            aria-label={languageLabels[lang]}
-            className={cn(
-                "h-11 min-w-11 px-2 sm:px-4 w-auto justify-start gap-1 sm:gap-2 font-semibold !ring-0 !ring-offset-0 !outline-none !shadow-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full",
-                triggerTone
-            )}
-            style={{ border: 'none', boxShadow: 'none' }}
-            onMouseEnter={handleOpen}
-            onMouseLeave={handleClose}
-          >
-            <CurrentLangIcon />
-            <span className="hidden sm:inline">{localeNames[lang]}</span>
-            <ChevronsUpDown className="ml-1 h-4 w-4 shrink-0 opacity-50" />
-          </Button>
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
       <DropdownMenuContent 
         className="w-auto p-1 border-border/20 bg-background/80 backdrop-blur-md"
         onMouseEnter={handleContentMouseEnter}
