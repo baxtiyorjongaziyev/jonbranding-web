@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import { ArticleBody, InlineText } from '@/components/blog/article-body';
+import { BlogAuthorBox } from '@/components/blog/blog-author-box';
 import { plainInline, RAW_HTML, vimeoPlayerUrl } from './blog-inline';
 
 const VIDEO = 'https://player.vimeo.com/video/1141138719?h=fdc64d08aa';
@@ -39,5 +40,51 @@ describe('blog inline text', () => {
     expect(html).not.toMatch(/\]\(|\*\*/);
     expect(plainInline(answer)).toBe('Narxlar narxlar sahifasida, aniq yozilgan.');
     expect(plainInline('[x](javascript:alert)')).toBe('x');
+  });
+
+  it('renders structured callouts and comparison tables in ArticleBody', () => {
+    const html = renderToStaticMarkup(
+      createElement(ArticleBody, {
+        lang: 'uz',
+        value: [
+          {
+            _type: 'articleCallout',
+            _key: 'c1',
+            kind: 'checklist',
+            items: ['Nomni tekshiring', '[Narxlar](/narxlar) sahifasini ko‘ring'],
+          },
+          {
+            _type: 'articleTable',
+            _key: 't1',
+            headers: ['Variant', 'Muddat'],
+            rows: [{ _key: 'r1', cells: ['Oddiy', '7 oy'] }],
+          },
+        ],
+      }),
+    );
+    expect(html).toContain('Tekshiruv ro‘yxati');
+    expect(html).toContain('href="/narxlar"');
+    expect(html).toContain('<table');
+    expect(html).toContain('Oddiy');
+    expect(html).toContain('7 oy');
+  });
+
+  it('renders BlogAuthorBox with founder portrait and localized /haqimizda link', () => {
+    const html = renderToStaticMarkup(
+      createElement(BlogAuthorBox, {
+        lang: 'uz',
+        authorName: 'Baxtiyorjon Gaziyev',
+        copy: {
+          author: 'Muallif',
+          authorRole: 'Jon.Branding asoschisi',
+          authorBio: '2018-yildan beri 600+ mijoz bilan ishlaydi.',
+          authorAboutLink: 'Agentlik va tajriba haqida',
+        },
+      }),
+    );
+    expect(html).toContain('Baxtiyorjon Gaziyev');
+    expect(html).toContain('Jon.Branding asoschisi');
+    expect(html).toContain('baxtiyorjon.webp');
+    expect(html).toContain('href="/haqimizda"');
   });
 });

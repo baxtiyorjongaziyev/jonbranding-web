@@ -3,6 +3,7 @@ import {
   getAllPostSlugs,
   getPostData,
   getSortedPostsData,
+  renderBlogMarkdown,
 } from './blog-posts';
 
 describe('repository blog posts', () => {
@@ -41,6 +42,31 @@ describe('repository blog posts', () => {
     );
     expect(post?.htmlContent).toContain('<h2>');
     expect(post?.htmlContent).not.toContain('<script');
+  });
+
+  it('renders callout blocks and responsive comparison tables in markdown', async () => {
+    const html = await renderBlogMarkdown(
+      [
+        '> [!TIP]',
+        '> Logotipni oq-qora ko‘rinishda tekshiring.',
+        '',
+        '> [!CHECKLIST]',
+        '> - Nomni patent bazasida tekshiring',
+        '> - Domen bo‘shligini ko‘ring',
+        '',
+        '| Variant | Muddat |',
+        '|---|---|',
+        '| Oddiy | 7 oy |',
+      ].join('\n'),
+      'uz',
+    );
+    expect(html).toContain('Amaliy maslahat');
+    expect(html).toContain('Tekshiruv ro‘yxati');
+    expect(html).not.toContain('[!TIP]');
+    expect(html).not.toContain('[!CHECKLIST]');
+    expect(html).toContain('overflow-x-auto');
+    expect(html).toContain('<table');
+    expect(html).toContain('7 oy');
   });
 
   it('rejects traversal paths and unsupported locales safely', async () => {
