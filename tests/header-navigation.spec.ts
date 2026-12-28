@@ -9,6 +9,7 @@ test.describe('touch navigation', () => {
     await toggle.tap();
     const drawer = page.getByRole('dialog', { name: 'Jon.Branding' });
     await expect(drawer).toBeVisible();
+    await expect(page.locator('html')).not.toHaveClass(/\blenis\b/);
     await expect(drawer.getByRole('link').first()).toBeVisible();
     await drawer.getByRole('button', { name: 'Menyuni yopish' }).tap();
     await expect(drawer).toBeHidden();
@@ -48,4 +49,19 @@ test('loads the language menu on the first desktop hover', async ({ page }) => {
   await option.hover();
   await option.click();
   await expect(page).toHaveURL(/\/en$/);
+});
+
+test('keeps wheel smoothing on desktop and follows reduced motion without losing focus', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/uz');
+  const root = page.locator('html');
+  await expect(root).toHaveClass(/\blenis\b/);
+  const toggle = page.getByRole('button', { name: 'Tilni o‘zgartirish' });
+  await toggle.focus();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(root).not.toHaveClass(/\blenis\b/);
+  await expect(toggle).toBeFocused();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(root).toHaveClass(/\blenis\b/);
+  await expect(toggle).toBeFocused();
 });

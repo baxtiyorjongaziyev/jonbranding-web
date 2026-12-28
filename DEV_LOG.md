@@ -4,6 +4,7 @@
 - O‘zbekcha bosh sahifaning mahalliy production yig‘ilmasida boshlang‘ich zamonaviy JS fayllari 25 tadan 23 taga, umumiy hajm 989 314 baytdan 902 427 baytga tushdi. Har bir fayl alohida Brotli 5 bilan o‘lchanganda jami 297 518 baytdan 271 581 baytga tushdi.
 - Chromium sinovlarida birinchi teginish, qayta ochish, tilni o‘zgartirish, hover, klaviatura, Escape va fokusni qaytarish tekshirildi. To‘rtta ssenariy ham o‘tdi.
 - CI ranglar tekshiruvi ajratilgan panel uchun eski fayl nomini kutdi. Mavjud beshta rangning yozuvi panel bilan birga ko‘chirildi. Rang qiymatlari va tekshiruv qoidalari o‘zgarmadi.
+- #578 asl manzilining Google mobil hisobotida Lenis scrollY o‘lchovi 30 ms qayta hisoblashga sabab bo‘ldi. Endi g‘ildirak animatsiyasi faqat aniq ko‘rsatkichli qurilmada va harakatni kamaytirish o‘chiq bo‘lganda yuklanadi. Kontent qayta yaratilmaydi. Teginish, fokus va sozlama almashishi uchun test qo‘shildi.
 
 ## 2026-12-28 — Yangi ulanishlar va mobil bosh sahifa
 
