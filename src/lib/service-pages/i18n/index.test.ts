@@ -86,6 +86,13 @@ describe('xizmat sahifalari i18n: 6 xizmat × 3 til parity', () => {
     });
   }
 
+  it.each(['uz', ...LOCALIZED_LANGS] as const)('keeps the Den Aroma video caption out of customer quotes in %s', (lang) => {
+    const proof = getServicePage(lang, 'packaging').proof;
+    expect(proof?.chips).toContain('Den Aroma');
+    expect(proof?.quotes?.some((quote) => quote.company.includes('Den Aroma'))).toBe(false);
+    expect(proof?.quotes?.some((quote) => quote.company.includes('Sadiya'))).toBe(true);
+  });
+
   it('noma’lum til o‘zbekcha manbaga qaytadi', () => {
     for (const key of SERVICE_PAGE_KEYS) {
       expect(getServicePage('de', key)).toBe(getServicePage('uz', key));

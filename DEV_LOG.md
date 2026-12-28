@@ -4,6 +4,8 @@
 - O‘zgarishlar alohida tarmoqqa olindi. Yangi va o‘zgargan fayllar hamda beshta o‘chirilgan komponent holati zaxiradan tekshirildi. Takroriy GitHub MCP sozlamasi olib tashlandi. Ulanish foydalanuvchining Codex sozlamasidan olinadi.
 - Tekshiruvda loyiha kalitlar skaneri va o‘zgargan TS/TSX fayllari bo‘yicha interfeys detektori muammo topmadi. Chiqarish GitHub tekshiruvlari va Cloudflare Workers orqali amalga oshiriladi.
 - #582 tekshiruvi yangi kodning 26,8 foizida takror topdi. Besh xizmatning umumiy sahifa va metadata kodi `service-route.tsx` ga, matnlari `src/locales/service-landing/` ga ajratildi. 24 sahifaning sinov ma’lumotlari bilan chiqarilgan HTML va metadatasi ajratishdan oldingi nusxaga aynan mos keldi. To‘rt tildagi sinov arizalari tashqi tizimga yuborilmadi.
+- Keyingi tekshiruvda takrorlanish 0,1 foizga tushdi. PR ko‘rigidan so‘ng umumiy matnlar to‘rt asosiy lug‘atning `serviceLanding` bo‘limiga olindi. Server faqat tanlangan tildagi matnlarni uzatadi. Firma uslubi sahifasida xitoycha muqobil havola ham ko‘rsatiladi.
+- Qadoq sahifalarida Den Aroma nomi loyihalar ro‘yxatida qoldi. Video tavsifi mijoz iqtiboslaridan chiqarildi. Barcha tillarda buni va ariza tugmasining matnini tekshiradigan sinovlar qo‘shildi. 5 fayldagi 110 ta sinov o‘tdi.
 
 ## 2026-12-28 — Bosh sahifada Worker ishga tushishi
 

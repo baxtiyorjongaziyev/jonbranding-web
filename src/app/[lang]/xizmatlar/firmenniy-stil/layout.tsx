@@ -56,6 +56,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         'uz': 'https://www.jonbranding.uz/xizmatlar/firmenniy-stil',
         'ru': 'https://www.jonbranding.uz/ru/xizmatlar/firmenniy-stil',
         'en': 'https://www.jonbranding.uz/en/xizmatlar/firmenniy-stil',
+        'zh': 'https://www.jonbranding.uz/zh/xizmatlar/firmenniy-stil',
       },
     },
   };

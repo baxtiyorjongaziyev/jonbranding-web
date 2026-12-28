@@ -70,7 +70,7 @@ export async function renderServiceRoute(
         faqs={content.faqs}
         faqLang={locale}
       />
-      <ServiceLanding content={content} works={works} lang={locale}>
+      <ServiceLanding content={content} copy={dictionary.serviceLanding} works={works} lang={locale}>
         {extra?.(locale)}
         <RelatedSolutions lang={locale} topic={route.topic} />
       </ServiceLanding>

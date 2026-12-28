@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { locales } from '@/lib/i18n/locale';
+import { getDictionary } from '@/lib/dictionaries';
 import LogoPage from './logo-dizayni/page';
 import BrandbookPage from './brandbook/page';
 import CorporateStylePage from './firmenniy-stil/page';
@@ -26,6 +27,8 @@ describe.each(locales)('service pages render in %s', (lang) => {
     const html = renderToStaticMarkup(await Page({ params: Promise.resolve({ lang }) }));
     const content = getServicePage(lang, key);
 
+    const dictionary = await getDictionary(lang);
+    expect(html).toContain(dictionary.serviceLanding.lead.submit);
     expect(html).toContain(content.hero.title);
     expect(html).toContain('application/ld+json');
     expect(html).toContain(content.faqs[0].q);
