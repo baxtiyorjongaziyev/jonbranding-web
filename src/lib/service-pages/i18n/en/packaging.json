@@ -1,0 +1,191 @@
+{
+  "source": "packaging_page",
+  "serviceKey": "packaging",
+  "serviceName": "Packaging design",
+  "price": "12 000 000",
+  "priceValue": 12000000,
+  "duration": "7 days",
+  "hero": {
+    "eyebrow": "Packaging design · packaging design",
+    "title": "Packaging design that gets picked up from the store shelf",
+    "lead": "No matter how good your product is, the buyer judges it first by its packaging. A complete packaging system that stands out from competitors on the shelf, with a technical drawing (dieline) and 3D renders.",
+    "format": "Competitor analysis → shelf ergonomics → 3D visualisation → dieline drawing → print-ready file",
+    "note": "A buyer pauses in front of the shelf for a few seconds. We create a visual solution that makes them choose your product in those seconds.",
+    "primaryCta": "Get a price for my products"
+  },
+  "problem": {
+    "title": "How many sales are lost because of wrong packaging?",
+    "intro": "Many manufacturers see packaging design as just a simple label. As a result:",
+    "pains": [
+      "The product gets lost among competitors on the shelf and goes unnoticed.",
+      "Retail chains reject it because the barcode, ingredients or certification marks are placed incorrectly.",
+      "Because print requirements (dieline, varnish, foil, creasing) are ignored, thousands of boxes come out defective.",
+      "The product quality is high, but the cheap-looking packaging prevents selling it at a higher price.",
+      "On a marketplace or online, the title and benefits are unreadable in a small image."
+    ],
+    "statement": "Packaging is your cheapest and most powerful salesperson.",
+    "statementLead": "It stands on the shelf day and night and makes the first contact with the client. The right packaging sells itself even without advertising."
+  },
+  "whatIs": {
+    "title": "What is packaging design and what does it include?",
+    "paragraphs": [
+      "First we study the supermarket shelf, competitors in the category and buyer psychology. We determine which colour and composition will make the packaging stand out immediately.",
+      "Once the design is created, we fit it to the print shop's exact cutting drawing (dieline) and show it in 3D from every side."
+    ],
+    "isNot": [
+      "Just adding text over an image from the internet",
+      "An amateur layout without a technical drawing and print requirements",
+      "One-off design — this is a scalable system for the whole product line"
+    ]
+  },
+  "deliverables": {
+    "title": "What is delivered in a packaging project",
+    "lead": "A set of files 100% ready to hand directly to a print shop or label maker.",
+    "items": [
+      {
+        "title": "Packaging visual concept",
+        "subtitle": "A design that stands out from competitors on the shelf",
+        "details": [
+          "Packaging design and its shelf appearance are taken into account",
+          "A harmonious composition of front, back and side panels"
+        ],
+        "result": "The buyer's eye lands on your product immediately."
+      },
+      {
+        "title": "Dieline and technical drawing",
+        "subtitle": "The print shop's die and fold lines",
+        "details": [
+          "Dieline — together with the technical drawing",
+          "Files ready for handover to the print shop"
+        ],
+        "result": "No extra questions or defects at the print shop."
+      },
+      {
+        "title": "3D visualisation and renders",
+        "subtitle": "Photorealistic images for marketplaces and advertising",
+        "details": [
+          "3D visualisation (for presentations and marketplaces)",
+          "High-resolution 3D images from different angles"
+        ],
+        "result": "You can advertise the product even before it is printed."
+      },
+      {
+        "title": "Arrangement of technical and legal information",
+        "subtitle": "Barcode, ingredients, expiry and standards",
+        "details": [
+          "Correct placement of the barcode, ingredients, expiry and marks"
+        ],
+        "result": "Fully meets retail chain and export requirements."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Brands whose packaging we designed",
+    "lead": "From perfume to butter: products whose packaging we drew.",
+    "chips": [
+      "Den Aroma",
+      "Sunnah Products",
+      "Sadiya Cakes",
+      "Boyarin",
+      "Rashmilk",
+      "Fidda"
+    ],
+    "quotes": [
+      {
+        "name": "Ibrohimjon Mahammadjonov",
+        "company": "Founder of Den Aroma",
+        "quote": "The founder of Den Aroma talks about working with us in this video."
+      },
+      {
+        "name": "Saltanat Akhmedova",
+        "company": "Founder of Sadiya Cakes",
+        "quote": "Thank you to the Jon Branding team! The design strategy is exceptionally thoughtful. When you provided the concept variations, every single one was stunning. Our entire team chose the caramel colorway. Business peers keep asking who designed it, and I recommend you to everyone!"
+      }
+    ]
+  },
+  "process": {
+    "title": "How packaging is prepared — 7 days",
+    "steps": [
+      {
+        "title": "Brief and dimensions",
+        "desc": "We receive the product type, container/box dimensions and print shop requirements."
+      },
+      {
+        "title": "Competitor analysis",
+        "desc": "We study who you stand next to on the shelf."
+      },
+      {
+        "title": "Design concept",
+        "desc": "The main visual solution and composition are presented."
+      },
+      {
+        "title": "3D model and refinement",
+        "desc": "We review the design in a 3D model and make edits."
+      },
+      {
+        "title": "Print preparation",
+        "desc": "The cutting drawing (dieline), Pantone/CMYK and vector files are delivered."
+      }
+    ]
+  },
+  "audience": {
+    "fit": [
+      "Manufacturers about to launch a new product",
+      "Brands entering stores, supermarkets and marketplaces",
+      "Businesses whose old packaging does not sell on the shelf or lags behind competitors",
+      "Companies planning to enter export markets"
+    ],
+    "notFit": [
+      "Cases where the exact size and format of the product are unknown — the container/box type must be determined first"
+    ]
+  },
+  "guarantees": [
+    "Contract: timeline, scope and delivered files are written down in advance",
+    "We do not move to the next stage until you approve",
+    "Not one concept — you choose from 3 directions",
+    "3 free naming revisions are included",
+    "Staged payment: you pay as you see the result"
+  ],
+  "related": [
+    {
+      "title": "Visual identity",
+      "desc": "Full corporate identity for your brand.",
+      "href": "/xizmatlar/firmenniy-stil",
+      "price": "18 000 000 UZS"
+    },
+    {
+      "title": "Logo",
+      "desc": "A mark that works equally on packaging, and vector formats.",
+      "href": "/xizmatlar/logo-dizayni",
+      "price": "8 000 000 UZS"
+    },
+    {
+      "title": "Patent",
+      "desc": "Protection of your brand name and trademark.",
+      "href": "/xizmatlar/patent",
+      "price": "from 880 000 UZS"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much does packaging design cost?",
+      "a": "Packaging design for one product type costs 12 000 000 UZS. Adapting the same design to each additional flavour or product type starts from 4 000 000 UZS."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "One packaging design is prepared and delivered within 7 days."
+    },
+    {
+      "q": "Does it meet print shop requirements?",
+      "a": "Absolutely. We take your print shop's technical requirements (dieline, die, varnish, colour profile) and adapt the files 100% to their standard."
+    },
+    {
+      "q": "Where are 3D images used?",
+      "a": "3D photorealistic renders are used to showcase the product beautifully on Instagram, Telegram, the website, catalogues and marketplace (Uzum, Wildberries) product cards."
+    }
+  ],
+  "finalCta": {
+    "title": "Let your product become the best-selling brand on the shelf.",
+    "lead": "In a consultation with a specialist, discuss for free the right packaging solution for your product."
+  }
+}

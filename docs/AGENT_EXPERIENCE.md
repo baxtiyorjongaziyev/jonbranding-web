@@ -137,3 +137,10 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi:** ko‘k varaq bo‘sh bo‘lsa ham logo markazdan pastga tushadi.
 - **Saboq:** katta logotipga joy qidirishni markazdan siljishdan ustun qo‘ymang. Kobaltning yorug‘likdagi donalari 203° hue chegarasidan pastga tushishi mumkin: bu maskada soxta teshiklar hosil qiladi. 195° minimum bilan markazda kichraytirish yoki rasmni rad etish ishlatiladi.
 - **Dalil:** 17904171985 artifact’dagi original 4b.jpg bilan lokal preview markazga tushdi; cover-logo.test.ts — daylight hue va centre-shadow regressiyalari.
+
+### Xizmat sahifalari 4 tilli i18n parity (2026-12-28)
+- **Belgi:** `i18n/index.test.ts` brandbook bo‘yicha `faqs` uzunligi 7 kutdi, tarjimada 4 chiqdi.
+- **Sabab:** `en/zh` JSON va `ru/*.ts` ga uz manbadagi keyingi 3 ta FAQ tarjima qilinmagan; sahifa ishlayvergan, test faqat sanoqni ushlaydi.
+- **Saboq:** xizmat matni `uz` da o‘zgarsa, `src/lib/service-pages/i18n/index.test.ts` ni darhol yugurtiring va `ru/en/zh` da massiv uzunliklari hamda kalitlar mosligini tekshiring.
+- **Saboq:** `verify:fast` parallel yuklamada aloqasiz testlarda 5s timeout berishi mumkin; o‘sha `FAIL` fayllarni yakka `npx vitest run <files>` bilan qayta tekshiring.
+- **Dalil:** ru/brandbook.ts + en/zh brandbook.json ga 3 ta FAQ qo‘shilgach, `index.test.ts` 15/15 o‘tdi; verify:fast dagi 6 ta timeout fayl yakka holatda 32/32 o‘tdi.

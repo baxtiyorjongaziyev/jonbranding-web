@@ -1,0 +1,29 @@
+{
+  "label": "What do you need? (optional)",
+  "options": {
+    "naming": [
+      "Name for a new brand",
+      "Rename a brand"
+    ],
+    "logo": [
+      "New logo",
+      "Refresh an existing logo"
+    ],
+    "visual-identity": [
+      "New visual identity",
+      "Bring designs into one style"
+    ],
+    "brandbook": [
+      "Write brand guidelines",
+      "Update the brandbook"
+    ],
+    "packaging": [
+      "Packaging for a new product",
+      "Packaging redesign"
+    ],
+    "trademark-standard": [
+      "Check the name",
+      "Register the trademark"
+    ]
+  }
+}

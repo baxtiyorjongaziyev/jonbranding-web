@@ -17,9 +17,8 @@ export function russianQuotes(...companies: string[]): ServiceQuote[] {
     const companyMatch = staticTestimonialsRu.find((item) => item.company.includes(company));
     const mediaMatch = source.videoUrl ? staticTestimonialsRu.find((item) => item.videoUrl === source.videoUrl) : undefined;
     const translated = companyMatch || mediaMatch;
-    const quote = translated?.quote || (company === 'Den Aroma'
-      ? 'Основатель Den Aroma рассказал о доверии к бренду и результатах после его обновления.'
-      : '');
-    return translated && quote ? [{ name: translated.name, company: translated.company, quote }] : [];
+    return translated && translated.quote
+      ? [{ name: translated.name, company: translated.company, quote: translated.quote }]
+      : [];
   });
 }

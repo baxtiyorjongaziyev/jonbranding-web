@@ -1,0 +1,200 @@
+{
+  "source": "brandbook_page",
+  "serviceKey": "brandbook",
+  "serviceName": "Brandbook",
+  "price": "24 000 000",
+  "priceValue": 24000000,
+  "duration": "7 days",
+  "hero": {
+    "eyebrow": "Brandbook · corporate guideline",
+    "title": "Your brand rules in one official book",
+    "lead": "Whether a new designer joins or the print shop changes, your brand stays intact. Logo, colours, fonts, layouts and Tone of Voice in one 60+ page document.",
+    "format": "Standards analysis → rules system → prohibited cases → 60+ page Brandbook PDF",
+    "note": "A brandbook is company property. It binds your brand to official rules, not to the subjective taste of employees.",
+    "primaryCta": "Brandbook consultation"
+  },
+  "problem": {
+    "title": "What happens without a brandbook?",
+    "intro": "Many companies think a brandbook is only for big corporations. As a result:",
+    "pains": [
+      "If a designer leaves, the whole visual style is lost — the new designer starts everything from scratch.",
+      "The logo gets stretched, placed on unsuitable backgrounds or recoloured until it looks ugly.",
+      "Different print shops print materials in different colours — nobody takes responsibility.",
+      "Franchises or branches distort the brand image at will.",
+      "The company's official presentations, documents and ads end up looking completely different from each other."
+    ],
+    "statement": "A brandbook is the written law of your brand.",
+    "statementLead": "It is the main compass handed to a new employee, marketer, designer or external contractor in a minute, leaving no room for questions."
+  },
+  "whatIs": {
+    "title": "What is a brandbook and what does it include?",
+    "paragraphs": [
+      "A brandbook (Brandbook / Guideline) is a professional guide collecting the visual and philosophical rules of your brand. It clearly shows correct and incorrect uses of the logo, minimum sizes, clear zones and print parameters.",
+      "It also includes the brand's communication language (Tone of Voice), tone of copy and standard sizes of all corporate carriers."
+    ],
+    "isNot": [
+      "Just image files of the logo",
+      "A single sheet of paper showing colours",
+      "Theory you read once and put aside — this is a daily working guide"
+    ]
+  },
+  "deliverables": {
+    "title": "Brandbook contents — a complete 60+ page system",
+    "lead": "All the rules your company needs to keep its image flawless for years.",
+    "items": [
+      {
+        "title": "Brand philosophy and tone of voice",
+        "subtitle": "Tone of Voice and values",
+        "details": [
+          "Brand language and style of address (tone of voice)",
+          "Rules on what tone to use with clients and which words to avoid"
+        ],
+        "result": "SMM, advertising and sales speak one language."
+      },
+      {
+        "title": "Logo standards and restrictions",
+        "subtitle": "Construction, clear zone and prohibitions",
+        "details": [
+          "Rules for using and not using the logo (with error examples)",
+          "Examples of the 10+ most common mistakes when using the logo"
+        ],
+        "result": "Nobody can stretch or distort the logo incorrectly."
+      },
+      {
+        "title": "Colour and typography specification",
+        "subtitle": "Pantone, CMYK, RGB, HEX and font system",
+        "details": [
+          "Full specification of colours and typography",
+          "Headings, body text, line spacing and print rules"
+        ],
+        "result": "Colours come out exactly the same at any print shop."
+      },
+      {
+        "title": "Regulations for all carriers",
+        "subtitle": "From a business card to an outdoor billboard",
+        "details": [
+          "Ready-made layouts for all carriers",
+          "Rules for documents, clothing, vehicles and the internet"
+        ],
+        "result": "When a new layout is needed, the designer does not reinvent the wheel."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Companies we created brandbooks for",
+    "lead": "Unified rules help keep the style consistent when opening a new branch or growing the team.",
+    "chips": [
+      "Perfona",
+      "Den Aroma",
+      "Fidda by Sevara",
+      "Almaz Shoes",
+      "Barakah",
+      "Zayyan",
+      "Savod"
+    ],
+    "quotes": [
+      {
+        "name": "Javohir Haqberdiyev",
+        "company": "Founder of Perfona",
+        "quote": "It turned out even better than I expected. I'm looking at the logo now and I'm enjoying it myself. What I liked was the trust. And the fact that it was delivered ahead of schedule was great. It's great that you shared the results quickly. Thanks a lot, aka!"
+      }
+    ]
+  },
+  "process": {
+    "title": "How a brandbook is developed — 7 days",
+    "steps": [
+      {
+        "title": "Systematisation",
+        "desc": "We gather the existing logo, visual identity and brand materials in one place."
+      },
+      {
+        "title": "Setting standards",
+        "desc": "Clear zones, minimum sizes and colour specifications are developed."
+      },
+      {
+        "title": "Forming prohibitions",
+        "desc": "Rules for incorrect uses that could break the logo and style are written down."
+      },
+      {
+        "title": "Layout specification",
+        "desc": "Exact drawings and proportions for carriers are put in place."
+      },
+      {
+        "title": "Final Brandbook PDF",
+        "desc": "An interactive PDF book ready to share with all employees and partners is delivered."
+      }
+    ]
+  },
+  "audience": {
+    "fit": [
+      "Companies opening several branches or stores",
+      "Businesses working with several designers, agencies and print shops",
+      "Entrepreneurs planning a franchise or entering the international market",
+      "Leaders who want to protect their brand from employees' free rein"
+    ],
+    "notFit": [
+      "New projects without a logo and visual identity yet — identity must be developed first"
+    ]
+  },
+  "guarantees": [
+    "Contract: timeline, scope and delivered files are written down in advance",
+    "We do not move to the next stage until you approve",
+    "Not one concept — you choose from 3 directions",
+    "3 free naming revisions are included",
+    "Staged payment: you pay as you see the result"
+  ],
+  "related": [
+    {
+      "title": "Visual identity",
+      "desc": "A set of all corporate layouts and visual elements.",
+      "href": "/xizmatlar/firmenniy-stil",
+      "price": "18 000 000 UZS"
+    },
+    {
+      "title": "Packaging design",
+      "desc": "Professional packaging for your product line.",
+      "href": "/xizmatlar/qadoq-dizayni",
+      "price": "12 000 000 UZS"
+    },
+    {
+      "title": "Patent",
+      "desc": "We register your brand as a trademark.",
+      "href": "/xizmatlar/patent",
+      "price": "from 880 000 UZS"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much does a brandbook cost and what is included?",
+      "a": "The cost of developing a brandbook is 24 000 000 UZS. It includes a full PDF guide of 60+ pages, all rules, error examples, colour and font specifications."
+    },
+    {
+      "q": "How long does it take to prepare?",
+      "a": "If the visual identity is ready, the brandbook is fully prepared and delivered within 7 days."
+    },
+    {
+      "q": "Will this book be enough for a new designer?",
+      "a": "Yes, a brandbook is made exactly for this: you send the file to a new designer or print shop, and they use your brand correctly without any extra questions."
+    },
+    {
+      "q": "What is a brandbook and why do you need one?",
+      "a": "A brandbook is the written rules of your brand: where and how to use the logo, which colours and fonts to apply, how to speak to customers. It keeps the brand looking the same in the hands of different designers, printers and employees."
+    },
+    {
+      "q": "Does every business need a brandbook?",
+      "a": "Not if one person produces all the materials. With branches, a franchise, several designers or printers, a brand without a brandbook drifts apart quickly. A logo and visual identity come first."
+    },
+    {
+      "q": "Brandbook, brand guidelines, brand book — is there a difference?",
+      "a": "In practice they are the same thing: a document with the rules of the brand. The names vary; the content is the logo, colours, fonts and usage rules."
+    },
+    {
+      "q": "Is the brandbook also provided in printed form?",
+      "a": "The main file is a high-quality interactive PDF (with links and search). A ready file is also provided for printing a hardcover book at a print shop."
+    }
+  ],
+  "finalCta": {
+    "title": "Let your brand obey rules, not people's moods.",
+    "lead": "In a conversation with a specialist, discuss for free which sections your brandbook should include."
+  }
+}

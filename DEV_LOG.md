@@ -1,3 +1,9 @@
+## 2026-12-28 — Xizmat sahifalarini to‘rt tilda chiqarish
+
+- Oltita xizmatning o‘zbekcha, ruscha, inglizcha va xitoycha sahifalari umumiy shablonda ishlaydi. Mahalliy nusxada 24 yo‘nalishning sarlavhasi tekshirildi. Tarjima va ariza shakllari bo‘yicha tafsilotlar `docs/DEV_LOG.md` da.
+- O‘zgarishlar alohida tarmoqqa olindi. Yangi va o‘zgargan fayllar hamda beshta o‘chirilgan komponent holati zaxiradan tekshirildi. Takroriy GitHub MCP sozlamasi olib tashlandi. Ulanish foydalanuvchining Codex sozlamasidan olinadi.
+- Tekshiruvda loyiha kalitlar skaneri va o‘zgargan TS/TSX fayllari bo‘yicha interfeys detektori muammo topmadi. Chiqarish GitHub tekshiruvlari va Cloudflare Workers orqali amalga oshiriladi.
+
 ## 2026-12-28 — Bosh sahifada Worker ishga tushishi
 
 - #580 chiqarilgandan keyingi 964 ms qiymat sakkizta yangi ulanishning medianasi. Uni belgilagan ikki AMS so‘rovida ulanish o‘rtacha 263 ms, 103 gacha 138 ms va 103 dan 200 gacha 563 ms oldi. Har ikkala shablon keshdan olindi. Bir xil ulanishdagi keyingi sinovda bevosita statik fayl 191 ms, bosh sahifa 930 ms va takroriy so‘rov 162 ms oldi. Bu raqamlar hamma kechikish sababini bir xizmatga bog‘lash uchun yetarli emas.

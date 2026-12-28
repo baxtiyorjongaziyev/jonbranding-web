@@ -171,7 +171,7 @@ export const staticTestimonialsRu: Testimonial[] = [
     avatar: "ИМ",
     image: "https://cdn.sanity.io/images/h6ymmj0v/production/a7036b241bf2b285df4b970561d47b0f5bc41b4f-1074x1909.jpg",
     imageHint: "male founder portrait",
-    quote: "",
+    quote: "Основатель Den Aroma рассказал о доверии к бренду и результатах после его обновления.",
     videoUrl: "https://player.vimeo.com/video/1141138719?h=fdc64d08aa"
   },
   {

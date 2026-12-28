@@ -1,0 +1,204 @@
+{
+  "source": "visual_identity_page",
+  "serviceKey": "visual-identity",
+  "serviceName": "Visual identity",
+  "price": "18 000 000",
+  "priceValue": 18000000,
+  "duration": "7 days",
+  "hero": {
+    "eyebrow": "Visual identity · corporate identity",
+    "title": "A brand style recognisable at every touchpoint",
+    "lead": "A logo is just a signature. Visual identity is colours, fonts, graphic elements and 10+ carrier layouts working as one unified system.",
+    "format": "Brief → visual direction → colour and font system → 10+ layouts → print-ready files",
+    "note": "A client recognises and trusts your brand not through a single mark, but through unified professional discipline at every touchpoint (business card, signboard, uniform, Instagram).",
+    "primaryCta": "Visual identity consultation"
+  },
+  "problem": {
+    "title": "What happens when you have a logo but it looks different everywhere?",
+    "intro": "Many companies have a logo, but because there is no overall visual discipline:",
+    "pains": [
+      "One colour on Instagram, another in the store, a third on the business card — the client forms no memory of the brand.",
+      "When a new designer or marketing person joins, they change materials to suit their own taste.",
+      "There are no exact colour codes (Pantone, CMYK) for the print shop — printed colours come out dull or wrong.",
+      "Ads and posters look amateurish — even if the company's product is expensive, it leaves a cheap impression.",
+      "When branches or new stores open, chaos begins due to the lack of a single corporate standard."
+    ],
+    "statement": "A strong brand is a visual system governed by one set of rules.",
+    "statementLead": "That is why in visual identity we develop not just nice colours, but specific practical layouts your company uses every day."
+  },
+  "whatIs": {
+    "title": "Visual identity is the single visual language of a business",
+    "paragraphs": [
+      "Based on the essence of your logo, we develop the full visual system of your brand. It includes a colour palette, typography rules, corporate patterns and practical carriers.",
+      "Every layout is not just a picture but is prepared according to technical standards (specifications) for print and production."
+    ],
+    "isNot": [
+      "Just drawing a logo — that is a separate service",
+      "Just a random set of colours from the internet",
+      "A full 60+ page brandbook — the rules book is ordered separately or together",
+      "One-off post design — this is a long-term visual system"
+    ]
+  },
+  "deliverables": {
+    "title": "What is delivered in a visual identity project",
+    "lead": "All visual materials needed in your company's operations are delivered fully ready.",
+    "items": [
+      {
+        "title": "Colour system",
+        "subtitle": "Pantone, CMYK, RGB, HEX",
+        "details": [
+          "Colour palette (Pantone, CMYK, RGB, HEX)",
+          "Exact proportion rules for primary and secondary colours"
+        ],
+        "result": "Both in print and on screen the colour comes out exactly as you wanted."
+      },
+      {
+        "title": "Typography and fonts",
+        "subtitle": "Heading, body text and accent",
+        "details": [
+          "Font system: heading, text, accent",
+          "Licensed or free-to-use font families"
+        ],
+        "result": "A unified reading culture across all presentations and documents."
+      },
+      {
+        "title": "Graphic elements and patterns",
+        "subtitle": "Backgrounds and patterns that reinforce brand character",
+        "details": [
+          "Graphic elements and patterns",
+          "Photo and image style"
+        ],
+        "result": "Clients recognise your brand even where there is no logo."
+      },
+      {
+        "title": "10+ practical carrier layouts",
+        "subtitle": "Corporate tools for everyday use",
+        "details": [
+          "Business card (personal and corporate)",
+          "Corporate letterhead and envelope",
+          "Corporate folder and notepad",
+          "Staff uniform and badge",
+          "Outdoor billboard or banner",
+          "Social media templates (post, stories, cover)"
+        ],
+        "result": "Ready vector files that go straight to the print shop."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Our projects with developed visual identity",
+    "lead": "With a unified visual system, the brand is recognized equally on every touchpoint.",
+    "chips": [
+      "Den Aroma",
+      "Perfona",
+      "Fidda",
+      "Barakah",
+      "Almaz Shoes",
+      "Zayyan",
+      "Savod",
+      "Arfadel"
+    ],
+    "quotes": [
+      {
+        "name": "Javohir Haqberdiyev",
+        "company": "Founder of Perfona",
+        "quote": "It turned out even better than I expected. I'm looking at the logo now and I'm enjoying it myself. What I liked was the trust. And the fact that it was delivered ahead of schedule was great. It's great that you shared the results quickly. Thanks a lot, aka!"
+      },
+      {
+        "name": "Nodirbek",
+        "company": "Founder of Barakah Restaurant",
+        "quote": "If you remember, 3 years ago you designed the logo for this brand. Thank you so much, it turned out great, everyone really praises it. Thanks a lot, Bakhtiyor aka! 🤝🏻😊"
+      }
+    ]
+  },
+  "process": {
+    "title": "How visual identity is developed — 7 days",
+    "steps": [
+      {
+        "title": "Brief and analysis",
+        "desc": "We study business goals, competitors and audience."
+      },
+      {
+        "title": "Visual concept",
+        "desc": "Colour palette, font pairings and graphic elements are proposed."
+      },
+      {
+        "title": "Application to carriers",
+        "desc": "The chosen style is applied to business card, uniform, letterhead, banner and SMM layouts."
+      },
+      {
+        "title": "Refinement and edits",
+        "desc": "Based on your feedback, layouts are brought to perfection."
+      },
+      {
+        "title": "File handover",
+        "desc": "AI, EPS, PDF and all print-ready files are delivered as a complete package."
+      }
+    ]
+  },
+  "audience": {
+    "fit": [
+      "Businesses with a logo but brand materials look different everywhere",
+      "Companies opening a new store, branch or office",
+      "Those who want to give clients an impression of reliable, premium service",
+      "Leaders who need clear visual rules for staff and print shops"
+    ],
+    "notFit": [
+      "Businesses without a logo yet — start with a logo or a comprehensive package",
+      "Those who need just one flyer or one-off advertising"
+    ]
+  },
+  "guarantees": [
+    "Contract: timeline, scope and delivered files are written down in advance",
+    "We do not move to the next stage until you approve",
+    "Not one concept — you choose from 3 directions",
+    "3 free naming revisions are included",
+    "Staged payment: you pay as you see the result"
+  ],
+  "related": [
+    {
+      "title": "Brandbook",
+      "desc": "Turning visual identity rules into an official corporate book of 60+ pages.",
+      "href": "/xizmatlar/brandbook",
+      "price": "24 000 000 UZS"
+    },
+    {
+      "title": "Packaging design",
+      "desc": "Professional packaging that stands out on the store shelf.",
+      "href": "/xizmatlar/qadoq-dizayni",
+      "price": "12 000 000 UZS"
+    },
+    {
+      "title": "Patent",
+      "desc": "We register your brand name and logo as a trademark.",
+      "href": "/xizmatlar/patent",
+      "price": "from 880 000 UZS"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much does visual identity cost and what is included?",
+      "a": "The visual identity service is 18 000 000 UZS. It includes a colour palette, typography, corporate patterns, 10+ practical carrier layouts and all print-ready vector files."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "The project development timeline is 7 days."
+    },
+    {
+      "q": "Which carriers can we choose?",
+      "a": "Depending on your business needs we agree on a list of layouts: for example, a menu and clothing for a restaurant, a folder and letterhead for a corporate service, a bag and signboard for retail."
+    },
+    {
+      "q": "Will it be ready for the print shop?",
+      "a": "Yes, every file is delivered in a professional format according to strict print shop requirements (cut lines, CMYK, safe zones)."
+    },
+    {
+      "q": "What is the difference between visual identity and a brandbook?",
+      "a": "Visual identity is the layouts themselves and their visual files. A brandbook is a 60+ page rules book showing how to use this style and what is prohibited."
+    }
+  ],
+  "finalCta": {
+    "title": "Let your brand look equally professional at every touchpoint.",
+    "lead": "In a consultation with a specialist we will determine for free which corporate layouts your business needs."
+  }
+}

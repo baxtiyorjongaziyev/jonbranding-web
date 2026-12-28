@@ -1,16 +1,13 @@
 import { Metadata } from 'next';
 import TopicLinks from '@/components/sections/topic-links';
 import { getDictionary, Locale } from '@/lib/dictionaries';
-import BrandbookClient from './brandbook-client';
 import ServiceLanding from '@/components/service-landing/service-landing';
 import RelatedSolutions from '@/components/service-landing/related-solutions';
-import { BRANDBOOK_PAGE } from '@/lib/service-pages/brandbook';
-import { BRANDBOOK_PAGE_RU } from '@/lib/service-pages/ru/brandbook';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
 import { fetchServiceWorks } from '@/lib/service-pages/works';
 import { pageTitle } from '@/lib/seo';
 import { fillServiceTokens } from '@/lib/service-pages/localized-facts';
-import LocalizedServiceFacts, { buildServiceFaqs } from '@/components/service-landing/localized-service-facts';
+import { getServicePage } from '@/lib/service-pages/i18n';
 
 export const revalidate = 86400;
 
@@ -18,12 +15,17 @@ type Props = {
   params: Promise<{ lang: string }>;
 };
 
+function toLocale(lang: string): Locale {
+  return (['uz', 'ru', 'en', 'zh'] as const).includes(lang as Locale) ? (lang as Locale) : 'uz';
+}
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { lang } = await props.params;
-  const dictionary = await getDictionary(lang as Locale);
+  const locale = toLocale(lang);
+  const dictionary = await getDictionary(locale);
   const metadata = dictionary.brandbookPage?.metadata;
   const currency = dictionary.serviceFacts?.currency ?? '';
-  const fill = (v: string) => fillServiceTokens(v, lang, 'brandbook', currency);
+  const fill = (v: string) => fillServiceTokens(v, locale, 'brandbook', currency);
 
   return {
     title: pageTitle(metadata?.title ? fill(metadata.title) : "Brendbuk ishlab chiqish | Brend qo'llanmasi"),
@@ -34,42 +36,27 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Page(props: Props) {
   const { lang } = await props.params;
-  const isRich = lang === 'uz' || lang === 'ru';
-  const content = lang === 'ru' ? BRANDBOOK_PAGE_RU : BRANDBOOK_PAGE;
+  const locale = toLocale(lang);
+  const content = getServicePage(locale, 'brandbook');
   const [dictionary, works] = await Promise.all([
-    getDictionary(lang as Locale),
-    isRich ? fetchServiceWorks(content.serviceKey, lang) : Promise.resolve([]),
+    getDictionary(locale),
+    fetchServiceWorks(content.serviceKey, locale),
   ]);
-
-  const fill = (v: string) => fillServiceTokens(v, lang, 'brandbook', dictionary.serviceFacts?.currency ?? '');
-  const facts = dictionary.brandbookPage.facts;
-  const labels = dictionary.serviceFacts;
-  const localizedFaqs = !isRich && facts && labels ? buildServiceFaqs(lang as Locale, 'brandbook', facts, labels) : undefined;
+  const fill = (v: string) => fillServiceTokens(v, locale, 'brandbook', dictionary.serviceFacts?.currency ?? '');
 
   return (
     <>
       <ServiceJsonLd
-        lang={lang as Locale}
+        lang={locale}
         path="/xizmatlar/brandbook"
         name={dictionary.header.brandbook}
         description={fill(dictionary.brandbookPage.metadata.description)}
-        faqs={isRich ? content.faqs : localizedFaqs}
-        faqLang={lang as Locale}
+        faqs={content.faqs}
+        faqLang={locale}
       />
-      {/* Uzbek-first: batafsil sahifa avval o'zbekchada. */}
-      {isRich ? (
-        <ServiceLanding content={content} works={works} lang={lang === 'ru' ? 'ru' : 'uz'}>
-          <RelatedSolutions lang={lang as Locale} topic="brandbook" />
-        </ServiceLanding>
-      ) : (
-        <>
-          <BrandbookClient lang={lang as Locale} translations={dictionary.brandbookPage} />
-          <RelatedSolutions lang={lang as Locale} topic="brandbook" />
-          {facts && labels && (
-            <LocalizedServiceFacts lang={lang as Locale} serviceId="brandbook" copy={facts} labels={labels} />
-          )}
-        </>
-      )}
+      <ServiceLanding content={content} works={works} lang={locale}>
+        <RelatedSolutions lang={locale} topic="brandbook" />
+      </ServiceLanding>
       <TopicLinks lang={lang} topic="brandbook" />
     </>
   );
