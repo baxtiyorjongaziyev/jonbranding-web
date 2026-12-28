@@ -1,12 +1,22 @@
 import type { FC } from 'react';
 import Link from 'next/link';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
+import type { Locale } from '@/lib/i18n/locale';
+import type { CalloutKind } from '@/lib/blog-callouts';
 import { parseInlineLinks, RAW_HTML, vimeoPlayerUrl } from '@/lib/blog-inline';
+import { ArticleCallout } from './article-callout';
 
 type Block = {
   _type?: string;
+  _key?: string;
   children?: Array<{ text?: string; marks?: string[] }>;
   markDefs?: Array<{ _key: string; _type: string; href?: string }> | null;
+  kind?: CalloutKind;
+  title?: string;
+  body?: string;
+  items?: string[];
+  headers?: string[];
+  rows?: Array<{ _key?: string; cells?: string[] }>;
 };
 
 const blockText = (block: Block) => (block.children ?? []).map((child) => child.text ?? '').join('');
@@ -20,14 +30,75 @@ function blockVideo(block: Block): { src: string; title: string } | null {
   return src ? { src, title: filled[0].text!.trim() } : null;
 }
 
-const components: PortableTextComponents = {
-  block: {
-    normal: ({ children, value }) => {
-      const video = blockVideo(value as Block);
-      return video ? <ArticleVideo {...video} /> : <p>{children}</p>;
+function buildComponents(lang: Locale): PortableTextComponents {
+  return {
+    block: {
+      normal: ({ children, value }) => {
+        const video = blockVideo(value as Block);
+        return video ? <ArticleVideo {...video} /> : <p>{children}</p>;
+      },
     },
-  },
-};
+    types: {
+      articleCallout: ({ value }) => {
+        const callout = value as Block;
+        return (
+          <ArticleCallout
+            kind={callout.kind ?? 'tip'}
+            title={callout.title}
+            body={callout.body}
+            items={callout.items}
+            lang={lang}
+          />
+        );
+      },
+      articleTable: ({ value }) => {
+        const table = value as Block;
+        const headers = table.headers ?? [];
+        const rows = table.rows ?? [];
+        if (!headers.length && !rows.length) return null;
+        return (
+          <div className="not-prose my-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+            <table className="w-full min-w-[420px] border-collapse text-left text-sm sm:text-[15px]">
+              {headers.length > 0 && (
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/80">
+                    {headers.map((header, idx) => (
+                      <th
+                        key={idx}
+                        scope="col"
+                        className="px-4 py-3 font-semibold text-[#0A0B0E] sm:px-5"
+                      >
+                        <InlineText text={header} />
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+              )}
+              <tbody className="divide-y divide-slate-200">
+                {rows.map((row, rowIdx) => (
+                  <tr key={row._key ?? rowIdx} className="align-top">
+                    {(row.cells ?? []).map((cell, cellIdx) => (
+                      <td
+                        key={cellIdx}
+                        className={
+                          cellIdx === 0
+                            ? 'px-4 py-3 font-medium text-[#0A0B0E] sm:px-5'
+                            : 'px-4 py-3 text-slate-700 sm:px-5'
+                        }
+                      >
+                        <InlineText text={cell} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      },
+    },
+  };
+}
 
 export const ArticleVideo: FC<{ src: string; title: string }> = ({ src, title }) => (
   <div className="relative my-8 aspect-video w-full overflow-hidden rounded-2xl bg-[#0A0B0E]">
@@ -44,10 +115,10 @@ export const ArticleVideo: FC<{ src: string; title: string }> = ({ src, title })
 );
 
 /** Sanity matni. Oddiy matnga tushib qolgan HTML bloklar o'quvchiga ko'rsatilmaydi. */
-export const ArticleBody: FC<{ value: Block[] }> = ({ value }) => (
+export const ArticleBody: FC<{ value: Block[]; lang?: Locale }> = ({ value, lang = 'uz' }) => (
   <PortableText
     value={value.filter((block) => block._type !== 'block' || !RAW_HTML.test(blockText(block))) as never}
-    components={components}
+    components={buildComponents(lang)}
   />
 );
 

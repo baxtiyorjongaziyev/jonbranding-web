@@ -41,7 +41,86 @@ export const post = defineType({
       name: 'content',
       title: 'Content',
       type: 'array',
-      of: [{ type: 'block' }, { type: 'image' }]
+      of: [
+        { type: 'block' },
+        { type: 'image' },
+        {
+          type: 'object',
+          name: 'articleCallout',
+          title: 'Callout Block',
+          fields: [
+            defineField({
+              name: 'kind',
+              title: 'Type',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Amaliy maslahat (Tip)', value: 'tip' },
+                  { title: 'Amaliy misol (Example)', value: 'example' },
+                  { title: 'Asosiy xulosa (Takeaway)', value: 'takeaway' },
+                  { title: 'Tekshiruv ro‘yxati (Checklist)', value: 'checklist' },
+                  { title: 'Muhim ogohlantirish (Warning)', value: 'warning' },
+                ],
+              },
+              initialValue: 'tip',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({ name: 'title', title: 'Sarlavha (ixtiyoriy)', type: 'string' }),
+            defineField({ name: 'body', title: 'Matn', type: 'text', rows: 3 }),
+            defineField({
+              name: 'items',
+              title: 'Ro‘yxat bandlari',
+              type: 'array',
+              of: [{ type: 'string' }],
+            }),
+          ],
+          preview: {
+            select: { title: 'title', subtitle: 'body', kind: 'kind' },
+            prepare: ({ title, subtitle, kind }) => ({
+              title: title || `[${kind || 'tip'}]`,
+              subtitle,
+            }),
+          },
+        },
+        {
+          type: 'object',
+          name: 'articleTable',
+          title: 'Comparison Table',
+          fields: [
+            defineField({
+              name: 'headers',
+              title: 'Ustun sarlavhalari',
+              type: 'array',
+              of: [{ type: 'string' }],
+            }),
+            defineField({
+              name: 'rows',
+              title: 'Qatorlar',
+              type: 'array',
+              of: [
+                {
+                  type: 'object',
+                  name: 'articleTableRow',
+                  fields: [
+                    defineField({
+                      name: 'cells',
+                      title: 'Kataklar',
+                      type: 'array',
+                      of: [{ type: 'string' }],
+                    }),
+                  ],
+                },
+              ],
+            }),
+          ],
+          preview: {
+            select: { headers: 'headers' },
+            prepare: ({ headers }) => ({
+              title: Array.isArray(headers) ? headers.filter(Boolean).join(' | ') : 'Jadval',
+            }),
+          },
+        },
+      ]
     }),
     defineField({
       name: 'image',

@@ -32,6 +32,7 @@ import FreeOffer from '@/components/sections/free-offer';
 import { articleMagnet } from '@/lib/article-magnet';
 import { splitBlocksAtHeading, splitHtmlAtHeading } from '@/lib/article-split';
 import { ArticleBody, InlineText } from '@/components/blog/article-body';
+import { BlogAuthorBox } from '@/components/blog/blog-author-box';
 import { BlogPostCta } from '@/components/blog/blog-post-cta';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
 import { plainInline } from '@/lib/blog-inline';
@@ -323,8 +324,8 @@ export default async function BlogPostPage(props: Props) {
         {contentParts.map((part, index) => (
           <Fragment key={index}>
             {index > 0 && magnet}
-            <div className="prose prose-lg max-w-none [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#0A0B0E] [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-[#0A0B0E] [&_p]:text-slate-700 [&_p]:leading-relaxed [&_p]:mb-4 [&_blockquote]:border-l-2 [&_blockquote]:border-[#2554FF] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]">
-              <ArticleBody value={part} />
+            <div className="prose prose-lg max-w-none [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#0A0B0E] [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-[#0A0B0E] [&_p]:text-slate-700 [&_p]:leading-relaxed [&_p]:mb-4 [&_blockquote]:rounded-xl [&_blockquote]:border [&_blockquote]:border-slate-200 [&_blockquote]:bg-slate-50/70 [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:italic [&_blockquote]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]">
+              <ArticleBody value={part} lang={safeLang} />
             </div>
           </Fragment>
         ))}
@@ -386,6 +387,12 @@ export default async function BlogPostPage(props: Props) {
             </ol>
           </aside>
         )}
+
+        <BlogAuthorBox
+          lang={safeLang}
+          authorName={post.author}
+          copy={dictionary.blogPost}
+        />
 
         <BlogPostCta
           lang={safeLang}

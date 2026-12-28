@@ -5,7 +5,7 @@ import markdownIndex from '@/lib/blog-markdown-index.json';
 import { buildPrompt, generateArticle, parseArticle } from './generate';
 import { pingIndexNow } from './indexing';
 import { markdownToPortableText } from './portable-text';
-import { checkArticleQuality, type GeneratedArticle } from './quality';
+import { calculateSlopScore, checkArticleQuality, type GeneratedArticle } from './quality';
 import { sampleArticle } from './test-article';
 import { allTopics, isDuplicateTopic, pickTopic, TOPIC_CLUSTERS, topicFromTitle } from './topics';
 
@@ -90,9 +90,41 @@ describe('quality gate', () => {
   it('flags translation calques and Cyrillic', () => {
     const calques = 'Bugungi kunda logotip muhim rol o‘ynaydi. Shuni ta’kidlash joizki, zamonaviy dunyoda hammasi o‘zgardi.';
     expect(codes(goodArticle({ content: `${goodArticle().content}\n\n${calques}` }))).toContain('CALQUE');
+    expect(codes(goodArticle({ content: `${goodArticle().content}\n\nBu yechim brendni yangi bosqichga olib chiqadi.` }))).toContain('CALQUE');
     expect(codes(goodArticle({ content: `${goodArticle().content}\n\nЛоготип.` }))).toContain('NOT_LATIN');
     const english = `${'A logo is the face of a brand and the team draws sketches before choosing a direction. '.repeat(120)}[x](${HREF})`;
     expect(codes(goodArticle({ content: english, faq: [] }))).toContain('NOT_UZBEK');
+  });
+
+  it('enforces the 7-step anti-slop SEO checks and computes slop score', () => {
+    const slopTitle = codes(goodArticle({ title: 'Brending sirlarini ochish: mukammal qo‘llanma' }));
+    expect(slopTitle).toContain('SLOP_TITLE');
+
+    const fluffIntro = codes(
+      goodArticle({
+        content: goodArticle().content.replace(/^[^\n]+/, 'Bugungi kunda har bir biznes logotipga ega bo‘lishi kerak, chunki bozor tez o‘zgarmoqda va xaridorlar sifatli dizaynni izlaydi, shuning uchun to‘g‘ri tanlov qilish kerak.'),
+      }),
+    );
+    expect(fluffIntro).toEqual(expect.arrayContaining(['INTRO_FLUFF', 'CALQUE']));
+
+    const wall = `${'Toshkentda tadbirkorlar logotip tanlashda rang, shrift va bosma talablarini hisobga oladi. '.repeat(12)}`;
+    expect(codes(goodArticle({ content: `${goodArticle().content}\n\n${wall}` }))).toContain('WALL_OF_TEXT');
+
+    const badHeading = codes(goodArticle({ content: `${goodArticle().content}\n\n## Xulosa\n\nQisqa yakun.` }));
+    expect(badHeading).toContain('SLOP_HEADING');
+
+    const statementOnly = goodArticle({
+      content: goodArticle().content.replaceAll('?', '.'),
+    });
+    expect(codes(statementOnly)).toContain('H2_QUESTIONS');
+
+    const missingRelated = checkArticleQuality(goodArticle(), {
+      serviceHref: HREF,
+      relatedPostHrefs: ['/blog/kichik-biznes-uchun-logo-xatolari'],
+    });
+    expect(missingRelated.map((i) => i.code)).toContain('NO_RELATED_POST_LINK');
+    expect(calculateSlopScore(missingRelated)).toBeGreaterThan(0);
+    expect(calculateSlopScore([])).toBe(0);
   });
 });
 
@@ -177,11 +209,12 @@ describe('generation helpers', () => {
 
   it('converts markdown with headings, lists, bold and links', () => {
     const blocks = markdownToPortableText('# H1\n\nJavob **qalin** va [logotip](/xizmatlar/logo-dizayni).\n\n## Savol?\n\n- bir\n- ikki\n\n1. birinchi');
-    expect(blocks.map((b) => b.style)).toEqual(['normal', 'h2', 'normal', 'normal', 'normal']);
-    expect(blocks[0].markDefs[0].href).toBe('/xizmatlar/logo-dizayni');
-    expect(blocks[0].children.some((c) => c.marks.includes('strong'))).toBe(true);
-    expect(blocks.slice(2).map((b) => b.listItem)).toEqual(['bullet', 'bullet', 'number']);
-    expect(blocks.slice(2).map((b) => b.children.map((c) => c.text).join(''))).toEqual(['bir', 'ikki', 'birinchi']);
+    const textBlocks = blocks.filter((b) => b._type === 'block');
+    expect(textBlocks.map((b) => b.style)).toEqual(['normal', 'h2', 'normal', 'normal', 'normal']);
+    expect(textBlocks[0].markDefs[0].href).toBe('/xizmatlar/logo-dizayni');
+    expect(textBlocks[0].children.some((c) => c.marks.includes('strong'))).toBe(true);
+    expect(textBlocks.slice(2).map((b) => b.listItem)).toEqual(['bullet', 'bullet', 'number']);
+    expect(textBlocks.slice(2).map((b) => b.children.map((c) => c.text).join(''))).toEqual(['bir', 'ikki', 'birinchi']);
   });
 
   // Bir marta tozalash yetmaydi: ichki teg o'chsa, tashqi bo'laklar yangi teg bo'lib yig'iladi.
@@ -191,17 +224,23 @@ describe('generation helpers', () => {
     '<<b>script>alert(1)</script >',
     '<script>alert(1)</script\t\n bar>',
   ])('leaves no HTML behind when tags are nested: %s', (html) => {
-    const text = markdownToPortableText(`Boshi ${html} oxiri`).flatMap((block) => block.children.map((child) => child.text)).join('');
+    const text = markdownToPortableText(`Boshi ${html} oxiri`)
+      .filter((block) => block._type === 'block')
+      .flatMap((block) => block.children.map((child) => child.text))
+      .join('');
     expect(text).not.toMatch(/<\/?[a-z]/i);
     expect(text.startsWith('Boshi ') && text.endsWith('oxiri')).toBe(true);
   });
 
   // Den Aroma keysida iframe, script va tugma HTML'i ekranda kod bo'lib chiqqan edi.
-  it('never turns HTML, code ticks or GitHub alerts into visible text', () => {
+  it('never turns HTML, code ticks or GitHub alerts into visible text, and parses callouts', () => {
     const blocks = markdownToPortableText(
       'Boshi.\n\n<div style="padding:56% 0 0 0"><iframe src="https://player.vimeo.com/video/1"></iframe></div>\n<script src="x.js"></script>\n<button onclick="go()">Bosing</button>\n\n> [!TIP]\n> `.uz` domenini oling.\n\n5 < 7 va 9 > 3',
     );
-    expect(blocks.map((b) => b.children.map((c) => c.text).join(''))).toEqual(['Boshi.', '.uz domenini oling.', '5 < 7 va 9 > 3']);
+    expect(blocks).toHaveLength(3);
+    expect(blocks[0]._type === 'block' && blocks[0].children.map((c) => c.text).join('')).toBe('Boshi.');
+    expect(blocks[1]).toMatchObject({ _type: 'articleCallout', kind: 'tip', body: '.uz domenini oling.' });
+    expect(blocks[2]._type === 'block' && blocks[2].children.map((c) => c.text).join('')).toBe('5 < 7 va 9 > 3');
   });
 });
 
@@ -266,14 +305,20 @@ describe('Gemini model zaxirasi', () => {
 describe('markdownToPortableText — blog migration features', () => {
   it('keeps a stray opening bracket out of the link text', () => {
     const [block] = markdownToPortableText('Qarang [[logotip](/xizmatlar/logo-dizayni)].');
+    expect(block._type).toBe('block');
+    if (block._type !== 'block') return;
     expect(block.markDefs.map((def) => def.href)).toEqual(['/xizmatlar/logo-dizayni']);
     expect(block.children.map((child) => child.text)).toEqual(['Qarang [', 'logotip', '].']);
   });
 
-  it('handles quotes, italics, h4, nested lists, tables and skips comments/rules', () => {
+  it('handles quotes, italics, h4, nested lists, callouts, real tables and skips comments/rules', () => {
     const md = [
       '<!-- real-cases -->',
       '> **Misol.** Matn *kursiv* bilan.',
+      '',
+      '> [!CHECKLIST]',
+      '> - Nomni patent bazasida tekshiring',
+      '> - Domen bo‘shligini ko‘ring',
       '',
       '#### Kichik sarlavha',
       '- bir',
@@ -287,14 +332,22 @@ describe('markdownToPortableText — blog migration features', () => {
       'Oxiri.',
     ].join('\n');
     const blocks = markdownToPortableText(md);
-    const plain = (b: (typeof blocks)[number]) => b.children.map((c) => c.text).join('');
-    expect(blocks[0].style).toBe('blockquote');
-    expect(blocks[0].children.some((c) => c.marks.includes('em'))).toBe(true);
-    expect(blocks[1].style).toBe('h4');
-    expect(blocks[3]).toMatchObject({ listItem: 'bullet', level: 2 });
-    expect(plain(blocks[4])).toBe('Muddat; Oddiy: 7 oy; Tezkor: 10 kun');
-    expect(blocks[4].listItem).toBe('bullet');
-    expect(plain(blocks[5])).toBe('Oxiri.');
-    expect(blocks).toHaveLength(6);
+    const plain = (b: (typeof blocks)[number]) => (b._type === 'block' ? b.children.map((c) => c.text).join('') : '');
+    expect(blocks[0]._type === 'block' && blocks[0].style).toBe('blockquote');
+    expect(blocks[0]._type === 'block' && blocks[0].children.some((c) => c.marks.includes('em'))).toBe(true);
+    expect(blocks[1]).toMatchObject({
+      _type: 'articleCallout',
+      kind: 'checklist',
+      items: ['Nomni patent bazasida tekshiring', 'Domen bo‘shligini ko‘ring'],
+    });
+    expect(blocks[2]._type === 'block' && blocks[2].style).toBe('h4');
+    expect(blocks[4]).toMatchObject({ _type: 'block', listItem: 'bullet', level: 2 });
+    expect(blocks[5]).toMatchObject({
+      _type: 'articleTable',
+      headers: ['', 'Oddiy', 'Tezkor'],
+      rows: [expect.objectContaining({ cells: ['**Muddat**', '7 oy', '10 kun'] })],
+    });
+    expect(plain(blocks[6])).toBe('Oxiri.');
+    expect(blocks).toHaveLength(7);
   });
 });

@@ -1,3 +1,10 @@
+## 2026-12-28 — Blog 7-qadamli Anti-Slop SEO tizimi, Callout/Jadval/Author Box va `seo-blog-writer` skilli (Antigravity)
+- **Blog avtomati (`src/lib/blog-autopilot/` va `src/app/api/blog-agent/route.ts`):** 7 qadamli anti-slop SEO tekshiruvlari (`SLOP_TITLE`, `INTRO_FLUFF`, `WALL_OF_TEXT`, `NO_STRUCTURE`, `SLOP_HEADING`, `H2_QUESTIONS`, `NO_RELATED_POST_LINK`, qat'iy `MAX_CALQUES = 0` va `calculateSlopScore`), klaster bo'yicha inline ichki blog havolalari hamda `buildPrompt` yangilandi.
+- **Portable Text va Sanity (`portable-text.ts`, `src/sanity/schemaTypes/post.ts`):** `> [!TIP]` / `[!EXAMPLE]` / `[!TAKEAWAY]` / `[!CHECKLIST]` / `[!WARNING]` callout bloklari va Markdown jadvallari endi haqiqiy strukturali `articleCallout` va `articleTable` bloklariga aylanadi.
+- **Blog UI va Markdown (`article-callout.tsx`, `blog-author-box.tsx`, `article-body.tsx`, `blog-posts.ts`, `blog/[slug]/page.tsx`):** barcha blog maqolalarida Baxtiyorjon Gaziyevning real portreti (`/images/team/baxtiyorjon.webp`) va `company-facts.ts` asosidagi tasdiqlangan tajribasi bilan `BlogAuthorBox`, qayta ishlatiladigan callout kartochkalar va responsive taqqoslash jadvallari (4 tilda: `uz/ru/en/zh`, 1440/1440 kalit sinxron) qo'shildi.
+- **Skill:** `.agents/skills/seo-blog-writer/SKILL.md` — 7 qadamli anti-slop SEO blog yozish standarti va o'zbekcha AI-slop so'zlar lug'ati yaratildi.
+- **Tekshiruv:** 8 ta blog test fayli (95/95 test), `eslint` (16 fayl, 0 xato), `tsc --noEmit --typeRoots ./node_modules/@types` (0 xato), `impeccable/scripts/detect.mjs` (0 buzilish), `verify:fast` i18n parity (1440 kalit × 4 til) va `next build` kompilyatsiya yashil.
+
 ## 2026-11-29 — PR #412 quality follow-up
 - Removed duplicated package code: canonical prices, stable IDs and service membership in sales-content/packages.ts; locale text in sales-content/package-labels/*.json. Arboun amount shared by product book, pricing engine and KP builder.
 - Fixed analyzer findings without disabling rules. Package quotes retain discounts with standalone add-ons; starting-price remainders show estimates, extra classes are whole counts and charged per search; promo codes use the central allowlist.
