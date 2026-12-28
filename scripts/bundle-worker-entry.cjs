@@ -3,16 +3,21 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const ts = require('typescript');
 
-// OpenNext already calls this import only when its middleware cannot answer.
-// Give Wrangler an explicit ES module rule so it does not inline the entire
-// Next server into the entry module that handles every homepage request.
+// The outer security worker can serve a public template before OpenNext runs.
+// Keep the middleware out of that path and preserve the adapter's own lazy
+// server import. Reject adapter changes instead of silently losing a handler.
 function workerEntry(source) {
   const dynamicImport = /import\((['"])\.\/server-functions\/default\/handler\.mjs\1\)/g;
-  if (source.match(dynamicImport)?.length !== 1) {
-    throw new Error('Expected one dynamic OpenNext server import. Check the adapter before deploying.');
+  const middleware = /import\s*\{\s*handler as middlewareHandler\s*\}\s*from\s*(['"])\.\/middleware\/handler\.mjs\1;/g;
+  const fetchEntry = /async fetch\(request, env, ctx\) \{/g;
+  if ([dynamicImport, middleware, fetchEntry].some(pattern => source.match(pattern)?.length !== 1)) {
+    throw new Error('Unexpected OpenNext worker structure. Check the adapter before deploying.');
   }
   // The entry is generated one directory below the original worker.js.
-  return source.replace(/(from\s+['"])\.\//g, '$1../').replace(dynamicImport, 'import("./fallback.js")');
+  return source.replace(middleware, '')
+    .replace(/(from\s+['"])\.\//g, '$1../')
+    .replace(fetchEntry, '$&\n        const { handler: middlewareHandler } = await import("./middleware-lazy.js");')
+    .replace(dynamicImport, 'import("./fallback.js")');
 }
 
 function bundleWorkerEntry(root) {
@@ -25,24 +30,33 @@ function bundleWorkerEntry(root) {
   fs.mkdirSync(entry, { recursive: true });
 
   // Additional modules go to the runtime verbatim. Use Wrangler's normal
-  // Node.js compatibility transforms on the server first. No deployment,
+  // Node.js compatibility transforms on each lazy module. No deployment,
   // secrets, asset bindings, routes or triggers belong in this dry run.
-  const settings = path.join(output, 'bundle-server.json');
-  fs.writeFileSync(settings, JSON.stringify({
-    name: 'server-module-build',
-    main: 'fallback.mjs',
-    compatibility_date: config.compatibility_date,
-    compatibility_flags: config.compatibility_flags,
-    minify: config.minify,
-    upload_source_maps: false,
-  }));
-  fs.writeFileSync(path.join(output, 'fallback.mjs'),
-    'export { handler } from "./server-functions/default/handler.mjs";\nexport default {};\n');
   const cli = path.join(path.dirname(require.resolve('wrangler/package.json')), 'bin/wrangler.js');
-  execFileSync(process.execPath, [cli, 'deploy', '--dry-run', '--config', settings, '--outdir', entry], {
-    stdio: 'inherit', windowsHide: true, cwd: root,
-  });
-  if (!fs.statSync(path.join(entry, 'fallback.js')).size) throw new Error('Empty OpenNext server module');
+  for (const [name, handler] of [
+    ['fallback', './server-functions/default/handler.mjs'],
+    ['middleware-lazy', './middleware/handler.mjs'],
+  ]) {
+    const settings = path.join(output, 'bundle-' + name + '.json');
+    const main = name + '.mjs';
+    fs.writeFileSync(settings, JSON.stringify({
+      name: name + '-module-build',
+      main,
+      compatibility_date: config.compatibility_date,
+      compatibility_flags: config.compatibility_flags,
+      minify: config.minify,
+      upload_source_maps: false,
+    }));
+    fs.writeFileSync(path.join(output, main),
+      'export { handler } from "' + handler + '";\nexport default {};\n');
+    const dest = path.join(output, 'bundle-' + name);
+    execFileSync(process.execPath, [cli, 'deploy', '--dry-run', '--config', settings, '--outdir', dest], {
+      stdio: 'inherit', windowsHide: true, cwd: root,
+    });
+    const built = path.join(dest, name + '.js');
+    if (!fs.statSync(built).size) throw new Error('Empty OpenNext module: ' + name);
+    fs.copyFileSync(built, path.join(entry, name + '.js'));
+  }
   fs.writeFileSync(path.join(entry, 'worker.js'), source);
   return entry;
 }

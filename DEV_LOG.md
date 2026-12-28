@@ -1,3 +1,9 @@
+## 2026-12-28 — Bosh sahifada Worker ishga tushishi
+
+- #580 chiqarilgandan keyingi 964 ms qiymat sakkizta yangi ulanishning medianasi. Uni belgilagan ikki AMS so‘rovida ulanish o‘rtacha 263 ms, 103 gacha 138 ms va 103 dan 200 gacha 563 ms oldi. Har ikkala shablon keshdan olindi. Bir xil ulanishdagi keyingi sinovda bevosita statik fayl 191 ms, bosh sahifa 930 ms va takroriy so‘rov 162 ms oldi. Bu raqamlar hamma kechikish sababini bir xizmatga bog‘lash uchun yetarli emas.
+- Tayyor shablon uchun OpenNext middleware yuklanmaydi. Keshda javob bo‘lmasa, OpenNext o‘zining avvalgi tekshiruvlarini bajaradi. Mahalliy Wrangler sinovida birinchi modul 676 832 baytdan 62 416 baytga qisqardi. Modulning birinchi fetch so‘rovi va keyingi so‘rovlar Server-Timing orqali ajratiladi. Bu belgi brauzer yoki TCP ulanishini aniqlamaydi.
+- Mahalliy Miniflare sinovida to‘rt til, til yo‘naltirishi, narxlar, portfolio, admin sahifasi va formaga GET rad etilishi tekshirildi. Tayyor shablon bor holatda ikkala qo‘shimcha modul ham yuklanmadi. Kesh muddati, sessiya himoyasi va cheklovlar saqlandi.
+
 ## 2026-12-28 — Early Hints va takroriy ulanish
 
 - Bir xil HTTP/2 ulanishlarida faqat User-Agent almashgan sinovda Chromium sarlavhasi bilan 8/8, umumiy diagnostika sarlavhasi bilan 0/8 marta 103 qaytdi. 103 va 200 javoblarida bir xil to‘rtta CSS fayli bor edi. Alohida Chromium sinovi ham oraliq javobni qayd etdi.
