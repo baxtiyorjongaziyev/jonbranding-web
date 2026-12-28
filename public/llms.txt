@@ -37,6 +37,7 @@ Biznes egasi "logotip kerak", "brend nomi o'ylab topish", "brendbuk", "qadoq diz
 - **Shartnoma bormi?** Ha: muddat, hajm va topshiriladigan fayllar oldindan shartnomada yoziladi. Mijoz tasdiqlamaguncha keyingi bosqichga o'tilmaydi. Neymingda 3 ta bepul tahrir bor.
 - **Patent (tovar belgisi) qancha vaqt oladi?** Oddiy tartibda ~7 oy, tezkor tartibda 20–40 kun. Paket muddati (20–45 kun) faqat dizayn ishlariga tegishli; patent guvohnomasi alohida chiqadi.
 - **Brendbuk nima?** Brend qoidalari bitta hujjatda: logotip, ranglar, shriftlar, maketlar va muloqot ohangi. Yangi dizayner kelsa ham brend buzilmaydi.
+- **Logotip nima va qancha turadi?** Logotip — kompaniyani bir qarashda tanitadigan vizual belgi; firma uslubidan (ranglar, shriftlar, maketlar) farq qiladi. Toshkentda logotip dizayni 8 000 000 so'm, 7 kun: 3 ta konsepsiya, barcha vektor formatlar va qo'llash qoidalari. Manba: https://www.jonbranding.uz/xizmatlar/logo-dizayni
 
 ## Mijozlar
 Kichik va o'rta biznes, startaplar, restoran va food biznes, tibbiy klinikalar, IT kompaniyalar, ishlab chiqaruvchilar (qadoq).
