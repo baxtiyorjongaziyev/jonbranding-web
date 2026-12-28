@@ -10,6 +10,7 @@ import { trackEvent } from '@/lib/analytics';
 import FreeOffer from '@/components/sections/free-offer';
 import { ServiceLeadForm } from './service-lead-form';
 import type { ServicePageContent, ServiceWork } from './types';
+import { formatServicePrice, getServiceLandingCopy, type ServiceLang } from './ui-copy';
 
 const mono = { fontFamily: 'var(--font-mono), "JetBrains Mono", monospace', letterSpacing: '0.12em' } as const;
 const h2Style = { fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '-0.03em', lineHeight: 1.1 } as const;
@@ -34,9 +35,9 @@ const btnBase =
  * shu xizmat bo'yicha qilingan ishni ham ko'radi. Mobilda uchta kichik kartochka,
  * desktopda bitta katta va ikkita kichik.
  */
-const HeroWorks: FC<{ works: ServiceWork[]; lang: 'uz' | 'ru' }> = ({ works, lang }) => (
+const HeroWorks: FC<{ works: ServiceWork[]; lang: ServiceLang; label: string }> = ({ works, lang, label }) => (
   <figure className="mt-12 lg:mt-0" data-service-hero-works="">
-    <figcaption className="mb-3 text-[11px] uppercase text-neutral-400" style={mono}>{lang === 'ru' ? 'Примеры работ' : 'Ishlarimizdan'}</figcaption>
+    <figcaption className="mb-3 text-[11px] uppercase text-neutral-400" style={mono}>{label}</figcaption>
     <ul className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-2">
       {works.map((work, i) => (
         <li key={work.slug} className={i === 0 ? 'lg:col-span-2' : undefined}>
@@ -63,8 +64,9 @@ const HeroWorks: FC<{ works: ServiceWork[]; lang: 'uz' | 'ru' }> = ({ works, lan
  * hero → muammo → xizmat nima → tarkib → dalil → jarayon → kimga mos →
  * kafolatlar → keyingi xizmatlar → FAQ → ariza.
  */
-export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWork[]; children?: ReactNode; lang?: 'uz' | 'ru' }> = ({ content: c, works = [], children, lang = 'uz' }) => {
-  const priceText = lang === 'ru' ? (c.priceFrom ? 'от ' : '') + c.price + ' сум' : `${c.price} so‘m${c.priceFrom ? 'dan' : ''}`;
+export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWork[]; children?: ReactNode; lang?: ServiceLang }> = ({ content: c, works = [], children, lang = 'uz' }) => {
+  const copy = getServiceLandingCopy(lang);
+  const priceText = formatServicePrice(c.price, c.priceFrom, lang);
   const formRef = useRef<HTMLDivElement | null>(null);
   const phoneRef = useRef<HTMLInputElement | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -97,17 +99,17 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
 
             <dl className="mt-8 flex flex-wrap items-baseline gap-x-10 gap-y-4 border-t border-neutral-200 pt-6">
               <div>
-                <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{lang === 'ru' ? 'Стоимость' : 'Narxi'}</dt>
+                <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{copy.priceLabel}</dt>
                 <dd className="mt-1 text-3xl font-bold tracking-tight">{priceText}</dd>
               </div>
               {c.duration ? (
                 <div>
-                  <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{lang === 'ru' ? 'Срок' : 'Muddat'}</dt>
+                  <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{copy.durationLabel}</dt>
                   <dd className="mt-1 text-3xl font-bold tracking-tight">{c.duration}</dd>
                 </div>
               ) : null}
               <div>
-                <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{lang === 'ru' ? 'Формат' : 'Formati'}</dt>
+                <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{copy.formatLabel}</dt>
                 <dd className="mt-1 text-base font-semibold text-neutral-800">{c.hero.format}</dd>
               </div>
             </dl>
@@ -117,12 +119,12 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
                 {c.hero.primaryCta}
               </button>
               <button type="button" onClick={toContent} className={`${btnBase} border border-neutral-300 text-neutral-900 hover:bg-neutral-50`}>
-                {lang === 'ru' ? 'Что входит в услугу' : 'Xizmat tarkibini ko‘rish'}
+                {copy.viewContents}
               </button>
             </div>
             {c.hero.note ? <p className="mt-6 max-w-[58ch] text-xs leading-relaxed text-neutral-500">{c.hero.note}</p> : null}
           </div>
-          {works.length ? <HeroWorks works={works} lang={lang} /> : null}
+          {works.length ? <HeroWorks works={works} lang={lang} label={copy.worksLabel} /> : null}
         </div>
       </section>
 
@@ -134,7 +136,7 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
 
       {/* 2. MUAMMO */}
       <Section className="border-y border-neutral-200/80 bg-neutral-50">
-        <Eyebrow>{lang === 'ru' ? 'Проблема' : 'Muammo'}</Eyebrow>
+        <Eyebrow>{copy.problem}</Eyebrow>
         <h2 className="max-w-3xl font-bold" style={h2Style}>{c.problem.title}</h2>
         <p className="mt-5 max-w-2xl text-neutral-600" style={{ fontSize: 16, lineHeight: 1.65 }}>{c.problem.intro}</p>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -155,14 +157,14 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <Eyebrow>{lang === 'ru' ? 'Об услуге' : 'Xizmat haqida'}</Eyebrow>
+            <Eyebrow>{copy.aboutService}</Eyebrow>
             <h2 className="font-bold" style={h2Style}>{c.whatIs.title}</h2>
             {c.whatIs.paragraphs.map((p) => (
               <p key={p} className="mt-5 text-neutral-600" style={{ fontSize: 16, lineHeight: 1.7 }}>{p}</p>
             ))}
           </div>
           <div className="self-start rounded-3xl border border-neutral-200 p-6 sm:p-8">
-            <p className="text-[11px] font-semibold uppercase text-neutral-400" style={mono}>{lang === 'ru' ? 'Что не входит в услугу' : 'Bu xizmat emas'}</p>
+            <p className="text-[11px] font-semibold uppercase text-neutral-400" style={mono}>{copy.notIncluded}</p>
             <ul className="mt-4 space-y-3">
               {c.whatIs.isNot.map((item) => (
                 <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-neutral-700">
@@ -177,7 +179,7 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
 
       {/* 4. TARKIB */}
       <Section id="tarkib" className="bg-neutral-50 border-y border-neutral-200/80">
-        <Eyebrow>{lang === 'ru' ? 'Что вы получите' : 'Nimalar olasiz'}</Eyebrow>
+        <Eyebrow>{copy.whatYouGet}</Eyebrow>
         <h2 className="max-w-3xl font-bold" style={h2Style}>{c.deliverables.title}</h2>
         <p className="mt-5 max-w-2xl text-neutral-600" style={{ fontSize: 16, lineHeight: 1.65 }}>{c.deliverables.lead}</p>
         <div className="mt-12 grid gap-4 md:grid-cols-2">
@@ -208,7 +210,7 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
       {c.proof ? (
         <section className="bg-black px-5 py-24 text-white sm:px-8 md:py-32">
           <div className="mx-auto max-w-5xl">
-            <Eyebrow light>{lang === 'ru' ? 'Результаты' : 'Natijalar'}</Eyebrow>
+            <Eyebrow light>{copy.results}</Eyebrow>
             <h2 className="max-w-3xl font-bold text-white" style={h2Style}>{c.proof.title}</h2>
             <p className="mt-5 max-w-2xl text-neutral-400" style={{ fontSize: 16, lineHeight: 1.65 }}>{c.proof.lead}</p>
             {c.proof.chips ? (
@@ -244,7 +246,7 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
 
       {/* 6. JARAYON */}
       <Section>
-        <Eyebrow>{lang === 'ru' ? 'Этапы работы' : 'Jarayon'}</Eyebrow>
+        <Eyebrow>{copy.process}</Eyebrow>
         <h2 className="max-w-3xl font-bold" style={h2Style}>{c.process.title}</h2>
         <ol className="mt-12 border-b border-neutral-200">
           {c.process.steps.map((step, i) => (
@@ -266,7 +268,7 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
       <Section className="bg-neutral-50 border-y border-neutral-200/80">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8">
-            <p className="text-[11px] font-semibold uppercase text-blue-700" style={mono}>{lang === 'ru' ? 'Подходит вам, если' : 'Sizga mos, agar'}</p>
+            <p className="text-[11px] font-semibold uppercase text-blue-700" style={mono}>{copy.fit}</p>
             <ul className="mt-5 space-y-3">
               {c.audience.fit.map((item) => (
                 <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-neutral-700">
@@ -277,7 +279,7 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
             </ul>
           </div>
           <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8">
-            <p className="text-[11px] font-semibold uppercase text-neutral-400" style={mono}>{lang === 'ru' ? 'Пока не нужно, если' : 'Hozircha kerak emas, agar'}</p>
+            <p className="text-[11px] font-semibold uppercase text-neutral-400" style={mono}>{copy.notFit}</p>
             <ul className="mt-5 space-y-3">
               {c.audience.notFit.map((item) => (
                 <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-neutral-600">
@@ -289,7 +291,7 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
           </div>
         </div>
         <div className="mt-4 rounded-3xl bg-neutral-950 p-6 text-white sm:p-8">
-          <p className="text-[11px] font-semibold uppercase text-blue-300" style={mono}>{lang === 'ru' ? 'Гарантии' : 'Kafolatlar'}</p>
+          <p className="text-[11px] font-semibold uppercase text-blue-300" style={mono}>{copy.guarantees}</p>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {c.guarantees.map((g) => (
               <li key={g} className="flex gap-3 text-[15px] leading-relaxed text-neutral-200">
@@ -304,8 +306,8 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
       {/* 8. KEYINGI XIZMATLAR */}
       {c.related?.length ? (
         <Section>
-          <Eyebrow>{lang === 'ru' ? 'Следующий шаг' : 'Keyingi qadam'}</Eyebrow>
-          <h2 className="max-w-3xl font-bold" style={h2Style}>{lang === 'ru' ? 'Часто заказывают вместе' : 'Ko‘pincha birga olinadi'}</h2>
+          <Eyebrow>{copy.nextStep}</Eyebrow>
+          <h2 className="max-w-3xl font-bold" style={h2Style}>{copy.oftenTogether}</h2>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {c.related.map((r) => (
               <Link key={r.href} href={getLocalizedPath(lang, r.href)} className="group flex flex-col rounded-3xl border border-neutral-200 p-6 transition-colors hover:border-neutral-400">
@@ -323,8 +325,8 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
 
       {/* 9. FAQ */}
       <Section className={c.related?.length ? 'border-t border-neutral-200/80' : ''}>
-        <Eyebrow>FAQ</Eyebrow>
-        <h2 className="font-bold" style={h2Style}>{lang === 'ru' ? 'Частые вопросы' : 'Ko‘p beriladigan savollar'}</h2>
+        <Eyebrow>{copy.faqEyebrow}</Eyebrow>
+        <h2 className="font-bold" style={h2Style}>{copy.faqTitle}</h2>
         <div className="mt-12 space-y-4">
           {c.faqs.map((faq, i) => {
             const open = openFaq === i;
@@ -350,13 +352,13 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
       <section className="bg-neutral-950 px-5 py-24 text-white sm:px-8 md:py-32">
         <div className="mx-auto grid max-w-5xl items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <Eyebrow light>{lang === 'ru' ? 'Следующий шаг' : 'Keyingi qadam'}</Eyebrow>
+            <Eyebrow light>{copy.nextStep}</Eyebrow>
             <h2 className="font-bold tracking-tight text-white" style={{ fontSize: 'clamp(30px, 4.4vw, 54px)', letterSpacing: '-0.04em', lineHeight: 1.1 }}>
               {c.finalCta.title}
             </h2>
             <p className="mt-6 text-neutral-300" style={{ fontSize: 17, lineHeight: 1.65 }}>{c.finalCta.lead}</p>
             <dl className="mt-8 border-t border-white/10 pt-6">
-              <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{lang === 'ru' ? 'Стоимость услуги' : 'Xizmat qiymati'}</dt>
+              <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{copy.serviceValue}</dt>
               <dd className="mt-1 text-3xl font-bold tracking-tight text-white">{priceText}</dd>
             </dl>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -368,7 +370,7 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
               </a>
             </div>
           </div>
-          <ServiceLeadForm content={c} lang={lang} formRef={formRef} phoneRef={phoneRef} />
+          <ServiceLeadForm content={c} formRef={formRef} phoneRef={phoneRef} lang={lang} />
         </div>
       </section>
     </div>

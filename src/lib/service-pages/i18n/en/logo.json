@@ -1,0 +1,201 @@
+{
+  "source": "logo_page",
+  "serviceKey": "logo",
+  "serviceName": "Logo",
+  "price": "8 000 000",
+  "priceValue": 8000000,
+  "duration": "7 days",
+  "hero": {
+    "eyebrow": "Logo design",
+    "title": "A logo that works at any size",
+    "lead": "A mark that works equally well on a small screen and a large banner. You choose from 3 concepts, we refine the chosen one to the end and deliver it in every format.",
+    "format": "3 concepts → selection → refinement → files",
+    "note": "A logo is not decoration, it is a tool. It must read clearly on a signboard, an Instagram avatar, packaging and a business card.",
+    "primaryCta": "Logo consultation"
+  },
+  "problem": {
+    "title": "A logo is often nice in one place and fails everywhere else",
+    "intro": "Cheap or rushed logos usually have these problems:",
+    "pains": [
+      "Unreadable at small sizes (avatar, favicon).",
+      "Exists in only one colour — unsuitable for black-and-white or single-colour printing.",
+      "Only a PNG file was provided — no vector for a signboard or print shop.",
+      "The product quality is high, but the logo looks cheap — hard to raise the price.",
+      "Looks like a template or a mark from the internet — cannot be patented.",
+      "Every designer uses the logo differently — no rules."
+    ],
+    "statement": "A good logo is a mark + the rules for using it correctly.",
+    "statementLead": "That is why, together with the logo, we hand over all versions, formats, and the rules for minimum size and clear space."
+  },
+  "whatIs": {
+    "title": "A logo is the face and signature of a brand",
+    "paragraphs": [
+      "First we study your business, audience and competitors. Then we present concepts in 3 different directions — each with its idea and application.",
+      "You choose one, we refine it to the end and prepare all required versions. The next stage does not start until you approve."
+    ],
+    "isNot": [
+      "A ready-made template or a mark taken from the internet",
+      "Just a single PNG file",
+      "Visual identity (colours, fonts, layouts) — that is a separate service",
+      "Trademark registration — also separate (patent)"
+    ]
+  },
+  "deliverables": {
+    "title": "What is delivered in a logo project",
+    "lead": "Everything you need to use the logo anywhere right away — from print to screen and signage.",
+    "items": [
+      {
+        "title": "Concepts",
+        "subtitle": "Not just one — choose from three directions",
+        "details": [
+          "3 concepts; we refine the chosen one to the end"
+        ],
+        "result": "The choice is yours among well-reasoned options."
+      },
+      {
+        "title": "All formats",
+        "subtitle": "The files both a print shop and a designer ask for",
+        "details": [
+          "All formats: AI, EPS, SVG, PDF, PNG"
+        ],
+        "result": "You never have to ask anyone for files."
+      },
+      {
+        "title": "Versions",
+        "subtitle": "For different backgrounds and placements",
+        "details": [
+          "Full-colour, black-and-white and single-colour versions",
+          "Horizontal, vertical and compact (icon) variants"
+        ],
+        "result": "Equally recognisable on an avatar, a signboard and packaging."
+      },
+      {
+        "title": "Usage rules",
+        "subtitle": "So the logo is never distorted",
+        "details": [
+          "Minimum size and clear-space rules"
+        ],
+        "result": "The logo looks right no matter who uses it."
+      }
+    ]
+  },
+  "proof": {
+    "title": "What our clients say",
+    "lead": "In the words of our clients whose logos we designed.",
+    "quotes": [
+      {
+        "name": "Javohir Haqberdiyev",
+        "company": "Founder of Perfona",
+        "quote": "It turned out even better than I expected. I'm looking at the logo now and I'm enjoying it myself. What I liked was the trust. And the fact that it was delivered ahead of schedule was great. It's great that you shared the results quickly. Thanks a lot, aka!"
+      },
+      {
+        "name": "Nodirbek",
+        "company": "Founder of Barakah Restaurant",
+        "quote": "If you remember, 3 years ago you designed the logo for this brand. Thank you so much, it turned out great, everyone really praises it. Thanks a lot, Bakhtiyor aka! 🤝🏻😊"
+      },
+      {
+        "name": "Ramziddin",
+        "company": "Founder of Arfadel",
+        "quote": "We worked with the Jon Branding team: they crafted the name Arfadel, identity, and logo. We loved their work — reliable, prompt, and smooth. Founder Bakhtiyor aka is a genuinely sincere person. Highly recommended!"
+      },
+      {
+        "name": "Tulqin Kholmirzayev",
+        "company": "Entrepreneur, branding client",
+        "quote": "We created our brand and obtained patents through Jon Branding. Everything was delivered on time with high quality. The logo, packaging, and box designs turned out beautiful. Thank you so much!"
+      }
+    ]
+  },
+  "process": {
+    "title": "How a logo is developed — 7 days",
+    "steps": [
+      {
+        "title": "Brief",
+        "desc": "A conversation about the business, audience, competitors and styles you like or dislike."
+      },
+      {
+        "title": "Analysis",
+        "desc": "Competitor logos in the category and directions for standing out."
+      },
+      {
+        "title": "3 concepts",
+        "desc": "Three different ideas — each presented with real-life application examples."
+      },
+      {
+        "title": "Refinement",
+        "desc": "Edits, proportions and details for the chosen direction."
+      },
+      {
+        "title": "Handover",
+        "desc": "All formats, versions and usage rules."
+      }
+    ]
+  },
+  "audience": {
+    "fit": [
+      "For a business with no logo or an outdated, dated look",
+      "You are launching a new brand, product or branch",
+      "You want to raise your price, but the look does not match",
+      "You plan to patent the logo later"
+    ],
+    "notFit": [
+      "The name is not chosen yet — naming first",
+      "You have a logo but it looks different everywhere — you need a visual identity"
+    ]
+  },
+  "guarantees": [
+    "Contract: timeline, scope and delivered files are written down in advance",
+    "We do not move to the next stage until you approve",
+    "Not one concept — you choose from 3 directions",
+    "Staged payment: you pay as you see the result"
+  ],
+  "related": [
+    {
+      "title": "Visual identity",
+      "desc": "Colours, fonts, graphic elements and 10+ carrier layouts.",
+      "href": "/xizmatlar/firmenniy-stil",
+      "price": "18 000 000 UZS"
+    },
+    {
+      "title": "Patent",
+      "desc": "Registering the logo as a trademark.",
+      "href": "/xizmatlar/patent-kalkulyatori",
+      "price": "from 880 000 UZS"
+    },
+    {
+      "title": "Naming",
+      "desc": "If there is no name yet — name before logo.",
+      "href": "/xizmatlar/neyming",
+      "price": "10 000 000 UZS"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why 8 million when logos are made for 500 thousand on Instagram?",
+      "a": "The logo price includes three concepts, refinement of the chosen direction, files in different formats and versions, and usage rules. Trademark search and registration are separate services."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "Usually 7 days. The exact timeline is written into the contract."
+    },
+    {
+      "q": "What if I don't like it?",
+      "a": "You do not see a finished piece right away. First we show 3 directions, you choose one — only then do we move to refinement. The next stage does not start until you approve. Edits for the chosen direction are included."
+    },
+    {
+      "q": "What is required from me, and how much time will it take?",
+      "a": "One brief at the start — a 40–60 minute conversation or answers to questions. Then at each stage you review the presentation and give feedback: usually 2–3 times, each no longer than half an hour. We do the rest."
+    },
+    {
+      "q": "What files are delivered?",
+      "a": "AI, EPS, SVG, PDF and PNG. Full-colour, black-and-white and single-colour; horizontal, vertical and compact (icon) variants."
+    },
+    {
+      "q": "Can I pay in instalments?",
+      "a": "Yes, payment in two stages: 50% when the contract is signed, 50% when the project is delivered. That is half in advance and half once you see the result."
+    }
+  ],
+  "finalCta": {
+    "title": "A logo is done right once.",
+    "lead": "In a short conversation we ask about your business and determine what job the logo must do. No obligation."
+  }
+}

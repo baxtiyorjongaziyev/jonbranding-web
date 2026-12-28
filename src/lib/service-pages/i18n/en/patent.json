@@ -1,0 +1,211 @@
+{
+  "source": "patent_page",
+  "serviceKey": "trademark-standard",
+  "serviceName": "Patent — trademark registration",
+  "price": "880 000",
+  "priceValue": 5000000,
+  "priceFrom": true,
+  "duration": "20–40 days / 7 months",
+  "hero": {
+    "eyebrow": "Patent · trademark",
+    "title": "If your name is not yours on paper, it is not yours",
+    "lead": "We register your brand name and logo as a trademark: from search to certificate. You do not run between offices — documents, correspondence and monitoring are on us.",
+    "format": "Search → application → examination → certificate",
+    "note": "In 2025–2026 we obtained 19 certificates for our clients. The fastest result — 17 days.",
+    "primaryCta": "Check my name"
+  },
+  "problem": {
+    "title": "An unregistered brand can be lost in a single day",
+    "intro": "A trademark belongs to whoever files the application first. Even if you have used the name for years:",
+    "pains": [
+      "Someone else registers your name before you.",
+      "Signboard, packaging, advertising, pages — if the name changes, everything starts over.",
+      "If a competitor appears with a similar name, there is no legal basis to stop them.",
+      "Franchising, investors and a brand store on a marketplace ask for a certificate."
+    ],
+    "statement": "Protection starts from the day the application is filed.",
+    "statementLead": "The certificate states: “… valid for 10 years from …”. So the earlier you file, the earlier the name becomes yours."
+  },
+  "whatIs": {
+    "title": "Patent — officially making a name yours for 10 years",
+    "paragraphs": [
+      "The application is filed with the Ministry of Justice and examined by the Intellectual Property Centre. The certificate is issued for the whole territory of Uzbekistan for the classes of goods and services you choose and is valid for 10 years, then renewable.",
+      "We first check the name against the official database, determine the required classes, prepare and file the documents and follow the process until the certificate is in your hands."
+    ],
+    "isNot": [
+      "A registration guarantee — the final decision is made by state examination",
+      "State fees — not included in the service price and paid separately",
+      "Worldwide protection — the certificate is valid in the territory of Uzbekistan"
+    ]
+  },
+  "deliverables": {
+    "title": "Three stages — each can be chosen separately",
+    "lead": "State fees are not included in the price and are paid separately.",
+    "items": [
+      {
+        "title": "Patent search — 880 000 UZS",
+        "subtitle": "1 business day · each additional class +440 000 UZS",
+        "details": [
+          "Full search of the official database",
+          "List of similar marks and risk level",
+          "Conclusion on the likelihood of registration",
+          "We determine the classes you need ourselves"
+        ],
+        "result": "You know the risk level before filing."
+      },
+      {
+        "title": "Patent (standard) — 5 000 000 UZS",
+        "subtitle": "Timeline: ~7 months",
+        "details": [
+          "Documents fully prepared and filed",
+          "Classes selected correctly",
+          "The process is followed to the end",
+          "The certificate is handed to you"
+        ],
+        "result": "If you are not in a hurry — the most economical route."
+      },
+      {
+        "title": "Patent (expedited) — 7 000 000 UZS",
+        "subtitle": "Timeline: 20–40 days",
+        "details": [
+          "All work of the standard patent",
+          "Expedited examination",
+          "The timeline drops from 7 months to 20–40 days"
+        ],
+        "result": "Our record — 17 days."
+      },
+      {
+        "title": "What are classes?",
+        "subtitle": "A patent is granted by product type",
+        "details": [
+          "All goods and services are divided into 45 classes",
+          "The name is protected only in the classes you choose",
+          "For example, if you sell coffee and also open a café — 2 classes are needed",
+          "We determine the required classes ourselves during the search"
+        ]
+      }
+    ]
+  },
+  "proof": {
+    "title": "19 brands — officially protected",
+    "lead": "In the standard procedure the actual timeline was usually ~7 months. Below are the clients who received certificates.",
+    "quotes": [
+      {
+        "name": "Sherzodbek Jumanov",
+        "company": "Founder of Zayan",
+        "quote": "We recently patented our Zayan brand through Jon Branding agency. Huge thanks to Bakhtiyorjon and the team! They handled everything seamlessly without taking our time and delivered all official permits directly. I highly recommend Jon Branding!"
+      },
+      {
+        "name": "Hikmatulloh Toxirov",
+        "company": "Founder of Almaz Shoes",
+        "quote": "The quick patent service was very useful. I was thinking about brand protection, and you offered it at the right time. The documents were prepared quickly, the process was clear and transparent. Thank you!"
+      },
+      {
+        "name": "Umidjon Rahimov",
+        "company": "Founder of Velzo Auto Service",
+        "quote": "We named our oil-change service Velzo. The team developed the logo and successfully obtained the official trademark certificate from the Ministry of Justice. We are very grateful to Bakhtiyorjon and Jon Branding!"
+      },
+      {
+        "name": "Sevara Kholmanova",
+        "company": "Founder of Fidda by Sevara",
+        "quote": "I worked with this team and I really liked it, it was effective and the result was even better than I expected. I ordered branding, stickers, and patenting. In 7 months, God willing, it will be ready. You work honestly, may Allah be pleased with you. I am very happy, success to your work. Thank you."
+      }
+    ]
+  },
+  "process": {
+    "title": "The process — we handle everything",
+    "steps": [
+      {
+        "title": "Search",
+        "desc": "Whether the name is free, whether there are similar ones; which classes are needed.",
+        "time": "1 business day"
+      },
+      {
+        "title": "Application",
+        "desc": "We prepare the documents and file them with the Ministry of Justice. Protection starts from this day."
+      },
+      {
+        "title": "Formal check",
+        "desc": "The documents are checked for correct completion.",
+        "time": "~30 days"
+      },
+      {
+        "title": "Examination",
+        "desc": "The Intellectual Property Centre checks whether the name deserves protection and does not resemble others.",
+        "time": "standard ~6–7 months"
+      },
+      {
+        "title": "Certificate",
+        "desc": "Entered into the state register, a certificate with a QR code is issued."
+      }
+    ]
+  },
+  "audience": {
+    "fit": [
+      "For those who have chosen a name but not yet registered it",
+      "For those squeezed by a tender, marketplace or export deadline",
+      "You plan to franchise or sell the brand",
+      "You worry a competitor may appear with a similar name"
+    ],
+    "notFit": [
+      "The name has not been chosen yet — naming first (the search is included in it)",
+      "Only for a one-off event or temporary project"
+    ]
+  },
+  "guarantees": [
+    "Before filing we check the official database and state the risk level openly",
+    "If the risk is high — we suggest adjusting the name instead of filing",
+    "We work under a contract, payment in stages",
+    "Even after a refusal there is a route: within 3 months to the Appeal Council, then to court"
+  ],
+  "related": [
+    {
+      "title": "Naming",
+      "desc": "If there is no name yet — together with a patent database search.",
+      "href": "/xizmatlar/neyming",
+      "price": "10 000 000 UZS"
+    },
+    {
+      "title": "Logo",
+      "desc": "The logo can be registered as a trademark together with the name.",
+      "href": "/xizmatlar/logo-dizayni",
+      "price": "8 000 000 UZS"
+    },
+    {
+      "title": "Patent calculator",
+      "desc": "Calculate the price by number of classes and procedure.",
+      "href": "/xizmatlar/patent-kalkulyatori",
+      "price": "Free"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much does a patent cost?",
+      "a": "The search is 880 000 UZS (1 class, each additional class +440 000 UZS). Registration: standard 5 000 000 UZS, expedited 7 000 000 UZS. State fees are not included in the price and are paid separately."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "In the standard procedure ~7 months (for our clients usually 6.7–7.4 months). In the expedited procedure 20–40 days; our fastest result is 17 days."
+    },
+    {
+      "q": "What if the patent is refused?",
+      "a": "That is why before filing the application we run a search of the official database and state the risk level. If the risk is high, we say so openly and suggest changing the name — we do not knowingly risk your money."
+    },
+    {
+      "q": "How do you work with the patent centre?",
+      "a": "We are not a government body — JON Branding is a private patent service. We file the application with the Ministry of Justice and the examination is carried out by the Intellectual Property Centre (patent centre). You do not run between offices: we handle documents, classes and correspondence from start to finish."
+    },
+    {
+      "q": "How long is the certificate valid?",
+      "a": "10 years from the filing date. It can then be renewed for another 10 years."
+    },
+    {
+      "q": "Should both the name and the logo be registered?",
+      "a": "It depends on how you use the brand. During the search we will determine together what needs to be registered and in which classes."
+    }
+  ],
+  "finalCta": {
+    "title": "We will check your name today.",
+    "lead": "An answer within 1 business day: whether the name is free, which classes are needed, how much time and money it will take."
+  }
+}
