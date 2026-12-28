@@ -1,0 +1,224 @@
+{
+  "source": "naming_page",
+  "serviceKey": "naming",
+  "serviceName": "Naming",
+  "price": "10 000 000",
+  "priceValue": 10000000,
+  "duration": "10 days",
+  "hero": {
+    "eyebrow": "Naming · name development",
+    "title": "A name that is memorable and registrable",
+    "lead": "We find a name for your business, explain why this name, and check it in advance against domains, social networks and the trademark database.",
+    "format": "Brief → analysis → name options → verification",
+    "note": "A name is the only part of a brand that does not change. The logo gets updated, packaging changes, but the name stays for years.",
+    "primaryCta": "Naming consultation"
+  },
+  "problem": {
+    "title": "“Quickly thinking up a name” gets expensive later",
+    "intro": "Many entrepreneurs choose a name overnight after asking friends. Then it turns out:",
+    "pains": [
+      "The name is already patented by another company — a refusal or claim arrives.",
+      "The .uz domain and Instagram username are taken — the spelling differs everywhere.",
+      "The name resembles a competitor's — clients get confused, ad money works for someone else.",
+      "Hard to pronounce or has an awkward meaning in Russian/English.",
+      "The name is tied to one product — it becomes narrow as the business grows.",
+      "Years later the name has to be changed — signboard, packaging, advertising, everything again."
+    ],
+    "statement": "A good name is not a pretty word. It is a protectable asset.",
+    "statementLead": "That is why choosing a name combines creativity with verification: market, competitors, domains, social networks and the trademark database."
+  },
+  "whatIs": {
+    "title": "Naming is a system for choosing a business name",
+    "paragraphs": [
+      "First we study your business, clients and competitors. Then we determine what job the name must do: a premium look, trust, simplicity, or entering the international market.",
+      "On that basis we develop name options and put each through practical verification. You are presented only with verified, usable names — with an explanation of the choice."
+    ],
+    "isNot": [
+      "A list of random words produced by a generator or artificial intelligence",
+      "Justification of “it sounds nice”",
+      "Trademark registration — that is a separate service (patent)",
+      "Logo design — developed separately after the name is approved"
+    ]
+  },
+  "deliverables": {
+    "title": "What is delivered as a result of naming",
+    "lead": "You will hold not only a name, but also the reasoning why it was chosen and proof of its safety.",
+    "items": [
+      {
+        "title": "A name that fits your business",
+        "subtitle": "Verified and ready to use",
+        "details": [
+          "A professional name that fits your business",
+          "3 free revisions"
+        ],
+        "result": "The name matches the business, audience and future growth."
+      },
+      {
+        "title": "Strategic rationale",
+        "subtitle": "Why exactly this name",
+        "details": [
+          "Strategic rationale of the name — why exactly this one",
+          "The name's meaning, tone and the character it gives the brand"
+        ],
+        "result": "You explain the name the same way to the team and partners."
+      },
+      {
+        "title": "Competitor analysis",
+        "subtitle": "A name that does not confuse in the market",
+        "details": [
+          "Competitor analysis and similarity check against their names",
+          "Naming habits in the category and open directions"
+        ],
+        "result": "Your name stands out among competitors."
+      },
+      {
+        "title": "Availability check",
+        "subtitle": "Domain, social networks and trademark database",
+        "details": [
+          ".uz and .com domain, Telegram and Instagram username check",
+          "Patent/trademark check for Uzbekistan"
+        ],
+        "result": "You know in advance that the name can be registered and used without issue."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Names we have developed",
+    "lead": "Some of them were later registered as trademarks — certificates for Rutera, Zayyan, Viton, Revo and FIDDA are in our hands.",
+    "chips": [
+      "Savod",
+      "Fidda",
+      "Shirona",
+      "Belif",
+      "Unvan",
+      "Parfino",
+      "Enros",
+      "Revo",
+      "Petron",
+      "Estem",
+      "Zayyan",
+      "Mercato",
+      "Geonest",
+      "Rutera",
+      "Sofmir",
+      "Arfadel",
+      "Melamus",
+      "Polentra",
+      "Viton"
+    ],
+    "quotes": [
+      {
+        "name": "Ramziddin",
+        "company": "Founder of Arfadel",
+        "quote": "We worked with the Jon Branding team: they crafted the name Arfadel, identity, and logo. We loved their work — reliable, prompt, and smooth. Founder Bakhtiyor aka is a genuinely sincere person. Highly recommended!"
+      },
+      {
+        "name": "Umidjon Rahimov",
+        "company": "Founder of Velzo Auto Service",
+        "quote": "We named our oil-change service Velzo. The team developed the logo and successfully obtained the official trademark certificate from the Ministry of Justice. We are very grateful to Bakhtiyorjon and Jon Branding!"
+      }
+    ]
+  },
+  "process": {
+    "title": "How a name is born — 10 days",
+    "steps": [
+      {
+        "title": "Brief",
+        "desc": "A 40–60 minute conversation about the business, product, clients and future plans."
+      },
+      {
+        "title": "Analysis",
+        "desc": "Competitor names, category habits and the job the name must do."
+      },
+      {
+        "title": "Name options",
+        "desc": "Names are developed in several directions and pass internal screening."
+      },
+      {
+        "title": "Verification",
+        "desc": "Check against domains, Telegram/Instagram usernames and the Uzbekistan trademark database."
+      },
+      {
+        "title": "Presentation and revisions",
+        "desc": "Names are presented with rationale. 3 free revisions are included."
+      }
+    ]
+  },
+  "audience": {
+    "fit": [
+      "You are launching a new business, product or branch",
+      "The current name does not work, confuses or cannot be registered",
+      "You want to go into franchising, marketplaces or export",
+      "You want to handle name, logo and patent with one team"
+    ],
+    "notFit": [
+      "The name is already chosen and patented — then start with the logo or visual identity",
+      "A name is needed only for a one-day event or temporary promotion"
+    ]
+  },
+  "guarantees": [
+    "Contract: timeline, scope and delivered files are written down in advance",
+    "We do not move to the next stage until you approve",
+    "Not one concept — you choose from 3 directions",
+    "3 free naming revisions are included",
+    "Staged payment: you pay as you see the result"
+  ],
+  "related": [
+    {
+      "title": "Patent",
+      "desc": "Once the name is ready — we register it as a trademark. Protection starts from the filing date.",
+      "href": "/xizmatlar/patent-kalkulyatori",
+      "price": "from 880 000 UZS"
+    },
+    {
+      "title": "Logo",
+      "desc": "A mark for the name: 3 concepts, all formats and versions.",
+      "href": "/xizmatlar/logo-dizayni",
+      "price": "8 000 000 UZS"
+    },
+    {
+      "title": "Brand strategy",
+      "desc": "Before the name: who you will be in the market and what you promise.",
+      "href": "/brand-strategy",
+      "price": "48 000 000 UZS"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much does naming cost and what is included?",
+      "a": "Naming is 10 000 000 UZS. The price includes the name, its strategic rationale, competitor analysis, domain and social network checks, Uzbekistan trademark database check, and 3 free revisions."
+    },
+    {
+      "q": "How should a brand name be chosen?",
+      "a": "First study the names of your business, clients and competitors. Then the name should be short, easy to pronounce, carry no awkward meaning and not become narrow as the business grows. Finally, check the name: whether the .uz domain, Telegram and Instagram usernames and the trademark database are free."
+    },
+    {
+      "q": "What stages does naming consist of?",
+      "a": "1) Brief and analysis: business, audience and competitors. 2) Developing name options and writing a rationale for each. 3) Verification: .uz and .com domains, Telegram and Instagram usernames, patent database for Uzbekistan. 4) Presentation and revisions — 3 free revisions. Until you approve, the work is not considered complete."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "Usually 10 days. If the brief goes quickly and your answers arrive on time, the timeline is firmly set in the contract."
+    },
+    {
+      "q": "What if we don't like the names?",
+      "a": "3 free revisions are included. In each revision we provide new options taking your opinion into account. Until you approve, the work is not considered complete."
+    },
+    {
+      "q": "Will you patent the name?",
+      "a": "The naming price includes a patent database check — you know in advance whether the name is free. Registration itself is a separate service: ~7 months in the standard procedure, 20–40 days expedited."
+    },
+    {
+      "q": "Should the name be in Uzbek or English?",
+      "a": "Depending on your business and audience. If an international market is planned, you mention it in the brief and the name is chosen accordingly."
+    },
+    {
+      "q": "Can I pay in instalments?",
+      "a": "Yes: 50% when the contract is signed, 50% when the result is delivered."
+    }
+  ],
+  "finalCta": {
+    "title": "Choose the name right once.",
+    "lead": "In a short conversation we ask about your business and together determine what job the name must do. No obligation."
+  }
+}

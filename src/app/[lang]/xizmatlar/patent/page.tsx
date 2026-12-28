@@ -4,60 +4,130 @@ import PatentNameMagnet from '@/components/sections/patent-name-magnet';
 import CertificateCard from '@/components/credentials/certificate-card';
 import ServiceLanding from '@/components/service-landing/service-landing';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
-import { Locale } from '@/lib/dictionaries';
+import { getDictionary, type Locale } from '@/lib/dictionaries';
 import { PATENT_CERTIFICATES } from '@/lib/patent-certificates';
 import { getPageAlternates, pageTitle } from '@/lib/seo';
-import { PATENT_PAGE } from '@/lib/service-pages/patent';
-import { PATENT_PAGE_RU } from '@/lib/service-pages/ru/patent';
+import { fillServiceTokens } from '@/lib/service-pages/localized-facts';
+import { getServicePage } from '@/lib/service-pages/i18n';
 
 type Props = { params: Promise<{ lang: string }> };
 
-const DESCRIPTION =
-  'Brend nomi va logotipini O‘zbekistonda tovar belgisi sifatida ro‘yxatdan o‘tkazish: tekshiruv 880 000 so‘mdan, oddiy ~7 oy yoki tezkor 20–40 kun. 15 ta guvohnoma olib berganmiz.';
+const CERT_COUNT = PATENT_CERTIFICATES.length;
 
-const DESCRIPTION_RU = 'Регистрация названия и логотипа как товарного знака в Узбекистане. Проверка от 880 000 сум, обычный срок — около 7 месяцев, ускоренный — 20–40 дней. Получили 15 свидетельств для клиентов.';
+const COPY: Record<
+  Locale,
+  {
+    title: string;
+    description: string;
+    keywords: string;
+    referencesEyebrow: string;
+    referencesTitle: string;
+    certificatesTitle: string;
+  }
+> = {
+  uz: {
+    title: 'Patent xizmati — patent markazida tovar belgisini ro‘yxatdan o‘tkazish',
+    description:
+      `Brend nomi va logotipini O‘zbekistonda tovar belgisi sifatida ro‘yxatdan o‘tkazish: tekshiruv 880 000 so‘mdan, oddiy ~7 oy yoki tezkor 20–40 kun. ${CERT_COUNT} ta guvohnoma olib berganmiz.`,
+    keywords:
+      'patent markazi, patent xizmati, patent olish, patent, tovar belgisi, intellektual mulk markazi, trademark, brendni ro‘yxatdan o‘tkazish, guvohnoma, Adliya vazirligi',
+    referencesEyebrow: 'Ma’lumotnomalar',
+    referencesTitle: 'Mijozlarimiz brendlari — guvohnoma bilan',
+    certificatesTitle: 'Patent — tovar belgisini ro‘yxatdan o‘tkazish',
+  },
+  ru: {
+    title: 'Патент — регистрация товарного знака в патентном центре',
+    description:
+      `Регистрация названия бренда и логотипа как товарного знака в Узбекистане: проверка от 880 000 сум, обычный порядок ~7 месяцев или ускоренный 20–40 дней. Мы получили ${CERT_COUNT} свидетельств.`,
+    keywords:
+      'патентный центр, патентная услуга, получить патент, патент, товарный знак, центр интеллектуальной собственности, trademark, регистрация бренда, свидетельство, Министерство юстиции',
+    referencesEyebrow: 'Справки',
+    referencesTitle: 'Бренды наших клиентов — со свидетельством',
+    certificatesTitle: 'Патент — регистрация товарного знака',
+  },
+  en: {
+    title: 'Patent — trademark registration at a patent center',
+    description:
+      `Register your brand name and logo as a trademark in Uzbekistan: search from 880 000 UZS, standard ~7 months or express 20–40 days. We have obtained ${CERT_COUNT} certificates.`,
+    keywords:
+      'patent center, patent service, get a patent, patent, trademark, intellectual property center, trademark, brand registration, certificate, Ministry of Justice',
+    referencesEyebrow: 'References',
+    referencesTitle: 'Our clients’ brands — with certificates',
+    certificatesTitle: 'Patent — trademark registration',
+  },
+  zh: {
+    title: '专利服务——在专利中心注册商标',
+    description:
+      `在乌兹别克斯坦将品牌名称和标志注册为商标：检索 880 000 苏姆起，普通程序约 7 个月，加急 20–40 天。我们已取得 ${CERT_COUNT} 份证书。`,
+    keywords:
+      '专利中心, 专利服务, 申请专利, 专利, 商标, 知识产权中心, trademark, 品牌注册, 证书, 司法部',
+    referencesEyebrow: '证明摘要',
+    referencesTitle: '我们客户的品牌——已获证书',
+    certificatesTitle: '专利——商标注册',
+  },
+};
+
+function toLocale(lang: string): Locale {
+  return (['uz', 'ru', 'en', 'zh'] as const).includes(lang as Locale) ? (lang as Locale) : 'uz';
+}
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { lang } = await props.params;
-  const safeLang: Locale = (['uz', 'ru', 'en', 'zh'] as const).includes(lang as Locale) ? (lang as Locale) : 'uz';
+  const locale = toLocale(lang);
+  const copy = COPY[locale];
   return {
-    title: safeLang === 'ru' ? pageTitle('Регистрация товарного знака в Узбекистане') : pageTitle('Patent xizmati — patent markazida tovar belgisini ro‘yxatdan o‘tkazish'),
-    description: safeLang === 'ru' ? DESCRIPTION_RU : DESCRIPTION,
-    keywords: safeLang === 'ru' ? 'регистрация товарного знака, проверка названия, регистрация логотипа, товарный знак, Узбекистан' : 'patent markazi, patent xizmati, patent olish, patent, tovar belgisi, intellektual mulk markazi, trademark, brendni ro‘yxatdan o‘tkazish, guvohnoma, Adliya vazirligi',
-    alternates: await getPageAlternates(safeLang, '/xizmatlar/patent'),
+    title: pageTitle(copy.title),
+    description: copy.description,
+    keywords: copy.keywords,
+    alternates: getPageAlternates(locale, '/xizmatlar/patent'),
   };
 }
 
-/** Ommaviy patent xizmati sahifasi. Ruscha versiya o‘zbekcha bilan bitta tuzilmada. */
+/** Ommaviy patent xizmati sahifasi — barcha tillarda yagona ServiceLanding shabloni. */
 export default async function PatentPage(props: Props) {
   const { lang } = await props.params;
-  const safeLang: Locale = (['uz', 'ru', 'en', 'zh'] as const).includes(lang as Locale) ? (lang as Locale) : 'uz';
-  const ru = lang === 'ru';
-  const content = ru ? PATENT_PAGE_RU : PATENT_PAGE;
+  const locale = toLocale(lang);
+  const content = getServicePage(locale, 'patent');
+  const dictionary = await getDictionary(locale);
+  const copy = COPY[locale];
   const certs = PATENT_CERTIFICATES.filter((cert) => cert.logo);
+  const description = fillServiceTokens(copy.description, locale, 'trademark-standard', dictionary.serviceFacts?.currency ?? '');
 
   return (
     <>
-      <ServiceJsonLd lang={lang as Locale} path="/xizmatlar/patent" name={ru ? 'Регистрация товарного знака' : 'Patent: tovar belgisini ro‘yxatdan o‘tkazish'} description={ru ? DESCRIPTION_RU : DESCRIPTION} faqs={content.faqs} faqLang={ru ? 'ru' : 'uz'} />
-      <ServiceLanding content={content} lang={ru ? 'ru' : 'uz'}>
+      <ServiceJsonLd
+        lang={locale}
+        path="/xizmatlar/patent"
+        name={copy.certificatesTitle}
+        description={description}
+        faqs={content.faqs}
+        faqLang={locale}
+      />
+      <ServiceLanding content={content} lang={locale}>
         <section id="certificates" className="scroll-mt-20 border-b border-neutral-200/80 bg-neutral-50 px-5 py-20 sm:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <p className="mb-4 text-[11px] font-medium uppercase text-blue-700" style={{ fontFamily: 'var(--font-mono), monospace', letterSpacing: '0.12em' }}>
-              {ru ? 'Свидетельства' : 'Ma’lumotnomalar'}
+            <p
+              className="mb-4 text-[11px] font-medium uppercase text-blue-700"
+              style={{ fontFamily: 'var(--font-mono), monospace', letterSpacing: '0.12em' }}
+            >
+              {copy.referencesEyebrow}
             </p>
-            <h2 className="max-w-3xl font-bold text-neutral-950" style={{ fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
-              {ru ? 'Зарегистрированные бренды наших клиентов' : 'Mijozlarimiz brendlari — guvohnoma bilan'}
+            <h2
+              className="max-w-3xl font-bold text-neutral-950"
+              style={{ fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '-0.03em', lineHeight: 1.1 }}
+            >
+              {copy.referencesTitle}
             </h2>
             <div className="mt-12 grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {certs.map((cert) => (
-                <CertificateCard key={cert.number} cert={cert} lang={ru ? 'ru' : 'uz'} />
+                <CertificateCard key={cert.number} cert={cert} lang={locale} />
               ))}
             </div>
           </div>
         </section>
-        <PatentNameMagnet lang={safeLang} placement="patent" />
+        <PatentNameMagnet lang={locale} placement="patent" />
       </ServiceLanding>
-      <TopicLinks lang={lang} topic="patent" />
+      <TopicLinks lang={locale} topic="patent" />
     </>
   );
 }
