@@ -84,9 +84,11 @@ ${originalName}.fetch = async function(request, env, ctx) {
   ` : ''}
   const __isInternalRevalidate = checked.headers.get('x-isr') === '1' && checked.headers.has('x-prerender-revalidate');
   const render = input => __jbOriginalFetch(input, env, ctx);
-  let response = ['/', '/en', '/ru', '/zh'].includes(assetPath)
+  const isHome = ['/', '/en', '/ru', '/zh'].includes(assetPath);
+  let response = isHome
     ? await __jbRuntime.fetchHomeDocument(request, ${JSON.stringify(buildId)}, ctx, render, started, ${JSON.stringify(styleLinks)})
     : await render(request);
+  const rendered = isHome ? Date.now() : 0;
   const __revalidated = __isInternalRevalidate ? response.headers.get('x-nextjs-cache') : null;
   response = await __jbRuntime.attachIntakeSession(request, response, env);
   if (new URL(request.url).pathname.startsWith('/api/')) {
@@ -94,6 +96,15 @@ ${originalName}.fetch = async function(request, env, ctx) {
     response = new Response(response.body, {status: response.status, statusText: response.statusText, headers});
   }
   let secured = __jbRuntime.secureWebsiteResponse(request, response);
+  if (isHome && request.method === 'GET' && !__isInternalRevalidate &&
+      (secured.headers.get('content-type')?.startsWith('text/html') || secured.status === 307)) {
+    const headers = new Headers(secured.headers);
+    if (!headers.get('server-timing')?.includes('template;dur=')) {
+      headers.append('server-timing', 'render;dur=' + (rendered - started));
+    }
+    headers.append('server-timing', 'finalize;dur=' + (Date.now() - rendered));
+    secured = new Response(secured.body, { status: secured.status, statusText: secured.statusText, headers });
+  }
   if (__revalidated) {
     const headers = new Headers(secured.headers);
     headers.set('x-nextjs-cache', __revalidated);

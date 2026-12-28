@@ -1,8 +1,8 @@
 'use client';
-import type { FC } from 'react';
+import type { ComponentProps, FC } from 'react';
 import type { Locale } from '@/lib/i18n/locale';
 import dynamic from 'next/dynamic';
-import { useMemo, useCallback } from 'react';
+import { useMemo, useCallback, useEffect, useState } from 'react';
 import { portfolioYear } from '@/lib/portfolio-presentation';
 import type { ATGalleryProject } from '@/components/atelier/at-gallery';
 
@@ -59,9 +59,22 @@ const AtFinalCta = dynamic(
   { loading: () => <SectionSkeleton minHeight="min-h-[200px]" /> }
 );
 
-// ── Non-visual / utility: lazy but still ssr:false ───────────────────────────
+// Only load the floating CTA at the same md breakpoint as its CSS.
 const AtStickyCta = dynamic(() => import('@/components/sections/at-sticky-cta'), { ssr: false });
 
+export function DesktopStickyCta(props: ComponentProps<typeof AtStickyCta>) {
+  const [desktop, setDesktop] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)');
+    const sync = () => setDesktop(media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+
+  return desktop ? <AtStickyCta {...props} /> : null;
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -146,7 +159,7 @@ const HomeComponent: FC<{
       <AtFinalCta onOpen={openConsultation} lang={lang} />
 
       {/* ── Utility / overlays ──── */}
-      <AtStickyCta onOpen={openConsultation} lang={lang} />
+      <DesktopStickyCta onOpen={openConsultation} lang={lang} />
 
       </div>
     </MotionConfig>

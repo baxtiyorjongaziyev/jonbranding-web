@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FC } from 'react';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
@@ -20,17 +21,16 @@ type Props = { lang: Locale } & (
 function PricePrint({ price, compact }: { price: string; compact: boolean }) {
   return (
     <div className={cn('relative grid min-h-36 place-items-center overflow-hidden bg-[#2554FF] text-white', !compact && 'md:min-h-80')}>
-      <svg
+      <Image
+        src="/images/pricing/price-print.svg"
+        width={360}
+        height={360}
+        unoptimized
+        loading="lazy"
+        alt=""
         aria-hidden="true"
-        viewBox="-180 -180 360 360"
-        fill="none"
-        stroke="currentColor"
-        className="absolute h-auto w-full max-w-[420px] opacity-[0.65] md:h-[90%] md:w-[90%]"
-      >
-        {Array.from({ length: 60 }, (_, i) => (
-          <ellipse key={i} rx="101" ry="174" strokeWidth=".65" transform={`rotate(${i * 3})`} />
-        ))}
-      </svg>
+        className="absolute h-auto w-full max-w-[420px] object-contain opacity-[0.65] md:h-[90%] md:w-[90%]"
+      />
       <strong
         className={cn(
           'relative whitespace-nowrap font-semibold leading-none tracking-[-0.04em] tabular-nums',

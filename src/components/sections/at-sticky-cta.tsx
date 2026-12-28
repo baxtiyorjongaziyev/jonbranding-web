@@ -4,19 +4,12 @@ import { motion, useScroll, useMotionValue, useMotionValueEvent } from 'framer-m
 
 import { getSalesFlow } from '@/lib/sales-flow';
 
-type Lang = 'uz' | 'ru' | 'en' | 'zh';
 interface Props { onOpen: () => void; lang?: string; }
-
-type Stage = 'belgilar' | 'tashxis' | 'narxlar' | 'jarayon' | 'savol';
-
-
 
 export default function AtStickyCta({ onOpen, lang = 'uz' }: Props) {
   const [show, setShow] = useState(false);
-  const [, setStage] = useState<Stage>('belgilar');
   const flow = getSalesFlow(lang);
   const { scrollY } = useScroll();
-  const sectionOffsetsRef = useRef<Array<{ id: Stage; top: number }>>([]);
   const panelRef = useRef<HTMLDivElement>(null);
   const left = useMotionValue('50%');
 
@@ -32,48 +25,29 @@ export default function AtStickyCta({ onOpen, lang = 'uz' }: Props) {
     } else {
       left.set('50%');
     }
-    let active: Stage = 'belgilar';
-    for (const section of sectionOffsetsRef.current) {
-      if (y + 200 >= section.top) active = section.id;
-    }
-    setStage(active);
   }, [left]);
 
   useMotionValueEvent(scrollY, "change", handleScroll);
 
   useEffect(() => {
-    const updateOffsets = () => {
-      const sections: Array<{ id: string; stage: Stage }> = [
-        { id: 'belgilar', stage: 'belgilar' },
-        { id: 'tashxis', stage: 'tashxis' },
-        { id: 'narxlar', stage: 'narxlar' },
-        { id: 'process', stage: 'jarayon' },
-        { id: 'savol', stage: 'savol' },
-      ];
-      sectionOffsetsRef.current = sections.flatMap(({ id, stage }) => {
-        const element = document.getElementById(id);
-        return element ? [{ id: stage, top: element.offsetTop }] : [];
-      });
-      handleScroll(window.scrollY);
-    };
-
-    updateOffsets();
-    handleScroll(window.scrollY);
+    const onResize = () => handleScroll(window.scrollY);
+    onResize();
     const frame = document.querySelector<HTMLElement>('[data-footer-wordmark-frame]');
     const panel = panelRef.current;
     const updateFooterEnd = () => {
-      if (panel && panel.offsetHeight > 0) {
-        frame?.style.setProperty('--footer-cta-half-height', `${panel.offsetHeight / 2}px`);
+      const height = panel?.offsetHeight;
+      if (height) {
+        frame?.style.setProperty('--footer-cta-half-height', `${height / 2}px`);
       }
     };
     const observer = new ResizeObserver(updateFooterEnd);
     if (panel) observer.observe(panel);
     updateFooterEnd();
-    window.addEventListener('resize', updateOffsets, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       observer.disconnect();
       frame?.style.removeProperty('--footer-cta-half-height');
-      window.removeEventListener('resize', updateOffsets);
+      window.removeEventListener('resize', onResize);
     };
   }, [handleScroll]);
 

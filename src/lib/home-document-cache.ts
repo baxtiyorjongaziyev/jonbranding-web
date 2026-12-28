@@ -1,15 +1,21 @@
-// Only a plain document may use this cache. OpenNext still handles all router
-// payloads, explicit reloads, preview sessions and language negotiation.
+// The styles are public and identical across locales. A reload can preload
+// them even though it must bypass the template cache.
+function isHomeNavigation(request: Request, url: URL): boolean {
+  const h = request.headers;
+  if (request.method !== 'GET' || url.origin !== 'https://jonbranding.uz' ||
+      url.search || !/^\/(?:en|ru|zh)?$/.test(url.pathname)) return false;
+  if (['authorization', 'range', 'if-none-match', 'if-modified-since', 'x-isr',
+    'x-prerender-revalidate', 'rsc', 'purpose', 'sec-purpose'].some(key => h.has(key)) ||
+    Array.from(h.keys()).some(key => key.startsWith('next-')) ||
+    /(?:^|;\s*)__(?:prerender_bypass|next_preview_data)=/.test(h.get('cookie') || '')) return false;
+  return /(?:^|,\s*)(?:text\/html|\*\/\*)(?:\s*[,;]|$)/i.test(h.get('accept') || '*/*');
+}
+
 export function homeDocumentLocale(request: Request): string | undefined {
   const url = new URL(request.url);
   const h = request.headers;
-  if (request.method !== 'GET' || url.origin !== 'https://jonbranding.uz' ||
-      url.search || !/^\/(?:en|ru|zh)?$/.test(url.pathname)) return;
-  if (['authorization', 'range', 'if-none-match', 'if-modified-since', 'x-isr',
-    'x-prerender-revalidate', 'rsc', 'purpose', 'sec-purpose', 'pragma'].some(key => h.has(key)) ||
-    Array.from(h.keys()).some(key => key.startsWith('next-')) ||
+  if (!isHomeNavigation(request, url) || h.has('pragma') ||
     /no-(?:store|cache)|max-age\s*=\s*0/i.test(h.get('cache-control') || '')) return;
-  if (!/(?:^|,\s*)(?:text\/html|\*\/\*)(?:\s*[,;]|$)/i.test(h.get('accept') || '*/*')) return;
   const cookies = h.get('cookie');
   if (cookies && !cookies.split(';').every(part => /^__Host-jb-intake=/.test(part.trim()))) return;
   if (url.pathname !== '/') return url.pathname.slice(1);
@@ -50,9 +56,17 @@ export async function fetchHomeDocument(
   started: number,
   styleLinks = '',
 ): Promise<Response> {
-  if (!buildId || typeof caches === 'undefined') return load(request);
+  async function uncached() {
+    const page = await load(request);
+    if (!styleLinks || page.status !== 200 || !page.headers.get('content-type')?.startsWith('text/html') ||
+        !isHomeNavigation(request, new URL(request.url))) return page;
+    const headers = new Headers(page.headers);
+    headers.append('link', styleLinks);
+    return new Response(page.body, { status: page.status, statusText: page.statusText, headers });
+  }
+  if (!buildId || typeof caches === 'undefined') return uncached();
   const locale = homeDocumentLocale(request);
-  if (!locale) return load(request);
+  if (!locale) return uncached();
   const key = new Request(`https://jonbranding.uz/.open-next/home/${buildId}/${locale}`);
   const guarded = Date.now();
   let cache: Cache;
@@ -61,7 +75,7 @@ export async function fetchHomeDocument(
     cache = await caches.open('jb-home-templates');
     response = await cache.match(key);
   } catch {
-    return load(request);
+    return uncached();
   }
 
   const lookup = Date.now();

@@ -64,6 +64,38 @@ it('announces this build’s styles on fresh and cached HTML without modifying t
   expect((await setup(() => html({}, 500)).get(request(), 'a', links)).headers.has('link')).toBe(false);
 });
 
+it('preloads public styles on reloads and ordinary cookie visits without caching the page', async () => {
+  const styles = '</_next/static/css/aa.css>; rel=preload; as=style';
+  const existing = '</icon.svg>; rel=icon';
+  const { get, match, put, load } = setup(() => html({
+    link: existing, 'cache-control': 'private, no-store', 'set-cookie': 'test=1',
+  }));
+  for (const [key, value] of [['cache-control', 'max-age=0'], ['pragma', 'no-cache'], ['cookie', 'NEXT_LOCALE=uz']]) {
+    const original = request('/', { [key]: value });
+    const page = await get(original, 'a', styles);
+    expect(load).toHaveBeenLastCalledWith(original);
+    expect(page.headers.get('link')).toBe(existing + ', ' + styles);
+    expect(page.headers.get('cache-control')).toBe('private, no-store');
+    expect(page.headers.get('set-cookie')).toBe('test=1');
+    expect(await page.text()).toBe('document');
+  }
+  expect(match).not.toHaveBeenCalled();
+  expect(put).not.toHaveBeenCalled();
+});
+
+it('keeps previews, non-document requests and redirects out of style preloads', async () => {
+  const styles = '</_next/static/css/aa.css>; rel=preload; as=style';
+  for (const [key, value] of [['cookie', '__prerender_bypass=1'], ['rsc', '1'], ['authorization', 'test'],
+    ['next-router-prefetch', '1'], ['sec-purpose', 'prefetch'], ['if-none-match', '"test"']]) {
+    const page = await setup().get(request('/', { [key]: value }), 'a', styles);
+    expect(page.headers.has('link')).toBe(false);
+  }
+  const english = request('/', { 'accept-language': 'en' });
+  for (const response of [html({ location: '/en' }, 307), html({ 'content-type': 'text/x-component' })]) {
+    expect((await setup(() => response).get(english, 'a', styles)).headers.has('link')).toBe(false);
+  }
+});
+
 it('isolates builds and locales, strips viewer headers and never extends a hit', async () => {
   const { get, load, put } = setup();
   const miss = await get(request('/', { cookie: '__Host-jb-intake=first', 'x-custom': 'first' }));
