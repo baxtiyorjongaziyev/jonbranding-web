@@ -3,6 +3,7 @@
 - Til tugmasi va mobil menyu tugmasi server HTML hujjatida saqlandi. Til ro‘yxati va mobil panel alohida yuklanadi. Fokus va bosish paytida kerakli kod yuklanishni boshlaydi. Ochilish so‘rovi bekor qilinsa, kech kelgan javob menyuni qayta ochmaydi.
 - O‘zbekcha bosh sahifaning mahalliy production yig‘ilmasida boshlang‘ich zamonaviy JS fayllari 25 tadan 23 taga, umumiy hajm 989 314 baytdan 902 427 baytga tushdi. Har bir fayl alohida Brotli 5 bilan o‘lchanganda jami 297 518 baytdan 271 581 baytga tushdi.
 - Chromium sinovlarida birinchi teginish, qayta ochish, tilni o‘zgartirish, hover, klaviatura, Escape va fokusni qaytarish tekshirildi. To‘rtta ssenariy ham o‘tdi.
+- CI ranglar tekshiruvi ajratilgan panel uchun eski fayl nomini kutdi. Mavjud beshta rangning yozuvi panel bilan birga ko‘chirildi. Rang qiymatlari va tekshiruv qoidalari o‘zgarmadi.
 
 ## 2026-12-28 — Yangi ulanishlar va mobil bosh sahifa
 
