@@ -1,3 +1,10 @@
+## 2026-12-28 — Yangi ulanishlar va mobil bosh sahifa
+
+- Cloudflare boshqaruv panelida jonbranding.uz uchun Early Hints yoqildi va sahifa qayta ochilganda ham yoqilganligi tasdiqlandi. Oddiy HTTP/2 sinovida to‘rtta CSS Link keldi. Dastlabki 12 ta yangi ulanishda alohida 103 kuzatilmadi.
+- CSS ko‘rsatmalari endi sahifa yangilanganda va til tanlanganida ham 200 HTML javobiga qo‘shiladi. Bu so‘rovlar avvalgidek shablon keshidan foydalanmaydi. Server-Timing sessiya va javob sarlavhalarini tayyorlash vaqtini alohida ko‘rsatadi.
+- Mobil ekranda kompyuterga xos maslahat tugmasi yuklanmaydi. Ishlatilmayotgan bo‘lim o‘lchovlari olib tashlandi. Narx yonidagi 60 ellipsli bezak alohida, kech yuklanadigan SVG faylga o‘tdi. Taklif, matnlar va tillar saqlandi.
+- Bosh sahifa, tugma, narx bloki, kesh, Worker va himoyaga oid 38 ta test o‘tdi.
+
 ## 2026-12-28 — Mijozlar logotiplari
 
 - Logotiplar ekranda 96 yoki 128 piksel kenglikda chiqadi. Sanity rasmlariga faqat 96–512 piksel variantlari hisoblanadi. SVG asl holida ishlaydi. Har bir logotip uchun manzillar bir marta tuziladi va aylanma qatordagi nusxaga ham beriladi.

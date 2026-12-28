@@ -38,6 +38,10 @@ describe.each(locales)('diagnostic offer in %s', (lang) => {
     ));
     const offers = page.querySelectorAll('#free-offer');
     expect(offers).toHaveLength(1);
+    const pattern = offers[0].querySelector('img[src="/images/pricing/price-print.svg"]');
+    expect(pattern?.getAttribute('loading')).toBe('lazy');
+    expect(pattern?.getAttribute('alt')).toBe('');
+    expect(offers[0].querySelector('ellipse')).toBeNull();
     expect(offers[0].querySelector('a')?.getAttribute('href')).toBe(`${prefix}/diagnostika?source=free_diagnostics_bosh_sahifa`);
     expect(page.querySelectorAll('#xizmat .service-row')).toHaveLength(3);
     const prices = page.querySelector(`a[href="${prefix}/narxlar#service-logo"]`)!;

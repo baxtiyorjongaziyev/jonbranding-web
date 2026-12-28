@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 -180 360 360" fill="none" stroke="#fff" stroke-width=".65">
+  <defs>
+    <ellipse id="line" rx="101" ry="174"/>
+    <g id="fan">
+      <use href="#line"/>
+      <use href="#line" transform="rotate(3)"/>
+      <use href="#line" transform="rotate(6)"/>
+      <use href="#line" transform="rotate(9)"/>
+      <use href="#line" transform="rotate(12)"/>
+    </g>
+    <g id="sector">
+      <use href="#fan"/>
+      <use href="#fan" transform="rotate(15)"/>
+      <use href="#fan" transform="rotate(30)"/>
+    </g>
+  </defs>
+  <use href="#sector"/>
+  <use href="#sector" transform="rotate(45)"/>
+  <use href="#sector" transform="rotate(90)"/>
+  <use href="#sector" transform="rotate(135)"/>
+</svg>
