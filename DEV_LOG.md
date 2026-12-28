@@ -3,6 +3,7 @@
 - Oltita xizmatning o‘zbekcha, ruscha, inglizcha va xitoycha sahifalari umumiy shablonda ishlaydi. Mahalliy nusxada 24 yo‘nalishning sarlavhasi tekshirildi. Tarjima va ariza shakllari bo‘yicha tafsilotlar `docs/DEV_LOG.md` da.
 - O‘zgarishlar alohida tarmoqqa olindi. Yangi va o‘zgargan fayllar hamda beshta o‘chirilgan komponent holati zaxiradan tekshirildi. Takroriy GitHub MCP sozlamasi olib tashlandi. Ulanish foydalanuvchining Codex sozlamasidan olinadi.
 - Tekshiruvda loyiha kalitlar skaneri va o‘zgargan TS/TSX fayllari bo‘yicha interfeys detektori muammo topmadi. Chiqarish GitHub tekshiruvlari va Cloudflare Workers orqali amalga oshiriladi.
+- #582 tekshiruvi yangi kodning 26,8 foizida takror topdi. Besh xizmatning umumiy sahifa va metadata kodi `service-route.tsx` ga, matnlari `src/locales/service-landing/` ga ajratildi. 24 sahifaning sinov ma’lumotlari bilan chiqarilgan HTML va metadatasi ajratishdan oldingi nusxaga aynan mos keldi. To‘rt tildagi sinov arizalari tashqi tizimga yuborilmadi.
 
 ## 2026-12-28 — Bosh sahifada Worker ishga tushishi
 
