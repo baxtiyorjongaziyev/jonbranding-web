@@ -135,7 +135,9 @@
     "#8F9CFF"
   ],
   "src/components/layout/header-mobile-menu.tsx": [
-    "#0A0D14",
+    "#0A0D14"
+  ],
+  "src/components/layout/header-mobile-panel.tsx": [
     "#0E1015",
     "#4A4845",
     "#DDE0E6",
