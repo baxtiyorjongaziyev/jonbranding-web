@@ -44,7 +44,8 @@ export function MobileMenu(props: MobileMenuProps) {
   useEffect(() => {
     if (!pending) return;
     let active = true;
-    loadPanel().then((module) => {
+    // loadPanel resolves to null on failure and leaves the trigger available for retry.
+    void loadPanel().then((module) => {
       if (!active) return;
       if (module) setPanel(() => module.default);
       else {

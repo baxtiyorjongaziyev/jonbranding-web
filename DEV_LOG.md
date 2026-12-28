@@ -5,6 +5,7 @@
 - Chromium sinovlarida birinchi teginish, qayta ochish, tilni o‘zgartirish, hover, klaviatura, Escape va fokusni qaytarish tekshirildi. To‘rtta ssenariy ham o‘tdi.
 - CI ranglar tekshiruvi ajratilgan panel uchun eski fayl nomini kutdi. Mavjud beshta rangning yozuvi panel bilan birga ko‘chirildi. Rang qiymatlari va tekshiruv qoidalari o‘zgarmadi.
 - #578 asl manzilining Google mobil hisobotida Lenis scrollY o‘lchovi 30 ms qayta hisoblashga sabab bo‘ldi. Endi g‘ildirak animatsiyasi faqat aniq ko‘rsatkichli qurilmada va harakatni kamaytirish o‘chiq bo‘lganda yuklanadi. Kontent qayta yaratilmaydi. Teginish, fokus va sozlama almashishi uchun test qo‘shildi.
+- Lenis bilan yakuniy mahalliy yig‘ilmada 23 ta boshlang‘ich JS fayli 882 582 bayt, Brotli 5 bilan 266 123 bayt. Besh Chromium ssenariysi o‘tdi. SonarCloud S9383 bo‘yicha xatoni qayta ishlaydigan mobil panel yuklovchisining fon vazifasi aniq belgilandi.
 
 ## 2026-12-28 — Yangi ulanishlar va mobil bosh sahifa
 
