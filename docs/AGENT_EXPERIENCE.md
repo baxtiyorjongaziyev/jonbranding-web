@@ -139,6 +139,7 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Dalil:** 17904171985 artifact’dagi original 4b.jpg bilan lokal preview markazga tushdi; cover-logo.test.ts — daylight hue va centre-shadow regressiyalari.
 
 ### Xizmat sahifalari 4 tilli i18n parity (2026-12-28)
+- **2026-12-29, logotip:** [#577 dan keyingi sinov](https://github.com/baxtiyorjongaziyev/jonbranding-web/actions/runs/52504476196/job/162434458079) 8 ta savol o‘rniga 6 ta topdi. `src/locales` da tarjimalar bo‘lsa ham, sahifa inglizcha va xitoycha savollarni `src/lib/service-pages/i18n/{en,zh}/logo.json` dan oladi. Yangi savollarni ikkala faylga ham kiriting va `i18n/index.test.ts` ni ishga tushiring.
 - **Belgi:** `i18n/index.test.ts` brandbook bo‘yicha `faqs` uzunligi 7 kutdi, tarjimada 4 chiqdi.
 - **Sabab:** `en/zh` JSON va `ru/*.ts` ga uz manbadagi keyingi 3 ta FAQ tarjima qilinmagan; sahifa ishlayvergan, test faqat sanoqni ushlaydi.
 - **Saboq:** xizmat matni `uz` da o‘zgarsa, `src/lib/service-pages/i18n/index.test.ts` ni darhol yugurtiring va `ru/en/zh` da massiv uzunliklari hamda kalitlar mosligini tekshiring.
