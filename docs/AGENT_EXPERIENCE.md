@@ -161,3 +161,9 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Sabab:** forma sessiyasi 6 soat yashaydi va IP'ga bog'langan (Wi-Fi'dan mobil internetga o'tish yetarli); server esa sekin CRM va analitikani oxirigacha kutardi.
 - **Saboq:** ariza formalari `fetch` emas, `postLead` (`src/lib/lead-request.ts`) orqali yuborsin. Serverda ariza bitta kanalga yetgach javob kutmasin, qolgan ish `keepAlive` bilan tugasin.
 - **Dalil:** `lead-request.test.ts` va `slow-crm.test.ts`; `slow-crm.test.ts` dagi 2 ta holat eski kodda yiqiladi.
+
+### 2026-12-30 — Mahalliy audio manzili va til yo‘naltirishi
+
+- **Belgi:** Sanity fayli ishlaydi, `public/audio` dagi nusxasi esa brauzerda `NotSupportedError` beradi.
+- **Saboq:** Avval so‘rovning HTTP holatini ko‘ring. Middleware til prefiksini qo‘shib yuborsa, audio papkasini statik video va pleyer kabi matcher'dan chiqaring.
+- **Dalil:** `/audio/sevara-holmanova.ogg` mahalliy sinovda 404 qaytardi. `audio/` istisnosidan so‘ng 375 va 1280 px da uchala audio ham ijro etildi. `src/proxy.test.ts` to‘rt tildagi so‘rovlarni qamraydi.

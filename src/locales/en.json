@@ -639,17 +639,29 @@
     ]
   },
   "beforeAfter": {
-    "title": "Same business. A different first impression.",
-    "subtitle": "Our clients' brands before and after working with us.",
+    "previous": "Previous project",
+    "next": "Next project",
+    "title": "Before and after",
+    "subtitle": "Compare the original and updated designs.",
     "beforeLabel": "Before",
     "afterLabel": "After",
-    "casesLabel": "Cases",
-    "viewCase": "View the {brand} case",
+    "casesLabel": "Projects",
+    "viewCase": "View the {brand} project",
     "cases": {
-      "den-aroma": "Perfumery",
-      "savod": "Education",
-      "fidda": "Jewelry",
-      "boyarin": "Dairy"
+      "den-aroma": "Fragrance brand name and logo",
+      "savod": "Learning centre name and signage",
+      "fidda": "Silver jewellery brand name and logo",
+      "boyarin": "Dairy brand logo",
+      "jafiko": "The lighting store’s proposed sign and new logo",
+      "boyarin-pack": "Packaging for a 500 g block of butter",
+      "zayyan": "The supermarket’s previous and new names",
+      "parfino": "The store was known by the product brand LA’ROMA. Its own name is now Parfino."
+    },
+    "zoom": "Enlarge image",
+    "close": "Close",
+    "labels": {
+      "boyarin": "Boyarin logo",
+      "boyarin-pack": "Boyarin packaging"
     }
   },
   "channelReviews": {
@@ -1641,6 +1653,14 @@
     "reviews_previous": "Previous reviews",
     "reviews_next": "Next reviews",
     "video_close": "Close video",
+    "roundVideo": {
+      "play": "Play",
+      "pause": "Pause",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "seek": "Seek video",
+      "retry": "Press play to retry"
+    },
     "video_label": "Video review",
     "hero_previous": "Previous project",
     "hero_next": "Next project",

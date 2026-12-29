@@ -3,7 +3,44 @@
 - Sayt formalari arizani `postLead` orqali yuboradi. Internet almashsa yoki sahifa 6 soatdan ortiq ochiq tursa, sessiya fonda yangilanadi va o‘sha ariza bir marta qayta yuboriladi. #588 da qo‘shilgan bosh sahifa shakli ham shu yo‘lga o‘tkazildi.
 - `998` bilan boshlangan chala raqam va eski `8 90 …` yozuvi telefon maydonida rad etiladi.
 - `submit-form` ariza kamida bitta kanalga (Telegram, CRM yoki CRM navbati) yetgach taxminan 8 soniyada javob beradi, qolgan ish `waitUntil` bilan tugaydi. Hech bir kanal qabul qilmasa, avvalgidek 503 va PDF ochilmaydi. `website-crm.ts` o‘zgarmadi.
-- GitHub’dagi birinchi to‘liq sinovda typecheck va ESLint o‘tdi, 1 632 testdan 1 tasi yiqildi: `slow-crm.test.ts` dagi soxta soat haqiqiy tayyorgarlikdan o‘zib ketgan. Soat endi CRM chaqirilgach yuradi. Holat: qayta sinov kutilmoqda. Jonli saytga ariza yuborilmadi, haqiqiy telefonda sinalmadi.
+- GitHub’dagi birinchi to‘liq sinovda typecheck va ESLint o‘tdi, 1 632 testdan 1 tasi yiqildi: `slow-crm.test.ts` dagi soxta soat haqiqiy tayyorgarlikdan o‘zib ketgan. Soat endi CRM chaqirilgach yuradi. Qayta sinovning hammasi o‘tdi. Jonli saytga ariza yuborilmadi, haqiqiy telefonda sinalmadi.
+
+## 2026-12-30 — Sanity sozlamalari qoralamasini saqlash
+
+- GitHub orqali yozishsiz tekshiruvda yagona to‘qnashuv hali chop etilmagan siteSettings qoralamasida ekanligi aniqlandi. Kontaktlar va qoralama o‘z holicha qoldi.
+- Ko‘chirish holati alohida websiteState hujjatiga ajratildi. Bu eski kontakt qoralamasi keyin chop etilsa ham o‘chirilgan sharhni qayta chiqarmaydi.
+- Yangi telefondagi loyiha tanlovi, 8 juftlik, 6 aylana, 4 tik va 3 audio fikr mahalliy Chromium sinovidan o‘tdi.
+
+## 2026-12-30 — Aylana pleyer va Sanity ko‘chirish tekshiruvi
+
+- Pleyer mahalliy va Sanity fayl nomlarini tekshiradi. Media manzili tasdiqlangan katalog va kodlangan fayl nomidan tuziladi.
+- Media manbalari uchun SHA-256 ro‘yxati qo‘shildi. Sanity fayl identifikatorlari faqat mavjud resursni topish uchun ishlatiladi.
+- Qoralamasi bor loyiha faqat e’lon qilingan havola orqali o‘qiladi. Tahrirdagi yozuvga tegilmaydi. Yangi ID to‘qnashuvi va sozlamalardagi qoralama yozishni to‘xtatadi.
+- Mahalliy verify:fast va verify 1 649 testdan o‘tdi. ESLint va yozishsiz tekshiruv 15 sharh, 8 juftlik va 14 ta mahalliy rasmni tasdiqladi. GitHub tekshiruvi qayta ishga tushiriladi.
+
+## 2026-12-30 — Mobil tanlash
+
+- 183 ta faylda 1649 test, i18n va muvofiqlik sinovlari o‘tdi. To‘liq tekshiruvda mobil surish funksiyasining yopuvchi qavsi topildi va tuzatildi. TypeScript qayta tekshirildi.
+
+## 2026-12-30 — Telegram Web A, Oldin/Keyin va Sanity media
+
+- Aylana pleyer mustaqil HTML/CSS/JS sifatida qo‘shildi. Telegram Web A 5ccf8da8 dagi RoundVideo va useRoundVideoSeek moslashtirildi. GNU GPL v3, manba va o‘zgarishlar qaydi pleyer yonida. Qolgan to‘rtta video tik formatda qoldi.
+- 3 ta yaxshi muqova o‘zgarmadi. 7 ta video muqovasi yaxshilandi, 3 ta audio va 2 ta yozma sharhga mos rasmlar qo‘shildi. Tasdiqlangan yuz rasmi bo‘lmaganda brend yoki ochiq biznes profili ishlatildi. 375/1280 px sinovida barcha 15 rasm yuklandi, 10 video va 3 audio ishga tushdi. Ovoz, pauza, klaviatura va kursor bilan aylana bo‘ylab surish tekshirildi.
+- Oldin/Keyin uchun 7 loyiha va 8 ta juftlik tayyorlandi. Jonli GROQ eski 4 ta taqqoslashni va bitta takror portfolioni qaytardi. 4 til, 320–1440 px va kattalashtirish sinovlari o‘tdi. Mobil ekranda uch qatorga tushgan nomlar o‘rniga tanlash menyusi va chap/o‘ng surish qo‘shildi.
+- Mavjud qo‘lda ko‘chirish vositasiga website-media qo‘shildi. Quruq sinov 3 yangi fikr, 12 mavjud fikr, 8 taqqoslash, 14 yangi rasm va 10 qayta ishlatiladigan rasmni tasdiqladi. Ko‘chirishdan so‘ng yashirilgan yoki nashrdan olingan materiallar mahalliy ro‘yxatdan qayta chiqmaydi. Qo‘llanma docs/SANITY-SAYT.md.
+- Build 565/565 va lint o‘tdi. Dastlabki tekshiruvda aniqlangan bitta yangi fon qiymati sayt tokeniga almashtirildi. Palitra va media sinovlari qayta o‘tdi. `audio/` uchun til yo‘naltirish regressiyasi testi qo‘shildi.
+
+## 2026-12-30 — Jonli media, muqovalar va CMS tekshiruvi
+
+- 4bf5d8fd, CI 52593156685 va Cloudflare 52595385086 muvaffaqiyatli. Jonli domenning 53 fayli, 10 bayt oralig‘i va 375/1280 brauzer sinovida 10 video, 3 audio, Sherbek roligida 59.35 → 60.2 s o‘tish tekshirildi. Sherzod videosi dastlab 15 s da ishga tushmadi, takror sinovda o‘tdi.
+- Egasi yaxshi muqovalarga tegmaslikni so‘radi. Jonli holatdan Den Aroma, Almaz Shoes va Sherzod Beknazarovning 3:4 rasmlari saqlanadi. 6 ta video xabar aylana, Umidjonning roligi tik. Telegram Web A ochiq manbasidan alohida ijro oynasini moslash boshlandi.
+- Sanity'ning oshkora bazasida 255 ta kontent, 682 ta rasm va 8 ta fayl ko‘rindi. 57 portfolio yozuvi va 555 ta noyob loyiha/taqqoslash tasviridan ko‘rib chiqish jadvali tayyorlandi. Rasmiy kanalning 407 ta xabari ichidan Jafiko Light, Boyarin qadog‘i, Zayyan va Parfino o‘zgarishlari topildi. Yangi juftlikka faqat tekshirilgan ommaviy manbalar olinadi.
+
+## 2026-12-30 — Oldin va keyin, sharhlar muqovalari
+
+- #589 (4bf5d8fd) birlashtirildi. Lokal verify:fast 1 641 sinovdan o‘tdi. Cloudflare jonli tekshiruvi alohida bajariladi.
+- Egasi taqqoslash ko‘rinishini almashtirishni va har bir sharhga mijozning chiroyli suratini qo‘yishni so‘radilar. Avvalgi blokda telefon ekranida oxirgi loyiha kesilib qolardi. To‘rtta loyiha bir xil o‘lchamdagi juft rasmlar, loyihani tanlash va kattalashtirilgan ko‘rik bilan yangilanmoqda. Mavjud asl tasvirlardan foydalaniladi.
+- Profil va aloqa yozuvlari loyiha guruhlari bo‘yicha tekshirildi. Faqat tasdiqlangan ochiq suratlar, mijozning o‘z videosidan tanlangan kadrlar va tegishli loyiha materiallari qo‘llanadi. Shaxsiy yozishmalar va profil manzillari saytga qo‘shilmaydi.
 
 ## 2026-12-30 — Videoni o‘rtasidan ochish
 

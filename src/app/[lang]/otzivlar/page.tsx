@@ -105,6 +105,7 @@ export default async function ReviewsPage(props: Props) {
         lang={lang}
         dictionary={dictionary.reviewsPage}
         close={dictionary.atelier.video_close}
+        controls={dictionary.atelier.roundVideo}
       />
     </>
   );

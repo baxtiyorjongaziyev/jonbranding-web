@@ -1,0 +1,122 @@
+[
+  {
+    "_id": "gXlZq3aEW4Cdv6Ry522pzw",
+    "id": "savod",
+    "brand": "SAVOD",
+    "slug": "savod",
+    "projectId": "portfolio-savod",
+    "kind": "photo",
+    "order": 0,
+    "oldImg": "/images/cms/savod-avval.webp",
+    "newImg": "/images/cms/savod-hozir.webp",
+    "assets": [
+      "image-bd117123129a09c497f28984de3c4fb7e45e4d5c-494x880-png",
+      "image-c02f0468758f0231648b33324f08f7fa8d74ef8d-608x614-png"
+    ]
+  },
+  {
+    "_id": "eOpV5etp2C4FMbSnzJqQPm",
+    "id": "den-aroma",
+    "brand": "Den Aroma",
+    "slug": "den-aroma-brend-transformatsiyasi",
+    "projectId": "2aWf3QCMOiMohdaXTaudan",
+    "kind": "logo",
+    "order": 1,
+    "oldImg": "/images/cms/denaroma-avval.webp",
+    "newImg": "/images/cms/denaroma-hozir.webp",
+    "assets": [
+      "image-270911222fa70c8aa92e0078ea59eec9dc5f6758-1574x1180-png",
+      "image-d7adefca467235dbfb8ef562f574e27c0b1f4fb0-1574x1180-png"
+    ]
+  },
+  {
+    "_id": "comparison-jafiko",
+    "id": "jafiko",
+    "brand": "Jafiko Light",
+    "slug": "jafiko-light-brend-identifikatsiyasi",
+    "projectId": "pq1SCFwlnKgXZlFAvpyG3m",
+    "kind": "logo",
+    "order": 2,
+    "oldImg": "/images/cms/jafiko-comparison.jpg",
+    "newImg": "/images/work-logos/jafiko-light.webp",
+    "assets": [
+      "ac4f4a5f03fc5cfb9df504ebd1f68e047ef254af",
+      "06f3432325cb9c25d63056c7d57d7c123eefc5ee"
+    ]
+  },
+  {
+    "_id": "gXlZq3aEW4Cdv6Ry522pX0",
+    "id": "fidda",
+    "brand": "Fidda",
+    "slug": "fidda-by-sevara-kumush-brendi",
+    "projectId": "2aWf3QCMOiMohdaXTauxHH",
+    "kind": "logo",
+    "order": 3,
+    "oldImg": "/images/cms/fidda-avval.webp",
+    "newImg": "/images/cms/fidda-hozir.webp",
+    "assets": [
+      "image-b7aacef76cdd192ebfb1d696cbbaad1ada27e65f-1080x1080-jpg",
+      "image-57184a0fb4221b6295f1547db7bc9a0b16812f15-1080x1080-png"
+    ]
+  },
+  {
+    "_id": "gXlZq3aEW4Cdv6Ry522peY",
+    "id": "boyarin",
+    "brand": "Boyarin",
+    "slug": "boyarin",
+    "projectId": "2aWf3QCMOiMohdaXTauNJl",
+    "kind": "logo",
+    "order": 4,
+    "oldImg": "/images/cms/boyarin-avval.webp",
+    "newImg": "/images/cms/boyarin-hozir.webp",
+    "assets": [
+      "image-0b4fa7dd0b430fa8780052e91d3a54e37c65ab56-640x640-jpg",
+      "image-0d186b596c06589c57fc3a2cdcc7fe51458bf69e-3213x1808-png"
+    ]
+  },
+  {
+    "_id": "comparison-boyarin-pack",
+    "id": "boyarin-pack",
+    "brand": "Boyarin",
+    "slug": "boyarin",
+    "projectId": "2aWf3QCMOiMohdaXTauNJl",
+    "kind": "pack",
+    "order": 5,
+    "oldImg": "/images/cms/boyarin-pack-comparison.jpg",
+    "newImg": "/images/cms/boyarin-pack-comparison.jpg",
+    "assets": [
+      "bd594c476afbc160e789c1e148d1d4ad46bd6bd0",
+      "bd594c476afbc160e789c1e148d1d4ad46bd6bd0"
+    ]
+  },
+  {
+    "_id": "comparison-zayyan",
+    "id": "zayyan",
+    "brand": "Zayyan",
+    "slug": "bekmarket-zayyan-naming-branding",
+    "projectId": "2aWf3QCMOiMohdaXTan22p",
+    "kind": "name",
+    "order": 6,
+    "oldName": "Bekmarket",
+    "newImg": "/images/work-logos/zayyan.webp",
+    "assets": [
+      "",
+      "a4b1e2efe821deb78e8e9e634a6e988fc0737b8e"
+    ]
+  },
+  {
+    "_id": "comparison-parfino",
+    "id": "parfino",
+    "brand": "Parfino",
+    "slug": "parfino",
+    "projectId": "tg-b7ffe4f8ef3780a8f1709caeb4f7e141",
+    "kind": "name",
+    "order": 7,
+    "oldName": "LA’ROMA",
+    "newImg": "/images/work-logos/parfino.webp",
+    "assets": [
+      "",
+      "81dc9d143333e1a8bbd2f7f48c55c6931c844b6b"
+    ]
+  }
+]

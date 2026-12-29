@@ -2,6 +2,7 @@
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   opacity: 0;
   overflow: hidden;
@@ -29,10 +30,12 @@
   width: 100%;
   height: 100%;
   max-width: none !important;
+  aspect-ratio: auto !important;
 }
 
 .stage:is([data-logo="diletta"], [data-logo="parfino"], [data-logo="yasira"]) img {
   object-fit: cover;
+  object-position: center;
 }
 
 .stage:is([data-logo="asl-kids"], [data-logo="master-mould-logotip"], [data-logo="r-studio-brend-logotipi"]) .lockup {

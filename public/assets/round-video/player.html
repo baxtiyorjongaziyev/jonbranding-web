@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only. Telegram Web A adaptation, see NOTICE.txt -->
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self' https://cdn.sanity.io; base-uri 'none'; form-action 'none'">
+  <title>Video</title>
+  <link rel="stylesheet" href="player.css">
+  <link rel="license" href="LICENSE.txt">
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main class="RoundVideo paused">
+    <div class="video-wrapper">
+      <video playsinline autoplay preload="auto"></video>
+      <button type="button" id="play">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="progress" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <circle class="progress-track" cx="120" cy="120" r="114"/>
+        <circle class="progress-circle" cx="120" cy="120" r="114" transform="rotate(-90 120 120)"/>
+        <circle class="progress-hit-area" cx="120" cy="120" r="114"/>
+        <circle class="progress-thumb" cx="120" cy="6" r="4"/>
+      </svg>
+    </div>
+    <span id="time">0:00</span>
+    <button type="button" id="audio">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+        <path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/>
+        <path id="wave" d="M15.5 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path id="muted" d="m16 9 6 6m-6 0 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <a id="info" href="NOTICE.txt" target="_blank" rel="noreferrer" aria-label="GPL v3">ⓘ</a>
+    <div id="error" role="status" hidden></div>
+  </main>
+</body>
+</html>

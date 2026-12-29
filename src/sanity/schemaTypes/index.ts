@@ -5,5 +5,6 @@ import { portfolio } from './portfolio'
 import { brand } from './brand'
 import { testimonial } from './testimonial'
 import { settings } from './settings'
+import { websiteState } from './website-state'
 
-export const schemaTypes = [post, blogCover, comparison, portfolio, brand, testimonial, settings]
+export const schemaTypes = [post, blogCover, comparison, portfolio, brand, testimonial, settings, websiteState]

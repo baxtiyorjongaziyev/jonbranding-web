@@ -63,6 +63,8 @@ export interface ProcessDictionary {
 export interface BeforeAfterDictionary {
   title?: string;
   subtitle?: string;
+  zoom: string;
+  close: string;
   beforeLabel?: string;
   afterLabel?: string;
   /** Keyslar ro'yxatining aria-label'i. */
@@ -71,6 +73,9 @@ export interface BeforeAfterDictionary {
   viewCase?: string;
   /** Keys id → soha nomi. */
   cases?: Record<string, string>;
+  labels?: Record<string, string>;
+  previous: string;
+  next: string;
 }
 
 export interface BlogPreviewDictionary {
