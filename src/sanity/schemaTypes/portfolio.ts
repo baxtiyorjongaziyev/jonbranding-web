@@ -87,6 +87,15 @@ export const portfolio = defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: 'hideComparison', title: 'Avtomatik Oldin/Keyin ro‘yxatidan yashirish', type: 'boolean',
+      description: 'Ikkala rasm bo‘lsa, loyiha ro‘yxatga kiradi. Alohida Oldin/Keyin yozuvi mavjud bo‘lsa, o‘sha yozuv ishlatiladi.',
+    }),
+    defineField({
+      name: 'comparisonStyle', title: 'Oldin/Keyin ko‘rinishi', type: 'string', initialValue: 'photo',
+      options: { list: [{ title: 'Suratlar', value: 'photo' }, { title: 'Logotiplar', value: 'logo' }] },
+    }),
+    defineField({ name: 'comparisonOrder', title: 'Oldin/Keyin tartibi', type: 'number' }),
+    defineField({
       name: 'galleryImages',
       title: 'Galereya rasmlari',
       type: 'array',

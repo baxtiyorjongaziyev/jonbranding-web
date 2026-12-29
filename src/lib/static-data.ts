@@ -67,6 +67,7 @@ export const staticTestimonials: Testimonial[] = [
     audioUrl: "/audio/sevara-holmanova.ogg"
   },
   {
+    _id: "testimonial-nodirbek",
     name: "Nodirbek",
     company: "Barakah Restoran asoschisi",
     avatar: "N",
@@ -192,6 +193,7 @@ export const staticTestimonialsRu: Testimonial[] = [
     quote: "Я работала с этой командой, мне очень понравилось. Эффективно, и результат превзошел все ожидания. Я заказывала и брендинг, и стикеры, и патентование. Через 7 месяцев, даст Бог, все будет готово. Вы работаете честно, да будет доволен вами Аллах. Я очень рада, успехов в вашей работе. Спасибо.",
   },
   {
+    _id: "testimonial-nodirbek",
     name: "Нодирбек",
     company: "Основатель ресторана Barakah",
     avatar: "Н",
@@ -316,6 +318,7 @@ export const staticTestimonialsEn: Testimonial[] = [
     quote: "I worked with this team and I really liked it, it was effective and the result was even better than I expected. I ordered branding, stickers, and patenting. In 7 months, God willing, it will be ready. You work honestly, may Allah be pleased with you. I am very happy, success to your work. Thank you."
   },
   {
+    _id: "testimonial-nodirbek",
     name: "Nodirbek",
     company: "Founder of Barakah Restaurant",
     avatar: "N",
@@ -495,6 +498,7 @@ export const staticTestimonialsZh: Testimonial[] = [
     quote: "我和这个团队合作过，非常满意。效率很高，成果甚至比我预期的还要好。我订购了品牌设计、贴纸和商标注册。7个月后，如果真主愿意，一切都会办好。你们做事诚实，愿真主喜悦你们。我非常高兴，祝你们工作顺利。谢谢。",
   },
   {
+    _id: "testimonial-nodirbek",
     name: "Nodirbek",
     company: "Barakah 餐厅创始人",
     avatar: "N",

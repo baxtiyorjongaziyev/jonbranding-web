@@ -1,173 +1,213 @@
 'use client';
 
-import { useMemo, useRef, useState, type FC, type KeyboardEvent } from 'react';
+import { useRef, useState, type FC, type KeyboardEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Maximize2, X } from 'lucide-react';
 import { getLocalizedPath, locales, type Locale } from '@/lib/i18n/locale';
+import backgrounds from '@/data/comparison-backgrounds.json';
 import type { BeforeAfterDictionary } from '@/lib/types/dictionary';
-
-interface SanityComparison {
-  brand: string;
-  oldImg: string;
-  newImg: string;
-  order?: number;
-}
+import type { Comparison } from '@/lib/comparison-fallbacks';
 
 interface BeforeAfterProps {
   lang: string;
   dictionary: BeforeAfterDictionary;
-  comparisons?: SanityComparison[];
+  comparisons?: Comparison[];
 }
 
-interface BrandCase {
-  id: string;
-  brand: string;
-  slug: string;
-  oldImg: string;
-  newImg: string;
-  order: number;
+const colors: Record<string, string[]> = backgrounds;
+
+// Keep the agency's published artwork intact. The original sign includes a
+// supplier's estimate outside the sign itself. The product sheet holds both
+// 500 g packs. Only the matching area of each sheet belongs in the viewer.
+function region(id: string, side: number) {
+  if (id === 'jafiko' && side === 0) return [24, 143, 688, 109, 800, 354];
+  if (id === 'boyarin-pack') return side === 0
+    ? [3, 221, 378, 192, 800, 450] : [384, 229, 416, 220, 800, 450];
 }
 
-// Faqat haqiqiy oldin/keyin rasmlari. Raqamli "natija"lar (savdo %, ROAS, reyting)
-// ataylab yo'q: ular tasdiqlanmagan edi. content-integrity testi qaytishiga yo'l qo'ymaydi.
-const CASES: BrandCase[] = [
-  { id: 'den-aroma', brand: 'Den Aroma', slug: 'den-aroma', oldImg: '/images/cms/denaroma-avval.webp', newImg: '/images/cms/denaroma-hozir.webp', order: 1 },
-  { id: 'savod', brand: 'Savod', slug: 'savod', oldImg: '/images/cms/savod-avval.webp', newImg: '/images/cms/savod-hozir.webp', order: 2 },
-  { id: 'fidda', brand: 'Fidda by Sevara', slug: 'fidda', oldImg: '/images/cms/fidda-avval.webp', newImg: '/images/cms/fidda-hozir.webp', order: 3 },
-  { id: 'boyarin', brand: 'Boyarin', slug: 'boyarin', oldImg: '/images/cms/boyarin-avval.webp', newImg: '/images/cms/boyarin-hozir.webp', order: 4 },
-];
-
-/** Sanity'da shu brend uchun yangiroq rasmlar bo'lsa, ular ishlatiladi. */
-function mergeWithCms(comparisons: SanityComparison[] = []): BrandCase[] {
-  return CASES.map((item) => {
-    const match = comparisons.find((c) => {
-      const cms = c.brand?.toLowerCase() ?? '';
-      const own = item.brand.toLowerCase();
-      return cms !== '' && (cms.includes(own) || own.includes(cms));
-    });
-    if (!match) return item;
-    return {
-      ...item,
-      oldImg: match.oldImg || item.oldImg,
-      newImg: match.newImg || item.newImg,
-      order: match.order ?? item.order,
-    };
-  }).sort((a, b) => a.order - b.order);
-}
-
-const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary, comparisons }) => {
-  const cases = useMemo(() => mergeWithCms(comparisons), [comparisons]);
-  const [activeId, setActiveId] = useState(cases[0]?.id);
+const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons }) => {
+  const cases = comparisons ?? [];
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [zoom, setZoom] = useState<0 | 1 | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  const active = cases.find((c) => c.id === activeId) ?? cases[0];
+  const dialog = useRef<HTMLDialogElement>(null);
+  const reduced = useReducedMotion();
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const active = cases.find((item) => item.id === activeId) ?? cases[0];
   if (!active) return null;
 
-  const safeLang: Locale = locales.includes(lang as Locale) ? (lang as Locale) : 'uz';
-  const before = dictionary.beforeLabel ?? 'Avval';
-  const after = dictionary.afterLabel ?? 'Keyin';
-  // "Biznes o'sha. Taassurot boshqa." → ikkinchi gap xira rangda, yangi qatorda.
-  const titleMatch = (dictionary.title ?? '').match(/^(.+?[.!?])\s+(.+)$/);
-  const [titleLead, titleRest] = titleMatch ? [titleMatch[1], titleMatch[2]] : [dictionary.title ?? '', ''];
-
-  // WAI-ARIA tabs: strelkalar bilan keyslar orasida yurish.
-  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-    if (!step) return;
+  const locale: Locale = locales.includes(lang as Locale) ? lang as Locale : 'uz';
+  const index = cases.indexOf(active);
+  const cycle = (step: number) => setActiveId(cases[(index + step + cases.length) % cases.length].id);
+  const labelFor = (item: Comparison) => item.label || t.labels?.[item.id] || item.brand;
+  const palette = colors[active.id] || ['var(--at-bg-2)', 'var(--at-bg-2)'];
+  const sides = [
+    { label: t.beforeLabel, image: active.oldImg },
+    { label: t.afterLabel, image: active.newImg },
+  ] as const;
+  const navigate = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = cases.length - 1;
+    const next = ({
+      Home: 0, End: last,
+      ArrowRight: (index + 1) % cases.length,
+      ArrowLeft: (index + last) % cases.length,
+    } as Record<string, number>)[event.key];
+    if (next === undefined) return;
     event.preventDefault();
-    const next = (index + step + cases.length) % cases.length;
     setActiveId(cases[next].id);
     tabRefs.current[next]?.focus();
   };
 
-  // Tailwind'ning margin/padding sinflari `.atelier-theme *` reset'i tufayli bu yerda
-  // ishlamaydi; stil `atelier.css`dagi `.ba-*` sinflarida (qo'shni bo'limlar kabi).
+  const image = (index: number, large = false) => {
+    const { image: src, label } = sides[index];
+    if (index === 0 && active.kind === 'name') {
+      return <span className="ba-old-name">{active.oldName}</span>;
+    }
+    if (!src) return null;
+    const art = (
+      <Image
+        key={src}
+        src={src}
+        unoptimized={src.startsWith('/')}
+        alt={`${active.brand}, ${label}`}
+        fill
+        sizes={large ? '90vw' : '(min-width: 1320px) 626px, (min-width: 700px) 47vw, 94vw'}
+        loading={large ? 'eager' : 'lazy'}
+      />
+    );
+    const crop = src.startsWith('/images/cms/') && src.endsWith('-comparison.jpg')
+      ? region(active.id, index) : undefined;
+    if (!crop) return art;
+    const [x, y, w, h, nativeWidth, nativeHeight] = crop;
+    return (
+      <span className="ba-cut" style={{ aspectRatio: w / h }}>
+        <span style={{
+          width: `${100 * nativeWidth / w}%`,
+          height: `${100 * nativeHeight / h}%`,
+          left: `${-100 * x / w}%`,
+          top: `${-100 * y / h}%`,
+        }}>
+          {art}
+        </span>
+      </span>
+    );
+  };
+
   return (
-    <section id="do-posle" aria-labelledby="do-posle-title" className="sec">
-      <div className="wrap">
-        <header className="ba-head">
-          <h2 id="do-posle-title">
-            {titleLead}
-            {titleRest && <span className="rest">{titleRest}</span>}
-          </h2>
-          {dictionary.subtitle && <p>{dictionary.subtitle}</p>}
-        </header>
+    <section className="home-wrap ba-showcase" id="do-posle" aria-labelledby="do-posle-title">
+      <header className="ba-head">
+        <h2 className="home-heading" id="do-posle-title">{t.title}</h2>
+        <div role="tablist" aria-label={t.casesLabel} className="ba-tabs">
+          {cases.map((item, index) => (
+            <button
+              key={item.id}
+              ref={(el) => { tabRefs.current[index] = el; }}
+              id={`do-posle-tab-${item.id}`}
+              role="tab"
+              type="button"
+              aria-selected={item.id === active.id}
+              aria-controls="do-posle-panel"
+              tabIndex={item.id === active.id ? 0 : -1}
+              onClick={() => setActiveId(item.id)}
+              onKeyDown={(event) => navigate(event, index)}
+            >
+              {labelFor(item)}
+            </button>
+          ))}
+        </div>
+        <div className="ba-picker">
+          <label>
+            <select aria-label={t.casesLabel} value={active.id} onChange={(event) => setActiveId(event.target.value)}>
+              {cases.map((item) => <option key={item.id} value={item.id}>{labelFor(item)}</option>)}
+            </select>
+            <ChevronDown size={16} aria-hidden="true" />
+          </label>
+          <span aria-hidden="true">{index + 1} / {cases.length}</span>
+          <button type="button" aria-label={t.previous} onClick={() => cycle(-1)}><ArrowLeft size={18} /></button>
+          <button type="button" aria-label={t.next} onClick={() => cycle(1)}><ArrowRight size={18} /></button>
+        </div>
+      </header>
 
-        <div className="ba-grid">
-          <div role="tablist" aria-label={dictionary.casesLabel} className="ba-tabs">
-            {cases.map((item, index) => {
-              const selected = item.id === active.id;
-              return (
-                <button
-                  key={item.id}
-                  ref={(el) => {
-                    tabRefs.current[index] = el;
-                  }}
-                  id={`do-posle-tab-${item.id}`}
-                  role="tab"
-                  type="button"
-                  aria-selected={selected}
-                  aria-controls="do-posle-panel"
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveId(item.id)}
-                  onKeyDown={(event) => onTabKeyDown(event, index)}
-                  className="ba-tab"
-                >
-                  <span className="name">{item.brand}</span>
-                  {dictionary.cases?.[item.id] && <span className="cat">{dictionary.cases[item.id]}</span>}
-                </button>
-              );
-            })}
-          </div>
-
-          <div id="do-posle-panel" role="tabpanel" aria-labelledby={`do-posle-tab-${active.id}`}>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={active.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="ba-pair"
-              >
-                <figure>
-                  <div className="ba-frame before">
-                    <Image
-                      src={active.oldImg}
-                      unoptimized={active.oldImg.startsWith('/') && active.oldImg.endsWith('.webp')}
-                      alt={`${active.brand}, ${before.toLowerCase()}`}
-                      fill
-                      sizes="(min-width: 1024px) 30vw, (min-width: 721px) 40vw, 100vw"
-                    />
-                  </div>
-                  <figcaption>{before}</figcaption>
-                </figure>
-                <figure>
-                  <div className="ba-frame after">
-                    <Image
-                      src={active.newImg}
-                      unoptimized={active.newImg.startsWith('/') && active.newImg.endsWith('.webp')}
-                      alt={`${active.brand}, ${after.toLowerCase()}`}
-                      fill
-                      sizes="(min-width: 1024px) 42vw, (min-width: 721px) 58vw, 100vw"
-                    />
-                  </div>
-                  <figcaption className="on">{after}</figcaption>
-                </figure>
-              </motion.div>
-            </AnimatePresence>
-
-            {dictionary.viewCase && (
-              <Link href={getLocalizedPath(safeLang, `/portfolio/${active.slug}`)} className="ba-link">
-                {dictionary.viewCase.replace('{brand}', active.brand)}
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            )}
-          </div>
+      <div id="do-posle-panel" role="tabpanel" aria-labelledby={`do-posle-tab-${active.id}`}>
+        <motion.div
+          className="ba-pair"
+          data-case={active.id}
+          data-kind={active.kind}
+          onTouchStart={(event) => {
+            const finger = event.touches[0];
+            touch.current = event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY } : null;
+          }}
+          onTouchCancel={() => { touch.current = null; }}
+          onTouchEnd={(event) => {
+            const start = touch.current;
+            touch.current = null;
+            if (!start || event.changedTouches.length !== 1) return;
+            const dx = event.changedTouches[0].clientX - start.x;
+            const dy = event.changedTouches[0].clientY - start.y;
+            if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.8)) cycle(dx < 0 ? 1 : -1);
+          }}
+          key={active.id}
+          initial={reduced ? false : { opacity: .76 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: .24 }}
+        >
+          {sides.map(({ label }, i) => (
+            <button
+              className="ba-frame" type="button" key={i} aria-haspopup="dialog"
+              style={{ backgroundColor: palette[i] }}
+              aria-label={`${t.zoom} · ${active.brand} · ${label}`}
+              onClick={() => {
+                setZoom(i === 0 ? 0 : 1);
+                dialog.current?.showModal();
+              }}
+            >
+              {image(i)}
+              <span className="ba-tag">{label}</span>
+              <Maximize2 size={17} aria-hidden="true" />
+            </button>
+          ))}
+          <span className="ba-arrow" aria-hidden="true"><ArrowRight size={23} /></span>
+        </motion.div>
+        <div className="ba-detail">
+          <p>{active.caption || t.cases?.[active.id] || t.subtitle}</p>
+          {active.slug && <Link href={getLocalizedPath(locale, `/portfolio/${active.slug}`)} className="home-work-link">
+            {t.viewCase?.replace('{brand}', active.brand)}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>}
         </div>
       </div>
+
+      <dialog
+        className="ba-viewer"
+        ref={dialog}
+        aria-label={active.brand}
+        onClose={() => setZoom(null)}
+        onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            setZoom(e.key === 'ArrowLeft' ? 0 : 1);
+          }
+        }}
+      >
+        <div className="ba-tools">
+          {sides.map(({ label }, i) => (
+            <button key={i} type="button" aria-pressed={zoom === i} onClick={() => setZoom(i === 0 ? 0 : 1)}>
+              {label}
+            </button>
+          ))}
+          <button type="button" aria-label={t.close} onClick={() => dialog.current?.close()}>
+            <X size={22} aria-hidden="true" />
+          </button>
+        </div>
+        {zoom !== null && (
+          <div className="ba-full" data-side={zoom} style={{ backgroundColor: palette[zoom] }}>
+            {image(zoom, true)}
+          </div>
+        )}
+      </dialog>
     </section>
   );
 };

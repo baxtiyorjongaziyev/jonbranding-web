@@ -16,7 +16,7 @@ import {
 
 export interface ATQuotesProps {
   dictionary: Pick<typeof import('@/locales/uz.json')['atelier'],
-    'quotes_title' | 'reviews_previous' | 'reviews_next' | 'reviews_all' | 'reviews_more' | 'reviews_less' | 'video_label' | 'video_close'>;
+    'quotes_title' | 'reviews_previous' | 'reviews_next' | 'reviews_all' | 'reviews_more' | 'reviews_less' | 'video_label' | 'video_close' | 'roundVideo'>;
   testimonials?: Testimonial[];
   lang: Locale;
 }
@@ -58,7 +58,7 @@ export const ATQuotes: FC<ATQuotesProps> = ({
   }, [lang, testimonialsProp]);
 
   const list =
-    testimonialsProp && testimonialsProp.length > 0
+    testimonialsProp
       ? testimonialsProp
       : apiTestimonials && apiTestimonials.length > 0
         ? apiTestimonials
@@ -107,6 +107,8 @@ export const ATQuotes: FC<ATQuotesProps> = ({
       {videos.length > 0 && (
         <ReviewVideos
           items={videos}
+          controls={dictionary.roundVideo}
+          lang={lang}
           rail={rail}
           playing={playing}
           watch={dictionary.video_label}

@@ -16,10 +16,33 @@ describe('published testimonial media', () => {
     expect(items.some((item) => item.videoFileUrl?.includes('qadoq-patent'))).toBe(true);
     const written = items.find((item) => item._id === 'mohim-pardalari');
     expect(written?.quote).toBeTruthy();
-    expect(written?.image).toBe('');
+    expect(written?.image).toBe('/images/testimonials/covers/mohim-pardalari.jpg');
+    expect(items.filter((item) => item.roundVideo)).toHaveLength(6);
+    for (const src of ['den-aroma', 'hikmatulloh-toxirov-cover', 'sherzod-beknazarov']) {
+      expect(items.some((item) => item.image === `/images/testimonials/${src}.webp`)).toBe(true);
+    }
     for (const item of items) {
+      if (item.image?.startsWith('/')) expect(existsSync('public' + item.image)).toBe(true);
       if (item.videoFileUrl?.startsWith('/')) expect(existsSync('public' + item.videoFileUrl)).toBe(true);
     }
+  });
+
+  it('uses CMS cover and file edits and respects hidden or unpublished reviews', async () => {
+    const changed = {
+      _id: 'testimonial-sherzod-beknazarov', name: 'Sherzod Beknazarov', company: 'Incontrol',
+      coverImage: '/images/testimonials/sherzod-beknazarov.webp',
+      videoUrl: 'https://player.vimeo.com/video/1109892890',
+      videoFileUrl: '/videos/testimonials/sherzod-beknazarov.mp4',
+      videoShape: 'portrait',
+    };
+    vi.mocked(sanityFetch).mockResolvedValue({ managed: true, items: [
+      changed, { ...changed, _id: 'hidden', hidden: true },
+    ] });
+    const items = await fetchTestimonials('uz');
+    expect(items).toHaveLength(1);
+    expect(items[0]).toMatchObject({ image: changed.coverImage, videoFileUrl: changed.videoFileUrl, roundVideo: false });
+    vi.mocked(sanityFetch).mockResolvedValue({ managed: true, items: [] });
+    expect(await fetchTestimonials('uz')).toEqual([]);
   });
 
   it('prefers the checked local video for existing CMS entries without duplicating them', async () => {

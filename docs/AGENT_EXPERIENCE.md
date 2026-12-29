@@ -155,3 +155,9 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Saboq:** xizmat matni `uz` da o‘zgarsa, `src/lib/service-pages/i18n/index.test.ts` ni darhol yugurtiring va `ru/en/zh` da massiv uzunliklari hamda kalitlar mosligini tekshiring.
 - **Saboq:** `verify:fast` parallel yuklamada aloqasiz testlarda 5s timeout berishi mumkin; o‘sha `FAIL` fayllarni yakka `npx vitest run <files>` bilan qayta tekshiring.
 - **Dalil:** ru/brandbook.ts + en/zh brandbook.json ga 3 ta FAQ qo‘shilgach, `index.test.ts` 15/15 o‘tdi; verify:fast dagi 6 ta timeout fayl yakka holatda 32/32 o‘tdi.
+
+### 2026-12-30 — Mahalliy audio manzili va til yo‘naltirishi
+
+- **Belgi:** Sanity fayli ishlaydi, `public/audio` dagi nusxasi esa brauzerda `NotSupportedError` beradi.
+- **Saboq:** Avval so‘rovning HTTP holatini ko‘ring. Middleware til prefiksini qo‘shib yuborsa, audio papkasini statik video va pleyer kabi matcher'dan chiqaring.
+- **Dalil:** `/audio/sevara-holmanova.ogg` mahalliy sinovda 404 qaytardi. `audio/` istisnosidan so‘ng 375 va 1280 px da uchala audio ham ijro etildi. `src/proxy.test.ts` to‘rt tildagi so‘rovlarni qamraydi.

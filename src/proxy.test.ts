@@ -8,6 +8,15 @@ function requestFor(url: string) {
 }
 
 describe('proxy locale redirect', () => {
+  it.each([
+    '/audio/sevara-holmanova.ogg', '/videos/testimonials/sherbek-muborak-davra.mp4',
+    '/assets/round-video/player.html', '/assets/round-video/player.js',
+  ])('serves %s without adding a locale to a media request', url => {
+    for (const locale of ['uz', 'ru', 'en', 'zh']) {
+      expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url, cookies: { NEXT_LOCALE: locale } })).toBe(false);
+    }
+  });
+
   it.each(['uz', 'ru', 'en', 'zh'])('keeps %s checklist PDFs outside locale routing', lang => {
     const url = '/magnets/neyming-' + lang + '.pdf';
     expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(false);

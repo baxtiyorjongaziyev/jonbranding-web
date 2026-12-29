@@ -20,7 +20,18 @@ export const testimonial = defineType({
     defineField({ name: 'avatar', title: 'Avatar (initials fallback)', type: 'string' }),
     defineField({ name: 'image', title: 'Rasm', type: 'image', options: { hotspot: true } }),
     defineField({ name: 'imageHint', title: 'Rasm tavsifi', type: 'string' }),
-    defineField({ name: 'videoUrl', title: 'Video URL', type: 'url' }),
+    defineField({ name: 'coverImage', title: 'Muqova', type: 'image', description: 'Mijozning saytda ko‘rinadigan rasmi. Bo‘sh qoldirilsa, avvalgi rasm saqlanadi.' }),
+    defineField({
+      name: 'videoShape', title: 'Video shakli', type: 'string',
+      options: { layout: 'radio', list: [{ title: 'Asl format', value: 'portrait' }, { title: 'Aylana video', value: 'round' }] },
+    }),
+    defineField({ name: 'durationSeconds', title: 'Davomiyligi (soniya)', type: 'number', validation: (rule) => rule.integer().positive() }),
+    defineField({ name: 'hidden', title: 'Saytda yashirish', type: 'boolean', initialValue: false }),
+    defineField({
+      name: 'videoUrl', title: 'Video manzili', type: 'string',
+      description: 'Vimeo, Sanity fayli yoki /videos/testimonials/ ichidagi MP4. Yangi faylni pastdan yuklash mumkin.',
+      validation: (rule) => rule.regex(/^(?:\/videos\/testimonials\/[a-z0-9-]+\.mp4$|https:\/\/(?:(?:(?:player|www)\.)?vimeo\.com\/|cdn\.sanity\.io\/files\/))/),
+    }),
     defineField({ name: 'audioUrl', title: 'Audio URL', type: 'string' }),
     defineField({
       name: 'audioFile',
@@ -66,5 +77,8 @@ export const testimonial = defineType({
     defineField({ name: 'order', title: 'Tartib raqami', type: 'number', initialValue: 99 }),
     defineField({ name: 'featured', title: 'Featured', type: 'boolean', initialValue: false }),
   ],
-  preview: { select: { title: 'name', subtitle: 'company.uz', media: 'image' } },
+  preview: {
+    select: { title: 'name', subtitle: 'company.uz', media: 'image', cover: 'coverImage' },
+    prepare: ({ title, subtitle, media, cover }) => ({ title, subtitle, media: cover || media }),
+  },
 })

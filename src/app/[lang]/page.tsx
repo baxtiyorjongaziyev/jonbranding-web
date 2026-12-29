@@ -72,7 +72,7 @@ export default async function Page(props: Props) {
       console.error("Page dictionary load error, falling back to 'uz':", e);
       return getDictionary('uz');
     }),
-    fetchComparisons(),
+    fetchComparisons(lang),
     fetchTestimonials(lang),
     fetchPortfolioList(lang),
   ]);

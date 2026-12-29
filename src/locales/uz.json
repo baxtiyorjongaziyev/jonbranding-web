@@ -639,17 +639,29 @@
     ]
   },
   "beforeAfter": {
-    "title": "Biznes o'sha. Taassurot boshqa.",
-    "subtitle": "Mijozlarimizning brendi: biz bilan ishlashdan oldin va keyin.",
-    "beforeLabel": "Avval",
+    "previous": "Oldingi loyiha",
+    "next": "Keyingi loyiha",
+    "title": "Oldin/Keyin",
+    "subtitle": "Oldingi va yangi ko‘rinishni solishtiring.",
+    "beforeLabel": "Oldin",
     "afterLabel": "Keyin",
-    "casesLabel": "Keyslar",
-    "viewCase": "{brand} keysini ko'rish",
+    "casesLabel": "Loyihalar",
+    "viewCase": "{brand} loyihasini ko‘rish",
     "cases": {
-      "den-aroma": "Parfyumeriya",
-      "savod": "Ta'lim",
-      "fidda": "Zargarlik",
-      "boyarin": "Sut mahsulotlari"
+      "den-aroma": "Atir brendining nomi va logotipi",
+      "savod": "O‘quv markazining nomi va peshlavhasi",
+      "fidda": "Kumush taqinchoqlar brendining nomi va logotipi",
+      "boyarin": "Sut mahsulotlari brendining logotipi",
+      "jafiko": "Yoritish do‘konining peshlavhasi uchun avvalgi taklif va yangi logotip",
+      "boyarin-pack": "500 grammli saryog‘ qadog‘i",
+      "zayyan": "Supermarketning avvalgi va yangi nomi",
+      "parfino": "Do‘kon avval LA’ROMA mahsulot nomi bilan tanilgan. Yangi nomi Parfino."
+    },
+    "zoom": "Rasmni kattalashtirish",
+    "close": "Yopish",
+    "labels": {
+      "boyarin": "Boyarin logotipi",
+      "boyarin-pack": "Boyarin qadog‘i"
     }
   },
   "channelReviews": {
@@ -1815,6 +1827,14 @@
     "reviews_previous": "Oldingi sharhlar",
     "reviews_next": "Keyingi sharhlar",
     "video_close": "Videoni yopish",
+    "roundVideo": {
+      "play": "Ijro etish",
+      "pause": "Pauza",
+      "mute": "Ovozni o‘chirish",
+      "unmute": "Ovozni yoqish",
+      "seek": "Videoni oldinga yoki orqaga surish",
+      "retry": "Qayta ijro etish uchun bosing"
+    },
     "video_label": "Video sharh",
     "hero_previous": "Oldingi loyiha",
     "hero_next": "Keyingi loyiha",
