@@ -13,6 +13,7 @@ const doc = {
   telegramPersonal: DEFAULT_CONTACTS.telegramContactUrl,
   telegramChannel: DEFAULT_CONTACTS.telegramChannelUrl,
   instagram: DEFAULT_CONTACTS.instagramUrl,
+  linkedin: DEFAULT_CONTACTS.linkedinUrl,
 };
 
 const token = process.env.SANITY_TOKEN;
@@ -22,15 +23,23 @@ const client = createClient({
   apiVersion: '2024-01-01',
   token,
   useCdn: false,
+  perspective: 'raw',
 });
 
-const existing = await client.fetch(`*[_type == "siteSettings"]{_id, phone, telegramPersonal, telegramChannel, instagram}`);
-console.log('Mavjud siteSettings:', JSON.stringify(existing));
-console.log('Yoziladigan hujjat:', JSON.stringify(doc));
+// Faqat mavjudlikni tekshiramiz. Qoralama kontaktlari logga chiqmaydi.
+const ids = await client.fetch<string[]>(
+  '*[_id in $ids]._id', { ids: [doc._id, 'drafts.' + doc._id] },
+);
+const exists = ids.includes(doc._id);
+const draft = ids.includes('drafts.' + doc._id);
+console.log({ published: exists, draft: token ? draft : 'unknown', fields: Object.keys(doc).length - 2 });
 if (!WRITE) {
-  console.log('Dry-run: hech narsa yozilmadi (--write bilan ishga tushiring).');
+  console.log('Dry-run: hech narsa yozilmadi.');
+} else if (!token) {
+  throw new Error('SANITY_TOKEN yo‘q');
+} else if (exists || draft) {
+  console.log('Kontaktlar yoki qoralama allaqachon mavjud. O‘zgarish yo‘q.');
 } else {
-  if (!token) throw new Error('SANITY_TOKEN yo\'q');
   const res = await client.createIfNotExists(doc);
   console.log('Yozildi/bor edi:', res._id);
 }

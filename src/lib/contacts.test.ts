@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -30,7 +31,7 @@ describe('Telegram contact links', () => {
 // initialValue'sida) yoziladi. Yangi joyga qo'lda yozilsa — test yiqiladi.
 const ALLOWED = new Set(['src/lib/contacts.ts', 'src/sanity/schemaTypes/settings.ts']);
 // Oddiy substring qidiruv (URL tekshiruvi emas) — manba matnida literal borligini topadi.
-const LITERALS = ['998792000097', '998 79 200 00 97', 't.me/baxtiyorjongaziyev', 'instagram.com/jon.branding'];
+const LITERALS = ['998792000097', '998 79 200 00 97', 't.me/baxtiyorjongaziyev', 'instagram.com/jon.branding', 'linkedin.com/in/baxtiyorjongaziyev'];
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -42,6 +43,14 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 describe('contacts single source', () => {
+  it.runIf(process.features.typescript)('loads the settings defaults in native Node without Next.js', () => {
+    const contacts = execFileSync(process.execPath, [
+      '--no-warnings', '--input-type=module', '--eval',
+      "import { DEFAULT_CONTACTS } from './src/lib/contacts.ts'; process.stdout.write(JSON.stringify(DEFAULT_CONTACTS));",
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(contacts)).toEqual(DEFAULT_CONTACTS);
+  });
+
   it('no hardcoded phone / contact links outside contacts.ts', () => {
     const offenders = walk('src')
       .filter((f) => !ALLOWED.has(f))

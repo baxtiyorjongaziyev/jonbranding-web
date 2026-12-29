@@ -1,5 +1,3 @@
-import home from '@/data/home-page.json';
-
 // Kontaktlar — yagona manba. Kodda telefon/Telegram/Instagram literali faqat shu
 // faylda bo'ladi (contacts.test.ts tekshiradi). Sanity `siteSettings` to'ldirilsa,
 // server tomonda `getSiteContacts()` (src/lib/site-contacts.ts) ustun turadi, bu
@@ -22,6 +20,7 @@ export const TELEGRAM_CONTACT_URL = 'https://t.me/baxtiyorjongaziyev';
 export const TELEGRAM_CHANNEL_URL = 'https://t.me/jonbranding';
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/jon.branding/';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/baxtiyorjongaziyev/';
 
 export function contactPhone(value: unknown) {
   if (typeof value !== 'string' || !/^\+?[\d ()-]+$/.test(value)) return;
@@ -60,7 +59,7 @@ export const DEFAULT_CONTACTS = {
   telegramChannelHandle: handleFromProfile(TELEGRAM_CHANNEL_URL),
   instagramUrl: INSTAGRAM_URL,
   instagramHandle: handleFromProfile(INSTAGRAM_URL),
-  linkedinUrl: home.linkedin,
+  linkedinUrl: LINKEDIN_URL,
 };
 
 export type SiteContacts = typeof DEFAULT_CONTACTS;

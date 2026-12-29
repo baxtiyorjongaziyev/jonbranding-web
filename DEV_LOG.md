@@ -1,3 +1,9 @@
+## 2026-12-30 — Kontaktlarning alohida ko‘chirish sinovi
+
+- #595 birinchi holati bo‘yicha ikkala mahalliy tekshiruvda 1 730 ta test o‘tdi. GitHub’dagi sayt yig‘ildi. Ko‘rib chiqishda Node 24 da bevosita bajariladigan `settings` buyrug‘ida modul topilmayotgani aniqlandi. Avval yangi sinov bilan `ERR_MODULE_NOT_FOUND` takrorlandi.
+- LinkedIn manzili yagona kontaktlar manbasiga ko‘chirildi. Bosh sahifa va alohida ko‘chirish buyrug‘i uni bir joydan oladi. Skript faqat yozuvlar identifikatorini tekshiradi va kontaktlarni logga chiqarmaydi. Mavjud nashr hamda qoralama bo‘lsa yangi sozlama yaratmaydi. Barcha beshta maydon bo‘sh bazadagi ilk sozlamalarda ham bor.
+- `node scripts/migrate-settings-to-sanity.mts` yozishsiz tekshiruvdan o‘tdi. Mahalliy ochiq so‘rovda qoralama tekshirilmadi. Alohida sinovlar ma’lumot yozmaydigan sinov mijozida qoralama, amaldagi hujjat, bo‘sh baza va tokensiz holatlarni tekshirdi. 47 ta test, TypeScript va lint yashil. Yangi tahrir uchun ikkala to‘liq tekshiruv, CI va brauzer sinovlari takrorlanadi.
+
 ## 2026-12-30 — Jonli sahifalar va Sanity kontaktlari
 
 - #594 (`3b3dee1c`) ikkala to‘liq mahalliy tekshiruvda 1 711 ta test, 15 Chromium sinovi va 52626183581 asosiy CI’dan o‘tdi. 52625360545 ko‘chirish rejasini tekshirdi. 52626198189 tasdiqlangan sayt matnlarining 12 nusxasini muqova va sanalari bilan qo‘shdi. Oldingi 121 maqola va 133 boshqa yozuvning identifikatori va tahrir raqami bir xil qoldi. 109 ta Markdown yozuvidan ko‘chirilmagani qolmadi.

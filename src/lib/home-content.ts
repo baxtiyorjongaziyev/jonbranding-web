@@ -1,4 +1,4 @@
-import { linkedInProfile } from '@/lib/contacts';
+import { DEFAULT_CONTACTS, linkedInProfile } from '@/lib/contacts';
 import baseline from '@/data/home-page.json';
 
 export const homeSections = [
@@ -95,7 +95,7 @@ export function homeContent(data?: StudioHome | null): HomeContent {
     agencyPhone: film(data?.agencyPhone, baseline.agencyPhone),
     founder: film(data?.founder, baseline.founder),
     featuredBrands: Array.isArray(data?.featuredBrands) ? data.featuredBrands.filter(Boolean) : baseline.featuredBrands,
-    linkedin: linkedInProfile(data?.linkedin) ? data.linkedin : baseline.linkedin,
+    linkedin: linkedInProfile(data?.linkedin) ? data.linkedin : DEFAULT_CONTACTS.linkedinUrl,
   };
 }
 

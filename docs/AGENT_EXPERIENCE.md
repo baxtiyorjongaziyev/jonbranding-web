@@ -183,7 +183,7 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 ## 2026-12-30 — Saytdagi maqola Studio’da yo‘q
 
 - **Belgi** — Maqola saytda ochiladi. Sanity’da sarlavhasi bo‘yicha topilmaydi. Eski ko‘chirish buyrug‘ida `ERR_MODULE_NOT_FOUND` chiqadi.
-- **Saboq** — Hujjatlar sonidan tashqari har bir til va manzil juftligini solishtiring. `@/` yo‘llari ishlatilgan modulni `node --import tsx` bilan ishga tushiring. Matn, jadval, asl havolalar, muqova hamda nashr sanasini tahrirlanadigan nusxaga solishtiring. Qoralama bo‘lsa uning ustidan yozmang.
+- **Saboq** — Hujjatlar sonidan tashqari har bir til va manzil juftligini solishtiring. `@/` yo‘llari ishlatilgan modulni `node --import tsx` bilan ishga tushiring. Oddiy `node` ham talab qilinadigan umumiy modulga Next.js yo‘llarini kiritmang. Uni alohida jarayonda ham sinang. Matn, jadval, asl havolalar, muqova hamda nashr sanasini tahrirlanadigan nusxaga solishtiring. Qoralama bo‘lsa uning ustidan yozmang.
 - **Dalil** — Saytdagi 109 ta Markdown yozuvidan 97 tasi Sanity bilan mos edi. Uchta maqolaning to‘rt tildagi 12 ta nusxasi faqat saytda edi. Dastlabki skript `portable-text.ts` ichidagi `@/lib` yo‘lini topmadi. Yangi sinov 12 yozuvning barchasida matnlar, havolalar va jadval kataklarini tekshiradi.
 
 ### 2026-12-30 — Bo‘lim havolasi sahifa boshida qolishi
@@ -196,4 +196,4 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 - **Belgi** — Havola to‘g‘ri profilni ochadi, ammo mijoz ekrandagi nomni qidirsa boshqa hisob chiqadi. Telefonni paneldan yangilaganda eski qiymat ayrim sahifalarda qoladi.
 - **Saboq** — Ekrandagi nomni tasdiqlangan profil havolasidan oling. Menyu, mobil tugmalar, aloqa sahifasi, taqdimot va qidiruv tizimlari uchun bir xil e’lon qilingan kontaktlarni ishlating. Portfolio kanaliga yozish tugmasini bog‘lamang.
-- **Dalil** — 2026-12-29 22:22 UTC kuni to‘rt tildagi aloqa sahifalarida yozuv `@jonbranding.uz`, havola esa `@jon.branding` profiliga tegishli edi. `site-contact-context.test.tsx` barcha tillar uchun telefon, profil, mobil tugmalar, SEO va ochiq ma’lumot faylini tekshiradi.
+- **Dalil** — 2026-12-29 22:22 UTC kuni to‘rt tildagi aloqa sahifalarida yozuv `@jonbranding.uz`, havola esa `@jon.branding` profiliga tegishli edi. `site-contact-context.test.tsx` barcha tillar uchun telefon, profil, mobil tugmalar, SEO va ochiq ma’lumot faylini tekshiradi. #595 da sayt yig‘ildi, lekin `node scripts/migrate-settings-to-sanity.mts` yangi `@/data/home-page.json` yo‘lida `ERR_MODULE_NOT_FOUND` qaytardi. LinkedIn manzilini qolgan kontaktlar yoniga olgach `contacts.test.ts` dagi alohida Node sinovi va yozishsiz ko‘chirish tekshiruvi o‘tdi.
