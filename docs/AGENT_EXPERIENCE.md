@@ -191,3 +191,9 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi** — Telefonda `/#oldin-keyin` yoki `/#home-inquiry` ni yangi oynada ochganda manzil to‘g‘ri, lekin sahifa tepasida qoladi. Keyingi bosishda ishlaydi.
 - **Saboq** — Brauzer manzilni tekshirganida oqimda kelayotgan bo‘lim hali yashirin bo‘lishi mumkin. Bo‘lim ochilib, galereya balandligi aniqlangach dastlabki manzilga to‘g‘rilang. Foydalanuvchi sahifani boshqara boshlagan zahoti kuzatishni to‘xtating.
 - **Dalil** — 375 px sinovda ikkala manzil uchun ham dastlab `scrollY=0` edi. Tuzatishdan so‘ng ikkala bo‘lim ham yuqoridan 192 px joyda ochildi. `tests/p0-p1-regression.spec.ts` ikkala havolani ham yangi sahifada sinaydi.
+
+### 2026-12-30 — Profil nomi va havolasi farq qilishi
+
+- **Belgi** — Havola to‘g‘ri profilni ochadi, ammo mijoz ekrandagi nomni qidirsa boshqa hisob chiqadi. Telefonni paneldan yangilaganda eski qiymat ayrim sahifalarda qoladi.
+- **Saboq** — Ekrandagi nomni tasdiqlangan profil havolasidan oling. Menyu, mobil tugmalar, aloqa sahifasi, taqdimot va qidiruv tizimlari uchun bir xil e’lon qilingan kontaktlarni ishlating. Portfolio kanaliga yozish tugmasini bog‘lamang.
+- **Dalil** — 2026-12-29 22:22 UTC kuni to‘rt tildagi aloqa sahifalarida yozuv `@jonbranding.uz`, havola esa `@jon.branding` profiliga tegishli edi. `site-contact-context.test.tsx` barcha tillar uchun telefon, profil, mobil tugmalar, SEO va ochiq ma’lumot faylini tekshiradi.

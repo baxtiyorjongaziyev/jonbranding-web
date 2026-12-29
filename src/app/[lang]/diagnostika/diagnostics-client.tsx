@@ -26,10 +26,9 @@ import {
   type OptionKey,
 } from '@/lib/diagnostics';
 import { intakePhone, validIntakeName } from '@/lib/intake-validation';
-import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 
-const TELEGRAM_URL = TELEGRAM_CONTACT_URL;
 
 type DiagnosticsDictionary = {
   ui: Record<string, string>;
@@ -61,6 +60,7 @@ const EMPTY_CONTACT: ContactForm = {
 };
 
 const DiagnosticsClient: FC<{ dictionary: DiagnosticsDictionary; lang: string }> = ({ dictionary, lang }) => {
+  const contacts = useSiteContacts();
   const searchParams = useSearchParams();
 
   const [stage, setStage] = useState<Stage>('intro');
@@ -571,7 +571,7 @@ const DiagnosticsClient: FC<{ dictionary: DiagnosticsDictionary; lang: string }>
                   onClick={() => handleCtaClick('telegram_result')}
                   className="h-14 rounded-full text-base font-semibold"
                 >
-                  <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+                  <a href={contacts.telegramContactUrl} target="_blank" rel="noopener noreferrer">
                     <Send className="mr-2 h-5 w-5" aria-hidden="true" />
                     {dictionary.ui.telegramCta}
                   </a>

@@ -26,7 +26,7 @@ function readPreviewModeId() {
 // route body with the published rates, outside the public/ directory.
 function publishLlmsAsset(root) {
   const text = fs.readFileSync(path.join(root, '.next/server/app/llms.txt.body'), 'utf8');
-  if (!text.startsWith('# Jon.Branding') || text.includes('{rate:')) {
+  if (!text.startsWith('# Jon.Branding') || /\{(?:rate|contact):/.test(text)) {
     throw new Error('Missing or incomplete llms.txt in the Next build');
   }
   const dir = path.join(root, '.open-next/assets');

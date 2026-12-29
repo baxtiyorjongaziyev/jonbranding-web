@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const PRIMARY_ORIGIN = process.env.SMOKE_PRIMARY_ORIGIN || 'https://www.jonbranding.uz';
 const FALLBACK_ORIGIN = process.env.SMOKE_FALLBACK_ORIGIN || 'https://jonbranding-web.baxtiyorjongaziyev.workers.dev';
@@ -34,23 +35,49 @@ export async function fetchWithFallback(path, fetchImpl = fetch) {
   return result;
 }
 
-export async function runSmoke(checks = SMOKE_CHECKS, fetchImpl = fetch) {
+// The previous asset can still be served for a few seconds after Wrangler exits.
+// Only retry the known static-file transition. A stale 200 is also a failure.
+async function fetchRelease(check, fetchImpl, options) {
+  let attempts = 1;
+  let response = await fetchWithFallback(check.path, fetchImpl);
+  const expected = check.path === '/llms.txt' ? options.releaseText : undefined;
+  if (expected !== undefined) {
+    for (const ms of options.delays ?? [3000, 6000, 12000]) {
+      const stale = response.status === 200 && response.text !== expected;
+      if (!stale && response.status !== 404) break;
+      await delay(ms);
+      attempts++;
+      response = await fetchWithFallback(check.path, fetchImpl);
+    }
+  }
+  return { ...response, attempts, expected };
+}
+
+function failureReason(check, response) {
+  if (response.status < 200 || response.status >= 300) return `HTTP ${response.status}`;
+  if (response.expected !== undefined && response.text !== response.expected) return 'stale release text';
+  if (check.mustInclude && !response.text.toLowerCase().includes(check.mustInclude.toLowerCase())) {
+    return `missing "${check.mustInclude}"`;
+  }
+}
+
+/** @param {{releaseText?: string, delays?: number[]}} [options] */
+export async function runSmoke(checks = SMOKE_CHECKS, fetchImpl = fetch, options = {}) {
   const results = [];
   let failed = 0;
 
   for (const check of checks) {
     try {
-      const res = await fetchWithFallback(check.path, fetchImpl);
-      const okStatus = res.status >= 200 && res.status < 300;
-      const okBody = !check.mustInclude || res.text.toLowerCase().includes(check.mustInclude.toLowerCase());
-      const ok = okStatus && okBody;
-      if (!ok) failed += 1;
+      const res = await fetchRelease(check, fetchImpl, options);
+      const reason = failureReason(check, res);
+      if (reason) failed += 1;
       results.push({
         path: check.path,
         status: res.status,
+        attempts: res.attempts,
         usedFallback: Boolean(res.usedFallback),
-        ok,
-        reason: !okStatus ? `HTTP ${res.status}` : !okBody ? `missing "${check.mustInclude}"` : 'ok',
+        ok: !reason,
+        reason: reason ?? 'ok',
       });
     } catch (err) {
       failed += 1;
@@ -69,15 +96,18 @@ export async function runSmoke(checks = SMOKE_CHECKS, fetchImpl = fetch) {
 
 const isMain = process.argv[1] && import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}`;
 if (isMain || process.argv[1]?.endsWith('post-deploy-smoke.mjs')) {
-  const { results, failed } = await runSmoke();
+  const assetPath = '.open-next/assets/llms.txt';
+  const releaseText = process.env.GITHUB_ACTIONS || fs.existsSync(assetPath)
+    ? fs.readFileSync(assetPath, 'utf8') : undefined;
+  const { results, failed } = await runSmoke(SMOKE_CHECKS, fetch, { releaseText });
   const lines = [
     '## Post-Deploy Production Smoke',
     '',
-    '| Endpoint | Status | Target | Result |',
-    '|---|---:|---|---|',
+    '| Endpoint | Status | Target | Attempts | Result |',
+    '|---|---:|---|---:|---|',
     ...results.map(
       (r) =>
-        `| \`${r.path}\` | ${r.status || 'ERR'} | ${r.usedFallback ? 'workers.dev' : 'primary'} | ${r.ok ? 'PASS' : `FAIL (${r.reason})`} |`,
+        `| \`${r.path}\` | ${r.status || 'ERR'} | ${r.usedFallback ? 'workers.dev' : 'primary'} | ${r.attempts ?? 1} | ${r.ok ? 'PASS' : `FAIL (${r.reason})`} |`,
     ),
     '',
   ];

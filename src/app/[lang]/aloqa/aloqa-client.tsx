@@ -1,6 +1,5 @@
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL, PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contacts';
+import type { SiteContacts } from '@/lib/contacts';
 import type { FC } from 'react';
-import { TELEGRAM_CONTACT_HANDLE, TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
 type Lang = 'uz' | 'ru' | 'en' | 'zh';
 
@@ -11,11 +10,7 @@ const t = {
     heading: 'Gaplashamiz.',
     subtext: 'Yangi loyiha, hamkorlik yoki savol — arizani istalgan payt qoldiring, ish vaqtida javob beramiz.',
     contactsLabel: "Bog'lanish",
-    contacts: [
-      { label: 'Telefon', value: PHONE_DISPLAY, href: PHONE_TEL_HREF },
-      { label: 'Telegram', value: TELEGRAM_CONTACT_HANDLE, href: TELEGRAM_CONTACT_URL },
-      { label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL },
-    ],
+    phoneLabel: 'Telefon',
     addressLabel: 'Manzil',
     address: "Toshkent shahri, O'zbekiston",
     workLabel: 'Ish vaqti',
@@ -32,11 +27,7 @@ const t = {
     heading: 'Поговорим.',
     subtext: 'Новый проект, сотрудничество или вопрос — оставьте заявку в любое время, ответим в рабочие часы.',
     contactsLabel: 'Связаться',
-    contacts: [
-      { label: 'Телефон', value: PHONE_DISPLAY, href: PHONE_TEL_HREF },
-      { label: 'Telegram', value: TELEGRAM_CONTACT_HANDLE, href: TELEGRAM_CONTACT_URL },
-      { label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL },
-    ],
+    phoneLabel: 'Телефон',
     addressLabel: 'Адрес',
     address: 'г. Ташкент, Узбекистан',
     workLabel: 'Рабочее время',
@@ -53,11 +44,7 @@ const t = {
     heading: "Let's talk.",
     subtext: 'New project, collaboration or question — leave a request any time, we reply during working hours.',
     contactsLabel: 'Get in touch',
-    contacts: [
-      { label: 'Phone', value: PHONE_DISPLAY, href: PHONE_TEL_HREF },
-      { label: 'Telegram', value: TELEGRAM_CONTACT_HANDLE, href: TELEGRAM_CONTACT_URL },
-      { label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL },
-    ],
+    phoneLabel: 'Phone',
     addressLabel: 'Address',
     address: 'Tashkent, Uzbekistan',
     workLabel: 'Working hours',
@@ -74,11 +61,7 @@ const t = {
     heading: '我们来聊聊。',
     subtext: '新项目、合作或问题——随时留言，我们在工作时间回复。',
     contactsLabel: '联系方式',
-    contacts: [
-      { label: '电话', value: PHONE_DISPLAY, href: PHONE_TEL_HREF },
-      { label: 'Telegram', value: TELEGRAM_CONTACT_HANDLE, href: TELEGRAM_CONTACT_URL },
-      { label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL },
-    ],
+    phoneLabel: '电话',
     addressLabel: '地址',
     address: '塔什干，乌兹别克斯坦',
     workLabel: '工作时间',
@@ -91,12 +74,16 @@ const t = {
   },
 } as const;
 
-interface Props { lang: string; }
+interface Props { lang: string; contacts: SiteContacts; }
 
-const AloqaClient: FC<Props> = ({ lang = 'uz' }) => {
+const AloqaClient: FC<Props> = ({ lang = 'uz', contacts }) => {
   const l = t[(lang as Lang) in t ? (lang as Lang) : 'uz'];
   const briefHref = lang === 'uz' ? '/online-brief' : `/${lang}/online-brief`;
-  const tgHref = TELEGRAM_CONTACT_URL;
+  const links = [
+    { label: l.phoneLabel, value: contacts.phoneDisplay, href: contacts.phoneHref },
+    { label: 'Telegram', value: contacts.telegramContactHandle, href: contacts.telegramContactUrl },
+    { label: 'Instagram', value: contacts.instagramHandle, href: contacts.instagramUrl },
+  ];
 
   return (
     <div className="atelier-theme jon-home" style={{ background: 'var(--at-bg)', color: 'var(--at-ink)', minHeight: '100vh' }}>
@@ -120,7 +107,7 @@ const AloqaClient: FC<Props> = ({ lang = 'uz' }) => {
           <div className="grid md:grid-cols-[260px_1fr] gap-12 md:gap-20">
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--at-muted)', paddingTop: 4 }}>{l.contactsLabel}</div>
             <div style={{ borderTop: '1px solid var(--at-line)' }}>
-              {l.contacts.map((c) => (
+              {links.map((c) => (
                 <a key={c.label} href={c.href}
                   data-oisha-phone={c.href.startsWith('tel:') ? '' : undefined}
                   data-oisha-phone-text={c.href.startsWith('tel:') ? '0' : undefined}
@@ -167,7 +154,7 @@ const AloqaClient: FC<Props> = ({ lang = 'uz' }) => {
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)', marginBottom: 16 }}>{l.ctaLabel}</div>
               <div>
                 <div className="font-[family-name:var(--font-serif)] italic font-normal text-white" style={{ fontSize: 'clamp(32px, 4vw, 56px)', letterSpacing: '-0.03em', lineHeight: 0.9, marginBottom: 24 }}>@jonbranding</div>
-                <a href={tgHref} target="_blank" rel="noopener noreferrer"
+                <a href={contacts.telegramContactUrl} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border rounded-full px-6 py-3.5 font-semibold text-sm transition-colors hover:bg-white/10 !text-white"
                   style={{ borderColor: 'rgba(255,255,255,.3)' }}
                 >{l.ctaBtn}</a>

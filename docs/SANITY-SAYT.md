@@ -23,7 +23,11 @@ Shirona va Rash Milk slaydlarining tasdiqlangan o‘lchamlari tezroq yuklanishi 
 
 **Sayt matnlari** ichida bo‘lim nomini oching. Sarlavha yoki tugma matnini tanlang. O‘zbekcha, ruscha, inglizcha va xitoycha tarjimalar alohida maydonlarda. Tilni tahrirlash boshqa tillarni o‘zgartirmaydi. `{{years}}`, `{{clients}}`, `{{projects}}` va boshqa o‘rin tutuvchi belgilar saqlanishi kerak.
 
-**Kontaktlar** yozuvidagi rasmiy telefon va ijtimoiy tarmoq manzillarini alohida tekshiring. Nashr qilinmagan qoralama saytda ko‘rinmaydi. Mijoz arizalarini, telefonlarini yoki CRM ma’lumotlarini bu yerga kiritmang.
+**Kontaktlar** ichida agentlikning telefonini mamlakat kodi bilan va ijtimoiy tarmoqlarning profil havolalarini kiriting. Instagram va Telegram nomlari havoladan olinadi. Mijozga yozish uchun ochiq Telegram hisobi bilan portfolio kanalini alohida belgilang. Tasdiqlashdan oldin hisobga yozish mumkinligini tekshiring. Noto‘g‘ri havolalarda saytdagi avvalgi rasmiy kontaktlar ishlaydi.
+
+Nashrdan keyin [Aloqa](https://jonbranding.uz/aloqa), yuqori menyu, pastki tugmalar, maslahat shakli va xizmat sahifalaridagi manzillarni tekshiring. Telefon va ijtimoiy tarmoqlar qidiruv tizimlariga ham shu ma’lumotlardan beriladi. Oisha qo‘ng‘iroqlarni hisoblash uchun tashrifga qarab alohida raqam ko‘rsatishi mumkin. Statik `llms.txt` saytdagi navbatdagi nashr bilan yangilanadi.
+
+Nashr qilinmagan qoralama saytda ko‘rinmaydi. Mijoz arizalarini, telefonlarini yoki CRM ma’lumotlarini bu yerga kiritmang. Faqat e’lon qilishga tasdiqlangan rasmiy kontaktlardan foydalaning.
 
 Bosh sahifa sozlamalari va tarjimalar saytda bir soatlik kesh bilan o‘qiladi. Har bir bo‘limning boshqa ma’lumotlari o‘z yangilanish muddatiga ega. Kesh muddati tugagach birinchi tashrif uni yangilashni boshlashi mumkin. Darhol ko‘rinmasa, [texnik yo‘riqnomani](./SANITY-WEBHOOK.md) tekshiring.
 

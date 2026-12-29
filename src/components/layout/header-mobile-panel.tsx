@@ -1,6 +1,6 @@
 'use client';
 
-import { PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 
 import Link from 'next/link';
 import { useSalesFlow } from '@/components/website-text';
@@ -35,6 +35,7 @@ export default function MobileMenuPanel({
   onLinkClick,
   dictionary,
 }: PanelProps) {
+  const contacts = useSiteContacts();
   const flow = useSalesFlow(lang);
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
@@ -132,7 +133,7 @@ export default function MobileMenuPanel({
               <a
                 data-oisha-phone=""
                 data-oisha-phone-text="0"
-                href={PHONE_TEL_HREF}
+                href={contacts.phoneHref}
                 onClick={() => trackContactClick('phone', 'mobile_menu')}
                 className="flex h-14 items-center gap-4 rounded-2xl border border-[#DDE0E6] bg-[#F4F5F7] px-4 transition duration-200 hover:bg-[#EAECF0] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
@@ -140,7 +141,7 @@ export default function MobileMenuPanel({
                   <Phone className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="text-[13px] font-bold text-[#0E1015]">{PHONE_DISPLAY}</div>
+                  <div className="text-[13px] font-bold text-[#0E1015]">{contacts.phoneDisplay}</div>
                   <div className="text-[11px] text-[#6B7280]">{dictionary.contact_by_phone}</div>
                 </div>
               </a>

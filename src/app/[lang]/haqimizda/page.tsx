@@ -1,3 +1,4 @@
+import { getSiteContacts } from '@/lib/site-contacts';
 import type { Metadata } from 'next';
 import { Locale } from '@/lib/dictionaries';
 import { getLocalizedAbsoluteUrl, getLocaleAlternates } from '@/lib/i18n/locale';
@@ -69,7 +70,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(jsonLd) }} />
-      <HaqimizClient lang={safeLang} />
+      <HaqimizClient lang={safeLang} phone={(await getSiteContacts()).phoneDisplay} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 'use client';
-import { PHONE_TEL_HREF } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -154,6 +154,7 @@ export function DesktopNav({
   onContactClick,
   dictionary,
 }: DesktopNavProps) {
+  const contacts = useSiteContacts();
   // Keep the first view free of background requests for unrelated pages.
   const [requestedHref, setRequestedHref] = React.useState<string>();
   const navTextClass = isShowcase ? 'min-h-11 rounded-md font-medium text-[var(--at-ink)] hover:text-[var(--at-accent)] hover:bg-transparent' : useDarkHeaderText
@@ -217,7 +218,7 @@ export function DesktopNav({
           <LanguageSwitcher lang={lang as any} isInverted={!useDarkHeaderText} />
           <div className="flex items-center gap-1 xl:gap-1.5 shrink-0">
             <ExpandingButton
-              href={PHONE_TEL_HREF}
+              href={contacts.phoneHref}
               phoneTracking
               compact={isShowcase}
               ariaLabel={dictionary.contact_by_phone}
