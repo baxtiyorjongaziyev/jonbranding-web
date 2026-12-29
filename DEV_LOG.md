@@ -1,3 +1,10 @@
+## 2026-12-30 — Ariza yo‘qolmasligi uchun forma tuzatishlari (#585)
+
+- Sayt formalari arizani `postLead` orqali yuboradi. Internet almashsa yoki sahifa 6 soatdan ortiq ochiq tursa, sessiya fonda yangilanadi va o‘sha ariza bir marta qayta yuboriladi. #588 da qo‘shilgan bosh sahifa shakli ham shu yo‘lga o‘tkazildi.
+- `998` bilan boshlangan chala raqam va eski `8 90 …` yozuvi telefon maydonida rad etiladi.
+- `submit-form` ariza kamida bitta kanalga (Telegram, CRM yoki CRM navbati) yetgach taxminan 8 soniyada javob beradi, qolgan ish `waitUntil` bilan tugaydi. Hech bir kanal qabul qilmasa, avvalgidek 503 va PDF ochilmaydi. `website-crm.ts` o‘zgarmadi.
+- GitHub’dagi birinchi to‘liq sinovda typecheck va ESLint o‘tdi, 1 632 testdan 1 tasi yiqildi: `slow-crm.test.ts` dagi soxta soat haqiqiy tayyorgarlikdan o‘zib ketgan. Soat endi CRM chaqirilgach yuradi. Holat: qayta sinov kutilmoqda. Jonli saytga ariza yuborilmadi, haqiqiy telefonda sinalmadi.
+
 ## 2026-12-30 — Videoni o‘rtasidan ochish
 
 - #588 (12c8252f) Cloudflare Workers orqali nashr qilindi. Jonli saytda yangi sahifalar, SAVOD, 34 logotip, aloqa shakli va ikkala rolik formati tekshirildi. 4 tilda 32 ta ekran o‘lchami sinaldi. Sahifa manzillari, metama’lumotlar va sitemap’dagi 454 ta manzil soni o‘zgarmadi. GitHub Lighthouse mobil SEO 100, tezlik UZ 65 → 69, EN 80 → 83. Mahalliy verify:fast va verify sinovlaridan 1 629 tasi o‘tdi, ESLint xatosiz.

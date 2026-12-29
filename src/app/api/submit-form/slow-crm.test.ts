@@ -16,12 +16,17 @@ const submit = () => POST(new Request('http://localhost/api/submit-form', {
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ fullName: 'Sardor', phone: '90 123 45 67', offerType: 'lead_magnet', eventId: 'lead_slow' }),
 }));
-/** Javob necha millisekundda kelgani (soxta vaqt bilan). */
+const realTick = () => new Promise((resolve) => { setImmediate(resolve); });
+/**
+ * Javob necha millisekundda kelgani (soxta vaqt bilan). Imzo va so'rov tanasi haqiqiy vaqtda tayyorlanadi,
+ * shuning uchun soxta soat faqat CRM chaqirilgach yuradi, aks holda sekin mashinada u oldinga o'tib ketadi.
+ */
 async function timed() {
   const startedAt = Date.now();
   let took = -1;
   const pending = submit().then((response) => { took = Date.now() - startedAt; return response; });
-  while (took < 0) await vi.advanceTimersByTimeAsync(25);
+  while (took < 0 && !sendToAmoCrm.mock.calls.length) await realTick();
+  while (took < 0) { await vi.advanceTimersByTimeAsync(25); await realTick(); }
   return { response: await pending, took };
 }
 
