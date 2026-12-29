@@ -67,6 +67,7 @@ export async function renderServiceRoute(
         path={`/xizmatlar/${route.slug}`}
         name={route.header ? dictionary.header[route.header] : content.serviceName}
         description={description}
+        priceValue={content.priceValue}
         faqs={content.faqs}
         faqLang={locale}
       />

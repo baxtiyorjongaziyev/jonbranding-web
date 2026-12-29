@@ -7,7 +7,9 @@ import ServiceJsonLd from '@/components/structured-data/service-json-ld';
 import { getDictionary, type Locale } from '@/lib/dictionaries';
 import { PATENT_CERTIFICATES } from '@/lib/patent-certificates';
 import { getPageAlternates, pageTitle } from '@/lib/seo';
-import { fillServiceTokens } from '@/lib/service-pages/localized-facts';
+import { fillServiceTokens, getServiceFact } from '@/lib/service-pages/localized-facts';
+import { priceNumber } from '@/lib/sales-content/quote';
+import { EXPERT_CHECK_SERVICE } from '@/lib/sales-content';
 import { getServicePage } from '@/lib/service-pages/i18n';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -28,7 +30,7 @@ const COPY: Record<
   uz: {
     title: 'Patent xizmati — patent markazida tovar belgisini ro‘yxatdan o‘tkazish',
     description:
-      `Brend nomi va logotipini O‘zbekistonda tovar belgisi sifatida ro‘yxatdan o‘tkazish: tekshiruv 880 000 so‘mdan, oddiy ~7 oy yoki tezkor 20–40 kun. ${CERT_COUNT} ta guvohnoma olib berganmiz.`,
+      `Brend nomi va logotipini O‘zbekistonda tovar belgisi sifatida ro‘yxatdan o‘tkazish: tekshiruv ${EXPERT_CHECK_SERVICE.price} so‘mdan, oddiy ~7 oy yoki tezkor 20–40 kun. ${CERT_COUNT} ta guvohnoma olib berganmiz.`,
     keywords:
       'patent markazi, patent xizmati, patent olish, patent, tovar belgisi, intellektual mulk markazi, trademark, brendni ro‘yxatdan o‘tkazish, guvohnoma, Adliya vazirligi',
     referencesEyebrow: 'Ma’lumotnomalar',
@@ -38,7 +40,7 @@ const COPY: Record<
   ru: {
     title: 'Патент — регистрация товарного знака в патентном центре',
     description:
-      `Регистрация названия бренда и логотипа как товарного знака в Узбекистане: проверка от 880 000 сум, обычный порядок ~7 месяцев или ускоренный 20–40 дней. Мы получили ${CERT_COUNT} свидетельств.`,
+      `Регистрация названия бренда и логотипа как товарного знака в Узбекистане: проверка от ${EXPERT_CHECK_SERVICE.price} сум, обычный порядок ~7 месяцев или ускоренный 20–40 дней. Мы получили ${CERT_COUNT} свидетельств.`,
     keywords:
       'патентный центр, патентная услуга, получить патент, патент, товарный знак, центр интеллектуальной собственности, trademark, регистрация бренда, свидетельство, Министерство юстиции',
     referencesEyebrow: 'Справки',
@@ -48,7 +50,7 @@ const COPY: Record<
   en: {
     title: 'Patent — trademark registration at a patent center',
     description:
-      `Register your brand name and logo as a trademark in Uzbekistan: search from 880 000 UZS, standard ~7 months or express 20–40 days. We have obtained ${CERT_COUNT} certificates.`,
+      `Register your brand name and logo as a trademark in Uzbekistan: search from ${EXPERT_CHECK_SERVICE.price} UZS, standard ~7 months or express 20–40 days. We have obtained ${CERT_COUNT} certificates.`,
     keywords:
       'patent center, patent service, get a patent, patent, trademark, intellectual property center, trademark, brand registration, certificate, Ministry of Justice',
     referencesEyebrow: 'References',
@@ -58,7 +60,7 @@ const COPY: Record<
   zh: {
     title: '专利服务——在专利中心注册商标',
     description:
-      `在乌兹别克斯坦将品牌名称和标志注册为商标：检索 880 000 苏姆起，普通程序约 7 个月，加急 20–40 天。我们已取得 ${CERT_COUNT} 份证书。`,
+      `在乌兹别克斯坦将品牌名称和标志注册为商标：检索 ${EXPERT_CHECK_SERVICE.price} 苏姆起，普通程序约 7 个月，加急 20–40 天。我们已取得 ${CERT_COUNT} 份证书。`,
     keywords:
       '专利中心, 专利服务, 申请专利, 专利, 商标, 知识产权中心, trademark, 品牌注册, 证书, 司法部',
     referencesEyebrow: '证明摘要',
@@ -88,6 +90,11 @@ export default async function PatentPage(props: Props) {
   const { lang } = await props.params;
   const locale = toLocale(lang);
   const content = getServicePage(locale, 'patent');
+  const tiers = ['trademark-search', 'trademark-standard', 'trademark-express'] as const;
+  const offers = tiers.map(id => {
+    const item = getServiceFact(locale, id);
+    return { name: item.name, priceValue: priceNumber(item.price) };
+  });
   const dictionary = await getDictionary(locale);
   const copy = COPY[locale];
   const certs = PATENT_CERTIFICATES.filter((cert) => cert.logo);
@@ -98,8 +105,9 @@ export default async function PatentPage(props: Props) {
       <ServiceJsonLd
         lang={locale}
         path="/xizmatlar/patent"
-        name={copy.certificatesTitle}
+        name={content.serviceName}
         description={description}
+        offers={offers}
         faqs={content.faqs}
         faqLang={locale}
       />

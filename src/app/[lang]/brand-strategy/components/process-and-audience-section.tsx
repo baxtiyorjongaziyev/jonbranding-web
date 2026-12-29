@@ -153,7 +153,7 @@ export const ProcessAndAudienceSection: FC = () => {
               {t('Noto‘g‘ri framing')}
             </span>
             <p className="mt-3 text-lg font-bold text-neutral-900">
-              {t('«Prezentatsiya uchun 48 million»')}
+              {t('«Prezentatsiya uchun {strategyShort} million»')}
             </p>
             <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
               {t('Agar qog‘oz yoki slaydlar soniga qaralsa, bu qimmat ko‘rinishi mumkin.')}

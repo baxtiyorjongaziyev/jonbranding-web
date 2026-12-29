@@ -9,6 +9,7 @@ type Props = {
   description: string;
   /** Rasmiy UZS narx (sales-content manbasidan) — Schema.org Offer uchun. */
   priceValue?: number;
+  offers?: { name: string; priceValue: number }[];
   priceCurrency?: string;
   /** Sahifada ko'rinadigan jarayon bosqichlari — HowTo sifatida beriladi (AEO). */
   howToSteps?: { title: string; desc?: string }[];
@@ -23,6 +24,7 @@ export default function ServiceJsonLd({
   name,
   description,
   priceValue,
+  offers,
   priceCurrency = 'UZS',
   howToSteps,
   faqs,
@@ -41,6 +43,13 @@ export default function ServiceJsonLd({
     lang === 'zh' ? '服务' :
     'Services';
 
+  const listedOffers = offers?.map(item => ({
+    '@type': 'Offer',
+    name: item.name,
+    price: String(item.priceValue),
+    priceCurrency,
+    url,
+  }));
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -67,6 +76,7 @@ export default function ServiceJsonLd({
               },
             }
           : {}),
+        ...(listedOffers?.length && { offers: listedOffers }),
       },
       {
         '@type': 'BreadcrumbList',

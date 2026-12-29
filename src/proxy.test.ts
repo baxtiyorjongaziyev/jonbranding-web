@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { NextRequest } from 'next/server';
@@ -9,6 +10,17 @@ function requestFor(url: string) {
 }
 
 describe('round video source distribution', () => {
+  it('refreshes the HTML and player assets together under the 30-day cache policy', () => {
+    const read = (ext: string) => readFileSync('public/assets/round-video/player.' + ext, 'utf8').replaceAll('\r\n', '\n');
+    const version = (ext: string) => createHash('sha256').update(read(ext)).digest('hex').slice(0, 10);
+    const html = read('html');
+    for (const ext of ['js', 'css']) {
+      expect(html).toContain('player.' + ext + '?v=' + version(ext));
+    }
+    const frame = readFileSync('src/components/atelier/review-media.tsx', 'utf8');
+    expect(frame).toContain('player.html?v=' + version('html') + '#');
+  });
+
   it('includes the source attribution and GPL text in clean checkouts', () => {
     const base = 'public/assets/round-video/';
     const notice = readFileSync(base + 'NOTICE.txt', 'utf8');

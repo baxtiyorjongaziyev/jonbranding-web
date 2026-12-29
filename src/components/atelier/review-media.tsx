@@ -93,6 +93,9 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
   const file = active && fileSource(active);
   const round = Boolean(active?.roundVideo && file);
   const frame = useRef<HTMLIFrameElement>(null);
+  // Keep Studio order on the homepage and within each format on the full page.
+  // DOM order also determines keyboard navigation.
+  const ordered = rail ? items : [...items.filter(item => item.roundVideo), ...items.filter(item => !item.roundVideo)];
 
   useEffect(() => {
     if (!round) return;
@@ -106,11 +109,11 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
   return (
     <>
       <div ref={rail} className={rail ? 'review-rail' : 'review-grid'}>
-        {items.map((item) => (
+        {ordered.map((item) => (
           <button
             key={item._id || item.videoUrl || item.videoFileUrl}
             type="button"
-            className="review-cover"
+            className={cn('review-cover', item.roundVideo && 'review-round-cover')}
             aria-label={`${watch} · ${item.name}`}
             aria-haspopup="dialog"
             onClick={() => {
@@ -139,7 +142,7 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
             ref={frame}
             className="review-round-frame"
             title={active.name}
-            src={`/assets/round-video/player.html#${new URLSearchParams({ ...controls, lang, src: file })}`}
+            src={`/assets/round-video/player.html?v=f76363829a#${new URLSearchParams({ ...controls, lang, src: file })}`}
             allow="autoplay"
             referrerPolicy="no-referrer"
           />

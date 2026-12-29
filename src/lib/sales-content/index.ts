@@ -5,7 +5,8 @@
  * Narxlar barcha tillarda bir xil (so'mda) — faqat matn tarjima qilinadi.
  */
 
-import { uz, EXPERT_CHECK_SERVICE, BRAND_STRATEGY_SERVICE } from './uz';
+import { uz as uzBase } from './uz';
+import { catalogRelease, publishSales } from './published';
 import { ru } from './ru';
 import { en } from './en';
 import { zh } from './zh';
@@ -25,7 +26,13 @@ export type {
   WhyUsItem,
 } from './types';
 
-const BY_LOCALE: Record<string, SalesContent> = { uz, ru, en, zh };
+const uz = publishSales(uzBase, 'uz', catalogRelease);
+const BY_LOCALE: Record<string, SalesContent> = {
+  uz,
+  ru: publishSales(ru, 'ru', catalogRelease),
+  en: publishSales(en, 'en', catalogRelease),
+  zh: publishSales(zh, 'zh', catalogRelease),
+};
 
 /** Til bo'yicha kontent. Noma'lum til kelsa — o'zbekcha (asosiy til). */
 export function getSalesContent(lang?: string): LocalizedSalesContent {
@@ -45,7 +52,9 @@ export function getSalesContent(lang?: string): LocalizedSalesContent {
  * Eski nomlar — o'zbekcha kontentga ishora qiladi.
  * Tilga bog'liq joylarda `getSalesContent(lang)` ishlatilsin.
  */
-export { EXPERT_CHECK_SERVICE, BRAND_STRATEGY_SERVICE };
+const services = uz.serviceGroups.flatMap(group => group.items);
+export const EXPERT_CHECK_SERVICE = services.find(item => item.id === 'trademark-search')!;
+export const BRAND_STRATEGY_SERVICE = services.find(item => item.id === 'brand-strategy')!;
 
 export const SERVICE_GROUPS = uz.serviceGroups;
 export const PACKAGES = uz.packages;

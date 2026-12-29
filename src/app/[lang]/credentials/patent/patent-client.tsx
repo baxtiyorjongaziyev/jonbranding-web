@@ -1,4 +1,6 @@
 'use client';
+import { currentPrices } from '@/lib/sales-content/published';
+import { formatAmount } from '@/lib/sales-content/catalog';
 import { PHONE_DISPLAY, PHONE_TEL_HREF, TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
 import { useCallback, useEffect, useState } from 'react';
@@ -152,8 +154,8 @@ export default function PatentClient() {
           <Display light>Oddiy yoki tezkor</Display>
           <motion.div variants={rise} className="mt-12 grid gap-5 sm:grid-cols-2">
             {[
-              ['Oddiy', '~7 oy', '5 000 000 so‘m', 'Shoshilinch bo‘lmasa. Himoya baribir topshirilgan kundan boshlanadi.'],
-              ['Tezkor', '20–40 kun', '7 000 000 so‘m', `Investor, marketplace yoki franshiza kutayotgan bo‘lsa. Rekordimiz — ${certificateDays(fastest)} kun.`],
+              ['Oddiy', '~7 oy', `${formatAmount(currentPrices['trademark-standard'])} so‘m`, 'Shoshilinch bo‘lmasa. Himoya baribir topshirilgan kundan boshlanadi.'],
+              ['Tezkor', '20–40 kun', `${formatAmount(currentPrices['trademark-express'])} so‘m`, `Investor, marketplace yoki franshiza kutayotgan bo‘lsa. Rekordimiz — ${certificateDays(fastest)} kun.`],
             ].map(([name, time, price, note]) => (
               <div key={name} className="rounded-2xl border p-7" style={{ borderColor: 'rgba(255,255,255,.16)' }}>
                 <p className="text-[11px] uppercase" style={{ ...mono, letterSpacing: '0.16em', color: 'rgba(255,255,255,.5)' }}>{name}</p>
@@ -164,7 +166,7 @@ export default function PatentClient() {
             ))}
           </motion.div>
           <motion.p variants={rise} className="mt-8 text-[13px] leading-relaxed" style={{ color: 'rgba(255,255,255,.5)' }}>
-            Narxga davlat bojlari kirmaydi — ular alohida to‘lanadi. Tekshiruv: 880 000 so‘m (1 sinf), har qo‘shimcha sinf +440 000 so‘m.
+            Narxga davlat bojlari kirmaydi — ular alohida to‘lanadi. Tekshiruv: {formatAmount(currentPrices['trademark-search'])} so‘m (1 sinf), har qo‘shimcha sinf +{formatAmount(currentPrices['extra-class'])} so‘m.
           </motion.p>
           <motion.div variants={rise} className="cred-no-print mt-6">
             <a

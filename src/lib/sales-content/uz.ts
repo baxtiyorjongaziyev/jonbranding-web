@@ -30,7 +30,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
           'Positioning formulasi, Value Proposition va asoslangan farqlanish',
           'Brand Essence, Brand Personality va asosiy Messaging ustunlari',
         ],
-        benefit: 'Marketing, sotuv va dizayn bitta yo‘nalishda ishlaydi. 48 million so‘m taqdimot uchun emas — kompaniyaning keyingi brend qarorlariga asos bo‘ladigan strategik tizim uchun.',
+        benefit: 'Marketing, sotuv va dizayn bitta yo‘nalishda ishlaydi. {strategyShort} million so‘m taqdimot uchun emas — kompaniyaning keyingi brend qarorlariga asos bo‘ladigan strategik tizim uchun.',
         audience: 'Kompaniya asoschilari, CEO, marketing rahbarlari, yangi brend yoki rebranding qilayotgan bizneslar',
       },
       {
@@ -226,7 +226,7 @@ export const PACKAGES = getPackages('uz');
 
 export const FAQS = [
   {
-    q: 'Nega 8 mln, Instagramda 500 mingga logo qilishadi-ku?',
+    q: 'Nega {logoShort} mln, Instagramda 500 mingga logo qilishadi-ku?',
     a: "Logotip narxiga uchta konsepsiya, tanlangan yo‘nalishni sayqallash, turli format va versiyadagi fayllar hamda qo‘llash qoidalari kiradi. Tovar belgisi tekshiruvi va ro‘yxatdan o‘tkazish alohida xizmatlar.",
   },
   {

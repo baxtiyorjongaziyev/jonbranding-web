@@ -6,6 +6,8 @@
 
 **Bosh sahifa** yozuvida uchta slayd, sakkizta tanlangan loyiha, mijozlar tartibi va videolar bor. Slayd bilan «Ishlarimiz» uchun turli loyihalarni tanlash mumkin. Har birida mavjud portfolio loyihasini belgilang. Keyin muqovani tanlang. Mobil rasm va qo‘shimcha ko‘rinish ixtiyoriy. Havola loyiha manzilidan olinadi.
 
+Shirona va Rash Milk slaydlarining tasdiqlangan o‘lchamlari tezroq yuklanishi uchun saytda saqlanadi. Yangi surat tanlasangiz, sayt uni Sanity’dan oladi. Texnik tekshiruv uchun `node scripts/verify-approved-slides.mjs` fayllarni Sanity bilan solishtiradi. Hech qaysi suratni almashtirmaydi.
+
 **Agentlik videosi** uchun kompyuterga 16:9, telefonga 9:16 MP4 yuklang. Har biriga mos kadrni muqova qiling va davomiylikni soniyada yozing. Asoschi videosining o‘z maydoni bor. Unda 9:16 MP4 ishlating. Saytdagi dastlabki fayl saqlanadi. Yangi video biriktirilsa, o‘sha video ustun turadi. Avval telefon va kompyuterda videoni oxirigacha sinab ko‘ring. Uzun videolar uchun trafikni [Sanity hisobida](https://www.sanity.io/manage/project/h6ymmj0v) kuzating.
 
 **Bo‘limlar va ularning tartibi** orqali pastdagi bo‘limlarni sudrab joyini almashtiring. Bo‘limni ro‘yxatdan olsangiz, u bosh sahifada yashiriladi. Ichidagi ma’lumotlar saqlanadi. Asosiy sarlavha, navigatsiya va doimiy aloqa tugmasi qoladi.
@@ -35,11 +37,23 @@ Bosh sahifa sozlamalari va tarjimalar saytda bir soatlik kesh bilan o‘qiladi. 
 
 ## Mijoz sharhlari
 
-**Muqova** orqali yangi rasm tanlang. Rasm ichidagi nuqta yordamida yuzni belgilang va kerakli joyini kesing. Aylana videoda yuzni kadr markazida qoldiring. Oddiy videoning muqovasi 3:4 nisbatda chiqadi. **Video shakli** orqali Telegram video xabariga **Aylana video** ni tanlang. Davomiylik soniyada kiritiladi.
+**Muqova** orqali yangi rasm tanlang. Rasm ichidagi nuqta yordamida yuzni belgilang va kerakli joyini kesing. Aylana videoda yuzni kadr markazida qoldiring. Oddiy videoning muqovasi 3:4 nisbatda chiqadi. **Video shakli** orqali Telegram video xabariga **Aylana video** ni tanlang. Davomiylik soniyada kiritiladi. Sharhlar sahifasida avval aylana, keyin oddiy videolar chiqadi. Har bir guruh ichida Sanity tartibi saqlanadi. Bosh sahifada umumiy tartib qoladi.
 
 Video yoki audioni o‘zgartirish uchun fayl maydonidan foydalaning. Yangi fayl birinchi o‘rinda ishlaydi. Avvalgi asl faylning saytdagi nusxasi aynan bir xil ekanligi tekshirilgan bo‘lsa, uni Cloudflare uzatadi. Saytdagi fayl manzili o‘zgartirilsa, eski fayl biriktirmasini ham tekshiring. Matnli fikr uchun faqat mijoz tasdiqlagan iqtibosni kiriting.
 
 Sayt uchun ochiq bo‘lgan rasmlar va sharhlardan foydalaning. Ariza, telefon raqami, CRM ma’lumoti va shaxsiy yozishmalarni Sanity'dagi ochiq hujjatga joylamang.
+
+## Narxlar va xizmatlar
+
+**Xizmatlar va paketlar** bo‘limida 13 ta xizmat, patent uchun qo‘shimcha sinf va 4 ta paket bor. Kerakli qatorni oching, summani butun so‘mda kiriting. Paket tarkibi avvalgidek qoladi. Sayt alohida xizmatlar yig‘indisi va mijoz tejaydigan summani o‘zi hisoblaydi. Yig‘indiga teng yoki undan qimmat paketni Studio e’lon qilishga ruxsat bermaydi.
+
+**Xizmat matnlari · keyingi nashr** bo‘limida narxlar sahifasi, taqdimot va oltita xizmat sahifasining tahrirlanadigan matnlari bor. Qatorni ochib, kerakli tilni tanlang. Matn ichiga narx yozmang. Bu summalar yuqoridagi ro‘yxatdan olinadi. Mijoz iqtiboslari, CRM kalitlari, davlat bojlari va hisoblash qoidalari ushbu tahrirga kirmaydi.
+
+1. To‘rt til va o‘zgargan summalarni solishtiring. Tasdiqlangan hujjatlarda **Publish** tugmasini bosing.
+2. Narxlar va shu bo‘lim matnlari saytning keyingi nashrida birga yangilanadi. Darhol chiqarish uchun [Cloudflare nashri](https://github.com/baxtiyorjongaziyev/jonbranding-web/actions/workflows/deploy-cloudflare.yml) ichida **Run workflow** tugmasi bilan tekshiruvlardan o‘tgan `main` tarmog‘ini tanlang.
+3. [Narxlar](https://jonbranding.uz/narxlar), [taqdimot](https://jonbranding.uz/credentials) va [mahsulot kitobi](https://jonbranding.uz/mahsulot-kitobi)da yangilangan xizmat, paket va tejaladigan summani solishtiring. Xato bo‘lsa Studio tarixidan oldingi narxlarni tiklang va qayta nashr qiling.
+
+Sanity’dagi bir martalik ko‘chirish uchun `website-catalog` ishlatiladi. `npm run build` oldidan `scripts/prepare-website-catalog.mts` barcha e’lon qilingan qatorlarni tekshiradi. To‘liq bo‘lmagan yoki yaroqsiz katalog nashrni to‘xtatadi. Narxlar, taklif va tavsiflar barcha yo‘nalishlarda bir xil chiqishi uchun sayt nashr davomida bitta tasdiqlangan nusxaga tayanadi.
 
 ## Nashr va texnik tekshiruv
 

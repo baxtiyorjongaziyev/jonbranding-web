@@ -36,8 +36,19 @@ describe('AtHero LCP media', () => {
     ]} />);
     const link = screen.getByRole('link', { name: 'Shirona' });
     expect(link.querySelectorAll('img')).toHaveLength(2);
+    expect(link.querySelector('picture')).toBeNull();
     expect(link.querySelectorAll('img[fetchpriority="high"]')).toHaveLength(1);
     expect(screen.queryByRole('group')).not.toBeInTheDocument();
+  });
+
+  it('reserves the picture element for slides with separate mobile artwork', () => {
+    render(<AtHero dictionary={uz.atelier} onOpen={vi.fn()} portfolioImages={[
+      { name: 'SAVOD', slug: 'savod', src: '/images/cms/portfolio/savod/savod-sign.webp',
+        mobileSrc: '/images/cms/portfolio/savod/savod-card.webp', year: '' },
+    ]} />);
+    const link = screen.getByRole('link', { name: 'SAVOD' });
+    expect(link.querySelector('picture source')?.getAttribute('srcset')).toContain('savod-card.webp');
+    expect(link.querySelectorAll('img')).toHaveLength(1);
   });
 
   it('renders one stable high-priority hero image at optimized quality', () => {

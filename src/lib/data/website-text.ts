@@ -5,7 +5,7 @@ import { permittedText, type PublicEdits, type CopyPatch } from '@/lib/website-c
 import { logger } from '@/lib/logger';
 
 type CopyGroup = { _id: string; section: string; edits?: CopyPatch[] };
-const query = `*[_type == "websiteText" && !(_id in path("drafts.**"))]{
+const query = `*[_type == "websiteText" && !defined(catalogContent) && !(_id in path("drafts.**"))]{
   _id, section,
   "edits": entries[defined(@[$lang]) && (!defined(baseline[$lang]) || @[$lang] != baseline[$lang])]{
     path, "value": @[$lang]

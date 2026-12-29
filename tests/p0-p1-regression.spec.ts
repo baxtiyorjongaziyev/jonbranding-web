@@ -164,3 +164,95 @@ for (const [width, height, format] of [[390, 844, 'portrait'], [1440, 900, 'wide
     await expect(page.getByTestId('process-video-fallback')).toHaveAttribute('href', '/en/portfolio');
   });
 }
+
+test('founder poster has a working video URL before hydration', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+    const link = page.getByTestId('founder-video-play');
+    await expect(link).toHaveAttribute('href', /\.mp4$/);
+    const response = await page.request.head(new URL((await link.getAttribute('href'))!, page.url()).href);
+    expect(response.ok()).toBeTruthy();
+  } finally {
+    await page.close();
+  }
+});
+
+test('founder playback opens on first click and restores focus', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+  const trigger = page.getByTestId('founder-video-play');
+  await expect(page.getByTestId('hero-video-play')).toBeEnabled();
+  await trigger.click();
+  const video = page.locator('dialog[open] video');
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute('src', (await trigger.getAttribute('href'))!);
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  await expect(video).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('Telegram message loads on demand and its ring accepts keyboard seeking', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+  const open = page.locator('.review-round-cover').first();
+  const frame = page.locator('.review-round-frame');
+  await expect(frame).toHaveCount(0);
+  await open.click();
+  const player = frame.contentFrame();
+  const video = player.locator('video');
+  await expect(player.locator('.video-wrapper')).toHaveCSS('border-radius', '50%');
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+  await player.locator('#play').click();
+  await expect(video).toHaveJSProperty('paused', true);
+  const ring = player.getByRole('slider');
+  await ring.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThanOrEqual(5);
+  await page.keyboard.press('Escape');
+  await expect(frame).toHaveCount(0);
+  await expect(open).toBeFocused();
+});
+
+test.describe('Telegram video message touch controls', () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
+
+  test('a quick seek still lets the first tap pause or close', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'The swipe uses Chromium touch input.');
+    await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+    await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+    await page.locator('.review-round-cover').first().tap();
+    const frame = page.locator('.review-round-frame');
+    const player = frame.contentFrame();
+    const video = player.locator('video');
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+    const pad = await player.getByRole('slider').boundingBox();
+    if (!pad) throw new Error('Missing seek ring');
+    const input = await page.context().newCDPSession(page);
+    const swipe = async (from: number, to: number) => {
+      for (let step = 0; step <= 12; step++) {
+        const angle = (from + (to - from) * step / 12) * Math.PI * 2;
+        const x = pad.x + pad.width * (0.5 + Math.sin(angle) * 0.465);
+        const y = pad.y + pad.height * (0.5 - Math.cos(angle) * 0.465);
+        await input.send('Input.dispatchTouchEvent', {
+          type: step ? 'touchMove' : 'touchStart',
+          touchPoints: [{ x, y }],
+        });
+      }
+      await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      const fraction = () => video.evaluate((v: HTMLVideoElement) => v.currentTime / v.duration);
+      await expect.poll(async () => Math.abs(await fraction() - to)).toBeLessThan(0.04);
+    };
+    await swipe(0.2, 0.5);
+    await expect(video).toHaveJSProperty('paused', false);
+    await player.locator('#play').tap();
+    await expect(video).toHaveJSProperty('paused', true, { timeout: 3000 });
+    await swipe(0.5, 0.25);
+    await expect(video).toHaveJSProperty('paused', true);
+    await page.locator('dialog[open] > div > button').tap();
+    await expect(frame).toHaveCount(0, { timeout: 3000 });
+  });
+});

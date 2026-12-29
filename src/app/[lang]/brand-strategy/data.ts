@@ -1,4 +1,5 @@
 import { BRAND_STRATEGY_SERVICE } from '@/lib/sales-content';
+import { strategyCopy } from '@/lib/sales-content/published';
 import content from './content.json';
 
 export const SOURCE = 'brand_strategy_page';
@@ -42,7 +43,7 @@ export function getBrandStrategyDetails(t: (copy: string) => string) {
   return {
     DELIVERABLES,
     PROCESS_STEPS: translateCopy(content.processSteps, t),
-    FAQS: translateCopy(content.faqs, t),
+    FAQS: translateCopy(content.faqs, text => strategyCopy(t(text), 'uz')),
   };
 }
 

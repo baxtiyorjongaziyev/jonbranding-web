@@ -35,7 +35,7 @@ yarn-error.log*
 *.log
 *.txt
 !README.md
-!public/llms.txt
+!src/app/llms.txt/
 !public/assets/round-video/NOTICE.txt
 !public/assets/round-video/LICENSE.txt
 !public/robots.txt
