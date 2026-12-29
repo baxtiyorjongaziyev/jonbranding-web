@@ -4,6 +4,7 @@ import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { getSalesContent } from '@/lib/sales-content';
 import type { FC } from 'react';
 import ServiceRows from './service-rows';
+import { cn } from '@/lib/utils';
 
 interface Props { onOpen?: () => void; lang?: Locale; dictionary?: any; }
 interface ServiceItem { num: string; name: string; desc: string; time: string; }
@@ -27,26 +28,33 @@ const AtServices: FC<Props> = ({ lang = 'uz', dictionary }) => {
   const headingLast = headingLines.slice(1).join(' ') || h.italic;
   const sectionLabel = dictionary?.services_label ?? h.sub;
   const sectionDescription = dictionary?.services_lede ?? h.desc;
+  const home = Boolean(dictionary?.services_label);
   const timelineNote = dictionary?.services_timeline_note ?? '';
 
   return (
-  <section className="py-20 md:py-[120px] relative z-[2] border-b border-[var(--at-line)]" id="xizmat">
+  <section className={cn('relative z-[2]', home ? 'pt-12 md:pt-20' : 'border-b border-[var(--at-line)] py-20 md:py-[120px]')} id="xizmat">
     <div className="max-w-[1320px] mx-auto px-5 md:px-8">
-      <div className="grid md:grid-cols-2 gap-12 md:gap-20 mb-16">
-        <h2
-          className="font-bold text-[var(--at-ink)]"
-          style={{ fontSize: 'clamp(40px, 5vw, 72px)', lineHeight: 0.95, letterSpacing: '-0.045em' }}
-        >
-          {headingFirst}
-          <br />
-          <span className="font-[family-name:var(--font-serif)] italic font-normal">{headingLast}</span>
-        </h2>
+      <div className={cn('grid md:grid-cols-2', home ? 'mb-6 gap-4 md:mb-10 md:gap-12' : 'mb-16 gap-12 md:gap-20')}>
+        {home ? (
+          <h2 className="home-heading">{sectionLabel}</h2>
+        ) : (
+          <h2
+            className="font-bold text-[var(--at-ink)]"
+            style={{ fontSize: 'clamp(40px, 5vw, 72px)', lineHeight: 0.95, letterSpacing: '-0.045em' }}
+          >
+            {headingFirst}
+            <br />
+            <span className="font-[family-name:var(--font-serif)] italic font-normal">{headingLast}</span>
+          </h2>
+        )}
         <div>
-          <span className="inline-flex items-center gap-2 mb-3.5 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.08em] text-[var(--at-muted)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--at-accent)] inline-block" />
-            <span>{sectionLabel}</span>
-          </span>
-          <p className="text-[var(--at-ink-2)] text-sm leading-[1.55]">{sectionDescription}</p>
+          {!home && (
+            <span className="inline-flex items-center gap-2 mb-3.5 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.08em] text-[var(--at-muted)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--at-accent)] inline-block" />
+              <span>{sectionLabel}</span>
+            </span>
+          )}
+          <p className="text-[var(--at-ink-2)] text-base leading-[1.55]">{sectionDescription}</p>
           {dictionary?.services_overview_link && (
             <Link
               href={getLocalizedPath(lang, '/xizmatlar')}
@@ -64,10 +72,10 @@ const AtServices: FC<Props> = ({ lang = 'uz', dictionary }) => {
           <Link
             key={s.num}
             href={getLocalizedPath(lang, `/narxlar#service-${['visual-identity', 'brandbook', 'packaging'][i]}`)}
-            className="service-row group block w-full border-b border-[var(--at-line)] cursor-pointer text-left hover:bg-[var(--at-paper)] transition-[background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--at-accent)]"
+            className="service-row group block w-full border-b border-[var(--at-line)] cursor-pointer text-left hover:bg-[var(--at-bg-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--at-accent)]"
           >
             <div
-              className="grid grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-3 px-2 py-6 md:grid-cols-[90px_minmax(0,1.4fr)_minmax(0,2fr)_minmax(0,.8fr)_80px] md:gap-6 md:py-8 md:px-4"
+              className="grid grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-2 py-4 md:grid-cols-[6%_minmax(0,1.4fr)_minmax(0,2fr)_minmax(0,.8fr)_44px] md:gap-6 md:py-6"
             >
               <div
                 className="font-[family-name:var(--font-serif)] italic font-normal text-[var(--at-muted)] leading-none group-hover:text-[var(--at-accent)] transition-colors"
@@ -89,13 +97,13 @@ const AtServices: FC<Props> = ({ lang = 'uz', dictionary }) => {
                   <div className="absolute top-full left-1/2 -translate-x-1/2 border-[5px] border-transparent border-t-[var(--at-ink)]"></div>
                 </div>
               </div>
-              <div aria-hidden="true" className="justify-self-end w-11 h-11 rounded-full border border-[var(--at-line)] grid place-items-center text-sm group-hover:bg-[var(--at-accent)] group-hover:text-white group-hover:border-[var(--at-accent)] group-hover:-rotate-45 group-hover:scale-110 group-hover:shadow-[0_10px_20px_rgba(37,99,235,0.2)] transition-[background-color,border-color,color,transform,box-shadow] duration-300 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100">
+              <div aria-hidden="true" className="justify-self-end w-11 h-11 rounded-full border border-[var(--at-line)] grid place-items-center text-sm group-hover:bg-[var(--at-accent)] group-hover:text-white group-hover:border-[var(--at-accent)]">
                 ↗
               </div>
             </div>
-            <div className="grid w-full min-w-0 grid-cols-3 gap-x-3 px-2 pb-4 -mt-2 md:hidden">
-              <div className="col-span-3 min-w-0 break-words text-xs text-[var(--at-ink-2)] leading-[1.55]">{s.desc}</div>
-              <div className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.06em] text-[var(--at-muted)] mt-2">{s.time}</div>
+            <div className="grid w-full min-w-0 grid-cols-3 gap-x-3 pb-4 md:hidden">
+              <div className="col-span-3 min-w-0 break-words text-sm text-[var(--at-ink-2)] leading-[1.55]">{s.desc}</div>
+              <div className="col-span-3 text-xs text-[var(--at-ink-2)] mt-2">{s.time}</div>
             </div>
           </Link>
         ))}

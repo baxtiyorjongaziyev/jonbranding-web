@@ -123,14 +123,44 @@ test('mobile quick actions keep a visible Oisha callback CTA after scrolling', a
   await expect(cta).toBeVisible();
 });
 
-test('Vimeo is click-to-load and the text fallback remains available', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+test('reduced motion keeps manual slide controls and hydrates without replacing the page', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${baseUrl}/en`, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('iframe[src*="player.vimeo.com"]')).toHaveCount(0);
-  const play = page.getByTestId('process-video-play');
-  await expect.poll(() => play.evaluate((element) => Object.keys(element).some((key) => key.startsWith('__reactProps')))).toBe(true);
-  await play.scrollIntoViewIfNeeded();
-  await play.click();
-  await expect(page.locator('iframe[src*="player.vimeo.com"][src*="dnt=1"]')).toHaveCount(1);
-  await expect(page.getByTestId('process-video-fallback')).toBeVisible();
+  await expect(page.getByTestId('hero-video-play')).toBeEnabled();
+  await expect(page.locator('.home-slide-toggle')).toBeHidden();
+  const project = page.locator('.home-hero-project');
+  const first = await project.getAttribute('href');
+  await page.locator('.home-controls button').last().click();
+  await expect(project).not.toHaveAttribute('href', first!);
+  expect(errors.filter(error => /hydrat|Minified React error #418/i.test(error))).toEqual([]);
 });
+
+for (const [width, height, format] of [[390, 844, 'portrait'], [1440, 900, 'wide']] as const) {
+  test(`agency film loads only the ${format} edition on click`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const downloads = new Set<string>();
+    page.on('request', (request) => {
+      const path = new URL(request.url()).pathname;
+      if (path.startsWith('/videos/agency/') && path.endsWith('.mp4')) downloads.add(path);
+    });
+    await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+    await page.goto(`${baseUrl}/en`, { waitUntil: 'domcontentloaded' });
+    const play = page.getByTestId('process-video-play');
+    await play.scrollIntoViewIfNeeded();
+    await expect(page.locator('video[src*="/agency/"], iframe[src*="player.vimeo.com"]')).toHaveCount(0);
+    expect(downloads.size).toBe(0);
+    await play.click();
+    const film = page.locator('dialog[open] video');
+    await expect(film).toBeVisible();
+    await expect.poll(() => film.evaluate((video: HTMLVideoElement) => [video.videoWidth, video.videoHeight]))
+      .toEqual(format === 'wide' ? [1920, 1080] : [1080, 1920]);
+    await expect.poll(() => film.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0);
+    expect([...downloads]).toEqual([`/videos/agency/jon-portfolio-${format}.mp4`]);
+    await page.keyboard.press('Escape');
+    await expect(film).toHaveCount(0);
+    await expect(play).toBeFocused();
+    await expect(page.getByTestId('process-video-fallback')).toHaveAttribute('href', '/en/portfolio');
+  });
+}

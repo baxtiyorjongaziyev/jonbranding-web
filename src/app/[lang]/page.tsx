@@ -1,3 +1,4 @@
+import '../home.css';
 
 import HomeComponent from '@/components/home-component';
 import CookieConsentBanner from '@/components/cookie-consent-banner';
@@ -97,6 +98,7 @@ export default async function Page(props: Props) {
     beforeAfter: dictionary.beforeAfter,
     processVideo: dictionary.processVideo,
     founder: dictionary.founder,
+    homeInquiry: dictionary.homeInquiry,
   };
 
   const safeLang = locales.includes(lang as Locale) ? (lang as Locale) : 'uz';
@@ -162,7 +164,7 @@ export default async function Page(props: Props) {
             <AtPriceStrip lang={safeLang} dictionary={dictionary.priceStrip} />
           </>
         }
-        solutions={<SolutionDirectory lang={safeLang} />}
+        solutions={<SolutionDirectory lang={safeLang} compact />}
       />
       <MobileNavBar lang={safeLang} dictionary={dictionary.header} initiallyVisible />
       <CookieConsentBanner />

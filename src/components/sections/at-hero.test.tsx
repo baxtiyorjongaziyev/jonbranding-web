@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { locales } from '@/lib/i18n/locale';
 import { getDictionary } from '@/lib/dictionaries';
 import AtHero from './at-hero';
+import uz from '@/locales/uz.json';
 
 vi.mock('next/image', async (importOriginal) => ({
   ...await importOriginal<typeof import('next/image')>(),
@@ -23,9 +24,26 @@ it.each(locales)('describes the free consultation and opens it from the hero in 
 });
 
 describe('AtHero LCP media', () => {
+  it('keeps the full portfolio reachable if no projects were returned', () => {
+    render(<AtHero lang="uz" dictionary={uz.atelier} onOpen={vi.fn()} />);
+    expect(screen.getByRole('link', { name: uz.atelier.hero_secondary_cta })).toHaveAttribute('href', '/portfolio');
+    expect(screen.queryByRole('group')).not.toBeInTheDocument();
+  });
+
+  it('presents two applications as a single project with a single high priority image', () => {
+    render(<AtHero dictionary={uz.atelier} onOpen={vi.fn()} portfolioImages={[
+      { name: 'Shirona', slug: 'shirona', src: '/front.webp', detail: '/bag.webp', year: '' },
+    ]} />);
+    const link = screen.getByRole('link', { name: 'Shirona' });
+    expect(link.querySelectorAll('img')).toHaveLength(2);
+    expect(link.querySelectorAll('img[fetchpriority="high"]')).toHaveLength(1);
+    expect(screen.queryByRole('group')).not.toBeInTheDocument();
+  });
+
   it('renders one stable high-priority hero image at optimized quality', () => {
     render(
       <AtHero
+        dictionary={uz.atelier}
         onOpen={vi.fn()}
         lang="uz"
         portfolioImages={[
@@ -35,20 +53,15 @@ describe('AtHero LCP media', () => {
       />,
     );
 
-    const snowfall = screen.getByTestId('home-snowfall');
-    expect(snowfall).toHaveAttribute('aria-hidden', 'true');
-    expect(snowfall.children).toHaveLength(10);
-
-    const images = screen.getByRole('link', { name: 'Birinchi Premium brend · 2026' }).querySelectorAll('img');
+    const images = screen.getByRole('link', { name: 'Birinchi 2026' }).querySelectorAll('img');
     expect(images).toHaveLength(1);
     expect(images[0]).toHaveAttribute('alt', '');
     expect(images[0]).toHaveAttribute('src', '/first.webp');
     expect(images[0]).toHaveAttribute('loading', 'eager');
     expect(images[0]).toHaveAttribute('fetchpriority', 'high');
     expect(images[0]).toHaveAttribute('data-quality', '75');
-    expect(screen.getByRole('link', { name: 'Birinchi Premium brend · 2026' })).toHaveAttribute('href', '#ishlar');
-    expect(screen.getByText('aslida')).toBeInTheDocument();
-    expect(screen.queryByText('aslida*')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Birinchi 2026' })).toHaveAttribute('href', '#ishlar');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(uz.atelier.hero_title);
   });
   it('waits for the visible image and page, then warms the next responsive variant before rotating', () => {
     vi.useFakeTimers();
@@ -57,7 +70,7 @@ describe('AtHero LCP media', () => {
     const ready = vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading');
     const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
     try {
-      render(<AtHero onOpen={vi.fn()} portfolioImages={[
+      render(<AtHero dictionary={uz.atelier} onOpen={vi.fn()} portfolioImages={[
         { src: '/first.jpg', name: 'First', year: '2026' },
         { src: '/large.jpg', name: 'Second', year: '2025' },
       ]} />);
@@ -79,7 +92,7 @@ describe('AtHero LCP media', () => {
       expect(first).toBeInTheDocument();
       hidden.mockReturnValue(false);
       fireEvent(document, new Event('visibilitychange'));
-      act(() => { vi.advanceTimersByTime(3800); });
+      act(() => { vi.advanceTimersByTime(7500); });
       expect(screen.getByRole('link', { name: /Second/ }).querySelector('img')).toHaveAttribute('fetchpriority', 'auto');
     } finally {
       image.mockRestore();
@@ -101,7 +114,7 @@ describe('AtHero LCP media', () => {
     });
     const image = vi.spyOn(window, 'Image').mockImplementation(function () { return document.createElement('img'); });
     try {
-      const view = render(<AtHero onOpen={vi.fn()} portfolioImages={[
+      const view = render(<AtHero dictionary={uz.atelier} onOpen={vi.fn()} portfolioImages={[
         { src: '/a.jpg', name: 'First', year: '2026' },
         { src: '/b.jpg', name: 'Second', year: '2025' },
       ]} />);
@@ -113,7 +126,7 @@ describe('AtHero LCP media', () => {
       expect(image).toHaveBeenCalledOnce();
       act(() => { visible(0); vi.advanceTimersByTime(5000); });
       expect(link).toHaveAccessibleName(/First/);
-      act(() => { visible(1); vi.advanceTimersByTime(3800); });
+      act(() => { visible(1); vi.advanceTimersByTime(7500); });
       expect(link).toHaveAccessibleName(/Second/);
       view.unmount();
       expect(disconnect).toHaveBeenCalled();
@@ -128,17 +141,21 @@ describe('AtHero LCP media', () => {
     ['en', '/en/portfolio'],
     ['ru', '/ru/portfolio'],
     ['zh', '/zh/portfolio'],
-  ])('updates the case link with the slide in %s', (lang, prefix) => {
-    render(<AtHero onOpen={vi.fn()} lang={lang} portfolioImages={[
+  ] as const)('updates the case link with the slide in %s', async (lang, prefix) => {
+    const { atelier } = await getDictionary(lang);
+    render(<AtHero dictionary={atelier} onOpen={vi.fn()} lang={lang} portfolioImages={[
       { src: '/first.webp', name: 'Rash Milk', year: '2026', slug: 'rashmilk' },
       { src: '/second.webp', name: 'Shirona', year: '2025', slug: 'shirona' },
       { src: '/missing.webp', name: 'Missing', year: '' },
     ]} />);
     expect(screen.getByRole('link', { name: /Rash Milk/ })).toHaveAttribute('href', `${prefix}/rashmilk`);
-    fireEvent.click(screen.getByRole('button', { name: /Shirona keysiga/ }));
+    fireEvent.click(screen.getByRole('button', { name: atelier.hero_next }));
     expect(screen.getByRole('link', { name: /Shirona/ })).toHaveAttribute('href', `${prefix}/shirona`);
-    fireEvent.click(screen.getByRole('button', { name: /Missing keysiga/ }));
+    fireEvent.click(screen.getByRole('button', { name: atelier.hero_next }));
     expect(screen.getByRole('link', { name: /Missing/ })).toHaveAttribute('href', '#ishlar');
+    expect(screen.getByRole('button', { name: atelier.hero_play })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: atelier.hero_previous }));
+    expect(screen.getByRole('link', { name: /Shirona/ })).toHaveAttribute('href', `${prefix}/shirona`);
   });
 
 });

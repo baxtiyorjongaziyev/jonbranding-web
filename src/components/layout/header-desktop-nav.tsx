@@ -12,7 +12,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
-import { Phone } from 'lucide-react';
+import { ArrowUpRight, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { trackContactClick } from '@/lib/analytics';
 import LanguageSwitcher from '../language-switcher';
@@ -22,7 +22,8 @@ type NavItem = { href: string; label: string };
 type Service = { title: string; href: string; description: string };
 
 interface DesktopNavProps {
-  isHome?: boolean;
+  isShowcase?: boolean;
+  pricesHref?: string;
   lang: string;
   navItems: NavItem[];
   services: Service[];
@@ -31,6 +32,7 @@ interface DesktopNavProps {
   onContactClick: () => void;
   dictionary: {
     services: string;
+    prices: string;
     free_consultation: string;
     contact_by_phone: string;
     contact_by_telegram: string;
@@ -70,6 +72,7 @@ const ExpandingButton = ({
   useDarkHeaderText,
   onClick,
   phoneTracking,
+  compact,
 }: {
   href: string;
   target?: string;
@@ -81,8 +84,25 @@ const ExpandingButton = ({
   onClick?: () => void;
   /** Oisha call tracking: faqat href almashadi, ikonka/yozuv saqlanadi. */
   phoneTracking?: boolean;
+  compact?: boolean;
 }) => {
   const [isHovered, setIsHovered] = React.useState(false);
+
+  if (compact) {
+    return (
+      <a
+        href={href}
+        aria-label={ariaLabel}
+        title={text}
+        data-oisha-phone=""
+        data-oisha-phone-text="0"
+        onClick={onClick}
+        className="grid size-11 place-items-center text-[var(--at-ink)] hover:text-[var(--at-accent)]"
+      >
+        {icon}
+      </a>
+    );
+  }
 
   return (
     <a
@@ -99,7 +119,7 @@ const ExpandingButton = ({
       onClick={onClick}
       style={{ width: isHovered ? 180 : 44 }}
       className={cn(
-        'relative flex h-11 items-center justify-start overflow-hidden rounded-full backdrop-blur-md transition-[background-color,box-shadow,width] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 group shrink-0',
+        'relative flex h-11 items-center justify-start overflow-hidden rounded-full backdrop-blur-md transition-transform duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 group shrink-0',
         useDarkHeaderText ? 'bg-black/5 text-foreground hover:bg-black/10' : 'bg-white/15 text-white hover:bg-white/25',
         "before:absolute before:-inset-2 before:content-['']"
       )}
@@ -109,7 +129,7 @@ const ExpandingButton = ({
           {icon}
         </div>
         <span
-          className="whitespace-nowrap text-sm font-medium ml-3 overflow-hidden transition-[max-width,opacity,transform] duration-200"
+          className="whitespace-nowrap text-sm font-medium ml-3 overflow-hidden transition-[opacity,transform] duration-200"
           style={{
             maxWidth: isHovered ? 130 : 0,
             opacity: isHovered ? 1 : 0,
@@ -124,7 +144,8 @@ const ExpandingButton = ({
 };
 
 export function DesktopNav({
-  isHome = false,
+  isShowcase = false,
+  pricesHref,
   lang,
   navItems,
   services,
@@ -135,7 +156,7 @@ export function DesktopNav({
 }: DesktopNavProps) {
   // Keep the first view free of background requests for unrelated pages.
   const [requestedHref, setRequestedHref] = React.useState<string>();
-  const navTextClass = useDarkHeaderText
+  const navTextClass = isShowcase ? 'min-h-11 rounded-md font-medium text-[var(--at-ink)] hover:text-[var(--at-accent)] hover:bg-transparent' : useDarkHeaderText
     ? 'text-foreground hover:bg-secondary hover:text-foreground'
     : 'text-white/88 hover:bg-white/10 hover:text-white';
 
@@ -180,7 +201,7 @@ export function DesktopNav({
                 >
                   <Link
                     href={item.href}
-                    prefetch={isHome && requestedHref !== item.href ? false : null}
+                    prefetch={isShowcase && requestedHref !== item.href ? false : null}
                     onPointerEnter={() => setRequestedHref(item.href)}
                     onFocus={() => setRequestedHref(item.href)}
                   >
@@ -198,6 +219,7 @@ export function DesktopNav({
             <ExpandingButton
               href={PHONE_TEL_HREF}
               phoneTracking
+              compact={isShowcase}
               ariaLabel={dictionary.contact_by_phone}
               icon={<Phone className="h-4.5 w-4.5" />}
               text={dictionary.contact_by_phone}
@@ -205,18 +227,28 @@ export function DesktopNav({
               onClick={() => trackContactClick('phone', 'header')}
             />
           </div>
-          <div className="rounded-full bg-transparent shrink-0">
-            <Button
-              data-oisha-callback=""
-              onClick={onContactClick}
-              className={cn(
-                'h-11 rounded-full bg-[#2554FF] px-3 text-xs font-extrabold tracking-[0.02em] text-white shadow-[0_14px_30px_-14px_rgba(37,84,255,0.65)] transition-[background-color,color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-[0_18px_36px_-14px_rgba(37,84,255,0.75)] active:scale-[0.98] xl:px-6 xl:text-sm shrink-0 whitespace-nowrap'
-              )}
-              aria-label={dictionary.free_consultation}
+          {pricesHref ? (
+            <Link
+              href={pricesHref}
+              prefetch={false}
+              className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[var(--at-ink)] px-5 text-sm font-semibold text-white hover:bg-[var(--at-accent)]"
             >
-              {dictionary.free_consultation}
-            </Button>
-          </div>
+              {dictionary.prices} <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          ) : (
+            <div className="rounded-full bg-transparent shrink-0">
+              <Button
+                data-oisha-callback=""
+                onClick={onContactClick}
+                className={cn(
+                  'h-11 rounded-full bg-[#2554FF] px-3 text-xs font-extrabold tracking-[0.02em] text-white shadow-[0_14px_30px_-14px_rgba(37,84,255,0.65)] transition-[background-color,color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-[0_18px_36px_-14px_rgba(37,84,255,0.75)] active:scale-[0.98] xl:px-6 xl:text-sm shrink-0 whitespace-nowrap'
+                )}
+                aria-label={dictionary.free_consultation}
+              >
+                {dictionary.free_consultation}
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </div>

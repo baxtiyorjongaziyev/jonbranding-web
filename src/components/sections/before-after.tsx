@@ -136,6 +136,7 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary, comparisons }) =>
                   <div className="ba-frame before">
                     <Image
                       src={active.oldImg}
+                      unoptimized={active.oldImg.startsWith('/') && active.oldImg.endsWith('.webp')}
                       alt={`${active.brand}, ${before.toLowerCase()}`}
                       fill
                       sizes="(min-width: 1024px) 30vw, (min-width: 721px) 40vw, 100vw"
@@ -147,6 +148,7 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary, comparisons }) =>
                   <div className="ba-frame after">
                     <Image
                       src={active.newImg}
+                      unoptimized={active.newImg.startsWith('/') && active.newImg.endsWith('.webp')}
                       alt={`${active.brand}, ${after.toLowerCase()}`}
                       fill
                       sizes="(min-width: 1024px) 42vw, (min-width: 721px) 58vw, 100vw"

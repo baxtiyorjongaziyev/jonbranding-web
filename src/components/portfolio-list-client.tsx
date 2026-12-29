@@ -3,6 +3,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
+import { WorkLogoMotion } from '@/components/atelier/work-logo';
 import Link from 'next/link';
 import { ArrowRight, Trophy, Sparkles, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -188,16 +189,18 @@ export default function PortfolioListClient({ projects, lang, dictionary }: Port
                   transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
                 >
                   <SpotlightCard className="group">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+                    <div data-work-card={filteredProjects[0].slug} className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                       <div className="relative h-80 sm:h-[450px] lg:col-span-7 overflow-hidden select-none">
                         <Image
                           src={filteredProjects[0].coverImage}
+                          unoptimized={filteredProjects[0].coverImage.endsWith('.webp') && filteredProjects[0].coverImage.startsWith('/')}
                           alt={filteredProjects[0].title}
                           fill
                           sizes="(max-width: 1024px) 100vw, 60vw"
                           className="object-cover group-hover:scale-105 transition-transform duration-700"
                           priority
                         />
+                        <WorkLogoMotion slug={filteredProjects[0].slug} />
                         <div className="absolute top-6 left-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-[#E5E7EB] text-xs font-bold text-[#2554FF] shadow-xs">
                           <Sparkles className="w-4 h-4" />
                           <span>{filteredProjects[0].categoryLabel || getCategoryLabel(filteredProjects[0].category)}</span>
@@ -255,17 +258,20 @@ export default function PortfolioListClient({ projects, lang, dictionary }: Port
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 20 }}
-                      transition={{ duration: 0.4, delay: index * 0.05, ease: [0.23, 1, 0.32, 1] }}
+                      data-work-card={project.slug}
+                      transition={{ duration: 0.4, delay: Math.min(index, 4) * 0.05, ease: [0.23, 1, 0.32, 1] }}
                     >
                       <SpotlightCard className="group h-full">
                         <div className="relative h-56 overflow-hidden select-none">
                           <Image
                             src={project.coverImage}
+                            unoptimized={project.coverImage.endsWith('.webp') && project.coverImage.startsWith('/')}
                             alt={project.title}
                             fill
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             className="object-cover group-hover:scale-105 transition-transform duration-700"
                           />
+                          <WorkLogoMotion slug={project.slug} />
                           <div className="absolute top-3 left-4 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#E5E7EB] text-[10px] font-bold text-[#2554FF] shadow-xs">
                             <Star className="w-3 h-3" />
                             <span>{project.categoryLabel || getCategoryLabel(project.category)}</span>
