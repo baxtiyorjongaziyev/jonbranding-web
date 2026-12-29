@@ -1,5 +1,6 @@
 'use client';
 
+import { usePublishedSection } from '@/components/website-text';
 import { takeOishaDraft } from '@/lib/oisha-draft';
 import Image from 'next/image';
 import { CreditCard, Landmark, Clock3, Layers, ArrowUpRight, Check, Pencil, CircleHelp } from 'lucide-react';
@@ -60,7 +61,7 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
   const { toast } = useToast();
 
   const safeLang = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as Locale;
-  const translations = widgetTranslations[safeLang];
+  const translations = usePublishedSection(safeLang, 'oishaWidget', widgetTranslations[safeLang]);
 
   const sales = translations.sales;
   const order = useOishaOrder(safeLang, sales, (text) => {

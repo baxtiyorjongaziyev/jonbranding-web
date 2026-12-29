@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
@@ -55,7 +55,7 @@ const FreeOffer: FC<Props> = (props) => {
   // Maqola ustuni tor: katta o'lchamda narx naqshning ustiga chiqib ketadi.
   const home = props.kind === 'diagnostics' && props.placement === 'bosh_sahifa';
   const compact = home || (props.kind === 'diagnostics' && props.placement === 'blog');
-  const offers = getSalesFlow(lang).freeOffers;
+  const offers = useSalesFlow(lang).freeOffers;
   const offer = offers[kind];
   const source =
     props.kind === 'diagnostics' ? `free_diagnostics_${props.placement}` : `free_${kind}_audit`;

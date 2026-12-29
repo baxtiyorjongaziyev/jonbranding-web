@@ -1,5 +1,5 @@
 'use client';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import { useState } from 'react';
 
 interface Props { lang?: string; onOpen?: () => void; }
@@ -8,7 +8,7 @@ interface Props { lang?: string; onOpen?: () => void; }
 
 export default function AtFaq({ lang = 'uz', onOpen }: Props) {
   const [open, setOpen] = useState<number>(0);
-  const l = getSalesFlow(lang).faq;
+  const l = useSalesFlow(lang).faq;
 
   return (
     <section className="py-16 md:py-24" id="savol" style={{ background: 'var(--at-bg)' }}>

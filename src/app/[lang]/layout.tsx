@@ -12,6 +12,8 @@ import { getDictionary, Locale } from '@/lib/dictionaries';
 import { safeJsonStringify } from '@/lib/security';
 import { locales, defaultLocale } from '@/lib/i18n/locale';
 import { getSiteEntityGraph } from '@/lib/seo';
+import { WebsiteText } from '@/components/website-text';
+import { getPublishedText } from '@/lib/data/website-text';
 import MainLayout from '@/components/layout/main-layout';
 import { ANALYTICS_CONSENT } from '@/lib/analytics/consent';
 import { DEFAULT_GA_MEASUREMENT_ID } from '@/lib/analytics/google-tag';
@@ -196,6 +198,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
         </NoncedScript>
 
         
+        <WebsiteText lang={lang} edits={await getPublishedText(lang)}>
         <MainLayout
           headerDictionary={dictionary.header}
           pwaDictionary={(dictionary as any).pwa}
@@ -217,6 +220,7 @@ if(${ANALYTICS_CONSENT}.test(document.cookie)){(function(m,e,t,r,i,k,a){m[i]=m[i
         </NoncedScript>
         {/* Yandex <noscript> pikseli yo'q: skript rozilikni tekshiradi, JS'siz mehmon esa rozilik bera olmaydi. */}
         </MainLayout>
+        </WebsiteText>
         {/* Oisha "Sizga qo'ng'iroq qilamiz" vidjeti + call tracking. Hydration'dan
             keyin yuklanadi: vidjet qo'shgan DOM React tomonidan o'chirilmasin. Layout sahifa almashganda
             qayta chizilmaydi. Rang — brend Cobalt (#1B4DFF); vidjet faqat uz/ru tillarini

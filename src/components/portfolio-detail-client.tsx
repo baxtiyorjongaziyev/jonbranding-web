@@ -1,5 +1,5 @@
 'use client';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import type { PortfolioResult } from '@/lib/portfolio-evidence';
 
 import React, { useState, useRef } from 'react';
@@ -81,6 +81,7 @@ function SpotlightCard({ children, className = '', ...props }: any) {
 }
 
 export default function PortfolioDetailClient({ project, lang, dictionary }: PortfolioDetailClientProps) {
+  const flow = useSalesFlow(lang);
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -226,8 +227,8 @@ export default function PortfolioDetailClient({ project, lang, dictionary }: Por
                   <p className="text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-widest leading-relaxed max-w-[180px]">
                     {res.metric}
                   </p>
-                  <p className="text-xs text-slate-500">{getSalesFlow(lang).period}: {res.period}</p>
-                  <a href={res.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#2554FF] underline font-medium">{getSalesFlow(lang).source}</a>
+                  <p className="text-xs text-slate-500">{flow.period}: {res.period}</p>
+                  <a href={res.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#2554FF] underline font-medium">{flow.source}</a>
                 </SpotlightCard>
               ))}
             </div>
@@ -519,7 +520,7 @@ export default function PortfolioDetailClient({ project, lang, dictionary }: Por
             </h3>
             
             <p className="text-sm sm:text-base text-gray-400 font-medium leading-relaxed">
-              {getSalesFlow(lang).consultationDesc}
+              {flow.consultationDesc}
             </p>
           </div>
 
@@ -529,7 +530,7 @@ export default function PortfolioDetailClient({ project, lang, dictionary }: Por
               size="lg"
               className="h-16 px-12 bg-[#2554FF] hover:bg-blue-600 text-white font-black text-lg rounded-full shadow-2xl shadow-blue-500/30 hover:scale-[1.03] transition duration-300"
             >
-              {getSalesFlow(lang).cta}
+              {flow.cta}
             </Button>
           </div>
         </div>

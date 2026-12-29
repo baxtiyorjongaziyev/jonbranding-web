@@ -1,5 +1,6 @@
 import { defineType, defineField } from 'sanity'
 
+import { logoMotions } from '../../lib/logo-motion-options'
 import { REEL_LANGS, REEL_STATUSES, REEL_STATUS_TITLES } from '../../lib/reels'
 
 export { REEL_LANGS, REEL_STATUSES } from '../../lib/reels'
@@ -73,6 +74,32 @@ export const portfolio = defineType({
       type: 'image',
       options: { hotspot: true },
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'logoAnimation', title: 'Ishlarimiz · logotip animatsiyasi', type: 'object',
+      description: 'Faqat logotip yaratilgan loyihalar uchun. Muqovada qisqa animatsiyadan keyin loyiha rasmi qoladi.',
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({ name: 'enabled', type: 'boolean', title: 'Animatsiyani ko‘rsatish' }),
+        defineField({
+          name: 'image', type: 'image', title: 'Logotip',
+          description: 'Yangi faylda faqat logotip bo‘lsin. Shaffof fondagi PNG yoki WebP yaxshi ko‘rinadi.',
+          options: { accept: 'image/jpeg,image/webp,image/png' },
+          fields: [defineField({ name: 'originalAsset', type: 'string', readOnly: true, hidden: true })],
+        }),
+        defineField({
+          name: 'motion', type: 'string', title: 'Harakat',
+          options: { list: Object.entries(logoMotions).map(([value, title]) => ({ value, title })) },
+        }),
+        defineField({
+          name: 'division', type: 'number', title: 'Logotipning ikki qismga ajralish nuqtasi (%)',
+          validation: rule => rule.integer().min(1).max(99),
+        }),
+        defineField({
+          name: 'background', type: 'string', title: 'Fon rangi (HEX)',
+          validation: rule => rule.regex(/^#[a-fA-F0-9]{6}$/),
+        }),
+      ],
     }),
     defineField({
       name: 'beforeImage',

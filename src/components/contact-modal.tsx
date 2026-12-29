@@ -17,7 +17,7 @@ import { Loader2, MessageCircle, Send, X, User, CheckCircle2, PhoneCall, Target,
 import confetti from 'canvas-confetti';
 import { useTelegram } from '@/hooks/use-telegram';
 import { generateEventId, getGaClientId, trackLead, trackEvent } from '@/lib/analytics';
-import { getDictionary } from '@/lib/dictionaries';
+import { useDictionaryLoader } from '@/components/website-text';
 import { Turnstile } from '@marsidev/react-turnstile';
 import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
@@ -95,6 +95,7 @@ const ContactModal: FC<ContactModalProps> = ({ isOpen, onClose, packageSummary, 
   const auditOfferStack: string[] = translations?.auditOfferStack || fallback.auditOfferStack;
   const riskCopy = translations?.riskCopy || fallback.riskCopy;
 
+  const getDictionary = useDictionaryLoader();
   useEffect(() => {
     if (isOpen) {
       setStep(4);
@@ -104,7 +105,7 @@ const ContactModal: FC<ContactModalProps> = ({ isOpen, onClose, packageSummary, 
         }
       });
     }
-  }, [isOpen, lang]);
+  }, [isOpen, lang, getDictionary]);
 
   const formSchema = useMemo(() => {
     return z.object({

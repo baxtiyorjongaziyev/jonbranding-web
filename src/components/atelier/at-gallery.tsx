@@ -19,6 +19,7 @@ export interface ATGalleryProject {
   city?: string;
   industry?: string;
   coverImage: string;
+  logoAnimation?: import('@/lib/work-logos').LogoAnimation;
   results?: { metric: string; value: string }[];
   featured?: boolean;
   order?: number;
@@ -93,7 +94,7 @@ export const ATGallery: FC<ATGalleryProps> = ({ dictionary: t, onOpen, lang, pro
                   className="object-cover"
                   sizes={wide ? '(max-width: 767px) 100vw, (max-width: 1320px) 56vw, 725px' : '(max-width: 767px) 100vw, (max-width: 1320px) 41vw, 520px'}
                 />
-                <WorkLogoMotion slug={item.slug} />
+                <WorkLogoMotion slug={item.slug} settings={item.logoAnimation} />
               </span>
               <span className="work-caption">
                 <span aria-hidden="true">{name}</span>

@@ -7,7 +7,8 @@ import Link from 'next/link';
 import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, ScanText, Package, Paintbrush, Fingerprint, Book, CheckCircle2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { getDictionary, Locale } from '@/lib/dictionaries';
+import { useDictionaryLoader } from '@/components/website-text';
+import type { Locale } from '@/lib/base-dictionary';
 import { getLocalizedPath } from '@/lib/i18n/locale';
 import { BrandCard, BrandSection, SectionIntro } from '@/components/ui/design-system';
 
@@ -49,6 +50,7 @@ interface ServiceSectionsProps {
 const ServiceSections: FC<ServiceSectionsProps> = ({ lang, dictionary: initialDictionary }) => {
     const [dictionary, setDictionary] = useState<any>(initialDictionary);
 
+    const getDictionary = useDictionaryLoader();
     useEffect(() => {
         if (!initialDictionary && lang) {
             getDictionary(lang as Locale).then(dict => {
@@ -57,7 +59,7 @@ const ServiceSections: FC<ServiceSectionsProps> = ({ lang, dictionary: initialDi
         } else if (initialDictionary) {
             setDictionary(initialDictionary);
         }
-    }, [lang, initialDictionary]);
+    }, [lang, initialDictionary, getDictionary]);
 
     if (!dictionary || (!dictionary.services && !dictionary.serviceSections?.services)) {
         return (

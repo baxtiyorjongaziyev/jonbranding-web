@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState, type FC } from 'react';
+import { useEffect, useMemo, useRef, useState, type FC } from 'react';
 import { clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
+import type { Brand } from '@/lib/types';
+import { defaultHome } from '@/lib/home-content';
 import { staticBrands } from '@/lib/static-data';
 import cloudflareImageLoader from '@/lib/image-loader';
 
@@ -20,21 +22,26 @@ function logoProps(src: string) {
   };
 }
 
-const names = ['Rash Milk', 'Goodwell', 'Rahimov School', 'Savod'];
-const brands = [
-  ...names.map((name) => staticBrands.find((brand) => brand.name === name)),
-  ...staticBrands.filter((brand) => !names.includes(brand.name) && !brand.hiddenInHero),
-].flatMap(brand => brand?.logo ? [{ name: brand.name, image: logoProps(brand.logo) }] : []);
-const rows = [0, 1].map((row) => brands.filter((_, index) => index % 2 === row));
+function groupLogos(items: Brand[], priority: string[]) {
+  const visible = items.filter(brand => brand.logo && !brand.hiddenInHero);
+  const brands = [
+    ...priority.map(name => visible.find(brand => brand.name === name)),
+    ...visible.filter(brand => !priority.includes(brand.name)),
+  ].flatMap(brand => brand?.logo ? [{ name: brand.name, image: logoProps(brand.logo) }] : []);
+  return [0, 1].map(row => brands.filter((_, index) => index % 2 === row)).filter(row => row.length);
+}
 
 interface Props {
+  items?: Brand[];
+  priority?: string[];
   title: string;
   pauseLabel: string;
   resumeLabel: string;
   facts?: Pick<typeof import('@/locales/uz.json')['atelier'], 'years_label' | 'clients_label' | 'projects_label'>;
 }
 
-const ClientLogos: FC<Props> = ({ title, pauseLabel, resumeLabel, facts }) => {
+const ClientLogos: FC<Props> = ({ title, pauseLabel, resumeLabel, facts, items = staticBrands, priority = defaultHome.featuredBrands }) => {
+  const rows = useMemo(() => groupLogos(items, priority), [items, priority]);
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -47,6 +54,7 @@ const ClientLogos: FC<Props> = ({ title, pauseLabel, resumeLabel, facts }) => {
     return () => observer.disconnect();
   }, []);
 
+  if (!rows.length) return null;
   return (
     <section ref={sectionRef} aria-label={title} className="client-logos home-clients overflow-hidden border-y border-[var(--at-line)] py-12 md:py-20" data-running={visible && !paused}>
       <div className="home-wrap mb-10 flex flex-wrap items-center justify-between gap-7 md:mb-14">

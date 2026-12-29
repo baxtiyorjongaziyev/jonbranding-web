@@ -5,7 +5,7 @@ import Image, { getImageProps } from 'next/image';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import heroImageLoader from '@/lib/hero-image-loader';
 import { cn } from '@/lib/utils';
 
@@ -24,6 +24,7 @@ interface Props {
   lang?: Locale;
   portfolioImages?: PortfolioImage[];
   film?: ReactNode;
+  hasGallery?: boolean;
   dictionary: typeof import('@/locales/uz.json')['atelier'];
 }
 
@@ -38,7 +39,8 @@ const detailSizes = '(max-width: 639px) 36vw, (max-width: 1319px) 32vw, 410px';
 const narrow = '(max-width: 639px)';
 const dwellMs = 7500;
 
-const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, dictionary: t }) => {
+const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], hasGallery = true, film, dictionary: t }) => {
+  const flow = useSalesFlow(lang);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -53,7 +55,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, di
     : undefined;
   const next = count > 1 ? portfolioImages[(current + 1) % count] : undefined;
   const isPaused = hovered || paused;
-  const workHref = count ? '#ishlar' : getLocalizedPath(lang, '/portfolio');
+  const workHref = count && hasGallery ? '#ishlar' : getLocalizedPath(lang, '/portfolio');
   const activeCaseHref = activeItem?.slug
     ? getLocalizedPath(lang, `/portfolio/${encodeURIComponent(activeItem.slug)}`)
     : workHref;
@@ -138,7 +140,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, di
               </a>
             )}
           </div>
-          <p id="consultation-terms">{getSalesFlow(lang).freeOffers.consultationNote}</p>
+          <p id="consultation-terms">{flow.freeOffers.consultationNote}</p>
         </div>
       </div>
 

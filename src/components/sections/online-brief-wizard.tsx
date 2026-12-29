@@ -21,7 +21,8 @@ import {
   Target,
   FileText
 } from 'lucide-react';
-import { getDictionary, Locale } from '@/lib/dictionaries';
+import { useDictionaryLoader } from '@/components/website-text';
+import type { Locale } from '@/lib/base-dictionary';
 import ContactModal from '@/components/contact-modal';
 
 interface OnlineBriefWizardProps {
@@ -61,11 +62,12 @@ const OnlineBriefWizard: FC<OnlineBriefWizardProps> = ({ lang }) => {
   const [benefit, setBenefit] = useState('');
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
 
+  const getDictionary = useDictionaryLoader();
   useEffect(() => {
     getDictionary(lang).then(dict => {
       setTranslations(dict.onlineBrief);
     });
-  }, [lang]);
+  }, [lang, getDictionary]);
 
   const toggleStyle = (style: string) => {
     setSelectedStyles(prev =>

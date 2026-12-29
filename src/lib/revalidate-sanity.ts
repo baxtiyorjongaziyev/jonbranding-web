@@ -9,6 +9,9 @@ const TYPE_TO_TAGS: Record<string, readonly string[]> = {
   brand: [SANITY_TAGS.brands],
   post: [SANITY_TAGS.post],
   siteSettings: [SANITY_TAGS.settings],
+  homePage: [SANITY_TAGS.home],
+  websiteText: [SANITY_TAGS.text],
+  websiteState: [SANITY_TAGS.settings],
 };
 
 const MAX_EXPLICIT_PATHS = 6;

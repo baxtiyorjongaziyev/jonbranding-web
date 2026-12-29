@@ -521,6 +521,11 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
   background: var(--at-bg-2);
 }
 .review-note .review-portrait img { object-position: center; }
+/* These crops belong to the reviewed files only. Studio replacements use their own focus point. */
+.review-note .review-portrait img[src$="/tulqin-xolmirzayev.jpg"] { transform: translate(-45%, 21%) scale(2); }
+.review-photo .review-portrait img[src$="/umidjon-velzo.webp"] { object-position: center 73%; }
+.review-note .review-portrait:has(img[src$="/sherbek-muborak-davra.jpg"]) { background: black; }
+.review-note .review-portrait img[src$="/sherbek-muborak-davra.jpg"] { transform: translateY(3%) scale(.96); }
 .review-note .review-play {
   display: flex;
   gap: 6px;

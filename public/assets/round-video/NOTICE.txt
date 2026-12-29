@@ -1,0 +1,23 @@
+Round video player · GNU GPL version 3
+Copyright Telegram Web A contributors and Jon Branding contributors.
+This program is free software and comes with NO WARRANTY.
+You may copy, modify and redistribute it under the GNU General Public License,
+version 3. The full terms and the preferred source for this standalone player
+are available next to this file. The player needs no build tools.
+
+https://jonbranding.uz/assets/round-video/LICENSE.txt
+https://jonbranding.uz/assets/round-video/player.html
+https://jonbranding.uz/assets/round-video/player.css
+https://jonbranding.uz/assets/round-video/player.js
+
+Adapted by Jon Branding on 2026-12-30. Chat, account and Teact dependencies
+were removed. We use an HTML media element, responsive sizing, keyboard
+and pointer controls, localized labels and a ring for standalone video files.
+
+Upstream Telegram Web A at 5ccf8da8192c3013ef64609d4624dc94b33a3c6a
+https://github.com/Ajaxy/telegram-tt/blob/5ccf8da8192c3013ef64609d4624dc94b33a3c6a/src/components/middle/message/RoundVideo.tsx
+https://github.com/Ajaxy/telegram-tt/blob/5ccf8da8192c3013ef64609d4624dc94b33a3c6a/src/components/middle/message/RoundVideo.scss
+https://github.com/Ajaxy/telegram-tt/blob/5ccf8da8192c3013ef64609d4624dc94b33a3c6a/src/components/middle/hooks/useRoundVideoSeek.ts
+
+The source distribution of the player does not include customer videos,
+portraits, or branding. Telegram does not operate or endorse this site.

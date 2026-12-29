@@ -10,7 +10,7 @@ import { generateEventId, getGaClientId, trackContactClick, trackEvent, trackLea
 import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 import { isValidPhone, normalizePhone } from '@/lib/lead-contact';
 import { getSalesContent } from '@/lib/sales-content';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 
 type LeadModalProps = {
   open: boolean;
@@ -158,7 +158,7 @@ export default function LeadModal({
   const content = getSalesContent(lang);
   const presetService = requestedService ?? content.ui.notSure;
   const t = content.ui.modal;
-  const flow = getSalesFlow(lang);
+  const flow = useSalesFlow(lang);
   const audit = projectScope?.audit;
   const offer = audit && flow.freeOffers[audit];
   const consultation = !offer && intent === 'consultation';

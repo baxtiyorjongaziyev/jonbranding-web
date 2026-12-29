@@ -45,6 +45,17 @@ describe('published testimonial media', () => {
     expect(await fetchTestimonials('uz')).toEqual([]);
   });
 
+  it('retains the Studio crop and focal point on a previously mirrored image', async () => {
+    const coverImage = 'https://cdn.sanity.io/images/h6ymmj0v/production/7b6af8ece6bb0babdd04ec317643d8c48693a8d3-320x320.jpg';
+    vi.mocked(sanityFetch).mockResolvedValue({ managed: true, items: [{
+      _id: 'testimonial-tulqin-xolmirzayev', name: 'Tulqin', coverImage,
+      frame: { width: 320, height: 320, crop: { top: .1, bottom: .4, left: .5, right: 0 }, hotspot: { x: .75, y: .3 } },
+    }] });
+    const [item] = await fetchTestimonials('uz');
+    expect(new URL(item.image).searchParams.get('rect')).toBe('160,32,160,160');
+    expect(item.focus).toEqual([.75, .3]);
+  });
+
   it('prefers the checked local video for existing CMS entries without duplicating them', async () => {
     vi.mocked(sanityFetch).mockResolvedValue([
       { name: 'Sherbek', company: 'Muborak', videoFileUrl: '/videos/testimonials/sherbek-muborak-davra.mp4' },

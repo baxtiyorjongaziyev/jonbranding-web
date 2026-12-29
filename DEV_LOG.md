@@ -1,3 +1,15 @@
+## 2026-12-30 — Studio, muqovalar va matnlarning sinovi
+
+- Cloudflare 52607261436 tugadi. jonbranding.uz da mobil hamda kompyuterda 10 video, 3 audio, 2 yozma sharh va 15 muqova tekshirildi. 8 juftlikning ikkala varianti ochildi. Ochiq pleyerning ikki matn faylini Git chetlab o‘tgan edi. Endi ularning aniq manzillari va matnlari testga kiritildi.
+- Fadak Market 65 betlik brendbuki va agentlikning 383-xabaridagi ma’lumotga asosan 15-bet logotipi qo‘shildi. Loyiha ID lari kanonik nusxalar bilan tekshirildi. Tulqin va Umidjon kadrlarida yuz joylashuvi yaxshilandi. Sanity muqovasida tahrirchi belgilagan kesim va nuqta mahalliy nusxadan ustun.
+- 42 matn bo‘limida 1 459 ta qator, 35 logo, 3 ta slayd, 8 ta asosiy loyiha va 3 video yozishsiz tekshirildi. Tahrirlar chog‘ida to‘liq tekshiruv va 565 sahifali ishlab chiqarish yig‘masi muvaffaqiyatli tugadi. Studio schema validate xatolari 0. Narxlar va aksiya qoidalari o‘zgarmadi.
+
+## 2026-12-30 — Bosh sahifa va logotiplarni Studio orqali boshqarish
+
+- 8abe98f9 bilan aylana video va juftliklar asosiy tarmoqqa qo‘shildi. website-media ko‘chirish uchun alohida holat yozuvi ishlatiladi. Tahrirdagi kontaktlar o‘z holicha qoladi.
+- Bosh sahifa slaydlari va galereya tartibi, bo‘limlar ko‘rinishi, uchta video va muqova, mijozlar logotiplari va loyiha animatsiyasi uchun Sanity maydonlari qo‘shilmoqda.
+- Video yuklanganda avvalgi fayl faqat zaxira. Mavjud tasdiqlangan rasmlar aynan shu fayl Studio’da turganida tezkor mahalliy nusxadan ko‘rsatiladi. Matn va katalog boshqaruvi keyingi bosqich.
+
 ## 2026-12-30 — Sanity sozlamalari qoralamasini saqlash
 
 - GitHub orqali yozishsiz tekshiruvda yagona to‘qnashuv hali chop etilmagan siteSettings qoralamasida ekanligi aniqlandi. Kontaktlar va qoralama o‘z holicha qoldi.

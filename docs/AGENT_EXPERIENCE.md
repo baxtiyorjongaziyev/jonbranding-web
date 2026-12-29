@@ -161,3 +161,9 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi:** Sanity fayli ishlaydi, `public/audio` dagi nusxasi esa brauzerda `NotSupportedError` beradi.
 - **Saboq:** Avval so‘rovning HTTP holatini ko‘ring. Middleware til prefiksini qo‘shib yuborsa, audio papkasini statik video va pleyer kabi matcher'dan chiqaring.
 - **Dalil:** `/audio/sevara-holmanova.ogg` mahalliy sinovda 404 qaytardi. `audio/` istisnosidan so‘ng 375 va 1280 px da uchala audio ham ijro etildi. `src/proxy.test.ts` to‘rt tildagi so‘rovlarni qamraydi.
+
+## 2026-12-30 — Statik matn fayllari
+
+- **Belgi:** Lokal muhitda manba va litsenziya havolalari ochiladi, Cloudflare’da esa 404 chiqadi.
+- **Saboq:** Mahalliy faylni tekshirish bilan birga uning Git ro‘yxatida borligini ham tekshiring. Muayyan faylga istisno qo‘ying va toza nusxadagi testda faylni ochib ko‘ring.
+- **Dalil:** 8abe98f9 da pleyer skripti 200, ikki matn fayli 404 qaytardi. `git check-ignore -v` ikkisi uchun ham `.gitignore:36:*.txt` ni ko‘rsatdi. `src/proxy.test.ts` endi ikkala fayl va havolalarni ham o‘qiydi.

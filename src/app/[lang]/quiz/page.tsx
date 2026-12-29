@@ -12,7 +12,8 @@ import ContactModal from '@/components/contact-modal';
 import { event as gtagEvent } from '@/lib/analytics/gtag';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { getDictionary, Locale } from '@/lib/dictionaries';
+import { useDictionaryLoader } from '@/components/website-text';
+import type { Locale } from '@/lib/base-dictionary';
 import { Skeleton } from '@/components/ui/skeleton';
 
 type Answer = { text: string; score: number };
@@ -28,9 +29,10 @@ const QuizPage: FC = () => {
   const [showResult, setShowResult] = useState(false);
   const [packageSummary, setPackageSummary] = useState('');
 
+  const getDictionary = useDictionaryLoader();
   useEffect(() => {
     getDictionary(lang).then(dict => setTranslations(dict.quiz));
-  }, [lang]);
+  }, [lang, getDictionary]);
 
   const questions = translations?.questions || [];
   const [answers, setAnswers] = useState<Answers>(Array(questions.length).fill(null));

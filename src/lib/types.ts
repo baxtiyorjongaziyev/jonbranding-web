@@ -11,6 +11,7 @@ export interface Testimonial {
     avatar: string;
     image: string;
     imageHint: string;
+    focus?: readonly [number, number];
     quote: string;
     videoUrl?: string;
     audioUrl?: string;

@@ -5,7 +5,8 @@ import { FC, useState, useEffect, useMemo } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
-import { getDictionary, Locale } from '@/lib/dictionaries';
+import { useDictionaryLoader } from '@/components/website-text';
+import type { Locale } from '@/lib/base-dictionary';
 import { useParams } from 'next/navigation';
 import CtaBlock from '@/components/sections/cta-block';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -49,11 +50,12 @@ const ChecklistPage: FC = () => {
   const lang = params.lang as string;
   const [checkedState, setCheckedState] = useState<Record<string, boolean>>({});
 
+  const getDictionary = useDictionaryLoader();
   useEffect(() => {
     getDictionary(lang as Locale).then(dict => {
         setTranslations(dict.leadMagnet);
     });
-  }, [lang]);
+  }, [lang, getDictionary]);
 
   const handleCheckedChange = (title: string, checked: boolean) => {
     setCheckedState(prev => ({ ...prev, [title]: checked }));

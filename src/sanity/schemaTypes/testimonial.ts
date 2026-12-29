@@ -20,7 +20,7 @@ export const testimonial = defineType({
     defineField({ name: 'avatar', title: 'Avatar (initials fallback)', type: 'string' }),
     defineField({ name: 'image', title: 'Rasm', type: 'image', options: { hotspot: true } }),
     defineField({ name: 'imageHint', title: 'Rasm tavsifi', type: 'string' }),
-    defineField({ name: 'coverImage', title: 'Muqova', type: 'image', description: 'Mijozning saytda ko‘rinadigan rasmi. Bo‘sh qoldirilsa, avvalgi rasm saqlanadi.' }),
+    defineField({ name: 'coverImage', title: 'Muqova', type: 'image', options: { hotspot: true }, description: 'Mijozning saytda ko‘rinadigan rasmi. Bo‘sh qoldirilsa, avvalgi rasm saqlanadi.' }),
     defineField({
       name: 'videoShape', title: 'Video shakli', type: 'string',
       options: { layout: 'radio', list: [{ title: 'Asl format', value: 'portrait' }, { title: 'Aylana video', value: 'round' }] },

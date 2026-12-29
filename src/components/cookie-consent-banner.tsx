@@ -2,42 +2,18 @@
 
 import { useEffect, useState, type FC } from 'react';
 import { usePathname } from 'next/navigation';
+import { usePublishedSection } from '@/components/website-text';
+import uz from '@/locales/uz.json?client-cookie.json';
+import ru from '@/locales/ru.json?client-cookie.json';
+import en from '@/locales/en.json?client-cookie.json';
+import zh from '@/locales/zh.json?client-cookie.json';
 
 export const COOKIE_CONSENT_KEY = 'cookie_consent_accepted';
 export const OPEN_COOKIE_SETTINGS_EVENT = 'open-cookie-settings';
 
 type Choice = 'true' | 'false';
 
-const copy = {
-  uz: {
-    short: "Analitika cookie'larini yoqamizmi?",
-    text: "Saytni yaxshilash va reklama samaradorligini o'lchash uchun analitika cookie'laridan (Google, Yandex, Meta, Clarity, Hotjar) foydalanamiz. Ular faqat roziligingiz bilan yoqiladi.",
-    accept: 'Qabul qilish',
-    reject: 'Rad etish',
-    more: 'Batafsil',
-  },
-  ru: {
-    short: 'Включить аналитические cookie?',
-    text: 'Мы используем аналитические cookie (Google, Яндекс, Meta, Clarity, Hotjar), чтобы улучшать сайт и измерять рекламу. Они включаются только с вашего согласия.',
-    accept: 'Принять',
-    reject: 'Отклонить',
-    more: 'Подробнее',
-  },
-  en: {
-    short: 'Allow analytics cookies?',
-    text: 'We use analytics cookies (Google, Yandex, Meta, Clarity, Hotjar) to improve the site and measure advertising. They are enabled only with your consent.',
-    accept: 'Accept',
-    reject: 'Reject',
-    more: 'Privacy policy',
-  },
-  zh: {
-    short: '允许使用分析 Cookie 吗？',
-    text: '我们使用分析 Cookie（Google、Yandex、Meta、Clarity、Hotjar）来改进网站并衡量广告效果。仅在您同意后启用。',
-    accept: '接受',
-    reject: '拒绝',
-    more: '了解更多',
-  },
-} as const;
+const copy = { uz: uz.cookieConsent, ru: ru.cookieConsent, en: en.cookieConsent, zh: zh.cookieConsent };
 
 function readChoice(): Choice | null {
   try {
@@ -63,7 +39,7 @@ const CookieConsentBanner: FC = () => {
   const isPricing = /^\/(?:[a-z]{2}\/)?narxlar\/?$/.test(pathname);
   const segment = pathname.split('/')[1];
   const lang = (segment === 'ru' || segment === 'en' || segment === 'zh' ? segment : 'uz') as keyof typeof copy;
-  const t = copy[lang];
+  const t = usePublishedSection(lang, 'cookieConsent', copy[lang]);
   const privacyHref = lang === 'uz' ? '/privacy' : `/${lang}/privacy`;
 
   useEffect(() => {

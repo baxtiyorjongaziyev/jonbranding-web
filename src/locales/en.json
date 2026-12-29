@@ -281,8 +281,11 @@
     "contacts_page": "Contact"
   },
   "cookieConsent": {
-    "message": "We use cookies to improve your experience.",
-    "acceptButton": "Accept"
+    "short": "Allow analytics cookies?",
+    "text": "We use analytics cookies (Google, Yandex, Meta, Clarity, Hotjar) to improve the site and measure advertising. They are enabled only with your consent.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "more": "Privacy policy"
   },
   "brandbookPage": {
     "metadata": {

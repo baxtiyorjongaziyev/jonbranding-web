@@ -1,7 +1,9 @@
+'use client';
+
 import NextLink from 'next/link';
 import type { ReactNode } from 'react';
 import { getSalesContent } from '@/lib/sales-content';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 
 type LinkProps = { href: string; className?: string; children: ReactNode };
 
@@ -10,7 +12,7 @@ const PlainLink = ({ href, className, children }: LinkProps) => <a href={href} c
 
 export default function PriceOverview({ lang, local = false }: { lang: string; local?: boolean }) {
   const content = getSalesContent(lang);
-  const flow = getSalesFlow(lang);
+  const flow = useSalesFlow(lang);
   const services = content.serviceGroups.flatMap((group) => group.items);
   const paths = [
     { label: flow.logoPath, item: services.find((item) => item.id === 'logo')!, anchor: 'service-logo' },

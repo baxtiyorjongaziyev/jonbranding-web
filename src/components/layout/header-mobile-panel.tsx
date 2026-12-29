@@ -3,7 +3,7 @@
 import { PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contacts';
 
 import Link from 'next/link';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Phone, X, ChevronRight, ArrowUpRight, Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -35,6 +35,7 @@ export default function MobileMenuPanel({
   onLinkClick,
   dictionary,
 }: PanelProps) {
+  const flow = useSalesFlow(lang);
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       {/* Full-screen mobile drawer */}
@@ -179,7 +180,7 @@ export default function MobileMenuPanel({
               <div className="flex flex-col">
                 <span className="text-[15px] font-bold">{dictionary.free_consultation}</span>
                 <span className="mt-0.5 text-[12px] font-medium text-white/80">
-                  {getSalesFlow(lang).consultation}
+                  {flow.consultation}
                 </span>
               </div>
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

@@ -58,6 +58,7 @@ function ReviewPortrait({ item, compact = false }: { item: Testimonial; compact?
         {item.image ? (
           <Image
             src={item.image}
+            style={item.focus ? { objectPosition: `${item.focus[0] * 100}% ${item.focus[1] * 100}%` } : undefined}
             alt=""
             fill
             unoptimized={item.image.startsWith('/')}
