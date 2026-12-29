@@ -1,3 +1,9 @@
+## 2026-12-30 — Tarjimalar bitta audio manzilidan foydalanadi
+
+- #597 ning birinchi nusxasi (`415491da`) mahalliy tekshiruvlarda 1 741 ta test va 18 ta Chromium sinovidan o‘tdi. SonarCloud 4,1% takrorni ko‘rsatdi. To‘qqiz qatorning hammasi `static-data.ts` ichida bir xil media yo‘llarini tillar bo‘yicha qayta yozishdan chiqqan.
+- Zaxira ro‘yxatdagi har bir sharhning tasviri va yozuvi bitta joyda, to‘rtta tarjimasi esa shu yozuv ichida saqlanadi. `src/data/testimonial-fallbacks.json` faqat zaxira ro‘yxat. Asosiy manba Sanity va uning nashr holati o‘zgarishsiz qoldi. Mijoz iqtiboslari o‘zgarmadi.
+- Tuzilmani o‘zgartirishdan oldingi va keyingi eksportlar qiymat va tartib bo‘yicha solishtirildi. 14 ta sharhning barcha to‘rtta tilidagi 56 nusxasi, 34 ta brend va 5 ta loyiha mos tushdi. Sharhlar, til, narx sahifalaridagi iqtiboslar va media bo‘yicha 81 ta sinov o‘tdi. Sifat chegarasi o‘zgartirilmadi.
+
 ## 2026-12-30 — Ovozli sharhlarni talab bo‘yicha yuklash
 
 - #596 CI 52635750201 va Cloudflare 52636965613 muvaffaqiyatli. Nashrda 18 tarif, pleyerning 5 ta ochiq fayli, 10 ta bayt oralig‘i, 4 tilda surish, WebKit telefon va kompyuter profillarida pauza va ovoz tekshirildi.
