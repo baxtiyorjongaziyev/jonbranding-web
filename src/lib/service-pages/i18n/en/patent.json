@@ -43,8 +43,8 @@
     "lead": "State fees are not included in the price and are paid separately.",
     "items": [
       {
-        "title": "Patent search — 880 000 UZS",
-        "subtitle": "1 business day · each additional class +440 000 UZS",
+        "title": "Patent search — {rate:trademark-search} UZS",
+        "subtitle": "1 business day · each additional class +{rate:extra-class} UZS",
         "details": [
           "Full search of the official database",
           "List of similar marks and risk level",
@@ -54,7 +54,7 @@
         "result": "You know the risk level before filing."
       },
       {
-        "title": "Patent (standard) — 5 000 000 UZS",
+        "title": "Patent (standard) — {rate:trademark-standard} UZS",
         "subtitle": "Timeline: ~7 months",
         "details": [
           "Documents fully prepared and filed",
@@ -65,7 +65,7 @@
         "result": "If you are not in a hurry — the most economical route."
       },
       {
-        "title": "Patent (expedited) — 7 000 000 UZS",
+        "title": "Patent (expedited) — {rate:trademark-express} UZS",
         "subtitle": "Timeline: 20–40 days",
         "details": [
           "All work of the standard patent",
@@ -181,7 +181,7 @@
   "faqs": [
     {
       "q": "How much does a patent cost?",
-      "a": "The search is 880 000 UZS (1 class, each additional class +440 000 UZS). Registration: standard 5 000 000 UZS, expedited 7 000 000 UZS. State fees are not included in the price and are paid separately."
+      "a": "The search is {rate:trademark-search} UZS (1 class, each additional class +{rate:extra-class} UZS). Registration: standard {rate:trademark-standard} UZS, expedited {rate:trademark-express} UZS. State fees are not included in the price and are paid separately."
     },
     {
       "q": "How long does it take?",

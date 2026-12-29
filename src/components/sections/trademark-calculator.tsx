@@ -1,5 +1,6 @@
 'use client';
 
+import { currentPrices } from '@/lib/sales-content/published';
 import { getLeadAttribution } from '@/lib/lead-attribution';
 import React, { useMemo, useState } from 'react';
 import { Card } from '@/components/ui/card';
@@ -44,12 +45,12 @@ const STEP2_EXTRA_INDIVIDUAL = 1 * BHM;
 const STEP2_EXTRA_LEGAL = 4 * BHM;
 
 // Expert Check (0-bosqich Ekspertiza)
-const EXPERT_BASE = 2 * BHM;
-const EXPERT_EXTRA = 1 * BHM;
+const EXPERT_BASE = currentPrices['trademark-search'];
+const EXPERT_EXTRA = currentPrices['extra-class'];
 
 // Agency Service Fees (Flat rate)
-const AGENCY_FEE_REGULAR = 5000000;
-const AGENCY_FEE_FAST = 7000000;
+const AGENCY_FEE_REGULAR = currentPrices['trademark-standard'];
+const AGENCY_FEE_FAST = currentPrices['trademark-express'];
 
 const clampClassCount = (n: number) => {
   const x = Number(n);

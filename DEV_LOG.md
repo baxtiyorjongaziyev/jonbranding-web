@@ -1,3 +1,18 @@
+## 2026-12-30 — Xizmatlar katalogi va aylana video sharhlar
+
+- #592 saytga chiqdi. Cloudflare ishga tushishi 52613785549, Sanity importi 52612626361. 42 guruhdagi 1 459 matn, bosh sahifa bo‘limlari, slaydlar va 35 ta logotip tekshirildi. Telegram Web A asosida moslangan pleyer, manba va litsenziya sahifalari ochildi. WebKit sinovida iPhone va kompyuter o‘lchamida ovoz, vaqtni almashtirish va yopish ishladi.
+- To‘liq sharhlar sahifasida Telegramdagi 6 ta aylana video birga, so‘ng 4 ta tik video chiqadi. Har bir format ichida Sanity tartibi saqlanadi. Bosh sahifa tartibi va 3 ta tasdiqlangan muqova o‘zgarmadi. Dastlabki 2 ta slayd uchun tasdiqlangan WebP fayllarining 25 o‘lchami saytdan beriladi. Sanity’da rasm yangilansa, yangi manzil avtomatik ishlaydi.
+- Narxlar va 6 ta xizmat sahifasi uchun Sanity boshqaruvi qo‘shildi. 13 ta xizmat, qo‘shimcha sinf va 4 ta paket narxidan iborat katalog yig‘ish paytida tekshiriladi. 7 guruhda 763 ta tahrirlanadigan matn ajratildi. Hozirgi tariflar, paketlar va chegirma qoidalari saqlandi. Mavjud hujjatlar va qoralamalar ustidan yozilmaydi.
+- To‘rt tilda narxlar, 24 ta xizmat sahifasi, o‘zbekcha va ruscha strategiya savollari hamda `llms.txt` natijasi 4f5e2a51 bilan solishtirildi. Mahalliy yig‘ishda 566 sahifa tayyorlandi. Narxlar bilan birga jami 28 ta sahifa tekshirildi. 24/24 xizmat sahifasidagi takliflar JSON-LD orqali ham berildi.
+- Asoschi videosini sahifa ochilishi bilan bosishdagi uzilish ikki marta takrorlandi. Havola asosiy sahifaga ko‘chirildi. 390 va 1366 px da birinchi bosishda ochildi. Sanity schema, TypeScript va brauzerdagi 11 ta sinov muvaffaqiyatli o‘tdi. Tekshiruvlar va chiqarish tartibi `docs/SANITY-SAYT.md` va `docs/NARXLAR.md` da.
+
+## 2026-12-30 — Sanity va mobil sharhlar
+
+- #592, 4f5e2a51. Bosh sahifa, matnlar va logolar uchun 1 663 test, 8 ta Chromium sinovi, 565 ta statik sahifa, Studio kirish oynasi va barcha 15 muqova tekshirildi. Vaqt chegarasidan chiqqan bitta fayl testi alohida va to‘liq qayta sinovda o‘tdi.
+- Sanity yozuvsiz tekshiruvi 42 bo‘lim, 1 459 qator, 35 animatsiya va 3 rolikni topdi. Tasdiqlangan ochiq materiallar uchun 52612626361 ishga tushirildi.
+- Mobil va kompyuterda sharhlar hali aralash balandlikda. Turlar ichidagi CMS tartibini saqlab, 6 ta aylana va 4 ta tik videoni alohida qatorlarda sinovdan o‘tkazdim.
+- Keyingi qadamda katalogning amaldagi summalari va xizmat sahifalarini Sanity orqali boshqarish. Narx, davlat boji, chegirma va shartlar o‘zgarmaydi.
+
 ## 2026-12-30 — Studio, muqovalar va matnlarning sinovi
 
 - Cloudflare 52607261436 tugadi. jonbranding.uz da mobil hamda kompyuterda 10 video, 3 audio, 2 yozma sharh va 15 muqova tekshirildi. 8 juftlikning ikkala varianti ochildi. Ochiq pleyerning ikki matn faylini Git chetlab o‘tgan edi. Endi ularning aniq manzillari va matnlari testga kiritildi.

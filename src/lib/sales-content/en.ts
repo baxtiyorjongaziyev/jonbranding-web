@@ -30,7 +30,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
           'Positioning formula, value proposition and a differentiation you can defend',
           'Brand essence, brand personality and the core messaging pillars',
         ],
-        benefit: 'Marketing, sales and design all pull in one direction. The 48 million som is not for a presentation — it is for the strategic system every later brand decision rests on.',
+        benefit: 'Marketing, sales and design all pull in one direction. The {strategyShort} million som is not for a presentation — it is for the strategic system every later brand decision rests on.',
         audience: 'Founders, CEOs, marketing leads, and businesses launching a new brand or going through a rebrand',
       },
       {
@@ -219,7 +219,7 @@ export const en: SalesContent = {
   packages: PACKAGES,
   faqs: [
     {
-      q: 'Why 8 million when Instagram designers do a logo for 500 thousand?',
+      q: 'Why {logoShort} million when Instagram designers do a logo for 500 thousand?',
       a: 'A 500-thousand logo is one picture. After that you pay again for every banner, pack and business card, because the files are incomplete, there are no rules, and everything gets redrawn each time. Ours arrives in every format, in every version, with rules for use — plus a trademark search, so the name does not turn out to belong to someone else. The difference is not the price; it is what you pay afterwards.',
     },
     {

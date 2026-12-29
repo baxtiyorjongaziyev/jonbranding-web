@@ -9,6 +9,7 @@ import { Fragment, useMemo, useCallback, useEffect, useState } from 'react';
 import { portfolioYear } from '@/lib/portfolio-presentation';
 import { caseBrandName, caseCategoryLabel } from '@/lib/case-naming';
 import { ATGallery, type ATGalleryProject } from '@/components/atelier/at-gallery';
+import Founder from '@/components/sections/founder';
 import { AgencyFilm } from '@/components/atelier/agency-film';
 
 import { MotionConfig } from 'framer-motion';
@@ -57,11 +58,6 @@ const ProcessVideo = dynamic(
 const AtProcess = dynamic(
   () => import('@/components/sections/at-process'),
   { loading: () => <SectionSkeleton minHeight="min-h-[600px]" /> }
-);
-
-const Founder = dynamic(
-  () => import('@/components/sections/founder'),
-  { loading: () => <SectionSkeleton minHeight="min-h-[400px]" /> }
 );
 
 const AtFaq = dynamic(

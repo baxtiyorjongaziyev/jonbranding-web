@@ -203,9 +203,12 @@ const nextConfig = {
     root: __dirname,
   },
   webpack: (config) => {
+    // The release script validates this public snapshot before Next starts.
+    const catalog = require('node:path').join(__dirname, 'node_modules/.cache/jonbranding/catalog.json');
     config.resolve.alias = {
       ...config.resolve.alias,
       'hls.js': require.resolve('hls.js'),
+      ...(require('node:fs').existsSync(catalog) && { '@/data/website-catalog.json$': catalog }),
     };
     return config;
   },

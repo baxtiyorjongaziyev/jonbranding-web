@@ -53,6 +53,9 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], hasGalle
   const mobileImage = activeItem?.mobileSrc
     ? getImageProps({ ...slideImage, src: activeItem.mobileSrc, alt: '' }).props
     : undefined;
+  // React can preload the primary responsive image when there is no
+  // art-directed mobile source. A picture is required only for that case.
+  const Frame = mobileImage ? 'picture' : 'span';
   const next = count > 1 ? portfolioImages[(current + 1) % count] : undefined;
   const isPaused = hovered || paused;
   const workHref = count && hasGallery ? '#ishlar' : getLocalizedPath(lang, '/portfolio');
@@ -160,7 +163,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], hasGalle
           >
             <span className={cn('home-frames', activeItem.detail && 'home-pair')}
               data-project={activeItem.slug}>
-              <picture>
+              <Frame>
                 {mobileImage && <source media={narrow} sizes={mobileImage.sizes} srcSet={mobileImage.srcSet} />}
                 <Image
                   key={activeItem.src}
@@ -174,7 +177,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], hasGalle
                   onError={() => setSettledSrc(activeItem.src)}
                   className="object-cover"
                 />
-              </picture>
+              </Frame>
               {activeItem.detail && (
                 <span>
                   <Image

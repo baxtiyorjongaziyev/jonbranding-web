@@ -167,3 +167,9 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi:** Lokal muhitda manba va litsenziya havolalari ochiladi, Cloudflare’da esa 404 chiqadi.
 - **Saboq:** Mahalliy faylni tekshirish bilan birga uning Git ro‘yxatida borligini ham tekshiring. Muayyan faylga istisno qo‘ying va toza nusxadagi testda faylni ochib ko‘ring.
 - **Dalil:** 8abe98f9 da pleyer skripti 200, ikki matn fayli 404 qaytardi. `git check-ignore -v` ikkisi uchun ham `.gitignore:36:*.txt` ni ko‘rsatdi. `src/proxy.test.ts` endi ikkala fayl va havolalarni ham o‘qiydi.
+
+## 2026-12-30 — Asoschi videosining birinchi bosilishi
+
+- **Belgi** — Bosh sahifa endi ochilganida asoschi videosini bossangiz, ba’zan hech nima bo‘lmaydi.
+- **Saboq** — Asoschi havolasini bosh sahifa bilan birga yuklang. JavaScript tayyor bo‘lguncha havola to‘g‘ridan-to‘g‘ri MP4 faylini ochadi. Keyin pleyer sahifa ichida ochiladi.
+- **Dalil** — 1366 px da birinchi bosish ikki marta javobsiz qoldi. Sahifa yuklangan paytda tugma hodisasi hali ulanmagan edi. Tuzatishdan so‘ng 390 va 1366 px da 45,87 soniyalik rolik birinchi urinishda ochildi. `tests/p0-p1-regression.spec.ts` havolani JavaScriptsiz, ijroni esa birinchi bosish va fokusni qaytarish bilan tekshiradi.

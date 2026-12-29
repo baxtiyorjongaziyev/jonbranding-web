@@ -4,7 +4,6 @@ import { quoteFrom } from './quotes';
 
 /** Logotip sahifasi mazmuni (o'zbekcha). Narx/tarkib — `sales-content/uz.ts`. */
 const logo = ALL_SERVICES.find((s) => s.id === 'logo')!;
-const faq = (start: string) => FAQS.find((f) => f.q.startsWith(start))!;
 
 export const LOGO_PAGE: ServicePageContent = {
   source: 'logo_page',
@@ -126,12 +125,12 @@ export const LOGO_PAGE: ServicePageContent = {
   faqs: [
     { q: 'Logotip nima va u nima uchun kerak?', a: 'Logotip — kompaniyani mijoz bir qarashda taniydigan vizual belgi: belgi, yozuv yoki ikkalasining birikmasi. U peshlavhada, Instagram avatarida, qadoqda, hujjat va saytda ishlaydi, shuning uchun har o‘lchamda va har xil fonda o‘qilishi kerak. Logotip firma uslubi emas: ranglar, shriftlar va maketlar tizimi alohida xizmat.' },
     { q: 'Logotip, firma uslubi va brendbuk farqi nimada?', a: 'Logotip — bitta belgi. Firma uslubi — shu belgi atrofidagi ranglar, shriftlar, grafika va maketlar to‘plami. Brendbuk — bularning barchasini qo‘llash qoidalari yozilgan hujjat. Odatda logotipdan boshlanadi, keyin firma uslubi va brendbuk qo‘shiladi.' },
-    faq('Nega 8 mln'),
+    FAQS[0],
     { q: 'Qancha vaqt oladi?', a: `Odatda ${logo.duration}. Aniq muddat shartnomada yoziladi.` },
-    faq('Yoqmasa'),
-    faq('Mendan nima'),
+    FAQS[1],
+    FAQS[2],
     { q: 'Qanday fayllar beriladi?', a: 'AI, EPS, SVG, PDF va PNG. Rangli, oq-qora va bir rangli; gorizontal, vertikal va ixcham (ikonka) variantlari.' },
-    faq('To‘lovni'),
+    FAQS[3],
   ],
 
   finalCta: {

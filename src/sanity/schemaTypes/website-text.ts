@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { containsPrice } from '../../lib/sales-content/editorial'
 import { formatTokens, isEditorialText } from '../../lib/website-copy'
 
 const languages = [
@@ -12,6 +13,7 @@ export const websiteText = defineType({
   orderings: [{ title: 'Bo‘lim nomi', name: 'byTitle', by: [{ field: 'title', direction: 'asc' }] }],
   fields: [
     defineField({ name: 'title', title: 'Bo‘lim', type: 'string', readOnly: true }),
+    defineField({ name: 'catalogContent', type: 'boolean', hidden: true, readOnly: true }),
     defineField({ name: 'section', type: 'string', readOnly: true, hidden: true }),
     defineField({
       name: 'entries', title: 'Matnlar', type: 'array',
@@ -32,6 +34,9 @@ export const websiteText = defineType({
               if (!value) return true
               const entry = context.parent as Entry
               if (!entry?.path || !isEditorialText(entry.path, value)) return 'Oddiy matn kiriting. HTML va telefon raqamlari uchun boshqa maydonlar bor.'
+              if (context.document?.catalogContent && containsPrice(value)) {
+                return 'Narxni “Xizmatlar va paketlar” bo‘limida yangilang.'
+              }
               const tokens = formatTokens(entry.baseline?.[name] || '')
               return formatTokens(value) === tokens || 'O‘zgaruvchi belgilarni aslicha qoldiring. ' + tokens
             }),

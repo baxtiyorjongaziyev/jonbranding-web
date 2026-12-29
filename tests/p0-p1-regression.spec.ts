@@ -164,3 +164,55 @@ for (const [width, height, format] of [[390, 844, 'portrait'], [1440, 900, 'wide
     await expect(page.getByTestId('process-video-fallback')).toHaveAttribute('href', '/en/portfolio');
   });
 }
+
+test('founder poster has a working video URL before hydration', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+    const link = page.getByTestId('founder-video-play');
+    await expect(link).toHaveAttribute('href', /\.mp4$/);
+    const response = await page.request.head(new URL((await link.getAttribute('href'))!, page.url()).href);
+    expect(response.ok()).toBeTruthy();
+  } finally {
+    await page.close();
+  }
+});
+
+test('founder playback opens on first click and restores focus', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+  const trigger = page.getByTestId('founder-video-play');
+  await expect(page.getByTestId('hero-video-play')).toBeEnabled();
+  await trigger.click();
+  const video = page.locator('dialog[open] video');
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute('src', (await trigger.getAttribute('href'))!);
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  await expect(video).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('Telegram message loads on demand and its ring accepts keyboard seeking', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+  const open = page.locator('.review-round-cover').first();
+  const frame = page.locator('.review-round-frame');
+  await expect(frame).toHaveCount(0);
+  await open.click();
+  const player = frame.contentFrame();
+  const video = player.locator('video');
+  await expect(player.locator('.video-wrapper')).toHaveCSS('border-radius', '50%');
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+  await player.locator('#play').click();
+  await expect(video).toHaveJSProperty('paused', true);
+  const ring = player.getByRole('slider');
+  await ring.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThanOrEqual(5);
+  await page.keyboard.press('Escape');
+  await expect(frame).toHaveCount(0);
+  await expect(open).toBeFocused();
+});

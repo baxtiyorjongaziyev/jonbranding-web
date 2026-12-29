@@ -24,13 +24,15 @@ const Founder: FC<Props> = ({ dictionary, intro, close, film = defaultHome.found
     <section id="founder" className="home-founder" aria-labelledby="founder-heading">
       <div className="home-wrap">
         <div className="home-portrait">
-          <button
-            type="button"
+          <a
+            href={film.file}
             data-testid="founder-video-play"
             aria-haspopup="dialog"
-            onClick={() => {
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !player.current?.showModal) return;
+              event.preventDefault();
               setShowVideo(true);
-              player.current?.showModal();
+              player.current.showModal();
             }}
             className="group absolute inset-0"
           >
@@ -45,7 +47,7 @@ const Founder: FC<Props> = ({ dictionary, intro, close, film = defaultHome.found
               <Play size={16} fill="currentColor" aria-hidden="true" />
               {dictionary.videoButton}
             </span>
-          </button>
+          </a>
           <MediaDialog player={player} title={title || intro} close={close} onClose={() => setShowVideo(false)}>
             {showVideo && (
               <video

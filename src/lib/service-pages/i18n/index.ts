@@ -4,6 +4,7 @@ import { buildServiceFaqs } from '@/components/service-landing/localized-service
 import ruDictionary from '@/locales/ru.json';
 import uzDictionary from '@/locales/uz.json';
 
+import { publishLanding } from '../published';
 import { BRANDBOOK_PAGE } from '../brandbook';
 import { LOGO_PAGE } from '../logo';
 import { NAMING_PAGE } from '../naming';
@@ -91,10 +92,16 @@ const LOCALIZED_PAGES: Record<Exclude<Locale, 'uz'>, Record<ServicePageKey, Serv
   },
 };
 
+const pages = new Map<string, ServicePageContent>();
+
 /** Til bo'yicha xizmat sahifasi mazmuni. Noma'lum til — o'zbekcha (asosiy manba). */
 export function getServicePage(lang: string, key: ServicePageKey): ServicePageContent {
-  if (lang === 'ru' || lang === 'en' || lang === 'zh') {
-    return LOCALIZED_PAGES[lang][key];
-  }
-  return UZ_PAGES[key];
+  const locale = lang === 'ru' || lang === 'en' || lang === 'zh' ? lang : 'uz';
+  const id = locale + '/' + key;
+  const existing = pages.get(id);
+  if (existing) return existing;
+  const source = locale === 'uz' ? UZ_PAGES[key] : LOCALIZED_PAGES[locale][key];
+  const content = publishLanding(source, key, locale);
+  pages.set(id, content);
+  return content;
 }

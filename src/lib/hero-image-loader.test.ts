@@ -4,9 +4,10 @@ import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import loader from './hero-image-loader';
 import variants from './hero-images.json';
+import approved from './hero-cdn-images.json';
 
 describe('home carousel assets', () => {
-  it.each(Object.entries(variants))('serves the correct responsive files for %s', async (src, sizes) => {
+  it.each(Object.entries({ ...variants, ...approved }))('serves the correct responsive files for %s', async (src, sizes) => {
     const { props } = getImageProps({ src, loader, alt: 'Project', fill: true, sizes: '100vw', quality: 75 });
     for (const width of [640, 750]) {
       expect(props.srcSet).toContain(`${loader({ src, width })} ${width}w`);
