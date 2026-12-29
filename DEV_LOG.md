@@ -1,3 +1,49 @@
+## 2026-12-30 — Videoni o‘rtasidan ochish
+
+- #588 (12c8252f) Cloudflare Workers orqali nashr qilindi. Jonli saytda yangi sahifalar, SAVOD, 34 logotip, aloqa shakli va ikkala rolik formati tekshirildi. 4 tilda 32 ta ekran o‘lchami sinaldi. Sahifa manzillari, metama’lumotlar va sitemap’dagi 454 ta manzil soni o‘zgarmadi. GitHub Lighthouse mobil SEO 100, tezlik UZ 65 → 69, EN 80 → 83. Mahalliy verify:fast va verify sinovlaridan 1 629 tasi o‘tdi, ESLint xatosiz.
+- Jonli videolarni oldinga o‘tkazishda Cloudflare statik fayllarga yuborilgan Range so‘roviga to‘liq 200 javobini qaytardi. Audio va videoni Worker orqali 206 va 416 bilan uzatish qo‘shildi. Sinovda haqiqiy Sherbek MP4 va Sevara OGG fayllari bilan 10 so‘rovning tarkibi va uzunligi mos. 15 ta tegishli sinov, typecheck hamda o‘zgargan fayllar ESLint tekshiruvi o‘tdi.
+
+## 2026-12-29 — Egasi so‘ragan nashr, sharhlar, muqovalar va aloqa
+
+- Avvalgi mahalliy dizaynni nashr qilish, to‘rtta sharh, video, SAVOD, asoschi, logotipli ishlar muqovalari va murojaat shaklini tekshirish topshirildi. Alohida ish shoxi 6a15e6a5 dan boshlandi. Jonli chiqarish GitHub Actions va Cloudflare orqali tekshiriladi.
+- Kanal tarixi qayta solishtirildi. 12, 23, 24-roliklar kanalda ochiq, manba o‘lchamlari Telegram ma’lumotlariga mos. 16-rolikning Almaz Shoes asl MOV fayli arxivda topildi. 21-postdagi yozishmadan shaxsiy ma’lumotsiz faqat fikr olinadi. Asoschining Instagram posti bo‘yicha R1 montaji va Sanity’dagi haqiqiy loyiha xizmatlari tekshirilmoqda.
+- SAVOD’ning mobil kartasi, peshtoq va detal rasmi tasdiqlangan Sanity manbalaridan bevosita WebP fayllariga olindi. 375 px eski sahifada bir SAVOD tasvirining joyi 0 px edi. Sherbekning kanal №23–24 ikki qismi birlashtirildi (119,64 s), ovoz va ulanish eshitildi. №12 va №21 ham uchta yozuvning tarkibida. Almaz va Den Aroma hamda Instagram’da mahkamlangan «Men haqimda» roligi saytning ichki video pleeriga o‘tkazildi. Asoschi montaji №174, veb-nusxa №135 bilan tekshirildi. Eski jonli Lighthouse birinchi o‘lchovi mobil 35, kompyuter 74, ikkala SEO 100.
+- Egasi Sherbekning ikki xabarini birlashtirishni so‘radilar. Bosh sahifa va portfolioda logotip dizayni ko‘rsatilgan 34 loyiha uchun mavjud tasdiqlangan logolarning ikki qismini jonlantirish, harakat cheklovida esa statik rasmni saqlash kiritildi. Bosh sahifaga ism, telefon, ixtiyoriy xizmat va bog‘lanishga rozilik bilan mavjud /api/submit-form oqimi ulandi. Amalga oshirilgan tekshiruvlar alohida qayd qilinadi.
+- Vimeo’dagi muallif sahifasidan nomi va davomiyligi tekshirilgan Sherzod Beknazarov videosi olindi. Bosh sahifadagi uchta tashqi sharh endi saytdan MP4 sifatida ochiladi. Qayd etilgan statik xatolar (CSS ro‘yxati va logotip fonlarining media ma’lumotlari) tuzatildi. Yangi shaklning rozilik, xato, qayta yuborish va dublikat holatlari hamda to‘rt til uchun sharh testlari o‘tdi.
+- Nashr oldidan 565 sahifa yig‘ildi. Chromium’da 8 ta asosiy sinov, 320/375/768/1440 px da to‘g‘ri video nisbati va bosilguncha MP4 so‘ralmasligi, 10 video va 3 audio, Sherbekning ulanish nuqtasi, SAVOD va murojaatni xatodan so‘ng qayta yuborish sinovdan o‘tdi. Ariza javobi sinovda almashtirildi, CRM’ga yangi murojaat yuborilmadi.
+
+## 2026-12-29 — Bosh sahifa dizayni, mahalliy ko‘rik
+
+- Egasi umumiy ko‘rinish, matn va tugmalar ko‘pligi, portfolio va mobil ko‘rinish bo‘yicha fikr bildirdilar. Jonli o‘zbekcha bosh sahifa 375×812, 768×1024 va 1440×900 o‘lchamlarda, cookie tanlovidan oldin va keyin ko‘rildi.
+- 375×812 da birinchi rasm 745 px dan boshlangan, ustini tezkor aloqa paneli yopgan. Tanlangan ishlar 5 256 px da, kompyuterda 4 524 px da boshlangan. Dizayn sinovi alohida ishchi nusxada bajarilmoqda. Narxlar, CMS va jonli sayt o‘zgartirilmaydi.
+- Birinchi ekranda oldindan e’lon qilingan Shirona, Rash Milk va SAVOD ishlari juft suratlar bilan ko‘rsatiladi. To‘rt tildagi sarlavhalar va amallar qisqartirildi. Portfolio ikkinchi bo‘limga, mobil menyu bilan cookie paneli alohida joylarga o‘tdi. Mijozlar va sharhlar ixchamlashtirildi. Galereyada filtrlash, yana ko‘rish, aylanishni to‘xtatish va kamaytirilgan harakat rejimi saqlandi.
+- 2026-12-29 kuni Oisha orqali Telegram kanali boshigacha tekshirildi. Jonli bosh sahifa va /otzivlar sahifasida 8 video, 3 ovozli, 1 yozma sharh ko‘rindi. 7 fayl aynan mos. 4 material ro‘yxatda topilmadi. Sanity’da hech narsa o‘zgartirilmadi, xom materiallar repoga olinmadi.
+- Egasi ishni davom ettirishni so‘radilar. Sayt uchun agentlik roligi portfoliodagi ishlardan qayta yig‘iladi. Kompyuter uchun 16:9 va telefon uchun 9:16 kompozitsiya alohida tayyorlanadi. Asoschi videosi saqlanadi.
+- Esviro Spa, Shirona, Rash Milk, SAVOD, Arfadel va FIDDA loyihalaridan original cholg‘u musiqasi bilan 24 soniyalik ikkita rolik tayyorlandi. Har biri 720 kadr. 1920×1080 va 1080×1920 H.264/AAC fayllar, ikki WebP muqova, birinchi ekran va portfolio roligining alohida tugmasi qo‘shildi. Fayl faqat bosilganda tanlanadi. To‘rt tilda matnlar yangilandi. Asoschi roligining avvalgi manbasi saqlandi.
+- Mahalliy Chromium sinovida 320 va 375 px kenglikda 9:16, 768 va 1440 px da 16:9 fayl tanlandi. Birinchi bosishgacha MP4 so‘ralmadi. Erta bosish holati uchun pleyer tugmasi tayyor bo‘lguncha o‘chiriladi. Sharhlar sahifasida 5 ta video va 3 ta audio ijro etildi. Vimeo uchta video uchun mahalliy va jonli sahifada sinov ulanishini rad etdi (HTTP 401). Qo‘shimcha ranglar ro‘yxatidan 10 ta eskirgan yozuv olib tashlandi. Filtrlar va 8 ta portfolio kartasi sinaldi.
+- Harakatni kamaytirish rejimida server va brauzerdagi slayd tugmalari bir xil bo‘lishi uchun pauza boshqaruvi CSS orqali yashirildi. SAVOD uchun kichik ekranlarda portfoliodagi tik surat tanlandi. Sayt yig‘ildi (565 ta statik sahifa), 4 tilda 32 ta o‘lcham, 8 ta Playwright sinovi va dizayn detektori tekshirildi. 375×812 ekranda galereya 5 256 dan 648 px ga, 1440×900 da 4 524 dan 837 px ga ko‘tarildi. Mahalliy HTML ko‘rigi tayyorlandi.
+- Yakuniy tekshiruvdan verify:fast, verify (179 fayl, 1 621 test), TypeScript, 34 ta o‘zgargan fayldagi ESLint va git diff --check o‘tdi. Mobil ekran aylantirilganda ijro uzilmadi. Oisha formasi 390 va 1280 px da yagona oynada ochildi, ariza yuborilmadi. Asoschi videosi manbasi avvalgidek, Vimeo sinov ulanishiga 401 berdi. 23 ta faylli mahalliy ko‘rik arxivi tekshirildi. Jonli sayt, CMS va narxlar o‘zgartirilmadi.
+
+## 2026-12-29 — Logotip savollarini to‘rt tilda moslash
+
+- #582 dan so‘ng #577 qo‘shilganda logotip sahifasida o‘zbekcha va ruscha 8 tadan, inglizcha va xitoycha 6 tadan savol qoldi. GitHub Actions tekshiruvi shu farqni topdi va yangi versiya chiqarilmadi.
+- Ikki savolning mavjud inglizcha va xitoycha tarjimalari `logoDesignPage.facts.faqs` dan tegishli xizmat fayllariga olindi. Eski oltita javob, narxlar va ariza shakli o‘zgarmadi.
+- Uchta fayldagi 47 ta sinov o‘tdi. Yangi savollar va javoblar lug‘atga aynan mosligi, oldingi oltita yozuv o‘zgarishsiz qolganligi alohida tekshirildi.
+
+## 2026-12-29 — Xizmat sahifalari va asosiy tarmoqni moslash
+
+- #583 dagi blog kodi va tarjimalari hamda #584 dagi xizmat matnlari saqlandi. To‘rtta lug‘atda faqat boshlang‘ich narxni ko‘rsatish qolipi qo‘shildi.
+- #582 dagi umumiy sahifa kodi, xitoycha muqobil havola, video tavsifini iqtiboslardan chiqarish va GitHub MCP tuzatishi birlashtirildi. Lokal ulanish kalitlari repoga kiritilmadi.
+
+## 2026-12-28 — Xizmat sahifalarini to‘rt tilda chiqarish
+
+- Oltita xizmatning o‘zbekcha, ruscha, inglizcha va xitoycha sahifalari umumiy shablonda ishlaydi. Mahalliy nusxada 24 yo‘nalishning sarlavhasi tekshirildi. Tarjima va ariza shakllari bo‘yicha tafsilotlar `docs/DEV_LOG.md` da.
+- O‘zgarishlar alohida tarmoqqa olindi. Yangi va o‘zgargan fayllar hamda beshta o‘chirilgan komponent holati zaxiradan tekshirildi. Takroriy GitHub MCP sozlamasi olib tashlandi. Ulanish foydalanuvchining Codex sozlamasidan olinadi.
+- Tekshiruvda loyiha kalitlar skaneri va o‘zgargan TS/TSX fayllari bo‘yicha interfeys detektori muammo topmadi. Chiqarish GitHub tekshiruvlari va Cloudflare Workers orqali amalga oshiriladi.
+- #582 tekshiruvi yangi kodning 26,8 foizida takror topdi. Besh xizmatning umumiy sahifa va metadata kodi `service-route.tsx` ga, matnlari `src/locales/service-landing/` ga ajratildi. 24 sahifaning sinov ma’lumotlari bilan chiqarilgan HTML va metadatasi ajratishdan oldingi nusxaga aynan mos keldi. To‘rt tildagi sinov arizalari tashqi tizimga yuborilmadi.
+- Keyingi tekshiruvda takrorlanish 0,1 foizga tushdi. PR ko‘rigidan so‘ng umumiy matnlar to‘rt asosiy lug‘atning `serviceLanding` bo‘limiga olindi. Server faqat tanlangan tildagi matnlarni uzatadi. Firma uslubi sahifasida xitoycha muqobil havola ham ko‘rsatiladi.
+- Qadoq sahifalarida Den Aroma nomi loyihalar ro‘yxatida qoldi. Video tavsifi mijoz iqtiboslaridan chiqarildi. Barcha tillarda buni va ariza tugmasining matnini tekshiradigan sinovlar qo‘shildi. 5 fayldagi 110 ta sinov o‘tdi.
+
 ## 2026-12-28 — Bosh sahifada Worker ishga tushishi
 
 - #580 chiqarilgandan keyingi 964 ms qiymat sakkizta yangi ulanishning medianasi. Uni belgilagan ikki AMS so‘rovida ulanish o‘rtacha 263 ms, 103 gacha 138 ms va 103 dan 200 gacha 563 ms oldi. Har ikkala shablon keshdan olindi. Bir xil ulanishdagi keyingi sinovda bevosita statik fayl 191 ms, bosh sahifa 930 ms va takroriy so‘rov 162 ms oldi. Bu raqamlar hamma kechikish sababini bir xizmatga bog‘lash uchun yetarli emas.

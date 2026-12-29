@@ -86,7 +86,7 @@ export const PACKAGING_PAGE: ServicePageContent = {
     title: 'Biz qadog‘ini ishlab chiqqan brendlar',
     lead: 'Atirdan saryog‘gacha: qadog‘ini biz chizgan mahsulotlar.',
     chips: ['Den Aroma', 'Sunnah Products', 'Sadiya Cakes', 'Boyarin', 'Rashmilk', 'Fidda'],
-    quotes: [quoteFrom('Den Aroma'), quoteFrom('Sadiya Cakes')].filter((q): q is NonNullable<typeof q> => q !== null),
+    quotes: [quoteFrom('Sadiya Cakes')].filter((q): q is NonNullable<typeof q> => q !== null),
   },
 
   process: {

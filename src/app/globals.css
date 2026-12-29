@@ -59,93 +59,6 @@ body:has(.jon-home) {
   line-height: 1.08 !important;
 }
 
-.jon-home .home-hero-project {
-  border-radius: 24px;
-}
-
-/* Premium 60-30-10 Editorial Gallery */
-.jon-home .gal {
-  padding: 100px 0 120px !important;
-  background-color: #FFFFFF !important;
-  position: relative !important;
-  z-index: 2 !important;
-}
-
-.jon-home .gal-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, 1fr) !important;
-  grid-auto-rows: auto !important;
-  gap: 32px !important;
-}
-
-@media (max-width: 860px) {
-  .jon-home .gal-grid {
-    grid-template-columns: 1fr !important;
-    gap: 24px !important;
-  }
-}
-
-.jon-home .gal-tile {
-  grid-column: auto !important;
-  grid-row: auto !important;
-  position: relative !important;
-  aspect-ratio: 16 / 11 !important;
-  min-height: 400px !important;
-  border-radius: 24px !important;
-  border: 1px solid #E5E7EB !important;
-  background: #FFFFFF !important;
-  overflow: hidden !important;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08) !important;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.6s ease !important;
-}
-
-@media (max-width: 640px) {
-  .jon-home .gal-tile {
-    aspect-ratio: 4 / 3 !important;
-    min-height: 280px !important;
-    border-radius: 20px !important;
-  }
-}
-
-.jon-home .gal-tile:hover {
-  transform: translateY(-6px) scale(1.01) !important;
-  border-color: rgba(37, 84, 255, 0.5) !important;
-  box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.15), 0 0 30px -10px rgba(37, 84, 255, 0.25) !important;
-}
-
-.jon-home .gal-tile .foot .name {
-  font-family: var(--font-hanken, 'Hanken Grotesk', sans-serif) !important;
-  font-style: normal !important;
-  font-weight: 700 !important;
-  font-size: clamp(20px, 1.8vw, 28px) !important;
-  letter-spacing: -0.03em !important;
-  /* Nom rasm ostidagi oq qatorda turadi (atelier.css .gal-tile .foot) — to'q rang. */
-  color: #0A0B0E !important;
-  text-shadow: none !important;
-}
-
-.jon-home .gal-tile .arr {
-  background: rgba(255, 255, 255, 0.25) !important;
-  border: 1px solid rgba(255, 255, 255, 0.4) !important;
-  backdrop-filter: blur(12px) !important;
-  color: #FFFFFF !important;
-}
-
-.jon-home .gal-tile:hover .arr {
-  background: #2554FF !important;
-  border-color: #2554FF !important;
-  color: #FFFFFF !important;
-  transform: rotate(-45deg) scale(1.1) !important;
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .jon-home .home-hero-project img {
-    transition: none;
-    transform: none;
-  }
-}
-
 /* One mobile contact surface at a time. The external widget exposes its FAB
    through ::part; its form and tracked phone links remain available. */
 @media (max-width: 767px) {
@@ -442,7 +355,7 @@ body:has([data-cookie-consent-banner]:not([data-pricing-cookie])):not([data-call
   }
 
   .skip-link {
-    @apply fixed left-4 top-4 z-[9999] -translate-y-16 rounded-full bg-brand-ink px-4 py-3 text-sm font-bold text-white shadow-xl transition-transform duration-200 focus-visible:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+    @apply fixed left-4 top-4 z-[9999] -translate-y-32 rounded-full bg-brand-ink px-4 py-3 text-sm font-bold text-white shadow-xl transition-transform duration-200 focus-visible:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
   }
 
   h1, h2, h3, h4, h5, h6 {

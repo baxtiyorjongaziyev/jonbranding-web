@@ -1,34 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
-  syncTelegramTestimonials, readCachedTestimonials, syncAndProcessMedia
+  syncTelegramTestimonials, syncAndProcessMedia
 } from '@/lib/telegram-testimonials';
-import { staticTestimonials, staticTestimonialsRu, staticTestimonialsEn, staticTestimonialsZh } from '@/lib/static-data';
+import { fetchTestimonials } from '@/lib/data/testimonials';
+import { locales } from '@/lib/i18n/locale';
 import { isAuthorizedCronRequest } from '@/lib/cron-auth';
 
-
-const FALLBACKS: Record<string, typeof staticTestimonials> = {
-  uz: staticTestimonials,
-  ru: staticTestimonialsRu,
-  en: staticTestimonialsEn,
-  zh: staticTestimonialsZh,
-};
-
 export async function GET(req: NextRequest) {
-  const lang = req.nextUrl.searchParams.get('lang') || 'uz';
-  const fallback = FALLBACKS[lang] || staticTestimonials;
-
-  const telegram = readCachedTestimonials();
-
-  const merged = [...telegram];
-
-  for (const fb of fallback) {
-    const exists = merged.some(
-      (t) => t.name === fb.name && t.company === fb.company
-    );
-    if (!exists) merged.push(fb);
-  }
-
-  return NextResponse.json({ testimonials: merged });
+  const lang = req.nextUrl.searchParams.get('lang');
+  const locale = locales.find((key) => key === lang) ?? 'uz';
+  // Only expose reviewed content. Use the same media sources as the rendered pages.
+  return NextResponse.json({ testimonials: await fetchTestimonials(locale) });
 }
 
 export async function POST(req: NextRequest) {

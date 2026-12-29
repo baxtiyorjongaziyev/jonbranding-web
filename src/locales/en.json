@@ -145,6 +145,7 @@
     "patent_calculator_desc": "Estimate your trademark cost in 30 seconds, free.",
     "packaging_design_simple": "Attractive packaging design that sells products on shelves.",
     "services_and_prices": "Services & Prices",
+    "prices": "Pricing",
     "services_and_prices_desc": "Build your package and get a price instantly.",
     "contact_by_phone": "Call",
     "contact_by_telegram": "Via Telegram",
@@ -514,14 +515,14 @@
     "footerCopyright": "Jon.Branding Agency"
   },
   "processVideo": {
-    "eyebrow": "Process",
-    "title": "See how we work",
-    "description": "Naming, logo, and visual identity — the sequence and the result in a three-minute video.",
-    "play": "Play the process video",
-    "posterAlt": "Cover image for the Jon.Branding process video",
-    "fallbackHint": "If the video does not open, every stage is available below in text form.",
-    "fallbackCta": "Read the process",
-    "iframeTitle": "Jon.Branding process video"
+    "title": "6 projects in 24 seconds",
+    "description": "See how a brand’s visual identity carries across signs, packaging and products.",
+    "shortLabel": "Watch",
+    "play": "Watch the agency film, 24 seconds",
+    "posterAlt": "Four packaging designs for Esviro Spa",
+    "portfolioLink": "All projects",
+    "videoTitle": "Jon Branding portfolio",
+    "videoError": "The video couldn’t load. You can still explore our portfolio."
   },
   "oishaWidget": {
     "sales": {
@@ -651,6 +652,30 @@
       "boyarin": "Dairy"
     }
   },
+  "channelReviews": {
+    "sherbek": "Sherbek",
+    "projects": "Muborak Books, Muborak Club and Davra",
+    "packaging": "Packaging and trademark registration",
+    "packageService": "Logo and box design",
+    "curtains": "Mohim Curtains",
+    "quote": "We really liked it ourselves, and everyone else likes it too."
+  },
+  "homeInquiry": {
+    "name": "Your name",
+    "phone": "Phone number",
+    "need": "What do you need help with?",
+    "optional": "Optional",
+    "send": "Call me back",
+    "consent": "I agree to receive a call about my enquiry.",
+    "privacy": "Privacy policy",
+    "nameError": "Enter your name.",
+    "phoneError": "Enter your full phone number.",
+    "consentError": "Please confirm we can call you.",
+    "pending": "Sending…",
+    "success": "Thank you. We received your enquiry and will call you.",
+    "error": "We couldn’t send your request. Try again or choose another way to contact us.",
+    "other": "More contact options"
+  },
   "testimonials": {
     "eyebrow": "Client voice",
     "title": "Client trust",
@@ -688,7 +713,7 @@
     ],
     "phoneButton": "Contact the team",
     "telegramButton": "Services and prices",
-    "videoButton": "45 seconds from founder",
+    "videoButton": "Meet the founder",
     "videoAlt": "Bahtiyorjon Gaziyev, founder of Jon.Branding",
     "principles": [
       "Strategy first",
@@ -892,6 +917,7 @@
     "ctaServiceBranding": "Branding consultation"
   },
   "serviceLanding": {
+    "priceFromPattern": "from {amount}",
     "currency": "UZS",
     "worksLabel": "Our work",
     "priceLabel": "Price",
@@ -1112,13 +1138,21 @@
   "logoDesignPage": {
     "metadata": {
       "title": "Logo Design in Tashkent — {price} {currency}, {duration}",
-      "description": "Logo design in Tashkent: {price} {currency}, timeline — {duration}. 3 concepts to choose from, all file formats and usage rules. Contract-based work, payment in two stages.",
+      "description": "What is a logo and what does it cost? Logo design in Tashkent: {price} {currency}, timeline — {duration}. 3 concepts to choose from, all file formats and usage rules. Contract-based work, payment in two stages.",
       "keywords": "logo design tashkent, order a logo in tashkent, logo design cost uzbekistan, branding agency tashkent"
     },
     "facts": {
       "title": "Logo design in Tashkent: price, timeline and what is included",
       "intro": "A logo at Jon.Branding costs {price} {currency} and takes {duration}. We present 3 directions, you choose one, and we refine it and hand over all files.",
       "faqs": [
+        {
+          "q": "What is a logo and why does a business need one?",
+          "a": "A logo is the visual mark customers use to recognise a company: a symbol, a wordmark or a combination of both. It appears on signage, Instagram avatars, packaging, documents and websites, so it has to stay legible at any size and on any background. A logo is not a visual identity: the system of colours, fonts and layouts is a separate service."
+        },
+        {
+          "q": "What is the difference between a logo, a visual identity and a brandbook?",
+          "a": "A logo is a single mark. A visual identity is the set of colours, fonts, graphics and layouts built around it. A brandbook is the document with the rules for using all of it. Most businesses start with the logo, then add the visual identity and the brandbook."
+        },
         {
           "q": "How much does a logo cost in Tashkent?",
           "a": "A logo at Jon.Branding costs {price} {currency} and takes {duration}. Exact timing and scope are written into the contract."
@@ -1596,24 +1630,37 @@
     "button": "Calculate the cost"
   },
   "atelier": {
-    "hero_title": "Logo, brand book, packaging",
-    "hero_tagline": "Premium visual identity agency",
-    "hero_title_accent": "all",
-    "hero_title_end": "in one system.",
-    "hero_description": "From business cards to packaging, from Instagram to banners, your brand looks consistent and credible. ",
-    "hero_description_bold": "We define the need first, then build one practical visual system.",
-    "hero_primary_cta": "Book a free consultation",
-    "hero_secondary_cta": "View our work",
+    "hero_title": "A brand you",
+    "hero_title_accent": "recognise",
+    "hero_title_end": "at a glance.",
+    "hero_description": "We design logos, visual identities and packaging that fit your business.",
+    "hero_primary_cta": "Free consultation",
+    "hero_secondary_cta": "Our work",
+    "reviews_all": "All reviews",
+    "founder_intro": "At Jon Branding, we help you choose a name and design your logo and packaging. We bring these details together so customers can spot your product on the shelf and online.",
+    "reviews_previous": "Previous reviews",
+    "reviews_next": "Next reviews",
+    "video_close": "Close video",
+    "video_label": "Video review",
+    "hero_previous": "Previous project",
+    "hero_next": "Next project",
+    "hero_pause": "Pause slideshow",
+    "hero_play": "Play slideshow",
+    "show_more": "Show more",
+    "show_less": "Show less",
+    "clients_title": "Our clients",
+    "years_label": "years of experience",
+    "clients_label": "clients",
+    "projects_label": "projects",
+    "reviews_more": "Written and audio reviews",
+    "reviews_less": "Hide reviews",
     "services_title": "A visual identity\nthat works.",
-    "services_lede": "Logo, identity, brandbook and packaging. We choose the services you need; naming and trademark registration can be added separately.",
-    "services_label": "§ 04 Services",
+    "services_lede": "Commission your logo, visual identity and packaging together or separately.",
+    "services_label": "Services",
     "services_timeline_note": "Timeline depends on project scope",
-    "gallery_title": "Selected\nworks.",
-    "gallery_lede": "Selected logo, visual identity and packaging projects. Browse by service; explore every project in our portfolio.",
-    "gallery_similar": "Do you have a similar business? You can achieve the same results.",
+    "gallery_title": "Selected work",
     "gallery_cta": "Discuss a similar project",
-    "quotes_title": "Clients\nin their own words.",
-    "quotes_lede": "Every statement is from a real business owner, about a real project. No falsehoods or exaggerations — you can verify.",
+    "quotes_title": "Client stories",
     "gallery_label": "Portfolio",
     "gallery_empty": "No selected projects for this service yet. Explore all projects in our portfolio.",
     "gallery_view_all": "View all projects",

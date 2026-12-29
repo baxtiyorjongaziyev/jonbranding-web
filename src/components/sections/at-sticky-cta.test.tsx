@@ -50,6 +50,11 @@ it('skips the CTA on the server and mobile, then follows the desktop breakpoint'
   const panel = container.querySelector<HTMLElement>('[data-sticky-audit]')!;
   await waitFor(() => expect(panel.style.left).toBe('290.9125px'));
 
+  vi.mocked(logo.getBoundingClientRect).mockReturnValue(new DOMRect(20, 3000, 560, 100));
+  fireEvent.resize(window);
+  expect(panel).toHaveAttribute('aria-hidden', 'true');
+  expect(button.tabIndex).toBe(-1);
+
   vi.stubGlobal('scrollY', 0);
   fireEvent.resize(window);
   expect(panel).toHaveAttribute('aria-hidden', 'true');

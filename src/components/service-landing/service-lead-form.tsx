@@ -13,7 +13,7 @@ import { HoneypotField } from '@/components/ui/honeypot-field';
 import { generateEventId, getGaClientId, trackEvent, trackLead } from '@/lib/analytics';
 import { isValidPhone, normalizePhone } from '@/lib/lead-contact';
 import type { ServicePageContent } from './types';
-import { formatServicePrice, getServiceLandingCopy, type ServiceLang } from './ui-copy';
+import type { ServiceLeadFormCopy, ServiceLang } from './ui-copy';
 
 const mono = { fontFamily: 'var(--font-mono), "JetBrains Mono", monospace', letterSpacing: '0.12em' } as const;
 
@@ -27,13 +27,13 @@ const GOALS: Record<ServiceLang, typeof uzGoals> = {
 /** Bitta bosqichli ariza: ism, telefon, kompaniya, izoh → `/api/submit-form`. */
 export const ServiceLeadForm: FC<{
   content: ServicePageContent;
+  copy: ServiceLeadFormCopy;
+  priceText: string;
   lang?: ServiceLang;
   formRef: React.RefObject<HTMLDivElement | null>;
   phoneRef: React.RefObject<HTMLInputElement | null>;
-}> = ({ content, formRef, phoneRef, lang = 'uz' }) => {
-  const { source, serviceKey, serviceName, price, priceValue } = content;
-  const copy = getServiceLandingCopy(lang).lead;
-  const priceText = formatServicePrice(price, content.priceFrom, lang);
+}> = ({ content, copy, priceText, formRef, phoneRef, lang = 'uz' }) => {
+  const { source, serviceKey, serviceName, priceValue } = content;
   const goals = GOALS[lang] ?? GOALS.uz;
   const options: Record<string, string[]> = goals.options;
   const [name, setName] = useState('');

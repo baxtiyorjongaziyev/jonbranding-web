@@ -10,7 +10,7 @@ import { trackEvent } from '@/lib/analytics';
 import FreeOffer from '@/components/sections/free-offer';
 import { ServiceLeadForm } from './service-lead-form';
 import type { ServicePageContent, ServiceWork } from './types';
-import { formatServicePrice, getServiceLandingCopy, type ServiceLang } from './ui-copy';
+import { formatServicePrice, type ServiceLandingCopy, type ServiceLang } from './ui-copy';
 
 const mono = { fontFamily: 'var(--font-mono), "JetBrains Mono", monospace', letterSpacing: '0.12em' } as const;
 const h2Style = { fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '-0.03em', lineHeight: 1.1 } as const;
@@ -64,9 +64,14 @@ const HeroWorks: FC<{ works: ServiceWork[]; lang: ServiceLang; label: string }> 
  * hero → muammo → xizmat nima → tarkib → dalil → jarayon → kimga mos →
  * kafolatlar → keyingi xizmatlar → FAQ → ariza.
  */
-export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWork[]; children?: ReactNode; lang?: ServiceLang }> = ({ content: c, works = [], children, lang = 'uz' }) => {
-  const copy = getServiceLandingCopy(lang);
-  const priceText = formatServicePrice(c.price, c.priceFrom, lang);
+export const ServiceLanding: FC<{
+  content: ServicePageContent;
+  copy: ServiceLandingCopy;
+  works?: ServiceWork[];
+  children?: ReactNode;
+  lang?: ServiceLang;
+}> = ({ content: c, copy, works = [], children, lang = 'uz' }) => {
+  const priceText = formatServicePrice(c.price, c.priceFrom, copy);
   const formRef = useRef<HTMLDivElement | null>(null);
   const phoneRef = useRef<HTMLInputElement | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -370,7 +375,7 @@ export const ServiceLanding: FC<{ content: ServicePageContent; works?: ServiceWo
               </a>
             </div>
           </div>
-          <ServiceLeadForm content={c} formRef={formRef} phoneRef={phoneRef} lang={lang} />
+          <ServiceLeadForm content={c} formRef={formRef} phoneRef={phoneRef} lang={lang} copy={copy.lead} priceText={priceText} />
         </div>
       </section>
     </div>

@@ -9,8 +9,11 @@ describe('portfolio presentation', () => {
     const selected = selectHomePortfolioProjects(input);
     expect(selected).toHaveLength(5);
     expect(selected.some((p) => p.slug === 'beyaz')).toBe(false);
-    expect(selected[0].slug).toBe('den-aroma-brend-transformatsiyasi');
-    expect(selected[0].coverImage).toBe('/images/cms/denaroma-hozir.webp');
+    expect(selected[0].slug).toBe('arfadel');
+    expect(selected[1]).toMatchObject({
+      slug: 'den-aroma-brend-transformatsiyasi',
+      coverImage: '/images/cms/denaroma-hozir.webp',
+    });
     expect(selected[0].publishedAt).toBe('2024-03-01');
     expect(input[1].coverImage).toBe('/old.jpg');
   });

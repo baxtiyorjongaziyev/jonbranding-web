@@ -1,9 +1,13 @@
 'use client';
 
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { portfolioYear } from '@/lib/portfolio-presentation';
+import { ArrowUpRight, ArrowRight, Plus, Minus } from 'lucide-react';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
+import heroImageLoader from '@/lib/hero-image-loader';
+import { WorkLogoMotion } from './work-logo';
+import { cn } from '@/lib/utils';
 import { CASE_CATEGORY_LABELS, caseBrandName, caseCategoryLabel } from '@/lib/case-naming';
 
 export interface ATGalleryProject {
@@ -22,169 +26,102 @@ export interface ATGalleryProject {
 }
 
 export interface ATGalleryProps {
-  dictionary: any;
+  dictionary: typeof import('@/locales/uz.json')['atelier'];
   onOpen: () => void;
   comparisons?: any[];
-  lang: string;
+  lang: Locale;
   projects?: ATGalleryProject[];
 }
 
-const TILE_CLASSES = ['t-1', 't-2', 't-3', 't-4', 't-5'];
+const INITIAL_PROJECTS = 4;
 
-const getCategoryLabel = caseCategoryLabel;
-
-function getFirstResult(project: ATGalleryProject): string {
-  if (project.results && project.results.length > 0) {
-    return project.results[0].value;
-  }
-  return '';
-}
-
-export const ATGallery: FC<ATGalleryProps> = ({ dictionary, onOpen, lang, projects = [] }) => {
+export const ATGallery: FC<ATGalleryProps> = ({ dictionary: t, onOpen, lang, projects = [] }) => {
   const [filter, setFilter] = useState('all');
+  const [expanded, setExpanded] = useState(false);
+  const items = projects.filter((p) => p.coverImage);
+  if (!items.length) return null;
 
-  const items = projects
-    .filter((p) => p.coverImage)
-    .map((p, i) => ({
-      cls: TILE_CLASSES[i % TILE_CLASSES.length],
-      img: p.coverImage,
-      name: caseBrandName(p.title),
-      yr: portfolioYear(p.publishedAt),
-      city: p.city || '',
-      cat: getCategoryLabel(p.category, lang),
-      res: getFirstResult(p),
-      category: p.category,
-      slug: p.slug,
-    }));
-
-  const filters = [
-    { id: 'all', l: dictionary.gallery_filters.all },
-    ...Object.keys(CASE_CATEGORY_LABELS.uz)
-      .filter((category) => items.some((item) => item.category === category))
-      .map((category) => ({ id: category, l: dictionary.gallery_filters[category] })),
-  ];
-
-  const tiles = filter === 'all' ? items : items.filter((t) => t.category === filter);
-
-  if (items.length === 0) return null;
+  const categories = Object.keys(CASE_CATEGORY_LABELS.uz)
+    .filter((key) => items.some((item) => item.category === key));
+  const filtered = filter === 'all' ? items : items.filter((p) => p.category === filter);
+  const canExpand = filtered.length > INITIAL_PROJECTS;
+  const displayed = expanded ? filtered : filtered.slice(0, INITIAL_PROJECTS);
 
   return (
-    <section className="gal" id="ishlar">
-      <div className="wrap">
-        <div className="sec-head">
-          <h2
-            dangerouslySetInnerHTML={{
-              __html: (
-                dictionary?.gallery_title || 'Tanlangan<br/><span class="it">ishlar.</span>'
-              ).replace(/\n/g, '<br/>'),
-            }}
-          />
-          <div className="lede">
-            <span className="eb" style={{ marginBottom: 14, display: 'inline-flex' }}>
-              <span className="dot" />
-              <span>{dictionary.gallery_label}</span>
-            </span>
-            <p>
-              {dictionary?.gallery_lede ||
-                '2023—2025 davrida tanlangan loyihalar. Har biri real biznes, real qadoq, real natija. Sohaga qarab filterlang.'}
-            </p>
-          </div>
-        </div>
-        <div className="ind-filter">
-          {filters.map((f) => (
+    <section className="home-work home-wrap" id="ishlar" aria-labelledby="work-heading">
+      <div className="work-heading">
+        <h2 id="work-heading">{t.gallery_title}</h2>
+        <Link href={getLocalizedPath(lang, '/portfolio')} className="home-work-link">
+          {t.gallery_view_all}<ArrowUpRight size={18} aria-hidden="true" />
+        </Link>
+      </div>
+      {categories.length > 0 && (
+        <div className="work-filters" role="group" aria-label={t.gallery_label}>
+          {['all', ...categories].map((key) => (
             <button
-              key={f.id}
+              key={key}
               type="button"
-              aria-pressed={filter === f.id}
-              className={`ind-pill ${filter === f.id ? 'on' : ''}`}
-              onClick={() => setFilter(f.id)}
+              aria-pressed={filter === key}
+              onClick={() => { setFilter(key); setExpanded(false); }}
             >
-              {f.l}
+              {t.gallery_filters[key as keyof typeof t.gallery_filters]}
             </button>
           ))}
         </div>
-        <div className="gal-grid">
-          {tiles.map((t) => (
+      )}
+      <div className="work-grid" id="work-list">
+        {displayed.map((item, index) => {
+          const wide = displayed.length === 1 || index % 4 === 1 || index % 4 === 2;
+          const name = caseBrandName(item.title || item.client);
+          return (
             <Link
-              key={t.slug}
-              href={`${lang === 'uz' ? '' : `/${lang}`}/portfolio/${t.slug}`}
-              className={`gal-tile ${t.cls}`}
+              key={item.slug}
+              data-project={item.slug}
+              href={getLocalizedPath(lang, `/portfolio/${encodeURIComponent(item.slug)}`)}
+              prefetch={false}
+              className={cn('gal-tile', wide && 'work-wide', displayed.length === 1 && 'work-only')}
             >
-              <div
-                className="body"
-                style={{ overflow: 'hidden' }}
-              >
+              <span className="work-image">
                 <Image
-                  src={t.img}
-                  alt={t.name}
+                  src={item.coverImage}
+                  alt={name}
+                  loader={heroImageLoader}
+                  unoptimized={item.coverImage.startsWith('/') && item.coverImage.endsWith('.webp')}
                   fill
                   quality={75}
                   loading="lazy"
-                  unoptimized={t.img.startsWith('https://cdn.sanity.io/')}
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover"
+                  sizes={wide ? '(max-width: 767px) 100vw, (max-width: 1320px) 56vw, 725px' : '(max-width: 767px) 100vw, (max-width: 1320px) 41vw, 520px'}
                 />
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      'linear-gradient(to bottom, rgba(5,7,15,0.45) 0%, transparent 30%)',
-                  }}
-                />
-              </div>
-              <div className="head">
-                <span className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider text-white/80">{t.cat}</span>
-                {t.city && <span className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider text-white/50">{t.city}</span>}
-              </div>
-              <div className="arr">↗</div>
-              <div className="foot">
-                <div className="name">{t.name}</div>
-                <div className="meta">
-                  <span>{t.cat}</span>
-                  {t.res && (
-                    <span className="res">
-                      {t.res}{t.yr ? ` · ${t.yr}` : ''}
-                    </span>
-                  )}
-                </div>
-              </div>
+                <WorkLogoMotion slug={item.slug} />
+              </span>
+              <span className="work-caption">
+                <span aria-hidden="true">{name}</span>
+                <span className="work-service">{caseCategoryLabel(item.category, lang)}</span>
+                <ArrowUpRight aria-hidden="true" size={20} />
+              </span>
             </Link>
-          ))}
-        </div>
-        {tiles.length === 0 && (
-          <p role="status" className="py-8">{dictionary.gallery_empty}</p>
-        )}
-        <div className="mt-8 flex justify-center">
-          <Link className="btn btn-primary" href={lang === 'uz' ? '/portfolio' : `/${lang}/portfolio`}>
-            {dictionary.gallery_view_all}<span aria-hidden="true"> →</span>
-          </Link>
-        </div>
-        {filter !== 'all' && tiles.length > 0 && (
-          <div
-            style={{
-              marginTop: 32,
-              padding: '20px 28px',
-              borderRadius: 14,
-              background: 'var(--paper)',
-              border: '1px solid var(--line)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 16,
-              flexWrap: 'wrap',
-            }}
-          >
-            <span style={{ fontSize: 15 }}>
-              {dictionary?.gallery_similar ||
-                "O'xshash biznesmisiz? Sizga ham shunday natija mumkin."}
-            </span>
-            <button className="btn btn-primary" onClick={onOpen}>
-              {dictionary?.gallery_cta || 'Mening biznesim uchun tashxis'}{' '}
-              <span className="ar">↗</span>
-            </button>
-          </div>
-        )}
+          );
+        })}
       </div>
+      {canExpand && (
+        <button
+          className="work-more home-work-link"
+          type="button"
+          aria-expanded={expanded}
+          aria-controls="work-list"
+          onClick={() => setExpanded((value) => !value)}
+        >
+          {expanded ? t.show_less : `${t.show_more} (${filtered.length - INITIAL_PROJECTS})`}
+          {expanded ? <Minus aria-hidden="true" size={18} /> : <Plus aria-hidden="true" size={18} />}
+        </button>
+      )}
+      {filtered.length === 0 && <p role="status">{t.gallery_empty}</p>}
+      {filter !== 'all' && filtered.length > 0 && (
+        <button type="button" onClick={onOpen} className="work-more home-work-link">
+          {t.gallery_cta} <ArrowRight aria-hidden="true" size={18} />
+        </button>
+      )}
     </section>
   );
 };

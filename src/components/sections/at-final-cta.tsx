@@ -1,10 +1,30 @@
 import { ArrowUpRight } from 'lucide-react';
 import { getSalesFlow } from '@/lib/sales-flow';
+import HomeInquiry, { type InquiryLabels } from '@/components/atelier/home-inquiry';
+import type { Locale } from '@/lib/i18n/locale';
 
-interface Props { onOpen: () => void; lang?: string; }
+interface Props { onOpen: () => void; lang?: string; compact?: boolean; inquiry?: InquiryLabels; }
 
-export default function AtFinalCta({ onOpen, lang = 'uz' }: Props) {
+export default function AtFinalCta({ onOpen, lang = 'uz', compact = false, inquiry }: Props) {
   const l = getSalesFlow(lang).final;
+  if (compact) {
+    return (
+      <section className="home-end">
+        <div className="home-wrap">
+          <div>
+            <h2 id="inquiry-title">{l.h2a} <em>{l.h2b}</em></h2>
+            <p>{l.body} {l.bodyStrong}</p>
+          </div>
+          {inquiry ? <HomeInquiry lang={lang as Locale} copy={inquiry} onOpen={onOpen} /> : (
+            <button type="button" className="home-contact" onClick={onOpen}>
+              {l.cta} <ArrowUpRight size={18} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="relative py-16 md:py-24 overflow-hidden bg-[#08090C] border-t border-white/10">
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37,84,255,0.2) 0%, transparent 70%)' }} />

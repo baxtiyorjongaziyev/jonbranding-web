@@ -5,9 +5,7 @@ approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 web_search = "live"
 
-[mcp_servers.github]
-command = "npx"
-args = ["-y", "@modelcontextprotocol/server-github"]
+# Inherit the GitHub MCP connection from ~/.codex/config.toml.
 
 [mcp_servers.context7]
 command = "npx"

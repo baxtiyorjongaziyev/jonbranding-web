@@ -58,42 +58,34 @@ const AtPriceStrip: FC<Props> = ({ lang, dictionary }) => {
     <section
       aria-labelledby="price-strip-title"
       data-price-strip=""
-      className="py-14 md:py-20 relative z-[2] border-b border-[var(--at-line)]"
+      className="py-10 md:py-14"
     >
       <div className="max-w-[1320px] mx-auto px-5 md:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
-          <div>
-            <span className="inline-flex items-center gap-2 mb-3 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.08em] text-[var(--at-muted)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--at-accent)] inline-block" />
-              <span>{dictionary.eyebrow}</span>
-            </span>
-            <h2 id="price-strip-title" className="text-2xl md:text-3xl font-bold text-[var(--at-ink)]" style={{ letterSpacing: '-0.03em' }}>
-              {dictionary.title}
-            </h2>
-          </div>
+        <div className="work-heading mb-5 md:mb-8">
+          <h2 id="price-strip-title">{dictionary.title}</h2>
           <Link
             href={pricesHref}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--at-accent)] hover:text-[#1D4ED8] transition-colors"
+            className="home-work-link"
           >
             {dictionary.link}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <ul className="home-prices grid grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <li key={item.key}>
               <Link
                 href={`${pricesHref}#${item.anchor}`}
-                className="flex h-full flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--at-line)] bg-white p-4 md:p-5 hover:border-[var(--at-accent)] transition-colors"
+                className="flex h-full flex-col items-start justify-between gap-5 bg-white p-3 hover:bg-[var(--at-bg-2)] sm:p-6"
               >
                 <span className="text-sm font-semibold leading-snug text-[var(--at-ink)]">{item.name}</span>
                 <span>
-                  <span className="block text-lg md:text-2xl font-bold tabular-nums text-[var(--at-ink)]">
+                  <span className="block text-base sm:text-2xl font-semibold tabular-nums text-[var(--at-ink)]">
                     {item.price} <span className="text-xs md:text-sm font-medium text-[var(--at-muted)]">{currency}</span>
                   </span>
                   {item.duration && (
-                    <span className="mt-1 block font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.06em] text-[var(--at-muted)]">
+                    <span className="mt-1 block text-sm text-[var(--at-ink-2)]">
                       {item.duration}
                     </span>
                   )}

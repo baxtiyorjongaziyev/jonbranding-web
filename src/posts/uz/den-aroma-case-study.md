@@ -162,7 +162,7 @@ Jamoa shularni bir xil bilishi kerak:
 
 ---
 
-[Video: Ibrohimjon Mahammadjonov, Den Aroma](https://player.vimeo.com/video/1141138719?h=fdc64d08aa)
+[Video: Ibrohimjon Mahammadjonov, Den Aroma](/videos/testimonials/den-aroma.mp4)
 
 ## Natija: har joyda bitta brend
 

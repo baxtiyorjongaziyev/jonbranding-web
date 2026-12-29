@@ -16,6 +16,16 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+### Videoni oldinga o‘tkazish — 2026-12-30
+- **Belgi** — MP4 mahalliy serverda ishlaydi, jonli saytda boshidan o‘ynaydi, lekin o‘rtasiga o‘tkazilganda qaytadan boshlanadi yoki kutib qoladi.
+- **Saboq** — Cloudflare Workers statik fayllarida `Range` so‘rovi butun faylni 200 bilan qaytarishi mumkin. Audio va video uchun Worker’ni birinchi chaqiring. 206, Content-Range hamda so‘ralgan baytlarni bevosita tekshiring.
+- **Dalil** — #588 chiqqanida Sherbek roligiga `bytes=0-63` so‘rovi butun 16 335 089 baytni qaytardi. Tuzatishdan keyin `wrangler dev` da birinchi ikki bayt, o‘rta bo‘lak, oxirgi 40 bayt va chegaradan tashqari so‘rov sinaldi. `src/lib/media-range.test.ts` bu holatlarni qamraydi.
+
+### Slaydlar va kamaytirilgan harakat — 2026-12-29
+- **Belgi** — tizimda harakatni kamaytirish yoqilganda bosh sahifadagi slayd boshqaruvi birinchi ochilishda React hydration xatosi bilan qayta chiziladi.
+- **Saboq** — server va brauzer bir xil tugmalarni chizsin. Pauza tugmasini `prefers-reduced-motion` orqali yashiring. Slaydni avtomatik almashtirishni ham o‘chiring.
+- **Dalil** — `tests/p0-p1-regression.spec.ts` ichidagi `reduced motion keeps manual slide controls` sinovi. Tuzatishdan oldin to‘rtta tilda `Hydration failed` xatosi kuzatildi. Keyin to‘rtta tilning sakkiztadan ekran kengligida xato takrorlanmadi.
+
 - **Belgi** — rozilik berilmasdan GA4 so‘rovi chiqadi yoki ichki o‘tishda qayta `config` chaqiriladi (2026-12-26).
 - **Saboq** — Google tegini bir marta yuklang. History kuzatuvi yoqilgan bo‘lsa, React ichida GA4’ni qayta sozlamang. DataLayer, mijoz identifikatori va serverdagi Measurement Protocol uchun ham rozilikni tekshiring.
 - **Dalil** — `client-enhancements.test.tsx`, `ga-consent-regression.test.ts`, `analytics-delivery.test.ts` va `website-response-security.test.ts`.
@@ -139,6 +149,7 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Dalil:** 17904171985 artifact’dagi original 4b.jpg bilan lokal preview markazga tushdi; cover-logo.test.ts — daylight hue va centre-shadow regressiyalari.
 
 ### Xizmat sahifalari 4 tilli i18n parity (2026-12-28)
+- **2026-12-29, logotip:** [#577 dan keyingi sinov](https://github.com/baxtiyorjongaziyev/jonbranding-web/actions/runs/52504476196/job/162434458079) 8 ta savol o‘rniga 6 ta topdi. `src/locales` da tarjimalar bo‘lsa ham, sahifa inglizcha va xitoycha savollarni `src/lib/service-pages/i18n/{en,zh}/logo.json` dan oladi. Yangi savollarni ikkala faylga ham kiriting va `i18n/index.test.ts` ni ishga tushiring.
 - **Belgi:** `i18n/index.test.ts` brandbook bo‘yicha `faqs` uzunligi 7 kutdi, tarjimada 4 chiqdi.
 - **Sabab:** `en/zh` JSON va `ru/*.ts` ga uz manbadagi keyingi 3 ta FAQ tarjima qilinmagan; sahifa ishlayvergan, test faqat sanoqni ushlaydi.
 - **Saboq:** xizmat matni `uz` da o‘zgarsa, `src/lib/service-pages/i18n/index.test.ts` ni darhol yugurtiring va `ru/en/zh` da massiv uzunliklari hamda kalitlar mosligini tekshiring.

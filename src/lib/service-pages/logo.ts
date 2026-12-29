@@ -15,8 +15,8 @@ export const LOGO_PAGE: ServicePageContent = {
   duration: logo.duration,
 
   hero: {
-    eyebrow: 'Logotip dizayni',
-    title: 'Har qanday o‘lchamda bir xil ishlaydigan logotip',
+    eyebrow: 'Toshkentda logotip dizayni',
+    title: 'Toshkentda har qanday o‘lchamda ishlaydigan logotip',
     lead: logo.lead + ' 3 ta konsepsiyadan tanlaysiz, tanlanganini oxirigacha sayqallaymiz va barcha formatlarda topshiramiz.',
     format: '3 ta konsepsiya → tanlov → sayqal → fayllar',
     note: 'Logotip — ko‘rinish emas, vosita. U peshlavhada, Instagram avatarida, qadoqda va vizitkada birdek aniq o‘qilishi kerak.',
@@ -124,6 +124,8 @@ export const LOGO_PAGE: ServicePageContent = {
   ],
 
   faqs: [
+    { q: 'Logotip nima va u nima uchun kerak?', a: 'Logotip — kompaniyani mijoz bir qarashda taniydigan vizual belgi: belgi, yozuv yoki ikkalasining birikmasi. U peshlavhada, Instagram avatarida, qadoqda, hujjat va saytda ishlaydi, shuning uchun har o‘lchamda va har xil fonda o‘qilishi kerak. Logotip firma uslubi emas: ranglar, shriftlar va maketlar tizimi alohida xizmat.' },
+    { q: 'Logotip, firma uslubi va brendbuk farqi nimada?', a: 'Logotip — bitta belgi. Firma uslubi — shu belgi atrofidagi ranglar, shriftlar, grafika va maketlar to‘plami. Brendbuk — bularning barchasini qo‘llash qoidalari yozilgan hujjat. Odatda logotipdan boshlanadi, keyin firma uslubi va brendbuk qo‘shiladi.' },
     faq('Nega 8 mln'),
     { q: 'Qancha vaqt oladi?', a: `Odatda ${logo.duration}. Aniq muddat shartnomada yoziladi.` },
     faq('Yoqmasa'),

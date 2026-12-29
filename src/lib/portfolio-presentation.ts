@@ -144,7 +144,10 @@ export function presentPortfolioProject<T extends PortfolioProject>(project: T):
     modified = true;
   }
 
-  if (current.slug === 'perfona-logotip-va-brending' && current.coverImage?.includes('24f2d8b6cac168bbdd8fd3619fb58a20cf84e6aa')) {
+  if (current.slug === 'savod' && current.coverImage?.includes('cb043226fa616794c1e9987a13f7cdbefb5b888e')) {
+    current = { ...current, coverImage: '/images/cms/portfolio/savod/savod-sign.webp' };
+    modified = true;
+  } else if (current.slug === 'perfona-logotip-va-brending' && current.coverImage?.includes('24f2d8b6cac168bbdd8fd3619fb58a20cf84e6aa')) {
     current = { ...current, coverImage: optimizeSanityUrl(PERFONA_LOGO, 1000, 75) };
     modified = true;
   } else if (current.coverImage?.startsWith('https://cdn.sanity.io/')) {
@@ -184,12 +187,12 @@ export function presentPortfolioProject<T extends PortfolioProject>(project: T):
 // results and publication date always come from the actual project record.
 const HOME_WORKS = [
   { slug: 'rashmilk', image: '/images/cms/portfolio/rashmilk/rashmilk-sut-1.jpg' },
+  { slug: 'arfadel', image: '/images/cms/arfadel-cover.webp' },
+  { slug: 'savod', image: '/images/cms/portfolio/savod/savod-sign.webp' },
   { slug: 'shirona', image: '/images/cms/portfolio/shirona/Brandbook_Page_44_Outdoor_advertisement.jpeg' },
-  { slug: 'savod', image: '/images/cms/portfolio/savod/savod-signage.png' },
   { slug: 'den-aroma', image: '/images/cms/denaroma-hozir.webp' },
   { slug: 'fidda', image: '/images/cms/fidda-hozir.webp' },
   { slug: 'boyarin', image: '/images/cms/boyarin-hozir.webp' },
-  { slug: 'arfadel', image: '/images/cms/arfadel-cover.webp' },
   { slug: 'enros', image: '/images/cms/enros-cover.webp' },
 ] as const;
 

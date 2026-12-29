@@ -33,12 +33,12 @@ function copyBuildCacheToAssets() {
 
 function runtimeSource() {
   const modules = ['logger', 'ops-chat', 'telegram-html', 'website-crm', 'oisha-input', 'intake-validation', 'intake-session', 'pdf-access', 'human-verification', 'website-admin-session', 'website-response-security', 'website-edge-guard', 'oisha-edge-guard'];
-  modules.push('home-document-cache');
+  modules.push('home-document-cache', 'media-range');
   const code = modules.map(name => ts.transpileModule(fs.readFileSync(path.join(__dirname, `../src/lib/${name}.ts`), 'utf8'), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
   }).outputText.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '')).join('\n');
   const previewModeId = JSON.stringify(readPreviewModeId());
-  return `(() => {\nconst JB_PRERENDER_REVALIDATE_ID = ${previewModeId};\n${code}\nreturn {handleWebsiteQueue, guardWebsiteRequest, guardOishaRequest, fetchHomeDocument, attachIntakeSession, secureWebsiteResponse};\n})()`;
+  return `(() => {\nconst JB_PRERENDER_REVALIDATE_ID = ${previewModeId};\n${code}\nreturn {handleWebsiteQueue, guardWebsiteRequest, guardOishaRequest, fetchHomeDocument, attachIntakeSession, secureWebsiteResponse, serveMediaRange};\n})()`;
 }
 
 // Only advertise hashed, same-origin styles present in every homepage.
@@ -71,10 +71,13 @@ ${originalName}.fetch = async function(request, env, ctx) {
   request = chat;
   const assetPath = new URL(request.url).pathname;
   ${!legacyOrigin ? `
-  if (['GET','HEAD'].includes(request.method) && (assetPath === '/jamoa' || /\\.(?:html|ico|svg|png|jpe?g|webp|avif|woff2?|css|js|mp4|pdf|txt|xml)$/.test(assetPath) || assetPath.startsWith('/_next/static/'))) {
+  if (['GET','HEAD'].includes(request.method) && (assetPath === '/jamoa' || /\\.(?:html|ico|svg|png|jpe?g|webp|avif|woff2?|css|js|mp4|ogg|m4a|mp3|pdf|txt|xml)$/.test(assetPath) || assetPath.startsWith('/_next/static/'))) {
     const assetRequest = assetPath === '/jamoa' ? new Request(new URL('/jamoa.html', request.url), request) : request;
     const asset = await env.ASSETS.fetch(assetRequest);
-    if (asset.status !== 404) return __jbRuntime.secureWebsiteResponse(request, await __jbRuntime.attachIntakeSession(request, asset, env));
+    if (asset.status !== 404) {
+      const media = await __jbRuntime.serveMediaRange(request, asset);
+      return __jbRuntime.secureWebsiteResponse(request, await __jbRuntime.attachIntakeSession(request, media, env));
+    }
   }
   ` : ''}
   ${legacyOrigin ? `

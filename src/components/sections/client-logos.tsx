@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FC } from 'react';
+import { clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
 import { staticBrands } from '@/lib/static-data';
 import cloudflareImageLoader from '@/lib/image-loader';
 
@@ -24,9 +25,16 @@ const brands = [
   ...names.map((name) => staticBrands.find((brand) => brand.name === name)),
   ...staticBrands.filter((brand) => !names.includes(brand.name) && !brand.hiddenInHero),
 ].flatMap(brand => brand?.logo ? [{ name: brand.name, image: logoProps(brand.logo) }] : []);
-const rows = [0, 1, 2].map((row) => brands.filter((_, index) => index % 3 === row));
+const rows = [0, 1].map((row) => brands.filter((_, index) => index % 2 === row));
 
-const ClientLogos: FC<{ title: string; pauseLabel: string; resumeLabel: string }> = ({ title, pauseLabel, resumeLabel }) => {
+interface Props {
+  title: string;
+  pauseLabel: string;
+  resumeLabel: string;
+  facts?: Pick<typeof import('@/locales/uz.json')['atelier'], 'years_label' | 'clients_label' | 'projects_label'>;
+}
+
+const ClientLogos: FC<Props> = ({ title, pauseLabel, resumeLabel, facts }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -40,8 +48,24 @@ const ClientLogos: FC<{ title: string; pauseLabel: string; resumeLabel: string }
   }, []);
 
   return (
-    <section ref={sectionRef} aria-label={title} className="client-logos overflow-hidden py-10 md:py-14" data-running={visible && !paused}>
-      <h2 className="mx-auto mb-8 max-w-3xl px-5 text-center text-3xl font-semibold leading-tight tracking-tight text-[var(--at-ink)] md:mb-10 md:text-5xl">{title}</h2>
+    <section ref={sectionRef} aria-label={title} className="client-logos home-clients overflow-hidden border-y border-[var(--at-line)] py-12 md:py-20" data-running={visible && !paused}>
+      <div className="home-wrap mb-10 flex flex-wrap items-center justify-between gap-7 md:mb-14">
+        <h2>{title}</h2>
+        {facts && (
+          <dl className="flex w-full justify-between gap-4 sm:w-auto sm:gap-14">
+            {[
+              [yearsLabel(), facts.years_label],
+              [clientsLabel, facts.clients_label],
+              [projectsLabel, facts.projects_label],
+            ].map(([value, label]) => (
+              <div className="flex flex-col-reverse justify-end gap-1" key={label}>
+                <dt className="text-sm text-[var(--at-ink-2)]">{label}</dt>
+                <dd className="text-3xl font-medium tracking-tight tabular-nums md:text-4xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
       <div className="space-y-5 md:space-y-7">
         {rows.map((row, index) => (
           <div key={index} className="client-logos-row overflow-hidden" data-direction={index === 1 ? 'right' : 'left'}>
@@ -50,7 +74,7 @@ const ClientLogos: FC<{ title: string; pauseLabel: string; resumeLabel: string }
                 <div key={String(clone)} className={`client-logos-group${clone ? ' client-logos-clone' : ''}`} aria-hidden={clone || undefined}>
                   {row.map((brand) => (
                     <div key={brand.name} className="flex h-14 w-24 shrink-0 items-center justify-center md:h-16 md:w-32">
-                      <img alt={clone ? '' : brand.name} width={180} height={100} loading="lazy" decoding="async" className="h-full w-full object-contain" {...brand.image} />
+                      <img alt={clone ? '' : brand.name} width={180} height={100} loading="lazy" decoding="async" className="h-full w-full object-contain grayscale hover:grayscale-0" {...brand.image} />
                     </div>
                   ))}
                 </div>
