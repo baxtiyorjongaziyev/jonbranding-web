@@ -69,7 +69,11 @@ function createMarkdownParser(lang: Locale): Marked {
         const match = inner.match(CALLOUT_MARKER);
         if (!match) return `<blockquote>${inner}</blockquote>\n`;
         const kind = mapCalloutKind(match[1]);
-        const heading = (match[2]?.trim() || calloutLabel(kind, lang)).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const heading = (match[2]?.trim() || calloutLabel(kind, lang))
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
         const rest = match[3].replace(/^\s*<\/p>\s*/, '');
         const bodyHtml = rest.startsWith('<') || !rest.trim() ? rest : `<p>${rest}`;
         return `<aside aria-label="${heading}" class="not-prose my-8 rounded-2xl border p-5 sm:p-6 ${CALLOUT_BOX_CLASSES[kind]}"><p class="text-sm font-semibold tracking-tight">${heading}</p><div class="mt-2.5 space-y-2 text-[15px] leading-relaxed text-slate-700 [&_a]:text-[#2554FF] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5">${bodyHtml}</div></aside>\n`;
