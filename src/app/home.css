@@ -489,6 +489,14 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .review-portrait { position: absolute; inset: 0; display: grid; place-items: center; }
 .review-portrait img { object-fit: cover; object-position: center 35%; }
 .review-play { position: absolute; bottom: 12px; left: 12px; }
+/* Keep the still and its layout in place while this section is hydrating. */
+.review-cover:disabled .review-play,
+.review-controls button:disabled,
+.ba-frame:disabled > svg,
+.ba-picker button:disabled,
+.ba-picker select:disabled + svg { visibility: hidden; }
+.review-cover:disabled, .ba-frame:disabled { cursor: progress; }
+.ba-tabs button:disabled:not([aria-selected="true"]), .review-links button:disabled { opacity: .55; }
 .review-cover:hover .review-play, .review-controls button:hover {
   background: var(--at-accent);
   border-color: var(--at-accent);

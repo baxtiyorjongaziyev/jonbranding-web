@@ -168,11 +168,11 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Saboq:** Mahalliy faylni tekshirish bilan birga uning Git ro‘yxatida borligini ham tekshiring. Muayyan faylga istisno qo‘ying va toza nusxadagi testda faylni ochib ko‘ring.
 - **Dalil:** 8abe98f9 da pleyer skripti 200, ikki matn fayli 404 qaytardi. `git check-ignore -v` ikkisi uchun ham `.gitignore:36:*.txt` ni ko‘rsatdi. `src/proxy.test.ts` endi ikkala fayl va havolalarni ham o‘qiydi.
 
-## 2026-12-30 — Asoschi videosining birinchi bosilishi
+## 2026-12-30 — Video va loyihalarni birinchi bosishda ochish
 
 - **Belgi** — Bosh sahifa endi ochilganida asoschi videosini bossangiz, ba’zan hech nima bo‘lmaydi.
-- **Saboq** — Asoschi havolasini bosh sahifa bilan birga yuklang. JavaScript tayyor bo‘lguncha havola to‘g‘ridan-to‘g‘ri MP4 faylini ochadi. Keyin pleyer sahifa ichida ochiladi.
-- **Dalil** — 1366 px da birinchi bosish ikki marta javobsiz qoldi. Sahifa yuklangan paytda tugma hodisasi hali ulanmagan edi. Tuzatishdan so‘ng 390 va 1366 px da 45,87 soniyalik rolik birinchi urinishda ochildi. `tests/p0-p1-regression.spec.ts` havolani JavaScriptsiz, ijroni esa birinchi bosish va fokusni qaytarish bilan tekshiradi.
+- **Saboq** — Asoschi havolasini bosh sahifa bilan birga yuklang. JavaScript tayyor bo‘lguncha havola to‘g‘ridan-to‘g‘ri MP4 faylini ochadi. Keyin pleyer sahifa ichida ochiladi. To‘g‘ridan-to‘g‘ri havolasi bo‘lmagan sharh va taqqoslash tugmalarini o‘z bo‘limining hodisalari tayyor bo‘lganda ko‘rsating. Dastlabki HTML’da rasm joyini saqlang.
+- **Dalil** — 1366 px da birinchi bosish ikki marta javobsiz qoldi. Sahifa yuklangan paytda tugma hodisasi hali ulanmagan edi. Tuzatishdan so‘ng 390 va 1366 px da 45,87 soniyalik rolik birinchi urinishda ochildi. `tests/p0-p1-regression.spec.ts` havolani JavaScriptsiz, ijroni esa birinchi bosish va fokusni qaytarish bilan tekshiradi. #595 da `/#oldin-keyin` sinovi dastlab ketma-ket o‘n marta yiqildi. Jonli sahifada bosish hodisasi tinglovchidan oldin kelganini vaqt yozuvi ko‘rsatdi. Xuddi shu holat `/otzivlar` da skriptni 300 va 650 ms kechiktirganda takrorlandi. `media-controls.test.tsx` ikkala holatni tekshiradi. Tuzatishdan so‘ng mobil tanlash va surish 10/10 o‘tdi.
 
 ## 2026-12-30 — Telegram videosida tez surish va pauza
 

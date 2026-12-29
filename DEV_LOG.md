@@ -1,3 +1,9 @@
+## 2026-12-30 — Mobil ekranda birinchi bosish va yuklanish
+
+- #595 kontakt va Sanity tuzatishlari ikkala mahalliy tekshiruvda 1 736 ta test, GitHub’da 52629962062 va 566 sahifalik yig‘ishdan o‘tdi. Keyin Chromium’da 14/15. Mobil taqqoslashni alohida qayta sinaganda 0/10 o‘tdi.
+- Jonli sahifada vaqt yozuvi bilan muammo tasdiqlandi. Oldin/Keyin va sekin yuklangan aylana video muqovasini bosish ba’zan bo‘lim ishga tushishidan oldin keladi. Dastlab ikkita yangi sinov ham yiqildi. Endi muqova va loyiha havolasi birinchi HTML’da saqlanadi. Har bir bo‘lim o‘z tugmalarini ishga tayyor bo‘lganida ko‘rsatadi. Video bosilmaguncha yuklanmaydi. Muqovalar va tartib o‘zgarmadi.
+- Maqsadli sinovlar 21/21, TypeScript, ESLint, dizayn detektori va 566 sahifalik yig‘ish o‘tdi. Mahalliy Chromium’da 10/10 tezkor tanlash, qaytish va barmoq bilan surish sinovi, shuningdek 15/15 umumiy brauzer sinovi o‘tdi. Alohida ko‘rishda 6/6 taqqoslash va 6/6 video, jumladan JavaScript 300 va 650 ms kechikkan holatlar o‘tdi. To‘liq testlar va CI ushbu tahrirda qaytariladi.
+
 ## 2026-12-30 — Kontaktlarning alohida ko‘chirish sinovi
 
 - #595 birinchi holati bo‘yicha ikkala mahalliy tekshiruvda 1 730 ta test o‘tdi. GitHub’dagi sayt yig‘ildi. Ko‘rib chiqishda Node 24 da bevosita bajariladigan `settings` buyrug‘ida modul topilmayotgani aniqlandi. Avval yangi sinov bilan `ERR_MODULE_NOT_FOUND` takrorlandi.
