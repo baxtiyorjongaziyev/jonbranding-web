@@ -18,6 +18,12 @@ describe('published testimonial media', () => {
     expect(written?.quote).toBeTruthy();
     expect(written?.image).toBe('/images/testimonials/covers/mohim-pardalari.jpg');
     expect(items.filter((item) => item.roundVideo)).toHaveLength(6);
+    const voices = items.filter((item) => item.audioUrl);
+    expect(voices).toHaveLength(3);
+    for (const voice of voices) {
+      expect(voice.audioMp3Url).toBe(voice.audioUrl!.replace(/\.ogg$/, '.mp3'));
+      expect(existsSync('public' + voice.audioMp3Url)).toBe(true);
+    }
     for (const src of ['den-aroma', 'hikmatulloh-toxirov-cover', 'sherzod-beknazarov']) {
       expect(items.some((item) => item.image === `/images/testimonials/${src}.webp`)).toBe(true);
     }
@@ -25,6 +31,21 @@ describe('published testimonial media', () => {
       if (item.image?.startsWith('/')) expect(existsSync('public' + item.image)).toBe(true);
       if (item.videoFileUrl?.startsWith('/')) expect(existsSync('public' + item.videoFileUrl)).toBe(true);
     }
+  });
+
+  it('drops the previous MP3 when the recording is replaced in Studio', async () => {
+    const original = {
+      _id: 'testimonial-sevara-holmanova', name: 'Sevara',
+      audioUrl: '/audio/sevara-holmanova.ogg',
+      audioFileId: 'file-05c1b64b400eb72d87d6427fa509a23d35f4dd79-ogg',
+    };
+    vi.mocked(sanityFetch).mockResolvedValue({ managed: true, items: [original] });
+    expect((await fetchTestimonials('uz'))[0].audioMp3Url).toBe('/audio/sevara-holmanova.mp3');
+    const replacement = { ...original, audioFileId: 'new-upload', audioFileUrl: '/audio/changed.mp3' };
+    vi.mocked(sanityFetch).mockResolvedValue({ managed: true, items: [replacement] });
+    const [changed] = await fetchTestimonials('uz');
+    expect(changed.audioFileUrl).toBe(replacement.audioFileUrl);
+    expect(changed.audioMp3Url).toBeUndefined();
   });
 
   it('uses CMS cover and file edits and respects hidden or unpublished reviews', async () => {

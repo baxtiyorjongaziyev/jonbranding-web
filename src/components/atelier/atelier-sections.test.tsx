@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { staticTestimonials } from '@/lib/static-data';
-import { reviewGroups } from './review-media';
+import { ReviewEntries, reviewGroups } from './review-media';
 import uz from '@/locales/uz.json';
 import ru from '@/locales/ru.json';
 import { ATQuotes } from './atelier-sections';
@@ -62,6 +62,30 @@ describe('review media', () => {
     expect(url.searchParams.get('dnt')).toBe('1');
     fireEvent(dialog, new Event('close'));
     expect(container.querySelector('iframe')).toBeNull();
+  });
+
+  it('attaches only the requested recording and offers a retry after failure', () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    const voices = staticTestimonials.filter(item => item.audioUrl);
+    const [voice] = voices;
+    const items = voices.map(item => ({ ...item, audioMp3Url: item.audioUrl!.replace(/\.ogg$/, '.mp3') }));
+    const { listen } = uz.reviewsPage;
+    const { retry } = uz.atelier.roundVideo;
+    const { container } = render(<ReviewEntries items={items} playing={{ current: null }} listen={listen} retry={retry} />);
+    expect(container.querySelector('audio[src], audio source')).toBeNull();
+    const button = screen.getByRole('link', { name: `${listen} · ${voice.name}` });
+    expect(button).toHaveAttribute('href', items[0].audioMp3Url);
+    fireEvent.click(button);
+    expect(play).toHaveBeenCalledOnce();
+    const files = container.querySelectorAll('audio source');
+    expect(files).toHaveLength(2);
+    expect(files[0]).toHaveAttribute('src', voice.audioUrl);
+    expect(files[1]).toHaveAttribute('src', items[0].audioMp3Url);
+    fireEvent.error(files[0]);
+    expect(container.querySelector('audio source')).toBeTruthy();
+    fireEvent.error(files[1]);
+    fireEvent.click(screen.getByRole('link', { name: `${retry} · ${voice.name}` }));
+    expect(play).toHaveBeenCalledTimes(2);
   });
 
   it('pauses a playing voice review when switching to a native video', () => {

@@ -53,7 +53,7 @@ export default function ReviewsClient({ testimonials, lang, dictionary: t, close
             {id === 'video' ? (
               <ReviewVideos items={items} playing={playing} watch={t.watch} close={close} controls={controls} lang={lang} />
             ) : (
-              <ReviewEntries items={items} playing={playing} />
+              <ReviewEntries items={items} playing={playing} listen={t.listen} retry={controls.retry} />
             )}
           </section>
         ))}

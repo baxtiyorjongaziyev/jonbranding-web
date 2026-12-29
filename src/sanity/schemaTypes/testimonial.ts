@@ -36,6 +36,7 @@ export const testimonial = defineType({
     defineField({
       name: 'audioFile',
       title: 'Audio fayl (yuklash)',
+      description: 'Yangi ovozli sharh uchun MP3 tavsiya qilinadi. Ayrim brauzerlar Telegram OGG faylini ocha olmaydi.',
       type: 'file',
       options: { accept: 'audio/*' }
     }),

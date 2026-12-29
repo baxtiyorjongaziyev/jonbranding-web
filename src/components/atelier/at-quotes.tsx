@@ -139,7 +139,12 @@ export const ATQuotes: FC<ATQuotesProps> = ({
         </Link>
       </div>
       <div id="written-reviews" hidden={!showReviews}>
-        <ReviewEntries items={reviews} playing={playing} />
+        <ReviewEntries
+          items={reviews}
+          playing={playing}
+          listen={dictionary.roundVideo.play}
+          retry={dictionary.roundVideo.retry}
+        />
       </div>
     </section>
   );

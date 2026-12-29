@@ -1,6 +1,7 @@
 'use client';
 
 import { type RefObject, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Image from 'next/image';
 import { Play, VolumeX } from 'lucide-react';
 import { useClientReady } from '@/hooks/use-client-ready';
@@ -48,14 +49,17 @@ export function reviewGroups(items: Testimonial[]) {
   return { videos, audio, text };
 }
 
+function formatDuration(seconds?: number) {
+  return seconds && seconds > 0
+    ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+    : null;
+}
+
 const portraits = { cover: 'review-photo', avatar: 'review-avatar', poster: 'review-round-poster' };
 
 function ReviewPortrait({ item, variant = 'cover' }: { item: Testimonial; variant?: keyof typeof portraits }) {
   const compact = variant === 'avatar';
-  const seconds = item.durationSeconds;
-  const duration = seconds && seconds > 0
-    ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
-    : null;
+  const duration = formatDuration(item.durationSeconds);
   return (
     <span className={cn(portraits[variant], !compact && item.roundVideo && 'review-note')} aria-hidden="true">
       <span className="review-portrait">
@@ -178,7 +182,86 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
   );
 }
 
-export function ReviewEntries({ items, playing }: { items: Testimonial[]; playing: PlayingAudio }) {
+interface VoiceControls {
+  playing: PlayingAudio;
+  listen: string;
+  retry: string;
+}
+
+function ReviewAudio({ item, playing: playingRef, listen, retry }: VoiceControls & { item: Testimonial }) {
+  const player = useRef<HTMLAudioElement>(null);
+  const [state, setState] = useState<'idle' | 'active' | 'retry'>('idle');
+  const label = state === 'retry' ? retry : listen;
+  const source = item.audioFileUrl || item.audioUrl;
+  const fail = () => setState('retry');
+  const active = state === 'active';
+
+  function start() {
+    // WebKit may ignore preload="none". Attach sources inside this user gesture.
+    flushSync(() => setState('active'));
+    const audio = player.current;
+    if (!audio) return;
+    audio.focus({ preventScroll: true });
+    audio.play().catch(() => {
+      if (audio.error && audio === player.current) fail();
+    });
+  }
+
+  const content = (
+    <>
+      <Play size={16} fill="currentColor" aria-hidden="true" />
+      <span>{label}</span>
+      {state !== 'retry' && item.durationSeconds && <span>{formatDuration(item.durationSeconds)}</span>}
+    </>
+  );
+
+  return (
+    <div className="review-audio">
+      {!active && (item.audioMp3Url ? (
+        <a
+          href={item.audioMp3Url}
+          className="review-listen"
+          aria-label={`${label} · ${item.name}`}
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            start();
+          }}
+        >
+          {content}
+        </a>
+      ) : (
+        <button type="button" className="review-listen" aria-label={`${label} · ${item.name}`} onClick={start}>
+          {content}
+        </button>
+      ))}
+      <audio
+        ref={player}
+        controls
+        hidden={!active}
+        preload="none"
+        aria-label={item.name}
+        onPlay={(event) => {
+          if (playingRef.current !== event.currentTarget) playingRef.current?.pause();
+          playingRef.current = event.currentTarget;
+        }}
+      >
+        {active && (
+          <>
+            <source
+              src={source}
+              type={item.audioMp3Url ? 'audio/ogg; codecs="opus"' : undefined}
+              onError={item.audioMp3Url ? undefined : fail}
+            />
+            {item.audioMp3Url && <source src={item.audioMp3Url} type="audio/mpeg" onError={fail} />}
+          </>
+        )}
+      </audio>
+    </div>
+  );
+}
+
+export function ReviewEntries({ items, playing, listen, retry }: VoiceControls & { items: Testimonial[] }) {
   return (
     <div className="review-list">
       {items.map((item) => (
@@ -193,15 +276,9 @@ export function ReviewEntries({ items, playing }: { items: Testimonial[]; playin
           <div>
             {item.quote && <blockquote>{item.quote}</blockquote>}
             {(item.audioFileUrl || item.audioUrl) && (
-              <audio
-                controls
-                preload="none"
-                aria-label={item.name}
-                src={item.audioFileUrl || item.audioUrl}
-                onPlay={(event) => {
-                  if (playing.current !== event.currentTarget) playing.current?.pause();
-                  playing.current = event.currentTarget;
-                }}
+              <ReviewAudio
+                key={item.audioFileUrl || item.audioUrl}
+                item={item} playing={playing} listen={listen} retry={retry}
               />
             )}
           </div>

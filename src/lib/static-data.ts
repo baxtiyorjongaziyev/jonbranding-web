@@ -191,6 +191,7 @@ export const staticTestimonialsRu: Testimonial[] = [
     image: "https://cdn.sanity.io/images/h6ymmj0v/production/0485c3ac7efb8043632c9bb57db90cca1223fbe0-219x71.png",
     imageHint: "female entrepreneur portrait",
     quote: "Я работала с этой командой, мне очень понравилось. Эффективно, и результат превзошел все ожидания. Я заказывала и брендинг, и стикеры, и патентование. Через 7 месяцев, даст Бог, все будет готово. Вы работаете честно, да будет доволен вами Аллах. Я очень рада, успехов в вашей работе. Спасибо.",
+    audioUrl: "/audio/sevara-holmanova.ogg"
   },
   {
     _id: "testimonial-nodirbek",
@@ -208,6 +209,7 @@ export const staticTestimonialsRu: Testimonial[] = [
     image: "",
     imageHint: "tech startup founder",
     quote: "Получилось даже лучше, чем я ожидал. Сейчас смотрю на логотип и сам наслаждаюсь. Что мне понравилось — это доверие. И то, что сдали раньше срока, было здорово. Отлично, что быстро поделились результатами. Большое спасибо, ака!",
+    audioUrl: "/audio/javohir-haqberdiyev.ogg"
   },
   {
     name: "Хикматулло Тохиров",
@@ -315,7 +317,8 @@ export const staticTestimonialsEn: Testimonial[] = [
     avatar: "SK",
     image: "https://cdn.sanity.io/images/h6ymmj0v/production/0485c3ac7efb8043632c9bb57db90cca1223fbe0-219x71.png",
     imageHint: "female entrepreneur portrait",
-    quote: "I worked with this team and I really liked it, it was effective and the result was even better than I expected. I ordered branding, stickers, and patenting. In 7 months, God willing, it will be ready. You work honestly, may Allah be pleased with you. I am very happy, success to your work. Thank you."
+    quote: "I worked with this team and I really liked it, it was effective and the result was even better than I expected. I ordered branding, stickers, and patenting. In 7 months, God willing, it will be ready. You work honestly, may Allah be pleased with you. I am very happy, success to your work. Thank you.",
+    audioUrl: "/audio/sevara-holmanova.ogg"
   },
   {
     _id: "testimonial-nodirbek",
@@ -332,7 +335,8 @@ export const staticTestimonialsEn: Testimonial[] = [
     avatar: "JH",
     image: "",
     imageHint: "tech startup founder",
-    quote: "It turned out even better than I expected. I'm looking at the logo now and I'm enjoying it myself. What I liked was the trust. And the fact that it was delivered ahead of schedule was great. It's great that you shared the results quickly. Thanks a lot, aka!"
+    quote: "It turned out even better than I expected. I'm looking at the logo now and I'm enjoying it myself. What I liked was the trust. And the fact that it was delivered ahead of schedule was great. It's great that you shared the results quickly. Thanks a lot, aka!",
+    audioUrl: "/audio/javohir-haqberdiyev.ogg"
   },
   {
     name: "Hikmatulloh Toxirov",
@@ -496,6 +500,7 @@ export const staticTestimonialsZh: Testimonial[] = [
     image: "https://cdn.sanity.io/images/h6ymmj0v/production/0485c3ac7efb8043632c9bb57db90cca1223fbe0-219x71.png",
     imageHint: "female entrepreneur portrait",
     quote: "我和这个团队合作过，非常满意。效率很高，成果甚至比我预期的还要好。我订购了品牌设计、贴纸和商标注册。7个月后，如果真主愿意，一切都会办好。你们做事诚实，愿真主喜悦你们。我非常高兴，祝你们工作顺利。谢谢。",
+    audioUrl: "/audio/sevara-holmanova.ogg"
   },
   {
     _id: "testimonial-nodirbek",
@@ -512,7 +517,8 @@ export const staticTestimonialsZh: Testimonial[] = [
     avatar: "JH",
     image: "",
     imageHint: "tech startup founder",
-    quote: "最终效果比我想象的还要棒。每次看到标志我自己都非常享受。最让我感动的是彼此间的信任，而且提前交付真的很惊艳。多谢你们迅速分享成果！"
+    quote: "最终效果比我想象的还要棒。每次看到标志我自己都非常享受。最让我感动的是彼此间的信任，而且提前交付真的很惊艳。多谢你们迅速分享成果！",
+    audioUrl: "/audio/javohir-haqberdiyev.ogg"
   },
   {
     name: "Hikmatulloh Toxirov",

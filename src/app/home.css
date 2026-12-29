@@ -582,7 +582,37 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .review-list figcaption > span { overflow-wrap: anywhere; }
 .review-list figure > div { min-width: 0; }
 .review-list blockquote { max-width: 62ch; font-size: 17px; line-height: 1.5; }
-.review-list audio { max-width: 100%; margin-top: 16px; }
+.review-audio { width: min(100%, 300px); margin-top: 16px; }
+.review-audio audio { width: 100%; height: 54px; }
+.review-audio audio[hidden] { display: none; }
+.review-listen {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 6px 16px 6px 8px;
+  border: 1px solid var(--at-line);
+  border-radius: 28px;
+  color: var(--at-ink);
+  text-align: start;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.review-listen svg {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 11px 10px 11px 12px;
+  border-radius: 50%;
+  color: var(--at-bg);
+  background: var(--at-accent);
+}
+.review-listen span + span { margin-left: auto; color: var(--at-ink-2); font-variant-numeric: tabular-nums; }
+.review-listen:is(:hover, :focus-visible) { border-color: var(--at-accent); }
 @media (min-width: 640px) {
   .review-rail { grid-auto-columns: 29%; }
   .review-list figure { grid-template-columns: minmax(215px, 1fr) minmax(0, 2fr); }
