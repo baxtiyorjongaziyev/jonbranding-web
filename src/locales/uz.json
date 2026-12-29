@@ -892,6 +892,7 @@
     "ctaServiceBranding": "Brending maslahati"
   },
   "serviceLanding": {
+    "priceFromPattern": "{amount}dan",
     "currency": "so‘m",
     "worksLabel": "Ishlarimizdan",
     "priceLabel": "Narxi",

@@ -892,6 +892,7 @@
     "ctaServiceBranding": "Консультация по брендингу"
   },
   "serviceLanding": {
+    "priceFromPattern": "от {amount}",
     "currency": "сум",
     "worksLabel": "Наши работы",
     "priceLabel": "Стоимость",

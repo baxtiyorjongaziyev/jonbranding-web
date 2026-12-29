@@ -892,6 +892,7 @@
     "ctaServiceBranding": "Branding consultation"
   },
   "serviceLanding": {
+    "priceFromPattern": "from {amount}",
     "currency": "UZS",
     "worksLabel": "Our work",
     "priceLabel": "Price",

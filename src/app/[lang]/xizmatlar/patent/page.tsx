@@ -103,7 +103,7 @@ export default async function PatentPage(props: Props) {
         faqs={content.faqs}
         faqLang={locale}
       />
-      <ServiceLanding content={content} lang={locale}>
+      <ServiceLanding content={content} copy={dictionary.serviceLanding} lang={locale}>
         <section id="certificates" className="scroll-mt-20 border-b border-neutral-200/80 bg-neutral-50 px-5 py-20 sm:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
             <p

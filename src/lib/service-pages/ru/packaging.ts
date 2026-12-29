@@ -58,7 +58,7 @@ export const PACKAGING_PAGE_RU: ServicePageContent = {
     title: 'Бренды, для которых мы разработали упаковку',
     lead: 'От парфюмерии до сливочного масла: продукты, упаковку которых мы разработали.',
     chips: PACKAGING_PAGE.proof?.chips,
-    quotes: russianQuotes('Den Aroma', 'Sadiya Cakes'),
+    quotes: russianQuotes('Sadiya Cakes'),
   },
   process: {
     title: `Как проходит работа над упаковкой · ${packaging.duration}`,

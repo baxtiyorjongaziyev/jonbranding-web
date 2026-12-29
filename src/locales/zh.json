@@ -892,6 +892,7 @@
     "ctaServiceBranding": "品牌咨询"
   },
   "serviceLanding": {
+    "priceFromPattern": "{amount}起",
     "currency": "苏姆",
     "worksLabel": "我们的作品",
     "priceLabel": "价格",
