@@ -1112,14 +1112,22 @@
   },
   "logoDesignPage": {
     "metadata": {
-      "title": "Toshkentda logotip buyurtma qilish — {price} {currency}, {duration}",
-      "description": "Toshkentda logotip dizayni: {price} {currency}, muddat — {duration}. 3 ta konsepsiya, barcha fayl formatlari va qo'llash qoidalari. Shartnoma asosida, to'lov ikki bosqichda.",
-      "keywords": "logotip buyurtma qilish toshkent, logotip dizayni toshkent, logotip narxi, logotip ishlab chiqish"
+      "title": "Toshkentda logotip buyurtma qilish: nima kiradi, {price} {currency}, {duration}",
+      "description": "Logotip nima va qancha turadi? Toshkentda logotip dizayni: {price} {currency}, muddat — {duration}. 3 ta konsepsiya, barcha fayl formatlari va qo'llash qoidalari. Shartnoma asosida, to'lov ikki bosqichda.",
+      "keywords": "logotip nima, logotip buyurtma qilish toshkent, logotip dizayni toshkent, logotip narxi, logotip ishlab chiqish"
     },
     "facts": {
       "title": "Toshkentda logotip: narxi, muddati va tarkibi",
       "intro": "Jon.Branding'da logotip {price} {currency} turadi, muddati — {duration}. 3 ta yo'nalish ko'rsatamiz, siz bittasini tanlaysiz, biz uni oxirigacha sayqallab, barcha fayllarni topshiramiz.",
       "faqs": [
+        {
+          "q": "Logotip nima va u nima uchun kerak?",
+          "a": "Logotip — kompaniyani mijoz bir qarashda taniydigan vizual belgi: belgi, yozuv yoki ikkalasining birikmasi. U peshlavhada, Instagram avatarida, qadoqda, hujjat va saytda ishlaydi, shuning uchun har o'lchamda va har xil fonda o'qilishi kerak. Logotip firma uslubi emas: ranglar, shriftlar va maketlar tizimi alohida xizmat."
+        },
+        {
+          "q": "Logotip, firma uslubi va brendbuk farqi nimada?",
+          "a": "Logotip — bitta belgi. Firma uslubi — shu belgi atrofidagi ranglar, shriftlar, grafika va maketlar to'plami. Brendbuk — bularning barchasini qo'llash qoidalari yozilgan hujjat. Odatda logotipdan boshlanadi, keyin firma uslubi va brendbuk qo'shiladi."
+        },
         {
           "q": "Toshkentda logotip buyurtma qilish qancha turadi?",
           "a": "Jon.Branding'da logotip {price} {currency} turadi, muddati — {duration}. Aniq muddat va hajm shartnomada yoziladi."
