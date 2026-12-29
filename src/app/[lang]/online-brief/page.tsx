@@ -2,7 +2,8 @@
 
 import { useState, useEffect, FC } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { getDictionary, Locale } from '@/lib/dictionaries';
+import { useDictionaryLoader } from '@/components/website-text';
+import type { Locale } from '@/lib/base-dictionary';
 import { getLocalizedPath } from '@/lib/i18n/locale';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,11 +17,12 @@ const OnlineBriefWelcomePage: FC = () => {
   const lang = params.lang as Locale;
   const [translations, setTranslations] = useState<any>(null);
 
+  const getDictionary = useDictionaryLoader();
   useEffect(() => {
     getDictionary(lang).then(dict => {
       setTranslations(dict.onlineBrief);
     });
-  }, [lang]);
+  }, [lang, getDictionary]);
 
   if (!translations) {
     return (

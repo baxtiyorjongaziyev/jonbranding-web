@@ -1,12 +1,14 @@
+'use client';
+
 import { ArrowUpRight } from 'lucide-react';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import HomeInquiry, { type InquiryLabels } from '@/components/atelier/home-inquiry';
 import type { Locale } from '@/lib/i18n/locale';
 
 interface Props { onOpen: () => void; lang?: string; compact?: boolean; inquiry?: InquiryLabels; }
 
 export default function AtFinalCta({ onOpen, lang = 'uz', compact = false, inquiry }: Props) {
-  const l = getSalesFlow(lang).final;
+  const l = useSalesFlow(lang).final;
   if (compact) {
     return (
       <section className="home-end">

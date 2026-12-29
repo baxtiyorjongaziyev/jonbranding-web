@@ -1,7 +1,8 @@
 import { defineConfig } from 'sanity'
-import { deskTool } from 'sanity/desk'
-// import { visionTool } from '@sanity/vision'
+import { structureTool } from 'sanity/structure'
 import { schemaTypes } from './src/sanity/schemaTypes'
+
+const fixedTypes = new Set(['homePage', 'siteSettings', 'websiteState', 'websiteText'])
 
 export default defineConfig({
   name: 'default',
@@ -12,9 +13,27 @@ export default defineConfig({
 
   basePath: '/admin',
 
-  plugins: [deskTool()],
+  plugins: [structureTool({
+    title: 'Sayt',
+    structure: S => S.list().title('Sayt boshqaruvi').items([
+      S.listItem().title('Bosh sahifa').id('home')
+        .child(S.document().schemaType('homePage').documentId('website-home')),
+      S.listItem().title('Sayt matnlari').id('texts')
+        .child(S.documentTypeList('websiteText').title('Matnlar').defaultOrdering([{ field: 'title', direction: 'asc' }])),
+      S.listItem().title('Kontaktlar').id('contacts')
+        .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
+      S.divider(),
+      ...S.documentTypeListItems().filter(item => !fixedTypes.has(item.getId() || '')),
+    ]),
+  })],
+  document: {
+    actions: (actions, { schemaType }) => fixedTypes.has(schemaType)
+      ? actions.filter(action => action.action !== 'duplicate' && action.action !== 'delete')
+      : actions,
+  },
 
   schema: {
     types: schemaTypes,
+    templates: templates => templates.filter(item => !fixedTypes.has(item.schemaType)),
   },
 })

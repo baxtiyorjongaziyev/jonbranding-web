@@ -7,7 +7,7 @@ import { Instagram, Linkedin, Send } from 'lucide-react';
 import { Separator } from '../ui/separator';
 import { FC } from 'react';
 import { useMainSiteOrigin } from '@/hooks/use-main-site-origin';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import { trackContactClick } from '@/lib/analytics';
 
 type Dictionary = {
@@ -52,6 +52,7 @@ type Dictionary = {
 
 const Footer: FC<{ lang: string, dictionary: Dictionary, contacts?: SiteContacts }> = ({ lang = 'uz', dictionary, contacts = DEFAULT_CONTACTS }) => {
   const pathname = usePathname();
+  const flow = useSalesFlow(lang);
   const mainSiteOrigin = useMainSiteOrigin();
   const pathnameWithoutLocale = pathname.replace(/^\/(uz|ru|en|zh)(?=\/|$)/, '') || '/';
   // Taqdimot sahifalarida sayt menyusi slaydlar ustiga tushib qoladi.
@@ -60,7 +61,6 @@ const Footer: FC<{ lang: string, dictionary: Dictionary, contacts?: SiteContacts
   const currentYear = new Date().getFullYear();
   if (!dictionary) return null;
   const copy = dictionary;
-  const flow = getSalesFlow(lang);
   const getLocalizedPath = (path: string) => {
     if (path.startsWith('http') || path.startsWith('tel:') || path.startsWith('mailto:')) return path;
     const cleanPath = path.startsWith('/') ? path : `/${path}`;

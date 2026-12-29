@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { NextRequest } from 'next/server';
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
@@ -7,10 +8,24 @@ function requestFor(url: string) {
   return new NextRequest(new Request(url, { headers: { 'accept-language': 'uz' } }));
 }
 
+describe('round video source distribution', () => {
+  it('includes the source attribution and GPL text in clean checkouts', () => {
+    const base = 'public/assets/round-video/';
+    const notice = readFileSync(base + 'NOTICE.txt', 'utf8');
+    expect(notice).toContain('github.com/Ajaxy/telegram-tt/');
+    expect(readFileSync(base + 'LICENSE.txt', 'utf8')).toContain('GNU GENERAL PUBLIC LICENSE');
+    for (const file of ['player.html', 'player.js', 'player.css', 'LICENSE.txt']) {
+      expect(notice).toContain('/assets/round-video/' + file);
+      expect(readFileSync(base + file, 'utf8').length).toBeGreaterThan(200);
+    }
+  });
+});
+
 describe('proxy locale redirect', () => {
   it.each([
     '/audio/sevara-holmanova.ogg', '/videos/testimonials/sherbek-muborak-davra.mp4',
     '/assets/round-video/player.html', '/assets/round-video/player.js',
+    '/assets/round-video/NOTICE.txt', '/assets/round-video/LICENSE.txt',
   ])('serves %s without adding a locale to a media request', url => {
     for (const locale of ['uz', 'ru', 'en', 'zh']) {
       expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url, cookies: { NEXT_LOCALE: locale } })).toBe(false);

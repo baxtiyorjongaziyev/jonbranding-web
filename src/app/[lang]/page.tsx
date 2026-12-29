@@ -19,7 +19,9 @@ import {
   locales,
 } from '@/lib/i18n/locale';
 import { ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { fetchHomeContent } from '@/lib/data/home';
+import { fetchBrands } from '@/lib/data/brands';
+import type { PortfolioProject } from '@/lib/portfolio-fallbacks';
 
 export const revalidate = 86400;
 
@@ -67,7 +69,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Page(props: Props) {
   const { lang } = await props.params;
 
-  const [dictionary, comparisons, testimonials, portfolioProjects] = await Promise.all([
+  const [dictionary, comparisons, testimonials, portfolioProjects, content, brands] = await Promise.all([
     getDictionary(lang as Locale).catch((e) => {
       console.error("Page dictionary load error, falling back to 'uz':", e);
       return getDictionary('uz');
@@ -75,15 +77,16 @@ export default async function Page(props: Props) {
     fetchComparisons(lang),
     fetchTestimonials(lang),
     fetchPortfolioList(lang),
+    fetchHomeContent(),
+    fetchBrands(),
   ]);
 
   // Send only the visible case cards, never the complete CMS archive and galleries.
-  const homeProjects = selectHomePortfolioProjects(portfolioProjects).map(
-    ({ _id, slug, title, client, coverImage, category, city, publishedAt, results }) => ({
-      _id, slug, title, client, coverImage, category, city, publishedAt,
-      results: results?.slice(0, 1),
-    }),
-  );
+  const { gallery, ...home } = content;
+  const card = ({ _id, slug, title, client, coverImage, category, publishedAt, logoAnimation }: PortfolioProject) =>
+    ({ _id, slug, title, client, coverImage, category, publishedAt, logoAnimation });
+  const homeProjects = selectHomePortfolioProjects(portfolioProjects, gallery).map(card);
+  const heroProjects = selectHomePortfolioProjects(portfolioProjects, home.slides).map(card);
 
   // HomeComponent klient komponent: unga berilgan hamma narsa HTML ichidagi RSC
   // ma'lumotiga yoziladi. Butun lug'at (ru ~95 KB) o'rniga faqat bosh sahifa
@@ -103,13 +106,8 @@ export default async function Page(props: Props) {
 
   const safeLang = locales.includes(lang as Locale) ? (lang as Locale) : 'uz';
   const canonical = getLocalizedAbsoluteUrl(SITE_URL, safeLang);
-  const visibleFaqs = [
-    ...dictionary.answerHub.items.map((item: { question: string; answer: string }) => ({
-      q: item.question,
-      a: item.answer,
-    })),
-    ...(getSalesFlow(safeLang)?.faq?.faqs ?? []),
-  ];
+  const visibleFaqs: { q: string; a: string }[] = home.sections.includes('faq')
+    ? dictionary.salesFlow.faq.faqs : [];
   const dedupedFaqs = Array.from(
     new Map(visibleFaqs.map((item) => [item.q.trim().toLowerCase(), item])).values(),
   );
@@ -137,7 +135,7 @@ export default async function Page(props: Props) {
     inLanguage: safeLang,
     about: { '@id': ORGANIZATION_ID },
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    mainEntity: { '@id': `${canonical}#branding-answers` },
+    ...(visibleFaqs.length ? { mainEntity: { '@id': `${canonical}#branding-answers` } } : {}),
   };
 
   return (
@@ -147,17 +145,22 @@ export default async function Page(props: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(webPageJsonLd) }}
       />
-      <script
-        id="json-ld-home-faq"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonStringify(faqJsonLd) }}
-      />
+      {visibleFaqs.length > 0 && (
+        <script
+          id="json-ld-home-faq"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonStringify(faqJsonLd) }}
+        />
+      )}
       <HomeComponent
         lang={safeLang}
         dictionary={homeDictionary}
         comparisons={comparisons}
         testimonials={testimonials}
         portfolioProjects={homeProjects}
+        heroProjects={heroProjects}
+        home={home}
+        brands={brands}
         servicesAndPrices={
           <>
             <AtServices lang={safeLang} dictionary={homeDictionary.atelier} />

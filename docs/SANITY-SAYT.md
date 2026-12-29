@@ -2,6 +2,29 @@
 
 [Jon Branding boshqaruv paneli](https://jonbranding.uz/admin/) saytning o‘zida ochiladi. O‘zgartirishni saqlang, ko‘rinishni tekshiring va tayyor bo‘lganda **Publish** ni bosing. Qoralamalar ommaga chiqmaydi.
 
+## Bosh sahifa
+
+**Bosh sahifa** yozuvida uchta slayd, sakkizta tanlangan loyiha, mijozlar tartibi va videolar bor. Slayd bilan «Ishlarimiz» uchun turli loyihalarni tanlash mumkin. Har birida mavjud portfolio loyihasini belgilang. Keyin muqovani tanlang. Mobil rasm va qo‘shimcha ko‘rinish ixtiyoriy. Havola loyiha manzilidan olinadi.
+
+**Agentlik videosi** uchun kompyuterga 16:9, telefonga 9:16 MP4 yuklang. Har biriga mos kadrni muqova qiling va davomiylikni soniyada yozing. Asoschi videosining o‘z maydoni bor. Unda 9:16 MP4 ishlating. Saytdagi dastlabki fayl saqlanadi. Yangi video biriktirilsa, o‘sha video ustun turadi. Avval telefon va kompyuterda videoni oxirigacha sinab ko‘ring. Uzun videolar uchun trafikni [Sanity hisobida](https://www.sanity.io/manage/project/h6ymmj0v) kuzating.
+
+**Bo‘limlar va ularning tartibi** orqali pastdagi bo‘limlarni sudrab joyini almashtiring. Bo‘limni ro‘yxatdan olsangiz, u bosh sahifada yashiriladi. Ichidagi ma’lumotlar saqlanadi. Asosiy sarlavha, navigatsiya va doimiy aloqa tugmasi qoladi.
+
+## Portfolio va logotiplar
+
+- **Portfolio Loyihalar** ichida kerakli loyihani oching. **Ishlarimiz · logotip animatsiyasi** bo‘limida animatsiyani yoqish yoki o‘chirish, fayl, harakat, fon va bo‘linish nuqtasini tanlash mumkin. Faqat logotip dizayni qilingan loyihalarda yoqing.
+- Shaffof fondagi logotipni PNG yoki WebP’da yuklang. Harakat tugaganda loyiha muqovasi qaytadi. Harakatni kamaytirish sozlamasini yoqqan tashrifchilar faqat muqovani ko‘radi.
+- **Brand / Mijoz Logo** orqali mijozlar qatoriga logotip qo‘shing yoki uni yashiring. Bosh sahifadagi avval ko‘rsatiladigan mijozlar ro‘yxati umumiy tartibdan ustun.
+- [Fadak Market](https://t.me/jonbranding/383) uchun logotip brendbukning 15-betidagi asl maketdan ko‘rsatiladi. Fayldagi boshqa rang variantlari muqovada ko‘rinmaydi.
+
+## Matn va aloqa
+
+**Sayt matnlari** ichida bo‘lim nomini oching. Sarlavha yoki tugma matnini tanlang. O‘zbekcha, ruscha, inglizcha va xitoycha tarjimalar alohida maydonlarda. Tilni tahrirlash boshqa tillarni o‘zgartirmaydi. `{{years}}`, `{{clients}}`, `{{projects}}` va boshqa o‘rin tutuvchi belgilar saqlanishi kerak.
+
+**Kontaktlar** yozuvidagi rasmiy telefon va ijtimoiy tarmoq manzillarini alohida tekshiring. Nashr qilinmagan qoralama saytda ko‘rinmaydi. Mijoz arizalarini, telefonlarini yoki CRM ma’lumotlarini bu yerga kiritmang.
+
+Bosh sahifa sozlamalari va tarjimalar saytda bir soatlik kesh bilan o‘qiladi. Har bir bo‘limning boshqa ma’lumotlari o‘z yangilanish muddatiga ega. Kesh muddati tugagach birinchi tashrif uni yangilashni boshlashi mumkin. Darhol ko‘rinmasa, [texnik yo‘riqnomani](./SANITY-WEBHOOK.md) tekshiring.
+
 ## Oldin/Keyin
 
 - Portfolio loyihasiga **Oldin** va **Keyin** rasmlarini yuklang. Ikkala rasm bo‘lganda taqqoslash ro‘yxatga kiradi. Muqova uchun bir xil yoki boshqa mijozga tegishli rasmlarni tanlamang.
@@ -12,7 +35,7 @@
 
 ## Mijoz sharhlari
 
-**Muqova** orqali yangi rasm tanlang. Aylana videoda yuzni kadr markazida qoldiring. Oddiy videoning muqovasi 3:4 nisbatda chiqadi. **Video shakli** orqali Telegram video xabariga **Aylana video** ni tanlang. Davomiylik soniyada kiritiladi.
+**Muqova** orqali yangi rasm tanlang. Rasm ichidagi nuqta yordamida yuzni belgilang va kerakli joyini kesing. Aylana videoda yuzni kadr markazida qoldiring. Oddiy videoning muqovasi 3:4 nisbatda chiqadi. **Video shakli** orqali Telegram video xabariga **Aylana video** ni tanlang. Davomiylik soniyada kiritiladi.
 
 Video yoki audioni o‘zgartirish uchun fayl maydonidan foydalaning. Yangi fayl birinchi o‘rinda ishlaydi. Avvalgi asl faylning saytdagi nusxasi aynan bir xil ekanligi tekshirilgan bo‘lsa, uni Cloudflare uzatadi. Saytdagi fayl manzili o‘zgartirilsa, eski fayl biriktirmasini ham tekshiring. Matnli fikr uchun faqat mijoz tasdiqlagan iqtibosni kiriting.
 
@@ -23,6 +46,8 @@ Sayt uchun ochiq bo‘lgan rasmlar va sharhlardan foydalaning. Ariza, telefon ra
 Sayt Sanity’dan e’lon qilingan yozuvlarni o‘qiydi. Keshni yangilash tafsilotlari [SANITY-WEBHOOK.md](./SANITY-WEBHOOK.md) da. Tekshiruv uchun bosh sahifani va [mijozlar fikrlarini](https://jonbranding.uz/otzivlar) telefon va kompyuterda oching.
 
 `scripts/migrate-website-media.mts` tekshirilgan sayt materiallarini bir marta ko‘chiradi. Avval yozishsiz ishga tushadi. `--write` faqat tekshirilgan manbalarni ko‘chiradi va mavjud qiymatlarning ustiga yozmaydi. Muvaffaqiyatli ko‘chirilgan kutubxona qaytadan to‘ldirilmaydi. Studio orqali olib tashlangan yozuvlar saytdagi eski ro‘yxatdan tiklanmaydi.
+
+`scripts/migrate-website-content.mts` tasdiqlangan 35 ta loyiha logotipi, 3 ta slayd, 8 ta galereya yozuvi, 3 ta video manzili va 42 ta bo‘limning 4 tildagi matnlarini tayyorlaydi. Bu ham bir martalik ko‘chirish. Matn yoki bosh sahifa hujjati allaqachon mavjud bo‘lsa uni almashtirmaydi. Qoralamasi bor loyihaga animatsiya yozilmaydi. Kontaktlar va arizalar bilan ishlamaydi.
 
 ### Taqqoslashlar uchun ochiq manbalar
 

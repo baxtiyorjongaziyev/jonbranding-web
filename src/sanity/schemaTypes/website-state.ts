@@ -8,6 +8,8 @@ export const websiteState = defineType({
   type: 'document',
   readOnly: true,
   fields: [
+    defineField({ name: 'homeManaged', title: 'Bosh sahifa', type: 'boolean' }),
+    defineField({ name: 'copyManaged', title: 'Sayt matnlari', type: 'boolean' }),
     defineField({ name: 'reviewsManaged', title: 'Mijozlar fikrlari', type: 'boolean' }),
     defineField({ name: 'comparisonsManaged', title: 'Oldin/Keyin', type: 'boolean' }),
   ],

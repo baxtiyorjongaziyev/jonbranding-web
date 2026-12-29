@@ -97,7 +97,7 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons })
 
   return (
     <section className="home-wrap ba-showcase" id="do-posle" aria-labelledby="do-posle-title">
-      <header className="ba-head">
+      <header className="ba-head scroll-mt-24" id="oldin-keyin">
         <h2 className="home-heading" id="do-posle-title">{t.title}</h2>
         <div role="tablist" aria-label={t.casesLabel} className="ba-tabs">
           {cases.map((item, index) => (

@@ -13,7 +13,7 @@ Webhook sozlanmasa, `/portfolio` kabi sahifalar keshdan (`revalidate`, hozir por
 | URL | `https://jonbranding.uz/api/revalidate` |
 | Dataset | `production` |
 | Trigger on | Create, Update, **Delete** (unpublish ham Delete) |
-| Filter | `_type in ["portfolio","post","testimonial","comparison","brand","siteSettings"]` |
+| Filter | `_type in ["portfolio","post","testimonial","comparison","brand","siteSettings","homePage","websiteText","websiteState"]` |
 | Projection | `{_type, "slug": slug.current}` |
 | HTTP method | POST |
 | Drafts | o'chiq |
@@ -25,6 +25,8 @@ Webhook sozlanmasa, `/portfolio` kabi sahifalar keshdan (`revalidate`, hozir por
 `x-sanity-webhook-secret` sarlavhasini kutadi. Shu sabab secret "HTTP headers" maydoniga yoziladi,
 aks holda webhook `401` oladi.
 `_type` → tag (`portfolio` → `sanity:portfolio`), shu tag ro'yxat va detal sahifalarni birdan eskirtiradi.
+
+Bosh sahifa bo‘limlari va videolar uchun `homePage` yozuvi `sanity:home` tegini, tarjima uchun `websiteText` yozuvi `sanity:text` tegini yangilaydi. Ikkala so‘rov keshi bir soat. Logotip animatsiyasi `portfolio` bilan, taqqoslash `comparison` yoki `portfolio` bilan birga yangilanadi.
 
 ## Qo'lda tozalash
 

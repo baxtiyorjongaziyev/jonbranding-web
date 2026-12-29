@@ -281,8 +281,11 @@
     "contacts_page": "Aloqa"
   },
   "cookieConsent": {
-    "message": "Saytimizda shirin 'cookie'lar bor. Ular bizga sizni eslab qolishga yordam beradi. Agar rozilik bersangiz, ularni birga baham ko'ramiz.",
-    "acceptButton": "Tushunarlilar"
+    "short": "Analitika cookie'larini yoqamizmi?",
+    "text": "Saytni yaxshilash va reklama samaradorligini o'lchash uchun analitika cookie'laridan (Google, Yandex, Meta, Clarity, Hotjar) foydalanamiz. Ular faqat roziligingiz bilan yoqiladi.",
+    "accept": "Qabul qilish",
+    "reject": "Rad etish",
+    "more": "Batafsil"
   },
   "brandbookPage": {
     "metadata": {

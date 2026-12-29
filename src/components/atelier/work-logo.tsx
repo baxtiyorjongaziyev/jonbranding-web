@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, type FC } from 'react';
-import { logoBackgrounds, workLogos, type LogoMotion, type WorkLogo } from '@/lib/work-logos';
+import { logoLayout, type LogoMotion, type LogoAnimation, type LogoLayout } from '@/lib/work-logos';
 import styles from './work-logo.module.css';
 
 const entrances: Record<LogoMotion, [string, string]> = {
@@ -19,8 +19,8 @@ const entrances: Record<LogoMotion, [string, string]> = {
   'lift-x': ['translateY(19%)', 'translateX(10%)'],
 };
 
-const Mark: FC<{ slug: string; art: WorkLogo }> = ({ slug, art }) => {
-  const [filename, [x, y, width, height], ratio, motion, division] = art;
+const Mark: FC<{ slug: string; art: LogoLayout }> = ({ slug, art }) => {
+  const { src, viewport: [x, y, width, height], ratio, motion, division, background } = art;
   const stage = useRef<HTMLSpanElement>(null);
   const stacked = motion === 'lift' || motion === 'rise' || motion === 'bloom';
 
@@ -93,7 +93,7 @@ const Mark: FC<{ slug: string; art: WorkLogo }> = ({ slug, art }) => {
   }, [motion]);
 
   return (
-    <span ref={stage} aria-hidden="true" className={styles.stage} data-logo={slug} style={{ backgroundColor: logoBackgrounds[filename] }}>
+    <span ref={stage} aria-hidden="true" className={styles.stage} data-logo={slug} style={{ backgroundColor: background }}>
       <span className={styles.lockup} style={{ aspectRatio: ratio, maxWidth: `${ratio * 54}cqh` }}>
         {[0, 1].map((index) => {
           const start = index === 0 ? 0 : division;
@@ -111,7 +111,7 @@ const Mark: FC<{ slug: string; art: WorkLogo }> = ({ slug, art }) => {
                 left: `${-100 * x / width}%`, top: `${-100 * y / height}%`,
                 width: `${10000 / width}%`, height: `${10000 / height}%`,
               }}>
-                <Image alt="" fill unoptimized loading="lazy" src={`/images/work-logos/${filename}`} />
+                <Image alt="" fill unoptimized loading="lazy" src={src} />
               </span>
             </span>
           );
@@ -121,7 +121,7 @@ const Mark: FC<{ slug: string; art: WorkLogo }> = ({ slug, art }) => {
   );
 };
 
-export function WorkLogoMotion({ slug }: { slug: string }) {
-  const art = workLogos[slug];
+export function WorkLogoMotion({ slug, settings }: { slug: string; settings?: LogoAnimation }) {
+  const art = logoLayout(slug, settings);
   return art ? <Mark key={slug} slug={slug} art={art} /> : null;
 }

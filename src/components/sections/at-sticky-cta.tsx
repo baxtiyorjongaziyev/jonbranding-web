@@ -3,13 +3,13 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, useScroll, useMotionValue, useMotionValueEvent } from 'framer-motion';
 
 import { ArrowUpRight } from 'lucide-react';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 
 interface Props { onOpen: () => void; lang?: string; }
 
 export default function AtStickyCta({ onOpen, lang = 'uz' }: Props) {
   const [show, setShow] = useState(false);
-  const flow = getSalesFlow(lang);
+  const flow = useSalesFlow(lang);
   const { scrollY } = useScroll();
   const panelRef = useRef<HTMLDivElement>(null);
   const left = useMotionValue('50%');

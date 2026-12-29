@@ -12,6 +12,8 @@ export const SANITY_TAGS = {
   brands: 'sanity:brands',
   post: 'sanity:post',
   settings: 'sanity:settings',
+  home: 'sanity:home',
+  text: 'sanity:text',
 } as const
 
 export const client = createClient({
