@@ -1,3 +1,8 @@
+## 2026-12-30 — Narxlar importi va nashr tekshiruvi
+
+- #593 uchun yozishsiz Sanity tekshiruvi 52617322881 da 18 narx, 7 guruh va 763 matnni tasdiqladi. Ikkala mahalliy tekshiruv 187 fayldagi 1 695 ta sinovdan o‘tdi. Dizayn detektori va ESLint xato topmadi.
+- 52617318115 da xavfsizlik tekshiruvi GHSA-q6pp-gp3x-fc7h sabab nashrni to‘xtatdi. Dependabot #591 dagi ayni tuzatish tekshirildi. npm reyestrida 8.2.3 faylining nazorat qiymati mos keldi. Faqat `tar` paketi yangilandi. Mahalliy `npm audit --omit=dev` hamda tekshiruvchi skriptning 5 sinovi xatosiz yakunlandi. Istisno qo‘shilmadi.
+
 ## 2026-12-30 — Xizmatlar katalogi va aylana video sharhlar
 
 - #592 saytga chiqdi. Cloudflare ishga tushishi 52613785549, Sanity importi 52612626361. 42 guruhdagi 1 459 matn, bosh sahifa bo‘limlari, slaydlar va 35 ta logotip tekshirildi. Telegram Web A asosida moslangan pleyer, manba va litsenziya sahifalari ochildi. WebKit sinovida iPhone va kompyuter o‘lchamida ovoz, vaqtni almashtirish va yopish ishladi.
