@@ -1,3 +1,9 @@
+## 2026-12-29 — Logotip savollarini to‘rt tilda moslash
+
+- #582 dan so‘ng #577 qo‘shilganda logotip sahifasida o‘zbekcha va ruscha 8 tadan, inglizcha va xitoycha 6 tadan savol qoldi. GitHub Actions tekshiruvi shu farqni topdi va yangi versiya chiqarilmadi.
+- Ikki savolning mavjud inglizcha va xitoycha tarjimalari `logoDesignPage.facts.faqs` dan tegishli xizmat fayllariga olindi. Eski oltita javob, narxlar va ariza shakli o‘zgarmadi.
+- Uchta fayldagi 47 ta sinov o‘tdi. Yangi savollar va javoblar lug‘atga aynan mosligi, oldingi oltita yozuv o‘zgarishsiz qolganligi alohida tekshirildi.
+
 ## 2026-12-29 — Xizmat sahifalari va asosiy tarmoqni moslash
 
 - #583 dagi blog kodi va tarjimalari hamda #584 dagi xizmat matnlari saqlandi. To‘rtta lug‘atda faqat boshlang‘ich narxni ko‘rsatish qolipi qo‘shildi.
