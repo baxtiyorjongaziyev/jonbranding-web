@@ -1,6 +1,7 @@
 'use client';
 
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 import { useState, useRef, useEffect, useMemo } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Check, Send } from 'lucide-react';
@@ -297,7 +298,7 @@ export default function LeadModal({
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
-      const res = await fetch('/api/submit-form', {
+      const res = await postLead('/api/submit-form', {
         method: 'POST',
         signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },

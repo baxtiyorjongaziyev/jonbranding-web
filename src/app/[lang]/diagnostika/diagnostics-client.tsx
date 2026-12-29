@@ -28,6 +28,7 @@ import {
 import { intakePhone, validIntakeName } from '@/lib/intake-validation';
 import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
+import { postLead } from '@/lib/lead-request';
 
 const TELEGRAM_URL = TELEGRAM_CONTACT_URL;
 
@@ -208,7 +209,7 @@ const DiagnosticsClient: FC<{ dictionary: DiagnosticsDictionary; lang: string }>
     });
 
     try {
-      const response = await fetch('/api/diagnostics', {
+      const response = await postLead('/api/diagnostics', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

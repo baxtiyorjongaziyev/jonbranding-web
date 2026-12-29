@@ -144,3 +144,9 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Saboq:** xizmat matni `uz` da o‘zgarsa, `src/lib/service-pages/i18n/index.test.ts` ni darhol yugurtiring va `ru/en/zh` da massiv uzunliklari hamda kalitlar mosligini tekshiring.
 - **Saboq:** `verify:fast` parallel yuklamada aloqasiz testlarda 5s timeout berishi mumkin; o‘sha `FAIL` fayllarni yakka `npx vitest run <files>` bilan qayta tekshiring.
 - **Dalil:** ru/brandbook.ts + en/zh brandbook.json ga 3 ta FAQ qo‘shilgach, `index.test.ts` 15/15 o‘tdi; verify:fast dagi 6 ta timeout fayl yakka holatda 32/32 o‘tdi.
+
+### Forma "yuborilmadi" deydi, lekin sabab mijozda emas (2026-12-29)
+- **Belgi:** to'g'ri to'ldirilgan ariza xato bilan tugaydi: `POST /api/submit-form` 403 `reload_required` yoki brauzer 15 soniyada kutishni to'xtatadi.
+- **Sabab:** forma sessiyasi 6 soat yashaydi va IP'ga bog'langan (Wi-Fi'dan mobil internetga o'tish yetarli); server esa sekin CRM va analitikani oxirigacha kutardi.
+- **Saboq:** ariza formalari `fetch` emas, `postLead` (`src/lib/lead-request.ts`) orqali yuborsin. Serverda ariza bitta kanalga yetgach javob kutmasin, qolgan ish `keepAlive` bilan tugasin.
+- **Dalil:** `lead-request.test.ts` va `slow-crm.test.ts`; `slow-crm.test.ts` dagi 2 ta holat eski kodda yiqiladi.

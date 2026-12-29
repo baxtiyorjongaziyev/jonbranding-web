@@ -3,6 +3,7 @@ import { readChatBody } from '@/lib/oisha-input';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
 import { submitFormSchema } from '@/lib/validation/submit-form';
 import { guardLeadRequest } from '@/lib/lead-guard';
+import { keepAlive } from '@/lib/keep-alive';
 import { logger } from '@/lib/logger';
 import { createPdfKey } from '@/lib/pdf-access';
 import { runAnalyticsDeliveries } from '@/lib/analytics-delivery';
@@ -34,7 +35,14 @@ function cleanSecret(value: string | undefined): string {
     .trim();
 }
 
+/**
+ * Formalar javobni 15 soniya kutadi, server esa ketma-ket 20 soniyadan oshishi mumkin edi (CRM 12 s,
+ * tezlik cheklovi 6 s, analitika 5 s): lid saqlansa ham mijoz "yuborilmadi" degan xatoni ko'rardi.
+ */
+const RESPONSE_BUDGET_MS = 8_000;
+
 export async function POST(request: Request) {
+  const startedAt = Date.now();
   try {
     const ip = getClientIp(request);
     if (!(await rateLimit(`submit-form:${ip}`, 5, 60_000))) {
@@ -113,110 +121,153 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, eventId: leadData.eventId, duplicate: true, ...pdfAccess });
     }
 
-    const { fullName, phone } = leadData;
-    const threadId = cleanSecret(process.env.TELEGRAM_MESSAGE_THREAD_ID);
-
-    const telegramPayload: Record<string, unknown> = {
-      chat_id: chatId,
-      text: buildTelegramMessage(leadData),
-      parse_mode: 'HTML',
-      disable_web_page_preview: true,
-      ...(threadId ? { message_thread_id: Number(threadId) } : {}),
+    // Ariza bitta kanalga yetsa — qabul qilingan. Sekin qolgan kanal va analitika mijozni kuttirmaydi.
+    const integrations = { telegram: false, amoCrm: false, amoCrmQueued: false };
+    let accept = () => {};
+    const accepted = new Promise<void>((resolve) => { accept = resolve; });
+    const markAccepted = (channel: Partial<typeof integrations>) => {
+      Object.assign(integrations, channel);
+      accept();
     };
+    if (inbox.saved) accept();
 
-    const [telegramSuccess, amoCrmResult]: [boolean, AmoCrmLeadResult] = await runLeadDeliveries(
-      () => sendTelegramIfConfigured(
-        botToken,
-        chatId,
-        telegramPayload,
-        'lead alert',
-      ),
-      () => sendToAmoCrm(leadData).catch(async (error: unknown) => {
-        logger.error('AmoCRM lead error', error);
-        const queued = await queueFailedAmoCrmLead(leadData, error);
-        const reason = describeAmoCrmError(error);
+    const deliver = async () => {
+      const { fullName, phone } = leadData;
+      const threadId = cleanSecret(process.env.TELEGRAM_MESSAGE_THREAD_ID);
 
-        await sendTelegramIfConfigured(
+      const telegramPayload: Record<string, unknown> = {
+        chat_id: chatId,
+        text: buildTelegramMessage(leadData),
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+        ...(threadId ? { message_thread_id: Number(threadId) } : {}),
+      };
+
+      const [telegramSuccess, amoCrmResult]: [boolean, AmoCrmLeadResult] = await runLeadDeliveries(
+        () => sendTelegramIfConfigured(
           botToken,
           chatId,
+          telegramPayload,
+          'lead alert',
+        ).then((sent) => {
+          if (sent) markAccepted({ telegram: true });
+          return sent;
+        }),
+        () => sendToAmoCrm(leadData).catch(async (error: unknown) => {
+          logger.error('AmoCRM lead error', error);
+          const queued = await queueFailedAmoCrmLead(leadData, error);
+          const reason = describeAmoCrmError(error);
+
+          await sendTelegramIfConfigured(
+            botToken,
+            chatId,
+            {
+              ...telegramPayload,
+              text: [
+                '<b>AmoCRMga lead tushmadi</b>',
+                '',
+                `Sabab: ${escapeTelegramHtml(reason)}`,
+                `Backup: ${queued ? 'Firestore queue saqlandi' : 'Firestore queue xato'}`,
+                `Mijoz: ${escapeTelegramHtml(fullName)}`,
+                ...(phone ? [`Telefon: ${escapeTelegramHtml(phone)}`] : []),
+              ].join('\n'),
+            },
+            'AmoCRM failure alert',
+          );
+
+          return { ok: false, queued, error: error instanceof Error ? error.message : String(error) };
+        }).then((result: AmoCrmLeadResult) => {
+          if (result.ok || result.queued) {
+            markAccepted({ amoCrm: result.ok === true, amoCrmQueued: result.queued === true });
+          }
+          return result;
+        }),
+      );
+
+      const durable =
+        inbox.saved || telegramSuccess || amoCrmResult.ok === true || amoCrmResult.queued === true;
+
+      if (inbox.saved) {
+        await markLeadDelivery(
+          leadData.eventId as string,
           {
-            ...telegramPayload,
-            text: [
-              '<b>AmoCRMga lead tushmadi</b>',
-              '',
-              `Sabab: ${escapeTelegramHtml(reason)}`,
-              `Backup: ${queued ? 'Firestore queue saqlandi' : 'Firestore queue xato'}`,
-              `Mijoz: ${escapeTelegramHtml(fullName)}`,
-              ...(phone ? [`Telefon: ${escapeTelegramHtml(phone)}`] : []),
-            ].join('\n'),
+            telegram: telegramSuccess,
+            amoCrm: amoCrmResult.ok === true,
+            error: amoCrmResult.ok ? undefined : amoCrmResult.error,
           },
-          'AmoCRM failure alert',
+          1,
         );
+      }
 
-        return { ok: false, queued, error: error instanceof Error ? error.message : String(error) };
-      }),
-    );
+      if (!durable) {
+        // Hech qayerda saqlanmadi — mijozga success ko'rsatmaymiz.
+        logger.error('Lead not saved anywhere', { eventId: leadData.eventId });
+        return NextResponse.json(
+          { ok: false, error: 'lead_not_saved', eventId: leadData.eventId },
+          { status: 503 }
+        );
+      }
 
-    const durable =
-      inbox.saved || telegramSuccess || amoCrmResult.ok === true || amoCrmResult.queued === true;
-
-    if (inbox.saved) {
-      await markLeadDelivery(
-        leadData.eventId as string,
-        {
-          telegram: telegramSuccess,
-          amoCrm: amoCrmResult.ok === true,
-          error: amoCrmResult.ok ? undefined : amoCrmResult.error,
-        },
-        1,
-      );
-    }
-
-    if (!durable) {
-      // Hech qayerda saqlanmadi — mijozga success ko'rsatmaymiz.
-      logger.error('Lead not saved anywhere', { eventId: leadData.eventId });
-      return NextResponse.json(
-        { ok: false, error: 'lead_not_saved', eventId: leadData.eventId },
-        { status: 503 }
-      );
-    }
-
-    // NANPA reserves 555-0100 through 555-0199 for non-working numbers.
-    if (/^\+1\d{3}55501\d{2}$/.test(leadData.phone ?? '') && fullName.startsWith('TEST')) {
-      return NextResponse.json({
-        ok: true, eventId: leadData.eventId, saved: inbox.saved, ...pdfAccess,
-        integrations: { telegram: telegramSuccess, amoCrm: amoCrmResult.ok === true, amoCrmQueued: amoCrmResult.queued === true },
-      });
-    }
-
-    const analyticsDelivery = await runAnalyticsDeliveries(leadData);
-    for (const [channel, delivery] of Object.entries(analyticsDelivery.channels)) {
-      if (delivery.state === 'failed') {
-        logger.error('Analytics delivery failed', {
-          channel,
-          eventId: leadData.eventId,
-          statusCode: delivery.statusCode,
-          reason: delivery.reason,
-          durationMs: delivery.durationMs,
+      // NANPA reserves 555-0100 through 555-0199 for non-working numbers.
+      if (/^\+1\d{3}55501\d{2}$/.test(leadData.phone ?? '') && fullName.startsWith('TEST')) {
+        return NextResponse.json({
+          ok: true, eventId: leadData.eventId, saved: inbox.saved, ...pdfAccess,
+          integrations: { telegram: telegramSuccess, amoCrm: amoCrmResult.ok === true, amoCrmQueued: amoCrmResult.queued === true },
         });
       }
-    }
 
-    await attributeAffiliateReferral(leadData, amoCrmResult);
+      const analyticsDelivery = await runAnalyticsDeliveries(leadData);
+      for (const [channel, delivery] of Object.entries(analyticsDelivery.channels)) {
+        if (delivery.state === 'failed') {
+          logger.error('Analytics delivery failed', {
+            channel,
+            eventId: leadData.eventId,
+            statusCode: delivery.statusCode,
+            reason: delivery.reason,
+            durationMs: delivery.durationMs,
+          });
+        }
+      }
 
-    return NextResponse.json({
-      ok: true,
-      eventId: leadData.eventId,
-      saved: inbox.saved,
-      ...pdfAccess,
-      integrations: {
-        telegram: telegramSuccess,
-        amoCrm: amoCrmResult.ok === true,
-        amoCrmQueued: amoCrmResult.queued === true,
-        analytics: analyticsDelivery.ok,
-        analyticsDelivery,
-      },
+      await attributeAffiliateReferral(leadData, amoCrmResult);
+
+      return NextResponse.json({
+        ok: true,
+        eventId: leadData.eventId,
+        saved: inbox.saved,
+        ...pdfAccess,
+        integrations: {
+          telegram: telegramSuccess,
+          amoCrm: amoCrmResult.ok === true,
+          amoCrmQueued: amoCrmResult.queued === true,
+          analytics: analyticsDelivery.ok,
+          analyticsDelivery,
+        },
+      });
+    };
+
+    const work = deliver();
+    void keepAlive(work);
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const budget = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, Math.max(0, RESPONSE_BUDGET_MS - (Date.now() - startedAt)));
     });
+    const early = Promise.all([accepted, budget]).then(() => {
+      work.catch((error: unknown) => logger.error('Submit form background delivery error', error));
+      return NextResponse.json({
+        ok: true,
+        eventId: leadData.eventId,
+        saved: inbox.saved,
+        ...pdfAccess,
+        integrations: { ...integrations, analytics: false, analyticsDelivery: null },
+      });
+    });
+    try {
+      return await Promise.race([work, early]);
+    } finally {
+      clearTimeout(timer);
+    }
   } catch (error: unknown) {
     logger.error('Submit form error', error);
     return NextResponse.json(

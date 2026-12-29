@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Loader2, Phone, UserRound } from 'lucide-react';
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 import { isValidPhone, normalizePhone } from '@/lib/lead-contact';
 import { HoneypotField } from '@/components/ui/honeypot-field';
 import { generateEventId, getGaClientId, trackLead } from '@/lib/analytics';
@@ -33,7 +34,7 @@ export function Consultation({ labels, lang, service, position, invalid, receive
     setStatus('busy');
     try {
       const gaClientId = getGaClientId();
-      const res = await fetch('/api/submit-form', {
+      const res = await postLead('/api/submit-form', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
           ...getLeadAttribution(), fullName, phone, role: service, source, lang, eventId, gaClientId,

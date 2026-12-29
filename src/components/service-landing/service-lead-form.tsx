@@ -6,6 +6,7 @@ import enGoals from '@/locales/service-goals-en.json';
 import zhGoals from '@/locales/service-goals-zh.json';
 
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 import React, { FC, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { HoneypotField } from '@/components/ui/honeypot-field';
@@ -76,7 +77,7 @@ export const ServiceLeadForm: FC<{
 
     let result: { ok?: boolean; eventId?: string } = {};
     try {
-      const res = await fetch('/api/submit-form', {
+      const res = await postLead('/api/submit-form', {
         signal: AbortSignal.timeout(15000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

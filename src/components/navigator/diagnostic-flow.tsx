@@ -1,6 +1,7 @@
 'use client'
 
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale'
@@ -74,7 +75,7 @@ export function DiagnosticFlow({ lang, errors }: DiagnosticFlowProps) {
         .map((id) => PAIN_POINTS.find((pain) => pain.id === id)?.title || id)
         .join('; ')
       const resultTitle = DESIRED_RESULTS.find((result) => result.id === selectedResult)?.title || selectedResult
-      const res = await fetch('/api/submit-form', {
+      const res = await postLead('/api/submit-form', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
