@@ -174,6 +174,12 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Saboq** — Asoschi havolasini bosh sahifa bilan birga yuklang. JavaScript tayyor bo‘lguncha havola to‘g‘ridan-to‘g‘ri MP4 faylini ochadi. Keyin pleyer sahifa ichida ochiladi. To‘g‘ridan-to‘g‘ri havolasi bo‘lmagan sharh va taqqoslash tugmalarini o‘z bo‘limining hodisalari tayyor bo‘lganda ko‘rsating. Dastlabki HTML’da rasm joyini saqlang.
 - **Dalil** — 1366 px da birinchi bosish ikki marta javobsiz qoldi. Sahifa yuklangan paytda tugma hodisasi hali ulanmagan edi. Tuzatishdan so‘ng 390 va 1366 px da 45,87 soniyalik rolik birinchi urinishda ochildi. `tests/p0-p1-regression.spec.ts` havolani JavaScriptsiz, ijroni esa birinchi bosish va fokusni qaytarish bilan tekshiradi. #595 da `/#oldin-keyin` sinovi dastlab ketma-ket o‘n marta yiqildi. Jonli sahifada bosish hodisasi tinglovchidan oldin kelganini vaqt yozuvi ko‘rsatdi. Xuddi shu holat `/otzivlar` da skriptni 300 va 650 ms kechiktirganda takrorlandi. `media-controls.test.tsx` ikkala holatni tekshiradi. Tuzatishdan so‘ng mobil tanlash va surish 10/10 o‘tdi.
 
+## 2026-12-30 — Ovozli sharhlar va WebKit
+
+- **Belgi** — OGG/Opus sharh Chromium’da ishlaydi, lekin ayrim WebKit brauzerlarida audio element `MEDIA_ERR_SRC_NOT_SUPPORTED` (4) bilan to‘xtaydi. HTTP 200 yoki 206 chiqishi audioni eshitish mumkinligini tasdiqlamaydi.
+- **Saboq** — Asl OGG yozuvga aynan o‘sha ovozning MP3 nusxasini ikkinchi `source` sifatida bering. Brauzer formatni o‘zi tanlaydi. WebKit ayrim hollarda `preload="none"` bo‘lganda ham faylni so‘raydi. Manbalarni tinglash bosilganda ulang va HTTP serverida kelgan so‘rovlarni tekshiring. Studio’dagi yangi faylga avvalgi yozuvning zaxira nusxasini biriktirmang. Yangi sharhlar uchun MP3 tavsiya etiladi.
+- **Dalil** — Ikkala WebKit profilida ham uchta OGG xato qaytardi. `tests/p0-p1-regression.spec.ts` uchala yozuvni OGG so‘rovini to‘xtatib sinaydi. `src/lib/data/testimonials-media.test.ts` to‘rt tildagi zaxira yozuvlarni va Sanity’da audio almashtirilishini tekshiradi.
+
 ## 2026-12-30 — Aylana video yuklanishidagi muqova
 
 - **Belgi** — Sekin tarmoqda mijozning muqovasini bosgandan keyin MP4 ochilguncha bo‘sh qora doira ko‘rinadi. Birinchi so‘rov xato qaytarsa, qayta bosish ham ishlamasligi mumkin.

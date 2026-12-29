@@ -1,3 +1,23 @@
+## 2026-12-30 — Tarjimalar bitta audio manzilidan foydalanadi
+
+- #597 ning birinchi nusxasi (`415491da`) mahalliy tekshiruvlarda 1 741 ta test va 18 ta Chromium sinovidan o‘tdi. SonarCloud 4,1% takrorni ko‘rsatdi. To‘qqiz qatorning hammasi `static-data.ts` ichida bir xil media yo‘llarini tillar bo‘yicha qayta yozishdan chiqqan.
+- Zaxira ro‘yxatdagi har bir sharhning tasviri va yozuvi bitta joyda, to‘rtta tarjimasi esa shu yozuv ichida saqlanadi. `src/data/testimonial-fallbacks.json` faqat zaxira ro‘yxat. Asosiy manba Sanity va uning nashr holati o‘zgarishsiz qoldi. Mijoz iqtiboslari o‘zgarmadi.
+- Tuzilmani o‘zgartirishdan oldingi va keyingi eksportlar qiymat va tartib bo‘yicha solishtirildi. 14 ta sharhning barcha to‘rtta tilidagi 56 nusxasi, 34 ta brend va 5 ta loyiha mos tushdi. Sharhlar, til, narx sahifalaridagi iqtiboslar va media bo‘yicha 81 ta sinov o‘tdi. Sifat chegarasi o‘zgartirilmadi.
+
+## 2026-12-30 — Ovozli sharhlarni talab bo‘yicha yuklash
+
+- #596 CI 52635750201 va Cloudflare 52636965613 muvaffaqiyatli. Nashrda 18 tarif, pleyerning 5 ta ochiq fayli, 10 ta bayt oralig‘i, 4 tilda surish, WebKit telefon va kompyuter profillarida pauza va ovoz tekshirildi.
+- Dastlab MP3 uchala sharhni ham ochdi, lekin WebKit `preload="none"` bo‘lsa ham uchalasini so‘radi. Playwright hodisasida ko‘rinmagan so‘rovlar mahalliy HTTP serverida aniqlandi. Alohida tajribada bir va ikki manbali elementlar hamda to‘g‘ridan to‘g‘ri manzil ham so‘rov yubordi.
+- Mijozning bitta sharhi bosilgandagina manbalar audio elementiga qo‘shiladi. Davomiylik, markaziy tugma, brauzerning boshqaruvi, klaviatura fokusi va uzilishda qayta urinish qo‘shildi. Tili chiquvchi sahifaning lug‘atidan olinadi. Qolgan sharhlar ochilmaydi. Sanity’dagi boshqa yozuv bilan eski audio aralashmaydi.
+- Yangi sinov avval yiqildi, so‘ng 62/62 maqsadli va 18/18 Chromium sinovi o‘tdi. O‘zbekcha, ruscha, inglizcha va xitoychada WebKit MP3 ni, Chromium OGG ni tanladi. HTTP serverida birinchi bosishgacha 0 ta audio so‘rovi va har bir sinovda aynan uchta tanlangan fayl qayd etildi. 320, 375, 768 va 1366 px da ikkala formatga ataylab berilgan 503 javobidan so‘ng ijro bitta bosishda tiklandi. 15 ta muqova ikkala o‘lchamda yuklandi.
+
+## 2026-12-30 — WebKit uchun ovozli sharhlar
+
+- #596 (`2a5e7f33`) birlashtirildi. Lighthouse CI 52635750284 da tezlik UZ 76, EN 78, SEO, qulaylik va eng yaxshi amaliyotlar 100, CLS 0. #595 jonli saytida 454/454 manzil HTTP 200 qaytardi. H1, til, canonical, tavsif, JSON-LD va 2 124 ta muqobil havolada xato topilmadi. 12 ta maqola, 28 ta savdo sahifasi, 28 ta kontakt ko‘rinishi, ikki bo‘limda 6/6 dan tez bosish sinovi o‘tdi.
+- Jonli saytda WebKit iPhone 14 va Desktop Safari profillarida 10/10 video ishladi. Har ikki profilda uchta OGG/Opus audio xato kodi 4 bilan ochilmadi. Sinovda WebKit media formatini qo‘llamasligi tasdiqlandi. Jismoniy qurilmalar ishlatilmadi.
+- Tekshirilgan uchta asl yozuvdan bir kanalli 48 kHz MP3 nusxalar tayyorlandi. Asl fayllar o‘zgarmadi. Har bir juftlikni boshidan oxirigacha dekodlab solishtirganda davomiylik teng, tovush signali korrelyatsiyasi 0,9997 dan yuqori. Ijro oynasi OGG va MP3 orasidan mosini tanlaydi. Sanity’da yangi audio yuklansa, eski MP3 taklif qilinmaydi. RU, EN, ZH zaxira matnlaridagi ikkita yetishmagan audio manzil tiklandi. Studio va qo‘llanmaga MP3 tavsiyasi qo‘shildi. CMS bazasida o‘zgarish yo‘q.
+- Avval beshta ma’lumot sinovi va OGG uzilganda ijro sinovi yiqildi. Tuzatishdan so‘ng 61/61 maqsadli test, 18/18 Chromium, lint, TypeScript, dizayn detektori va 566/566 sahifa yig‘ish o‘tdi. Ikki brauzer tizimi, to‘liq tekshiruv va jonli nashr yakuni alohida tekshiriladi.
+
 ## 2026-12-30 — Aylana video ochilguncha muqovani saqlash
 
 - #595 (`50bf6ce7`) yakuniy 1 738 ta test va CI 52632768045 dan o‘tdi. Cloudflare 52633821756 saytdagi tekshiruv bilan muvaffaqiyatli yakunlandi. 18 ta tarif tekshirildi. Lighthouse CI 52632767993 da UZ 63, EN 79, ikkala sahifada SEO, qulaylik va eng yaxshi amaliyotlar 100, CLS 0.

@@ -43,6 +43,8 @@ Bosh sahifa sozlamalari va tarjimalar saytda bir soatlik kesh bilan o‘qiladi. 
 
 **Muqova** orqali yangi rasm tanlang. Rasm ichidagi nuqta yordamida yuzni belgilang va kerakli joyini kesing. Aylana videoda yuzni kadr markazida qoldiring. Oddiy videoning muqovasi 3:4 nisbatda chiqadi. **Video shakli** orqali Telegram video xabariga **Aylana video** ni tanlang. Davomiylik soniyada kiritiladi. Sharhlar sahifasida avval aylana, keyin oddiy videolar chiqadi. Har bir guruh ichida Sanity tartibi saqlanadi. Bosh sahifada umumiy tartib qoladi.
 
+Yangi ovozli sharhni MP3 formatida yuklash tavsiya etiladi. Hozirgi uchta sharhning asl OGG yozuvi va unga mos MP3 nusxasi bor. Brauzer mos faylni ijro tugmasi bosilganda yuklaydi. Sanity’da yangi audio yuklansa, eski ovozga tegishli MP3 ishlatilmaydi.
+
 Video yoki audioni o‘zgartirish uchun fayl maydonidan foydalaning. Yangi fayl birinchi o‘rinda ishlaydi. Avvalgi asl faylning saytdagi nusxasi aynan bir xil ekanligi tekshirilgan bo‘lsa, uni Cloudflare uzatadi. Saytdagi fayl manzili o‘zgartirilsa, eski fayl biriktirmasini ham tekshiring. Matnli fikr uchun faqat mijoz tasdiqlagan iqtibosni kiriting.
 
 Sayt uchun ochiq bo‘lgan rasmlar va sharhlardan foydalaning. Ariza, telefon raqami, CRM ma’lumoti va shaxsiy yozishmalarni Sanity'dagi ochiq hujjatga joylamang.

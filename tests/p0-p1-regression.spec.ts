@@ -217,6 +217,32 @@ test('Telegram message loads on demand and its ring accepts keyboard seeking', a
   await expect(open).toBeFocused();
 });
 
+test('voice reviews can play the same recording when Ogg is unavailable', async ({ page }) => {
+  const requested = new Set<string>();
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/audio/')) requested.add(path);
+  });
+  await page.route('**/audio/*.ogg', route => route.abort());
+  await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+  const voices = page.locator('#audio audio');
+  await expect(voices).toHaveCount(3);
+  await expect(voices.locator('source')).toHaveCount(0);
+  expect(requested.size).toBe(0);
+  for (const entry of await page.locator('#audio .review-audio').all()) {
+    const voice = entry.locator('audio');
+    await entry.locator('.review-listen').click();
+    await expect(voice).toBeVisible();
+    const original = await voice.locator('source').first().getAttribute('src');
+    expect(original).toMatch(/\.ogg$/);
+    await expect.poll(() => voice.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
+    const selected = await voice.evaluate((audio: HTMLAudioElement) => new URL(audio.currentSrc).pathname);
+    expect(selected).toBe(original!.replace(/\.ogg$/, '.mp3'));
+    expect(requested.has(selected)).toBe(true);
+    await voice.evaluate((audio: HTMLAudioElement) => audio.pause());
+  }
+});
+
 test('a slow round video keeps its own cover until it can show the first frame', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: 'reduce' });

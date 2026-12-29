@@ -73,7 +73,7 @@ for (const item of media) {
   const record = records.get(item.id);
   if (added.has(item.id) ? record : record?._type !== 'testimonial') throw Error('Unexpected testimonial set');
   if (item.originalFile && record?.fileId !== item.originalFile) throw Error('Testimonial media changed');
-  for (const path of [item.video, item.audio].filter(Boolean)) {
+  for (const path of [item.video, item.audio, item.audioMp3].filter(Boolean)) {
     approvedBytes(path);
   }
 }

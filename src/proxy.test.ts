@@ -35,7 +35,7 @@ describe('round video source distribution', () => {
 
 describe('proxy locale redirect', () => {
   it.each([
-    '/audio/sevara-holmanova.ogg', '/videos/testimonials/sherbek-muborak-davra.mp4',
+    '/audio/sevara-holmanova.mp3', '/audio/sevara-holmanova.ogg', '/videos/testimonials/sherbek-muborak-davra.mp4',
     '/assets/round-video/player.html', '/assets/round-video/player.js',
     '/assets/round-video/NOTICE.txt', '/assets/round-video/LICENSE.txt',
   ])('serves %s without adding a locale to a media request', url => {

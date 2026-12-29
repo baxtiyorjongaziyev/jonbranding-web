@@ -94,13 +94,16 @@ function prepareReviews(rows: CmsReview[]): Testimonial[] {
       ? ref.audio : row.audioFileUrl;
     const image = ref?.assetHash && coverImage?.includes('/' + ref.assetHash + '-')
       ? ref.cover : coverImage || ref?.cover || row.image || '';
-    const seconds = row.durationSeconds ?? (useMirror ? ref?.seconds : undefined);
+    // A new recording in Studio must never use the previous voice or duration.
+    const audioMp3Url = ref?.audio && (audioFileUrl || row.audioUrl) === ref.audio ? ref.audioMp3 : undefined;
+    const seconds = row.durationSeconds ?? (useMirror || audioMp3Url ? ref?.seconds : undefined);
     return presentTestimonial({
       ...row,
       image,
       ...framedPoster(coverImage, frame),
       videoFileUrl,
       audioFileUrl,
+      audioMp3Url,
       roundVideo: videoShape ? videoShape === 'round' : Boolean(useMirror && ref?.round),
       durationSeconds: Number.isSafeInteger(seconds) && seconds && seconds > 0 ? seconds : undefined,
     });
