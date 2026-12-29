@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { getImageProps } from 'next/image';
 import sharp from 'sharp';
@@ -15,6 +16,10 @@ describe('home carousel assets', () => {
     for (const [width, url] of Object.entries(sizes)) {
       expect(loader({ src, width: Number(width) })).toBe(url);
       const bytes = await readFile('public' + url);
+      if (Object.hasOwn(approved, src)) {
+        const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 10);
+        expect(url.endsWith('.' + hash + '.webp')).toBe(true);
+      }
       const info = await sharp(bytes).metadata();
       expect(info.format).toBe('webp');
       expect(info.width).toBe(Number(width));

@@ -6,6 +6,8 @@
 
 **Bosh sahifa** yozuvida uchta slayd, sakkizta tanlangan loyiha, mijozlar tartibi va videolar bor. Slayd bilan «Ishlarimiz» uchun turli loyihalarni tanlash mumkin. Har birida mavjud portfolio loyihasini belgilang. Keyin muqovani tanlang. Mobil rasm va qo‘shimcha ko‘rinish ixtiyoriy. Havola loyiha manzilidan olinadi.
 
+Shirona va Rash Milk slaydlarining tasdiqlangan o‘lchamlari tezroq yuklanishi uchun saytda saqlanadi. Yangi surat tanlasangiz, sayt uni Sanity’dan oladi. Texnik tekshiruv uchun `node scripts/verify-approved-slides.mjs` fayllarni Sanity bilan solishtiradi. Hech qaysi suratni almashtirmaydi.
+
 **Agentlik videosi** uchun kompyuterga 16:9, telefonga 9:16 MP4 yuklang. Har biriga mos kadrni muqova qiling va davomiylikni soniyada yozing. Asoschi videosining o‘z maydoni bor. Unda 9:16 MP4 ishlating. Saytdagi dastlabki fayl saqlanadi. Yangi video biriktirilsa, o‘sha video ustun turadi. Avval telefon va kompyuterda videoni oxirigacha sinab ko‘ring. Uzun videolar uchun trafikni [Sanity hisobida](https://www.sanity.io/manage/project/h6ymmj0v) kuzating.
 
 **Bo‘limlar va ularning tartibi** orqali pastdagi bo‘limlarni sudrab joyini almashtiring. Bo‘limni ro‘yxatdan olsangiz, u bosh sahifada yashiriladi. Ichidagi ma’lumotlar saqlanadi. Asosiy sarlavha, navigatsiya va doimiy aloqa tugmasi qoladi.

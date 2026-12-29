@@ -1,3 +1,8 @@
+## 2026-12-30 — Slaydlar uchun faqat o‘qiydigan tekshiruv
+
+- #593 da GitHub Code Scanning 137 bir martalik tayyorlash skriptining tarmoqdan olingan rasmni diskka yozishini belgiladi. Tasdiqlangan rasmlar allaqachon loyihada. Endi tekshiruvchi ularni Sanity’dagi ochiq manba bilan faqat solishtiradi. Mahalliy rasm yoki ro‘yxatni qayta yozmaydi. Yangi Sanity rasmi eski nusxani ishlatmaydi.
+- Tekshiruvda 25 ta WebP fayli, jami 733 838 bayt to‘liq mos keldi. Mahalliy test fayl nomidagi nazorat qiymatini ham tekshiradi. 8 ta test, ESLint va dizayn detektori o‘tdi. Yangi `tar` bilan ikkala sinov to‘plami ham 1 695 tadan testni o‘tkazdi. Sanity tekshiruvi 52618089313 muvaffaqiyatli yakunlandi.
+
 ## 2026-12-30 — Narxlar importi va nashr tekshiruvi
 
 - #593 uchun yozishsiz Sanity tekshiruvi 52617322881 da 18 narx, 7 guruh va 763 matnni tasdiqladi. Ikkala mahalliy tekshiruv 187 fayldagi 1 695 ta sinovdan o‘tdi. Dizayn detektori va ESLint xato topmadi.
