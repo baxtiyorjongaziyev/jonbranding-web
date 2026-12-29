@@ -112,3 +112,9 @@ Sanity client aynan SANITY_TOKEN o‘qiydi. Yangi versiya avval auth tekshiradi.
 - HTTP 500 yoki failed natijani tekshiring. Bo'sh queue bilan 200 javobi
   Sanity yozish huquqini tasdiqlamaydi. Eski versiyaga qaytsangiz umumiy Firebase
   kalitini ulamang, chunki eski kod ochiq hujjatga yozishi mumkin.
+
+## 2026-12-30 — Cloudflare’da `/llms.txt` ochilmayapti
+
+- **Belgi** — Next serverida 200 qaytadi. Ikkala asosiy domenda va workers.dev’da javob 404 va bo‘sh. Chiqarish paytidagi birinchi tekshiruv 200 ko‘rsatishi ham mumkin.
+- **Saboq** — `wrangler.jsonc` bu yo‘lni statik fayl sifatida uzatadi. Narxlar bilan yig‘ilgan `.next/server/app/llms.txt.body` matnini `.open-next/assets/llms.txt` ga yozing. Yonidagi metadata va server kodini ko‘chirmang. Chiqarilgach qayta o‘qib, matnni solishtiring.
+- **Dalil** — `7fb5e6c7` chiqqach, 2026-12-29 22:07 UTC da uchala manzilda 404 takrorlandi. `src/lib/worker-entry.test.ts` faqat tayyor matn o‘tishini, yo‘q yoki chala fayl yig‘ishni to‘xtatishini tekshiradi. Mahalliy yig‘ilgan 5 144 baytlik nusxa tasdiqlangan matn bilan mos tushdi.

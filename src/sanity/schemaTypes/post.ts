@@ -21,7 +21,12 @@ export const post = defineType({
       title: 'Direct answer / meta description',
       type: 'text',
       description: 'Answer the main query directly in 1–2 concise sentences.',
-      validation: (rule) => rule.required().min(70).max(220),
+      validation: (rule) => rule.required().max(220).custom((value, context) => {
+        // The published Chinese summaries fit into fewer characters.
+        const text = value?.trim() ?? ''
+        if (!text) return 'Tavsif kiriting.'
+        return context.document?.language === 'zh' || text.length >= 70 || 'Kamida 70 belgi kiriting.'
+      }),
     }),
     defineField({
       name: 'author',
@@ -153,6 +158,13 @@ export const post = defineType({
       title: 'Cover generator',
       type: 'string',
       readOnly: true,
+    }),
+    defineField({
+      name: 'originalDate',
+      title: 'Dastlabki nashr sanasi',
+      type: 'date',
+      readOnly: true,
+      hidden: true,
     }),
     defineField({
       name: 'publishedAt',

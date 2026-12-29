@@ -55,6 +55,14 @@ Sayt uchun ochiq bo‘lgan rasmlar va sharhlardan foydalaning. Ariza, telefon ra
 
 Sanity’dagi bir martalik ko‘chirish uchun `website-catalog` ishlatiladi. `npm run build` oldidan `scripts/prepare-website-catalog.mts` barcha e’lon qilingan qatorlarni tekshiradi. To‘liq bo‘lmagan yoki yaroqsiz katalog nashrni to‘xtatadi. Narxlar, taklif va tavsiflar barcha yo‘nalishlarda bir xil chiqishi uchun sayt nashr davomida bitta tasdiqlangan nusxaga tayanadi.
 
+## Blog
+
+**Blog Post** bo‘limida maqolaning sarlavhasi, tili va manzilini tekshiring. Uchta eski maqola to‘rt tilda bor. Har bir tilning matni alohida yozuvda. Kerakli tilda **Content** maydonini tahrirlang. Havolalarni tekshiring. **Slug** ni o‘zgartirsangiz maqola manzili ham o‘zgaradi.
+
+Maqolaga muqova biriktirilgan bo‘lsa, shu rasm ishlatiladi. Do‘kon nomini tanlash haqidagi maqolada Zayyan loyihasidan olingan surat saqlanadi. Boshqa ikkita maqolada avvalgi muqova rasmlariga havola biriktiriladi. Har bir tarjimada rasmni alohida tahrirlash mumkin.
+
+`node --import tsx scripts/migrate-blog-to-sanity.mts` saytda allaqachon e’lon qilingan maqolalar bilan Sanity ro‘yxatini yozishsiz solishtiradi. Saytdagi zaxira matnlar saqlanadi. `blog` ko‘chirish amali bir xil ID yoki til va manzil juftligi bo‘yicha mavjud maqolani ham, qoralamani ham saqlaydi. Faqat yetishmagan yozuvlar bitta tranzaksiyada yaratiladi. Maqolani ko‘chirish uning dastlabki nashr sanasini o‘zgartirmaydi.
+
 ## Nashr va texnik tekshiruv
 
 Sayt Sanity’dan e’lon qilingan yozuvlarni o‘qiydi. Keshni yangilash tafsilotlari [SANITY-WEBHOOK.md](./SANITY-WEBHOOK.md) da. Tekshiruv uchun bosh sahifani va [mijozlar fikrlarini](https://jonbranding.uz/otzivlar) telefon va kompyuterda oching.

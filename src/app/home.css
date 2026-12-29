@@ -1060,3 +1060,39 @@ html:has(.ba-viewer[open]) { overflow: hidden; }
   padding-top: 40px;
 }
 .reviews-page :is(a,button):focus-visible { outline: 2px solid var(--at-accent); outline-offset: 3px; }
+
+/* Reserve content height without padding or borders while the browser
+   skips offscreen layout. Keep the variable-length offers fully measured. */
+@media screen {
+  @supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 600px) {
+    .jon-home > :is(.home-clients, #do-posle, #sharhlar, .home-process, #founder, #savol, .home-end) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto var(--below-size);
+    }
+    .jon-home > .home-clients { --below-size: 295px; }
+    .jon-home > #do-posle { --below-size: calc(100vw + 174px); }
+    .jon-home > #sharhlar { --below-size: 470px; }
+    .jon-home > .home-process { --below-size: 1390px; }
+    .jon-home > #founder { --below-size: 779px; }
+    .jon-home > #savol { --below-size: 820px; }
+    .jon-home > .home-end { --below-size: 698px; }
+    @media (min-width: 700px) {
+      .jon-home > #do-posle { --below-size: min(604px, 23vw + 270px); }
+    }
+    @media (min-width: 768px) {
+      .jon-home > .home-clients { --below-size: 276px; }
+      .jon-home > #sharhlar { --below-size: 498px; }
+      .jon-home > .home-process { --below-size: 1090px; }
+      .jon-home > #founder { --below-size: 490px; }
+      .jon-home > #savol { --below-size: 600px; }
+      .jon-home > .home-end { --below-size: 510px; }
+    }
+    @media (min-width: 1024px) {
+      .jon-home > .home-process { --below-size: 550px; }
+      .jon-home > #sharhlar { --below-size: 565px; }
+      .jon-home > #founder { --below-size: 540px; }
+      .jon-home > #savol { --below-size: 456px; }
+      .jon-home > .home-end { --below-size: 565px; }
+    }
+  }
+}

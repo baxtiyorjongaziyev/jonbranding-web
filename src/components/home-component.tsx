@@ -89,6 +89,46 @@ export function DesktopStickyCta(props: ComponentProps<typeof AtStickyCta>) {
 
 // ─────────────────────────────────────────────────────────────────────────────
 
+// The browser can resolve a fragment while its streamed section is still
+// hidden. Align it after the section mounts and the mobile gallery settles.
+function followInitialSection() {
+  const hash = window.location.hash;
+  const home = document.querySelector('.jon-home');
+  if (!hash || !home || typeof ResizeObserver === 'undefined') return;
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (navigation?.type === 'back_forward') return;
+
+  const controller = new AbortController();
+  let frame = 0;
+  function align() {
+    frame = 0;
+    const target = document.getElementById(hash.slice(1));
+    if (!target || !home?.contains(target) || location.hash !== hash) return;
+    const rect = target.getBoundingClientRect();
+    if (rect.width && (rect.top < 60 || rect.top > window.innerHeight / 3)) {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  const schedule = () => { frame ||= requestAnimationFrame(align); };
+  const dimensions = new ResizeObserver(schedule);
+  const sections = new MutationObserver(schedule);
+  function stop() {
+    controller.abort();
+    dimensions.disconnect();
+    sections.disconnect();
+    cancelAnimationFrame(frame);
+    window.clearTimeout(timeout);
+  }
+  const timeout = window.setTimeout(stop, 5000);
+  dimensions.observe(home);
+  sections.observe(home, { childList: true, subtree: true });
+  for (const event of ['pointerdown', 'touchstart', 'keydown', 'wheel', 'hashchange', 'pagehide']) {
+    window.addEventListener(event, stop, { passive: true, signal: controller.signal });
+  }
+  schedule();
+  return stop;
+}
+
 const HomeComponent: FC<{
   lang: Locale;
   dictionary: {
@@ -107,6 +147,8 @@ const HomeComponent: FC<{
   lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [], heroProjects = [],
   home = defaultHome, brands, servicesAndPrices, solutions,
 }) => {
+  useEffect(followInitialSection, []);
+
   // Bosh sahifadagi barcha tugmalar bitta taklifga olib boradi — "20 daqiqalik bepul
   // maslahat" (konversiya auditi, K-3). Avval "Maslahatga yozilish" tugmasi
   // "Ariza qoldirish" (loyiha) formasini ochardi.
