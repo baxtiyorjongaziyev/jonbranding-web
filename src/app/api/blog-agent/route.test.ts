@@ -21,7 +21,8 @@ vi.mock('@/lib/blog-autopilot/generate', () => ({ generateArticle: mocks.generat
 import { GET } from './route';
 import { sampleArticle } from '@/lib/blog-autopilot/test-article';
 
-const article = (extra = '', href = '/xizmatlar/logo-dizayni') => sampleArticle(href, extra);
+const article = (extra = '', href = '/xizmatlar/logo-dizayni', related: Array<{ slug: string }> = []) =>
+  sampleArticle(href, `${related[0] ? `[Tegishli qo‘llanma](/blog/${related[0].slug}) ` : ''}${extra}`);
 
 const ENV = { ...process.env };
 let fetchMock: ReturnType<typeof vi.fn>;
@@ -68,7 +69,9 @@ describe('/api/blog-agent autopilot', () => {
   });
 
   it('publishes a passing article and pings IndexNow + Telegram', async () => {
-    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('', topic.serviceHref));
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }, _issues: unknown, related: Array<{ slug: string }> = []) =>
+      article('', topic.serviceHref, related),
+    );
     const res = await call();
     const json = await res.json();
     expect(json.published).toBe(true);
@@ -89,7 +92,9 @@ describe('/api/blog-agent autopilot', () => {
   it('never calls a paid image API by default, even when the keys exist', async () => {
     process.env.GEMINI_API_KEY = 'gemini-key';
     process.env.OPENAI_API_KEY = 'openai-key';
-    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('', topic.serviceHref));
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }, _issues: unknown, related: Array<{ slug: string }> = []) =>
+      article('', topic.serviceHref, related),
+    );
     const imageCalls = () => fetchMock.mock.calls.filter(([url]) => /generativelanguage|api\.openai/.test(String(url)));
     expect((await (await call()).json()).published).toBe(true);
     await call('?covers=3');
@@ -102,7 +107,9 @@ describe('/api/blog-agent autopilot', () => {
   });
 
   it('tells the owner where the cover comes from, or which secret is missing', async () => {
-    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('', topic.serviceHref));
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }, _issues: unknown, related: Array<{ slug: string }> = []) =>
+      article('', topic.serviceHref, related),
+    );
     process.env.BLOG_COVER_DRIVE_FOLDER_ID = '1AbCdEfGhIjKlMnOpQrStUv';
     await call();
     expect(telegramTexts()[0]).toMatch(/Muqova: .*Cloudflare 4B/);
@@ -175,14 +182,18 @@ describe('/api/blog-agent autopilot', () => {
 
   it('allows an explicit override without shadowing the original Markdown URL', async () => {
     const title = 'Kuchli brend nomini tanlash uchun 7 qoida';
-    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => ({ ...article('', topic.serviceHref), title }));
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }, _issues: unknown, related: Array<{ slug: string }> = []) => ({
+      ...article('', topic.serviceHref, related),
+      title,
+    }));
     const json = await (await call(`?force=1&topic=${encodeURIComponent(title)}`)).json();
     expect(json).toMatchObject({ published: true, slug: 'kuchli-brend-nomini-tanlash-uchun-7-qoida-2' });
   });
 
   it('retries when a new topic produces a previously published title', async () => {
-    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => ({
-      ...article('', topic.serviceHref), title: 'Kuchli brend nomini tanlash uchun 7 qoida!',
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }, _issues: unknown, related: Array<{ slug: string }> = []) => ({
+      ...article('', topic.serviceHref, related),
+      title: 'Kuchli brend nomini tanlash uchun 7 qoida!',
     }));
     const json = await (await call('?dryRun=1')).json();
     expect(mocks.generate).toHaveBeenCalledTimes(2);
@@ -191,9 +202,11 @@ describe('/api/blog-agent autopilot', () => {
   });
 
   it('dry run generates and checks without writing', async () => {
-    mocks.generate.mockImplementation(async (topic: { serviceHref: string }) => article('', topic.serviceHref));
+    mocks.generate.mockImplementation(async (topic: { serviceHref: string }, _issues: unknown, related: Array<{ slug: string }> = []) =>
+      article('', topic.serviceHref, related),
+    );
     const json = await (await call('?dryRun=1')).json();
-    expect(json).toMatchObject({ dryRun: true, passed: true });
+    expect(json).toMatchObject({ dryRun: true, passed: true, slopScore: 0 });
     expect(mocks.create).not.toHaveBeenCalled();
   });
 });

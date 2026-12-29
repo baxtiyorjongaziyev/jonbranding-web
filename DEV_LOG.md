@@ -1,3 +1,8 @@
+## 2026-12-29 — Xizmat sahifalari va asosiy tarmoqni moslash
+
+- #583 dagi blog kodi va tarjimalari hamda #584 dagi xizmat matnlari saqlandi. To‘rtta lug‘atda faqat boshlang‘ich narxni ko‘rsatish qolipi qo‘shildi.
+- #582 dagi umumiy sahifa kodi, xitoycha muqobil havola, video tavsifini iqtiboslardan chiqarish va GitHub MCP tuzatishi birlashtirildi. Lokal ulanish kalitlari repoga kiritilmadi.
+
 ## 2026-12-28 — Xizmat sahifalarini to‘rt tilda chiqarish
 
 - Oltita xizmatning o‘zbekcha, ruscha, inglizcha va xitoycha sahifalari umumiy shablonda ishlaydi. Mahalliy nusxada 24 yo‘nalishning sarlavhasi tekshirildi. Tarjima va ariza shakllari bo‘yicha tafsilotlar `docs/DEV_LOG.md` da.

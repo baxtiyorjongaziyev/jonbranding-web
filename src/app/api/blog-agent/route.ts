@@ -15,10 +15,10 @@ import {
   SANITY_WRITE_TOKEN_ENV,
 } from '@/lib/sanity-write';
 import { DRIVE_COVER_KEY_ENV, driveCoversConfigured, driveNoticeSince, logoGraceBefore, syncDriveCovers, type DriveSyncResult } from '@/lib/blog-autopilot/drive-covers';
-import { generateArticle } from '@/lib/blog-autopilot/generate';
+import { generateArticle, type RelatedBlogLink } from '@/lib/blog-autopilot/generate';
 import { pingIndexNow, resubmitGoogleSitemap } from '@/lib/blog-autopilot/indexing';
 import { markdownToPortableText } from '@/lib/blog-autopilot/portable-text';
-import { checkArticleQuality, type GeneratedArticle, type QualityIssue } from '@/lib/blog-autopilot/quality';
+import { calculateSlopScore, checkArticleQuality, type GeneratedArticle, type QualityIssue } from '@/lib/blog-autopilot/quality';
 import { isDuplicateTopic, normalizeTitle, pickTopic, topicFromTitle, type BlogTopic, type ExistingPost } from '@/lib/blog-autopilot/topics';
 
 // Kunlik blog avtomati (docs/BLOG-AVTOMAT.md). Cloudflare cron har kuni 09:00 (Toshkent)
@@ -208,13 +208,19 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ skipped: true, reason: 'Mavzular tugadi' });
     }
 
+    const relatedPosts: RelatedBlogLink[] = existing
+      .filter((post): post is { title: string; slug: string } => Boolean(post.title && post.slug))
+      .filter((post) => topicFromTitle(post.title).clusterId === topic.clusterId)
+      .slice(0, 4);
+    const relatedPostHrefs = relatedPosts.map((post) => `/blog/${post.slug}`);
+
     let article: GeneratedArticle | null = null;
     let issues: QualityIssue[] = [];
     const existingTitles = new Set(existing.map((post) => normalizeTitle(post.title ?? '')).filter(Boolean));
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
       logger.info('[blog-agent] generating', { topic: topic.id, attempt });
-      article = await generateArticle(topic, issues);
-      issues = checkArticleQuality(article, { serviceHref: topic.serviceHref, now });
+      article = await generateArticle(topic, issues, relatedPosts);
+      issues = checkArticleQuality(article, { serviceHref: topic.serviceHref, relatedPostHrefs, now });
       if (!force && existingTitles.has(normalizeTitle(article.title))) {
         issues.push({ code: 'DUPLICATE_TITLE', message: 'Bu sarlavha allaqachon bor. Tanlangan savolga qayting.' });
       }
@@ -222,9 +228,10 @@ export async function GET(req: NextRequest) {
     }
     if (!article) throw new Error('Maqola yozilmadi');
     const passed = issues.length === 0;
+    const slopScore = calculateSlopScore(issues);
 
     if (dryRun) {
-      return NextResponse.json({ dryRun: true, topic, passed, issues, article });
+      return NextResponse.json({ dryRun: true, topic, passed, slopScore, issues, article });
     }
 
     const slug = await uniqueSlug(writer, slugify(article.title, 80) || slugify(topic.title, 80));

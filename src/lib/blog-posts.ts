@@ -3,6 +3,8 @@ import path from 'node:path';
 import { load as loadYaml } from 'js-yaml';
 import { Marked } from 'marked';
 import type { BlogPost } from '@/lib/types';
+import type { Locale } from '@/lib/i18n/locale';
+import { calloutLabel, mapCalloutKind, type CalloutKind } from './blog-callouts';
 import { vimeoPlayerUrl } from './blog-inline';
 import bundledMarkdownIndex from './blog-markdown-index.json';
 import bundledMarkdownContent from './blog-markdown-content.json';
@@ -35,25 +37,76 @@ type BundledMarkdownSummary = {
   source: 'markdown';
 };
 const fallbackMarkdownIndex = bundledMarkdownIndex as Record<string, BundledMarkdownSummary[]>;
-const markdown = new Marked({ async: true });
+const CALLOUT_BOX_CLASSES: Record<CalloutKind, string> = {
+  tip: 'border-slate-200 bg-slate-50/70 text-[#0A0B0E]',
+  example: 'border-slate-200 bg-white text-[#0A0B0E]',
+  takeaway: 'border-[#2554FF]/25 bg-[#2554FF]/[0.04] text-[#0A0B0E]',
+  checklist: 'border-slate-200 bg-slate-50/70 text-[#0A0B0E]',
+  warning: 'border-amber-200 bg-amber-50/60 text-amber-950',
+};
 
-markdown.use({
-  renderer: {
-    // Repository markdown is trusted, but raw embedded HTML is unnecessary and
-    // would create a stored-XSS sink when rendered.
-    html() {
-      return '';
+const CALLOUT_MARKER = /^\s*<p>\s*\[!(TIP|EXAMPLE|TAKEAWAY|CHECKLIST|NOTE|IMPORTANT|WARNING|CAUTION)\](?:[ \t]+([^<\n]+))?(?:<br\s*\/?>|\n)?([\s\S]*)$/i;
+
+function createMarkdownParser(lang: Locale): Marked {
+  const parser = new Marked({ async: true });
+  parser.use({
+    renderer: {
+      // Repository markdown is trusted, but raw embedded HTML is unnecessary and
+      // would create a stored-XSS sink when rendered.
+      html() {
+        return '';
+      },
+      // Yolg'iz turgan Vimeo havolasi — video joyi (article-body.tsx bilan bir xil qoida).
+      paragraph({ tokens }) {
+        const link = tokens.length === 1 && tokens[0].type === 'link' ? tokens[0] : null;
+        const src = vimeoPlayerUrl(link?.href);
+        if (!src) return `<p>${this.parser.parseInline(tokens)}</p>\n`;
+        const title = this.parser.parseInline(link!.tokens ?? [], this.parser.textRenderer).replace(/"/g, '&quot;');
+        return `<div class="relative my-8 aspect-video w-full overflow-hidden rounded-2xl bg-[#0A0B0E]"><iframe src="${src.replace(/&/g, '&amp;')}" title="${title}" class="absolute inset-0 h-full w-full" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>\n`;
+      },
+      blockquote({ tokens }) {
+        const inner = this.parser.parse(tokens);
+        const match = inner.match(CALLOUT_MARKER);
+        if (!match) return `<blockquote>${inner}</blockquote>\n`;
+        const kind = mapCalloutKind(match[1]);
+        const heading = (match[2]?.trim() || calloutLabel(kind, lang)).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const rest = match[3].replace(/^\s*<\/p>\s*/, '');
+        const bodyHtml = rest.startsWith('<') || !rest.trim() ? rest : `<p>${rest}`;
+        return `<aside aria-label="${heading}" class="not-prose my-8 rounded-2xl border p-5 sm:p-6 ${CALLOUT_BOX_CLASSES[kind]}"><p class="text-sm font-semibold tracking-tight">${heading}</p><div class="mt-2.5 space-y-2 text-[15px] leading-relaxed text-slate-700 [&_a]:text-[#2554FF] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5">${bodyHtml}</div></aside>\n`;
+      },
+      table(token) {
+        const headerCells = token.header
+          .map((cell) => `<th scope="col" class="px-4 py-3 font-semibold text-[#0A0B0E] sm:px-5">${this.parser.parseInline(cell.tokens)}</th>`)
+          .join('');
+        const bodyRows = token.rows
+          .map(
+            (row) =>
+              `<tr class="align-top">${row
+                .map(
+                  (cell, idx) =>
+                    `<td class="px-4 py-3 ${idx === 0 ? 'font-medium text-[#0A0B0E]' : 'text-slate-700'} sm:px-5">${this.parser.parseInline(cell.tokens)}</td>`,
+                )
+                .join('')}</tr>`,
+          )
+          .join('');
+        return `<div class="not-prose my-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white"><table class="w-full min-w-[420px] border-collapse text-left text-sm sm:text-[15px]"><thead><tr class="border-b border-slate-200 bg-slate-50/80">${headerCells}</tr></thead><tbody class="divide-y divide-slate-200">${bodyRows}</tbody></table></div>\n`;
+      },
     },
-    // Yolg'iz turgan Vimeo havolasi — video joyi (article-body.tsx bilan bir xil qoida).
-    paragraph({ tokens }) {
-      const link = tokens.length === 1 && tokens[0].type === 'link' ? tokens[0] : null;
-      const src = vimeoPlayerUrl(link?.href);
-      if (!src) return `<p>${this.parser.parseInline(tokens)}</p>\n`;
-      const title = this.parser.parseInline(link!.tokens ?? [], this.parser.textRenderer).replace(/"/g, '&quot;');
-      return `<div class="relative my-8 aspect-video w-full overflow-hidden rounded-2xl bg-[#0A0B0E]"><iframe src="${src.replace(/&/g, '&amp;')}" title="${title}" class="absolute inset-0 h-full w-full" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>\n`;
-    },
-  },
-});
+  });
+  return parser;
+}
+
+export async function renderBlogMarkdown(content: string, lang: Locale = 'uz'): Promise<string> {
+  const parser = markdownParsers[lang] ?? markdownParsers.uz;
+  return parser.parse(content);
+}
+
+const markdownParsers: Record<Locale, Marked> = {
+  uz: createMarkdownParser('uz'),
+  ru: createMarkdownParser('ru'),
+  en: createMarkdownParser('en'),
+  zh: createMarkdownParser('zh'),
+};
 
 export function sanitizeText(value: unknown): string {
   if (value instanceof Date) return value.toISOString();
@@ -182,7 +235,7 @@ export async function getPostData(
   }
 
   const { data, content } = parseMarkdownFile(fileContents);
-  const htmlContent = await markdown.parse(content);
+  const htmlContent = await renderBlogMarkdown(content, (lang as Locale) || 'uz');
 
   return {
     slug,

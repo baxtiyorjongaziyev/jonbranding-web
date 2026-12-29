@@ -1,10 +1,16 @@
 // Markdown'ni Sanity Portable Text bloklariga aylantiradi (blog avtomati va markdown → Sanity ko'chirish):
 // ## / ### / #### sarlavhalar, - va 1. ro'yxatlar (ichma-ich ham), > iqtibos, **qalin**, *kursiv*,
-// [havola](/yo'l) va jadvallar (har qator — "Ustun: qiymat; ..." ro'yxat bandi).
+// [havola](/yo'l), qayta ishlatiladigan [!TIP]/[!EXAMPLE]/[!TAKEAWAY]/[!CHECKLIST]/[!WARNING] bloklari va jadvallar.
+import { mapCalloutKind, type CalloutKind } from '@/lib/blog-callouts';
+
+export type { CalloutKind };
+export { mapCalloutKind };
+
 const key = () => `k${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
 
 type Span = { _type: 'span'; _key: string; text: string; marks: string[] };
 type MarkDef = { _type: 'link'; _key: string; href: string };
+
 export type PortableBlock = {
   _type: 'block';
   _key: string;
@@ -14,6 +20,32 @@ export type PortableBlock = {
   listItem?: 'bullet' | 'number';
   level?: number;
 };
+
+export type PortableCalloutBlock = {
+  _type: 'articleCallout';
+  _key: string;
+  kind: CalloutKind;
+  title?: string;
+  body?: string;
+  items?: string[];
+};
+
+export type PortableTableRow = {
+  _type: 'articleTableRow';
+  _key: string;
+  cells: string[];
+};
+
+export type PortableTableBlock = {
+  _type: 'articleTable';
+  _key: string;
+  headers: string[];
+  rows: PortableTableRow[];
+};
+
+export type PortableContentItem = PortableBlock | PortableCalloutBlock | PortableTableBlock;
+
+const CALLOUT_TAG = /^\[!(TIP|EXAMPLE|TAKEAWAY|CHECKLIST|NOTE|IMPORTANT|WARNING|CAUTION)\](?:\s+(.+))?$/i;
 
 function inline(text: string): { children: Span[]; markDefs: MarkDef[] } {
   const children: Span[] = [];
@@ -63,16 +95,45 @@ function stripHtml(text: string): string {
 
 /**
  * Portable Text HTML'ni bilmaydi: teg oddiy matnga tushsa, sahifada kod bo'lib ko'rinadi.
- * Shuning uchun HTML, `kod` tirnoqlari va GitHub'ning [!TIP] belgisi o'tkazilmaydi.
+ * Shuning uchun HTML va `kod` tirnoqlari o'tkazilmaydi; [!TIP] kabi bloklar esa strukturali callout'ga aylanadi.
  */
 function dropUnsupported(markdown: string): string {
-  return stripHtml(markdown)
-    .replace(/^(\s*>\s*)\[!(?:TIP|NOTE|IMPORTANT|WARNING|CAUTION)\]\s*$\n?/gim, '')
-    .replace(/`([^`\n]+)`/g, '$1');
+  return stripHtml(markdown).replace(/`([^`\n]+)`/g, '$1');
 }
 
-export function markdownToPortableText(markdown: string): PortableBlock[] {
-  const blocks: PortableBlock[] = [];
+function buildCallout(lines: string[]): PortableCalloutBlock | null {
+  const first = lines[0]?.trim() ?? '';
+  const match = first.match(CALLOUT_TAG);
+  if (!match) return null;
+
+  const kind = mapCalloutKind(match[1]);
+  const title = match[2]?.trim() || undefined;
+  const bodyLines: string[] = [];
+  const items: string[] = [];
+
+  for (const line of lines.slice(1)) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    const itemMatch = trimmed.match(/^(?:[-*]|\d+[.)])\s+(?:\[[ xX]\]\s+)?(.+)$/);
+    if (itemMatch) {
+      items.push(itemMatch[1].trim());
+    } else {
+      bodyLines.push(trimmed);
+    }
+  }
+
+  return {
+    _type: 'articleCallout',
+    _key: key(),
+    kind,
+    ...(title ? { title } : {}),
+    ...(bodyLines.length ? { body: bodyLines.join(' ') } : {}),
+    ...(items.length ? { items } : {}),
+  };
+}
+
+export function markdownToPortableText(markdown: string): PortableContentItem[] {
+  const blocks: PortableContentItem[] = [];
   const paragraph: string[] = [];
   const quote: string[] = [];
   let table: string[][] = [];
@@ -82,17 +143,27 @@ export function markdownToPortableText(markdown: string): PortableBlock[] {
       paragraph.length = 0;
     }
     if (quote.length) {
-      blocks.push({ _type: 'block', _key: key(), style: 'blockquote', ...inline(quote.join(' ')) });
+      const callout = buildCallout(quote);
+      if (callout) {
+        if (callout.body || callout.items?.length) blocks.push(callout);
+      } else {
+        blocks.push({ _type: 'block', _key: key(), style: 'blockquote', ...inline(quote.join(' ')) });
+      }
       quote.length = 0;
     }
     if (table.length) {
-      // 1-qator — sarlavhalar; har keyingi qator bitta ro'yxat bandi bo'ladi.
       const [header, ...rows] = table;
-      for (const row of rows) {
-        const parts = row
-          .map((cell, i) => (i === 0 || !header[i] ? cell : `${header[i]}: ${cell}`))
-          .filter(Boolean);
-        blocks.push({ _type: 'block', _key: key(), style: 'normal', listItem: 'bullet', level: 1, ...inline(parts.join('; ')) });
+      if (rows.length) {
+        blocks.push({
+          _type: 'articleTable',
+          _key: key(),
+          headers: header,
+          rows: rows.map((row) => ({
+            _type: 'articleTableRow',
+            _key: key(),
+            cells: header.map((_, i) => row[i] ?? ''),
+          })),
+        });
       }
       table = [];
     }
