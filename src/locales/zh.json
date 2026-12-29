@@ -639,17 +639,29 @@
     ]
   },
   "beforeAfter": {
-    "title": "同样的生意，不同的第一印象。",
-    "subtitle": "客户品牌与我们合作前后的对比。",
+    "previous": "上一个项目",
+    "next": "下一个项目",
+    "title": "前后对比",
+    "subtitle": "对比新旧设计。",
     "beforeLabel": "之前",
     "afterLabel": "之后",
-    "casesLabel": "案例",
-    "viewCase": "查看 {brand} 案例",
+    "casesLabel": "项目",
+    "viewCase": "查看 {brand} 项目",
     "cases": {
-      "den-aroma": "香水",
-      "savod": "教育",
-      "fidda": "珠宝",
-      "boyarin": "乳制品"
+      "den-aroma": "香水品牌名称和标志",
+      "savod": "教育中心名称和招牌",
+      "fidda": "银饰品牌名称和标志",
+      "boyarin": "乳制品品牌标志",
+      "jafiko": "灯具店原招牌方案与新标志",
+      "boyarin-pack": "500 克黄油包装",
+      "zayyan": "超市更名前后",
+      "parfino": "这家店曾以商品品牌 LA’ROMA 为人所知，如今有了自己的名字 Parfino。"
+    },
+    "zoom": "放大图片",
+    "close": "关闭",
+    "labels": {
+      "boyarin": "Boyarin 标志",
+      "boyarin-pack": "Boyarin 包装"
     }
   },
   "channelReviews": {
@@ -1641,6 +1653,14 @@
     "reviews_previous": "上一组评价",
     "reviews_next": "下一组评价",
     "video_close": "关闭视频",
+    "roundVideo": {
+      "play": "播放",
+      "pause": "暂停",
+      "mute": "静音",
+      "unmute": "取消静音",
+      "seek": "调整播放进度",
+      "retry": "请按播放键重试"
+    },
     "video_label": "视频评价",
     "hero_previous": "上一个项目",
     "hero_next": "下一个项目",

@@ -5,6 +5,8 @@ export const settings = defineType({
   title: 'Sayt Sozlamalari',
   type: 'document',
   fields: [
+    defineField({ name: 'reviewsManaged', title: 'Fikrlar Sanity’dan boshqariladi', type: 'boolean', hidden: true }),
+    defineField({ name: 'comparisonsManaged', title: 'Oldin/Keyin Sanity’dan boshqariladi', type: 'boolean', hidden: true }),
     defineField({ name: 'phone', title: 'Telefon raqami', type: 'string', initialValue: '+998792000097' }),
     defineField({ name: 'telegramPersonal', title: 'Telegram (shaxsiy)', type: 'url', initialValue: 'https://t.me/baxtiyorjongaziyev' }),
     defineField({ name: 'telegramChannel', title: 'Telegram kanal', type: 'url', initialValue: 'https://t.me/JonBranding' }),

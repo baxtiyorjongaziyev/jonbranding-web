@@ -1,3 +1,23 @@
+## 2026-12-30 — Telegram Web A, Oldin/Keyin va Sanity media
+
+- Aylana pleyer mustaqil HTML/CSS/JS sifatida qo‘shildi. Telegram Web A 5ccf8da8 dagi RoundVideo va useRoundVideoSeek moslashtirildi. GNU GPL v3, manba va o‘zgarishlar qaydi pleyer yonida. Qolgan to‘rtta video tik formatda qoldi.
+- 3 ta yaxshi muqova o‘zgarmadi. 7 ta video muqovasi yaxshilandi, 3 ta audio va 2 ta yozma sharhga mos rasmlar qo‘shildi. Tasdiqlangan yuz rasmi bo‘lmaganda brend yoki ochiq biznes profili ishlatildi. 375/1280 px sinovida barcha 15 rasm yuklandi, 10 video va 3 audio ishga tushdi. Ovoz, pauza, klaviatura va kursor bilan aylana bo‘ylab surish tekshirildi.
+- Oldin/Keyin uchun 7 loyiha va 8 ta juftlik tayyorlandi. Jonli GROQ eski 4 ta taqqoslashni va bitta takror portfolioni qaytardi. 4 til, 320–1440 px va kattalashtirish sinovlari o‘tdi. Mobil ekranda uch qatorga tushgan nomlar o‘rniga tanlash menyusi va chap/o‘ng surish qo‘shildi.
+- Mavjud qo‘lda ko‘chirish vositasiga website-media qo‘shildi. Quruq sinov 3 yangi fikr, 12 mavjud fikr, 8 taqqoslash, 14 yangi rasm va 10 qayta ishlatiladigan rasmni tasdiqladi. Ko‘chirishdan so‘ng yashirilgan yoki nashrdan olingan materiallar mahalliy ro‘yxatdan qayta chiqmaydi. Qo‘llanma docs/SANITY-SAYT.md.
+- Build 565/565 va lint o‘tdi. Dastlabki tekshiruvda aniqlangan bitta yangi fon qiymati sayt tokeniga almashtirildi. Palitra va media sinovlari qayta o‘tdi. `audio/` uchun til yo‘naltirish regressiyasi testi qo‘shildi.
+
+## 2026-12-30 — Jonli media, muqovalar va CMS tekshiruvi
+
+- 4bf5d8fd, CI 52593156685 va Cloudflare 52595385086 muvaffaqiyatli. Jonli domenning 53 fayli, 10 bayt oralig‘i va 375/1280 brauzer sinovida 10 video, 3 audio, Sherbek roligida 59.35 → 60.2 s o‘tish tekshirildi. Sherzod videosi dastlab 15 s da ishga tushmadi, takror sinovda o‘tdi.
+- Egasi yaxshi muqovalarga tegmaslikni so‘radi. Jonli holatdan Den Aroma, Almaz Shoes va Sherzod Beknazarovning 3:4 rasmlari saqlanadi. 6 ta video xabar aylana, Umidjonning roligi tik. Telegram Web A ochiq manbasidan alohida ijro oynasini moslash boshlandi.
+- Sanity'ning oshkora bazasida 255 ta kontent, 682 ta rasm va 8 ta fayl ko‘rindi. 57 portfolio yozuvi va 555 ta noyob loyiha/taqqoslash tasviridan ko‘rib chiqish jadvali tayyorlandi. Rasmiy kanalning 407 ta xabari ichidan Jafiko Light, Boyarin qadog‘i, Zayyan va Parfino o‘zgarishlari topildi. Yangi juftlikka faqat tekshirilgan ommaviy manbalar olinadi.
+
+## 2026-12-30 — Oldin va keyin, sharhlar muqovalari
+
+- #589 (4bf5d8fd) birlashtirildi. Lokal verify:fast 1 641 sinovdan o‘tdi. Cloudflare jonli tekshiruvi alohida bajariladi.
+- Egasi taqqoslash ko‘rinishini almashtirishni va har bir sharhga mijozning chiroyli suratini qo‘yishni so‘radilar. Avvalgi blokda telefon ekranida oxirgi loyiha kesilib qolardi. To‘rtta loyiha bir xil o‘lchamdagi juft rasmlar, loyihani tanlash va kattalashtirilgan ko‘rik bilan yangilanmoqda. Mavjud asl tasvirlardan foydalaniladi.
+- Profil va aloqa yozuvlari loyiha guruhlari bo‘yicha tekshirildi. Faqat tasdiqlangan ochiq suratlar, mijozning o‘z videosidan tanlangan kadrlar va tegishli loyiha materiallari qo‘llanadi. Shaxsiy yozishmalar va profil manzillari saytga qo‘shilmaydi.
+
 ## 2026-12-30 — Videoni o‘rtasidan ochish
 
 - #588 (12c8252f) Cloudflare Workers orqali nashr qilindi. Jonli saytda yangi sahifalar, SAVOD, 34 logotip, aloqa shakli va ikkala rolik formati tekshirildi. 4 tilda 32 ta ekran o‘lchami sinaldi. Sahifa manzillari, metama’lumotlar va sitemap’dagi 454 ta manzil soni o‘zgarmadi. GitHub Lighthouse mobil SEO 100, tezlik UZ 65 → 69, EN 80 → 83. Mahalliy verify:fast va verify sinovlaridan 1 629 tasi o‘tdi, ESLint xatosiz.

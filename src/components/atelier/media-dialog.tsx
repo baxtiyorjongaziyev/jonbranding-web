@@ -10,16 +10,17 @@ interface Props {
   close: string;
   wide?: boolean;
   square?: boolean;
+  round?: boolean;
   onClose: () => void;
   children: ReactNode;
 }
 
-export function MediaDialog({ player, title, close, wide, square, onClose, children }: Props) {
+export function MediaDialog({ player, title, close, wide, square, round, onClose, children }: Props) {
   return (
     <dialog
       ref={player}
       aria-label={title}
-      className={cn('review-player', wide && 'review-player-wide', square && 'review-player-square')}
+      className={cn('review-player', wide && 'review-player-wide', square && 'review-player-square', round && 'review-player-round')}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}

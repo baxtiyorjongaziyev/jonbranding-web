@@ -1,67 +1,75 @@
-export const FALLBACK_COMPARISONS = [
-  {
-    _id: 'fallback-den-aroma',
-    brand: 'Den Aroma',
-    oldImg: '/images/cms/denaroma-avval.webp',
-    newImg: '/images/cms/denaroma-hozir.webp',
-    oldHint: '3 Atirchi (Eski brending)',
-    newHint: 'Den Aroma (Yangi brending)',
-    order: 1,
-  },
-  {
-    _id: 'fallback-savod',
-    brand: 'Savod',
-    oldImg: '/images/cms/savod-avval.webp',
-    newImg: '/images/cms/savod-hozir.webp',
-    oldHint: 'Avvalgi vizual ko\'rinish',
-    newHint: 'Savod (Yangi premium aydentika)',
-    order: 2,
-  },
-  {
-    _id: 'fallback-fidda',
-    brand: 'Fidda by Sevara',
-    oldImg: '/images/cms/fidda-avval.webp',
-    newImg: '/images/cms/fidda-hozir.webp',
-    oldHint: 'Oddiy logotip dizayni',
-    newHint: 'Fidda (Premium aydentika)',
-    order: 3,
-  },
-  {
-    _id: 'fallback-boyarin',
-    brand: 'Boyarin',
-    oldImg: '/images/cms/boyarin-avval.webp',
-    newImg: '/images/cms/boyarin-hozir.webp',
-    oldHint: 'Eski mahsulot uslubi',
-    newHint: 'Boyarin (Premium qadoq va brend)',
-    order: 4,
-  },
-];
+import seed from '@/data/comparisons.json';
 
-export function withFallbackComparisons<T extends { brand?: string | null; order?: number | null }>(comparisons: T[]) {
-  const hasDenAroma = comparisons.some((item) => (item.brand || '').toLowerCase().replace(/\s+/g, '').includes('denaroma'));
-  const hasSavod = comparisons.some((item) => (item.brand || '').toLowerCase().replace(/\s+/g, '').includes('savod'));
-  const hasFidda = comparisons.some((item) => (item.brand || '').toLowerCase().replace(/\s+/g, '').includes('fidda'));
-  const hasBoyarin = comparisons.some((item) => (item.brand || '').toLowerCase().replace(/\s+/g, '').includes('boyarin'));
+export interface Comparison {
+  _id: string;
+  id: string;
+  brand: string;
+  slug?: string;
+  oldImg?: string;
+  oldName?: string;
+  newImg: string;
+  caption?: string;
+  label?: string;
+  kind: string;
+  order: number;
+}
 
-  let merged = [...comparisons];
-  
-  if (!hasDenAroma) {
-    const item = FALLBACK_COMPARISONS.find(x => x.brand === 'Den Aroma');
-    if (item) merged.push(item as any);
-  }
-  if (!hasSavod) {
-    const item = FALLBACK_COMPARISONS.find(x => x.brand === 'Savod');
-    if (item) merged.push(item as any);
-  }
-  if (!hasFidda) {
-    const item = FALLBACK_COMPARISONS.find(x => x.brand === 'Fidda by Sevara');
-    if (item) merged.push(item as any);
-  }
-  if (!hasBoyarin) {
-    const item = FALLBACK_COMPARISONS.find(x => x.brand === 'Boyarin');
-    if (item) merged.push(item as any);
-  }
+export type CmsComparison = Partial<Comparison> & {
+  _id: string;
+  hidden?: boolean;
+  oldAsset?: string;
+  newAsset?: string;
+};
 
-  // Ensure displaying order is respected
-  return merged.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+export interface ComparisonLibrary {
+  managed: boolean;
+  entries: CmsComparison[];
+  projects: CmsComparison[];
+}
+
+export const FALLBACK_COMPARISONS: Comparison[] = seed.map(({
+  _id, id, brand, slug, oldImg, oldName, newImg, kind, order,
+}) => ({ _id, id, brand, slug, oldImg, oldName, newImg, kind, order }));
+
+// Slugs are optional. A published pair can be shown without linking to a case.
+function formatPair(item: CmsComparison): Comparison[] {
+  const known = seed.find((row) => row._id === item._id);
+  const sameAsset = (asset: string | undefined, pinned: string | undefined) =>
+    pinned && (asset === pinned || asset?.startsWith(`image-${pinned}-`));
+  const oldImg = sameAsset(item.oldAsset, known?.assets[0]) ? known?.oldImg : item.oldImg;
+  const newImg = sameAsset(item.newAsset, known?.assets[1]) ? known?.newImg : item.newImg;
+  const oldName = item.oldName?.trim();
+  const kind = item.kind || known?.kind || 'logo';
+  const brand = item.brand?.trim();
+  if (!brand || !newImg || (kind === 'name' ? !oldName : !oldImg || oldImg === newImg && kind !== 'pack')) return [];
+  return [{
+    _id: item._id,
+    id: known?.id || item._id,
+    brand,
+    slug: item.slug && /^[a-z0-9-]+$/.test(item.slug) ? item.slug : undefined,
+    oldImg, oldName, newImg, kind,
+    caption: item.caption?.trim(),
+    label: item.label?.trim(),
+    order: item.order ?? 999,
+  }];
+}
+
+export function publishedComparisons({ managed, entries, projects }: ComparisonLibrary): Comparison[] {
+  const explicit = entries.map((entry) => {
+    const initial = !managed && seed.find((row) => row._id === entry._id);
+    return initial ? { ...entry, brand: initial.brand, slug: initial.slug, order: initial.order } : entry;
+  });
+  const existing = new Set(explicit.map(({ _id }) => _id));
+  const curated = [
+    ...explicit,
+    ...(!managed ? FALLBACK_COMPARISONS.filter((entry) => !existing.has(entry._id)) : []),
+  ];
+  // Respect editorial omissions, including hidden entries. A project may have
+  // two separate comparisons, for example a new logo and a new package.
+  const reserved = new Set(curated.map(({ slug }) => slug).filter(Boolean));
+  const automatic = projects.filter((entry) => entry.slug && !reserved.has(entry.slug));
+  return [...curated, ...automatic]
+    .filter((entry) => !('hidden' in entry && entry.hidden))
+    .flatMap(formatPair)
+    .sort((a, b) => a.order - b.order);
 }

@@ -12,9 +12,10 @@ interface Props {
   lang: Locale;
   dictionary: typeof import('@/locales/uz.json')['reviewsPage'];
   close: string;
+  controls: typeof import('@/locales/uz.json')['atelier']['roundVideo'];
 }
 
-export default function ReviewsClient({ testimonials, lang, dictionary: t, close }: Props) {
+export default function ReviewsClient({ testimonials, lang, dictionary: t, close, controls }: Props) {
   const playing = useRef<HTMLAudioElement>(null);
   const { videos, audio, text } = reviewGroups(testimonials);
   const sections = [
@@ -50,7 +51,7 @@ export default function ReviewsClient({ testimonials, lang, dictionary: t, close
           <section key={id} id={id} aria-labelledby={`${id}-title`}>
             <h2 id={`${id}-title`}>{label}</h2>
             {id === 'video' ? (
-              <ReviewVideos items={items} playing={playing} watch={t.watch} close={close} />
+              <ReviewVideos items={items} playing={playing} watch={t.watch} close={close} controls={controls} lang={lang} />
             ) : (
               <ReviewEntries items={items} playing={playing} />
             )}

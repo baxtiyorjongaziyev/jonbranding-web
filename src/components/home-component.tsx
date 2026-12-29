@@ -1,5 +1,6 @@
 'use client';
 import type { ComponentProps, FC } from 'react';
+import type { Comparison } from '@/lib/comparison-fallbacks';
 import type { Locale } from '@/lib/i18n/locale';
 import dynamic from 'next/dynamic';
 import { useMemo, useCallback, useEffect, useState } from 'react';
@@ -119,7 +120,7 @@ const HomeComponent: FC<{
     trustedBy: { eyebrow: string; pause: string; resume: string };
     [section: string]: any;
   };
-  comparisons?: any[];
+  comparisons?: Comparison[];
   testimonials?: any[];
   portfolioProjects?: ATGalleryProject[];
   servicesAndPrices: React.ReactNode;
@@ -176,10 +177,8 @@ const HomeComponent: FC<{
         </div>
 
         {/* ── Below-the-fold (lazy) ── */}
-        <div className="atelier-theme atelier-home" style={{ background: 'var(--at-bg)', color: 'var(--at-ink)' }}>
-          <BeforeAfter lang={lang} dictionary={dictionary.beforeAfter || dictionary} comparisons={comparisons} />
-        </div>
-        <ATQuotes dictionary={dictionary.atelier} testimonials={testimonials} lang={lang} />
+        <BeforeAfter lang={lang} dictionary={dictionary.beforeAfter || dictionary} comparisons={comparisons} />
+        {testimonials.length > 0 && <ATQuotes dictionary={dictionary.atelier} testimonials={testimonials} lang={lang} />}
 
         <div className="home-process home-wrap">
           <ProcessVideo {...film} />

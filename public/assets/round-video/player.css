@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ * Adapted from Telegram Web A RoundVideo.scss, 2026-12-30. See NOTICE.txt. */
+html, body { width: 100%; height: 100%; margin: 0; }
+body { display: grid; place-items: center; color: white; font: 600 14px/1 system-ui, sans-serif; }
+.RoundVideo { position: relative; width: min(100vw, 100vh); aspect-ratio: 1; }
+.video-wrapper, .progress, #play { position: absolute; inset: 0; border-radius: 50%; }
+.video-wrapper { overflow: hidden; display: grid; place-items: center; background: #0a0b0e; }
+video, .progress svg, #play { width: 100%; height: 100%; }
+video { object-fit: cover; }
+button, a { position: absolute; cursor: pointer; border: 0; padding: 0; color: inherit; display: grid; place-items: center; }
+button { background: rgb(10 11 14 / 74%); border-radius: 50%; }
+#play { background: transparent; }
+#play svg { padding: 16px; border-radius: 50%; background: rgb(0 0 0 / 40%); }
+.RoundVideo:not(.paused) #play svg, .RoundVideo:not(.paused) .progress-thumb,
+.muted #wave, .RoundVideo:not(.muted) #muted { display: none; }
+#play:focus-visible, .progress:focus-visible, #audio:focus-visible, #info:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+.progress { pointer-events: none; touch-action: none; }
+.progress-circle, .progress-track { fill: transparent; stroke: white; stroke-linecap: round; stroke-width: 3; }
+.progress-track { stroke: rgb(0 0 0 / 26%); }
+.progress-circle { stroke-opacity: .9; }
+.progress-hit-area {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 40;
+  pointer-events: stroke;
+  cursor: pointer;
+  touch-action: none;
+}
+.progress-thumb { fill: white; }
+#time { position: absolute; bottom: 3%; left: 3%; border-radius: 18px; padding: 8px 11px; background: rgb(10 11 14 / 74%); font-variant-numeric: tabular-nums; }
+#audio, #info { width: 44px; height: 44px; }
+#audio { bottom: 1%; right: 1%; }
+#info { top: 1%; left: 1%; font-size: 19px; text-decoration: none; }
+#error { position: absolute; left: 15%; right: 15%; bottom: 25%; text-align: center; line-height: 1.35; pointer-events: none; }

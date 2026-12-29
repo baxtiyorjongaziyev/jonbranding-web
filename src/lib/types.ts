@@ -16,6 +16,8 @@ export interface Testimonial {
     audioUrl?: string;
     audioFileUrl?: string;
     videoFileUrl?: string;
+    durationSeconds?: number;
+    roundVideo?: boolean;
     rating?: number;
 }
 

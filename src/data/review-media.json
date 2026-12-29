@@ -1,0 +1,116 @@
+[
+  {
+    "id": "sherbek-muborak-davra",
+    "cover": "/images/testimonials/covers/sherbek-muborak-davra.jpg",
+    "video": "/videos/testimonials/sherbek-muborak-davra.mp4",
+    "seconds": 120,
+    "round": true,
+    "assetHash": "f0306afd5cebed46b6104641e5dd599a6bff22d7"
+  },
+  {
+    "id": "qadoq-patent",
+    "cover": "/images/testimonials/covers/qadoq-patent.webp",
+    "video": "/videos/testimonials/qadoq-patent.mp4",
+    "seconds": 26,
+    "round": true,
+    "assetHash": "0d751c40f10ed0ffcf13717a047e926846be4516"
+  },
+  {
+    "id": "testimonial-ibrohimjon-mahammadjonov",
+    "cover": "/images/testimonials/den-aroma.webp",
+    "video": "/videos/testimonials/den-aroma.mp4",
+    "seconds": 60,
+    "round": false,
+    "vimeo": "1141138719"
+  },
+  {
+    "id": "xoyvHeR9LWL6lxpNWJ0sai",
+    "cover": "/images/testimonials/hikmatulloh-toxirov-cover.webp",
+    "video": "/videos/testimonials/almaz-shoes.mp4",
+    "seconds": 90,
+    "round": false,
+    "vimeo": "1205182267"
+  },
+  {
+    "id": "testimonial-sherzod-beknazarov",
+    "cover": "/images/testimonials/sherzod-beknazarov.webp",
+    "video": "/videos/testimonials/sherzod-beknazarov.mp4",
+    "seconds": 18,
+    "round": false,
+    "vimeo": "1109892890"
+  },
+  {
+    "id": "testimonial-sherzodbek-jumanov",
+    "cover": "/images/testimonials/covers/sherzodbek-jumanov.webp",
+    "video": "/videos/testimonials/sherzodbek-jumanov.mp4",
+    "seconds": 31,
+    "round": true,
+    "originalFile": "file-9c82977e0329b51d87d43b9c818fdf6df3e32d6c-mp4",
+    "assetHash": "2421becfd6567700399098718bd6a5cf069b0c64"
+  },
+  {
+    "id": "testimonial-umidjon-rahimov",
+    "cover": "/images/testimonials/covers/umidjon-velzo.webp",
+    "video": "/videos/testimonials/umidjon-velzo.mp4",
+    "seconds": 44,
+    "round": false,
+    "originalFile": "file-34be83a44f2591be45667ff16d6ccad6ac8337fc-mp4",
+    "assetHash": "a70676243d96c7285738bbd106d62ef494e8a751"
+  },
+  {
+    "id": "testimonial-ramziddin",
+    "cover": "/images/testimonials/covers/ramziddin-arfadel.webp",
+    "video": "/videos/testimonials/ramziddin-arfadel.mp4",
+    "seconds": 52,
+    "round": true,
+    "originalFile": "file-3416aafef6b79d4b1ff3dbc3e3d49797f5b209bc-mp4",
+    "assetHash": "eb3339c6dc7634481f93a0877009f224c0a0b0ce"
+  },
+  {
+    "id": "testimonial-tulqin-xolmirzayev",
+    "cover": "/images/testimonials/covers/tulqin-xolmirzayev.jpg",
+    "video": "/videos/testimonials/tulqin-xolmirzayev.mp4",
+    "seconds": 21,
+    "round": true,
+    "originalFile": "file-0ec03f9ae603024e9a518f2d5862dd13bca0c94b-mp4",
+    "assetHash": "7b6af8ece6bb0babdd04ec317643d8c48693a8d3"
+  },
+  {
+    "id": "testimonial-xoshimboy-usmanov",
+    "cover": "/images/testimonials/covers/xoshimboy-usmanov.webp",
+    "video": "/videos/testimonials/xoshimboy-usmanov.mp4",
+    "seconds": 13,
+    "round": true,
+    "originalFile": "file-466282e54c0b5390428160627252916364f518ca-mp4",
+    "assetHash": "8d66b09251f7f69661f7072ddcd24ec168390e36"
+  },
+  {
+    "id": "testimonial-javohir-haqberdiyev",
+    "cover": "/images/testimonials/covers/javohir-haqberdiyev.jpg",
+    "audio": "/audio/javohir-haqberdiyev.ogg",
+    "originalFile": "file-6c2ecb166abeef56ceeff6c36e684a57e64eab62-ogg",
+    "assetHash": "55cf68e4d5e2af7149d995db8c05b0c3843f61d6"
+  },
+  {
+    "id": "testimonial-sevara-holmanova",
+    "cover": "https://cdn.sanity.io/images/h6ymmj0v/production/242f0e3f3693f27e8dff5782cf43b8179001a839-1280x720.jpg",
+    "audio": "/audio/sevara-holmanova.ogg",
+    "originalFile": "file-05c1b64b400eb72d87d6427fa509a23d35f4dd79-ogg"
+  },
+  {
+    "id": "testimonial-saltanat-axmedova",
+    "cover": "https://cdn.sanity.io/images/h6ymmj0v/production/773eaa60bd90b453ad2578dff7358ba13b2e1564-1600x900.jpg",
+    "audio": "/audio/saltanat-axmedova.ogg",
+    "originalFile": "file-8454bc365511553933ebe450afbd46f3e3384a51-ogg"
+  },
+  {
+    "id": "testimonial-nodirbek",
+    "cover": "/images/testimonials/covers/nodirbek.jpg",
+    "assetHash": "06656e82f7c7a705bb0242b1fdc52e9ac4d77799"
+  },
+  {
+    "id": "mohim-pardalari",
+    "cover": "/images/testimonials/covers/mohim-pardalari.jpg",
+    "assetHash": "6a8c7e92bf1c89d3cf6ca820e08d74f73d7342a4"
+  }
+]
