@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { fetchPortfolioList } from '@/lib/data/portfolio';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
+import { blogDates } from '@/lib/blog-publication';
 import { getAllPostSlugs } from '@/lib/blog-posts';
 import { solutionPath, solutionSlugs } from '@/lib/solutions/catalog';
 import {
@@ -73,8 +74,7 @@ async function getSanityBlogEntries(): Promise<MetadataRoute.Sitemap> {
       `*[_type == "post" && !(_id in path("drafts.**")) && defined(slug.current)] {
       "slug": slug.current,
       "lang": language,
-      publishedAt,
-      "updatedAt": _updatedAt
+      ${blogDates}
     }`,
       {},
       { tags: [SANITY_TAGS.all, SANITY_TAGS.post] },

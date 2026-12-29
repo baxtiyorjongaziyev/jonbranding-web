@@ -1,110 +1,47 @@
-// src/posts/{lang}/*.md → Sanity `post` hujjatlari (bir martalik ko'chirish).
-// Ishga tushirish: node scripts/migrate-blog-to-sanity.mts            (dry-run: faqat hisobot)
-//                  SANITY_TOKEN=... node scripts/migrate-blog-to-sanity.mts --write
-// Idempotent: _id = md-{lang}-{slug}, createIfNotExists — Studio'da tahrirlangan maqola qayta yozilmaydi.
-// GitHub Actions: .github/workflows/migrate-to-sanity.yml (SANITY_TOKEN secret bilan).
-import fs from 'node:fs';
-import path from 'node:path';
-import { load as loadYaml } from 'js-yaml';
+// Manual transfer of already published articles. Run through the existing
+// Sanity workflow, or preview locally with node --import tsx scripts/migrate-blog-to-sanity.mts.
+import assert from 'node:assert/strict';
 import { createClient } from '@sanity/client';
-import { markdownToPortableText } from '../src/lib/blog-autopilot/portable-text.ts';
+import { imageUrls, missingPosts, publishedArticles } from './lib/published-blog.mts';
 
-const WRITE = process.argv.includes('--write');
-const root = path.resolve('src/posts');
-const LANGS = ['uz', 'ru', 'en', 'zh'] as const;
-
-type Doc = {
-  _id: string;
-  _type: 'post';
-  title: string;
-  slug: { _type: 'slug'; current: string };
-  language: string;
-  description: string;
-  author: string;
-  publishedAt?: string;
-  content: unknown[];
-  keywords: string[];
-};
-
-function parse(file: string): { data: Record<string, unknown>; body: string } {
-  const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-  if (!text.startsWith('---')) return { data: {}, body: text };
-  const end = text.indexOf('\n---', 3);
-  const data = (loadYaml(text.slice(3, end)) ?? {}) as Record<string, unknown>;
-  return { data, body: text.slice(end).replace(/^\n---\n?/, '') };
-}
-
-const str = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : typeof v === 'string' ? v.trim() : '');
-
-const docs: Doc[] = [];
-const warnings: string[] = [];
-for (const lang of LANGS) {
-  const dir = path.join(root, lang);
-  if (!fs.existsSync(dir)) continue;
-  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
-    const slug = file.slice(0, -3);
-    const { data, body } = parse(path.join(dir, file));
-    const content = markdownToPortableText(body);
-    const date = str(data.date);
-    const doc: Doc = {
-      _id: `md-${lang}-${slug}`,
-      _type: 'post',
-      title: str(data.title),
-      slug: { _type: 'slug', current: slug },
-      language: lang,
-      description: str(data.description),
-      author: str(data.author) || 'Baxtiyorjon Gaziyev',
-      publishedAt: /^\d{4}-\d{2}-\d{2}/.test(date) ? `${date.slice(0, 10)}T09:00:00+05:00` : undefined,
-      content,
-      keywords: [],
-    };
-    if (!doc.title) warnings.push(`${lang}/${slug}: sarlavha yo'q`);
-    if (doc.description.length < 70) warnings.push(`${lang}/${slug}: tavsif ${doc.description.length} belgi (<70)`);
-    if (!content.length) warnings.push(`${lang}/${slug}: matn bo'sh`);
-    docs.push(doc);
-  }
-}
-
-const perLang = Object.fromEntries(LANGS.map((l) => [l, docs.filter((d) => d.language === l).length]));
-const blocks = docs.reduce((n, d) => n + d.content.length, 0);
-console.log(`Maqolalar: ${docs.length} ${JSON.stringify(perLang)}, bloklar: ${blocks}`);
-for (const w of warnings) console.log(`  ogohlantirish: ${w}`);
-
-if (!WRITE) {
-  console.log('Dry-run: Sanity\'ga hech narsa yozilmadi. Yozish uchun --write.');
-  process.exit(0);
-}
-
+const write = process.argv.includes('--write');
 const token = process.env.SANITY_TOKEN;
-if (!token) throw new Error('SANITY_TOKEN kerak');
+if (write && (!token || (process.env.GITHUB_ACTIONS && process.env.GITHUB_REF !== 'refs/heads/main'))) {
+  throw Error('A reviewed main branch and an authorized token are required');
+}
 const client = createClient({
   projectId: process.env.SANITY_PROJECT_ID || 'h6ymmj0v',
   dataset: process.env.SANITY_DATASET || 'production',
-  apiVersion: '2024-01-01',
-  token,
-  useCdn: false,
+  apiVersion: '2025-06-15', useCdn: false, perspective: 'raw', token,
 });
+const snapshot = await client.fetch(`{
+  "posts": *[_type == "post"]{_id, language, "slug": slug.current},
+  "covers": *[_type == "blogCover" && !(_id in path("drafts.**")) && defined(coverImage.asset)]{
+    "slug": slug.current, "asset": coverImage.asset._ref
+  },
+  "images": *[_type == "sanity.imageAsset" && url in $imageUrls]{_id, url}
+}`, { imageUrls });
+const pending = missingPosts(snapshot);
+const bytes = Buffer.byteLength(JSON.stringify(pending));
+console.info('CMS content preflight', JSON.stringify({
+  mode: write ? 'write' : 'dry-run', source: publishedArticles.length, pending: pending.length,
+  preserved: publishedArticles.length - pending.length,
+  images: pending.filter(p => p.coverImage || p.image).length, bytes,
+}));
+for (const post of pending) console.info('Published source', post.language, post.slug.current);
+if (!write || !pending.length) process.exit(0);
 
-// Bir xil slug+til Sanity'da (masalan blog avtomati yozgan) allaqachon bo'lsa — tegmaymiz.
-const existing = new Set(
-  await client.fetch<string[]>(`*[_type == "post" && defined(slug.current)]{ "k": coalesce(language, "uz") + ":" + slug.current }.k`),
-);
-let created = 0;
-let skipped = 0;
-for (const doc of docs) {
-  const k = `${doc.language}:${doc.slug.current}`;
-  if (existing.has(k)) {
-    const owner = await client.fetch<string | null>(`*[_type == "post" && slug.current == $s && coalesce(language,"uz") == $l][0]._id`, {
-      s: doc.slug.current,
-      l: doc.language,
-    });
-    if (owner !== doc._id) {
-      skipped++;
-      console.log(`  o'tkazildi (Sanity'da boshqa hujjat bor): ${k} → ${owner}`);
-      continue;
-    }
+if (bytes > 3500000) throw Error('Transfer exceeds the single transaction limit');
+const tx = client.transaction();
+for (const post of pending) tx.create(post);
+await tx.commit({ visibility: 'sync' });
+
+const rows = await client.fetch(`*[_type == "post" && _id in $ids]`, { ids: pending.map(p => p._id) });
+for (const post of pending) {
+  const found = rows.find((row: { _id: string }) => row._id === post._id);
+  assert.ok(found, 'Missing article ' + post._id);
+  for (const [key, value] of Object.entries(post)) {
+    assert.deepEqual(found[key], value, 'Published field mismatch ' + post._id + '/' + key);
   }
-  const res = await client.createIfNotExists(doc);
-  if (res._rev && res._id === doc._id) created++;
 }
-console.log(`Yozildi/mavjud: ${created}, o'tkazildi: ${skipped}`);
+console.info('Verified documents', JSON.stringify({ articles: rows.length }));

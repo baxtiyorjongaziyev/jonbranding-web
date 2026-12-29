@@ -5,6 +5,7 @@ import { locales, type Locale } from '@/lib/i18n/locale';
 import { SITE_URL } from '@/lib/seo';
 import { logger } from '@/lib/logger';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
+import { blogDates } from '@/lib/blog-publication';
 
 type SanityFeedPost = {
   slug?: string;
@@ -42,8 +43,7 @@ export async function GET(request: NextRequest) {
         "lang": language,
         title,
         description,
-        publishedAt,
-        "updatedAt": _updatedAt,
+        ${blogDates},
         author
       }`,
       { targetLocales },

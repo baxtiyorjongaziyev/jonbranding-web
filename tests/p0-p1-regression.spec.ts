@@ -256,3 +256,48 @@ test.describe('Telegram video message touch controls', () => {
     await expect(frame).toHaveCount(0, { timeout: 3000 });
   });
 });
+
+for (const section of ['oldin-keyin', 'home-inquiry']) {
+  test(`direct mobile link to #${section} reaches its streamed section`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+    await page.goto(`${baseUrl}/#${section}`, { waitUntil: 'domcontentloaded' });
+    const target = page.locator(`.jon-home #${section}`);
+    await expect(target).toBeInViewport({ ratio: 0.4 });
+    await expect.poll(() => target.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThan(44);
+    await page.mouse.wheel(0, -5000);
+    await expect(target).not.toBeInViewport();
+  });
+}
+
+test.describe('Mobile project comparisons', () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
+
+  test('the comparison stays reachable after layout and swipe', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'The swipe uses Chromium touch input.');
+    await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+    await page.goto(`${baseUrl}/#oldin-keyin`, { waitUntil: 'domcontentloaded' });
+    const section = page.locator('#do-posle');
+    const picker = section.locator('.ba-picker button');
+    await expect(picker.last()).toBeInViewport();
+    await picker.last().tap();
+    const tabs = section.locator('[role="tab"]');
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await picker.first().tap();
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+
+    const frame = section.locator('.ba-frame').first();
+    await expect(frame).toBeInViewport({ ratio: 0.9 });
+    const rect = await frame.boundingBox();
+    if (!rect) throw new Error('Missing comparison artwork');
+    const input = await page.context().newCDPSession(page);
+    for (let i = 0; i <= 6; i++) {
+      await input.send('Input.dispatchTouchEvent', {
+        type: i ? 'touchMove' : 'touchStart',
+        touchPoints: [{ x: rect.x + rect.width * (0.8 - i / 10), y: rect.y + rect.height / 2 }],
+      });
+    }
+    await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  });
+});

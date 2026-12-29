@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
+import { blogDates } from '@/lib/blog-publication';
 import { safeJsonStringify } from '@/lib/security';
 import { translatedBlogSlug } from '@/lib/i18n/blog-slugs';
 import solutionLabels from '@/locales/solutions/ui.json';
@@ -45,8 +46,7 @@ type Props = { params: Promise<{ lang: string; slug: string }> };
 
 const fetchSanityPost = cache(async (slug: string, lang: Locale) => {
   const query = `*[_type == "post" && !(_id in path("drafts.**")) && slug.current == $slug && language == $lang][0] {
-    title, description, "image": image.asset->url, "generatedCover": coverImage.asset->url, publishedAt,
-    "updatedAt": _updatedAt, content, author, keywords,
+    title, description, "image": image.asset->url, "generatedCover": coverImage.asset->url, ${blogDates}, content, author, keywords,
     sources[]{title, url, publisher},
     faq[]{question, answer}, relatedService
   }`;
@@ -260,6 +260,7 @@ export default async function BlogPostPage(props: Props) {
   const hasNamingChecklist = slug === 'kuchli-brend-nomini-tanlash-uchun-7-qoida';
   const magnetKind = articleMagnet({ slug, title: post.title, relatedService: post.relatedService });
   const splitBody = magnetKind !== null && !hasNamingChecklist;
+  const tableLayout = slug === 'dokonga-nom-tanlash' ? '[&_table]:my-6 [&_table]:w-full [&_table]:min-w-0 [&_table]:table-fixed [&_th:first-child]:w-[64%] [&_th]:text-left [&_td]:border [&_th]:border [&_td]:p-2 [&_th]:p-2 [&_table]:text-base [&_table]:[overflow-wrap:anywhere]' : undefined;
   const contentParts = post.content
     ? (splitBody ? splitBlocksAtHeading(post.content) : [post.content]).filter((part) => part.length > 0)
     : [];
@@ -324,8 +325,10 @@ export default async function BlogPostPage(props: Props) {
         {contentParts.map((part, index) => (
           <Fragment key={index}>
             {index > 0 && magnet}
-            <div className="prose prose-lg max-w-none [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#0A0B0E] [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-[#0A0B0E] [&_p]:text-slate-700 [&_p]:leading-relaxed [&_p]:mb-4 [&_blockquote]:rounded-xl [&_blockquote]:border [&_blockquote]:border-slate-200 [&_blockquote]:bg-slate-50/70 [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:italic [&_blockquote]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]">
-              <ArticleBody value={part} lang={safeLang} />
+            <div className={tableLayout}>
+              <div className="prose prose-lg max-w-none [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#0A0B0E] [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-[#0A0B0E] [&_p]:text-slate-700 [&_p]:leading-relaxed [&_p]:mb-4 [&_blockquote]:rounded-xl [&_blockquote]:border [&_blockquote]:border-slate-200 [&_blockquote]:bg-slate-50/70 [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:italic [&_blockquote]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]">
+                <ArticleBody value={part} lang={safeLang} />
+              </div>
             </div>
           </Fragment>
         ))}
@@ -333,7 +336,7 @@ export default async function BlogPostPage(props: Props) {
         {htmlParts.map((part, index) => (
           <Fragment key={index}>
             {index > 0 && magnet}
-            <div className={slug === 'dokonga-nom-tanlash' ? '[&_table]:my-6 [&_table]:w-full [&_table]:table-fixed [&_th:first-child]:w-[64%] [&_th]:text-left [&_td]:border [&_th]:border [&_td]:p-2 [&_th]:p-2 [&_table]:text-base [&_table]:[overflow-wrap:anywhere]' : undefined}>
+            <div className={tableLayout}>
               <div
                 className="prose prose-lg max-w-none [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#0A0B0E] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0A0B0E] [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:text-slate-700 [&_li]:text-slate-700 [&_strong]:text-[#0A0B0E] [&_a]:text-[#2554FF]"
                 dangerouslySetInnerHTML={{ __html: part }}

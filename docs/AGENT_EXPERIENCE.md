@@ -179,3 +179,15 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi** — Aylana chizig‘ini tez surib qo‘yib yuborgach, keyingi tegish ba’zan pauza yoki yopish tugmasiga yetmaydi. Oddiy bosish va sekin harakat ishlaydi.
 - **Saboq** — Chromium tez surishni sahifani inersiya bilan aylantirish sifatida davom ettirishi mumkin. Faqat aylana chizig‘ida bir barmoq bilan vaqtni surayotgan paytda `touchmove` uchun brauzerning standart amalini to‘xtating. Butun sahifadagi harakatni cheklamang.
 - **Dalil** — 375 px da brauzer `touchend` hodisasini uzatdi, `click` kelmadi. `tests/p0-p1-regression.spec.ts` dagi tez surish sinovi avval pauza tekshiruvida to‘xtadi. Tuzatish sinovida 320, 375, 430 va yotiq 812 px da vaqtni yarmiga, choragiga, boshiga va oxiriga o‘tkazish, pauza hamda yopish ishladi.
+
+## 2026-12-30 — Saytdagi maqola Studio’da yo‘q
+
+- **Belgi** — Maqola saytda ochiladi. Sanity’da sarlavhasi bo‘yicha topilmaydi. Eski ko‘chirish buyrug‘ida `ERR_MODULE_NOT_FOUND` chiqadi.
+- **Saboq** — Hujjatlar sonidan tashqari har bir til va manzil juftligini solishtiring. `@/` yo‘llari ishlatilgan modulni `node --import tsx` bilan ishga tushiring. Matn, jadval, asl havolalar, muqova hamda nashr sanasini tahrirlanadigan nusxaga solishtiring. Qoralama bo‘lsa uning ustidan yozmang.
+- **Dalil** — Saytdagi 109 ta Markdown yozuvidan 97 tasi Sanity bilan mos edi. Uchta maqolaning to‘rt tildagi 12 ta nusxasi faqat saytda edi. Dastlabki skript `portable-text.ts` ichidagi `@/lib` yo‘lini topmadi. Yangi sinov 12 yozuvning barchasida matnlar, havolalar va jadval kataklarini tekshiradi.
+
+### 2026-12-30 — Bo‘lim havolasi sahifa boshida qolishi
+
+- **Belgi** — Telefonda `/#oldin-keyin` yoki `/#home-inquiry` ni yangi oynada ochganda manzil to‘g‘ri, lekin sahifa tepasida qoladi. Keyingi bosishda ishlaydi.
+- **Saboq** — Brauzer manzilni tekshirganida oqimda kelayotgan bo‘lim hali yashirin bo‘lishi mumkin. Bo‘lim ochilib, galereya balandligi aniqlangach dastlabki manzilga to‘g‘rilang. Foydalanuvchi sahifani boshqara boshlagan zahoti kuzatishni to‘xtating.
+- **Dalil** — 375 px sinovda ikkala manzil uchun ham dastlab `scrollY=0` edi. Tuzatishdan so‘ng ikkala bo‘lim ham yuqoridan 192 px joyda ochildi. `tests/p0-p1-regression.spec.ts` ikkala havolani ham yangi sahifada sinaydi.
