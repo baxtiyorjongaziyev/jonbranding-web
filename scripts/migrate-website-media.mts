@@ -10,6 +10,15 @@ import { reportUsage } from './lib/sanity-usage.mts';
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const media = json('src/data/review-media.json');
 const pairs = json('src/data/comparisons.json');
+const approved = json('scripts/lib/reviewed-media-sha256.json');
+function approvedBytes(path: string) {
+  if (!Object.hasOwn(approved, path)) throw Error('Unapproved asset path');
+  const bytes = readFileSync('public' + path);
+  if (!bytes.length || createHash('sha256').update(bytes).digest('hex') !== approved[path]) {
+    throw Error('Approved media changed');
+  }
+  return bytes;
+}
 const languages = ['uz', 'ru', 'en', 'zh'];
 const dict = Object.fromEntries(languages.map(lang => [lang, json('src/locales/' + lang + '.json')]));
 const translations = (get: (dictionary: any) => string) =>
@@ -41,7 +50,18 @@ if (settings?.reviewsManaged && settings?.comparisonsManaged) {
   console.info('CMS transfer already complete. Edits and removals preserved.');
   process.exit(0);
 }
-if (existing.some(r => r.hasDraft)) throw Error('Draft present in the transfer set. Review it before continuing.');
+// Referenced projects are read-only. Never promote unpublished content or
+// modify a record being edited. Existing published rows have local defaults.
+const drafts = new Set(existing.filter(r => r.hasDraft).map(row => row._id.slice('drafts.'.length)));
+const targets = [settingsId, ...media.map(m => m.id), ...pairs.map(p => p._id)];
+const editing = targets.filter(id => drafts.has(id));
+console.info('Draft preflight', {
+  readOnly: drafts.size - editing.length, protected: editing.length,
+  settings: drafts.has(settingsId), unpublished: editing.filter(id => !records.has(id)).length,
+});
+if (drafts.has(settingsId) || editing.some(id => !records.has(id))) {
+  throw Error('Draft present for an unpublished record or settings. No changes made.');
+}
 if (settings?.comparisonsManaged || settings?.reviewsManaged) throw Error('Partial migration detected');
 if (settings && settings._type !== settingsId) throw Error('Unexpected settings type');
 const added = new Map([
@@ -55,10 +75,7 @@ for (const item of media) {
   if (added.has(item.id) ? record : record?._type !== 'testimonial') throw Error('Unexpected testimonial set');
   if (item.originalFile && record?.fileId !== item.originalFile) throw Error('Testimonial media changed');
   for (const path of [item.video, item.audio].filter(Boolean)) {
-    const bytes = readFileSync('public' + path);
-    if (!bytes.length || (item.originalFile && !item.originalFile.includes(createHash('sha1').update(bytes).digest('hex')))) {
-      throw Error('Local and uploaded media differ');
-    }
+    approvedBytes(path);
   }
 }
 for (const pair of pairs) {
@@ -87,8 +104,7 @@ for (const [file, expected] of [
     reused.add(expected);
   } else {
     if (!/^\/images\/[a-z0-9/-]+\.(?:jpg|webp)$/.test(file)) throw Error('Invalid approved asset path');
-    const bytes = readFileSync('public' + file);
-    if (expected !== createHash('sha1').update(bytes).digest('hex')) throw Error('Cover changed since review');
+    approvedBytes(file);
     pending.set(file, expected);
   }
 }
@@ -103,7 +119,7 @@ console.info('Reviewed media', { mode: write ? 'write' : 'dry-run', newReviews: 
 if (!write) process.exit(0);
 
 for (const [path, hash] of uploads) {
-  const asset = await client.assets.upload('image', readFileSync('public' + path), {
+  const asset = await client.assets.upload('image', approvedBytes(path), {
     filename: basename(path), extract: ['lqip'],
   });
   if (asset.sha1hash !== hash) throw Error('Uploaded asset integrity failure');
@@ -119,6 +135,7 @@ function image(file: string, expected?: string) {
 
 const tx = client.transaction();
 function save(id: string, type: string, fields: Record<string, unknown>) {
+  if (drafts.has(id)) return;
   const old = records.get(id);
   if (old) {
     tx.patch(id, patch => patch.ifRevisionId(old._rev).setIfMissing(fields));

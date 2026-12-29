@@ -184,10 +184,19 @@ progress.setAttribute('aria-label', params.get('seek') || '↔');
 circle.setAttribute('stroke-dasharray', String(PROGRESS_CIRCUMFERENCE));
 draw(0);
 sync();
+// Never pass a URL received from the host directly to a media element.
+// Compose it from an immutable origin and one validated file name.
 const src = params.get('src') || '';
-if (/^\/videos\/testimonials\/[a-z0-9-]+\.mp4$/.test(src)
-    || /^https:\/\/cdn\.sanity\.io\/files\/h6ymmj0v\/production\/[a-zA-Z0-9_-]+\.(mp4|webm|mov)$/.test(src)) {
-  player.src = src;
+const local = /^\/videos\/testimonials\/([a-z0-9-]+\.mp4)$/.exec(src);
+const upload = /^https:\/\/cdn\.sanity\.io\/files\/h6ymmj0v\/production\/([a-zA-Z0-9_-]+\.(?:mp4|webm|mov))$/.exec(src);
+if (local) {
+  player.src = '/videos/testimonials/' + encodeURIComponent(local[1]);
   play();
+} else if (upload) {
+  player.src = 'https://cdn.sanity.io/files/h6ymmj0v/production/' + encodeURIComponent(upload[1]);
+  play();
+} else {
+  error.textContent = params.get('retry') || '↻';
+  error.hidden = false;
 }
 window.addEventListener('pagehide', () => player.pause());

@@ -1,3 +1,10 @@
+## 2026-12-30 — Aylana pleyer va Sanity ko‘chirish tekshiruvi
+
+- Pleyer mahalliy va Sanity fayl nomlarini tekshiradi. Media manzili tasdiqlangan katalog va kodlangan fayl nomidan tuziladi.
+- Media manbalari uchun SHA-256 ro‘yxati qo‘shildi. Sanity fayl identifikatorlari faqat mavjud resursni topish uchun ishlatiladi.
+- Qoralamasi bor loyiha faqat e’lon qilingan havola orqali o‘qiladi. Tahrirdagi yozuvga tegilmaydi. Yangi ID to‘qnashuvi va sozlamalardagi qoralama yozishni to‘xtatadi.
+- Mahalliy verify:fast va verify 1 649 testdan o‘tdi. ESLint va yozishsiz tekshiruv 15 sharh, 8 juftlik va 14 ta mahalliy rasmni tasdiqladi. GitHub tekshiruvi qayta ishga tushiriladi.
+
 ## 2026-12-30 — Mobil tanlash
 
 - 183 ta faylda 1649 test, i18n va muvofiqlik sinovlari o‘tdi. To‘liq tekshiruvda mobil surish funksiyasining yopuvchi qavsi topildi va tuzatildi. TypeScript qayta tekshirildi.
