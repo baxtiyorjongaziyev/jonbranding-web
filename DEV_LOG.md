@@ -1,3 +1,9 @@
+## 2026-12-30 — Halqani tez surganingizdan keyingi birinchi tegish
+
+- 375 px mobil Chromium’da tez surilgach, keyingi tegish pauza va yopish tugmalarida ishlamay qoldi. 220 ms ushlab sekin qo‘yib yuborganda nuqson takrorlanmadi. Tez surishda `touchend` bor, `click` yo‘q edi. Faqat ijro halqasida bitta barmoq bilan harakat qilganda inersiya to‘xtatildi. Sahifadagi boshqa tegishlar o‘zgarmadi.
+- 320, 375, 430 va yotiq 812 px da to‘rt tilda tez surish, pauza, qayta surish va yopish sinovlari o‘tdi. Ushbu holat uchun yangi brauzer testi avval xato berdi. Tuzatishdan so‘ng ketma-ket uch marta ishladi. 12/12 mahalliy brauzer sinovi va 32/32 yo‘naltirish sinovi o‘tdi.
+- Saytda pleyer fayllari 30 kun keshlanadi. Avvalroq kirgan mehmonlar ham yangi boshqaruvni olishi uchun HTML, JS va CSS manzillariga faylga mos versiya qo‘shildi. `src/proxy.test.ts` manzillar faylga mosligini tekshiradi. GitHub Code Scanning 137 holati `fixed` bo‘ldi.
+
 ## 2026-12-30 — Slaydlar uchun faqat o‘qiydigan tekshiruv
 
 - #593 da GitHub Code Scanning 137 bir martalik tayyorlash skriptining tarmoqdan olingan rasmni diskka yozishini belgiladi. Tasdiqlangan rasmlar allaqachon loyihada. Endi tekshiruvchi ularni Sanity’dagi ochiq manba bilan faqat solishtiradi. Mahalliy rasm yoki ro‘yxatni qayta yozmaydi. Yangi Sanity rasmi eski nusxani ishlatmaydi.

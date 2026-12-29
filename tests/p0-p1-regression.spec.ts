@@ -216,3 +216,43 @@ test('Telegram message loads on demand and its ring accepts keyboard seeking', a
   await expect(frame).toHaveCount(0);
   await expect(open).toBeFocused();
 });
+
+test.describe('Telegram video message touch controls', () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
+
+  test('a quick seek still lets the first tap pause or close', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'The swipe uses Chromium touch input.');
+    await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+    await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+    await page.locator('.review-round-cover').first().tap();
+    const frame = page.locator('.review-round-frame');
+    const player = frame.contentFrame();
+    const video = player.locator('video');
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+    const pad = await player.getByRole('slider').boundingBox();
+    if (!pad) throw new Error('Missing seek ring');
+    const input = await page.context().newCDPSession(page);
+    const swipe = async (from: number, to: number) => {
+      for (let step = 0; step <= 12; step++) {
+        const angle = (from + (to - from) * step / 12) * Math.PI * 2;
+        const x = pad.x + pad.width * (0.5 + Math.sin(angle) * 0.465);
+        const y = pad.y + pad.height * (0.5 - Math.cos(angle) * 0.465);
+        await input.send('Input.dispatchTouchEvent', {
+          type: step ? 'touchMove' : 'touchStart',
+          touchPoints: [{ x, y }],
+        });
+      }
+      await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      const fraction = () => video.evaluate((v: HTMLVideoElement) => v.currentTime / v.duration);
+      await expect.poll(async () => Math.abs(await fraction() - to)).toBeLessThan(0.04);
+    };
+    await swipe(0.2, 0.5);
+    await expect(video).toHaveJSProperty('paused', false);
+    await player.locator('#play').tap();
+    await expect(video).toHaveJSProperty('paused', true, { timeout: 3000 });
+    await swipe(0.5, 0.25);
+    await expect(video).toHaveJSProperty('paused', true);
+    await page.locator('dialog[open] > div > button').tap();
+    await expect(frame).toHaveCount(0, { timeout: 3000 });
+  });
+});

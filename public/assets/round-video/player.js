@@ -141,6 +141,13 @@ function move(event) {
   if (!player.seeking) player.currentTime = getSeekTime(player, state.progress);
 }
 
+// On a fast ring swipe Chromium can treat the release as momentum scrolling
+// and swallow the next tap, even outside the frame. Only claim a single
+// touch while dragging the ring. Leave other gestures to the browser.
+progress.addEventListener('touchmove', (event) => {
+  if (drag && event.touches.length === 1 && event.cancelable) event.preventDefault();
+}, { passive: false });
+
 progress.addEventListener('pointermove', move);
 function finish(event) {
   if (!drag || event.pointerId !== drag.pointerId) return;

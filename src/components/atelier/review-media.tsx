@@ -142,7 +142,7 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
             ref={frame}
             className="review-round-frame"
             title={active.name}
-            src={`/assets/round-video/player.html#${new URLSearchParams({ ...controls, lang, src: file })}`}
+            src={`/assets/round-video/player.html?v=f76363829a#${new URLSearchParams({ ...controls, lang, src: file })}`}
             allow="autoplay"
             referrerPolicy="no-referrer"
           />
