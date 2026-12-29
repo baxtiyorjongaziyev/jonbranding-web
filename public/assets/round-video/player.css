@@ -4,15 +4,37 @@ html, body { width: 100%; height: 100%; margin: 0; }
 body { display: grid; place-items: center; color: white; font: 600 14px/1 system-ui, sans-serif; }
 .RoundVideo { position: relative; width: min(100vw, 100vh); aspect-ratio: 1; }
 .video-wrapper, .progress, #play { position: absolute; inset: 0; border-radius: 50%; }
-.video-wrapper { overflow: hidden; display: grid; place-items: center; background: #0a0b0e; }
+.video-wrapper { overflow: hidden; display: grid; place-items: center; background: rgb(10 11 14 / 22%); }
 video, .progress svg, #play { width: 100%; height: 100%; }
-video { object-fit: cover; }
+/* The host draws its cached thumbnail underneath the transparent frame. */
+video { object-fit: cover; opacity: 0; }
+.has-frame video { opacity: 1; }
 button, a { position: absolute; cursor: pointer; border: 0; padding: 0; color: inherit; display: grid; place-items: center; }
 button { background: rgb(10 11 14 / 74%); border-radius: 50%; }
 #play { background: transparent; }
 #play svg { padding: 16px; border-radius: 50%; background: rgb(0 0 0 / 40%); }
 .RoundVideo:not(.paused) #play svg, .RoundVideo:not(.paused) .progress-thumb,
 .muted #wave, .RoundVideo:not(.muted) #muted { display: none; }
+[aria-busy="true"] #play::before, [aria-busy="true"] #play::after {
+  content: "";
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgb(10 11 14 / 48%);
+}
+[aria-busy="true"] #play::after {
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  border: 3px solid #fff;
+  border-right-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [aria-busy="true"] #play::after { animation: round-loading 850ms linear infinite; }
+}
+@keyframes round-loading { to { transform: rotate(1turn); } }
+.progress[aria-disabled="true"] { visibility: hidden; }
 #play:focus-visible, .progress:focus-visible, #audio:focus-visible, #info:focus-visible {
   outline: 3px solid #fff;
   outline-offset: -3px;
@@ -34,4 +56,4 @@ button { background: rgb(10 11 14 / 74%); border-radius: 50%; }
 #audio, #info { width: 44px; height: 44px; }
 #audio { bottom: 1%; right: 1%; }
 #info { top: 1%; left: 1%; font-size: 19px; text-decoration: none; }
-#error { position: absolute; left: 15%; right: 15%; bottom: 25%; text-align: center; line-height: 1.35; pointer-events: none; }
+#error { position: absolute; left: 15%; right: 15%; bottom: 25%; padding: 6px 10px; border-radius: 12px; background: rgb(10 11 14 / 78%); text-align: center; line-height: 1.35; pointer-events: none; }

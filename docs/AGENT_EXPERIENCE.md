@@ -174,6 +174,12 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Saboq** — Asoschi havolasini bosh sahifa bilan birga yuklang. JavaScript tayyor bo‘lguncha havola to‘g‘ridan-to‘g‘ri MP4 faylini ochadi. Keyin pleyer sahifa ichida ochiladi. To‘g‘ridan-to‘g‘ri havolasi bo‘lmagan sharh va taqqoslash tugmalarini o‘z bo‘limining hodisalari tayyor bo‘lganda ko‘rsating. Dastlabki HTML’da rasm joyini saqlang.
 - **Dalil** — 1366 px da birinchi bosish ikki marta javobsiz qoldi. Sahifa yuklangan paytda tugma hodisasi hali ulanmagan edi. Tuzatishdan so‘ng 390 va 1366 px da 45,87 soniyalik rolik birinchi urinishda ochildi. `tests/p0-p1-regression.spec.ts` havolani JavaScriptsiz, ijroni esa birinchi bosish va fokusni qaytarish bilan tekshiradi. #595 da `/#oldin-keyin` sinovi dastlab ketma-ket o‘n marta yiqildi. Jonli sahifada bosish hodisasi tinglovchidan oldin kelganini vaqt yozuvi ko‘rsatdi. Xuddi shu holat `/otzivlar` da skriptni 300 va 650 ms kechiktirganda takrorlandi. `media-controls.test.tsx` ikkala holatni tekshiradi. Tuzatishdan so‘ng mobil tanlash va surish 10/10 o‘tdi.
 
+## 2026-12-30 — Aylana video yuklanishidagi muqova
+
+- **Belgi** — Sekin tarmoqda mijozning muqovasini bosgandan keyin MP4 ochilguncha bo‘sh qora doira ko‘rinadi. Birinchi so‘rov xato qaytarsa, qayta bosish ham ishlamasligi mumkin.
+- **Saboq** — Kartochkadagi portretni ayni kadr va fokus bilan shaffof freym tagida saqlang. Videoni birinchi kadr yetib kelganda ko‘rsating. Xatodan keyin qayta yuklashni media xato holati bilan ham tekshiring. Harakatni kamaytirish sozlamasini hisobga oling.
+- **Dalil** — `tests/p0-p1-regression.spec.ts` da MP4 javobini ushlab turish hamda 503 dan so‘ng bir marta bosib qayta ochish tekshiriladi. 375 px da oltita va 1280 px da ikkita tanlangan muqova yuklanish vaqtida asl rasmlar bilan mos keldi.
+
 ## 2026-12-30 — Telegram videosida tez surish va pauza
 
 - **Belgi** — Aylana chizig‘ini tez surib qo‘yib yuborgach, keyingi tegish ba’zan pauza yoki yopish tugmasiga yetmaydi. Oddiy bosish va sekin harakat ishlaydi.

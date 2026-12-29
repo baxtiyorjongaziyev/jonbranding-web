@@ -47,6 +47,12 @@ describe('first action on streamed media', () => {
     expect(open).toBeEnabled();
     fireEvent.click(open);
     expect(dialog.showModal).toHaveBeenCalledOnce();
-    expect(container.querySelector('.review-round-frame')).toBeTruthy();
+    const still = container.querySelector('dialog .review-round-poster img');
+    expect(still).toHaveAttribute('src', open.querySelector('img')!.getAttribute('src'));
+    expect(container.querySelector('dialog .review-play')).toBeNull();
+    const frame = container.querySelector('.review-round-frame')!;
+    expect(frame.getAttribute('src')).not.toContain(encodeURIComponent(clip.cover));
+    fireEvent(dialog, new Event('close'));
+    expect(container.querySelector('.review-round-poster, .review-round-frame')).toBeNull();
   });
 });
