@@ -147,7 +147,7 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons })
             const dx = event.changedTouches[0].clientX - start.x;
             const dy = event.changedTouches[0].clientY - start.y;
             if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.8)) cycle(dx < 0 ? 1 : -1);
-          }
+          }}
           key={active.id}
           initial={reduced ? false : { opacity: .76 }}
           animate={{ opacity: 1 }}

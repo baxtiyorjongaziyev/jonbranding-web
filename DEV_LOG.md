@@ -1,3 +1,7 @@
+## 2026-12-30 — Mobil tanlash
+
+- 183 ta faylda 1649 test, i18n va muvofiqlik sinovlari o‘tdi. To‘liq tekshiruvda mobil surish funksiyasining yopuvchi qavsi topildi va tuzatildi. TypeScript qayta tekshirildi.
+
 ## 2026-12-30 — Telegram Web A, Oldin/Keyin va Sanity media
 
 - Aylana pleyer mustaqil HTML/CSS/JS sifatida qo‘shildi. Telegram Web A 5ccf8da8 dagi RoundVideo va useRoundVideoSeek moslashtirildi. GNU GPL v3, manba va o‘zgarishlar qaydi pleyer yonida. Qolgan to‘rtta video tik formatda qoldi.
