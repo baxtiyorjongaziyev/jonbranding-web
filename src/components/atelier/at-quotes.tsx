@@ -4,6 +4,7 @@ import { type FC, useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { useReducedMotion } from 'framer-motion';
+import { useClientReady } from '@/hooks/use-client-ready';
 import type { Testimonial } from '@/lib/types';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { ReviewEntries, ReviewVideos, reviewGroups } from './review-media';
@@ -26,6 +27,7 @@ export const ATQuotes: FC<ATQuotesProps> = ({
   testimonials: testimonialsProp,
   lang,
 }) => {
+  const ready = useClientReady();
   const [expanded, setExpanded] = useState(false);
   const rail = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -95,10 +97,10 @@ export const ATQuotes: FC<ATQuotesProps> = ({
         <h2 id="reviews-heading">{dictionary.quotes_title}</h2>
         {videos.length > 1 && (
           <div className="review-controls">
-            <button type="button" aria-label={dictionary.reviews_previous} onClick={() => move(-1)}>
+            <button type="button" disabled={!ready} aria-label={dictionary.reviews_previous} onClick={() => move(-1)}>
               <ArrowLeft size={22} aria-hidden="true" />
             </button>
-            <button type="button" aria-label={dictionary.reviews_next} onClick={() => move(1)}>
+            <button type="button" disabled={!ready} aria-label={dictionary.reviews_next} onClick={() => move(1)}>
               <ArrowRight size={22} aria-hidden="true" />
             </button>
           </div>
@@ -119,6 +121,7 @@ export const ATQuotes: FC<ATQuotesProps> = ({
         {reviews.length > 0 && videos.length > 0 && (
           <button
             type="button"
+            disabled={!ready}
             aria-expanded={expanded}
             aria-controls="written-reviews"
             className="home-work-link"

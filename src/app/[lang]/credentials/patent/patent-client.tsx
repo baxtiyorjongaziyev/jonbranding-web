@@ -1,7 +1,7 @@
 'use client';
 import { currentPrices } from '@/lib/sales-content/published';
 import { formatAmount } from '@/lib/sales-content/catalog';
-import { PHONE_DISPLAY, PHONE_TEL_HREF, TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 
 import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -28,6 +28,7 @@ function Point({ title, children, light }: { title: string; children: React.Reac
 }
 
 export default function PatentClient() {
+  const contacts = useSiteContacts();
   const [modalOpen, setModalOpen] = useState(false);
   const openModal = useCallback(() => setModalOpen(true), []);
   /** Kattalashtirilgan ma'lumotnoma (indeks `withLogo` ichida). */
@@ -301,14 +302,14 @@ export default function PatentClient() {
             </button>
             <a
               data-oisha-phone=""
-              href={PHONE_TEL_HREF}
+              href={contacts.phoneHref}
               className="rounded-full border px-7 py-3.5 text-sm font-medium transition-colors hover:bg-white hover:text-black"
               style={{ borderColor: 'rgba(255,255,255,.28)', color: '#fff' }}
             >
-              {PHONE_DISPLAY}
+              {contacts.phoneDisplay}
             </a>
             <a
-              href={TELEGRAM_CONTACT_URL}
+              href={contacts.telegramContactUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full border px-7 py-3.5 text-sm font-medium transition-colors hover:bg-white hover:text-black"

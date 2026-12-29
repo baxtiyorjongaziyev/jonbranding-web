@@ -1,4 +1,4 @@
-import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { getSiteContacts } from '@/lib/site-contacts';
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default async function ResultPage() {
+  const contacts = await getSiteContacts();
   // For MVP, we will show a static result if ID is present or not, 
   // since we haven't wired up the full Supabase fetch logic yet.
   // In a real scenario, we'd fetch the lead by ID and calculate these dynamically.
@@ -125,7 +126,7 @@ export default async function ResultPage() {
             20 daqiqalik suhbatda asosiy muammo va keyingi qadamlarni birga ko'rib chiqamiz.
           </p>
           <Button asChild size="lg" className="bg-white text-blue-900 hover:bg-slate-100 text-lg px-8 h-14">
-            <Link href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer">
+            <Link href={contacts.telegramContactUrl} target="_blank" rel="noopener noreferrer">
               <Calendar className="mr-2 h-5 w-5" />
               Uchrashuv belgilash
             </Link>

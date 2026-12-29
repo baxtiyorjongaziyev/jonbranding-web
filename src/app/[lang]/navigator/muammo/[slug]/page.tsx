@@ -1,4 +1,4 @@
-import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { getSiteContacts } from '@/lib/site-contacts';
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
@@ -16,6 +16,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 }
 
 export default async function PainPresentationPage(props: { params: Promise<{ slug: string }> }) {
+  const contacts = await getSiteContacts();
   const params = await props.params
   // Example hardcoded data matching the specific brief example
   const isSalesPain = params.slug.includes('savdo')
@@ -97,7 +98,7 @@ export default async function PainPresentationPage(props: { params: Promise<{ sl
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg" className="h-16 text-lg border-slate-300">
-            <Link href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer">
+            <Link href={contacts.telegramContactUrl} target="_blank" rel="noopener noreferrer">
               <Calendar className="mr-2 h-5 w-5" />
               Ekspert bilan uchrashuv
             </Link>

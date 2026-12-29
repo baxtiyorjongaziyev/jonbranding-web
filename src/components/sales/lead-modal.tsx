@@ -7,7 +7,7 @@ import { Check, Send } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { HoneypotField } from '@/components/ui/honeypot-field';
 import { generateEventId, getGaClientId, trackContactClick, trackEvent, trackLead } from '@/lib/analytics';
-import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 import { isValidPhone, normalizePhone } from '@/lib/lead-contact';
 import { getSalesContent } from '@/lib/sales-content';
 import { useSalesFlow } from '@/components/website-text';
@@ -155,6 +155,7 @@ export default function LeadModal({
   lang = 'uz',
   intent = 'project',
 }: LeadModalProps) {
+  const contacts = useSiteContacts();
   const content = getSalesContent(lang);
   const presetService = requestedService ?? content.ui.notSure;
   const t = content.ui.modal;
@@ -370,7 +371,7 @@ export default function LeadModal({
             // mijoz Telegram'da yozadi (konversiya auditi, K-7).
             <div className="flex flex-col gap-3">
               <a
-                href={offer ? `${TELEGRAM_CONTACT_URL}?text=${encodeURIComponent(offer.telegramDraft)}` : TELEGRAM_CONTACT_URL}
+                href={offer ? `${contacts.telegramContactUrl}?text=${encodeURIComponent(offer.telegramDraft)}` : contacts.telegramContactUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContactClick('telegram', `${source}_lead_done`)}

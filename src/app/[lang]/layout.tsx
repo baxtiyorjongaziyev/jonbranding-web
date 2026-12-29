@@ -7,6 +7,7 @@ import '../globals.css';
 import '../atelier.css';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
+import { SiteContactProvider } from '@/components/site-contact-context';
 import { getSiteContacts } from '@/lib/site-contacts';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { safeJsonStringify } from '@/lib/security';
@@ -152,6 +153,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
     dictionary = await getDictionary('uz');
   }
 
+  const [contacts, edits] = await Promise.all([getSiteContacts(), getPublishedText(lang)]);
   const tabNotificationMessage = dictionary.layout?.tabNotificationMessage;
 
   return (
@@ -184,7 +186,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
           id="json-ld-site-entity-graph"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: safeJsonStringify(getSiteEntityGraph(lang)),
+            __html: safeJsonStringify(getSiteEntityGraph(lang, contacts)),
           }}
         />
         {/* FAQPage bu yerda yo'q: savollar faqat FAQ ko'rinadigan sahifalarda (bosh sahifa) beriladi.
@@ -198,7 +200,8 @@ export default async function LocalizedLayout({ children, params }: Props) {
         </NoncedScript>
 
         
-        <WebsiteText lang={lang} edits={await getPublishedText(lang)}>
+        <SiteContactProvider contacts={contacts}>
+        <WebsiteText lang={lang} edits={edits}>
         <MainLayout
           headerDictionary={dictionary.header}
           pwaDictionary={(dictionary as any).pwa}
@@ -211,7 +214,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
           <main id="main-content" tabIndex={-1} className="flex-grow outline-none">
             {children}
           </main>
-        <Footer lang={lang} dictionary={dictionary.footer} contacts={await getSiteContacts()} />
+        <Footer lang={lang} dictionary={dictionary.footer} contacts={contacts} />
           {/* Yandex.Metrika counter */}
         <NoncedScript id="yandex-metrika" strategy="lazyOnload">
           {`
@@ -221,6 +224,7 @@ if(${ANALYTICS_CONSENT}.test(document.cookie)){(function(m,e,t,r,i,k,a){m[i]=m[i
         {/* Yandex <noscript> pikseli yo'q: skript rozilikni tekshiradi, JS'siz mehmon esa rozilik bera olmaydi. */}
         </MainLayout>
         </WebsiteText>
+        </SiteContactProvider>
         {/* Oisha "Sizga qo'ng'iroq qilamiz" vidjeti + call tracking. Hydration'dan
             keyin yuklanadi: vidjet qo'shgan DOM React tomonidan o'chirilmasin. Layout sahifa almashganda
             qayta chizilmaydi. Rang — brend Cobalt (#1B4DFF); vidjet faqat uz/ru tillarini

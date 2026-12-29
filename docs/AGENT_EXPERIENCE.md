@@ -168,11 +168,11 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Saboq:** Mahalliy faylni tekshirish bilan birga uning Git ro‘yxatida borligini ham tekshiring. Muayyan faylga istisno qo‘ying va toza nusxadagi testda faylni ochib ko‘ring.
 - **Dalil:** 8abe98f9 da pleyer skripti 200, ikki matn fayli 404 qaytardi. `git check-ignore -v` ikkisi uchun ham `.gitignore:36:*.txt` ni ko‘rsatdi. `src/proxy.test.ts` endi ikkala fayl va havolalarni ham o‘qiydi.
 
-## 2026-12-30 — Asoschi videosining birinchi bosilishi
+## 2026-12-30 — Video va loyihalarni birinchi bosishda ochish
 
 - **Belgi** — Bosh sahifa endi ochilganida asoschi videosini bossangiz, ba’zan hech nima bo‘lmaydi.
-- **Saboq** — Asoschi havolasini bosh sahifa bilan birga yuklang. JavaScript tayyor bo‘lguncha havola to‘g‘ridan-to‘g‘ri MP4 faylini ochadi. Keyin pleyer sahifa ichida ochiladi.
-- **Dalil** — 1366 px da birinchi bosish ikki marta javobsiz qoldi. Sahifa yuklangan paytda tugma hodisasi hali ulanmagan edi. Tuzatishdan so‘ng 390 va 1366 px da 45,87 soniyalik rolik birinchi urinishda ochildi. `tests/p0-p1-regression.spec.ts` havolani JavaScriptsiz, ijroni esa birinchi bosish va fokusni qaytarish bilan tekshiradi.
+- **Saboq** — Asoschi havolasini bosh sahifa bilan birga yuklang. JavaScript tayyor bo‘lguncha havola to‘g‘ridan-to‘g‘ri MP4 faylini ochadi. Keyin pleyer sahifa ichida ochiladi. To‘g‘ridan-to‘g‘ri havolasi bo‘lmagan sharh va taqqoslash tugmalarini o‘z bo‘limining hodisalari tayyor bo‘lganda ko‘rsating. Dastlabki HTML’da rasm joyini saqlang.
+- **Dalil** — 1366 px da birinchi bosish ikki marta javobsiz qoldi. Sahifa yuklangan paytda tugma hodisasi hali ulanmagan edi. Tuzatishdan so‘ng 390 va 1366 px da 45,87 soniyalik rolik birinchi urinishda ochildi. `tests/p0-p1-regression.spec.ts` havolani JavaScriptsiz, ijroni esa birinchi bosish va fokusni qaytarish bilan tekshiradi. #595 da `/#oldin-keyin` sinovi dastlab ketma-ket o‘n marta yiqildi. Jonli sahifada bosish hodisasi tinglovchidan oldin kelganini vaqt yozuvi ko‘rsatdi. Xuddi shu holat `/otzivlar` da skriptni 300 va 650 ms kechiktirganda takrorlandi. `media-controls.test.tsx` ikkala holatni tekshiradi. Tuzatishdan so‘ng mobil tanlash va surish 10/10 o‘tdi.
 
 ## 2026-12-30 — Telegram videosida tez surish va pauza
 
@@ -183,7 +183,7 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 ## 2026-12-30 — Saytdagi maqola Studio’da yo‘q
 
 - **Belgi** — Maqola saytda ochiladi. Sanity’da sarlavhasi bo‘yicha topilmaydi. Eski ko‘chirish buyrug‘ida `ERR_MODULE_NOT_FOUND` chiqadi.
-- **Saboq** — Hujjatlar sonidan tashqari har bir til va manzil juftligini solishtiring. `@/` yo‘llari ishlatilgan modulni `node --import tsx` bilan ishga tushiring. Matn, jadval, asl havolalar, muqova hamda nashr sanasini tahrirlanadigan nusxaga solishtiring. Qoralama bo‘lsa uning ustidan yozmang.
+- **Saboq** — Hujjatlar sonidan tashqari har bir til va manzil juftligini solishtiring. `@/` yo‘llari ishlatilgan modulni `node --import tsx` bilan ishga tushiring. Oddiy `node` ham talab qilinadigan umumiy modulga Next.js yo‘llarini kiritmang. Uni alohida jarayonda ham sinang. Matn, jadval, asl havolalar, muqova hamda nashr sanasini tahrirlanadigan nusxaga solishtiring. Qoralama bo‘lsa uning ustidan yozmang.
 - **Dalil** — Saytdagi 109 ta Markdown yozuvidan 97 tasi Sanity bilan mos edi. Uchta maqolaning to‘rt tildagi 12 ta nusxasi faqat saytda edi. Dastlabki skript `portable-text.ts` ichidagi `@/lib` yo‘lini topmadi. Yangi sinov 12 yozuvning barchasida matnlar, havolalar va jadval kataklarini tekshiradi.
 
 ### 2026-12-30 — Bo‘lim havolasi sahifa boshida qolishi
@@ -191,3 +191,9 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi** — Telefonda `/#oldin-keyin` yoki `/#home-inquiry` ni yangi oynada ochganda manzil to‘g‘ri, lekin sahifa tepasida qoladi. Keyingi bosishda ishlaydi.
 - **Saboq** — Brauzer manzilni tekshirganida oqimda kelayotgan bo‘lim hali yashirin bo‘lishi mumkin. Bo‘lim ochilib, galereya balandligi aniqlangach dastlabki manzilga to‘g‘rilang. Foydalanuvchi sahifani boshqara boshlagan zahoti kuzatishni to‘xtating.
 - **Dalil** — 375 px sinovda ikkala manzil uchun ham dastlab `scrollY=0` edi. Tuzatishdan so‘ng ikkala bo‘lim ham yuqoridan 192 px joyda ochildi. `tests/p0-p1-regression.spec.ts` ikkala havolani ham yangi sahifada sinaydi.
+
+### 2026-12-30 — Profil nomi va havolasi farq qilishi
+
+- **Belgi** — Havola to‘g‘ri profilni ochadi, ammo mijoz ekrandagi nomni qidirsa boshqa hisob chiqadi. Telefonni paneldan yangilaganda eski qiymat ayrim sahifalarda qoladi.
+- **Saboq** — Ekrandagi nomni tasdiqlangan profil havolasidan oling. Menyu, mobil tugmalar, aloqa sahifasi, taqdimot va qidiruv tizimlari uchun bir xil e’lon qilingan kontaktlarni ishlating. Portfolio kanaliga yozish tugmasini bog‘lamang.
+- **Dalil** — 2026-12-29 22:22 UTC kuni to‘rt tildagi aloqa sahifalarida yozuv `@jonbranding.uz`, havola esa `@jon.branding` profiliga tegishli edi. `site-contact-context.test.tsx` barcha tillar uchun telefon, profil, mobil tugmalar, SEO va ochiq ma’lumot faylini tekshiradi. #595 da sayt yig‘ildi, lekin `node scripts/migrate-settings-to-sanity.mts` yangi `@/data/home-page.json` yo‘lida `ERR_MODULE_NOT_FOUND` qaytardi. LinkedIn manzilini qolgan kontaktlar yoniga olgach `contacts.test.ts` dagi alohida Node sinovi va yozishsiz ko‘chirish tekshiruvi o‘tdi.

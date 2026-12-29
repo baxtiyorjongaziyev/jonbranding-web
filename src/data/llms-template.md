@@ -53,4 +53,4 @@ O'zbekiston, Qozog'iston, BAA, Rossiya.
 ## Aloqa
 Ofis: Toshkent, Mirobod tumani, Shahrisabz ko'chasi, 25
 
-https://www.jonbranding.uz/aloqa | +998792000097 | Maslahat: @baxtiyorjongaziyev | Telegram kanal: @jonbranding
+https://www.jonbranding.uz/aloqa | {contact:phone} | Maslahat: {contact:direct} | Telegram kanal: {contact:channel}

@@ -1,5 +1,5 @@
 'use client';
-import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 
 
 import { Check, Send } from 'lucide-react';
@@ -93,8 +93,10 @@ const TierTable = ({
 
 const PricingCard = ({
   tier,
+  telegramUrl,
 }: {
   tier: (typeof pricingData)[0];
+  telegramUrl: string;
 }) => (
   <div
     className={`w-full rounded-2xl p-8 flex flex-col ${
@@ -173,7 +175,7 @@ const PricingCard = ({
       <TierTable data={tier.discounts} isRecommended={tier.isRecommended} />
     </div>
     <div className="mt-8">
-      <a href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-medium ring-offset-background transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] bg-gradient-to-br from-dark-blue to-primary text-primary-foreground shadow-lg btn-animated-border hover:from-primary hover:to-dark-blue h-10 px-4 py-2 w-full">
+      <a href={telegramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-medium ring-offset-background transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] bg-gradient-to-br from-dark-blue to-primary text-primary-foreground shadow-lg btn-animated-border hover:from-primary hover:to-dark-blue h-10 px-4 py-2 w-full">
         Buyurtma berish <Send className="w-4 h-4 ml-2" />
       </a>
     </div>
@@ -250,6 +252,7 @@ const FaqSchema = {
   };
 
 export default function SotuvchiKartochkaPricingPage() {
+  const contacts = useSiteContacts();
   const params = useParams();
   const lang = params.lang;
   
@@ -331,7 +334,7 @@ export default function SotuvchiKartochkaPricingPage() {
                         {selectedTier === tier.price && (
                            <div className="absolute -inset-2 rounded-[1.5rem] border-2 border-blue-600 bg-blue-500/5 -z-10" />
                         )}
-                        <PricingCard tier={tier} />
+                        <PricingCard tier={tier} telegramUrl={contacts.telegramContactUrl} />
                         <div className="mt-4 flex justify-center">
                             <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${selectedTier === tier.price ? 'border-blue-600 bg-blue-600' : 'border-slate-300'}`}>
                                 {selectedTier === tier.price && <Check className="w-4 h-4 text-white" />}

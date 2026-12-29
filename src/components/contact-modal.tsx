@@ -1,5 +1,5 @@
 'use client';
-import { PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 
 import { getLeadAttribution } from '@/lib/lead-attribution';
 import { FC, useState, useEffect, useMemo, useRef } from 'react';
@@ -19,7 +19,6 @@ import { useTelegram } from '@/hooks/use-telegram';
 import { generateEventId, getGaClientId, trackLead, trackEvent } from '@/lib/analytics';
 import { useDictionaryLoader } from '@/components/website-text';
 import { Turnstile } from '@marsidev/react-turnstile';
-import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -33,6 +32,7 @@ interface ContactModalProps {
 }
 
 const ContactModal: FC<ContactModalProps> = ({ isOpen, onClose, packageSummary, source, serviceKeys, totalPrice, onFormSubmitSuccess, lang }) => {
+  const contacts = useSiteContacts();
   const { toast } = useToast();
   const [isSubmitting, setSubmitting] = useState(false);
   const [isSubmitted, setSubmitted] = useState(false);
@@ -328,7 +328,7 @@ const ContactModal: FC<ContactModalProps> = ({ isOpen, onClose, packageSummary, 
 
             <div className="relative z-10 mt-6 sm:mt-12 flex flex-col gap-4 sm:gap-6 hidden sm:flex">
               <div className="flex gap-4">
-                <a href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer" aria-label={translations?.telegramLinkLabel || 'Telegram'} className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 transition group">
+                <a href={contacts.telegramContactUrl} target="_blank" rel="noopener noreferrer" aria-label={translations?.telegramLinkLabel || 'Telegram'} className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 transition group">
                   <MessageCircle className="w-5 h-5 group-hover:scale-110 transition-transform" />
                 </a>
               </div>
@@ -370,9 +370,9 @@ const ContactModal: FC<ContactModalProps> = ({ isOpen, onClose, packageSummary, 
                     </div>
 
                     <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-blue-100 bg-blue-50/70 p-3">
-                      <a href={PHONE_TEL_HREF} className="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-black text-gray-900 shadow-sm transition-colors hover:text-blue-600">
+                      <a href={contacts.phoneHref} className="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-black text-gray-900 shadow-sm transition-colors hover:text-blue-600">
                         <PhoneCall className="h-4 w-4 text-blue-600" />
-                        {PHONE_DISPLAY}
+                        {contacts.phoneDisplay}
                       </a>
                     </div>
 
@@ -503,7 +503,7 @@ const ContactModal: FC<ContactModalProps> = ({ isOpen, onClose, packageSummary, 
 
                     <div className="flex flex-col gap-4 w-full max-w-sm">
                       <Button asChild className="h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold shadow-xl shadow-blue-100 group">
-                        <a href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer">
+                        <a href={contacts.telegramContactUrl} target="_blank" rel="noopener noreferrer">
                           {translations?.successStep?.telegramButton || 'Open Telegram'}
                           <ExternalLink className="ml-2 w-4 h-4 opacity-70 group-hover:opacity-100" />
                         </a>

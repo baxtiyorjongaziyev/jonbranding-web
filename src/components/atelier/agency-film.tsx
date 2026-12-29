@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { Play } from 'lucide-react';
+import { useClientReady } from '@/hooks/use-client-ready';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { defaultHome, type HomeFilm } from '@/lib/home-content';
 import { MediaDialog } from './media-dialog';
@@ -25,16 +26,13 @@ export function AgencyFilm({
   dictionary: t, close, lang, compact, wideFilm = defaultHome.agencyWide, phoneFilm = defaultHome.agencyPhone,
 }: AgencyFilmProps & { compact?: boolean }) {
   const player = useRef<HTMLDialogElement>(null);
-  const [ready, setReady] = useState(false);
+  const ready = useClientReady();
   const [format, setFormat] = useState<'wide' | 'portrait' | null>(null);
   const [failed, setFailed] = useState(false);
 
   const film = format === 'portrait' ? phoneFilm : wideFilm;
   const wideDuration = duration(wideFilm.seconds);
   const phoneDuration = duration(phoneFilm.seconds);
-
-  // The server-rendered poster can be visible before its click handler is attached.
-  useEffect(() => { setReady(true); }, []);
 
   return (
     <>

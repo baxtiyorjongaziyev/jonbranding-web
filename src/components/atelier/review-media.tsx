@@ -3,6 +3,7 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Play, VolumeX } from 'lucide-react';
+import { useClientReady } from '@/hooks/use-client-ready';
 import { MediaDialog } from './media-dialog';
 import type { Locale } from '@/lib/i18n/locale';
 import { cn } from '@/lib/utils';
@@ -87,6 +88,7 @@ interface VideosProps {
 }
 
 export function ReviewVideos({ items, playing, watch, close, rail, controls, lang }: VideosProps) {
+  const ready = useClientReady();
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState<Testimonial | null>(null);
   const [aspect, setAspect] = useState<'portrait' | 'square' | 'wide'>('portrait');
@@ -113,6 +115,7 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
           <button
             key={item._id || item.videoUrl || item.videoFileUrl}
             type="button"
+            disabled={!ready}
             className={cn('review-cover', item.roundVideo && 'review-round-cover')}
             aria-label={`${watch} · ${item.name}`}
             aria-haspopup="dialog"

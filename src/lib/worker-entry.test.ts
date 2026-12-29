@@ -18,6 +18,8 @@ it('publishes only the rendered price list for the asset-only /llms.txt route', 
     expect(() => publishLlmsAsset(root)).toThrow();
     writeFileSync(file, '# Jon.Branding\n{rate:logo}');
     expect(() => publishLlmsAsset(root)).toThrow(/llms/);
+    writeFileSync(file, '# Jon.Branding\n{contact:channel}');
+    expect(() => publishLlmsAsset(root)).toThrow(/llms/);
     const text = '# Jon.Branding\nhttps://www.jonbranding.uz/blog\n';
     writeFileSync(file, text);
     writeFileSync(join(app, 'llms.txt.meta'), '{}');
