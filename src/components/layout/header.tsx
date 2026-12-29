@@ -39,6 +39,7 @@ type Dictionary = {
   webDevelopment_desc?: string;
   targeting_desc?: string;
   services_and_prices: string;
+  prices: string;
   services_and_prices_desc: string;
   contact_by_phone: string;
   contact_by_telegram: string;
@@ -110,6 +111,7 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
   // Taqdimot sahifalarida sayt menyusi slaydlar ustiga tushib qoladi.
   if (pathnameWithoutLocale === '/pro-preview' || pathnameWithoutLocale === '/credentials' || pathnameWithoutLocale.startsWith('/credentials/')) return null;
 
+  const isShowcase = pathnameWithoutLocale === '/' || /^\/otzivlar\/?$/.test(pathnameWithoutLocale);
   const isAvansPage = pathnameWithoutLocale === '/avans';
   const isDarkPage = isAvansPage && isSystemDark;
 
@@ -162,6 +164,7 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
       )}
 
       <header
+        data-home-header={isShowcase || undefined}
         className={cn(
           'fixed left-0 right-0 z-50 flex flex-col items-center transition-transform duration-300 ease-out'
         )}
@@ -179,7 +182,7 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
         <div
           className={cn(
             'flex h-16 w-full items-center justify-between transition-[background-color,border-color,box-shadow,border-radius] duration-500',
-            scrolled
+            isShowcase ? 'mx-auto max-w-[1320px] px-5 md:px-8 md:h-20' : scrolled
               ? cn('mx-auto mt-3 max-w-[95%] rounded-full liquid-glass-header px-5 py-2 lg:max-w-6xl lg:px-7', isDarkPage && 'dark-glass')
               : 'mx-auto max-w-[1240px] border-b border-transparent bg-transparent px-4 sm:px-6 lg:px-7'
           )}
@@ -188,14 +191,15 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
           <Link
             href={getLocalizedPath('/')}
             prefetch={pathnameWithoutLocale === '/' ? false : null}
-            className="flex min-w-0 items-center shrink [&_img]:max-[360px]:h-5"
+            className="flex min-h-11 min-w-0 items-center shrink [&_img]:max-[360px]:h-5"
             aria-label="Jon Branding - Bosh sahifa"
           >
             <Logo isWhite={!useDarkHeaderText} />
           </Link>
 
           <DesktopNav
-            isHome={pathnameWithoutLocale === '/'}
+            pricesHref={isShowcase ? getLocalizedPath('/narxlar') : undefined}
+            isShowcase={isShowcase}
             lang={lang}
             navItems={navItems}
             services={services}

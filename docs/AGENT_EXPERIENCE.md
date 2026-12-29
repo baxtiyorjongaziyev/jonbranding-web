@@ -16,6 +16,11 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+### Slaydlar va kamaytirilgan harakat — 2026-12-29
+- **Belgi** — tizimda harakatni kamaytirish yoqilganda bosh sahifadagi slayd boshqaruvi birinchi ochilishda React hydration xatosi bilan qayta chiziladi.
+- **Saboq** — server va brauzer bir xil tugmalarni chizsin. Pauza tugmasini `prefers-reduced-motion` orqali yashiring. Slaydni avtomatik almashtirishni ham o‘chiring.
+- **Dalil** — `tests/p0-p1-regression.spec.ts` ichidagi `reduced motion keeps manual slide controls` sinovi. Tuzatishdan oldin to‘rtta tilda `Hydration failed` xatosi kuzatildi. Keyin to‘rtta tilning sakkiztadan ekran kengligida xato takrorlanmadi.
+
 - **Belgi** — rozilik berilmasdan GA4 so‘rovi chiqadi yoki ichki o‘tishda qayta `config` chaqiriladi (2026-12-26).
 - **Saboq** — Google tegini bir marta yuklang. History kuzatuvi yoqilgan bo‘lsa, React ichida GA4’ni qayta sozlamang. DataLayer, mijoz identifikatori va serverdagi Measurement Protocol uchun ham rozilikni tekshiring.
 - **Dalil** — `client-enhancements.test.tsx`, `ga-consent-regression.test.ts`, `analytics-delivery.test.ts` va `website-response-security.test.ts`.

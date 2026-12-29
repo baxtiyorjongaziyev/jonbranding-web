@@ -21,16 +21,6 @@
     "#F5F2EA",
     "#FAF8F5"
   ],
-  "src/app/[lang]/otzivlar/reviews-client.tsx": [
-    "#0E1015",
-    "#1B4DFF",
-    "#3B3D45",
-    "#C2552A",
-    "#DDE0E6",
-    "#E5E0D2",
-    "#E6EBFF",
-    "#EAECF0"
-  ],
   "src/app/[lang]/pro-preview/pro-preview.module.css": [
     "#0D1016",
     "#0E1117",
@@ -93,9 +83,6 @@
     "#F5D77E",
     "#F8FAFC",
     "#FAFAFC"
-  ],
-  "src/components/atelier/at-quotes.tsx": [
-    "#0E1015"
   ],
   "src/components/blog/blog-post-cta.tsx": [
     "#8FA8FF"
@@ -190,9 +177,6 @@
     "#FBBF24",
     "#FF673D",
     "#FF7A59"
-  ],
-  "src/components/sections/process-video.tsx": [
-    "#F8FAFC"
   ],
   "src/components/sections/testimonials.tsx": [
     "#070B12",

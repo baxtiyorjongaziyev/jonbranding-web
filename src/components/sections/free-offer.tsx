@@ -53,7 +53,8 @@ const FreeOffer: FC<Props> = (props) => {
     requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
   };
   // Maqola ustuni tor: katta o'lchamda narx naqshning ustiga chiqib ketadi.
-  const compact = props.kind === 'diagnostics' && props.placement === 'blog';
+  const home = props.kind === 'diagnostics' && props.placement === 'bosh_sahifa';
+  const compact = home || (props.kind === 'diagnostics' && props.placement === 'blog');
   const offers = getSalesFlow(lang).freeOffers;
   const offer = offers[kind];
   const source =
@@ -76,13 +77,16 @@ const FreeOffer: FC<Props> = (props) => {
     <section
       id="free-offer"
       aria-labelledby="free-offer-heading"
-      className="mx-auto grid max-w-6xl scroll-mt-24 overflow-hidden rounded-3xl bg-[#F4F5F7] text-[#0A0B0E] md:grid-cols-[34%_1fr]"
+      className={cn(
+        'grid scroll-mt-24 overflow-hidden bg-[#F4F5F7] text-[#0A0B0E]',
+        home ? 'rounded-md sm:grid-cols-[28%_1fr]' : 'mx-auto max-w-6xl rounded-3xl md:grid-cols-[34%_1fr]',
+      )}
     >
       <PricePrint price={offers.price} compact={compact} />
       <div className={cn('flex min-w-0 flex-col items-start justify-center px-5 py-7 sm:p-9', !compact && 'lg:px-14 lg:py-12')}>
-        <p className="mb-3 font-[family-name:var(--font-mono)] text-xs font-medium uppercase tracking-[0.1em] text-[#1D4ED8]">
+        {!home && <p className="mb-3 font-[family-name:var(--font-mono)] text-xs font-medium uppercase tracking-[0.1em] text-[#1D4ED8]">
           {offer.label}
-        </p>
+        </p>}
         <h2
           id="free-offer-heading"
           className={cn(
@@ -100,7 +104,7 @@ const FreeOffer: FC<Props> = (props) => {
             aria-describedby="free-offer-note"
             href={getLocalizedPath(lang, `/diagnostika?source=${source}`)}
             onClick={track}
-            className={button}
+            className={home ? 'home-contact' : button}
           >
             {action}
           </Link>

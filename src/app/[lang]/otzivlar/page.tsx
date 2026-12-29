@@ -1,3 +1,4 @@
+import '../../home.css';
 import { Metadata } from 'next';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { fetchTestimonials } from '@/lib/data/testimonials';
@@ -102,7 +103,8 @@ export default async function ReviewsPage(props: Props) {
       <ReviewsClient
         testimonials={testimonials}
         lang={lang}
-        dictionary={dictionary}
+        dictionary={dictionary.reviewsPage}
+        close={dictionary.atelier.video_close}
       />
     </>
   );

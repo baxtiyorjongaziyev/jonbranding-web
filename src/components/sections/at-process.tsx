@@ -1,114 +1,51 @@
 'use client';
-import { getSalesFlow } from '@/lib/sales-flow';
+
 import { useState } from 'react';
-import { useRowReveal } from '@/hooks/use-row-reveal';
+import { Plus } from 'lucide-react';
+import { getSalesFlow } from '@/lib/sales-flow';
+import { cn } from '@/lib/utils';
 
-
-interface Props { lang?: string; onOpen?: () => void; }
-
-
-
-export default function AtProcess({ lang = 'uz', onOpen }: Props) {
-  const [open, setOpen] = useState<string | null>('01');
+export default function AtProcess({ lang = 'uz' }: { lang?: string }) {
   const l = getSalesFlow(lang).process;
-  const stepsRef = useRowReveal(20, 120);
+  const [open, setOpen] = useState<string | null>(l.steps[0]?.n ?? null);
 
   return (
-    <section className="py-16 md:py-24 border-b border-[var(--at-line)]" id="process" style={{ background: 'var(--at-bg)' }}>
-      <div className="max-w-[1320px] mx-auto px-8 sm:px-5">
-        {/* Header */}
-        <div className="mb-12">
-          <div
-            className="inline-flex items-center gap-2 mb-4"
-            style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--at-muted)' }}
-          >
-            <span className="at-pulse inline-block w-1.5 h-1.5 rounded-full" style={{ background: 'var(--at-green)' }} />
-            <span>{l.sectionLabel}</span>
-          </div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <h2
-              className="font-bold leading-none"
-              style={{ fontSize: 'clamp(36px, 4.4vw, 64px)', letterSpacing: '-0.045em', color: 'var(--at-ink)' }}
+    <section id="process" tabIndex={-1} aria-labelledby="home-process-heading">
+      <h2 id="home-process-heading" className="home-heading">{l.sectionLabel}</h2>
+      {l.steps.map((step) => (
+        <div key={step.n} className="process-step">
+          <h3>
+            <button
+              type="button"
+              className="flex min-h-11 w-full items-center gap-3 py-5 text-left sm:gap-5"
+              onClick={() => setOpen(open === step.n ? null : step.n)}
+              aria-expanded={open === step.n}
+              aria-controls={`process-panel-${step.n}`}
             >
-              {l.heading}{' '}
-              <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontWeight: 400, color: 'var(--at-accent)' }}>
-                {l.headingEm}
+              <span className="text-sm tabular-nums text-[var(--at-accent)]" aria-hidden="true">{step.n}</span>
+              <span className="flex-1 text-lg font-semibold leading-tight">
+                {step.title}
+                <span className="mt-1 block text-sm font-normal text-[var(--at-ink-2)]">{step.summary}</span>
               </span>
-            </h2>
-            <p style={{ color: 'var(--at-ink-2)', fontSize: 15, lineHeight: 1.65, maxWidth: 300 }}>
-              {l.subtitle}
-            </p>
-          </div>
-        </div>
-
-        {/* Accordion steps */}
-        <div ref={stepsRef} className="flex flex-col" style={{ borderTop: '1px solid var(--at-line)' }}>
-          {l.steps.map((s) => (
-            <div key={s.n} className="process-step" style={{ borderBottom: '1px solid var(--at-line)' }}>
-              <button
-                className="w-full flex min-h-11 items-center gap-5 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--at-accent)]"
-                onClick={() => setOpen(open === s.n ? null : s.n)}
-                aria-expanded={open === s.n}
-                aria-controls={`process-panel-${s.n}`}
-              >
-                <span
-                  className="shrink-0 font-bold"
-                  style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: open === s.n ? 'var(--at-accent)' : 'var(--at-muted)', minWidth: 28 }}
-                >
-                  {s.n}
-                </span>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-base" style={{ color: 'var(--at-ink)' }}>{s.title}</h3>
-                  <div style={{ fontSize: 13, color: 'var(--at-muted)', marginTop: 2 }}>{s.summary}</div>
-                </div>
-                <div className="flex items-center gap-4 shrink-0">
-                  <span
-                    className="hidden sm:block text-xs px-2.5 py-1 rounded-full"
-                    style={{ background: 'var(--at-bg)', color: 'var(--at-ink-2)', fontFamily: 'var(--font-mono)' }}
-                  >
-                    {s.dur}
-                  </span>
-                  <span
-                    className="text-xl leading-none transition-transform duration-200"
-                    style={{ color: 'var(--at-muted)', transform: open === s.n ? 'rotate(45deg)' : 'none' }}
-                  >
-                    +
-                  </span>
-                </div>
-              </button>
-
-              <div
-                id={`process-panel-${s.n}`}
-                hidden={open !== s.n}
-              >
-                <div className="pl-[52px] pb-6 grid md:grid-cols-2 gap-5">
-                  <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--at-ink-2)' }}>{s.detail}</p>
-                  <div
-                    className="rounded-xl p-4"
-                    style={{ background: 'var(--at-accent-soft)', border: '1px solid rgba(27,77,255,0.12)' }}
-                  >
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--at-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 6 }}>
-                      {l.exampleLabel}
-                    </div>
-                    <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--at-ink)' }}>{s.example}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {onOpen && (
-          <div className="mt-10 flex flex-col sm:flex-row items-center gap-4" style={{ borderTop: '1px solid var(--at-line)', paddingTop: 28 }}>
-            <button className="btn btn-primary" onClick={onOpen}>
-              {l.cta} <span className="ar">↗</span>
+              {step.dur && <span className="hidden text-sm text-[var(--at-ink-2)] sm:inline">{step.dur}</span>}
+              <Plus
+                size={19}
+                className={cn('motion-safe:transition-transform', open === step.n && 'rotate-45')}
+                aria-hidden="true"
+              />
             </button>
-            <span style={{ fontSize: 13, color: 'var(--at-muted)' }}>
-              {l.note}
-            </span>
+          </h3>
+          <div
+            id={`process-panel-${step.n}`}
+            className="space-y-3 pb-5 pl-7 text-[15px] leading-relaxed text-[var(--at-ink-2)] sm:pl-9"
+            hidden={open !== step.n}
+          >
+            <p>{step.detail}</p>
+            <p><strong className="font-semibold text-[var(--at-ink)]">{l.exampleLabel}</strong> {step.example}</p>
+            {step.dur && <p className="sm:hidden">{step.dur}</p>}
           </div>
-        )}
-      </div>
+        </div>
+      ))}
     </section>
   );
 }

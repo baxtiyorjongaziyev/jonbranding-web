@@ -2,13 +2,14 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { solutionLinks } from '@/lib/solutions/catalog';
+import { cn } from '@/lib/utils';
 import labels from '@/locales/solutions/ui.json';
 
-export default function SolutionDirectory({ lang }: { lang: Locale }) {
+export default function SolutionDirectory({ lang, compact = false }: { lang: Locale; compact?: boolean }) {
   const ui = labels[lang];
   return (
-    <section className="bg-white px-5 py-14 text-[var(--at-ink)] sm:px-8 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[2fr_3fr]">
+    <section className={cn('bg-white text-[var(--at-ink)]', !compact && 'px-5 py-14 sm:px-8 md:py-20')}>
+      <div className={compact ? 'solution-links' : 'mx-auto grid max-w-6xl gap-8 md:grid-cols-[2fr_3fr]'}>
         <h2 className="max-w-sm text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
           {ui.solutions}
         </h2>
