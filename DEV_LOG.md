@@ -1,3 +1,8 @@
+## 2026-12-30 — Videoni o‘rtasidan ochish
+
+- #588 (12c8252f) Cloudflare Workers orqali nashr qilindi. Jonli saytda yangi sahifalar, SAVOD, 34 logotip, aloqa shakli va ikkala rolik formati tekshirildi. 4 tilda 32 ta ekran o‘lchami sinaldi. Sahifa manzillari, metama’lumotlar va sitemap’dagi 454 ta manzil soni o‘zgarmadi. GitHub Lighthouse mobil SEO 100, tezlik UZ 65 → 69, EN 80 → 83. Mahalliy verify:fast va verify sinovlaridan 1 629 tasi o‘tdi, ESLint xatosiz.
+- Jonli videolarni oldinga o‘tkazishda Cloudflare statik fayllarga yuborilgan Range so‘roviga to‘liq 200 javobini qaytardi. Audio va videoni Worker orqali 206 va 416 bilan uzatish qo‘shildi. Sinovda haqiqiy Sherbek MP4 va Sevara OGG fayllari bilan 10 so‘rovning tarkibi va uzunligi mos. 15 ta tegishli sinov, typecheck hamda o‘zgargan fayllar ESLint tekshiruvi o‘tdi.
+
 ## 2026-12-29 — Egasi so‘ragan nashr, sharhlar, muqovalar va aloqa
 
 - Avvalgi mahalliy dizaynni nashr qilish, to‘rtta sharh, video, SAVOD, asoschi, logotipli ishlar muqovalari va murojaat shaklini tekshirish topshirildi. Alohida ish shoxi 6a15e6a5 dan boshlandi. Jonli chiqarish GitHub Actions va Cloudflare orqali tekshiriladi.

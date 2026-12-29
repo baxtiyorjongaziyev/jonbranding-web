@@ -16,6 +16,11 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+### Videoni oldinga o‘tkazish — 2026-12-30
+- **Belgi** — MP4 mahalliy serverda ishlaydi, jonli saytda boshidan o‘ynaydi, lekin o‘rtasiga o‘tkazilganda qaytadan boshlanadi yoki kutib qoladi.
+- **Saboq** — Cloudflare Workers statik fayllarida `Range` so‘rovi butun faylni 200 bilan qaytarishi mumkin. Audio va video uchun Worker’ni birinchi chaqiring. 206, Content-Range hamda so‘ralgan baytlarni bevosita tekshiring.
+- **Dalil** — #588 chiqqanida Sherbek roligiga `bytes=0-63` so‘rovi butun 16 335 089 baytni qaytardi. Tuzatishdan keyin `wrangler dev` da birinchi ikki bayt, o‘rta bo‘lak, oxirgi 40 bayt va chegaradan tashqari so‘rov sinaldi. `src/lib/media-range.test.ts` bu holatlarni qamraydi.
+
 ### Slaydlar va kamaytirilgan harakat — 2026-12-29
 - **Belgi** — tizimda harakatni kamaytirish yoqilganda bosh sahifadagi slayd boshqaruvi birinchi ochilishda React hydration xatosi bilan qayta chiziladi.
 - **Saboq** — server va brauzer bir xil tugmalarni chizsin. Pauza tugmasini `prefers-reduced-motion` orqali yashiring. Slaydni avtomatik almashtirishni ham o‘chiring.

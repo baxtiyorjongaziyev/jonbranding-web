@@ -34,8 +34,6 @@
       "!/_next/static/*",
       "!/images/*",
       "!/logos/*",
-      "!/videos/*",
-      "!/audio/*",
       "!/assets/*",
       "!/fonts/*",
       "!/icon*",
