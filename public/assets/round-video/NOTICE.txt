@@ -13,6 +13,8 @@ https://jonbranding.uz/assets/round-video/player.js
 Adapted by Jon Branding on 2026-12-30. Chat, account and Teact dependencies
 were removed. We use an HTML media element, responsive sizing, keyboard
 and pointer controls, localized labels and a ring for standalone video files.
+The host keeps the approved thumbnail visible beneath the frame during loading.
+The loading indicator follows the viewer's reduced motion preference.
 
 Upstream Telegram Web A at 5ccf8da8192c3013ef64609d4624dc94b33a3c6a
 https://github.com/Ajaxy/telegram-tt/blob/5ccf8da8192c3013ef64609d4624dc94b33a3c6a/src/components/middle/message/RoundVideo.tsx

@@ -217,6 +217,59 @@ test('Telegram message loads on demand and its ring accepts keyboard seeking', a
   await expect(open).toBeFocused();
 });
 
+test('a slow round video keeps its own cover until it can show the first frame', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  let release!: () => void;
+  const waiting = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/*.mp4', async route => {
+    await waiting;
+    await route.continue();
+  });
+  const dialog = page.locator('dialog[open]');
+  const player = page.frameLocator('.review-round-frame');
+  const video = player.locator('video');
+  const canvas = player.locator('.RoundVideo');
+  try {
+    await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+    const open = page.locator('.review-round-cover').first();
+    const cover = await open.locator('img').getAttribute('src');
+    await open.click();
+    await expect(dialog.locator('.review-round-poster img')).toHaveAttribute('src', cover!);
+    await expect(canvas).toHaveAttribute('aria-busy', 'true');
+    await expect(video).toHaveCSS('opacity', '0');
+    expect(await player.locator('#play').evaluate(el => getComputedStyle(el, '::after').animationName)).toBe('none');
+  } finally {
+    release();
+  }
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
+  await expect(canvas).toHaveAttribute('aria-busy', 'false');
+  await expect(video).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.review-round-poster, .review-round-frame')).toHaveCount(0);
+});
+
+test('an interrupted video can be retried in place with one click', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  let interrupted = true;
+  await page.route('**/*.mp4', route => interrupted
+    ? route.fulfill({ status: 503, contentType: 'text/plain', body: 'Unavailable' })
+    : route.continue());
+  await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+  await page.locator('.review-round-cover').first().click();
+  const player = page.frameLocator('.review-round-frame');
+  await expect(player.getByRole('status')).toBeVisible();
+  await expect(player.locator('.RoundVideo')).toHaveAttribute('aria-busy', 'false');
+  await expect(page.locator('dialog[open] .review-round-poster img')).toBeVisible();
+  interrupted = false;
+  await player.locator('#play').click();
+  await expect(player.getByRole('status')).toBeHidden();
+  const video = player.locator('video');
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
+  await expect(video).toHaveCSS('opacity', '1');
+});
+
 test.describe('Telegram video message touch controls', () => {
   test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
 

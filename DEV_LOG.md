@@ -1,3 +1,10 @@
+## 2026-12-30 — Aylana video ochilguncha muqovani saqlash
+
+- #595 (`50bf6ce7`) yakuniy 1 738 ta test va CI 52632768045 dan o‘tdi. Cloudflare 52633821756 saytdagi tekshiruv bilan muvaffaqiyatli yakunlandi. 18 ta tarif tekshirildi. Lighthouse CI 52632767993 da UZ 63, EN 79, ikkala sahifada SEO, qulaylik va eng yaxshi amaliyotlar 100, CLS 0.
+- Jonli sahifada MP4 ni kechiktirib, bo‘sh qora doirani takrorladim. Yangi sinov avvalgi versiyada yiqildi. Endi kartochkadagi muqova o‘sha tanlangan fokus bilan shaffof pleyer ostida qoladi. Kadr kelgach video ko‘rinadi. Tarmoq uzilganda qayta bosib ochish mumkin. Harakatni cheklaganlar uchun yuklanish belgisi qimirlamaydi.
+- Telegram Web A asosidagi alohida pleyer manbasi, izohi va versiya belgilari yangilandi. Muqova manzili freymga uzatilmaydi. Mijozlar rasmlari, tartib, Sanity yozuvlari va videofayllar o‘zgarmadi.
+- Mahalliy tekshiruvda 59 ta maqsadli test, TypeScript, ESLint, dizayn detektori va 566 sahifalik yig‘ish o‘tdi. Chromium 17/17, jumladan ataylab berilgan 503 dan keyin bitta bosish bilan ovozli qayta ijro ishladi. Yuklanish paytida sakkizta namuna, WebKit telefon va kompyuter o‘lchamlari tekshirildi. To‘liq tekshiruv va jonli HTTPS sinovi keyingi bosqich.
+
 ## 2026-12-30 — Mobil ekranda birinchi bosish va yuklanish
 
 - #595 kontakt va Sanity tuzatishlari ikkala mahalliy tekshiruvda 1 736 ta test, GitHub’da 52629962062 va 566 sahifalik yig‘ishdan o‘tdi. Keyin Chromium’da 14/15. Mobil taqqoslashni alohida qayta sinaganda 0/10 o‘tdi.

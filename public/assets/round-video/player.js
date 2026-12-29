@@ -82,11 +82,18 @@ function draw(value) {
 function tick() {
   cancelAnimationFrame(animation);
   if (!drag && hasDuration(player)) draw(player.currentTime / player.duration);
-  if (!drag && !player.paused && !player.ended) animation = requestAnimationFrame(tick);
+  if (drag || player.paused || player.ended || player.error) return;
+  if (player.readyState >= player.HAVE_FUTURE_DATA) animation = requestAnimationFrame(tick);
 }
 
 function sync() {
-  const paused = player.paused || player.ended;
+  const paused = player.paused || player.ended || Boolean(player.error);
+  const canSeek = hasDuration(player) && !player.error;
+  // Keep the last frame during buffering and seeks, including while paused.
+  if (player.error || !player.readyState) container.classList.remove('has-frame');
+  else if (player.readyState >= player.HAVE_CURRENT_DATA) container.classList.add('has-frame');
+  container.setAttribute('aria-busy', String(!paused && player.readyState < player.HAVE_FUTURE_DATA));
+  progress.setAttribute('aria-disabled', String(!canSeek));
   container.classList.toggle('paused', paused);
   container.classList.toggle('muted', player.muted);
   toggle.setAttribute('aria-label', params.get(paused ? 'play' : 'pause') || '▶ / Ⅱ');
@@ -101,11 +108,12 @@ function play() {
     player.load();
   }
   player.play().catch(sync);
+  sync();
 }
 
-toggle.addEventListener('click', () => player.paused ? play() : player.pause());
+toggle.addEventListener('click', () => (player.paused || player.error) ? play() : player.pause());
 audio.addEventListener('click', () => { player.muted = !player.muted; });
-for (const name of ['playing', 'pause', 'ended', 'loadedmetadata', 'volumechange', 'seeked']) {
+for (const name of ['play', 'playing', 'pause', 'ended', 'loadedmetadata', 'loadeddata', 'waiting', 'canplay', 'volumechange', 'seeked']) {
   player.addEventListener(name, sync);
 }
 player.addEventListener('error', () => {

@@ -48,13 +48,16 @@ export function reviewGroups(items: Testimonial[]) {
   return { videos, audio, text };
 }
 
-function ReviewPortrait({ item, compact = false }: { item: Testimonial; compact?: boolean }) {
+const portraits = { cover: 'review-photo', avatar: 'review-avatar', poster: 'review-round-poster' };
+
+function ReviewPortrait({ item, variant = 'cover' }: { item: Testimonial; variant?: keyof typeof portraits }) {
+  const compact = variant === 'avatar';
   const seconds = item.durationSeconds;
   const duration = seconds && seconds > 0
     ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
     : null;
   return (
-    <span className={cn(compact ? 'review-avatar' : 'review-photo', !compact && item.roundVideo && 'review-note')} aria-hidden="true">
+    <span className={cn(portraits[variant], !compact && item.roundVideo && 'review-note')} aria-hidden="true">
       <span className="review-portrait">
         {item.image ? (
           <Image
@@ -67,7 +70,7 @@ function ReviewPortrait({ item, compact = false }: { item: Testimonial; compact?
           />
         ) : (item.avatar || item.name.slice(0, 1))}
       </span>
-      {!compact && (
+      {variant === 'cover' && (
         <span className="review-play">
           <Play size={16} fill="currentColor" />
           {item.roundVideo && <>{duration}<VolumeX size={15} /></>}
@@ -140,12 +143,13 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
         wide={aspect === 'wide'}
         onClose={() => { setActive(null); setAspect('portrait'); }}
       >
+        {active && round && <ReviewPortrait item={active} variant="poster" />}
         {active && (round && file ? (
           <iframe
             ref={frame}
             className="review-round-frame"
             title={active.name}
-            src={`/assets/round-video/player.html?v=f76363829a#${new URLSearchParams({ ...controls, lang, src: file })}`}
+            src={`/assets/round-video/player.html?v=643125b2b2#${new URLSearchParams({ ...controls, lang, src: file })}`}
             allow="autoplay"
             referrerPolicy="no-referrer"
           />
@@ -180,7 +184,7 @@ export function ReviewEntries({ items, playing }: { items: Testimonial[]; playin
       {items.map((item) => (
         <figure key={item._id || item.name}>
           <figcaption>
-            <ReviewPortrait item={item} compact />
+            <ReviewPortrait item={item} variant="avatar" />
             <span>
               <span className="review-name">{item.name}</span>
               {item.company && <span className="review-company">{item.company}</span>}
