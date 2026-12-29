@@ -7,7 +7,7 @@ import {
 export type { Comparison };
 
 const QUERY = `{
-  "managed": *[_id == "siteSettings"][0].comparisonsManaged == true,
+  "managed": *[_id == "websiteState"][0].comparisonsManaged == true,
   "entries": *[_type == "comparison" && !(_id in path("drafts.**"))] | order(order asc, _createdAt asc) {
     _id, order, kind, hidden, oldName,
     "brand": coalesce(brand, name, title, project->client),

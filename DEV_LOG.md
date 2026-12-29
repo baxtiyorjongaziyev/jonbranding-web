@@ -1,3 +1,9 @@
+## 2026-12-30 — Sanity sozlamalari qoralamasini saqlash
+
+- GitHub orqali yozishsiz tekshiruvda yagona to‘qnashuv hali chop etilmagan siteSettings qoralamasida ekanligi aniqlandi. Kontaktlar va qoralama o‘z holicha qoldi.
+- Ko‘chirish holati alohida websiteState hujjatiga ajratildi. Bu eski kontakt qoralamasi keyin chop etilsa ham o‘chirilgan sharhni qayta chiqarmaydi.
+- Yangi telefondagi loyiha tanlovi, 8 juftlik, 6 aylana, 4 tik va 3 audio fikr mahalliy Chromium sinovidan o‘tdi.
+
 ## 2026-12-30 — Aylana pleyer va Sanity ko‘chirish tekshiruvi
 
 - Pleyer mahalliy va Sanity fayl nomlarini tekshiradi. Media manzili tasdiqlangan katalog va kodlangan fayl nomidan tuziladi.

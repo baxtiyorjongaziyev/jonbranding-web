@@ -21,7 +21,7 @@ interface ReviewLibrary {
 }
 
 const QUERY = `{
-  "managed": *[_id == "siteSettings"][0].reviewsManaged == true,
+  "managed": *[_id == "websiteState"][0].reviewsManaged == true,
   "items": *[_type == "testimonial" && defined(name) && !(_id in path("drafts.**"))] | order(coalesce(order, 999) asc, _createdAt desc) {
     _id, hidden, videoShape, durationSeconds,
     "name": coalesce(localizedName[$lang], name),

@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { basename } from 'node:path';
 import { createClient } from '@sanity/client';
-import { DEFAULT_CONTACTS } from '../src/lib/contacts.ts';
 import { reportUsage } from './lib/sanity-usage.mts';
 
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
@@ -35,8 +34,8 @@ const client = createClient({
 });
 await reportUsage(token);
 
-const settingsId = 'siteSettings';
-const ids = [settingsId, ...media.map(m => m.id), ...pairs.flatMap(p => [p._id, p.projectId])];
+const stateId = 'websiteState';
+const ids = [stateId, ...media.map(m => m.id), ...pairs.flatMap(p => [p._id, p.projectId])];
 const existing = await client.fetch(`*[_id in $ids] {
   _id, _type, _rev, "slug":slug.current, reviewsManaged, comparisonsManaged,
   "oldId":coalesce(oldImg.asset._ref,beforeImage.asset._ref),
@@ -45,25 +44,25 @@ const existing = await client.fetch(`*[_id in $ids] {
   "hasCover":defined(coverImage.asset), "hasDraft":_id in path("drafts.**")
 }`, { ids: [...ids, ...ids.map(id => 'drafts.' + id)] });
 const records = new Map(existing.map(row => [row._id, row]));
-const settings = records.get(settingsId);
-if (settings?.reviewsManaged && settings?.comparisonsManaged) {
+const state = records.get(stateId);
+if (state?.reviewsManaged && state?.comparisonsManaged) {
   console.info('CMS transfer already complete. Edits and removals preserved.');
   process.exit(0);
 }
 // Referenced projects are read-only. Never promote unpublished content or
 // modify a record being edited. Existing published rows have local defaults.
 const drafts = new Set(existing.filter(r => r.hasDraft).map(row => row._id.slice('drafts.'.length)));
-const targets = [settingsId, ...media.map(m => m.id), ...pairs.map(p => p._id)];
+const targets = [stateId, ...media.map(m => m.id), ...pairs.map(p => p._id)];
 const editing = targets.filter(id => drafts.has(id));
 console.info('Draft preflight', {
   readOnly: drafts.size - editing.length, protected: editing.length,
-  settings: drafts.has(settingsId), unpublished: editing.filter(id => !records.has(id)).length,
+  state: drafts.has(stateId), unpublished: editing.filter(id => !records.has(id)).length,
 });
-if (drafts.has(settingsId) || editing.some(id => !records.has(id))) {
-  throw Error('Draft present for an unpublished record or settings. No changes made.');
+if (drafts.has(stateId) || editing.some(id => !records.has(id))) {
+  throw Error('Draft present for an unpublished record or import state. No changes made.');
 }
-if (settings?.comparisonsManaged || settings?.reviewsManaged) throw Error('Partial migration detected');
-if (settings && settings._type !== settingsId) throw Error('Unexpected settings type');
+if (state?.comparisonsManaged || state?.reviewsManaged) throw Error('Partial migration detected');
+if (state && state._type !== stateId) throw Error('Unexpected import state');
 const added = new Map([
   ['sherbek-muborak-davra', ['sherbek', 'projects', -3]],
   ['qadoq-patent', ['packaging', 'packageService', -2]],
@@ -177,18 +176,14 @@ for (const pair of pairs) {
   });
 }
 
-save(settingsId, settingsId, {
-  phone: DEFAULT_CONTACTS.phoneE164,
-  telegramPersonal: DEFAULT_CONTACTS.telegramContactUrl,
-  telegramChannel: DEFAULT_CONTACTS.telegramChannelUrl,
-  instagram: DEFAULT_CONTACTS.instagramUrl,
+save(stateId, stateId, {
   comparisonsManaged: true, reviewsManaged: true,
 });
 await tx.commit({ visibility: 'sync' });
 const check = await client.fetch(`{
   "comparisons": count(*[_type == 'comparison' && _id in $pairs && defined(newImg.asset) && (defined(oldImg.asset) || defined(oldName))]),
   "reviews": count(*[_type == 'testimonial' && _id in $reviews]),
-  "managed": defined(*[_id == 'siteSettings' && reviewsManaged && comparisonsManaged][0])
+  "managed": defined(*[_id == 'websiteState' && reviewsManaged && comparisonsManaged][0])
 }`, { pairs: pairs.map(row => row._id), reviews: media.map(row => row.id) });
 console.info('Read-back', check);
 if (!check.managed || check.reviews !== media.length || check.comparisons !== pairs.length) throw Error('Read-back failed');
