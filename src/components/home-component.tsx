@@ -3,10 +3,13 @@ import type { ComponentProps, FC } from 'react';
 import type { Comparison } from '@/lib/comparison-fallbacks';
 import type { Locale } from '@/lib/i18n/locale';
 import dynamic from 'next/dynamic';
-import { useMemo, useCallback, useEffect, useState } from 'react';
+import { defaultHome, type HomeContent, type HomeSection } from '@/lib/home-content';
+import type { Brand } from '@/lib/types';
+import { Fragment, useMemo, useCallback, useEffect, useState } from 'react';
 import { portfolioYear } from '@/lib/portfolio-presentation';
 import { caseBrandName, caseCategoryLabel } from '@/lib/case-naming';
 import { ATGallery, type ATGalleryProject } from '@/components/atelier/at-gallery';
+import Founder from '@/components/sections/founder';
 import { AgencyFilm } from '@/components/atelier/agency-film';
 
 import { MotionConfig } from 'framer-motion';
@@ -17,47 +20,25 @@ import ClientLogos from '@/components/sections/client-logos';
 import AtPatentCta from '@/components/sections/at-patent-cta';
 import FreeOffer from '@/components/sections/free-offer';
 
-// Published project images. Keep both applications of a visual identity together.
-const cdn = 'https://cdn.sanity.io/images/h6ymmj0v/production/';
-const pairs = [
-  {
-    slug: 'shirona',
-    src: cdn + '72d13e2a8305b9079563bd8bab26888a0aeb2b73-2560x1439.jpg',
-    detail: cdn + '8f7cb54bede0b971cf5e713c4ba741c3a6f06699-1188x1440.jpg',
-  },
-  {
-    slug: 'rashmilk',
-    src: cdn + 'f11cf7d2f47d2632cec24555a9d72d35b71fb996-2560x1462.jpg',
-    detail: cdn + '68728a1c6527385f7d453224ce3ad410a56ca954-1995x2560.jpg',
-  },
-  {
-    slug: 'savod',
-    src: '/images/cms/portfolio/savod/savod-sign.webp',
-    mobileSrc: '/images/cms/portfolio/savod/savod-card.webp',
-    detail: '/images/cms/portfolio/savod/savod-detail.webp',
-  },
-];
-
-function showcase(projects: ATGalleryProject[], lang: Locale): PortfolioImage[] {
-  type Slide = ATGalleryProject & Pick<PortfolioImage, 'detail' | 'mobileSrc'>;
-  const slides: Slide[] = pairs.flatMap(({ slug, src, mobileSrc, detail }) => {
-    const item = projects.find((p) => p.slug === slug || p.slug.startsWith(`${slug}-`));
-    return item ? [{ ...item, coverImage: src, mobileSrc, detail }] : [];
+function showcase(projects: ATGalleryProject[], lang: Locale, artwork: HomeContent['slides']): PortfolioImage[] {
+  return projects.flatMap(item => {
+    const slide = artwork.find(row => row.slug === item.slug);
+    const src = slide?.image || item.coverImage;
+    return src ? [{
+      src,
+      mobileSrc: slide?.mobileSrc,
+      detail: slide?.detail,
+      slug: item.slug,
+      name: caseBrandName(item.title || item.client),
+      category: caseCategoryLabel(item.category, lang),
+      year: portfolioYear(item.publishedAt),
+    }] : [];
   });
-  const selection: Slide[] = slides.length ? slides : projects;
-  return selection.filter((p) => p.coverImage).map((p) => ({
-    src: p.coverImage,
-    mobileSrc: p.mobileSrc,
-    detail: p.detail,
-    slug: p.slug,
-    name: caseBrandName(p.title || p.client),
-    category: caseCategoryLabel(p.category, lang),
-    year: portfolioYear(p.publishedAt),
-  }));
 }
 
 // ── Skeleton placeholder ──────────────────────────────────────────────────────
 import SectionSkeleton from '@/components/ui/section-skeleton';
+import { followInitialSection } from '@/lib/follow-initial-section';
 
 // ── Below-the-fold: lazy-loaded to reduce initial JS bundle ──────────────────
 const BeforeAfter = dynamic(
@@ -78,11 +59,6 @@ const ProcessVideo = dynamic(
 const AtProcess = dynamic(
   () => import('@/components/sections/at-process'),
   { loading: () => <SectionSkeleton minHeight="min-h-[600px]" /> }
-);
-
-const Founder = dynamic(
-  () => import('@/components/sections/founder'),
-  { loading: () => <SectionSkeleton minHeight="min-h-[400px]" /> }
 );
 
 const AtFaq = dynamic(
@@ -123,9 +99,17 @@ const HomeComponent: FC<{
   comparisons?: Comparison[];
   testimonials?: any[];
   portfolioProjects?: ATGalleryProject[];
+  heroProjects?: ATGalleryProject[];
+  home?: Omit<HomeContent, 'gallery'>;
+  brands?: Brand[];
   servicesAndPrices: React.ReactNode;
   solutions?: React.ReactNode;
-}> = ({ lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [], servicesAndPrices, solutions }) => {
+}> = ({
+  lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [], heroProjects = [],
+  home = defaultHome, brands, servicesAndPrices, solutions,
+}) => {
+  useEffect(() => followInitialSection('.jon-home'), []);
+
   // Bosh sahifadagi barcha tugmalar bitta taklifga olib boradi — "20 daqiqalik bepul
   // maslahat" (konversiya auditi, K-3). Avval "Maslahatga yozilish" tugmasi
   // "Ariza qoldirish" (loyiha) formasini ochardi.
@@ -143,8 +127,40 @@ const HomeComponent: FC<{
     window.dispatchEvent(new CustomEvent('openContactModal', { detail: { section: 'homepage_consultation', source: 'homepage_consultation', intent: 'consultation' } }));
   }, []);
 
-  const heroImages = useMemo(() => showcase(portfolioProjects, lang), [portfolioProjects, lang]);
-  const film = { dictionary: dictionary.processVideo, close: dictionary.atelier.video_close, lang };
+  const heroImages = useMemo(() =>
+    showcase(heroProjects.length ? heroProjects : portfolioProjects, lang, home.slides),
+  [heroProjects, portfolioProjects, lang, home.slides]);
+  const film = {
+    dictionary: dictionary.processVideo, close: dictionary.atelier.video_close, lang,
+    wideFilm: home.agencyWide, phoneFilm: home.agencyPhone,
+  };
+  const sections: Record<HomeSection, React.ReactNode> = {
+    gallery: <ATGallery dictionary={dictionary.atelier} onOpen={open} lang={lang} projects={portfolioProjects} />,
+    brands: <ClientLogos items={brands} priority={home.featuredBrands} title={dictionary.atelier.clients_title}
+      pauseLabel={dictionary.trustedBy.pause} resumeLabel={dictionary.trustedBy.resume} facts={dictionary.atelier} />,
+    services: servicesAndPrices,
+    options: (
+      <div className="home-options home-wrap">
+        <FreeOffer kind="diagnostics" placement="bosh_sahifa" lang={lang} />
+        {solutions}
+        <AtPatentCta lang={lang} dictionary={dictionary.patentCta} />
+      </div>
+    ),
+    comparisons: <BeforeAfter lang={lang} dictionary={dictionary.beforeAfter || dictionary} comparisons={comparisons} />,
+    reviews: testimonials.length > 0 && (
+      <ATQuotes dictionary={dictionary.atelier} titles={dictionary.reviewTitles} testimonials={testimonials} lang={lang} />
+    ),
+    process: (
+      <div className="home-process home-wrap">
+        <ProcessVideo {...film} />
+        <AtProcess lang={lang} />
+      </div>
+    ),
+    founder: <Founder dictionary={dictionary.founder} intro={dictionary.atelier.founder_intro}
+      film={home.founder} linkedin={home.linkedin} close={dictionary.atelier.video_close} />,
+    faq: <AtFaq lang={lang} />,
+    inquiry: <AtFinalCta onOpen={openConsultation} lang={lang} compact inquiry={dictionary.homeInquiry} />,
+  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -163,30 +179,11 @@ const HomeComponent: FC<{
           onOpen={openCallback}
           lang={lang}
           portfolioImages={heroImages}
+          hasGallery={home.sections.includes('gallery') && portfolioProjects.length > 0}
           dictionary={dictionary.atelier}
           film={<AgencyFilm {...film} compact />}
         />
-        <ATGallery dictionary={dictionary.atelier} onOpen={open} lang={lang} projects={portfolioProjects} />
-        <ClientLogos title={dictionary.atelier.clients_title} pauseLabel={dictionary.trustedBy.pause} resumeLabel={dictionary.trustedBy.resume} facts={dictionary.atelier} />
-        {servicesAndPrices}
-        {/* Narxni ko'rib, qaysi biri kerakligini bilmagan odam uchun: maslahatga tayyor bo'lmasa, o'zi tekshirib ko'radi. */}
-        <div className="home-options home-wrap">
-          <FreeOffer kind="diagnostics" placement="bosh_sahifa" lang={lang} />
-          {solutions}
-          <AtPatentCta lang={lang} dictionary={dictionary.patentCta} />
-        </div>
-
-        {/* ── Below-the-fold (lazy) ── */}
-        <BeforeAfter lang={lang} dictionary={dictionary.beforeAfter || dictionary} comparisons={comparisons} />
-        {testimonials.length > 0 && <ATQuotes dictionary={dictionary.atelier} testimonials={testimonials} lang={lang} />}
-
-        <div className="home-process home-wrap">
-          <ProcessVideo {...film} />
-          <AtProcess lang={lang} />
-        </div>
-        <Founder dictionary={dictionary.founder} intro={dictionary.atelier.founder_intro} close={dictionary.atelier.video_close} />
-        <AtFaq lang={lang} />
-        <AtFinalCta onOpen={openConsultation} lang={lang} compact inquiry={dictionary.homeInquiry} />
+        {home.sections.map(key => <Fragment key={key}>{sections[key]}</Fragment>)}
 
         {/* ── Utility / overlays ──── */}
         <DesktopStickyCta onOpen={openConsultation} lang={lang} />

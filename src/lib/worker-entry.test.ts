@@ -1,10 +1,38 @@
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import ts from 'typescript';
 
 const { workerEntry } = createRequire(import.meta.url)('../../scripts/bundle-worker-entry.cjs');
-const { homeStyleLinks } = createRequire(import.meta.url)('../../scripts/website-security-runtime.cjs');
+const { homeStyleLinks, publishLlmsAsset } = createRequire(import.meta.url)('../../scripts/website-security-runtime.cjs');
+
+it('publishes only the rendered price list for the asset-only /llms.txt route', () => {
+  const root = mkdtempSync(join(tmpdir(), 'jb-llms-'));
+  const app = join(root, '.next/server/app');
+  const assets = join(root, '.open-next/assets');
+  try {
+    mkdirSync(app, { recursive: true });
+    const file = join(app, 'llms.txt.body');
+    expect(() => publishLlmsAsset(root)).toThrow();
+    writeFileSync(file, '# Jon.Branding\n{rate:logo}');
+    expect(() => publishLlmsAsset(root)).toThrow(/llms/);
+    writeFileSync(file, '# Jon.Branding\n{contact:channel}');
+    expect(() => publishLlmsAsset(root)).toThrow(/llms/);
+    const text = '# Jon.Branding\nhttps://www.jonbranding.uz/blog\n';
+    writeFileSync(file, text);
+    writeFileSync(join(app, 'llms.txt.meta'), '{}');
+    publishLlmsAsset(root);
+    expect(readdirSync(assets)).toEqual(['llms.txt']);
+    expect(readFileSync(join(assets, 'llms.txt'), 'utf8')).toBe(text);
+    writeFileSync(file, text + 'https://www.jonbranding.uz/en\n');
+    publishLlmsAsset(root);
+    expect(readFileSync(join(assets, 'llms.txt'), 'utf8')).toBe(readFileSync(file, 'utf8'));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
 it('preloads only shared same-origin hashed styles and tolerates missing output', () => {
   const css = (url: string) => `<link rel="stylesheet" href="${url}" data-precedence="next"/>`;

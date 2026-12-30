@@ -1,5 +1,5 @@
 'use client';
-import { PHONE_DISPLAY, PHONE_TEL_HREF, TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 
 import { FC, ReactNode, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
@@ -71,6 +71,7 @@ export const ServiceLanding: FC<{
   children?: ReactNode;
   lang?: ServiceLang;
 }> = ({ content: c, copy, works = [], children, lang = 'uz' }) => {
+  const contacts = useSiteContacts();
   const priceText = formatServicePrice(c.price, c.priceFrom, copy);
   const formRef = useRef<HTMLDivElement | null>(null);
   const phoneRef = useRef<HTMLInputElement | null>(null);
@@ -367,10 +368,10 @@ export const ServiceLanding: FC<{
               <dd className="mt-1 text-3xl font-bold tracking-tight text-white">{priceText}</dd>
             </dl>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={PHONE_TEL_HREF} data-oisha-phone="" className={`${btnBase} border border-white/30 text-white hover:bg-white/10`}>
-                {PHONE_DISPLAY}
+              <a href={contacts.phoneHref} data-oisha-phone="" className={`${btnBase} border border-white/30 text-white hover:bg-white/10`}>
+                {contacts.phoneDisplay}
               </a>
-              <a href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer" className={`${btnBase} border border-white/30 text-white hover:bg-white/10`}>
+              <a href={contacts.telegramContactUrl} target="_blank" rel="noopener noreferrer" className={`${btnBase} border border-white/30 text-white hover:bg-white/10`}>
                 Telegram
               </a>
             </div>

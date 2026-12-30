@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { Lightbulb, CheckCircle, Gem, Rocket, Tags, type LucideIcon } from 'lucide-react';
-import { getDictionary, Locale } from '@/lib/dictionaries';
+import { useDictionaryLoader } from '@/components/website-text';
+import type { Locale } from '@/lib/base-dictionary';
 
 type OptionKey = 'cheap' | 'quality' | 'fast';
 
@@ -25,13 +26,14 @@ const PickTwoSelector: FC<PickTwoSelectorProps> = ({
   const [isClient, setIsClient] = useState(false);
   const [translations, setTranslations] = useState<any>(initialDictionary || null);
 
+  const getDictionary = useDictionaryLoader();
   useEffect(() => {
     if (!initialDictionary) {
       getDictionary(lang as Locale).then(dict => setTranslations(dict.pickTwoSelector));
     } else {
       setTranslations(initialDictionary);
     }
-  }, [lang, initialDictionary]);
+  }, [lang, initialDictionary, getDictionary]);
 
   useEffect(() => {
     setIsClient(true);

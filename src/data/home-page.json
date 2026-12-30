@@ -1,0 +1,98 @@
+{
+  "gallery": [
+    {
+      "slug": "rashmilk",
+      "image": "/images/cms/portfolio/rashmilk/rashmilk-sut-1.jpg",
+      "projectId": "portfolio-rashmilk"
+    },
+    {
+      "slug": "arfadel",
+      "image": "/images/cms/arfadel-cover.webp",
+      "projectId": "portfolio-arfadel"
+    },
+    {
+      "slug": "savod",
+      "image": "/images/cms/portfolio/savod/savod-sign.webp",
+      "projectId": "portfolio-savod"
+    },
+    {
+      "slug": "shirona",
+      "image": "/images/cms/portfolio/shirona/Brandbook_Page_44_Outdoor_advertisement.jpeg",
+      "projectId": "portfolio-shirona"
+    },
+    {
+      "slug": "den-aroma-brend-transformatsiyasi",
+      "image": "/images/cms/denaroma-hozir.webp",
+      "projectId": "2aWf3QCMOiMohdaXTaudan"
+    },
+    {
+      "slug": "fidda-by-sevara-kumush-brendi",
+      "image": "/images/cms/fidda-hozir.webp",
+      "projectId": "2aWf3QCMOiMohdaXTauxHH"
+    },
+    {
+      "slug": "boyarin",
+      "image": "/images/cms/boyarin-hozir.webp",
+      "projectId": "2aWf3QCMOiMohdaXTauNJl"
+    },
+    {
+      "slug": "enros",
+      "image": "/images/cms/enros-cover.webp",
+      "projectId": "portfolio-enros"
+    }
+  ],
+  "slides": [
+    {
+      "slug": "shirona",
+      "src": "https://cdn.sanity.io/images/h6ymmj0v/production/72d13e2a8305b9079563bd8bab26888a0aeb2b73-2560x1439.jpg",
+      "detail": "https://cdn.sanity.io/images/h6ymmj0v/production/8f7cb54bede0b971cf5e713c4ba741c3a6f06699-1188x1440.jpg",
+      "projectId": "portfolio-shirona"
+    },
+    {
+      "slug": "rashmilk",
+      "src": "https://cdn.sanity.io/images/h6ymmj0v/production/f11cf7d2f47d2632cec24555a9d72d35b71fb996-2560x1462.jpg",
+      "detail": "https://cdn.sanity.io/images/h6ymmj0v/production/68728a1c6527385f7d453224ce3ad410a56ca954-1995x2560.jpg",
+      "projectId": "portfolio-rashmilk"
+    },
+    {
+      "slug": "savod",
+      "src": "/images/cms/portfolio/savod/savod-sign.webp",
+      "mobileSrc": "/images/cms/portfolio/savod/savod-card.webp",
+      "detail": "/images/cms/portfolio/savod/savod-detail.webp",
+      "projectId": "portfolio-savod"
+    }
+  ],
+  "agencyWide": {
+    "file": "/videos/agency/jon-portfolio-wide.mp4",
+    "poster": "/videos/agency/jon-portfolio-wide.webp",
+    "seconds": 24
+  },
+  "agencyPhone": {
+    "file": "/videos/agency/jon-portfolio-portrait.mp4",
+    "poster": "/videos/agency/jon-portfolio-portrait.webp",
+    "seconds": 24
+  },
+  "founder": {
+    "file": "/videos/agency/baxtiyorjon-men-haqimda.mp4",
+    "poster": "/videos/agency/baxtiyorjon-men-haqimda.webp",
+    "seconds": 46
+  },
+  "sections": [
+    "gallery",
+    "brands",
+    "services",
+    "options",
+    "comparisons",
+    "reviews",
+    "process",
+    "founder",
+    "faq",
+    "inquiry"
+  ],
+  "featuredBrands": [
+    "Rash Milk",
+    "Goodwell",
+    "Rahimov School",
+    "Savod"
+  ]
+}

@@ -281,8 +281,11 @@
     "contacts_page": "Contact"
   },
   "cookieConsent": {
-    "message": "We use cookies to improve your experience.",
-    "acceptButton": "Accept"
+    "short": "Allow analytics cookies?",
+    "text": "We use analytics cookies (Google, Yandex, Meta, Clarity, Hotjar) to improve the site and measure advertising. They are enabled only with your consent.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "more": "Privacy policy"
   },
   "brandbookPage": {
     "metadata": {
@@ -2125,6 +2128,7 @@
     "ctaTitle": "Improve your brand right now",
     "ctaDesc": "We will find the 3 biggest weaknesses of your brand in 20 minutes.",
     "ctaText": "Get free audit",
+    "round": "Round videos",
     "video": "Video reviews",
     "videoDesc": "Clients on camera about their results",
     "audio": "Audio reviews",

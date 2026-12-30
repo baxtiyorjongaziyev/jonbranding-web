@@ -108,6 +108,8 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 }
 
 /* Homepage: keep the artwork, masthead and section edges on the same grid. */
+.jon-home { text-rendering: auto; }
+
 .home-wrap {
   width: 100%;
   max-width: 1320px;
@@ -204,7 +206,7 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 }
 
 .home-pair { grid-template-columns: 1.55fr 1fr; }
-.home-frames[data-project^="shirona"] > picture img { object-position: center top; }
+.home-frames[data-project^="shirona"] > :first-child img { object-position: center top; }
 
 .home-frames > :is(picture, span) {
   position: relative;
@@ -294,13 +296,15 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
     grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
     gap: 32px;
     align-items: center;
-    padding: clamp(112px, 8.8vw, 142px) 0 clamp(28px, 2.85vw, 48px);
+    padding: clamp(112px, 8.8vw, var(--intro-top-limit, 142px)) 0 clamp(28px, 2.85vw, 48px);
   }
+  /* Allow for the taller Chinese line boxes without cropping more of the artwork. */
+  .home-intro:lang(zh) { --intro-top-limit: 128px; }
   .home-intro h1 { font-size: clamp(46px, 6.2vw, 88px); }
   .home-intro-copy { font-size: clamp(16px, 1.4vw, 19px); justify-self: end; }
   .home-intro-actions { margin-top: 22px; }
   .home-contact { min-height: 50px; padding-inline: 22px; }
-  .home-frames { height: clamp(300px, min(39vw, 100svh - clamp(420px, 34vw, 482px)), 530px); }
+  .home-frames { height: clamp(280px, min(39vw, 100svh - clamp(460px, 37vw, 522px)), 530px); }
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
@@ -314,6 +318,90 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .home-intro:lang(zh) h1 em { font: inherit; }
 @media (min-width: 768px) {
   .home-intro:lang(ru) h1 { font-size: clamp(40px, 5.2vw, 78px); }
+}
+
+/* Keep controls together with the project name, above the artwork and
+   clear of the fixed contact and consent bars on short viewports. */
+@media (max-width: 1024px), (max-height: 819px) {
+  .home-hero-project { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .home-frames { grid-row: 2; }
+  .home-caption { min-height: 52px; padding-block: 4px; }
+  .home-controls { top: 4px; bottom: auto; }
+  .home-controls button:active { background: var(--at-accent-soft); color: var(--at-accent); }
+  .home-intro { padding-bottom: 12px; }
+}
+
+@media (max-width: 767px) {
+  .home-caption { font-size: 15px; }
+  .home-intro { gap: 14px; padding-top: 84px; }
+  .home-intro-actions { column-gap: 16px; }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .home-intro { padding-block: 76px 6px; gap: 10px; }
+  .home-intro h1 { font-size: clamp(34px, 10.8vw, 52px); }
+  .home-intro-copy { font-size: 15px; line-height: 1.4; }
+  .home-intro-actions { margin-top: 10px; column-gap: 12px; }
+  .home-intro-actions :is(.home-contact, .home-work-link) { font-size: 14px; gap: 6px; }
+  .home-intro-actions .home-contact { padding-inline: 12px; }
+  #consultation-terms { margin-top: 6px; }
+}
+
+@media (max-width: 399px), (max-width: 759px) and (max-height: 540px) {
+  .home-intro:lang(ru) .home-contact { padding-inline: 12px; font-size: 14px; }
+  .home-intro:lang(ru) .home-contact svg,
+  .home-intro:lang(ru) .home-work-link .tabular-nums { display: none; }
+  .home-intro:lang(ru) .home-intro-actions { column-gap: 10px; }
+}
+
+@media (max-width: 479px) and (max-height: 520px) {
+  .home-intro { padding-block: 72px 2px; gap: 8px; }
+  .home-intro h1, .home-intro:lang(ru) h1 { font-size: 30px; }
+  .home-intro-copy { font-size: 14px; line-height: 1.35; }
+  .home-intro-actions { margin-top: 8px; }
+  #consultation-terms { margin-top: 4px; font-size: 12px; }
+}
+
+/* A landscape phone has more horizontal room than space below the masthead. */
+@media (min-width: 480px) and (max-height: 540px) {
+  .home-hero:has(.home-showcase) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+    padding-top: clamp(80px, 12vw, 96px);
+    padding-inline: 20px;
+  }
+  .home-hero:has(.home-showcase) .home-intro {
+    grid-template-columns: auto;
+    gap: 8px;
+    padding: 0;
+  }
+  .home-intro h1, .home-intro:lang(ru) h1 { font-size: clamp(28px, 5vw, 48px); }
+  .home-intro-copy { display: flex; flex-direction: column; gap: 8px; }
+  .home-intro-actions { margin-top: 0; order: -1; }
+  #consultation-terms { margin-top: 0; }
+  .home-caption { padding-inline-end: 136px; font-size: 14px; }
+  .home-medium, .home-controls > span { display: none; }
+  .home-frames { height: clamp(160px, 32vw, 330px); }
+}
+
+@media (min-width: 480px) and (max-width: 639px) and (max-height: 540px) {
+  .home-hero:has(.home-showcase) {
+    padding: 76px 16px 0;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  }
+  .home-caption svg { display: none; }
+  .home-intro:lang(zh) h1 { line-height: 1.1; }
+  .home-intro-actions .home-work-link .tabular-nums { display: none; }
+  .home-intro .home-intro-actions .home-contact { padding-inline: 8px; }
+  .home-intro-actions { column-gap: 8px; flex-wrap: nowrap; }
+  .home-intro-actions .home-work-link { flex-shrink: 0; }
+  .home-intro:lang(ru) .home-contact { padding-block: 4px; }
+  .home-intro:lang(ru) .home-intro-actions,
+  .home-intro:lang(ru) .home-work-link > span { gap: 4px; }
+  .home-intro:lang(ru) .home-intro-actions :is(.home-contact, .home-work-link) { font-size: 13px; }
 }
 
 .home-work {
@@ -434,9 +522,37 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
   border-block: 1px solid var(--at-line);
 }
 
-.home-reviews .work-heading { align-items: center; }
 .home-reviews h2 { font-size: clamp(28px, 4vw, 56px); }
-.review-controls { display: flex; gap: 4px; margin-left: auto; }
+.review-row {
+  --review-columns: 2;
+  --review-gap: clamp(12px, 1.6vw, 24px);
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.review-row + .review-row {
+  border-top: 1px solid var(--at-line);
+  padding-top: clamp(20px, 2.4vw, 34px);
+}
+.review-row-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.review-row-heading h3 {
+  font-size: clamp(19px, 2vw, 28px);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+.review-row-heading h3 span {
+  margin-inline-start: 4px;
+  color: var(--at-accent);
+  font-size: .78em;
+  font-variant-numeric: tabular-nums;
+}
+.review-controls { display: flex; flex: none; gap: 4px; }
 .review-controls button, .review-play, .review-player button {
   display: grid;
   align-items: center;
@@ -452,14 +568,13 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .review-rail {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 45%;
+  grid-auto-columns: calc((100% + var(--review-gap)) / var(--review-columns) - var(--review-gap));
   align-items: start;
-  gap: clamp(12px, 1.25vw, 18px);
+  gap: var(--review-gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  padding: 6px 0 16px;
-  margin-top: clamp(20px, 3vw, 42px);
+  padding-bottom: 8px;
   scrollbar-width: thin;
   scrollbar-color: var(--at-line-2) transparent;
 }
@@ -467,6 +582,7 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .review-cover {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   min-width: 0;
   text-align: left;
   scroll-snap-align: start;
@@ -488,6 +604,13 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .review-portrait { position: absolute; inset: 0; display: grid; place-items: center; }
 .review-portrait img { object-fit: cover; object-position: center 35%; }
 .review-play { position: absolute; bottom: 12px; left: 12px; }
+/* Keep the still and its layout in place while this section is hydrating. */
+.review-cover:disabled .review-play,
+.ba-frame:disabled > svg,
+.ba-picker button:disabled,
+.ba-picker select:disabled + svg { visibility: hidden; }
+.review-cover:disabled, .ba-frame:disabled { cursor: progress; }
+.ba-tabs button:disabled:not([aria-selected="true"]), .review-links button:disabled { opacity: .55; }
 .review-cover:hover .review-play, .review-controls button:hover {
   background: var(--at-accent);
   border-color: var(--at-accent);
@@ -521,6 +644,11 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
   background: var(--at-bg-2);
 }
 .review-note .review-portrait img { object-position: center; }
+/* These crops belong to the reviewed files only. Studio replacements use their own focus point. */
+.review-note .review-portrait img[src$="/tulqin-xolmirzayev.jpg"] { transform: translate(-45%, 21%) scale(2); }
+.review-photo .review-portrait img[src$="/umidjon-velzo.webp"] { object-position: center 73%; }
+.review-note .review-portrait:has(img[src$="/sherbek-muborak-davra.jpg"]) { background: black; }
+.review-note .review-portrait img[src$="/sherbek-muborak-davra.jpg"] { transform: translateY(3%) scale(.96); }
 .review-note .review-play {
   display: flex;
   gap: 6px;
@@ -539,8 +667,9 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
   font-variant-numeric: tabular-nums;
 }
 .review-cover:is(:hover, :focus-visible) .review-note .review-play { background: var(--at-accent); }
-.review-grid .review-note { aspect-ratio: 1; }
-.review-grid .review-cover:has(.review-note) { align-self: start; }
+.review-photo.review-note { aspect-ratio: 1; }
+.review-round-cover { text-align: center; text-wrap: balance; }
+.review-cover :is(.review-name, .review-company) { width: 100%; }
 
 .review-name { font-size: 16px; font-weight: 600; line-height: 1.3; }
 .review-company { display: block; font-size: 14px; line-height: 1.4; color: var(--at-ink-2); margin-top: 4px; }
@@ -566,15 +695,47 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .review-list figcaption > span { overflow-wrap: anywhere; }
 .review-list figure > div { min-width: 0; }
 .review-list blockquote { max-width: 62ch; font-size: 17px; line-height: 1.5; }
-.review-list audio { max-width: 100%; margin-top: 16px; }
+.review-audio { width: min(100%, 300px); margin-top: 16px; }
+.review-audio audio { width: 100%; height: 54px; }
+.review-audio audio[hidden] { display: none; }
+.review-listen {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 6px 16px 6px 8px;
+  border: 1px solid var(--at-line);
+  border-radius: 28px;
+  color: var(--at-ink);
+  text-align: start;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.review-listen svg {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 11px 10px 11px 12px;
+  border-radius: 50%;
+  color: var(--at-bg);
+  background: var(--at-accent);
+}
+.review-listen span + span { margin-left: auto; color: var(--at-ink-2); font-variant-numeric: tabular-nums; }
+.review-listen:is(:hover, :focus-visible) { border-color: var(--at-accent); }
 @media (min-width: 640px) {
-  .review-rail { grid-auto-columns: 29%; }
+  .review-row { --review-columns: 3; }
   .review-list figure { grid-template-columns: minmax(215px, 1fr) minmax(0, 2fr); }
 }
 
 @media (min-width: 1024px) {
-  .review-rail { grid-auto-columns: 18.25%; }
+  .review-row { --review-columns: 4; }
+  .review-row:has(.review-round-cover) { --review-columns: 6; }
   .review-name { font-size: 18px; }
+  .review-round-cover .review-name { font-size: 16px; }
 }
 
 .review-player {
@@ -597,7 +758,8 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .review-player :is(iframe, video) { width: 100%; height: 100%; border: 0; }
 .review-player-round { border-radius: 0; background: transparent; overflow: hidden; }
 .review-player-round button { right: 1%; top: 1%; border: 0; }
-.review-round-frame { display: block; }
+.review-round-poster { position: absolute; inset: 1px; pointer-events: none; }
+.review-round-frame { position: relative; display: block; }
 html:has(.review-player[open]) { overflow: hidden; }
 
 /* Service rates and tools */
@@ -717,7 +879,7 @@ html:has(.review-player[open]) { overflow: hidden; }
 }
 .home-play svg { flex-shrink: 0; }
 button:hover .home-play { background: var(--at-accent); color: var(--at-bg); }
-.jon-home :is(.home-portrait, .home-process) button:focus-visible { outline-offset: -4px; }
+.jon-home :is(.home-portrait, .home-process) :is(button, a):focus-visible { outline-offset: -4px; }
 .home-founder h2 { font-size: clamp(30px, 3.2vw, 46px); text-wrap: balance; }
 .home-founder p, .home-end p {
   max-width: 57ch;
@@ -1017,7 +1179,15 @@ html:has(.ba-viewer[open]) { overflow: hidden; }
   border-bottom: 1px solid var(--at-line);
 }
 .reviews-page nav span { color: var(--at-accent); }
-.reviews-page section { scroll-margin-top: 100px; margin-top: clamp(40px, 6vw, 86px); }
+@media (max-width: 639px) {
+  .reviews-page nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .reviews-page nav .home-work-link { justify-content: flex-start; gap: 6px; text-align: left; }
+}
+.reviews-page section { margin-top: clamp(40px, 6vw, 86px); }
 .reviews-page h2 {
   font-size: clamp(26px, 3.2vw, 42px);
   font-weight: 550;
@@ -1032,10 +1202,12 @@ html:has(.ba-viewer[open]) { overflow: hidden; }
   align-items: start;
 }
 @media (min-width: 640px) {
-  .review-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .review-grid { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 34px 22px; }
+  .review-grid .review-cover { grid-column: span 3; }
+  .review-grid .review-round-cover { grid-column: span 2; }
 }
 @media (min-width: 1024px) {
-  .review-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 36px 24px; }
+  .review-grid { grid-template-columns: repeat(12, minmax(0,1fr)); gap: 44px 24px; }
 }
 .review-contact {
   display: flex;
@@ -1048,3 +1220,54 @@ html:has(.ba-viewer[open]) { overflow: hidden; }
   padding-top: 40px;
 }
 .reviews-page :is(a,button):focus-visible { outline: 2px solid var(--at-accent); outline-offset: 3px; }
+
+/* Reserve the content box (excluding padding and borders) until an offscreen
+   section approaches. The browser then remembers its actual localized size. */
+@media screen {
+  @supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 600px) {
+    .jon-home > :is(.home-clients, #xizmat, [data-price-strip], .home-options, #do-posle, #sharhlar, .home-process, #founder, #savol, .home-end),
+    body:has(.jon-home) footer {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto var(--below-size);
+    }
+    .jon-home > .home-clients { --below-size: 363px; }
+    .jon-home > #xizmat { --below-size: clamp(572px, 800px - 32vw, 700px); }
+    .jon-home > [data-price-strip] { --below-size: 380px; }
+    .jon-home > .home-options { --below-size: clamp(890px, 1400px - 80vw, 1200px); }
+    body:has(.jon-home) footer { --below-size: 1590px; }
+    .jon-home > #do-posle { --below-size: calc(100vw + 174px); }
+    /* Reserve both the round and regular video rows before they enter view. */
+    .jon-home > #sharhlar { --below-size: calc(100vw + 505px); }
+    .jon-home > .home-process { --below-size: 1390px; }
+    .jon-home > #founder { --below-size: 779px; }
+    .jon-home > #savol { --below-size: 820px; }
+    .jon-home > .home-end { --below-size: 698px; }
+    @media (min-width: 640px) {
+      .jon-home > .home-clients { --below-size: 300px; }
+      .jon-home > #sharhlar { --below-size: calc(77vw + 340px); }
+    }
+    @media (min-width: 700px) {
+      .jon-home > #do-posle { --below-size: min(604px, 23vw + 270px); }
+    }
+    @media (min-width: 768px) {
+      .jon-home > .home-clients { --below-size: 344px; }
+      .jon-home > #xizmat { --below-size: 490px; }
+      body:has(.jon-home) footer { --below-size: 1150px; }
+      .jon-home > .home-process { --below-size: 1090px; }
+      .jon-home > #founder { --below-size: 490px; }
+      .jon-home > #savol { --below-size: 600px; }
+      .jon-home > .home-end { --below-size: 510px; }
+    }
+    @media (min-width: 1024px) {
+      .jon-home > #xizmat { --below-size: 450px; }
+      .jon-home > [data-price-strip] { --below-size: 250px; }
+      .jon-home > .home-options { --below-size: 500px; }
+      body:has(.jon-home) footer { --below-size: 970px; }
+      .jon-home > .home-process { --below-size: 550px; }
+      .jon-home > #sharhlar { --below-size: min(1110px, 50vw + 390px); }
+      .jon-home > #founder { --below-size: 540px; }
+      .jon-home > #savol { --below-size: 456px; }
+      .jon-home > .home-end { --below-size: 565px; }
+    }
+  }
+}

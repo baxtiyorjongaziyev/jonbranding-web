@@ -1,5 +1,5 @@
 'use client';
-import { PHONE_DISPLAY, PHONE_TEL_HREF, TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
@@ -150,6 +150,7 @@ function CaseImageRotator({
 }
 
 export default function CredentialsClient({ cases, quotes, logos, sales, copy, lang }: Props) {
+  const contacts = useSiteContacts();
   const [modalOpen, setModalOpen] = useState(false);
   const [presetService, setPresetService] = useState(sales.notSure);
   const [zoomedCert, setZoomedCert] = useState<number | null>(null);
@@ -710,13 +711,13 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
           </button>
           <a
             data-oisha-phone=""
-            href={PHONE_TEL_HREF}
+            href={contacts.phoneHref}
             className="rounded-full border border-white/30 px-8 py-4 text-base sm:text-lg font-semibold text-white transition-colors hover:bg-white hover:text-black"
           >
-            {PHONE_DISPLAY}
+            {contacts.phoneDisplay}
           </a>
           <a
-            href={TELEGRAM_CONTACT_URL}
+            href={contacts.telegramContactUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full border border-white/30 px-8 py-4 text-base sm:text-lg font-semibold text-white transition-colors hover:bg-white hover:text-black"

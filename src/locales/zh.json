@@ -281,8 +281,11 @@
     "contacts_page": "联系我们"
   },
   "cookieConsent": {
-    "message": "我们的网站使用美味的Cookie。它们帮助我们记住您。如果您同意，让我们一起分享它们。",
-    "acceptButton": "我会吃掉它们"
+    "short": "允许使用分析 Cookie 吗？",
+    "text": "我们使用分析 Cookie（Google、Yandex、Meta、Clarity、Hotjar）来改进网站并衡量广告效果。仅在您同意后启用。",
+    "accept": "接受",
+    "reject": "拒绝",
+    "more": "了解更多"
   },
   "brandbookPage": {
     "metadata": {
@@ -2125,6 +2128,7 @@
     "ctaTitle": "立即提升您的品牌价值",
     "ctaDesc": "我们将在20分钟内为您找出品牌最大的3个弱点。",
     "ctaText": "获取免费审计",
+    "round": "圆形视频",
     "video": "视频评价",
     "videoDesc": "客户面对镜头分享成果",
     "audio": "语音评价",

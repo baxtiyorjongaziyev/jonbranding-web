@@ -1,8 +1,10 @@
 'use client';
 
 import { type RefObject, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Image from 'next/image';
 import { Play, VolumeX } from 'lucide-react';
+import { useClientReady } from '@/hooks/use-client-ready';
 import { MediaDialog } from './media-dialog';
 import type { Locale } from '@/lib/i18n/locale';
 import { cn } from '@/lib/utils';
@@ -38,26 +40,40 @@ function fileSource(item: Testimonial) {
   if (/^https:\/\/cdn\.sanity\.io\/files\//.test(item.videoUrl || '')) return item.videoUrl;
 }
 
-export function reviewGroups(items: Testimonial[]) {
+export type ReviewTitles = Pick<typeof import('@/locales/uz.json')['reviewsPage'], 'round' | 'video'>;
+
+export function reviewGroups(items: Testimonial[], titles: ReviewTitles) {
   const list = items.map(presentTestimonial);
-  const videos = list.filter((item) => fileSource(item) || vimeoPlayer(item.videoUrl));
+  // Keep the CMS order in each section, including when an editor changes a video's shape.
+  const playable = list.filter((item) => fileSource(item) || vimeoPlayer(item.videoUrl));
+  const videos = [
+    { id: 'aylana', label: titles.round, items: playable.filter(item => item.roundVideo) },
+    { id: 'video', label: titles.video, items: playable.filter(item => !item.roundVideo) },
+  ].filter(group => group.items.length);
   const rest = list.filter((item) => !item.videoUrl && !item.videoFileUrl);
   const audio = rest.filter((item) => item.audioFileUrl || item.audioUrl);
   const text = rest.filter((item) => !item.audioFileUrl && !item.audioUrl && item.quote?.trim());
   return { videos, audio, text };
 }
 
-function ReviewPortrait({ item, compact = false }: { item: Testimonial; compact?: boolean }) {
-  const seconds = item.durationSeconds;
-  const duration = seconds && seconds > 0
+function formatDuration(seconds?: number) {
+  return seconds && seconds > 0
     ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
     : null;
+}
+
+const portraits = { cover: 'review-photo', avatar: 'review-avatar', poster: 'review-round-poster' };
+
+function ReviewPortrait({ item, variant = 'cover' }: { item: Testimonial; variant?: keyof typeof portraits }) {
+  const compact = variant === 'avatar';
+  const duration = formatDuration(item.durationSeconds);
   return (
-    <span className={cn(compact ? 'review-avatar' : 'review-photo', !compact && item.roundVideo && 'review-note')} aria-hidden="true">
+    <span className={cn(portraits[variant], !compact && item.roundVideo && 'review-note')} aria-hidden="true">
       <span className="review-portrait">
         {item.image ? (
           <Image
             src={item.image}
+            style={item.focus ? { objectPosition: `${item.focus[0] * 100}% ${item.focus[1] * 100}%` } : undefined}
             alt=""
             fill
             unoptimized={item.image.startsWith('/')}
@@ -65,7 +81,7 @@ function ReviewPortrait({ item, compact = false }: { item: Testimonial; compact?
           />
         ) : (item.avatar || item.name.slice(0, 1))}
       </span>
-      {!compact && (
+      {variant === 'cover' && (
         <span className="review-play">
           <Play size={16} fill="currentColor" />
           {item.roundVideo && <>{duration}<VolumeX size={15} /></>}
@@ -86,6 +102,7 @@ interface VideosProps {
 }
 
 export function ReviewVideos({ items, playing, watch, close, rail, controls, lang }: VideosProps) {
+  const ready = useClientReady();
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState<Testimonial | null>(null);
   const [aspect, setAspect] = useState<'portrait' | 'square' | 'wide'>('portrait');
@@ -109,7 +126,8 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
           <button
             key={item._id || item.videoUrl || item.videoFileUrl}
             type="button"
-            className="review-cover"
+            disabled={!ready}
+            className={cn('review-cover', item.roundVideo && 'review-round-cover')}
             aria-label={`${watch} · ${item.name}`}
             aria-haspopup="dialog"
             onClick={() => {
@@ -133,12 +151,13 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
         wide={aspect === 'wide'}
         onClose={() => { setActive(null); setAspect('portrait'); }}
       >
+        {active && round && <ReviewPortrait item={active} variant="poster" />}
         {active && (round && file ? (
           <iframe
             ref={frame}
             className="review-round-frame"
             title={active.name}
-            src={`/assets/round-video/player.html#${new URLSearchParams({ ...controls, lang, src: file })}`}
+            src={`/assets/round-video/player.html?v=643125b2b2#${new URLSearchParams({ ...controls, lang, src: file })}`}
             allow="autoplay"
             referrerPolicy="no-referrer"
           />
@@ -167,13 +186,92 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
   );
 }
 
-export function ReviewEntries({ items, playing }: { items: Testimonial[]; playing: PlayingAudio }) {
+interface VoiceControls {
+  playing: PlayingAudio;
+  listen: string;
+  retry: string;
+}
+
+function ReviewAudio({ item, playing: playingRef, listen, retry }: VoiceControls & { item: Testimonial }) {
+  const player = useRef<HTMLAudioElement>(null);
+  const [state, setState] = useState<'idle' | 'active' | 'retry'>('idle');
+  const label = state === 'retry' ? retry : listen;
+  const source = item.audioFileUrl || item.audioUrl;
+  const fail = () => setState('retry');
+  const active = state === 'active';
+
+  function start() {
+    // WebKit may ignore preload="none". Attach sources inside this user gesture.
+    flushSync(() => setState('active'));
+    const audio = player.current;
+    if (!audio) return;
+    audio.focus({ preventScroll: true });
+    audio.play().catch(() => {
+      if (audio.error && audio === player.current) fail();
+    });
+  }
+
+  const content = (
+    <>
+      <Play size={16} fill="currentColor" aria-hidden="true" />
+      <span>{label}</span>
+      {state !== 'retry' && item.durationSeconds && <span>{formatDuration(item.durationSeconds)}</span>}
+    </>
+  );
+
+  return (
+    <div className="review-audio">
+      {!active && (item.audioMp3Url ? (
+        <a
+          href={item.audioMp3Url}
+          className="review-listen"
+          aria-label={`${label} · ${item.name}`}
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            start();
+          }}
+        >
+          {content}
+        </a>
+      ) : (
+        <button type="button" className="review-listen" aria-label={`${label} · ${item.name}`} onClick={start}>
+          {content}
+        </button>
+      ))}
+      <audio
+        ref={player}
+        controls
+        hidden={!active}
+        preload="none"
+        aria-label={item.name}
+        onPlay={(event) => {
+          if (playingRef.current !== event.currentTarget) playingRef.current?.pause();
+          playingRef.current = event.currentTarget;
+        }}
+      >
+        {active && (
+          <>
+            <source
+              src={source}
+              type={item.audioMp3Url ? 'audio/ogg; codecs="opus"' : undefined}
+              onError={item.audioMp3Url ? undefined : fail}
+            />
+            {item.audioMp3Url && <source src={item.audioMp3Url} type="audio/mpeg" onError={fail} />}
+          </>
+        )}
+      </audio>
+    </div>
+  );
+}
+
+export function ReviewEntries({ items, playing, listen, retry }: VoiceControls & { items: Testimonial[] }) {
   return (
     <div className="review-list">
       {items.map((item) => (
         <figure key={item._id || item.name}>
           <figcaption>
-            <ReviewPortrait item={item} compact />
+            <ReviewPortrait item={item} variant="avatar" />
             <span>
               <span className="review-name">{item.name}</span>
               {item.company && <span className="review-company">{item.company}</span>}
@@ -182,15 +280,9 @@ export function ReviewEntries({ items, playing }: { items: Testimonial[]; playin
           <div>
             {item.quote && <blockquote>{item.quote}</blockquote>}
             {(item.audioFileUrl || item.audioUrl) && (
-              <audio
-                controls
-                preload="none"
-                aria-label={item.name}
-                src={item.audioFileUrl || item.audioUrl}
-                onPlay={(event) => {
-                  if (playing.current !== event.currentTarget) playing.current?.pause();
-                  playing.current = event.currentTarget;
-                }}
+              <ReviewAudio
+                key={item.audioFileUrl || item.audioUrl}
+                item={item} playing={playing} listen={listen} retry={retry}
               />
             )}
           </div>

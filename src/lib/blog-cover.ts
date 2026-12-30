@@ -105,7 +105,10 @@ export function getBlogCoverImage(post: BlogCoverInput): string {
   const generated = (post.generatedCover || '').trim();
   if (SANITY_IMAGE.test(generated)) return generated;
   // The shop guide uses the published Zayyan project shown in the article.
-  if (post.slug === 'dokonga-nom-tanlash' && post.image && SANITY_IMAGE.test(post.image)) return post.image;
+  if (post.slug === 'dokonga-nom-tanlash' && post.image && SANITY_IMAGE.test(post.image)) {
+    // Image references return the bare URL. Keep the same published rendition.
+    return post.image.includes('?') ? post.image : post.image + '?w=1200&auto=format';
+  }
   const seed = (post.slug || post.title || '').trim().toLowerCase();
   const variant = (stableHash(seed) % BLOG_COVER_VARIANTS) + 1;
   return `${BLOG_COVER_DIR}/${getBlogCoverKey(post)}-${variant}.png`;

@@ -1,10 +1,11 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import type { Testimonial } from '@/lib/types';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
+import { followInitialSection } from '@/lib/follow-initial-section';
 import { ReviewEntries, ReviewVideos, reviewGroups } from '@/components/atelier/review-media';
 
 interface Props {
@@ -17,9 +18,10 @@ interface Props {
 
 export default function ReviewsClient({ testimonials, lang, dictionary: t, close, controls }: Props) {
   const playing = useRef<HTMLAudioElement>(null);
-  const { videos, audio, text } = reviewGroups(testimonials);
+  useEffect(() => followInitialSection('.reviews-page'), []);
+  const { videos, audio, text } = reviewGroups(testimonials, t);
   const sections = [
-    { id: 'video', label: t.video, items: videos },
+    ...videos,
     { id: 'audio', label: t.audio, items: audio },
     { id: 'text', label: t.text, items: text },
   ].filter((section) => section.items.length > 0);
@@ -50,10 +52,10 @@ export default function ReviewsClient({ testimonials, lang, dictionary: t, close
         {sections.map(({ id, label, items }) => (
           <section key={id} id={id} aria-labelledby={`${id}-title`}>
             <h2 id={`${id}-title`}>{label}</h2>
-            {id === 'video' ? (
+            {id === 'aylana' || id === 'video' ? (
               <ReviewVideos items={items} playing={playing} watch={t.watch} close={close} controls={controls} lang={lang} />
             ) : (
-              <ReviewEntries items={items} playing={playing} />
+              <ReviewEntries items={items} playing={playing} listen={t.listen} retry={controls.retry} />
             )}
           </section>
         ))}

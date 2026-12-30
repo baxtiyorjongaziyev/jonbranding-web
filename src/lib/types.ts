@@ -11,10 +11,12 @@ export interface Testimonial {
     avatar: string;
     image: string;
     imageHint: string;
+    focus?: readonly [number, number];
     quote: string;
     videoUrl?: string;
     audioUrl?: string;
     audioFileUrl?: string;
+    audioMp3Url?: string;
     videoFileUrl?: string;
     durationSeconds?: number;
     roundVideo?: boolean;

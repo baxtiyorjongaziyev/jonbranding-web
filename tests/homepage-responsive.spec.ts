@@ -16,6 +16,18 @@ test.describe('first paint', () => {
     await expect(hero.locator('p').first()).toBeVisible();
     await expect(hero.getByTestId('hero-audit-trigger')).toBeVisible();
   });
+
+  test('portfolio links retain their covers when JavaScript is off', async ({ page }) => {
+    await page.goto('/uz', { waitUntil: 'domcontentloaded' });
+    const cards = page.locator('#work-list a.gal-tile[href]');
+    await expect(cards.first()).toBeVisible();
+    await cards.last().scrollIntoViewIfNeeded();
+    // Poll from the test runner since the page cannot schedule a script loop.
+    await expect.poll(() => cards.evaluateAll(links => links.length > 0 && links.every(link => {
+      const image = link.querySelector('img');
+      return image?.complete && image.naturalWidth > 0;
+    })), { timeout: 15_000 }).toBe(true);
+  });
 });
 
 for (const viewport of viewports) {
@@ -23,26 +35,33 @@ for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto('/uz', { waitUntil: 'domcontentloaded' });
 
-    await page.evaluate(async () => {
+    await expect(page.locator('#savol')).toBeAttached();
+    const layout = await page.locator('.jon-home').evaluate(async (home: HTMLElement) => {
+      // Browsers omit skipped content-visibility sections from innerText.
+      // Collect rendered lines throughout the scroll, counting each line once.
+      const lines = new Set<string>();
+      let overflow = 0;
       const step = Math.max(320, Math.floor(window.innerHeight * 0.75));
       for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-        window.scrollTo(0, y);
-        await new Promise((resolve) => window.setTimeout(resolve, 60));
+        window.scrollTo({ top: y, behavior: 'instant' });
+        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        for (const line of home.innerText.split('\n')) {
+          const text = line.trim();
+          if (text) lines.add(text);
+        }
+        const { scrollWidth, clientWidth } = document.documentElement;
+        overflow = Math.max(overflow, scrollWidth - clientWidth);
       }
-      window.scrollTo(0, document.documentElement.scrollHeight);
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+      return { overflow, visibleText: [...lines].join('\n').length };
     });
 
     await expect(page.locator('#xizmat')).toBeVisible();
     await expect(page.locator('#process')).toBeVisible();
     await expect(page.locator('#savol')).toBeVisible();
+    await expect(page.getByRole('contentinfo')).toBeInViewport();
 
-    const layout = await page.evaluate(() => ({
-      clientWidth: document.documentElement.clientWidth,
-      scrollWidth: document.documentElement.scrollWidth,
-      visibleText: document.body.innerText.trim().length,
-    }));
-
-    expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth + 1);
+    expect(layout.overflow).toBeLessThanOrEqual(1);
     expect(layout.visibleText).toBeGreaterThan(1_000);
 
     await page.screenshot({

@@ -166,7 +166,7 @@
   "faqs": [
     {
       "q": "How much does a brandbook cost and what is included?",
-      "a": "The cost of developing a brandbook is 24 000 000 UZS. It includes a full PDF guide of 60+ pages, all rules, error examples, colour and font specifications."
+      "a": "The cost of developing a brandbook is {rate:brandbook} UZS. It includes a full PDF guide of 60+ pages, all rules, error examples, colour and font specifications."
     },
     {
       "q": "How long does it take to prepare?",

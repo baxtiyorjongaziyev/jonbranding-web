@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FC, type KeyboardEvent } from 'react';
 import Image from 'next/image';
+import { useClientReady } from '@/hooks/use-client-ready';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Maximize2, X } from 'lucide-react';
@@ -28,6 +29,7 @@ function region(id: string, side: number) {
 }
 
 const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons }) => {
+  const ready = useClientReady();
   const cases = comparisons ?? [];
   const [activeId, setActiveId] = useState<string | null>(null);
   const [zoom, setZoom] = useState<0 | 1 | null>(null);
@@ -97,7 +99,7 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons })
 
   return (
     <section className="home-wrap ba-showcase" id="do-posle" aria-labelledby="do-posle-title">
-      <header className="ba-head">
+      <header className="ba-head scroll-mt-24" id="oldin-keyin">
         <h2 className="home-heading" id="do-posle-title">{t.title}</h2>
         <div role="tablist" aria-label={t.casesLabel} className="ba-tabs">
           {cases.map((item, index) => (
@@ -106,6 +108,7 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons })
               ref={(el) => { tabRefs.current[index] = el; }}
               id={`do-posle-tab-${item.id}`}
               role="tab"
+              disabled={!ready}
               type="button"
               aria-selected={item.id === active.id}
               aria-controls="do-posle-panel"
@@ -119,14 +122,14 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons })
         </div>
         <div className="ba-picker">
           <label>
-            <select aria-label={t.casesLabel} value={active.id} onChange={(event) => setActiveId(event.target.value)}>
+            <select disabled={!ready} aria-label={t.casesLabel} value={active.id} onChange={(event) => setActiveId(event.target.value)}>
               {cases.map((item) => <option key={item.id} value={item.id}>{labelFor(item)}</option>)}
             </select>
             <ChevronDown size={16} aria-hidden="true" />
           </label>
           <span aria-hidden="true">{index + 1} / {cases.length}</span>
-          <button type="button" aria-label={t.previous} onClick={() => cycle(-1)}><ArrowLeft size={18} /></button>
-          <button type="button" aria-label={t.next} onClick={() => cycle(1)}><ArrowRight size={18} /></button>
+          <button type="button" disabled={!ready} aria-label={t.previous} onClick={() => cycle(-1)}><ArrowLeft size={18} /></button>
+          <button type="button" disabled={!ready} aria-label={t.next} onClick={() => cycle(1)}><ArrowRight size={18} /></button>
         </div>
       </header>
 
@@ -155,7 +158,7 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons })
         >
           {sides.map(({ label }, i) => (
             <button
-              className="ba-frame" type="button" key={i} aria-haspopup="dialog"
+              className="ba-frame" type="button" disabled={!ready} key={i} aria-haspopup="dialog"
               style={{ backgroundColor: palette[i] }}
               aria-label={`${t.zoom} · ${active.brand} · ${label}`}
               onClick={() => {

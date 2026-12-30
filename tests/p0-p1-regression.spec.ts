@@ -123,6 +123,89 @@ test('mobile quick actions keep a visible Oisha callback CTA after scrolling', a
   await expect(cta).toBeVisible();
 });
 
+test('the Chinese slide controls clear the consent bar on a wide, short screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 820 });
+  await page.goto(`${baseUrl}/zh`, { waitUntil: 'domcontentloaded' });
+  const banner = page.locator('[data-cookie-consent-banner]');
+  await expect(banner).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const [controls, consent] = await Promise.all([
+    page.locator('.home-controls').boundingBox(),
+    banner.boundingBox(),
+  ]);
+  if (!controls || !consent) throw new Error('Missing slideshow or consent bar');
+  expect(controls.y + controls.height).toBeLessThanOrEqual(consent.y);
+});
+
+test.describe('Small-screen slideshow', () => {
+  test.use({ hasTouch: true, locale: 'uz-UZ', viewport: { width: 320, height: 568 } });
+
+  test('the Russian consultation and video buttons share a row on a landscape phone', async ({ page }) => {
+    await page.setViewportSize({ width: 480, height: 320 });
+    await page.goto(`${baseUrl}/ru`, { waitUntil: 'domcontentloaded' });
+    const banner = page.locator('[data-cookie-consent-banner]');
+    await expect(banner).toBeVisible();
+    await expect(page.getByTestId('hero-video-play')).toBeEnabled();
+    await page.evaluate(() => document.fonts.ready);
+    const [contact, video, consent] = await Promise.all([
+      page.getByTestId('hero-audit-trigger').boundingBox(),
+      page.getByTestId('hero-video-play').boundingBox(),
+      banner.boundingBox(),
+    ]);
+    if (!contact || !video || !consent) throw new Error('Missing first-visit actions');
+    expect(video.x).toBeGreaterThanOrEqual(contact.x + contact.width);
+    expect(Math.max(video.y + video.height, contact.y + contact.height)).toBeLessThanOrEqual(consent.y);
+  });
+
+  test('controls respond without scrolling, above both fixed bars', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+    const banner = page.locator('[data-cookie-consent-banner]');
+    await expect(banner).toBeVisible();
+    await expect(page.getByTestId('hero-video-play')).toBeEnabled();
+    await page.evaluate(() => document.fonts.ready);
+    const controls = page.locator('.home-controls button');
+    const actions = page.locator('.home-intro-actions > button, .home-controls > button');
+    const project = page.locator('.home-hero-project');
+    const first = await project.getAttribute('href');
+    const toggle = controls.nth(1);
+    const label = await toggle.getAttribute('aria-label');
+    // A locator click could auto-scroll a covered button into view.
+    const tap = async (index: number) => {
+      const box = await controls.nth(index).boundingBox();
+      if (!box) throw new Error('Missing slide control');
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    };
+    for (const [width, height] of [[320, 480], [320, 568], [375, 667], [568, 320]]) {
+      await page.setViewportSize({ width, height });
+      await expect(controls).toHaveCount(3);
+      await expect(actions).toHaveCount(5);
+      await expect.poll(() => actions.evaluateAll(buttons => buttons.every(button => {
+        const r = button.getBoundingClientRect();
+        return Math.min(r.width, r.height) >= 44 &&
+          button.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }))).toBe(true);
+      await expect(page.locator('.home-frames img').first()).toBeVisible();
+      await tap(1);
+      await expect(toggle).not.toHaveAttribute('aria-label', label!);
+      await tap(2);
+      await expect(project).not.toHaveAttribute('href', first!);
+      await tap(0);
+      await expect(project).toHaveAttribute('href', first!);
+      await tap(1);
+      await expect(toggle).toHaveAttribute('aria-label', label!);
+    }
+    await page.setViewportSize({ width: 320, height: 640 });
+    await banner.getByRole('button').first().tap();
+    await expect(banner).toBeHidden();
+    await tap(2);
+    await expect(project).not.toHaveAttribute('href', first!);
+  });
+});
+
 test('reduced motion keeps manual slide controls and hydrates without replacing the page', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -164,3 +247,246 @@ for (const [width, height, format] of [[390, 844, 'portrait'], [1440, 900, 'wide
     await expect(page.getByTestId('process-video-fallback')).toHaveAttribute('href', '/en/portfolio');
   });
 }
+
+test('founder poster has a working video URL before hydration', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+    const link = page.getByTestId('founder-video-play');
+    await expect(link).toHaveAttribute('href', /\.mp4$/);
+    const response = await page.request.head(new URL((await link.getAttribute('href'))!, page.url()).href);
+    expect(response.ok()).toBeTruthy();
+  } finally {
+    await page.close();
+  }
+});
+
+test('founder playback opens on first click and restores focus', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+  const trigger = page.getByTestId('founder-video-play');
+  await expect(page.getByTestId('hero-video-play')).toBeEnabled();
+  await trigger.click();
+  const video = page.locator('dialog[open] video');
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute('src', (await trigger.getAttribute('href'))!);
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  await expect(video).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('round messages and regular reviews have separate mobile rails and archive links', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  await page.goto(`${baseUrl}/#sharhlar`, { waitUntil: 'domcontentloaded' });
+  const round = page.locator('#aylana-sharhlar');
+  const regular = page.locator('#video-sharhlar');
+  await expect(round.locator('.review-round-cover').first()).toBeVisible();
+  await expect(regular.locator('.review-cover').first()).toBeVisible();
+  await expect(round.locator('.review-cover:not(.review-round-cover), video, iframe')).toHaveCount(0);
+  await expect(regular.locator('.review-round-cover')).toHaveCount(0);
+  await round.locator('.review-controls button').last().click();
+  const offset = () => round.locator('.review-rail').evaluate(strip => strip.scrollLeft);
+  await expect.poll(offset).toBeGreaterThan(0);
+  await expect(regular.locator('.review-rail')).toHaveJSProperty('scrollLeft', 0);
+
+  await page.goto(`${baseUrl}/otzivlar#aylana`, { waitUntil: 'domcontentloaded' });
+  await expect.poll(() => page.locator('#aylana-title').evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(210);
+  for (const id of ['video', 'audio', 'text', 'aylana']) {
+    const link = page.locator(`.reviews-page nav a[href="#${id}"]`);
+    await link.click();
+    await expect(page.locator(`#${id}-title`)).toBeInViewport();
+  }
+  await expect(page.locator('#aylana .review-round-cover').first()).toBeVisible();
+  await expect(page.locator('#video .review-cover').first()).toBeVisible();
+  await expect(page.locator('#aylana .review-cover:not(.review-round-cover), #video .review-round-cover')).toHaveCount(0);
+});
+
+test('Telegram message loads on demand and its ring accepts keyboard seeking', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+  const open = page.locator('.review-round-cover').first();
+  const frame = page.locator('.review-round-frame');
+  await expect(frame).toHaveCount(0);
+  await open.click();
+  const player = frame.contentFrame();
+  const video = player.locator('video');
+  await expect(player.locator('.video-wrapper')).toHaveCSS('border-radius', '50%');
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+  await player.locator('#play').click();
+  await expect(video).toHaveJSProperty('paused', true);
+  const ring = player.getByRole('slider');
+  await ring.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThanOrEqual(5);
+  await page.keyboard.press('Escape');
+  await expect(frame).toHaveCount(0);
+  await expect(open).toBeFocused();
+});
+
+test('voice reviews can play the same recording when Ogg is unavailable', async ({ page }) => {
+  const requested = new Set<string>();
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/audio/')) requested.add(path);
+  });
+  await page.route('**/audio/*.ogg', route => route.abort());
+  await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+  const voices = page.locator('#audio audio');
+  await expect(voices).toHaveCount(3);
+  await expect(voices.locator('source')).toHaveCount(0);
+  expect(requested.size).toBe(0);
+  for (const entry of await page.locator('#audio .review-audio').all()) {
+    const voice = entry.locator('audio');
+    await entry.locator('.review-listen').click();
+    await expect(voice).toBeVisible();
+    const original = await voice.locator('source').first().getAttribute('src');
+    expect(original).toMatch(/\.ogg$/);
+    await expect.poll(() => voice.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
+    const selected = await voice.evaluate((audio: HTMLAudioElement) => new URL(audio.currentSrc).pathname);
+    expect(selected).toBe(original!.replace(/\.ogg$/, '.mp3'));
+    expect(requested.has(selected)).toBe(true);
+    await voice.evaluate((audio: HTMLAudioElement) => audio.pause());
+  }
+});
+
+test('a slow round video keeps its own cover until it can show the first frame', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  let release!: () => void;
+  const waiting = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/*.mp4', async route => {
+    await waiting;
+    await route.continue();
+  });
+  const dialog = page.locator('dialog[open]');
+  const player = page.frameLocator('.review-round-frame');
+  const video = player.locator('video');
+  const canvas = player.locator('.RoundVideo');
+  try {
+    await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+    const open = page.locator('.review-round-cover').first();
+    const cover = await open.locator('img').getAttribute('src');
+    await open.click();
+    await expect(dialog.locator('.review-round-poster img')).toHaveAttribute('src', cover!);
+    await expect(canvas).toHaveAttribute('aria-busy', 'true');
+    await expect(video).toHaveCSS('opacity', '0');
+    expect(await player.locator('#play').evaluate(el => getComputedStyle(el, '::after').animationName)).toBe('none');
+  } finally {
+    release();
+  }
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
+  await expect(canvas).toHaveAttribute('aria-busy', 'false');
+  await expect(video).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.review-round-poster, .review-round-frame')).toHaveCount(0);
+});
+
+test('an interrupted video can be retried in place with one click', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  let interrupted = true;
+  await page.route('**/*.mp4', route => interrupted
+    ? route.fulfill({ status: 503, contentType: 'text/plain', body: 'Unavailable' })
+    : route.continue());
+  await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+  await page.locator('.review-round-cover').first().click();
+  const player = page.frameLocator('.review-round-frame');
+  await expect(player.getByRole('status')).toBeVisible();
+  await expect(player.locator('.RoundVideo')).toHaveAttribute('aria-busy', 'false');
+  await expect(page.locator('dialog[open] .review-round-poster img')).toBeVisible();
+  interrupted = false;
+  await player.locator('#play').click();
+  await expect(player.getByRole('status')).toBeHidden();
+  const video = player.locator('video');
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
+  await expect(video).toHaveCSS('opacity', '1');
+});
+
+test.describe('Telegram video message touch controls', () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
+
+  test('a quick seek still lets the first tap pause or close', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'The swipe uses Chromium touch input.');
+    await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+    await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+    await page.locator('.review-round-cover').first().tap();
+    const frame = page.locator('.review-round-frame');
+    const player = frame.contentFrame();
+    const video = player.locator('video');
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+    const pad = await player.getByRole('slider').boundingBox();
+    if (!pad) throw new Error('Missing seek ring');
+    const input = await page.context().newCDPSession(page);
+    const swipe = async (from: number, to: number) => {
+      for (let step = 0; step <= 12; step++) {
+        const angle = (from + (to - from) * step / 12) * Math.PI * 2;
+        const x = pad.x + pad.width * (0.5 + Math.sin(angle) * 0.465);
+        const y = pad.y + pad.height * (0.5 - Math.cos(angle) * 0.465);
+        await input.send('Input.dispatchTouchEvent', {
+          type: step ? 'touchMove' : 'touchStart',
+          touchPoints: [{ x, y }],
+        });
+      }
+      await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      const fraction = () => video.evaluate((v: HTMLVideoElement) => v.currentTime / v.duration);
+      await expect.poll(async () => Math.abs(await fraction() - to)).toBeLessThan(0.04);
+    };
+    await swipe(0.2, 0.5);
+    await expect(video).toHaveJSProperty('paused', false);
+    await player.locator('#play').tap();
+    await expect(video).toHaveJSProperty('paused', true, { timeout: 3000 });
+    await swipe(0.5, 0.25);
+    await expect(video).toHaveJSProperty('paused', true);
+    await page.locator('dialog[open] > div > button').tap();
+    await expect(frame).toHaveCount(0, { timeout: 3000 });
+  });
+});
+
+for (const section of ['oldin-keyin', 'home-inquiry']) {
+  test(`direct mobile link to #${section} reaches its streamed section`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+    await page.goto(`${baseUrl}/#${section}`, { waitUntil: 'domcontentloaded' });
+    const target = page.locator(`.jon-home #${section}`);
+    await expect(target).toBeInViewport({ ratio: 0.4 });
+    await expect.poll(() => target.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThan(44);
+    await page.mouse.wheel(0, -5000);
+    await expect(target).not.toBeInViewport();
+  });
+}
+
+test.describe('Mobile project comparisons', () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
+
+  test('the comparison stays reachable after layout and swipe', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'The swipe uses Chromium touch input.');
+    await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+    await page.goto(`${baseUrl}/#oldin-keyin`, { waitUntil: 'domcontentloaded' });
+    const section = page.locator('#do-posle');
+    const picker = section.locator('.ba-picker button');
+    await expect(picker.last()).toBeInViewport();
+    await picker.last().tap();
+    const tabs = section.locator('[role="tab"]');
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await picker.first().tap();
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+
+    const frame = section.locator('.ba-frame').first();
+    await expect(frame).toBeInViewport({ ratio: 0.9 });
+    const rect = await frame.boundingBox();
+    if (!rect) throw new Error('Missing comparison artwork');
+    const input = await page.context().newCDPSession(page);
+    for (let i = 0; i <= 6; i++) {
+      await input.send('Input.dispatchTouchEvent', {
+        type: i ? 'touchMove' : 'touchStart',
+        touchPoints: [{ x: rect.x + rect.width * (0.8 - i / 10), y: rect.y + rect.height / 2 }],
+      });
+    }
+    await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  });
+});

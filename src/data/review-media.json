@@ -88,6 +88,8 @@
     "id": "testimonial-javohir-haqberdiyev",
     "cover": "/images/testimonials/covers/javohir-haqberdiyev.jpg",
     "audio": "/audio/javohir-haqberdiyev.ogg",
+    "audioMp3": "/audio/javohir-haqberdiyev.mp3",
+    "seconds": 28,
     "originalFile": "file-6c2ecb166abeef56ceeff6c36e684a57e64eab62-ogg",
     "assetHash": "55cf68e4d5e2af7149d995db8c05b0c3843f61d6"
   },
@@ -95,12 +97,16 @@
     "id": "testimonial-sevara-holmanova",
     "cover": "https://cdn.sanity.io/images/h6ymmj0v/production/242f0e3f3693f27e8dff5782cf43b8179001a839-1280x720.jpg",
     "audio": "/audio/sevara-holmanova.ogg",
+    "audioMp3": "/audio/sevara-holmanova.mp3",
+    "seconds": 173,
     "originalFile": "file-05c1b64b400eb72d87d6427fa509a23d35f4dd79-ogg"
   },
   {
     "id": "testimonial-saltanat-axmedova",
     "cover": "https://cdn.sanity.io/images/h6ymmj0v/production/773eaa60bd90b453ad2578dff7358ba13b2e1564-1600x900.jpg",
     "audio": "/audio/saltanat-axmedova.ogg",
+    "audioMp3": "/audio/saltanat-axmedova.mp3",
+    "seconds": 56,
     "originalFile": "file-8454bc365511553933ebe450afbd46f3e3384a51-ogg"
   },
   {

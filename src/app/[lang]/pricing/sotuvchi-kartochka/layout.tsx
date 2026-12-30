@@ -53,7 +53,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       siteName: 'Jon.Branding',
       images: [
         {
-          url: '/images/cms/og-image.jpeg',
+          url: '/images/cms/og-image-v2.jpeg',
           width: 1200,
           height: 630,
           alt: t.description,

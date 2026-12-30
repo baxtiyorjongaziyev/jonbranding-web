@@ -22,6 +22,18 @@ function readPreviewModeId() {
   }
 }
 
+// Wrangler serves /llms.txt directly from ASSETS. Next creates a static
+// route body with the published rates, outside the public/ directory.
+function publishLlmsAsset(root) {
+  const text = fs.readFileSync(path.join(root, '.next/server/app/llms.txt.body'), 'utf8');
+  if (!text.startsWith('# Jon.Branding') || /\{(?:rate|contact):/.test(text)) {
+    throw new Error('Missing or incomplete llms.txt in the Next build');
+  }
+  const dir = path.join(root, '.open-next/assets');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'llms.txt'), text);
+}
+
 function copyBuildCacheToAssets() {
   const sourceDir = path.join(__dirname, '../.open-next/cache');
   const destDir = path.join(__dirname, '../.open-next/assets/cdn-cgi/_next_cache');
@@ -140,8 +152,9 @@ function patchSnapshot(source, legacyOrigin) {
   return source + wrapperSource('worker_default', legacyOrigin);
 }
 
-module.exports = { bindings, runtimeSource, wrapperSource, patchSnapshot, homeStyleLinks };
+module.exports = { bindings, runtimeSource, wrapperSource, patchSnapshot, homeStyleLinks, publishLlmsAsset };
 if (require.main === module) {
+  publishLlmsAsset(path.join(__dirname, '..'));
   const copiedCache = copyBuildCacheToAssets();
   const { bundleWorkerEntry } = require('./bundle-worker-entry.cjs');
   const entry = bundleWorkerEntry(path.join(__dirname, '..'));

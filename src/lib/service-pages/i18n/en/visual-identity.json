@@ -178,7 +178,7 @@
   "faqs": [
     {
       "q": "How much does visual identity cost and what is included?",
-      "a": "The visual identity service is 18 000 000 UZS. It includes a colour palette, typography, corporate patterns, 10+ practical carrier layouts and all print-ready vector files."
+      "a": "The visual identity service is {rate:visual-identity} UZS. It includes a colour palette, typography, corporate patterns, 10+ practical carrier layouts and all print-ready vector files."
     },
     {
       "q": "How long does it take?",

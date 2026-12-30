@@ -1,9 +1,9 @@
 'use client';
 
-import { PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 
 import Link from 'next/link';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Phone, X, ChevronRight, ArrowUpRight, Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -35,6 +35,8 @@ export default function MobileMenuPanel({
   onLinkClick,
   dictionary,
 }: PanelProps) {
+  const contacts = useSiteContacts();
+  const flow = useSalesFlow(lang);
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       {/* Full-screen mobile drawer */}
@@ -131,7 +133,7 @@ export default function MobileMenuPanel({
               <a
                 data-oisha-phone=""
                 data-oisha-phone-text="0"
-                href={PHONE_TEL_HREF}
+                href={contacts.phoneHref}
                 onClick={() => trackContactClick('phone', 'mobile_menu')}
                 className="flex h-14 items-center gap-4 rounded-2xl border border-[#DDE0E6] bg-[#F4F5F7] px-4 transition duration-200 hover:bg-[#EAECF0] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
@@ -139,7 +141,7 @@ export default function MobileMenuPanel({
                   <Phone className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="text-[13px] font-bold text-[#0E1015]">{PHONE_DISPLAY}</div>
+                  <div className="text-[13px] font-bold text-[#0E1015]">{contacts.phoneDisplay}</div>
                   <div className="text-[11px] text-[#6B7280]">{dictionary.contact_by_phone}</div>
                 </div>
               </a>
@@ -179,7 +181,7 @@ export default function MobileMenuPanel({
               <div className="flex flex-col">
                 <span className="text-[15px] font-bold">{dictionary.free_consultation}</span>
                 <span className="mt-0.5 text-[12px] font-medium text-white/80">
-                  {getSalesFlow(lang).consultation}
+                  {flow.consultation}
                 </span>
               </div>
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

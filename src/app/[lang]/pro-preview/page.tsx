@@ -1,4 +1,4 @@
-import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { getSiteContacts } from '@/lib/site-contacts';
 import type { Metadata } from 'next';
 import styles from './pro-preview.module.css';
 import { clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
@@ -141,6 +141,7 @@ export function generateStaticParams() {
 }
 
 export default async function ProPreviewPage({ params }: Props) {
+  const contacts = await getSiteContacts();
   const { lang } = await params;
   const safeLang = ['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz';
 
@@ -161,7 +162,7 @@ export default async function ProPreviewPage({ params }: Props) {
             {/* Security: Used rel="noopener noreferrer" instead of only noreferrer to prevent reverse tabnabbing */}
             <a
               className={styles.topCta}
-              href={TELEGRAM_CONTACT_URL}
+              href={contacts.telegramContactUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -184,7 +185,7 @@ export default async function ProPreviewPage({ params }: Props) {
                 {/* Security: Used rel="noopener noreferrer" instead of only noreferrer to prevent reverse tabnabbing */}
                 <a
                   className={styles.primaryButton}
-                  href={TELEGRAM_CONTACT_URL}
+                  href={contacts.telegramContactUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -350,7 +351,7 @@ export default async function ProPreviewPage({ params }: Props) {
                 </ul>
                 {/* Security: Used rel="noopener noreferrer" instead of only noreferrer to prevent reverse tabnabbing */}
                 <a
-                  href={TELEGRAM_CONTACT_URL}
+                  href={contacts.telegramContactUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -406,7 +407,7 @@ export default async function ProPreviewPage({ params }: Props) {
             {/* Security: Used rel="noopener noreferrer" instead of only noreferrer to prevent reverse tabnabbing */}
             <a
               className={styles.primaryButton}
-              href={TELEGRAM_CONTACT_URL}
+              href={contacts.telegramContactUrl}
               target="_blank"
               rel="noopener noreferrer"
             >

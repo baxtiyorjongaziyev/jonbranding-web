@@ -1,5 +1,5 @@
 'use client';
-import { PHONE_TEL_HREF } from '@/lib/contacts';
+import { useSiteContacts } from '@/components/site-contact-context';
 
 import { useState } from 'react';
 import { useScroll, useMotionValueEvent, motion, AnimatePresence } from 'framer-motion';
@@ -7,7 +7,6 @@ import { MessageSquare, Phone, Send } from 'lucide-react';
 import { OishaOrb } from '@/components/ui/oisha-orb';
 import { cn } from '@/lib/utils';
 import { trackContactClick, trackEvent } from '@/lib/analytics';
-import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 
 interface MobileNavBarProps {
   lang: string;
@@ -26,6 +25,7 @@ interface MobileNavBarProps {
 }
 
 export default function MobileNavBar({ lang, dictionary, initiallyVisible = false }: MobileNavBarProps) {
+  const contacts = useSiteContacts();
   // Panel scroll paytida yashirinmaydi: mobilda Oisha formasining doim ko'rinadigan
   // yagona kirish nuqtasi shu yerdagi `data-oisha-callback` tugma (vidjetning suzuvchi
   // tugmasi globals.css'da mobilda yashirilgan).
@@ -105,7 +105,7 @@ export default function MobileNavBar({ lang, dictionary, initiallyVisible = fals
             <a
               data-oisha-phone=""
               data-oisha-phone-text="0"
-              href={PHONE_TEL_HREF}
+              href={contacts.phoneHref}
               aria-label={labels.call}
               onClick={() => trackContactClick('phone', 'mobile_nav_bar')}
               className="mobile-press flex flex-1 flex-col items-center justify-center gap-1 py-3 text-slate-300 transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:bg-white/5"
@@ -123,7 +123,7 @@ export default function MobileNavBar({ lang, dictionary, initiallyVisible = fals
 
             {/* Telegram */}
             <a
-              href={TELEGRAM_CONTACT_URL}
+              href={contacts.telegramContactUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={labels.telegram}

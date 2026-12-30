@@ -5,6 +5,138 @@
 - `submit-form` ariza kamida bitta kanalga (Telegram, CRM yoki CRM navbati) yetgach taxminan 8 soniyada javob beradi, qolgan ish `waitUntil` bilan tugaydi. Hech bir kanal qabul qilmasa, avvalgidek 503 va PDF ochilmaydi. `website-crm.ts` o‘zgarmadi.
 - GitHub’dagi birinchi to‘liq sinovda typecheck va ESLint o‘tdi, 1 632 testdan 1 tasi yiqildi: `slow-crm.test.ts` dagi soxta soat haqiqiy tayyorgarlikdan o‘zib ketgan. Soat endi CRM chaqirilgach yuradi. Qayta sinovning hammasi o‘tdi. Jonli saytga ariza yuborilmadi, haqiqiy telefonda sinalmadi.
 
+## 2026-12-30 — Mobil nashr tekshiruvi va xitoycha slayd
+
+- #602 @ c9cd198b asosiy tarmoqqa birlashdi. #603 eski ulashish rasmini tikladi. Cloudflare nashri 52701718316 @ fef6ffa2 va jonli tekshiruv o‘tdi. Ikkala domenda yangi CSS va HTML ko‘rindi. To‘rt tildagi bosh sahifa va sharhlar sahifasida SEO sarlavhalari, canonical, til havolalari, JSON-LD turlari va 6 ta aylana hamda 4 ta odatiy video saqlandi.
+- O‘zbekcha bosh sahifada bir xil sharoitdagi uch Lighthouse o‘lchovi medianasi, #601 dan #603 gacha. Mobil tezlik 68 → 74, LCP 5,34 → 4,52 s, trafik 876 → 583 KiB, kompyuter 95 → 96, SEO 100. GitHub’dagi alohida sinovlarda 79 va 48 ball olindi. Bu natijalar jonli sayt medianasiga qo‘shilmadi. Chrome 4G taqlidida 843 → 540 KiB, rasm 3,77 → 3,73 s, video va rozilik oynasi 5,65 → 5,40 s.
+- Chromium 344/344, WebKit 72/72, sensorli boshqaruvda 288/288 bosish o‘tdi. Ikkala brauzerda 24 soniyali mos rolik va maslahat oynasi ochildi. CRM’ga sinov arizasi yuborilmadi. JavaScript o‘chirilganda sahifa ichidagi kutish tugamadi, tashqaridan DOM’ni o‘qish to‘rt tilda rasmlarning hammasi yuklanganini tasdiqladi. 7 bo‘limga bevosita havolalar, 34 mijoz logotipi hamda SAVOD tekshirildi.
+- Qo‘shimcha 328 holatdan bittasida, xitoycha 1920 × 820 oynada tugmaning pastki cheti 757,19 px, cookie paneli 755 px chiqdi. Avval Playwright testi xatoni jonli sahifada takrorladi. Xitoycha satr balandligi uchun yuqori bo‘shliq 128 px bilan cheklandi. Boshqa tillarga va rasm o‘lchamiga tegilmadi.
+- Sinovdagi yangi uslub keng ekranda 60/60 holatdan o‘tdi. 1920 × 820 da tugma bilan panel o‘rtasida 11 px qoldi. verify:fast, verify, lint, 566/566 sahifa yig‘ilishi va 22 ta Chromium sinovi o‘tdi. Repozitoriydagi eski detect.mjs yo‘li yo‘q, o‘rnatilgan Impeccable CLI o‘zgargan CSS uchun 0 ta muammo qaytardi.
+- Qo‘shimcha sahifa testlarida JavaScript o‘chirilgan holat o‘tdi. Pastga surish testi esa telefon va kompyuterda silliq harakat tugashidan oldin 647 va 665 belgi sanadi. Jonli sahifada takrorlandi. Endi test har qadamda enni va chizilgan matnni o‘lchaydi, takroriy satrlarni hisoblamaydi, 1 000 belgi chegarasini saqlaydi hamda oxirgi panelga yetishni tekshiradi. Dalillar docs/AGENT_EXPERIENCE.md ga yozildi.
+- Tuzatishdan so‘ng tayyor nusxada 33/33 Chromium sinovi, TypeScript va o‘zgargan testlar uchun ESLint o‘tdi. To‘rtta tilda ko‘rinadigan havolalar va shakllar saqlandi.
+
+## 2026-12-30 — Mobil tezlik va bosh slayd boshqaruvi
+
+- Egasi mobil yuklanishni tezlashtirish, kichik ekranlarda bosh slayd tugmalarini tuzatish va saytga chiqarishni so‘radi. #598 asosida to‘rt til va 21 ta ekran o‘lchami rozilik oynasi bilan va usiz tekshirildi. 320 × 640 ekranda o‘zbek tilida uchala tugma ustida pastki aloqa paneli turdi. 375 × 667 ekranda birinchi kirishda rozilik oynasi ham boshqaruvni yopdi.
+- Dastlabki o‘lchovda bosh rasm 26 KiB atrofida edi. Birinchi ekrandan pastdagi ishlar muqovalari va portfolio sahifasining oldindan yuklanishi ham shu paytda tarmoqqa tushdi. O‘lchovlar va ekran tasvirlari alohida sinov papkasida saqlandi.
+- Kichik va past ekranlarda loyiha nomi va 44 × 44 boshqaruvlar tasvir ustidagi qatorga o‘tkazildi. Yonboshlatilgan telefonlarda matn va slayd yonma-yon. Dastlabki flex sinovida tugmalar ishlasa ham, mobil havoladagi rasmlarning eni nolga tushdi. Grid bilan tuzatildi. Takroriy 168 holatda tasvir o‘lchami va tugmalar tekshirildi.
+- Tanlangan loyihalar rasmlari va logo harakati yaqinlashganda yuklanadi. HTML ichida havola, nom va JS o‘chirilgan brauzer uchun rasm saqlanadi. Portfolio sahifasining oldindan yuklanishi o‘chirildi. Bosh slaydda keyingi rasmga ikki soniya kutish qo‘shildi. Mijoz logotiplarining animatsiyadagi ikkinchi nusxasi faqat qator ko‘ringach chiqadi. Uchta fayldagi 18 ta test o‘tdi.
+- 4 tilda 144 ta sensorli bosish orqali pauza, oldinga, orqaga va davom ettirish sinovdan o‘tdi. 320 × 480 dan boshlab qo‘shimcha 192 holatda boshqaruv tekshirildi. Eng qisqa ekranlarga ixcham oraliq va ruscha tugmalarga mos kenglik berildi. Regressiya sinovi avtomatik skrollsiz koordinata bo‘yicha bosadi.
+- Dastlabki mahalliy sinovlarda yuk 1 044 KiB dan 734 KiB ga tushdi. Alohida o‘lchovlarda brauzer ekrandan tashqaridagi xizmatlar, takliflar va footerni kechroq joylashtirganda kamroq vaqt sarfladi. To‘rt til va 14 kenglikda kontent balandligi o‘lchanib, CSS orqali shu joy oldindan ajratildi. Keyingi mahalliy Lighthouse sinovida 730 KiB, tezlik 68 va SEO 100 chiqdi. Bu jonli sayt natijasi emas.
+- Ishchi tarmoq #600 va #599 bilan 7376a434 gacha oldinga surildi. Yangi ulashish rasmi va grpc-js 1.14.7 saqlandi. Logotip manzillari JSX’da ochiq ko‘rsatildi, o‘zgargan to‘rtta ishlab chiqarish faylida impeccable tekshiruvi toza.
+- 43 ekran × 4 til × 2 rozilik holatida 344/344 tekshiruv o‘tdi. 7 bo‘limga to‘g‘ridan-to‘g‘ri kirish, mobil va desktop portfolio, 34 mijoz logotipi, JavaScript o‘chirilganda 4 ta muqova ham tekshirildi. 375, 768 va 1 440 piksellarda SAVOD, logo animatsiyasi va aloqa shaklining xatodan so‘ng qayta yuborilishi ishladi. Forma sinovida server javobi almashtirildi, CRM’ga ariza yuborilmadi.
+- 7376a434 asosida verify:fast, verify (1 747 test), lint va build (567/567) o‘tdi. Playwright’da yopiq dialog ichidagi tugma hisobga tushgani uchun bir tekshiruv xato chiqdi. Faqat boshqaruv qatorining bevosita tugmalarini tanlash bilan takroriy sinov o‘tdi. Alohida #601 dagi ulashish rasmi uchun 404 tuzatmasi 6dc9d5f5 orqali olindi. To‘liq nashr tekshiruvlari shu versiya ustida takrorlanadi.
+- #602 ochildi. WebKit’da 480 × 320 ruscha sahifada uzun maslahat tugmasi video tugmasini pastga surdi. Tugmalar bir qatorda qoldirildi, uzun matn o‘z tugmasida o‘raladi. 72/72 WebKit tekshiruvi o‘tdi, ruscha holat Playwright sinoviga qo‘shildi. Mobil 4G taqlidida o‘zgarishdan avval jonli sahifada uch sinov medianasi 3,77 s LCP va ilk ochilishdagi 4 ta portfolio muqovasi bo‘ldi.
+
+## 2026-12-30 — Aylana videolarni alohida ko‘rsatish
+
+- Jonli #597 nashrida /otzivlar sahifasida 6 ta aylana xabar va 4 ta oddiy video bitta sarlavha ostida, bosh sahifada bitta qatorda ko‘rindi. Egasi aylana sharhlarni ajratishni so‘radi. Ikkala joyda Sanity’dagi video shakli va har bir tur ichidagi joriy tartib saqlanadi.
+- Dastlabki tekshiruvda SAVOD va rozilik bilan arizani qayta yuborish ishladi. Ariza javoblari sinovda almashtirildi. To‘rt tilda aylana pleyerda surish tekshirildi. 320 × 640 ekranda bosh slayd boshqaruvi pastki aloqa paneli ostida qoladi va yuqoriga surilgach ko‘rinadi.
+- Bosh sahifaga mustaqil suriladigan ikki qator, /otzivlar sahifasiga to‘rtta tur va alohida havolalar qo‘shildi. Xabarlar o‘z shakli bo‘yicha guruhlanadi, tarkibsiz bo‘lim va ekranga sig‘adigan qator strelkalari yashiriladi. Mobil ko‘rinishda ikkitadan, katta ekranda 6 ta aylana va 4 ta odatiy video ko‘rinadi.
+- Sarlavhalar to‘rtta tilda umumiy lug‘atdan olinadi. Sanity’dagi mavjud 2 222 satrni o‘zgartirmasdan faqat `reviewsPage.round` satrini kiritish uchun avvalgi bir martalik ko‘chirish skripti kengaytirildi. Sinov rejimi bitta yangi satrni aniqladi. Ochiq qoralama bo‘lsa, skript yozmaydi.
+- Birinchi mahalliy yig‘ish 566 sahifa, 11 ta komponent tekshiruvi va 14 ta ekran sinovidan o‘tdi. Hajm taxmini ikki qatorning o‘lchangan balandliklariga moslandi. 375 px da yangi oynada #video sahifa boshida qoldi, bo‘lim tugmasi esa ishladi. Bosh sahifadagi dastlabki havolani tekislash kodi ikkala sahifaga umumlashtirildi. Havolani bevosita ochish hamda mustaqil boshqaruv uchun regressiya sinovi qo‘shildi.
+
+## 2026-12-30 — Tarjimalar bitta audio manzilidan foydalanadi
+
+- #597 ning birinchi nusxasi (`415491da`) mahalliy tekshiruvlarda 1 741 ta test va 18 ta Chromium sinovidan o‘tdi. SonarCloud 4,1% takrorni ko‘rsatdi. To‘qqiz qatorning hammasi `static-data.ts` ichida bir xil media yo‘llarini tillar bo‘yicha qayta yozishdan chiqqan.
+- Zaxira ro‘yxatdagi har bir sharhning tasviri va yozuvi bitta joyda, to‘rtta tarjimasi esa shu yozuv ichida saqlanadi. `src/data/testimonial-fallbacks.json` faqat zaxira ro‘yxat. Asosiy manba Sanity va uning nashr holati o‘zgarishsiz qoldi. Mijoz iqtiboslari o‘zgarmadi.
+- Tuzilmani o‘zgartirishdan oldingi va keyingi eksportlar qiymat va tartib bo‘yicha solishtirildi. 14 ta sharhning barcha to‘rtta tilidagi 56 nusxasi, 34 ta brend va 5 ta loyiha mos tushdi. Sharhlar, til, narx sahifalaridagi iqtiboslar va media bo‘yicha 81 ta sinov o‘tdi. Sifat chegarasi o‘zgartirilmadi.
+
+## 2026-12-30 — Ovozli sharhlarni talab bo‘yicha yuklash
+
+- #596 CI 52635750201 va Cloudflare 52636965613 muvaffaqiyatli. Nashrda 18 tarif, pleyerning 5 ta ochiq fayli, 10 ta bayt oralig‘i, 4 tilda surish, WebKit telefon va kompyuter profillarida pauza va ovoz tekshirildi.
+- Dastlab MP3 uchala sharhni ham ochdi, lekin WebKit `preload="none"` bo‘lsa ham uchalasini so‘radi. Playwright hodisasida ko‘rinmagan so‘rovlar mahalliy HTTP serverida aniqlandi. Alohida tajribada bir va ikki manbali elementlar hamda to‘g‘ridan to‘g‘ri manzil ham so‘rov yubordi.
+- Mijozning bitta sharhi bosilgandagina manbalar audio elementiga qo‘shiladi. Davomiylik, markaziy tugma, brauzerning boshqaruvi, klaviatura fokusi va uzilishda qayta urinish qo‘shildi. Tili chiquvchi sahifaning lug‘atidan olinadi. Qolgan sharhlar ochilmaydi. Sanity’dagi boshqa yozuv bilan eski audio aralashmaydi.
+- Yangi sinov avval yiqildi, so‘ng 62/62 maqsadli va 18/18 Chromium sinovi o‘tdi. O‘zbekcha, ruscha, inglizcha va xitoychada WebKit MP3 ni, Chromium OGG ni tanladi. HTTP serverida birinchi bosishgacha 0 ta audio so‘rovi va har bir sinovda aynan uchta tanlangan fayl qayd etildi. 320, 375, 768 va 1366 px da ikkala formatga ataylab berilgan 503 javobidan so‘ng ijro bitta bosishda tiklandi. 15 ta muqova ikkala o‘lchamda yuklandi.
+
+## 2026-12-30 — WebKit uchun ovozli sharhlar
+
+- #596 (`2a5e7f33`) birlashtirildi. Lighthouse CI 52635750284 da tezlik UZ 76, EN 78, SEO, qulaylik va eng yaxshi amaliyotlar 100, CLS 0. #595 jonli saytida 454/454 manzil HTTP 200 qaytardi. H1, til, canonical, tavsif, JSON-LD va 2 124 ta muqobil havolada xato topilmadi. 12 ta maqola, 28 ta savdo sahifasi, 28 ta kontakt ko‘rinishi, ikki bo‘limda 6/6 dan tez bosish sinovi o‘tdi.
+- Jonli saytda WebKit iPhone 14 va Desktop Safari profillarida 10/10 video ishladi. Har ikki profilda uchta OGG/Opus audio xato kodi 4 bilan ochilmadi. Sinovda WebKit media formatini qo‘llamasligi tasdiqlandi. Jismoniy qurilmalar ishlatilmadi.
+- Tekshirilgan uchta asl yozuvdan bir kanalli 48 kHz MP3 nusxalar tayyorlandi. Asl fayllar o‘zgarmadi. Har bir juftlikni boshidan oxirigacha dekodlab solishtirganda davomiylik teng, tovush signali korrelyatsiyasi 0,9997 dan yuqori. Ijro oynasi OGG va MP3 orasidan mosini tanlaydi. Sanity’da yangi audio yuklansa, eski MP3 taklif qilinmaydi. RU, EN, ZH zaxira matnlaridagi ikkita yetishmagan audio manzil tiklandi. Studio va qo‘llanmaga MP3 tavsiyasi qo‘shildi. CMS bazasida o‘zgarish yo‘q.
+- Avval beshta ma’lumot sinovi va OGG uzilganda ijro sinovi yiqildi. Tuzatishdan so‘ng 61/61 maqsadli test, 18/18 Chromium, lint, TypeScript, dizayn detektori va 566/566 sahifa yig‘ish o‘tdi. Ikki brauzer tizimi, to‘liq tekshiruv va jonli nashr yakuni alohida tekshiriladi.
+
+## 2026-12-30 — Aylana video ochilguncha muqovani saqlash
+
+- #595 (`50bf6ce7`) yakuniy 1 738 ta test va CI 52632768045 dan o‘tdi. Cloudflare 52633821756 saytdagi tekshiruv bilan muvaffaqiyatli yakunlandi. 18 ta tarif tekshirildi. Lighthouse CI 52632767993 da UZ 63, EN 79, ikkala sahifada SEO, qulaylik va eng yaxshi amaliyotlar 100, CLS 0.
+- Jonli sahifada MP4 ni kechiktirib, bo‘sh qora doirani takrorladim. Yangi sinov avvalgi versiyada yiqildi. Endi kartochkadagi muqova o‘sha tanlangan fokus bilan shaffof pleyer ostida qoladi. Kadr kelgach video ko‘rinadi. Tarmoq uzilganda qayta bosib ochish mumkin. Harakatni cheklaganlar uchun yuklanish belgisi qimirlamaydi.
+- Telegram Web A asosidagi alohida pleyer manbasi, izohi va versiya belgilari yangilandi. Muqova manzili freymga uzatilmaydi. Mijozlar rasmlari, tartib, Sanity yozuvlari va videofayllar o‘zgarmadi.
+- Mahalliy tekshiruvda 59 ta maqsadli test, TypeScript, ESLint, dizayn detektori va 566 sahifalik yig‘ish o‘tdi. Chromium 17/17, jumladan ataylab berilgan 503 dan keyin bitta bosish bilan ovozli qayta ijro ishladi. Yuklanish paytida sakkizta namuna, WebKit telefon va kompyuter o‘lchamlari tekshirildi. To‘liq tekshiruv va jonli HTTPS sinovi keyingi bosqich.
+
+## 2026-12-30 — Mobil ekranda birinchi bosish va yuklanish
+
+- #595 kontakt va Sanity tuzatishlari ikkala mahalliy tekshiruvda 1 736 ta test, GitHub’da 52629962062 va 566 sahifalik yig‘ishdan o‘tdi. Keyin Chromium’da 14/15. Mobil taqqoslashni alohida qayta sinaganda 0/10 o‘tdi.
+- Jonli sahifada vaqt yozuvi bilan muammo tasdiqlandi. Oldin/Keyin va sekin yuklangan aylana video muqovasini bosish ba’zan bo‘lim ishga tushishidan oldin keladi. Dastlab ikkita yangi sinov ham yiqildi. Endi muqova va loyiha havolasi birinchi HTML’da saqlanadi. Har bir bo‘lim o‘z tugmalarini ishga tayyor bo‘lganida ko‘rsatadi. Video bosilmaguncha yuklanmaydi. Muqovalar va tartib o‘zgarmadi.
+- Maqsadli sinovlar 21/21, TypeScript, ESLint, dizayn detektori va 566 sahifalik yig‘ish o‘tdi. Mahalliy Chromium’da 10/10 tezkor tanlash, qaytish va barmoq bilan surish sinovi, shuningdek 15/15 umumiy brauzer sinovi o‘tdi. Alohida ko‘rishda 6/6 taqqoslash va 6/6 video, jumladan JavaScript 300 va 650 ms kechikkan holatlar o‘tdi. To‘liq testlar va CI ushbu tahrirda qaytariladi.
+
+## 2026-12-30 — Kontaktlarning alohida ko‘chirish sinovi
+
+- #595 birinchi holati bo‘yicha ikkala mahalliy tekshiruvda 1 730 ta test o‘tdi. GitHub’dagi sayt yig‘ildi. Ko‘rib chiqishda Node 24 da bevosita bajariladigan `settings` buyrug‘ida modul topilmayotgani aniqlandi. Avval yangi sinov bilan `ERR_MODULE_NOT_FOUND` takrorlandi.
+- LinkedIn manzili yagona kontaktlar manbasiga ko‘chirildi. Bosh sahifa va alohida ko‘chirish buyrug‘i uni bir joydan oladi. Skript faqat yozuvlar identifikatorini tekshiradi va kontaktlarni logga chiqarmaydi. Mavjud nashr hamda qoralama bo‘lsa yangi sozlama yaratmaydi. Barcha beshta maydon bo‘sh bazadagi ilk sozlamalarda ham bor.
+- `node scripts/migrate-settings-to-sanity.mts` yozishsiz tekshiruvdan o‘tdi. Mahalliy ochiq so‘rovda qoralama tekshirilmadi. Alohida sinovlar ma’lumot yozmaydigan sinov mijozida qoralama, amaldagi hujjat, bo‘sh baza va tokensiz holatlarni tekshirdi. 47 ta test, TypeScript va lint yashil. Yangi tahrir uchun ikkala to‘liq tekshiruv, CI va brauzer sinovlari takrorlanadi.
+
+## 2026-12-30 — Jonli sahifalar va Sanity kontaktlari
+
+- #594 (`3b3dee1c`) ikkala to‘liq mahalliy tekshiruvda 1 711 ta test, 15 Chromium sinovi va 52626183581 asosiy CI’dan o‘tdi. 52625360545 ko‘chirish rejasini tekshirdi. 52626198189 tasdiqlangan sayt matnlarining 12 nusxasini muqova va sanalari bilan qo‘shdi. Oldingi 121 maqola va 133 boshqa yozuvning identifikatori va tahrir raqami bir xil qoldi. 109 ta Markdown yozuvidan ko‘chirilmagani qolmadi.
+- Cloudflare nashri 52627462249 da yuklash tugadi. Dastlab `/llms.txt` 404 sababli yakuniy tekshiruv xato qaytardi. Uchala domenni qayta tekshirdik, yangi 5 144 baytli fayl 200 qaytdi. Birinchi sinovdan keyin saytning 8 manzili ketma-ket 2 marta muvaffaqiyatli o‘tdi. Jonli 12 sahifaning bo‘limlari, havolalari, jadval kataklari, sanalari va muqovalari avvalgi ochiq nusxalar bilan mos. 454 manzil va 2 124 til havolasi saqlangan. Mobil bo‘limlarga bevosita o‘tish joyida. CI Lighthouse 52626183570 da SEO, texnik sifat va qulaylik 100, CLS 0, tezlik 63/84.
+- To‘rt tildagi aloqa sahifalarida Instagram matni profil havolasiga mos kelmagani tasdiqlandi. Ism va telefon havolasi endi tasdiqlangan manzildan olinadi. Saytdagi yagona ochiq kontaktlar boshqaruvi yuqori va pastki menyu, mobil panel, xizmatlar, maslahat shakllari, sotuv taqdimoti, sahifa kontaktlari va SEO uchun bir xil. Qoidalarning matni, narxlar, Oisha kuzatuvi va CRM yo‘nalishi o‘zgarmadi.
+- Faqat e’lon qilingan `siteSettings` yozuvidagi beshta ommaviy maydon o‘qiladi. Telegram kanalini yozish havolasidan ajratdik. Domeni xato, shaxsiy taklif yoki ichki sahifa havolasi qabul qilinmaydi. Sanity’da kontaktlarning nashr qilingan hujjati yo‘q. Qoralama o‘qilmadi va o‘zgarmadi. Hozir sayt tasdiqlangan zaxira kontaktlarini ishlatadi.
+- `/llms.txt` ham nashr paytida ayni ma’lumotdan yig‘iladi. Mavjud chiqarish tekshiruvi endi nashr matnini to‘liq solishtiradi. Eski nusxa yoki 404 holatida qisqa qayta tekshiradi, doimiy xato nashr tekshiruvini yiqitadi. 4 ta sinovdan oldin 3 tasi yiqildi, tuzatgach barchasi o‘tdi. Qo‘shimcha davriy vazifa yo‘q.
+- 103 ta maqsadli sinov, ESLint, typecheck, Studio sxemasi va dizayn detektori o‘tdi. Yig‘ilgan 566 sahifalik versiyada 454 ta sitemap manzilining har biri HTTP 200, bitta H1, sarlavha, tavsif, til va to‘g‘ri canonical bilan ochildi. 28 ta ochiq sahifa, 4 tilda mobil aloqa va taqdimotning oxirgi slaydi, 15 brauzer sinovi o‘tdi. To‘liq tekshiruvlar va CI’dan keyin jonli saytda takrorlanadi.
+
+## 2026-12-30 — Sharhlar, Sanity maqolalari, bo‘limlar va ochiq narxlar
+
+- #593 (`7fb5e6c7`) GitHub Actions 52621462150 orqali 18 narxni va qo‘shimcha 7 matn bo‘limini Sanity’ga ko‘chirdi. Nashr 52622684756 tugagach jonli saytda 4 til bo‘yicha 24 xizmat sahifasi va 4 ta narxlar sahifasini tekshirdik. Avvalgi summalar, qidiruv tizimlariga berilgan narxlar va tilga mos manzillar saqlandi. Studio’da jami 49 guruh, 2 222 matn va 18 ta narx qayta o‘qildi.
+- Telegram Web A pleyeri 4 tilda tez surish, birinchi bosishda pauza va yopish sinovidan o‘tdi. iPhone 14 va kompyuter Safari o‘lchamli WebKit sinovida Sherbekning ikki qismli 119,638 soniyalik roligi ovoz bilan ochildi. 6 aylana va 4 tik muqova, 3 audio, 2 yozma sharh ko‘rindi. JS, CSS, litsenziya va izoh fayllari chiqarilgan nusxaga mos. HTML’ga Cloudflare o‘z skriptini qo‘shadi. Qurilmalar brauzer orqali sinovdan o‘tkazildi.
+- #593 uchun CI Lighthouse o‘zbekcha 63, inglizcha 78, qolgan uch toifa 100 bo‘ldi. Jonli saytda Lighthouse telefon 73, kompyuter 94, SEO va qulaylik 100, CLS 0. Cloudflare’ning `/cdn-cgi/challenge-platform/scripts/jsd/main.js` faylidagi ogohlantirishlar tufayli texnik sifat 81 bo‘ldi. Himoya sozlamalari o‘zgarmadi.
+- 4 marta sekinlashtirilgan protsessorda 6 ta mahalliy solishtirishda ekrandan tashqari bo‘limlarni keyinroq hisoblash uzoq vazifalarning 50 ms dan ortiq qismlari yig‘indisi medianasini 538 dan 217 ms gacha tushirdi. Bu dastlabki variant, Lighthouse bali emas. 11 ta kenglik va til kombinatsiyasida ichki balandliklar qayta o‘lchandi. Takliflar bo‘limi matni tilga qarab o‘zgaradi. Uni doim o‘lchab, mijoz logotiplari uchun ajratilgan joyni to‘g‘riladik. Tugmalarni bosgandan keyin taqqoslash juftligini yoniga surish 320 va 375 px da ishladi.
+- `#oldin-keyin` va `#home-inquiry` to‘g‘ridan-to‘g‘ri ochilganda oqimda kelgan blok yashirin bo‘lgani uchun sahifa tepasida qolardi. Dastlabki bo‘limga joylashish komponent ochilgach tuzatildi. Inson skroll, klaviatura yoki teginish bilan boshqarishi bilanoq kuzatish to‘xtaydi. Mahalliy Chromium va WebKit sinovida bo‘lim ko‘rindi. 375 px va 1440 px da arizaning xato va qayta yuborish holatlari sinov javobida ishladi. CRM’ga ariza yozilmadi.
+- `/llms.txt` Next serverida 200, Cloudflare’ning ikkala domeni va workers.dev’da 404 edi. Workers uchun faqat oldindan tayyorlangan matn statik fayllarga qo‘shildi. 7 ta sinov va `4f5e2a51` bilan solishtirish 5 144 baytlik nusxani tasdiqladi. `docs/KOCHISH.md` va `docs/AGENT_EXPERIENCE.md` yangilandi.
+- Saytdagi maqolalarning ochiq matni, jadvali, manzili, sanasi va muqovasini saqlaymiz. Sanity’da 109 ta eski yozuvning 97 tasi bor, 3 maqolaning 4 tildagi 12 nusxasi yetishmaydi. Ochiq sahifalar solishtirish uchun saqlandi. Mahalliy yozishsiz tekshiruv 12 ta yozuv va 12 ta muqova topdi. Mavjud qoralama va hujjatlar himoyalangan. `node --import tsx` eski yo‘l xatosini tuzatdi. 36 ta maqsadli test, ESLint, tiplar, 566 sahifalik Next yig‘ishi hamda dizayn detektori o‘tdi. Ikki to‘liq sinov, CI va ruxsatli Sanity tekshiruvi chiqarish oldidan bajariladi.
+
+## 2026-12-30 — Halqani tez surganingizdan keyingi birinchi tegish
+
+- 375 px mobil Chromium’da tez surilgach, keyingi tegish pauza va yopish tugmalarida ishlamay qoldi. 220 ms ushlab sekin qo‘yib yuborganda nuqson takrorlanmadi. Tez surishda `touchend` bor, `click` yo‘q edi. Faqat ijro halqasida bitta barmoq bilan harakat qilganda inersiya to‘xtatildi. Sahifadagi boshqa tegishlar o‘zgarmadi.
+- 320, 375, 430 va yotiq 812 px da to‘rt tilda tez surish, pauza, qayta surish va yopish sinovlari o‘tdi. Ushbu holat uchun yangi brauzer testi avval xato berdi. Tuzatishdan so‘ng ketma-ket uch marta ishladi. 12/12 mahalliy brauzer sinovi va 32/32 yo‘naltirish sinovi o‘tdi.
+- Saytda pleyer fayllari 30 kun keshlanadi. Avvalroq kirgan mehmonlar ham yangi boshqaruvni olishi uchun HTML, JS va CSS manzillariga faylga mos versiya qo‘shildi. `src/proxy.test.ts` manzillar faylga mosligini tekshiradi. GitHub Code Scanning 137 holati `fixed` bo‘ldi.
+
+## 2026-12-30 — Slaydlar uchun faqat o‘qiydigan tekshiruv
+
+- #593 da GitHub Code Scanning 137 bir martalik tayyorlash skriptining tarmoqdan olingan rasmni diskka yozishini belgiladi. Tasdiqlangan rasmlar allaqachon loyihada. Endi tekshiruvchi ularni Sanity’dagi ochiq manba bilan faqat solishtiradi. Mahalliy rasm yoki ro‘yxatni qayta yozmaydi. Yangi Sanity rasmi eski nusxani ishlatmaydi.
+- Tekshiruvda 25 ta WebP fayli, jami 733 838 bayt to‘liq mos keldi. Mahalliy test fayl nomidagi nazorat qiymatini ham tekshiradi. 8 ta test, ESLint va dizayn detektori o‘tdi. Yangi `tar` bilan ikkala sinov to‘plami ham 1 695 tadan testni o‘tkazdi. Sanity tekshiruvi 52618089313 muvaffaqiyatli yakunlandi.
+
+## 2026-12-30 — Narxlar importi va nashr tekshiruvi
+
+- #593 uchun yozishsiz Sanity tekshiruvi 52617322881 da 18 narx, 7 guruh va 763 matnni tasdiqladi. Ikkala mahalliy tekshiruv 187 fayldagi 1 695 ta sinovdan o‘tdi. Dizayn detektori va ESLint xato topmadi.
+- 52617318115 da xavfsizlik tekshiruvi GHSA-q6pp-gp3x-fc7h sabab nashrni to‘xtatdi. Dependabot #591 dagi ayni tuzatish tekshirildi. npm reyestrida 8.2.3 faylining nazorat qiymati mos keldi. Faqat `tar` paketi yangilandi. Mahalliy `npm audit --omit=dev` hamda tekshiruvchi skriptning 5 sinovi xatosiz yakunlandi. Istisno qo‘shilmadi.
+
+## 2026-12-30 — Xizmatlar katalogi va aylana video sharhlar
+
+- #592 saytga chiqdi. Cloudflare ishga tushishi 52613785549, Sanity importi 52612626361. 42 guruhdagi 1 459 matn, bosh sahifa bo‘limlari, slaydlar va 35 ta logotip tekshirildi. Telegram Web A asosida moslangan pleyer, manba va litsenziya sahifalari ochildi. WebKit sinovida iPhone va kompyuter o‘lchamida ovoz, vaqtni almashtirish va yopish ishladi.
+- To‘liq sharhlar sahifasida Telegramdagi 6 ta aylana video birga, so‘ng 4 ta tik video chiqadi. Har bir format ichida Sanity tartibi saqlanadi. Bosh sahifa tartibi va 3 ta tasdiqlangan muqova o‘zgarmadi. Dastlabki 2 ta slayd uchun tasdiqlangan WebP fayllarining 25 o‘lchami saytdan beriladi. Sanity’da rasm yangilansa, yangi manzil avtomatik ishlaydi.
+- Narxlar va 6 ta xizmat sahifasi uchun Sanity boshqaruvi qo‘shildi. 13 ta xizmat, qo‘shimcha sinf va 4 ta paket narxidan iborat katalog yig‘ish paytida tekshiriladi. 7 guruhda 763 ta tahrirlanadigan matn ajratildi. Hozirgi tariflar, paketlar va chegirma qoidalari saqlandi. Mavjud hujjatlar va qoralamalar ustidan yozilmaydi.
+- To‘rt tilda narxlar, 24 ta xizmat sahifasi, o‘zbekcha va ruscha strategiya savollari hamda `llms.txt` natijasi 4f5e2a51 bilan solishtirildi. Mahalliy yig‘ishda 566 sahifa tayyorlandi. Narxlar bilan birga jami 28 ta sahifa tekshirildi. 24/24 xizmat sahifasidagi takliflar JSON-LD orqali ham berildi.
+- Asoschi videosini sahifa ochilishi bilan bosishdagi uzilish ikki marta takrorlandi. Havola asosiy sahifaga ko‘chirildi. 390 va 1366 px da birinchi bosishda ochildi. Sanity schema, TypeScript va brauzerdagi 11 ta sinov muvaffaqiyatli o‘tdi. Tekshiruvlar va chiqarish tartibi `docs/SANITY-SAYT.md` va `docs/NARXLAR.md` da.
+
+## 2026-12-30 — Sanity va mobil sharhlar
+
+- #592, 4f5e2a51. Bosh sahifa, matnlar va logolar uchun 1 663 test, 8 ta Chromium sinovi, 565 ta statik sahifa, Studio kirish oynasi va barcha 15 muqova tekshirildi. Vaqt chegarasidan chiqqan bitta fayl testi alohida va to‘liq qayta sinovda o‘tdi.
+- Sanity yozuvsiz tekshiruvi 42 bo‘lim, 1 459 qator, 35 animatsiya va 3 rolikni topdi. Tasdiqlangan ochiq materiallar uchun 52612626361 ishga tushirildi.
+- Mobil va kompyuterda sharhlar hali aralash balandlikda. Turlar ichidagi CMS tartibini saqlab, 6 ta aylana va 4 ta tik videoni alohida qatorlarda sinovdan o‘tkazdim.
+- Keyingi qadamda katalogning amaldagi summalari va xizmat sahifalarini Sanity orqali boshqarish. Narx, davlat boji, chegirma va shartlar o‘zgarmaydi.
+
+## 2026-12-30 — Studio, muqovalar va matnlarning sinovi
+
+- Cloudflare 52607261436 tugadi. jonbranding.uz da mobil hamda kompyuterda 10 video, 3 audio, 2 yozma sharh va 15 muqova tekshirildi. 8 juftlikning ikkala varianti ochildi. Ochiq pleyerning ikki matn faylini Git chetlab o‘tgan edi. Endi ularning aniq manzillari va matnlari testga kiritildi.
+- Fadak Market 65 betlik brendbuki va agentlikning 383-xabaridagi ma’lumotga asosan 15-bet logotipi qo‘shildi. Loyiha ID lari kanonik nusxalar bilan tekshirildi. Tulqin va Umidjon kadrlarida yuz joylashuvi yaxshilandi. Sanity muqovasida tahrirchi belgilagan kesim va nuqta mahalliy nusxadan ustun.
+- 42 matn bo‘limida 1 459 ta qator, 35 logo, 3 ta slayd, 8 ta asosiy loyiha va 3 video yozishsiz tekshirildi. Tahrirlar chog‘ida to‘liq tekshiruv va 565 sahifali ishlab chiqarish yig‘masi muvaffaqiyatli tugadi. Studio schema validate xatolari 0. Narxlar va aksiya qoidalari o‘zgarmadi.
+
+## 2026-12-30 — Bosh sahifa va logotiplarni Studio orqali boshqarish
+
+- 8abe98f9 bilan aylana video va juftliklar asosiy tarmoqqa qo‘shildi. website-media ko‘chirish uchun alohida holat yozuvi ishlatiladi. Tahrirdagi kontaktlar o‘z holicha qoladi.
+- Bosh sahifa slaydlari va galereya tartibi, bo‘limlar ko‘rinishi, uchta video va muqova, mijozlar logotiplari va loyiha animatsiyasi uchun Sanity maydonlari qo‘shilmoqda.
+- Video yuklanganda avvalgi fayl faqat zaxira. Mavjud tasdiqlangan rasmlar aynan shu fayl Studio’da turganida tezkor mahalliy nusxadan ko‘rsatiladi. Matn va katalog boshqaruvi keyingi bosqich.
+
 ## 2026-12-30 — Sanity sozlamalari qoralamasini saqlash
 
 - GitHub orqali yozishsiz tekshiruvda yagona to‘qnashuv hali chop etilmagan siteSettings qoralamasida ekanligi aniqlandi. Kontaktlar va qoralama o‘z holicha qoldi.

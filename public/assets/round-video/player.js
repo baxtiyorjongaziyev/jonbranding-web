@@ -82,11 +82,18 @@ function draw(value) {
 function tick() {
   cancelAnimationFrame(animation);
   if (!drag && hasDuration(player)) draw(player.currentTime / player.duration);
-  if (!drag && !player.paused && !player.ended) animation = requestAnimationFrame(tick);
+  if (drag || player.paused || player.ended || player.error) return;
+  if (player.readyState >= player.HAVE_FUTURE_DATA) animation = requestAnimationFrame(tick);
 }
 
 function sync() {
-  const paused = player.paused || player.ended;
+  const paused = player.paused || player.ended || Boolean(player.error);
+  const canSeek = hasDuration(player) && !player.error;
+  // Keep the last frame during buffering and seeks, including while paused.
+  if (player.error || !player.readyState) container.classList.remove('has-frame');
+  else if (player.readyState >= player.HAVE_CURRENT_DATA) container.classList.add('has-frame');
+  container.setAttribute('aria-busy', String(!paused && player.readyState < player.HAVE_FUTURE_DATA));
+  progress.setAttribute('aria-disabled', String(!canSeek));
   container.classList.toggle('paused', paused);
   container.classList.toggle('muted', player.muted);
   toggle.setAttribute('aria-label', params.get(paused ? 'play' : 'pause') || '▶ / Ⅱ');
@@ -101,11 +108,12 @@ function play() {
     player.load();
   }
   player.play().catch(sync);
+  sync();
 }
 
-toggle.addEventListener('click', () => player.paused ? play() : player.pause());
+toggle.addEventListener('click', () => (player.paused || player.error) ? play() : player.pause());
 audio.addEventListener('click', () => { player.muted = !player.muted; });
-for (const name of ['playing', 'pause', 'ended', 'loadedmetadata', 'volumechange', 'seeked']) {
+for (const name of ['play', 'playing', 'pause', 'ended', 'loadedmetadata', 'loadeddata', 'waiting', 'canplay', 'volumechange', 'seeked']) {
   player.addEventListener(name, sync);
 }
 player.addEventListener('error', () => {
@@ -140,6 +148,13 @@ function move(event) {
   draw(state.progress);
   if (!player.seeking) player.currentTime = getSeekTime(player, state.progress);
 }
+
+// On a fast ring swipe Chromium can treat the release as momentum scrolling
+// and swallow the next tap, even outside the frame. Only claim a single
+// touch while dragging the ring. Leave other gestures to the browser.
+progress.addEventListener('touchmove', (event) => {
+  if (drag && event.touches.length === 1 && event.cancelable) event.preventDefault();
+}, { passive: false });
 
 progress.addEventListener('pointermove', move);
 function finish(event) {

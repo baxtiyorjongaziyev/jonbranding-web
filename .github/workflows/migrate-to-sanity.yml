@@ -1,14 +1,14 @@
 name: Migrate content to Sanity
 
 # Bir martalik: blog (src/posts/*.md → post), content (logotiplar, mijoz fikrlari → brand, testimonial) yoki settings (kontaktlar → siteSettings). Standart — dry-run (hech narsa yozmaydi).
-# Idempotent: _id = md-{lang}-{slug}, createIfNotExists. Skript: scripts/migrate-blog-to-sanity.mts
+# Idempotent: _id = md-{lang}-{slug}, mavjud yozuv va qoralamalarga tegilmaydi. Skript: scripts/migrate-blog-to-sanity.mts
 on:
   workflow_dispatch:
     inputs:
       target:
         description: "Nima ko'chiriladi"
         type: choice
-        options: [blog, content, settings, website-media, portfolio, esviro-home, esviro-spa, esviro-spa-cover, esviro-perfume]
+        options: [blog, content, settings, website-media, website-content, website-catalog, portfolio, esviro-home, esviro-spa, esviro-spa-cover, esviro-perfume]
         default: blog
       write:
         description: "Sanity'ga yozish (o'chiq bo'lsa faqat hisobot)"
@@ -40,6 +40,8 @@ jobs:
           TARGET: ${{ inputs.target }}
         run: |
           if [ "$TARGET" = "website-media" ]; then node scripts/migrate-website-media.mts $WRITE
+          elif [ "$TARGET" = "website-content" ]; then node scripts/migrate-website-content.mts $WRITE
+          elif [ "$TARGET" = "website-catalog" ]; then node --import tsx scripts/migrate-website-catalog.mts $WRITE
           elif [ "$TARGET" = "content" ]; then node scripts/migrate-content-to-sanity.mts $WRITE
           elif [ "$TARGET" = "settings" ]; then node scripts/migrate-settings-to-sanity.mts $WRITE
           elif [ "$TARGET" = "portfolio" ]; then node scripts/migrate-portfolio-to-sanity.mts $WRITE
@@ -47,4 +49,5 @@ jobs:
           elif [ "$TARGET" = "esviro-spa" ]; then node scripts/add-esviro-spa-to-sanity.mts $WRITE
           elif [ "$TARGET" = "esviro-spa-cover" ]; then node scripts/update-esviro-spa-cover.mts $WRITE
           elif [ "$TARGET" = "esviro-perfume" ]; then node scripts/add-esviro-perfume-to-sanity.mts $WRITE
-          else node scripts/migrate-blog-to-sanity.mts $WRITE; fi
+          elif [ "$TARGET" = "blog" ]; then node --import tsx scripts/migrate-blog-to-sanity.mts $WRITE
+          else exit 1; fi

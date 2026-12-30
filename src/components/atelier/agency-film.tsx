@@ -1,29 +1,38 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { Play } from 'lucide-react';
+import { useClientReady } from '@/hooks/use-client-ready';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
+import { defaultHome, type HomeFilm } from '@/lib/home-content';
 import { MediaDialog } from './media-dialog';
 
 export interface AgencyFilmProps {
   dictionary: typeof import('@/locales/uz.json')['processVideo'];
   close: string;
   lang: Locale;
+  wideFilm?: HomeFilm;
+  phoneFilm?: HomeFilm;
 }
 
 // Keep phone layouts in portrait even when a visitor turns their phone sideways.
 const phone = '(max-width: 767px), (pointer: coarse) and (max-height: 500px) and (max-width: 960px)';
-const film = '/videos/agency/jon-portfolio-';
+function duration(seconds?: number) {
+  return seconds ? Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') : null;
+}
 
-export function AgencyFilm({ dictionary: t, close, lang, compact }: AgencyFilmProps & { compact?: boolean }) {
+export function AgencyFilm({
+  dictionary: t, close, lang, compact, wideFilm = defaultHome.agencyWide, phoneFilm = defaultHome.agencyPhone,
+}: AgencyFilmProps & { compact?: boolean }) {
   const player = useRef<HTMLDialogElement>(null);
-  const [ready, setReady] = useState(false);
+  const ready = useClientReady();
   const [format, setFormat] = useState<'wide' | 'portrait' | null>(null);
   const [failed, setFailed] = useState(false);
 
-  // The server-rendered poster can be visible before its click handler is attached.
-  useEffect(() => { setReady(true); }, []);
+  const film = format === 'portrait' ? phoneFilm : wideFilm;
+  const wideDuration = duration(wideFilm.seconds);
+  const phoneDuration = duration(phoneFilm.seconds);
 
   return (
     <>
@@ -42,9 +51,9 @@ export function AgencyFilm({ dictionary: t, close, lang, compact }: AgencyFilmPr
       >
         {!compact && (
           <picture className="absolute inset-0">
-            <source media={phone} srcSet={`${film}portrait.webp`} />
+            <source media={phone} srcSet={phoneFilm.poster} />
             <Image
-              src={`${film}wide.webp`}
+              src={wideFilm.poster}
               alt={t.posterAlt}
               fill
               unoptimized
@@ -54,7 +63,13 @@ export function AgencyFilm({ dictionary: t, close, lang, compact }: AgencyFilmPr
         )}
         <span className={compact ? 'inline-flex items-center gap-2' : 'home-play'}>
           <Play size={15} fill="currentColor" aria-hidden="true" />
-          {t.shortLabel} <span className="tabular-nums">0:24</span>
+          {t.shortLabel}{' '}
+          {wideDuration === phoneDuration
+            ? <span className="tabular-nums">{wideDuration}</span>
+            : <>
+                <span className="tabular-nums md:hidden">{phoneDuration}</span>
+                <span className="hidden tabular-nums md:inline">{wideDuration}</span>
+              </>}
         </span>
       </button>
       <MediaDialog
@@ -74,8 +89,8 @@ export function AgencyFilm({ dictionary: t, close, lang, compact }: AgencyFilmPr
           </div>
         ) : format && (
           <video
-            src={`${film}${format}.mp4`}
-            poster={`${film}${format}.webp`}
+            src={film.file}
+            poster={film.poster}
             aria-label={t.videoTitle}
             playsInline
             controls

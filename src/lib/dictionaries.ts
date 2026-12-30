@@ -1,26 +1,10 @@
-import uz from '@/locales/uz.json';
-import ru from '@/locales/ru.json';
-import en from '@/locales/en.json';
-import zh from '@/locales/zh.json';
-import { fillFacts, yearsOfExperience } from '@/lib/company-facts';
+import { cache } from 'react';
+import { dictionaries, dictionaryFor, type Locale } from '@/lib/base-dictionary';
+import { getPublishedText } from '@/lib/data/website-text';
 
-type DeepDictionary = { [key: string]: any };
+export type { Locale };
 
-const dictionaries: Record<Locale, DeepDictionary> = { uz, ru, en, zh };
-
-export type Locale = 'uz' | 'ru' | 'en' | 'zh';
-
-// Yil/mijoz/loyiha raqamlari lug'atda {{years}} kabi belgilar bilan yoziladi.
-// Tajriba yili o'zgarguncha to'ldirilgan lug'at keshda turadi.
-const filled = new Map<string, DeepDictionary>();
-
-export const getDictionary = async (locale: Locale): Promise<DeepDictionary> => {
-  const safe = dictionaries[locale] ? locale : 'uz';
-  const key = `${safe}:${yearsOfExperience()}`;
-  let dict = filled.get(key);
-  if (!dict) {
-    dict = fillFacts(dictionaries[safe]);
-    filled.set(key, dict);
-  }
-  return dict;
-};
+export const getDictionary = cache(async (locale: Locale) => {
+  const safe = Object.hasOwn(dictionaries, locale) ? locale : 'uz';
+  return dictionaryFor(safe, await getPublishedText(safe));
+});

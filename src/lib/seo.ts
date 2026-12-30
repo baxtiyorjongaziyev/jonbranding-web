@@ -1,10 +1,9 @@
-import { INSTAGRAM_URL, PHONE_E164 } from '@/lib/contacts';
+import { DEFAULT_CONTACTS } from '@/lib/contacts';
 import {
   getLocaleAlternates,
   getLocalizedAbsoluteUrl,
   type Locale,
 } from '@/lib/i18n/locale';
-import { TELEGRAM_CHANNEL_URL } from '@/lib/contacts';
 
 export const SITE_URL = 'https://www.jonbranding.uz';
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -168,7 +167,7 @@ const founderJobTitles: Record<Locale, string> = {
   zh: '品牌专家兼创始人',
 };
 
-export function getSiteEntityGraph(locale: Locale) {
+export function getSiteEntityGraph(locale: Locale, contacts = DEFAULT_CONTACTS) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -180,8 +179,8 @@ export function getSiteEntityGraph(locale: Locale) {
         url: SITE_URL,
         foundingDate: '2018-11-27',
         logo: `${SITE_URL}/icon.svg`,
-        image: `${SITE_URL}/images/cms/og-image.jpeg`,
-        telephone: PHONE_E164,
+        image: `${SITE_URL}/images/cms/og-image-v2.jpeg`,
+        telephone: contacts.phoneE164,
         priceRange: '$$$',
         address: {
           '@type': 'PostalAddress',
@@ -216,9 +215,9 @@ export function getSiteEntityGraph(locale: Locale) {
         ],
         founder: { '@id': FOUNDER_ID },
         sameAs: [
-          INSTAGRAM_URL,
-          TELEGRAM_CHANNEL_URL,
-          'https://www.linkedin.com/in/baxtiyorjongaziyev/',
+          contacts.instagramUrl,
+          contacts.telegramChannelUrl,
+          contacts.linkedinUrl,
         ],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
@@ -249,9 +248,9 @@ export function getSiteEntityGraph(locale: Locale) {
           'Trademark registration',
         ],
         sameAs: [
-          'https://www.linkedin.com/in/baxtiyorjongaziyev/',
-          INSTAGRAM_URL,
-          TELEGRAM_CHANNEL_URL,
+          contacts.linkedinUrl,
+          contacts.instagramUrl,
+          contacts.telegramChannelUrl,
         ],
       },
       {

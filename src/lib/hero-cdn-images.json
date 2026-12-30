@@ -1,0 +1,35 @@
+{
+  "https://cdn.sanity.io/images/h6ymmj0v/production/72d13e2a8305b9079563bd8bab26888a0aeb2b73-2560x1439.jpg": {
+    "640": "/images/home-slides/shirona-src-640.1b95b66caf.webp",
+    "750": "/images/home-slides/shirona-src-750.5353d93a17.webp",
+    "828": "/images/home-slides/shirona-src-828.dfd8e573c7.webp",
+    "1080": "/images/home-slides/shirona-src-1080.4e927bb3b4.webp",
+    "1200": "/images/home-slides/shirona-src-1200.f2e85a3eb2.webp",
+    "1920": "/images/home-slides/shirona-src-1920.0281b0623d.webp"
+  },
+  "https://cdn.sanity.io/images/h6ymmj0v/production/8f7cb54bede0b971cf5e713c4ba741c3a6f06699-1188x1440.jpg": {
+    "256": "/images/home-slides/shirona-detail-256.75da35d24c.webp",
+    "384": "/images/home-slides/shirona-detail-384.746cb5627a.webp",
+    "640": "/images/home-slides/shirona-detail-640.d48d51f8e8.webp",
+    "750": "/images/home-slides/shirona-detail-750.c191b82a6c.webp",
+    "828": "/images/home-slides/shirona-detail-828.40afc4327c.webp",
+    "1080": "/images/home-slides/shirona-detail-1080.fdf0887dd9.webp"
+  },
+  "https://cdn.sanity.io/images/h6ymmj0v/production/f11cf7d2f47d2632cec24555a9d72d35b71fb996-2560x1462.jpg": {
+    "640": "/images/home-slides/rashmilk-src-640.1c6532053e.webp",
+    "750": "/images/home-slides/rashmilk-src-750.26d4e95aa5.webp",
+    "828": "/images/home-slides/rashmilk-src-828.eb47721b25.webp",
+    "1080": "/images/home-slides/rashmilk-src-1080.b1d454ccdf.webp",
+    "1200": "/images/home-slides/rashmilk-src-1200.5978267581.webp",
+    "1920": "/images/home-slides/rashmilk-src-1920.dbffe4d8f6.webp"
+  },
+  "https://cdn.sanity.io/images/h6ymmj0v/production/68728a1c6527385f7d453224ce3ad410a56ca954-1995x2560.jpg": {
+    "256": "/images/home-slides/rashmilk-detail-256.32c2b501ef.webp",
+    "384": "/images/home-slides/rashmilk-detail-384.f2e8a8be17.webp",
+    "640": "/images/home-slides/rashmilk-detail-640.541f268ed6.webp",
+    "750": "/images/home-slides/rashmilk-detail-750.faaae1650b.webp",
+    "828": "/images/home-slides/rashmilk-detail-828.ba300c865e.webp",
+    "1080": "/images/home-slides/rashmilk-detail-1080.7292a203ac.webp",
+    "1200": "/images/home-slides/rashmilk-detail-1200.2799c60ca5.webp"
+  }
+}

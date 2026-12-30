@@ -1,3 +1,4 @@
+import { getSiteContacts } from '@/lib/site-contacts';
 import type { Metadata } from 'next';
 import { Locale } from '@/lib/dictionaries';
 import { getLocalizedAbsoluteUrl, getLocaleAlternates } from '@/lib/i18n/locale';
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       title: m.title,
       description: m.description,
       url: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/haqimizda'),
-      images: [{ url: '/images/cms/og-image.jpeg', width: 1200, height: 630 }],
+      images: [{ url: '/images/cms/og-image-v2.jpeg', width: 1200, height: 630 }],
     },
     alternates: {
       canonical: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/haqimizda'),
@@ -69,7 +70,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(jsonLd) }} />
-      <HaqimizClient lang={safeLang} />
+      <HaqimizClient lang={safeLang} phone={(await getSiteContacts()).phoneDisplay} />
     </>
   );
 }

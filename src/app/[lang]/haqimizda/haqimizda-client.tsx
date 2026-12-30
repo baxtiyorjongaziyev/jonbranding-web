@@ -1,4 +1,3 @@
-import { PHONE_DISPLAY } from '@/lib/contacts';
 import type { FC } from 'react';
 import Image from 'next/image';
 import TeamGrid from '@/components/team/team-grid';
@@ -46,7 +45,7 @@ const t = {
     ],
     ctaLabel: 'Hamkorlikni boshlash',
     cta: 'Bepul brifing →',
-    footerNote: `Jon.Branding Agency · Toshkent, O'zbekiston · ${PHONE_DISPLAY}`,
+    footerNote: `Jon.Branding Agency · Toshkent, O'zbekiston`,
   },
   ru: {
     founderLabel: 'Основатель',
@@ -85,7 +84,7 @@ const t = {
     ],
     ctaLabel: 'Начать сотрудничество',
     cta: 'Бесплатный брифинг →',
-    footerNote: `Jon.Branding Agency · Ташкент, Узбекистан · ${PHONE_DISPLAY}`,
+    footerNote: `Jon.Branding Agency · Ташкент, Узбекистан`,
   },
   en: {
     founderLabel: 'Founder',
@@ -124,7 +123,7 @@ const t = {
     ],
     ctaLabel: 'Start collaboration',
     cta: 'Free briefing →',
-    footerNote: `Jon.Branding Agency · Tashkent, Uzbekistan · ${PHONE_DISPLAY}`,
+    footerNote: `Jon.Branding Agency · Tashkent, Uzbekistan`,
   },
   zh: {
     founderLabel: '创始人',
@@ -163,13 +162,13 @@ const t = {
     ],
     ctaLabel: '开始合作',
     cta: '免费简报 →',
-    footerNote: `Jon.Branding Agency · 塔什干，乌兹别克斯坦 · ${PHONE_DISPLAY}`,
+    footerNote: `Jon.Branding Agency · 塔什干，乌兹别克斯坦`,
   },
 } as const;
 
-interface Props { lang: string; }
+interface Props { lang: string; phone: string; }
 
-const HaqimizClient: FC<Props> = ({ lang = 'uz' }) => {
+const HaqimizClient: FC<Props> = ({ lang = 'uz', phone }) => {
   const l = t[(lang as Lang) in t ? (lang as Lang) : 'uz'];
   const team = TEAM_COPY[teamLocale(lang)];
   const quizHref = lang === 'uz' ? '/quiz' : `/${lang}/quiz`;
@@ -295,7 +294,7 @@ const HaqimizClient: FC<Props> = ({ lang = 'uz' }) => {
             <div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--at-muted)', marginBottom: 12 }}>{l.ctaLabel}</div>
               <div className="font-bold text-[var(--at-ink)]" style={{ fontSize: 'clamp(28px, 4vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1 }}>Jon.Branding</div>
-              <p style={{ fontSize: 13, color: 'var(--at-muted)', fontFamily: 'var(--font-mono)', marginTop: 8 }}>{l.footerNote}</p>
+              <p style={{ fontSize: 13, color: 'var(--at-muted)', fontFamily: 'var(--font-mono)', marginTop: 8 }}>{l.footerNote} · {phone}</p>
             </div>
             <a href={quizHref} className="inline-flex items-center justify-center gap-2 bg-[var(--at-accent)] text-white rounded-full px-8 py-4 font-semibold text-sm hover:-translate-y-0.5 transition-transform">{l.cta}</a>
           </div>

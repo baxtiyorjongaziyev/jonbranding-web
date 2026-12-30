@@ -1,3 +1,4 @@
+import { defaultHome, type HomeArtwork } from '@/lib/home-content';
 import { publicPortfolioResults } from '@/lib/portfolio-evidence';
 import { correctPortfolioProject } from '@/lib/portfolio-corrections';
 import { sanitizePortfolioProject } from '@/lib/sanitize-portfolio-content';
@@ -185,20 +186,11 @@ export function presentPortfolioProject<T extends PortfolioProject>(project: T):
 
 // A compact home selection using existing brand artwork. Category, description,
 // results and publication date always come from the actual project record.
-const HOME_WORKS = [
-  { slug: 'rashmilk', image: '/images/cms/portfolio/rashmilk/rashmilk-sut-1.jpg' },
-  { slug: 'arfadel', image: '/images/cms/arfadel-cover.webp' },
-  { slug: 'savod', image: '/images/cms/portfolio/savod/savod-sign.webp' },
-  { slug: 'shirona', image: '/images/cms/portfolio/shirona/Brandbook_Page_44_Outdoor_advertisement.jpeg' },
-  { slug: 'den-aroma', image: '/images/cms/denaroma-hozir.webp' },
-  { slug: 'fidda', image: '/images/cms/fidda-hozir.webp' },
-  { slug: 'boyarin', image: '/images/cms/boyarin-hozir.webp' },
-  { slug: 'enros', image: '/images/cms/enros-cover.webp' },
-] as const;
-
-export function selectHomePortfolioProjects<T extends { slug: string; coverImage: string }>(projects: T[]): T[] {
-  return HOME_WORKS.flatMap(({ slug, image }) => {
-    const project = projects.find((p) => p.slug === slug || p.slug.startsWith(`${slug}-`));
+export function selectHomePortfolioProjects<T extends { slug: string; coverImage: string }>(
+  projects: T[], works: HomeArtwork[] = defaultHome.gallery,
+): T[] {
+  return works.flatMap(({ slug, image }) => {
+    const project = projects.find((p) => p.slug === slug);
     if (!project) return [];
     // Prioritize high-resolution curated showcase artwork for the homepage hero & gallery (avoids low-res CMS downscales)
     const coverImage = image || project.coverImage;

@@ -73,7 +73,7 @@ describe('media responses for Safari and seeking', () => {
       original, URL, Headers, Request, Response, ReadableStream, crypto, TextEncoder, TextDecoder,
       FixedLengthStream: TransformStreamShim, console, process: { env: {} },
     });
-    for (const [path, type] of [['/audio/test.ogg','audio/ogg'], ['/videos/agency/demo.mp4','video/mp4']]) {
+    for (const [path, type] of [['/audio/test.mp3','audio/mpeg'], ['/audio/test.ogg','audio/ogg'], ['/videos/agency/demo.mp4','video/mp4']]) {
       const media = asset();
       media.headers.set('content-type', type);
       const env = { ASSETS: { fetch: async () => media }, JB_PAGE_LIMIT: { limit: async () => ({ success: true }) } };

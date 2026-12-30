@@ -36,8 +36,19 @@ describe('AtHero LCP media', () => {
     ]} />);
     const link = screen.getByRole('link', { name: 'Shirona' });
     expect(link.querySelectorAll('img')).toHaveLength(2);
+    expect(link.querySelector('picture')).toBeNull();
     expect(link.querySelectorAll('img[fetchpriority="high"]')).toHaveLength(1);
     expect(screen.queryByRole('group')).not.toBeInTheDocument();
+  });
+
+  it('reserves the picture element for slides with separate mobile artwork', () => {
+    render(<AtHero dictionary={uz.atelier} onOpen={vi.fn()} portfolioImages={[
+      { name: 'SAVOD', slug: 'savod', src: '/images/cms/portfolio/savod/savod-sign.webp',
+        mobileSrc: '/images/cms/portfolio/savod/savod-card.webp', year: '' },
+    ]} />);
+    const link = screen.getByRole('link', { name: 'SAVOD' });
+    expect(link.querySelector('picture source')?.getAttribute('srcset')).toContain('savod-card.webp');
+    expect(link.querySelectorAll('img')).toHaveLength(1);
   });
 
   it('renders one stable high-priority hero image at optimized quality', () => {
@@ -80,6 +91,9 @@ describe('AtHero LCP media', () => {
       expect(image).not.toHaveBeenCalled();
       ready.mockReturnValue('complete');
       fireEvent(window, new Event('load'));
+      act(() => { vi.advanceTimersByTime(1999); });
+      expect(image).not.toHaveBeenCalled();
+      act(() => { vi.advanceTimersByTime(1); });
       expect(image).toHaveBeenCalledTimes(1);
       expect(warm.fetchPriority).toBe('low');
       expect(warm.sizes).toBe(first.getAttribute('sizes'));
@@ -121,6 +135,9 @@ describe('AtHero LCP media', () => {
       const link = screen.getByRole('link', { name: /First/ });
       fireEvent.load(link.querySelector('img')!);
       act(() => { visible(0.1); vi.advanceTimersByTime(5000); });
+      expect(image).not.toHaveBeenCalled();
+      act(() => { visible(0.7); vi.advanceTimersByTime(900); });
+      act(() => { visible(0); vi.advanceTimersByTime(4000); });
       expect(image).not.toHaveBeenCalled();
       act(() => { visible(0.7); vi.advanceTimersByTime(2000); });
       expect(image).toHaveBeenCalledOnce();

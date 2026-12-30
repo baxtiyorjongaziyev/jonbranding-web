@@ -18,6 +18,12 @@ describe('published testimonial media', () => {
     expect(written?.quote).toBeTruthy();
     expect(written?.image).toBe('/images/testimonials/covers/mohim-pardalari.jpg');
     expect(items.filter((item) => item.roundVideo)).toHaveLength(6);
+    const voices = items.filter((item) => item.audioUrl);
+    expect(voices).toHaveLength(3);
+    for (const voice of voices) {
+      expect(voice.audioMp3Url).toBe(voice.audioUrl!.replace(/\.ogg$/, '.mp3'));
+      expect(existsSync('public' + voice.audioMp3Url)).toBe(true);
+    }
     for (const src of ['den-aroma', 'hikmatulloh-toxirov-cover', 'sherzod-beknazarov']) {
       expect(items.some((item) => item.image === `/images/testimonials/${src}.webp`)).toBe(true);
     }
@@ -25,6 +31,21 @@ describe('published testimonial media', () => {
       if (item.image?.startsWith('/')) expect(existsSync('public' + item.image)).toBe(true);
       if (item.videoFileUrl?.startsWith('/')) expect(existsSync('public' + item.videoFileUrl)).toBe(true);
     }
+  });
+
+  it('drops the previous MP3 when the recording is replaced in Studio', async () => {
+    const original = {
+      _id: 'testimonial-sevara-holmanova', name: 'Sevara',
+      audioUrl: '/audio/sevara-holmanova.ogg',
+      audioFileId: 'file-05c1b64b400eb72d87d6427fa509a23d35f4dd79-ogg',
+    };
+    vi.mocked(sanityFetch).mockResolvedValue({ managed: true, items: [original] });
+    expect((await fetchTestimonials('uz'))[0].audioMp3Url).toBe('/audio/sevara-holmanova.mp3');
+    const replacement = { ...original, audioFileId: 'new-upload', audioFileUrl: '/audio/changed.mp3' };
+    vi.mocked(sanityFetch).mockResolvedValue({ managed: true, items: [replacement] });
+    const [changed] = await fetchTestimonials('uz');
+    expect(changed.audioFileUrl).toBe(replacement.audioFileUrl);
+    expect(changed.audioMp3Url).toBeUndefined();
   });
 
   it('uses CMS cover and file edits and respects hidden or unpublished reviews', async () => {
@@ -43,6 +64,17 @@ describe('published testimonial media', () => {
     expect(items[0]).toMatchObject({ image: changed.coverImage, videoFileUrl: changed.videoFileUrl, roundVideo: false });
     vi.mocked(sanityFetch).mockResolvedValue({ managed: true, items: [] });
     expect(await fetchTestimonials('uz')).toEqual([]);
+  });
+
+  it('retains the Studio crop and focal point on a previously mirrored image', async () => {
+    const coverImage = 'https://cdn.sanity.io/images/h6ymmj0v/production/7b6af8ece6bb0babdd04ec317643d8c48693a8d3-320x320.jpg';
+    vi.mocked(sanityFetch).mockResolvedValue({ managed: true, items: [{
+      _id: 'testimonial-tulqin-xolmirzayev', name: 'Tulqin', coverImage,
+      frame: { width: 320, height: 320, crop: { top: .1, bottom: .4, left: .5, right: 0 }, hotspot: { x: .75, y: .3 } },
+    }] });
+    const [item] = await fetchTestimonials('uz');
+    expect(new URL(item.image).searchParams.get('rect')).toBe('160,32,160,160');
+    expect(item.focus).toEqual([.75, .3]);
   });
 
   it('prefers the checked local video for existing CMS entries without duplicating them', async () => {

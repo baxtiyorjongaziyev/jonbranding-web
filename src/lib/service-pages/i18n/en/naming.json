@@ -186,7 +186,7 @@
   "faqs": [
     {
       "q": "How much does naming cost and what is included?",
-      "a": "Naming is 10 000 000 UZS. The price includes the name, its strategic rationale, competitor analysis, domain and social network checks, Uzbekistan trademark database check, and 3 free revisions."
+      "a": "Naming is {rate:naming} UZS. The price includes the name, its strategic rationale, competitor analysis, domain and social network checks, Uzbekistan trademark database check, and 3 free revisions."
     },
     {
       "q": "How should a brand name be chosen?",

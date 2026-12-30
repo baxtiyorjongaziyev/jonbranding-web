@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
+import { blogDates } from '@/lib/blog-publication';
 import { safeJsonStringify } from '@/lib/security';
 import {
   getLocalizedAbsoluteUrl,
@@ -51,13 +52,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title: titles[safeLang],
       description: descs[safeLang],
       url: canonical,
-      images: [{ url: '/images/cms/og-image.jpeg', width: 1200, height: 630 }],
+      images: [{ url: '/images/cms/og-image-v2.jpeg', width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: titles[safeLang],
       description: descs[safeLang],
-      images: ['/images/cms/og-image.jpeg'],
+      images: ['/images/cms/og-image-v2.jpeg'],
     },
   };
 }
@@ -72,8 +73,7 @@ export default async function BlogPage(props: Props) {
     description,
     "image": image.asset->url,
     "generatedCover": coverImage.asset->url,
-    publishedAt,
-    "updatedAt": _updatedAt,
+    ${blogDates},
     author,
     keywords,
     relatedService

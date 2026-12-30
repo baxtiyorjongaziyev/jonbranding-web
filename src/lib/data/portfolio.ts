@@ -22,6 +22,11 @@ const LIST_QUERY = `
     industry,
     tags,
     "coverImage": coverImage.asset->url + "?w=800&q=80&auto=format",
+    logoAnimation {
+      enabled, motion, division, background,
+      "url": image.asset->url, "ratio": image.asset->metadata.dimensions.aspectRatio,
+      "original": defined(image.originalAsset) && image.originalAsset == image.asset._ref
+    },
     "beforeImage": beforeImage.asset->url + "?w=1200&q=85&auto=format",
     "afterImage": afterImage.asset->url + "?w=1200&q=85&auto=format",
     "galleryImages": galleryImages[defined(asset)].asset->url,

@@ -43,8 +43,8 @@
     "lead": "国家规费不含在价格内，需另行缴纳。",
     "items": [
       {
-        "title": "专利检索——880 000 苏姆",
-        "subtitle": "1 个工作日 · 每增加一个类别 +440 000 苏姆",
+        "title": "专利检索——{rate:trademark-search} 苏姆",
+        "subtitle": "1 个工作日 · 每增加一个类别 +{rate:extra-class} 苏姆",
         "details": [
           "官方数据库全面检索",
           "相似标识清单及风险等级",
@@ -54,7 +54,7 @@
         "result": "提交前即了解风险等级。"
       },
       {
-        "title": "专利（普通）——5 000 000 苏姆",
+        "title": "专利（普通）——{rate:trademark-standard} 苏姆",
         "subtitle": "周期：约 7 个月",
         "details": [
           "文件完整准备并提交",
@@ -65,7 +65,7 @@
         "result": "不着急的话——最省钱的路径。"
       },
       {
-        "title": "专利（加急）——7 000 000 苏姆",
+        "title": "专利（加急）——{rate:trademark-express} 苏姆",
         "subtitle": "周期：20–40 天",
         "details": [
           "包含普通专利的全部工作",
@@ -181,7 +181,7 @@
   "faqs": [
     {
       "q": "专利价格多少？",
-      "a": "检索 880 000 苏姆（1 个类别，每增加一个类别 +440 000 苏姆）。注册：普通 5 000 000 苏姆，加急 7 000 000 苏姆。国家规费不含在价格内，需另行缴纳。"
+      "a": "检索 {rate:trademark-search} 苏姆（1 个类别，每增加一个类别 +{rate:extra-class} 苏姆）。注册：普通 {rate:trademark-standard} 苏姆，加急 {rate:trademark-express} 苏姆。国家规费不含在价格内，需另行缴纳。"
     },
     {
       "q": "需要多长时间？",

@@ -16,6 +16,16 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+### Bosh sahifani oxirigacha surish sinovi — 2026-12-30
+- **Belgi** — `homepage-responsive.spec.ts` da matn uzunligi ba’zan 1 000 belgidan kam chiqadi. Qo‘lda surilganda bo‘limlar ko‘rinadi.
+- **Saboq** — sahifada silliq surish yoqilgan. Har 60 ms da yangi manzil berish oldingi harakatni to‘xtatadi. Sinovda `behavior: 'instant'` bilan qadamlang, brauzer chizishini kuting, ko‘ringan matn va enni har qadamda tekshiring. `content-visibility: auto` ishlatilganida `innerText` bir o‘qishda barcha bo‘limlarni qamramaydi.
+- **Dalil** — #602 dan keyin 375 × 812 da oxirgi 11 571 px manziliga buyruq berilganda `scrollY` 479 px edi. Matn 647 belgi chiqdi. Jonli sahifani qadamlar bilan tekshirganda 12 ta bo‘lim ko‘rindi va 3 966 belgi o‘qildi. Test 1 000 belgilik talabni saqlaydi va pastki panelga yetishni ham tekshiradi.
+
+### JavaScript o‘chirilgan brauzerda portfolio rasmlari — 2026-12-30
+- **Belgi** — Playwright’da `javaScriptEnabled: false` bilan `page.waitForFunction` kutish vaqti tugaydi, holbuki `noscript` ichidagi rasmlar ochilgan.
+- **Saboq** — rasm holatini test jarayonidan `expect.poll` va `locator.evaluateAll` bilan qayta o‘qing. Har bir rasm uchun `complete` va `naturalWidth > 0` ni tekshiring. Sahifa ichida ishlaydigan kutish sikliga tayanmang.
+- **Dalil** — #602 chiqqach, birinchi tekshiruv 13 soniyada tugamadi. Takroriy tekshiruvda ayni sahifada tashqaridan 162 ms ichida 374, 1 600, 1 280 va 374 px o‘qildi, lekin `page.waitForFunction: Timeout 8500ms exceeded` qaytdi. Tashqi tekshiruv to‘rtta tilda ham o‘tdi.
+
 ### Videoni oldinga o‘tkazish — 2026-12-30
 - **Belgi** — MP4 mahalliy serverda ishlaydi, jonli saytda boshidan o‘ynaydi, lekin o‘rtasiga o‘tkazilganda qaytadan boshlanadi yoki kutib qoladi.
 - **Saboq** — Cloudflare Workers statik fayllarida `Range` so‘rovi butun faylni 200 bilan qaytarishi mumkin. Audio va video uchun Worker’ni birinchi chaqiring. 206, Content-Range hamda so‘ralgan baytlarni bevosita tekshiring.
@@ -167,3 +177,51 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi:** Sanity fayli ishlaydi, `public/audio` dagi nusxasi esa brauzerda `NotSupportedError` beradi.
 - **Saboq:** Avval so‘rovning HTTP holatini ko‘ring. Middleware til prefiksini qo‘shib yuborsa, audio papkasini statik video va pleyer kabi matcher'dan chiqaring.
 - **Dalil:** `/audio/sevara-holmanova.ogg` mahalliy sinovda 404 qaytardi. `audio/` istisnosidan so‘ng 375 va 1280 px da uchala audio ham ijro etildi. `src/proxy.test.ts` to‘rt tildagi so‘rovlarni qamraydi.
+
+## 2026-12-30 — Statik matn fayllari
+
+- **Belgi:** Lokal muhitda manba va litsenziya havolalari ochiladi, Cloudflare’da esa 404 chiqadi.
+- **Saboq:** Mahalliy faylni tekshirish bilan birga uning Git ro‘yxatida borligini ham tekshiring. Muayyan faylga istisno qo‘ying va toza nusxadagi testda faylni ochib ko‘ring.
+- **Dalil:** 8abe98f9 da pleyer skripti 200, ikki matn fayli 404 qaytardi. `git check-ignore -v` ikkisi uchun ham `.gitignore:36:*.txt` ni ko‘rsatdi. `src/proxy.test.ts` endi ikkala fayl va havolalarni ham o‘qiydi.
+
+## 2026-12-30 — Video va loyihalarni birinchi bosishda ochish
+
+- **Belgi** — Bosh sahifa endi ochilganida asoschi videosini bossangiz, ba’zan hech nima bo‘lmaydi.
+- **Saboq** — Asoschi havolasini bosh sahifa bilan birga yuklang. JavaScript tayyor bo‘lguncha havola to‘g‘ridan-to‘g‘ri MP4 faylini ochadi. Keyin pleyer sahifa ichida ochiladi. To‘g‘ridan-to‘g‘ri havolasi bo‘lmagan sharh va taqqoslash tugmalarini o‘z bo‘limining hodisalari tayyor bo‘lganda ko‘rsating. Dastlabki HTML’da rasm joyini saqlang.
+- **Dalil** — 1366 px da birinchi bosish ikki marta javobsiz qoldi. Sahifa yuklangan paytda tugma hodisasi hali ulanmagan edi. Tuzatishdan so‘ng 390 va 1366 px da 45,87 soniyalik rolik birinchi urinishda ochildi. `tests/p0-p1-regression.spec.ts` havolani JavaScriptsiz, ijroni esa birinchi bosish va fokusni qaytarish bilan tekshiradi. #595 da `/#oldin-keyin` sinovi dastlab ketma-ket o‘n marta yiqildi. Jonli sahifada bosish hodisasi tinglovchidan oldin kelganini vaqt yozuvi ko‘rsatdi. Xuddi shu holat `/otzivlar` da skriptni 300 va 650 ms kechiktirganda takrorlandi. `media-controls.test.tsx` ikkala holatni tekshiradi. Tuzatishdan so‘ng mobil tanlash va surish 10/10 o‘tdi.
+
+## 2026-12-30 — Ovozli sharhlar va WebKit
+
+- **Belgi** — OGG/Opus sharh Chromium’da ishlaydi, lekin ayrim WebKit brauzerlarida audio element `MEDIA_ERR_SRC_NOT_SUPPORTED` (4) bilan to‘xtaydi. HTTP 200 yoki 206 chiqishi audioni eshitish mumkinligini tasdiqlamaydi.
+- **Saboq** — Asl OGG yozuvga aynan o‘sha ovozning MP3 nusxasini ikkinchi `source` sifatida bering. Brauzer formatni o‘zi tanlaydi. WebKit ayrim hollarda `preload="none"` bo‘lganda ham faylni so‘raydi. Manbalarni tinglash bosilganda ulang va HTTP serverida kelgan so‘rovlarni tekshiring. Studio’dagi yangi faylga avvalgi yozuvning zaxira nusxasini biriktirmang. Yangi sharhlar uchun MP3 tavsiya etiladi.
+- **Dalil** — Ikkala WebKit profilida ham uchta OGG xato qaytardi. `tests/p0-p1-regression.spec.ts` uchala yozuvni OGG so‘rovini to‘xtatib sinaydi. `src/lib/data/testimonials-media.test.ts` to‘rt tildagi zaxira yozuvlarni va Sanity’da audio almashtirilishini tekshiradi.
+
+## 2026-12-30 — Aylana video yuklanishidagi muqova
+
+- **Belgi** — Sekin tarmoqda mijozning muqovasini bosgandan keyin MP4 ochilguncha bo‘sh qora doira ko‘rinadi. Birinchi so‘rov xato qaytarsa, qayta bosish ham ishlamasligi mumkin.
+- **Saboq** — Kartochkadagi portretni ayni kadr va fokus bilan shaffof freym tagida saqlang. Videoni birinchi kadr yetib kelganda ko‘rsating. Xatodan keyin qayta yuklashni media xato holati bilan ham tekshiring. Harakatni kamaytirish sozlamasini hisobga oling.
+- **Dalil** — `tests/p0-p1-regression.spec.ts` da MP4 javobini ushlab turish hamda 503 dan so‘ng bir marta bosib qayta ochish tekshiriladi. 375 px da oltita va 1280 px da ikkita tanlangan muqova yuklanish vaqtida asl rasmlar bilan mos keldi.
+
+## 2026-12-30 — Telegram videosida tez surish va pauza
+
+- **Belgi** — Aylana chizig‘ini tez surib qo‘yib yuborgach, keyingi tegish ba’zan pauza yoki yopish tugmasiga yetmaydi. Oddiy bosish va sekin harakat ishlaydi.
+- **Saboq** — Chromium tez surishni sahifani inersiya bilan aylantirish sifatida davom ettirishi mumkin. Faqat aylana chizig‘ida bir barmoq bilan vaqtni surayotgan paytda `touchmove` uchun brauzerning standart amalini to‘xtating. Butun sahifadagi harakatni cheklamang.
+- **Dalil** — 375 px da brauzer `touchend` hodisasini uzatdi, `click` kelmadi. `tests/p0-p1-regression.spec.ts` dagi tez surish sinovi avval pauza tekshiruvida to‘xtadi. Tuzatish sinovida 320, 375, 430 va yotiq 812 px da vaqtni yarmiga, choragiga, boshiga va oxiriga o‘tkazish, pauza hamda yopish ishladi.
+
+## 2026-12-30 — Saytdagi maqola Studio’da yo‘q
+
+- **Belgi** — Maqola saytda ochiladi. Sanity’da sarlavhasi bo‘yicha topilmaydi. Eski ko‘chirish buyrug‘ida `ERR_MODULE_NOT_FOUND` chiqadi.
+- **Saboq** — Hujjatlar sonidan tashqari har bir til va manzil juftligini solishtiring. `@/` yo‘llari ishlatilgan modulni `node --import tsx` bilan ishga tushiring. Oddiy `node` ham talab qilinadigan umumiy modulga Next.js yo‘llarini kiritmang. Uni alohida jarayonda ham sinang. Matn, jadval, asl havolalar, muqova hamda nashr sanasini tahrirlanadigan nusxaga solishtiring. Qoralama bo‘lsa uning ustidan yozmang.
+- **Dalil** — Saytdagi 109 ta Markdown yozuvidan 97 tasi Sanity bilan mos edi. Uchta maqolaning to‘rt tildagi 12 ta nusxasi faqat saytda edi. Dastlabki skript `portable-text.ts` ichidagi `@/lib` yo‘lini topmadi. Yangi sinov 12 yozuvning barchasida matnlar, havolalar va jadval kataklarini tekshiradi.
+
+### 2026-12-30 — Bo‘lim havolasi sahifa boshida qolishi
+
+- **Belgi** — Telefonda `/#oldin-keyin` yoki `/#home-inquiry` ni yangi oynada ochganda manzil to‘g‘ri, lekin sahifa tepasida qoladi. Keyingi bosishda ishlaydi.
+- **Saboq** — Brauzer manzilni tekshirganida oqimda kelayotgan bo‘lim hali yashirin bo‘lishi mumkin. Bo‘lim ochilib, galereya balandligi aniqlangach dastlabki manzilga to‘g‘rilang. Foydalanuvchi sahifani boshqara boshlagan zahoti kuzatishni to‘xtating.
+- **Dalil** — 375 px sinovda ikkala manzil uchun ham dastlab `scrollY=0` edi. Tuzatishdan so‘ng ikkala bo‘lim ham yuqoridan 192 px joyda ochildi. `tests/p0-p1-regression.spec.ts` ikkala havolani ham yangi sahifada sinaydi.
+
+### 2026-12-30 — Profil nomi va havolasi farq qilishi
+
+- **Belgi** — Havola to‘g‘ri profilni ochadi, ammo mijoz ekrandagi nomni qidirsa boshqa hisob chiqadi. Telefonni paneldan yangilaganda eski qiymat ayrim sahifalarda qoladi.
+- **Saboq** — Ekrandagi nomni tasdiqlangan profil havolasidan oling. Menyu, mobil tugmalar, aloqa sahifasi, taqdimot va qidiruv tizimlari uchun bir xil e’lon qilingan kontaktlarni ishlating. Portfolio kanaliga yozish tugmasini bog‘lamang.
+- **Dalil** — 2026-12-29 22:22 UTC kuni to‘rt tildagi aloqa sahifalarida yozuv `@jonbranding.uz`, havola esa `@jon.branding` profiliga tegishli edi. `site-contact-context.test.tsx` barcha tillar uchun telefon, profil, mobil tugmalar, SEO va ochiq ma’lumot faylini tekshiradi. #595 da sayt yig‘ildi, lekin `node scripts/migrate-settings-to-sanity.mts` yangi `@/data/home-page.json` yo‘lida `ERR_MODULE_NOT_FOUND` qaytardi. LinkedIn manzilini qolgan kontaktlar yoniga olgach `contacts.test.ts` dagi alohida Node sinovi va yozishsiz ko‘chirish tekshiruvi o‘tdi.

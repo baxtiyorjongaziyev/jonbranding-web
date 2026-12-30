@@ -2,6 +2,9 @@ import { instagramWork, isPricingWork } from './pricing-work';
 import type { Metadata } from 'next';
 import { getDictionary, type Locale } from '@/lib/dictionaries';
 import { getLocalizedAbsoluteUrl, getLocaleAlternates } from '@/lib/i18n/locale';
+import { PACKAGES } from '@/lib/sales-content';
+import { shortAmount } from '@/lib/sales-content/published';
+import { priceNumber } from '@/lib/sales-content/quote';
 import { safeJsonStringify } from '@/lib/security';
 import { fetchPortfolioList } from '@/lib/data/portfolio';
 import NarxlarClient from './narxlar-client';
@@ -19,11 +22,12 @@ const TITLES: Record<Locale, string> = {
   zh: '品牌服务价格 — 巴赫蒂约尔·加齐耶夫',
 };
 
+const lowestPackage = Math.min(...PACKAGES.map(item => priceNumber(item.price)));
 const DESCRIPTIONS: Record<Locale, string> = {
-  uz: 'Branding xizmatlari narxlari: naming, logo, visual identity, brandbook, packaging, patent. Paketlar 22 mln so‘mdan.',
-  ru: 'Цены на услуги брендинга: нейминг, логотип, фирменный стиль, брендбук, упаковка, патент. Пакеты от 22 млн сум.',
-  en: 'Branding service prices: naming, logo design, visual identity, brandbook, packaging, patent. Packages from 22M UZS.',
-  zh: '品牌服务价格：命名、标志设计、视觉识别、品牌手册、包装设计、商标。套餐 2200 万苏姆起。',
+  uz: `Branding xizmatlari narxlari: naming, logo, visual identity, brandbook, packaging, patent. Paketlar ${shortAmount(lowestPackage, 'uz')} mln so‘mdan.`,
+  ru: `Цены на услуги брендинга: нейминг, логотип, фирменный стиль, брендбук, упаковка, патент. Пакеты от ${shortAmount(lowestPackage, 'ru')} млн сум.`,
+  en: `Branding service prices: naming, logo design, visual identity, brandbook, packaging, patent. Packages from ${shortAmount(lowestPackage, 'en')}M UZS.`,
+  zh: `品牌服务价格：命名、标志设计、视觉识别、品牌手册、包装设计、商标。套餐 ${shortAmount(lowestPackage, 'zh')} 万苏姆起。`,
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {

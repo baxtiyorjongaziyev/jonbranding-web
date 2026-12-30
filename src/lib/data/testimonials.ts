@@ -10,6 +10,7 @@ import media from '@/data/review-media.json';
 interface CmsReview extends Testimonial {
   hidden?: boolean;
   coverImage?: string;
+  frame?: { crop?: { top: number; bottom: number; left: number; right: number }; hotspot?: { x: number; y: number }; width?: number; height?: number };
   videoFileId?: string;
   audioFileId?: string;
   videoShape?: 'portrait' | 'round';
@@ -28,6 +29,7 @@ const QUERY = `{
     "avatar": coalesce(avatar, ""),
     "image": image.asset->url,
     "coverImage": coverImage.asset->url,
+    "frame": coverImage{ crop, hotspot, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height },
     "imageHint": coalesce(imageHint, name),
     videoUrl, audioUrl,
     "videoFileId": videoFile.asset._ref,
@@ -57,10 +59,28 @@ function channelReviews(t: typeof import('@/locales/uz.json')['channelReviews'])
   ];
 }
 
+// Give the editor's crop priority over an optimized local poster. The image
+// loader selects the responsive output width without dropping the source rect.
+function framedPoster(src: string | undefined, frame: CmsReview['frame']) {
+  if (!src?.startsWith('https://cdn.sanity.io/images/') || !frame?.width || !frame.height) return;
+  const { width, height, crop, hotspot } = frame;
+  const url = new URL(src);
+  if (crop && [crop.left, crop.right, crop.top, crop.bottom].every(value => value >= 0 && value < 1)) {
+    const x = Math.round(crop.left * width);
+    const y = Math.round(crop.top * height);
+    const w = width - x - Math.round(crop.right * width);
+    const h = height - y - Math.round(crop.bottom * height);
+    if (w > 0 && h > 0 && (w !== width || h !== height)) url.searchParams.set('rect', [x, y, w, h].join(','));
+  }
+  const hasFocus = hotspot && [hotspot.x, hotspot.y].every(n => n >= 0 && n <= 1);
+  if (!url.searchParams.has('rect') && !hasFocus) return;
+  return { image: url.href, focus: hasFocus ? [hotspot.x, hotspot.y] as const : undefined };
+}
+
 // Only substitute a local file when it is the checked, byte-identical CMS asset.
 // Newly uploaded media and editorial cover changes in Studio take precedence.
 function prepareReviews(rows: CmsReview[]): Testimonial[] {
-  return rows.map(({ videoFileId, audioFileId, coverImage, videoShape, ...row }) => {
+  return rows.map(({ videoFileId, audioFileId, coverImage, frame, videoShape, ...row }) => {
     const vimeo = row.videoUrl?.match(/^https:\/\/(?:player\.|www\.)?vimeo\.com\/(?:video\/)?(\d+)(?:[/?]|$)/)?.[1];
     const ref = media.find((entry) => entry.id === row._id
       || (vimeo && entry.vimeo === vimeo)
@@ -74,12 +94,16 @@ function prepareReviews(rows: CmsReview[]): Testimonial[] {
       ? ref.audio : row.audioFileUrl;
     const image = ref?.assetHash && coverImage?.includes('/' + ref.assetHash + '-')
       ? ref.cover : coverImage || ref?.cover || row.image || '';
-    const seconds = row.durationSeconds ?? (useMirror ? ref?.seconds : undefined);
+    // A new recording in Studio must never use the previous voice or duration.
+    const audioMp3Url = ref?.audio && (audioFileUrl || row.audioUrl) === ref.audio ? ref.audioMp3 : undefined;
+    const seconds = row.durationSeconds ?? (useMirror || audioMp3Url ? ref?.seconds : undefined);
     return presentTestimonial({
       ...row,
       image,
+      ...framedPoster(coverImage, frame),
       videoFileUrl,
       audioFileUrl,
+      audioMp3Url,
       roundVideo: videoShape ? videoShape === 'round' : Boolean(useMirror && ref?.round),
       durationSeconds: Number.isSafeInteger(seconds) && seconds && seconds > 0 ? seconds : undefined,
     });

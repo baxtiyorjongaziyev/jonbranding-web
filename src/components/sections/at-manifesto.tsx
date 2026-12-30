@@ -1,11 +1,11 @@
 'use client';
 import type { FC } from 'react';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 
 interface Props { lang?: string; }
 
 const AtManifesto: FC<Props> = ({ lang = 'uz' }) => {
-  const c = getSalesFlow(lang).manifest;
+  const c = useSalesFlow(lang).manifest;
   return (
     <section className="py-[120px] relative z-[2] border-b border-[var(--at-line)]">
       <div className="max-w-[1320px] mx-auto px-5 md:px-8">

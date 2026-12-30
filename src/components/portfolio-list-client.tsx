@@ -18,6 +18,7 @@ interface Project {
   categoryLabel?: string;
   tags: string[];
   coverImage: string;
+  logoAnimation?: import('@/lib/work-logos').LogoAnimation;
   description: string;
   results?: { metric: string; value: string }[];
 }
@@ -200,7 +201,7 @@ export default function PortfolioListClient({ projects, lang, dictionary }: Port
                           className="object-cover group-hover:scale-105 transition-transform duration-700"
                           priority
                         />
-                        <WorkLogoMotion slug={filteredProjects[0].slug} />
+                        <WorkLogoMotion slug={filteredProjects[0].slug} settings={filteredProjects[0].logoAnimation} />
                         <div className="absolute top-6 left-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-[#E5E7EB] text-xs font-bold text-[#2554FF] shadow-xs">
                           <Sparkles className="w-4 h-4" />
                           <span>{filteredProjects[0].categoryLabel || getCategoryLabel(filteredProjects[0].category)}</span>
@@ -271,7 +272,7 @@ export default function PortfolioListClient({ projects, lang, dictionary }: Port
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             className="object-cover group-hover:scale-105 transition-transform duration-700"
                           />
-                          <WorkLogoMotion slug={project.slug} />
+                          <WorkLogoMotion slug={project.slug} settings={project.logoAnimation} />
                           <div className="absolute top-3 left-4 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#E5E7EB] text-[10px] font-bold text-[#2554FF] shadow-xs">
                             <Star className="w-3 h-3" />
                             <span>{project.categoryLabel || getCategoryLabel(project.category)}</span>

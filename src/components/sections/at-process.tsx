@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import { cn } from '@/lib/utils';
 
 export default function AtProcess({ lang = 'uz' }: { lang?: string }) {
-  const l = getSalesFlow(lang).process;
+  const l = useSalesFlow(lang).process;
   const [open, setOpen] = useState<string | null>(l.steps[0]?.n ?? null);
 
   return (

@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState, type FC } from 'react';
+import { useEffect, useMemo, useRef, useState, type FC } from 'react';
 import { clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
+import type { Brand } from '@/lib/types';
+import { defaultHome } from '@/lib/home-content';
 import { staticBrands } from '@/lib/static-data';
 import cloudflareImageLoader from '@/lib/image-loader';
 
@@ -20,33 +22,45 @@ function logoProps(src: string) {
   };
 }
 
-const names = ['Rash Milk', 'Goodwell', 'Rahimov School', 'Savod'];
-const brands = [
-  ...names.map((name) => staticBrands.find((brand) => brand.name === name)),
-  ...staticBrands.filter((brand) => !names.includes(brand.name) && !brand.hiddenInHero),
-].flatMap(brand => brand?.logo ? [{ name: brand.name, image: logoProps(brand.logo) }] : []);
-const rows = [0, 1].map((row) => brands.filter((_, index) => index % 2 === row));
+function groupLogos(items: Brand[], priority: string[]) {
+  const visible = items.filter(brand => brand.logo && !brand.hiddenInHero);
+  const brands = [
+    ...priority.map(name => visible.find(brand => brand.name === name)),
+    ...visible.filter(brand => !priority.includes(brand.name)),
+  ].flatMap(brand => brand?.logo ? [{ name: brand.name, image: logoProps(brand.logo) }] : []);
+  return [0, 1].map(row => brands.filter((_, index) => index % 2 === row)).filter(row => row.length);
+}
 
 interface Props {
+  items?: Brand[];
+  priority?: string[];
   title: string;
   pauseLabel: string;
   resumeLabel: string;
   facts?: Pick<typeof import('@/locales/uz.json')['atelier'], 'years_label' | 'clients_label' | 'projects_label'>;
 }
 
-const ClientLogos: FC<Props> = ({ title, pauseLabel, resumeLabel, facts }) => {
+const ClientLogos: FC<Props> = ({ title, pauseLabel, resumeLabel, facts, items = staticBrands, priority = defaultHome.featuredBrands }) => {
+  const rows = useMemo(() => groupLogos(items, priority), [items, priority]);
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
+  const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    if (!section || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+      // The second track is decorative. Add it once, only when the
+      // animation can actually run, then keep it for seamless resumes.
+      if (entry.isIntersecting) setStarted(true);
+    });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
+  if (!rows.length) return null;
   return (
     <section ref={sectionRef} aria-label={title} className="client-logos home-clients overflow-hidden border-y border-[var(--at-line)] py-12 md:py-20" data-running={visible && !paused}>
       <div className="home-wrap mb-10 flex flex-wrap items-center justify-between gap-7 md:mb-14">
@@ -70,11 +84,21 @@ const ClientLogos: FC<Props> = ({ title, pauseLabel, resumeLabel, facts }) => {
         {rows.map((row, index) => (
           <div key={index} className="client-logos-row overflow-hidden" data-direction={index === 1 ? 'right' : 'left'}>
             <div className="client-logos-track">
-              {[false, true].map((clone) => (
+              {(started ? [false, true] : [false]).map((clone) => (
                 <div key={String(clone)} className={`client-logos-group${clone ? ' client-logos-clone' : ''}`} aria-hidden={clone || undefined}>
                   {row.map((brand) => (
                     <div key={brand.name} className="flex h-14 w-24 shrink-0 items-center justify-center md:h-16 md:w-32">
-                      <img alt={clone ? '' : brand.name} width={180} height={100} loading="lazy" decoding="async" className="h-full w-full object-contain grayscale hover:grayscale-0" {...brand.image} />
+                      <img
+                        alt={clone ? '' : brand.name}
+                        width={180}
+                        height={100}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-contain grayscale hover:grayscale-0"
+                        sizes={brand.image.sizes}
+                        srcSet={brand.image.srcSet}
+                        src={brand.image.src}
+                      />
                     </div>
                   ))}
                 </div>

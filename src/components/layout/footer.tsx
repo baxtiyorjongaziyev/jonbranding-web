@@ -7,7 +7,7 @@ import { Instagram, Linkedin, Send } from 'lucide-react';
 import { Separator } from '../ui/separator';
 import { FC } from 'react';
 import { useMainSiteOrigin } from '@/hooks/use-main-site-origin';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import { trackContactClick } from '@/lib/analytics';
 
 type Dictionary = {
@@ -52,6 +52,7 @@ type Dictionary = {
 
 const Footer: FC<{ lang: string, dictionary: Dictionary, contacts?: SiteContacts }> = ({ lang = 'uz', dictionary, contacts = DEFAULT_CONTACTS }) => {
   const pathname = usePathname();
+  const flow = useSalesFlow(lang);
   const mainSiteOrigin = useMainSiteOrigin();
   const pathnameWithoutLocale = pathname.replace(/^\/(uz|ru|en|zh)(?=\/|$)/, '') || '/';
   // Taqdimot sahifalarida sayt menyusi slaydlar ustiga tushib qoladi.
@@ -60,7 +61,6 @@ const Footer: FC<{ lang: string, dictionary: Dictionary, contacts?: SiteContacts
   const currentYear = new Date().getFullYear();
   if (!dictionary) return null;
   const copy = dictionary;
-  const flow = getSalesFlow(lang);
   const getLocalizedPath = (path: string) => {
     if (path.startsWith('http') || path.startsWith('tel:') || path.startsWith('mailto:')) return path;
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
@@ -156,7 +156,7 @@ const Footer: FC<{ lang: string, dictionary: Dictionary, contacts?: SiteContacts
               <div className="space-y-4">
                 <a 
                   data-oisha-phone=""
-                  href={`tel:${contacts.phoneE164}`}
+                  href={contacts.phoneHref}
                   onClick={() => trackContactClick('phone', 'footer')}
                   className="inline-flex items-center justify-center whitespace-nowrap px-3 sm:px-6 py-3 border border-white/20 rounded-full text-xs sm:text-sm font-medium hover:bg-white hover:text-[#0a0a10] transition duration-300 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
@@ -220,7 +220,7 @@ const Footer: FC<{ lang: string, dictionary: Dictionary, contacts?: SiteContacts
               <a href={contacts.telegramChannelUrl} target="_blank" rel="noopener noreferrer" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Telegram Channel">
                 <Send size={20} />
               </a>
-              <a href="https://www.linkedin.com/in/baxtiyorjongaziyev/" target="_blank" rel="noopener noreferrer" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="LinkedIn">
+              <a href={contacts.linkedinUrl} target="_blank" rel="noopener noreferrer" className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="LinkedIn">
                 <Linkedin size={20} />
               </a>
             </div>

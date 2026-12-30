@@ -126,7 +126,7 @@ function sanitizeUrl(value: unknown): string {
   return '';
 }
 
-function parseMarkdownFile(fileContents: string): {
+export function parseMarkdownFile(fileContents: string): {
   data: Record<string, unknown>;
   content: string;
 } {

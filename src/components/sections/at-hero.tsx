@@ -5,7 +5,7 @@ import Image, { getImageProps } from 'next/image';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
-import { getSalesFlow } from '@/lib/sales-flow';
+import { useSalesFlow } from '@/components/website-text';
 import heroImageLoader from '@/lib/hero-image-loader';
 import { cn } from '@/lib/utils';
 
@@ -24,6 +24,7 @@ interface Props {
   lang?: Locale;
   portfolioImages?: PortfolioImage[];
   film?: ReactNode;
+  hasGallery?: boolean;
   dictionary: typeof import('@/locales/uz.json')['atelier'];
 }
 
@@ -37,8 +38,10 @@ const singleSizes = '(max-width: 1319px) 96vw, 1256px';
 const detailSizes = '(max-width: 639px) 36vw, (max-width: 1319px) 32vw, 410px';
 const narrow = '(max-width: 639px)';
 const dwellMs = 7500;
+const warmAfterMs = 2000;
 
-const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, dictionary: t }) => {
+const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], hasGallery = true, film, dictionary: t }) => {
+  const flow = useSalesFlow(lang);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -51,9 +54,12 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, di
   const mobileImage = activeItem?.mobileSrc
     ? getImageProps({ ...slideImage, src: activeItem.mobileSrc, alt: '' }).props
     : undefined;
+  // React can preload the primary responsive image when there is no
+  // art-directed mobile source. A picture is required only for that case.
+  const Frame = mobileImage ? 'picture' : 'span';
   const next = count > 1 ? portfolioImages[(current + 1) % count] : undefined;
   const isPaused = hovered || paused;
-  const workHref = count ? '#ishlar' : getLocalizedPath(lang, '/portfolio');
+  const workHref = count && hasGallery ? '#ishlar' : getLocalizedPath(lang, '/portfolio');
   const activeCaseHref = activeItem?.slug
     ? getLocalizedPath(lang, `/portfolio/${encodeURIComponent(activeItem.slug)}`)
     : workHref;
@@ -65,9 +71,11 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, di
     const link = project.current;
     if (!link) return;
     let timer: number | undefined;
+    let preload: number | undefined;
     let inView = typeof IntersectionObserver === 'undefined';
     const schedule = () => {
       window.clearTimeout(timer);
+      window.clearTimeout(preload);
       if (!inView || document.hidden || document.readyState !== 'complete' || document.querySelector('dialog[open]')) return;
 
       // Use the same responsive candidate as <Image>, never the full-size original.
@@ -79,9 +87,12 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, di
         if (props.srcSet) img.srcset = props.srcSet;
         img.src = props.src;
       };
-      const src = next.mobileSrc && window.matchMedia(narrow).matches ? next.mobileSrc : next.src;
-      warm(src, next.detail ? slideImage.sizes : singleSizes);
-      if (next.detail) warm(next.detail, detailSizes);
+      // Leave bandwidth for the current slide and initial interactions.
+      preload = window.setTimeout(() => {
+        const src = next.mobileSrc && window.matchMedia(narrow).matches ? next.mobileSrc : next.src;
+        warm(src, next.detail ? slideImage.sizes : singleSizes);
+        if (next.detail) warm(next.detail, detailSizes);
+      }, warmAfterMs);
       timer = window.setTimeout(() => setIndex((prev) => (prev + 1) % count), dwellMs);
     };
 
@@ -98,6 +109,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, di
     document.addEventListener('toggle', schedule, true);
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(preload);
       observer?.disconnect();
       window.removeEventListener('load', schedule);
       document.removeEventListener('visibilitychange', schedule);
@@ -138,7 +150,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, di
               </a>
             )}
           </div>
-          <p id="consultation-terms">{getSalesFlow(lang).freeOffers.consultationNote}</p>
+          <p id="consultation-terms">{flow.freeOffers.consultationNote}</p>
         </div>
       </div>
 
@@ -158,7 +170,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, di
           >
             <span className={cn('home-frames', activeItem.detail && 'home-pair')}
               data-project={activeItem.slug}>
-              <picture>
+              <Frame>
                 {mobileImage && <source media={narrow} sizes={mobileImage.sizes} srcSet={mobileImage.srcSet} />}
                 <Image
                   key={activeItem.src}
@@ -172,7 +184,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], film, di
                   onError={() => setSettledSrc(activeItem.src)}
                   className="object-cover"
                 />
-              </picture>
+              </Frame>
               {activeItem.detail && (
                 <span>
                   <Image

@@ -164,7 +164,7 @@
   "faqs": [
     {
       "q": "How much does packaging design cost?",
-      "a": "Packaging design for one product type costs 12 000 000 UZS. Adapting the same design to each additional flavour or product type starts from 4 000 000 UZS."
+      "a": "Packaging design for one product type costs {rate:packaging} UZS. Adapting the same design to each additional flavour or product type starts from {rate:packaging-extra} UZS."
     },
     {
       "q": "How long does it take?",

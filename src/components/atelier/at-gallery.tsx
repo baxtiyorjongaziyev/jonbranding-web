@@ -1,6 +1,6 @@
 'use client';
 
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowRight, Plus, Minus } from 'lucide-react';
@@ -19,6 +19,7 @@ export interface ATGalleryProject {
   city?: string;
   industry?: string;
   coverImage: string;
+  logoAnimation?: import('@/lib/work-logos').LogoAnimation;
   results?: { metric: string; value: string }[];
   featured?: boolean;
   order?: number;
@@ -34,6 +35,49 @@ export interface ATGalleryProps {
 }
 
 const INITIAL_PROJECTS = 4;
+
+// Native lazy loading can request several screens of covers at once. Keep
+// links and their geometry in the HTML, but load the artwork one row ahead.
+function WorkImage({ item, name, wide }: { item: ATGalleryProject; name: string; wide: boolean }) {
+  const frame = useRef<HTMLSpanElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const node = frame.current;
+    if (!node) return;
+    if (!window.IntersectionObserver) {
+      setNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNear(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '320px 0px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const cover = (
+    <Image
+      src={item.coverImage}
+      alt={name}
+      loader={heroImageLoader}
+      unoptimized={item.coverImage.startsWith('/') && item.coverImage.endsWith('.webp')}
+      fill
+      quality={75}
+      loading="lazy"
+      className="object-cover"
+      sizes={wide ? '(max-width: 767px) 100vw, (max-width: 1320px) 56vw, 725px' : '(max-width: 767px) 100vw, (max-width: 1320px) 41vw, 520px'}
+    />
+  );
+  return (
+    <span className="work-image" ref={frame}>
+      {near ? cover : <noscript>{cover}</noscript>}
+      {near && <WorkLogoMotion slug={item.slug} settings={item.logoAnimation} />}
+    </span>
+  );
+}
 
 export const ATGallery: FC<ATGalleryProps> = ({ dictionary: t, onOpen, lang, projects = [] }) => {
   const [filter, setFilter] = useState('all');
@@ -51,7 +95,7 @@ export const ATGallery: FC<ATGalleryProps> = ({ dictionary: t, onOpen, lang, pro
     <section className="home-work home-wrap" id="ishlar" aria-labelledby="work-heading">
       <div className="work-heading">
         <h2 id="work-heading">{t.gallery_title}</h2>
-        <Link href={getLocalizedPath(lang, '/portfolio')} className="home-work-link">
+        <Link href={getLocalizedPath(lang, '/portfolio')} prefetch={false} className="home-work-link">
           {t.gallery_view_all}<ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </div>
@@ -73,31 +117,20 @@ export const ATGallery: FC<ATGalleryProps> = ({ dictionary: t, onOpen, lang, pro
         {displayed.map((item, index) => {
           const wide = displayed.length === 1 || index % 4 === 1 || index % 4 === 2;
           const name = caseBrandName(item.title || item.client);
+          const category = caseCategoryLabel(item.category, lang);
           return (
             <Link
               key={item.slug}
               data-project={item.slug}
               href={getLocalizedPath(lang, `/portfolio/${encodeURIComponent(item.slug)}`)}
+              aria-label={[name, category].filter(Boolean).join(' ')}
               prefetch={false}
               className={cn('gal-tile', wide && 'work-wide', displayed.length === 1 && 'work-only')}
             >
-              <span className="work-image">
-                <Image
-                  src={item.coverImage}
-                  alt={name}
-                  loader={heroImageLoader}
-                  unoptimized={item.coverImage.startsWith('/') && item.coverImage.endsWith('.webp')}
-                  fill
-                  quality={75}
-                  loading="lazy"
-                  className="object-cover"
-                  sizes={wide ? '(max-width: 767px) 100vw, (max-width: 1320px) 56vw, 725px' : '(max-width: 767px) 100vw, (max-width: 1320px) 41vw, 520px'}
-                />
-                <WorkLogoMotion slug={item.slug} />
-              </span>
+              <WorkImage item={item} name={name} wide={wide} />
               <span className="work-caption">
                 <span aria-hidden="true">{name}</span>
-                <span className="work-service">{caseCategoryLabel(item.category, lang)}</span>
+                <span className="work-service">{category}</span>
                 <ArrowUpRight aria-hidden="true" size={20} />
               </span>
             </Link>

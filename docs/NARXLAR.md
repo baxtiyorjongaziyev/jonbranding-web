@@ -1,3 +1,5 @@
+> 2026-12-30 — Amaldagi xizmat va paket narxlari Sanity’dagi **Xizmatlar va paketlar** yozuvida boshqariladi. Saytning navbatdagi nashri barcha tillar va kalkulyatorlarda bir xil tasdiqlangan summalarni ishlatadi. Paket tarkibi va hisoblash qoidalari kodda qoladi. Ma’lumotlarni kiritish va nashr bo‘yicha [Sanity qo‘llanmasi](./SANITY-SAYT.md#narxlar-va-xizmatlar).
+
 > 2026-11-29 source update: package prices, stable IDs and service quantities are centralized in `src/lib/sales-content/packages.ts`; localized package copy is in `src/lib/sales-content/package-labels/{uz,ru,en,zh}.json`. Other sales copy stays in the locale `.ts` modules. Arboun amount is in `src/lib/sales-content/arboun.ts`. `getSalesContent(lang)` exposes the complete localized catalog; the product-book calculator uses `quote.ts`.
 
 # Narxlar sahifasi — barcha AI agentlar uchun ma'lumotnoma

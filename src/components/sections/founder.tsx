@@ -3,16 +3,19 @@
 import Image from 'next/image';
 import { Linkedin, Play } from 'lucide-react';
 import { useRef, useState, type FC } from 'react';
+import { defaultHome, type HomeFilm } from '@/lib/home-content';
 import { MediaDialog } from '@/components/atelier/media-dialog';
 import type { FounderDictionary } from '@/lib/types/dictionary';
 
 interface Props {
   dictionary: FounderDictionary;
   intro: string;
+  film?: HomeFilm;
+  linkedin?: string;
   close: string;
 }
 
-const Founder: FC<Props> = ({ dictionary, intro, close }) => {
+const Founder: FC<Props> = ({ dictionary, intro, close, film = defaultHome.founder, linkedin = defaultHome.linkedin }) => {
   const player = useRef<HTMLDialogElement>(null);
   const [showVideo, setShowVideo] = useState(false);
   if (!dictionary) return null;
@@ -21,18 +24,20 @@ const Founder: FC<Props> = ({ dictionary, intro, close }) => {
     <section id="founder" className="home-founder" aria-labelledby="founder-heading">
       <div className="home-wrap">
         <div className="home-portrait">
-          <button
-            type="button"
+          <a
+            href={film.file}
             data-testid="founder-video-play"
             aria-haspopup="dialog"
-            onClick={() => {
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !player.current?.showModal) return;
+              event.preventDefault();
               setShowVideo(true);
-              player.current?.showModal();
+              player.current.showModal();
             }}
             className="group absolute inset-0"
           >
             <Image
-              src="/videos/agency/baxtiyorjon-men-haqimda.webp"
+              src={film.poster}
               alt=""
               fill
               unoptimized
@@ -42,7 +47,7 @@ const Founder: FC<Props> = ({ dictionary, intro, close }) => {
               <Play size={16} fill="currentColor" aria-hidden="true" />
               {dictionary.videoButton}
             </span>
-          </button>
+          </a>
           <MediaDialog player={player} title={title || intro} close={close} onClose={() => setShowVideo(false)}>
             {showVideo && (
               <video
@@ -50,8 +55,8 @@ const Founder: FC<Props> = ({ dictionary, intro, close }) => {
                 controls
                 autoPlay
                 playsInline
-                poster="/videos/agency/baxtiyorjon-men-haqimda.webp"
-                src="/videos/agency/baxtiyorjon-men-haqimda.mp4"
+                poster={film.poster}
+                src={film.file}
               />
             )}
           </MediaDialog>
@@ -60,7 +65,7 @@ const Founder: FC<Props> = ({ dictionary, intro, close }) => {
           <h2 id="founder-heading" className="home-heading">{title}</h2>
           <p id="founder-intro">{intro}</p>
           <a
-            href="https://www.linkedin.com/in/baxtiyorjongaziyev/"
+            href={linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="home-work-link w-fit"

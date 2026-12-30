@@ -1,13 +1,23 @@
+import { GET as llmsText } from '@/app/llms.txt/route';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 
+vi.mock('@/sanity/lib/client', () => ({
+  SANITY_TAGS: { all: 'all', settings: 'settings' },
+  sanityFetch: vi.fn(async () => null),
+}));
+
 const ROOT = process.cwd();
 
 describe('SEO operational assets', () => {
-  it('keeps public/llms.txt aligned with official company facts and all four locales', () => {
-    const llms = readFileSync(path.join(ROOT, 'public/llms.txt'), 'utf8');
+  it('keeps /llms.txt aligned with official company facts and all four locales', async () => {
+    const response = await llmsText();
+    expect(response.headers.get('content-type')).toContain('text/plain');
+    const llms = await response.text();
+    expect(llms).not.toContain('{rate:');
+    expect(llms).not.toContain('{contact:');
 
     expect(llms).not.toMatch(/\b9\+\s*yil\b|\b150\+\s*loyiha\b|\b500\+\s*mijoz\b/i);
     expect(llms).toContain('600+');
