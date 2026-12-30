@@ -6,6 +6,13 @@
 - `getServicePage` sonlarni Studio tahriridan oldin qo‘yadi. Keyin qo‘yilganda tahrirlangan satr jim tashlab yuborilardi; test qo‘shildi. `docs/SANITY-SAYT.md` ga jamoa va guvohnomalar bo‘limi yozildi.
 - Sanity production’da 11 `teamMember` va 19 `certificate` draft bor, e’lon qilinmagan. Hammasi birga e’lon qilinsin: bitta a’zo yoki guvohnoma e’lon qilinsa, sahifada faqat o‘sha ko‘rinadi.
 
+## 2026-12-30 — Ariza yo‘qolmasligi uchun forma tuzatishlari (#585)
+
+- Sayt formalari arizani `postLead` orqali yuboradi. Internet almashsa yoki sahifa 6 soatdan ortiq ochiq tursa, sessiya fonda yangilanadi va o‘sha ariza bir marta qayta yuboriladi. #588 da qo‘shilgan bosh sahifa shakli ham shu yo‘lga o‘tkazildi.
+- `998` bilan boshlangan chala raqam va eski `8 90 …` yozuvi telefon maydonida rad etiladi.
+- `submit-form` ariza kamida bitta kanalga (Telegram, CRM yoki CRM navbati) yetgach taxminan 8 soniyada javob beradi, qolgan ish `waitUntil` bilan tugaydi. Hech bir kanal qabul qilmasa, avvalgidek 503 va PDF ochilmaydi. `website-crm.ts` o‘zgarmadi.
+- GitHub’dagi birinchi to‘liq sinovda typecheck va ESLint o‘tdi, 1 632 testdan 1 tasi yiqildi: `slow-crm.test.ts` dagi soxta soat haqiqiy tayyorgarlikdan o‘zib ketgan. Soat endi CRM chaqirilgach yuradi. Qayta sinovning hammasi o‘tdi. Jonli saytga ariza yuborilmadi, haqiqiy telefonda sinalmadi.
+
 ## 2026-12-30 — Mobil nashr tekshiruvi va xitoycha slayd
 
 - #602 @ c9cd198b asosiy tarmoqqa birlashdi. #603 eski ulashish rasmini tikladi. Cloudflare nashri 52701718316 @ fef6ffa2 va jonli tekshiruv o‘tdi. Ikkala domenda yangi CSS va HTML ko‘rindi. To‘rt tildagi bosh sahifa va sharhlar sahifasida SEO sarlavhalari, canonical, til havolalari, JSON-LD turlari va 6 ta aylana hamda 4 ta odatiy video saqlandi.

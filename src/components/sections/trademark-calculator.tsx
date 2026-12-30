@@ -2,6 +2,7 @@
 
 import { currentPrices } from '@/lib/sales-content/published';
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 import React, { useMemo, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -235,7 +236,7 @@ export default function TrademarkCalculator({
     ].join('\n');
 
     try {
-      const response = await fetch('/api/submit-form', {
+      const response = await postLead('/api/submit-form', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

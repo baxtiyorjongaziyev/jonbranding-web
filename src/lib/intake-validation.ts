@@ -54,7 +54,8 @@ export function intakePhone(value: unknown): string | null {
   let digits = value.replace(/\D/g, '');
   if (digits.startsWith('00')) digits = digits.slice(2);
   if (digits.length === 9) digits = `998${digits}`;
-  return /^[1-9]\d{9,14}$/.test(digits) ? `+${digits}` : null;
+  // O'zbekiston raqami aynan 12 xonali; `8 90 …` eski mahalliy yozuv, unga tushib bo'lmaydi.
+  return /^(?!998(?!\d{9}$)|8\d{9}$)[1-9]\d{9,14}$/.test(digits) ? `+${digits}` : null;
 }
 
 export function intakeTelegram(value: unknown): string | null {

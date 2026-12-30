@@ -3,6 +3,7 @@ import type { Locale } from '@/lib/dictionaries';
 import { matchOffers, offersFor, type Offer } from '@/lib/oisha-offers';
 import { intakePhone, validIntakeName } from '@/lib/intake-validation';
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 import type uz from '@/locales/uz.json';
 
 type Step = 'idle' | 'choose' | 'offer' | 'brief' | 'payment' | 'name' | 'phone' | 'review' | 'done';
@@ -45,7 +46,7 @@ export function useOishaOrder(lang: Locale, c: Copy, say: (text: string) => void
     sending.current = true;
     setBusy(true);
     try {
-      const res = await fetch('/api/submit-form', {
+      const res = await postLead('/api/submit-form', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
           ...getLeadAttribution(), fullName: name, phone, role: offer.name, lang, eventId,

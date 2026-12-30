@@ -28,6 +28,7 @@ import {
 import { intakePhone, validIntakeName } from '@/lib/intake-validation';
 import { useSiteContacts } from '@/components/site-contact-context';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
+import { postLead } from '@/lib/lead-request';
 
 
 type DiagnosticsDictionary = {
@@ -208,7 +209,7 @@ const DiagnosticsClient: FC<{ dictionary: DiagnosticsDictionary; lang: string }>
     });
 
     try {
-      const response = await fetch('/api/diagnostics', {
+      const response = await postLead('/api/diagnostics', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -6,6 +6,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { generateEventId, getGaClientId, trackEvent, trackLead } from '@/lib/analytics';
 import { HoneypotField } from '@/components/ui/honeypot-field';
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 import {
   isValidPhone,
   isValidTelegramUsername,
@@ -96,7 +97,7 @@ const AtModal: FC<Props> = ({ open, onClose, lang = 'uz', dictionary }) => {
 
     let result: { ok?: boolean; eventId?: string; error?: string } = {};
     try {
-      const res = await fetch('/api/submit-form', {
+      const res = await postLead('/api/submit-form', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

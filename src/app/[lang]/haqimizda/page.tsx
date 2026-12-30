@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       title: m.title,
       description: m.description,
       url: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/haqimizda'),
-      images: [{ url: '/images/cms/og-image-v2.jpeg', width: 1200, height: 630 }],
+      images: [{ url: '/share.jpg', width: 1200, height: 630 }],
     },
     alternates: {
       canonical: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/haqimizda'),

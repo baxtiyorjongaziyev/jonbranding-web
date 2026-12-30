@@ -8,6 +8,7 @@ import { generateEventId, getGaClientId, trackEvent, trackLead } from '@/lib/ana
 import type { Locale } from '@/lib/i18n/locale';
 import { intakePhone, validIntakeName } from '@/lib/intake-validation';
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 
 type MagnetText = {
   kicker: string;
@@ -64,7 +65,7 @@ const LeadMagnet: FC<Props> = ({ lang, placement, variant = 'section', text: t, 
   const send = async (kind: Request) => {
     const eventId = generateEventId('lead');
     const gaClientId = getGaClientId();
-    const response = await fetch('/api/submit-form', {
+    const response = await postLead('/api/submit-form', {
       method: 'POST',
       signal: AbortSignal.timeout(15000),
       headers: { 'Content-Type': 'application/json' },

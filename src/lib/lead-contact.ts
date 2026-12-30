@@ -1,4 +1,5 @@
-const E164_PHONE_PATTERN = /^\+\d{7,15}$/;
+/** O'zbekiston raqami to'liq bo'lsin (`intakePhone` bilan bir xil shart): forma xatoni telefon maydonida ko'rsatadi. */
+const E164_PHONE_PATTERN = /^\+(?!998(?!\d{9}$)|8\d{9}$)\d{7,15}$/;
 const TELEGRAM_USERNAME_PATTERN = /^[A-Za-z0-9_]{5,32}$/;
 
 export type AmoCrmContactField = {

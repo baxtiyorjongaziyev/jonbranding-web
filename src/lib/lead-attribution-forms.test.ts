@@ -10,7 +10,7 @@ const sources = import.meta.glob<string>(['/src/**/*.tsx', '!/src/**/*.test.tsx'
   eager: true,
 });
 
-const forms = Object.entries(sources).filter(([, code]) => /fetch\(\s*['"]\/api\/submit-form['"]/.test(code));
+const forms = Object.entries(sources).filter(([, code]) => /(?:fetch|postLead)\(\s*['"]\/api\/submit-form['"]/.test(code));
 
 describe('lead forms send campaign attribution', () => {
   it('finds the site lead forms', () => {
