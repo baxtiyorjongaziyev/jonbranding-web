@@ -303,6 +303,7 @@ test('round messages and regular reviews have separate mobile rails and archive 
   await expect(regular.locator('.review-rail')).toHaveJSProperty('scrollLeft', 0);
 
   await page.goto(`${baseUrl}/otzivlar#aylana`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#aylana .review-round-cover').first()).toBeEnabled();
   await expect.poll(() => page.locator('#aylana-title').evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(210);
   for (const id of ['video', 'audio', 'text', 'aylana']) {
     const link = page.locator(`.reviews-page nav a[href="#${id}"]`);
@@ -337,6 +338,28 @@ test('Telegram message loads on demand and its ring accepts keyboard seeking', a
   await expect(open).toBeFocused();
 });
 
+test('voice reviews link directly to the recordings without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+    const links = page.locator('#audio a.review-listen');
+    await expect(links).toHaveCount(3);
+    for (const link of await links.all()) {
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', /^\/audio\/[^/]+\.mp3$/);
+      const path = await link.getAttribute('href');
+      const response = await page.request.get(new URL(path!, page.url()).href, {
+        headers: { Range: 'bytes=0-15' },
+      });
+      expect(response.status()).toBe(206);
+      expect(response.headers()['content-type']).toContain('audio/mpeg');
+      expect((await response.body()).length).toBe(16);
+    }
+  } finally {
+    await page.close();
+  }
+});
+
 test('voice reviews can play the same recording when Ogg is unavailable', async ({ page }) => {
   const requested = new Set<string>();
   page.on('request', request => {
@@ -345,6 +368,9 @@ test('voice reviews can play the same recording when Ogg is unavailable', async 
   });
   await page.route('**/audio/*.ogg', route => route.abort());
   await page.goto(`${baseUrl}/otzivlar`, { waitUntil: 'domcontentloaded' });
+  // Before this section hydrates the native MP3 link opens the file directly.
+  // Exercise the inline player only after the same review grid is interactive.
+  await expect(page.locator('#aylana .review-round-cover').first()).toBeEnabled();
   const voices = page.locator('#audio audio');
   await expect(voices).toHaveCount(3);
   await expect(voices.locator('source')).toHaveCount(0);
