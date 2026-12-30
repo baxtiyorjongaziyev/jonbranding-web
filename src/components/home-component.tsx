@@ -38,6 +38,7 @@ function showcase(projects: ATGalleryProject[], lang: Locale, artwork: HomeConte
 
 // ── Skeleton placeholder ──────────────────────────────────────────────────────
 import SectionSkeleton from '@/components/ui/section-skeleton';
+import { followInitialSection } from '@/lib/follow-initial-section';
 
 // ── Below-the-fold: lazy-loaded to reduce initial JS bundle ──────────────────
 const BeforeAfter = dynamic(
@@ -89,46 +90,6 @@ export function DesktopStickyCta(props: ComponentProps<typeof AtStickyCta>) {
 
 // ─────────────────────────────────────────────────────────────────────────────
 
-// The browser can resolve a fragment while its streamed section is still
-// hidden. Align it after the section mounts and the mobile gallery settles.
-function followInitialSection() {
-  const hash = window.location.hash;
-  const home = document.querySelector('.jon-home');
-  if (!hash || !home || typeof ResizeObserver === 'undefined') return;
-  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-  if (navigation?.type === 'back_forward') return;
-
-  const controller = new AbortController();
-  let frame = 0;
-  function align() {
-    frame = 0;
-    const target = document.getElementById(hash.slice(1));
-    if (!target || !home?.contains(target) || location.hash !== hash) return;
-    const rect = target.getBoundingClientRect();
-    if (rect.width && (rect.top < 60 || rect.top > window.innerHeight / 3)) {
-      target.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
-  }
-  const schedule = () => { frame ||= requestAnimationFrame(align); };
-  const dimensions = new ResizeObserver(schedule);
-  const sections = new MutationObserver(schedule);
-  function stop() {
-    controller.abort();
-    dimensions.disconnect();
-    sections.disconnect();
-    cancelAnimationFrame(frame);
-    window.clearTimeout(timeout);
-  }
-  const timeout = window.setTimeout(stop, 5000);
-  dimensions.observe(home);
-  sections.observe(home, { childList: true, subtree: true });
-  for (const event of ['pointerdown', 'touchstart', 'keydown', 'wheel', 'hashchange', 'pagehide']) {
-    window.addEventListener(event, stop, { passive: true, signal: controller.signal });
-  }
-  schedule();
-  return stop;
-}
-
 const HomeComponent: FC<{
   lang: Locale;
   dictionary: {
@@ -147,7 +108,7 @@ const HomeComponent: FC<{
   lang, dictionary, comparisons = [], testimonials = [], portfolioProjects = [], heroProjects = [],
   home = defaultHome, brands, servicesAndPrices, solutions,
 }) => {
-  useEffect(followInitialSection, []);
+  useEffect(() => followInitialSection('.jon-home'), []);
 
   // Bosh sahifadagi barcha tugmalar bitta taklifga olib boradi — "20 daqiqalik bepul
   // maslahat" (konversiya auditi, K-3). Avval "Maslahatga yozilish" tugmasi
@@ -186,7 +147,9 @@ const HomeComponent: FC<{
       </div>
     ),
     comparisons: <BeforeAfter lang={lang} dictionary={dictionary.beforeAfter || dictionary} comparisons={comparisons} />,
-    reviews: testimonials.length > 0 && <ATQuotes dictionary={dictionary.atelier} testimonials={testimonials} lang={lang} />,
+    reviews: testimonials.length > 0 && (
+      <ATQuotes dictionary={dictionary.atelier} titles={dictionary.reviewTitles} testimonials={testimonials} lang={lang} />
+    ),
     process: (
       <div className="home-process home-wrap">
         <ProcessVideo {...film} />

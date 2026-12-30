@@ -1,3 +1,11 @@
+## 2026-12-30 — Aylana videolarni alohida ko‘rsatish
+
+- Jonli #597 nashrida /otzivlar sahifasida 6 ta aylana xabar va 4 ta oddiy video bitta sarlavha ostida, bosh sahifada bitta qatorda ko‘rindi. Egasi aylana sharhlarni ajratishni so‘radi. Ikkala joyda Sanity’dagi video shakli va har bir tur ichidagi joriy tartib saqlanadi.
+- Dastlabki tekshiruvda SAVOD va rozilik bilan arizani qayta yuborish ishladi. Ariza javoblari sinovda almashtirildi. To‘rt tilda aylana pleyerda surish tekshirildi. 320 × 640 ekranda bosh slayd boshqaruvi pastki aloqa paneli ostida qoladi va yuqoriga surilgach ko‘rinadi.
+- Bosh sahifaga mustaqil suriladigan ikki qator, /otzivlar sahifasiga to‘rtta tur va alohida havolalar qo‘shildi. Xabarlar o‘z shakli bo‘yicha guruhlanadi, tarkibsiz bo‘lim va ekranga sig‘adigan qator strelkalari yashiriladi. Mobil ko‘rinishda ikkitadan, katta ekranda 6 ta aylana va 4 ta odatiy video ko‘rinadi.
+- Sarlavhalar to‘rtta tilda umumiy lug‘atdan olinadi. Sanity’dagi mavjud 2 222 satrni o‘zgartirmasdan faqat `reviewsPage.round` satrini kiritish uchun avvalgi bir martalik ko‘chirish skripti kengaytirildi. Sinov rejimi bitta yangi satrni aniqladi. Ochiq qoralama bo‘lsa, skript yozmaydi.
+- Birinchi mahalliy yig‘ish 566 sahifa, 11 ta komponent tekshiruvi va 14 ta ekran sinovidan o‘tdi. Hajm taxmini ikki qatorning o‘lchangan balandliklariga moslandi. 375 px da yangi oynada #video sahifa boshida qoldi, bo‘lim tugmasi esa ishladi. Bosh sahifadagi dastlabki havolani tekislash kodi ikkala sahifaga umumlashtirildi. Havolani bevosita ochish hamda mustaqil boshqaruv uchun regressiya sinovi qo‘shildi.
+
 ## 2026-12-30 — Tarjimalar bitta audio manzilidan foydalanadi
 
 - #597 ning birinchi nusxasi (`415491da`) mahalliy tekshiruvlarda 1 741 ta test va 18 ta Chromium sinovidan o‘tdi. SonarCloud 4,1% takrorni ko‘rsatdi. To‘qqiz qatorning hammasi `static-data.ts` ichida bir xil media yo‘llarini tillar bo‘yicha qayta yozishdan chiqqan.

@@ -194,6 +194,33 @@ test('founder playback opens on first click and restores focus', async ({ page }
   await expect(trigger).toBeFocused();
 });
 
+test('round messages and regular reviews have separate mobile rails and archive links', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+  await page.goto(`${baseUrl}/#sharhlar`, { waitUntil: 'domcontentloaded' });
+  const round = page.locator('#aylana-sharhlar');
+  const regular = page.locator('#video-sharhlar');
+  await expect(round.locator('.review-round-cover').first()).toBeVisible();
+  await expect(regular.locator('.review-cover').first()).toBeVisible();
+  await expect(round.locator('.review-cover:not(.review-round-cover), video, iframe')).toHaveCount(0);
+  await expect(regular.locator('.review-round-cover')).toHaveCount(0);
+  await round.locator('.review-controls button').last().click();
+  const offset = () => round.locator('.review-rail').evaluate(strip => strip.scrollLeft);
+  await expect.poll(offset).toBeGreaterThan(0);
+  await expect(regular.locator('.review-rail')).toHaveJSProperty('scrollLeft', 0);
+
+  await page.goto(`${baseUrl}/otzivlar#aylana`, { waitUntil: 'domcontentloaded' });
+  await expect.poll(() => page.locator('#aylana-title').evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(210);
+  for (const id of ['video', 'audio', 'text', 'aylana']) {
+    const link = page.locator(`.reviews-page nav a[href="#${id}"]`);
+    await link.click();
+    await expect(page.locator(`#${id}-title`)).toBeInViewport();
+  }
+  await expect(page.locator('#aylana .review-round-cover').first()).toBeVisible();
+  await expect(page.locator('#video .review-cover').first()).toBeVisible();
+  await expect(page.locator('#aylana .review-cover:not(.review-round-cover), #video .review-round-cover')).toHaveCount(0);
+});
+
 test('Telegram message loads on demand and its ring accepts keyboard seeking', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));

@@ -40,9 +40,16 @@ function fileSource(item: Testimonial) {
   if (/^https:\/\/cdn\.sanity\.io\/files\//.test(item.videoUrl || '')) return item.videoUrl;
 }
 
-export function reviewGroups(items: Testimonial[]) {
+export type ReviewTitles = Pick<typeof import('@/locales/uz.json')['reviewsPage'], 'round' | 'video'>;
+
+export function reviewGroups(items: Testimonial[], titles: ReviewTitles) {
   const list = items.map(presentTestimonial);
-  const videos = list.filter((item) => fileSource(item) || vimeoPlayer(item.videoUrl));
+  // Keep the CMS order in each section, including when an editor changes a video's shape.
+  const playable = list.filter((item) => fileSource(item) || vimeoPlayer(item.videoUrl));
+  const videos = [
+    { id: 'aylana', label: titles.round, items: playable.filter(item => item.roundVideo) },
+    { id: 'video', label: titles.video, items: playable.filter(item => !item.roundVideo) },
+  ].filter(group => group.items.length);
   const rest = list.filter((item) => !item.videoUrl && !item.videoFileUrl);
   const audio = rest.filter((item) => item.audioFileUrl || item.audioUrl);
   const text = rest.filter((item) => !item.audioFileUrl && !item.audioUrl && item.quote?.trim());
@@ -102,9 +109,6 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
   const file = active && fileSource(active);
   const round = Boolean(active?.roundVideo && file);
   const frame = useRef<HTMLIFrameElement>(null);
-  // Keep Studio order on the homepage and within each format on the full page.
-  // DOM order also determines keyboard navigation.
-  const ordered = rail ? items : [...items.filter(item => item.roundVideo), ...items.filter(item => !item.roundVideo)];
 
   useEffect(() => {
     if (!round) return;
@@ -118,7 +122,7 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
   return (
     <>
       <div ref={rail} className={rail ? 'review-rail' : 'review-grid'}>
-        {ordered.map((item) => (
+        {items.map((item) => (
           <button
             key={item._id || item.videoUrl || item.videoFileUrl}
             type="button"

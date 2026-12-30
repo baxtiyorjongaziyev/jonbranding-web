@@ -434,9 +434,37 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
   border-block: 1px solid var(--at-line);
 }
 
-.home-reviews .work-heading { align-items: center; }
 .home-reviews h2 { font-size: clamp(28px, 4vw, 56px); }
-.review-controls { display: flex; gap: 4px; margin-left: auto; }
+.review-row {
+  --review-columns: 2;
+  --review-gap: clamp(12px, 1.6vw, 24px);
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.review-row + .review-row {
+  border-top: 1px solid var(--at-line);
+  padding-top: clamp(20px, 2.4vw, 34px);
+}
+.review-row-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.review-row-heading h3 {
+  font-size: clamp(19px, 2vw, 28px);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+.review-row-heading h3 span {
+  margin-inline-start: 4px;
+  color: var(--at-accent);
+  font-size: .78em;
+  font-variant-numeric: tabular-nums;
+}
+.review-controls { display: flex; flex: none; gap: 4px; }
 .review-controls button, .review-play, .review-player button {
   display: grid;
   align-items: center;
@@ -452,14 +480,13 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .review-rail {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 45%;
+  grid-auto-columns: calc((100% + var(--review-gap)) / var(--review-columns) - var(--review-gap));
   align-items: start;
-  gap: clamp(12px, 1.25vw, 18px);
+  gap: var(--review-gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  padding: 6px 0 16px;
-  margin-top: clamp(20px, 3vw, 42px);
+  padding-bottom: 8px;
   scrollbar-width: thin;
   scrollbar-color: var(--at-line-2) transparent;
 }
@@ -491,7 +518,6 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .review-play { position: absolute; bottom: 12px; left: 12px; }
 /* Keep the still and its layout in place while this section is hydrating. */
 .review-cover:disabled .review-play,
-.review-controls button:disabled,
 .ba-frame:disabled > svg,
 .ba-picker button:disabled,
 .ba-picker select:disabled + svg { visibility: hidden; }
@@ -553,10 +579,9 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
   font-variant-numeric: tabular-nums;
 }
 .review-cover:is(:hover, :focus-visible) .review-note .review-play { background: var(--at-accent); }
-.review-grid .review-note { aspect-ratio: 1; }
-.review-grid .review-round-cover + .review-cover:not(.review-round-cover) { grid-column-start: 1; }
-.review-grid .review-round-cover { text-align: center; text-wrap: balance; }
-.review-grid :is(.review-name, .review-company) { width: 100%; }
+.review-photo.review-note { aspect-ratio: 1; }
+.review-round-cover { text-align: center; text-wrap: balance; }
+.review-cover :is(.review-name, .review-company) { width: 100%; }
 
 .review-name { font-size: 16px; font-weight: 600; line-height: 1.3; }
 .review-company { display: block; font-size: 14px; line-height: 1.4; color: var(--at-ink-2); margin-top: 4px; }
@@ -614,13 +639,15 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
 .review-listen span + span { margin-left: auto; color: var(--at-ink-2); font-variant-numeric: tabular-nums; }
 .review-listen:is(:hover, :focus-visible) { border-color: var(--at-accent); }
 @media (min-width: 640px) {
-  .review-rail { grid-auto-columns: 29%; }
+  .review-row { --review-columns: 3; }
   .review-list figure { grid-template-columns: minmax(215px, 1fr) minmax(0, 2fr); }
 }
 
 @media (min-width: 1024px) {
-  .review-rail { grid-auto-columns: 18.25%; }
+  .review-row { --review-columns: 4; }
+  .review-row:has(.review-round-cover) { --review-columns: 6; }
   .review-name { font-size: 18px; }
+  .review-round-cover .review-name { font-size: 16px; }
 }
 
 .review-player {
@@ -1064,7 +1091,15 @@ html:has(.ba-viewer[open]) { overflow: hidden; }
   border-bottom: 1px solid var(--at-line);
 }
 .reviews-page nav span { color: var(--at-accent); }
-.reviews-page section { scroll-margin-top: 100px; margin-top: clamp(40px, 6vw, 86px); }
+@media (max-width: 639px) {
+  .reviews-page nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .reviews-page nav .home-work-link { justify-content: flex-start; gap: 6px; text-align: left; }
+}
+.reviews-page section { margin-top: clamp(40px, 6vw, 86px); }
 .reviews-page h2 {
   font-size: clamp(26px, 3.2vw, 42px);
   font-weight: 550;
@@ -1082,11 +1117,9 @@ html:has(.ba-viewer[open]) { overflow: hidden; }
   .review-grid { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 34px 22px; }
   .review-grid .review-cover { grid-column: span 3; }
   .review-grid .review-round-cover { grid-column: span 2; }
-  .review-grid .review-round-cover + .review-cover:not(.review-round-cover) { grid-column: 1 / span 3; }
 }
 @media (min-width: 1024px) {
   .review-grid { grid-template-columns: repeat(12, minmax(0,1fr)); gap: 44px 24px; }
-  .review-grid .review-round-cover .review-name { font-size: 16px; }
 }
 .review-contact {
   display: flex;
@@ -1110,17 +1143,20 @@ html:has(.ba-viewer[open]) { overflow: hidden; }
     }
     .jon-home > .home-clients { --below-size: 295px; }
     .jon-home > #do-posle { --below-size: calc(100vw + 174px); }
-    .jon-home > #sharhlar { --below-size: 470px; }
+    /* Reserve both the round and regular video rows before they enter view. */
+    .jon-home > #sharhlar { --below-size: calc(100vw + 505px); }
     .jon-home > .home-process { --below-size: 1390px; }
     .jon-home > #founder { --below-size: 779px; }
     .jon-home > #savol { --below-size: 820px; }
     .jon-home > .home-end { --below-size: 698px; }
+    @media (min-width: 640px) {
+      .jon-home > #sharhlar { --below-size: calc(77vw + 340px); }
+    }
     @media (min-width: 700px) {
       .jon-home > #do-posle { --below-size: min(604px, 23vw + 270px); }
     }
     @media (min-width: 768px) {
       .jon-home > .home-clients { --below-size: 276px; }
-      .jon-home > #sharhlar { --below-size: 498px; }
       .jon-home > .home-process { --below-size: 1090px; }
       .jon-home > #founder { --below-size: 490px; }
       .jon-home > #savol { --below-size: 600px; }
@@ -1128,7 +1164,7 @@ html:has(.ba-viewer[open]) { overflow: hidden; }
     }
     @media (min-width: 1024px) {
       .jon-home > .home-process { --below-size: 550px; }
-      .jon-home > #sharhlar { --below-size: 565px; }
+      .jon-home > #sharhlar { --below-size: min(1110px, 50vw + 390px); }
       .jon-home > #founder { --below-size: 540px; }
       .jon-home > #savol { --below-size: 456px; }
       .jon-home > .home-end { --below-size: 565px; }

@@ -102,6 +102,7 @@ export default async function Page(props: Props) {
     processVideo: dictionary.processVideo,
     founder: dictionary.founder,
     homeInquiry: dictionary.homeInquiry,
+    reviewTitles: { round: dictionary.reviewsPage.round, video: dictionary.reviewsPage.video },
   };
 
   const safeLang = locales.includes(lang as Locale) ? (lang as Locale) : 'uz';
