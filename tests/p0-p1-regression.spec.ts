@@ -123,6 +123,89 @@ test('mobile quick actions keep a visible Oisha callback CTA after scrolling', a
   await expect(cta).toBeVisible();
 });
 
+test('the Chinese slide controls clear the consent bar on a wide, short screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 820 });
+  await page.goto(`${baseUrl}/zh`, { waitUntil: 'domcontentloaded' });
+  const banner = page.locator('[data-cookie-consent-banner]');
+  await expect(banner).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const [controls, consent] = await Promise.all([
+    page.locator('.home-controls').boundingBox(),
+    banner.boundingBox(),
+  ]);
+  if (!controls || !consent) throw new Error('Missing slideshow or consent bar');
+  expect(controls.y + controls.height).toBeLessThanOrEqual(consent.y);
+});
+
+test.describe('Small-screen slideshow', () => {
+  test.use({ hasTouch: true, locale: 'uz-UZ', viewport: { width: 320, height: 568 } });
+
+  test('the Russian consultation and video buttons share a row on a landscape phone', async ({ page }) => {
+    await page.setViewportSize({ width: 480, height: 320 });
+    await page.goto(`${baseUrl}/ru`, { waitUntil: 'domcontentloaded' });
+    const banner = page.locator('[data-cookie-consent-banner]');
+    await expect(banner).toBeVisible();
+    await expect(page.getByTestId('hero-video-play')).toBeEnabled();
+    await page.evaluate(() => document.fonts.ready);
+    const [contact, video, consent] = await Promise.all([
+      page.getByTestId('hero-audit-trigger').boundingBox(),
+      page.getByTestId('hero-video-play').boundingBox(),
+      banner.boundingBox(),
+    ]);
+    if (!contact || !video || !consent) throw new Error('Missing first-visit actions');
+    expect(video.x).toBeGreaterThanOrEqual(contact.x + contact.width);
+    expect(Math.max(video.y + video.height, contact.y + contact.height)).toBeLessThanOrEqual(consent.y);
+  });
+
+  test('controls respond without scrolling, above both fixed bars', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
+    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+    const banner = page.locator('[data-cookie-consent-banner]');
+    await expect(banner).toBeVisible();
+    await expect(page.getByTestId('hero-video-play')).toBeEnabled();
+    await page.evaluate(() => document.fonts.ready);
+    const controls = page.locator('.home-controls button');
+    const actions = page.locator('.home-intro-actions > button, .home-controls > button');
+    const project = page.locator('.home-hero-project');
+    const first = await project.getAttribute('href');
+    const toggle = controls.nth(1);
+    const label = await toggle.getAttribute('aria-label');
+    // A locator click could auto-scroll a covered button into view.
+    const tap = async (index: number) => {
+      const box = await controls.nth(index).boundingBox();
+      if (!box) throw new Error('Missing slide control');
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    };
+    for (const [width, height] of [[320, 480], [320, 568], [375, 667], [568, 320]]) {
+      await page.setViewportSize({ width, height });
+      await expect(controls).toHaveCount(3);
+      await expect(actions).toHaveCount(5);
+      await expect.poll(() => actions.evaluateAll(buttons => buttons.every(button => {
+        const r = button.getBoundingClientRect();
+        return Math.min(r.width, r.height) >= 44 &&
+          button.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }))).toBe(true);
+      await expect(page.locator('.home-frames img').first()).toBeVisible();
+      await tap(1);
+      await expect(toggle).not.toHaveAttribute('aria-label', label!);
+      await tap(2);
+      await expect(project).not.toHaveAttribute('href', first!);
+      await tap(0);
+      await expect(project).toHaveAttribute('href', first!);
+      await tap(1);
+      await expect(toggle).toHaveAttribute('aria-label', label!);
+    }
+    await page.setViewportSize({ width: 320, height: 640 });
+    await banner.getByRole('button').first().tap();
+    await expect(banner).toBeHidden();
+    await tap(2);
+    await expect(project).not.toHaveAttribute('href', first!);
+  });
+});
+
 test('reduced motion keeps manual slide controls and hydrates without replacing the page', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));

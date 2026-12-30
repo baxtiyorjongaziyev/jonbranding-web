@@ -38,6 +38,7 @@ const singleSizes = '(max-width: 1319px) 96vw, 1256px';
 const detailSizes = '(max-width: 639px) 36vw, (max-width: 1319px) 32vw, 410px';
 const narrow = '(max-width: 639px)';
 const dwellMs = 7500;
+const warmAfterMs = 2000;
 
 const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], hasGallery = true, film, dictionary: t }) => {
   const flow = useSalesFlow(lang);
@@ -70,9 +71,11 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], hasGalle
     const link = project.current;
     if (!link) return;
     let timer: number | undefined;
+    let preload: number | undefined;
     let inView = typeof IntersectionObserver === 'undefined';
     const schedule = () => {
       window.clearTimeout(timer);
+      window.clearTimeout(preload);
       if (!inView || document.hidden || document.readyState !== 'complete' || document.querySelector('dialog[open]')) return;
 
       // Use the same responsive candidate as <Image>, never the full-size original.
@@ -84,9 +87,12 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], hasGalle
         if (props.srcSet) img.srcset = props.srcSet;
         img.src = props.src;
       };
-      const src = next.mobileSrc && window.matchMedia(narrow).matches ? next.mobileSrc : next.src;
-      warm(src, next.detail ? slideImage.sizes : singleSizes);
-      if (next.detail) warm(next.detail, detailSizes);
+      // Leave bandwidth for the current slide and initial interactions.
+      preload = window.setTimeout(() => {
+        const src = next.mobileSrc && window.matchMedia(narrow).matches ? next.mobileSrc : next.src;
+        warm(src, next.detail ? slideImage.sizes : singleSizes);
+        if (next.detail) warm(next.detail, detailSizes);
+      }, warmAfterMs);
       timer = window.setTimeout(() => setIndex((prev) => (prev + 1) % count), dwellMs);
     };
 
@@ -103,6 +109,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], hasGalle
     document.addEventListener('toggle', schedule, true);
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(preload);
       observer?.disconnect();
       window.removeEventListener('load', schedule);
       document.removeEventListener('visibilitychange', schedule);

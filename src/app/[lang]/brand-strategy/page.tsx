@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
       url,
       siteName: 'Jon.Branding',
       type: 'website',
-      images: [{ url: '/images/cms/og-image.jpeg', width: 1200, height: 630, alt: isRu ? 'Стратегия бренда — Jon Branding' : 'Brand Strategy — Jon Branding' }],
+      images: [{ url: '/images/cms/og-image-v2.jpeg', width: 1200, height: 630, alt: isRu ? 'Стратегия бренда — Jon Branding' : 'Brand Strategy — Jon Branding' }],
     },
   };
 }

@@ -25,7 +25,7 @@ import LeadAttributionCapture from '@/components/layout/lead-attribution-capture
 
 
 const BASE_URL = 'https://www.jonbranding.uz';
-const OG_IMAGE_URL = '/images/cms/og-image.jpeg';
+const OG_IMAGE_URL = '/images/cms/og-image-v2.jpeg';
 
 // Pre-render public locale routes instead of spending Free Worker CPU on SSR.
 // Do not force-static: authenticated child routes must retain their cookie checks.

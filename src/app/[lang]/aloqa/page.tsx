@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       title: m.title,
       description: m.description,
       url: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/aloqa'),
-      images: [{ url: '/images/cms/og-image.jpeg', width: 1200, height: 630 }],
+      images: [{ url: '/images/cms/og-image-v2.jpeg', width: 1200, height: 630 }],
     },
     alternates: {
       canonical: getLocalizedAbsoluteUrl(BASE_URL, safeLang, '/aloqa'),
