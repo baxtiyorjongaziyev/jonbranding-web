@@ -1,5 +1,5 @@
 import { instagramWork, isPricingWork, pricingWork } from './pricing-work';
-import { cleanup, fireEvent, render, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Locale } from '@/lib/i18n/locale';
 import { getSalesContent, serviceCategories } from '@/lib/sales-content';
@@ -105,17 +105,18 @@ describe('/narxlar layout (conversion audit K-5)', () => {
     }
   });
 
-  it('prioritizes packages and opens the exact offer selected', () => {
+  it('waits for a selection before loading the exact package enquiry', async () => {
     const { container } = renderPage();
+    expect(leadModal).not.toHaveBeenCalled();
     expect(precedes(el(container, '#packages'), el(container, '#services'))).toBe(true);
     for (const pkg of getSalesContent('uz').packages) {
       fireEvent.click(el(container, '#offer-' + pkg.id + ' button'));
-      expect(leadModal).toHaveBeenLastCalledWith(
+      await waitFor(() => expect(leadModal).toHaveBeenLastCalledWith(
         expect.objectContaining({
           open: true,
           presetService: pkg.name + ' ' + getSalesContent('uz').ui.modal.packageSuffix,
         })
-      );
+      ));
     }
   });
 
@@ -177,13 +178,13 @@ describe('/narxlar layout (conversion audit K-5)', () => {
     expect(el(container, '#service-naming a[href="/ru/portfolio/shirona"]')).toBeInTheDocument();
   });
 
-  it('opens the consultation form with the chosen service preselected', () => {
+  it('opens the consultation form with the chosen service preselected', async () => {
     const logo = serviceById('uz', 'logo');
     const { container } = renderPage();
     fireEvent.click(within(el(container, '#service-logo')).getByRole('button', { name: logo.cta, hidden: true }));
-    expect(leadModal).toHaveBeenLastCalledWith(
+    await waitFor(() => expect(leadModal).toHaveBeenLastCalledWith(
       expect.objectContaining({ open: true, presetService: logo.name, intent: 'consultation' })
-    );
+    ));
   });
 });
 

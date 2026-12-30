@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getSalesContent } from '@/lib/sales-content';
@@ -14,7 +14,7 @@ vi.mock('next/navigation', () => ({
 }));
 vi.mock('@/components/ui/toaster', () => ({ Toaster: () => null }));
 vi.mock('@/components/oisha-widget', () => ({
-  default: ({ chatRequest }: { chatRequest: number }) => <div>chat {chatRequest}</div>,
+  default: ({ chatRequest, greeting }: { chatRequest: number; greeting?: string }) => <div>chat {chatRequest}{greeting}</div>,
 }));
 vi.mock('@/components/proactive-trigger', () => ({ default: () => null }));
 // The independent install prompt queries display-mode, which jsdom does not implement.
@@ -28,6 +28,7 @@ afterEach(() => {
   route.path = '/';
   Reflect.deleteProperty(window, '__pendingContactModal');
   Reflect.deleteProperty(window, '__pendingOisha');
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
 });
@@ -37,7 +38,8 @@ it('serves the home bar visible before hydration and consumes one early chat cli
   const bar = <MobileNavBar lang="en" initiallyVisible />;
   const html = renderToStaticMarkup(bar);
   expect(html).toContain('data-mobile-quick-actions');
-  expect(html).toContain('opacity:1');
+  expect(html).toContain('data-home-actions');
+  expect(html).not.toMatch(/opacity:\s*0|translateY|visibility:\s*hidden/);
   expect(html).toContain('fx-orb__wave');
   expect(html).not.toContain('<canvas');
   render(bar);
@@ -48,6 +50,26 @@ it('serves the home bar visible before hydration and consumes one early chat cli
   expect('__pendingOisha' in window).toBe(false);
   expect(screen.getAllByRole('navigation')).toHaveLength(1);
   expect(screen.queryByRole('dialog', { name: 'Cookie' })).toBeNull();
+});
+
+it('skips the idle chat on phones and delivers the first greeting to the lazy widget', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  vi.useFakeTimers();
+  render(<ClientEnhancements lang="uz" />);
+  await act(() => vi.advanceTimersByTimeAsync(3500));
+  vi.useRealTimers();
+  expect(screen.queryByText(/^chat/)).toBeNull();
+  fireEvent(window, new CustomEvent('oishaProactive', { detail: { message: 'Salom' } }));
+  expect(await screen.findByText('chat 0Salom')).toBeInTheDocument();
+});
+
+it('keeps the desktop launcher available after idle', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  vi.useFakeTimers();
+  render(<ClientEnhancements lang="uz" />);
+  await act(() => vi.advanceTimersByTimeAsync(3500));
+  vi.useRealTimers();
+  expect(await screen.findByText('chat 0')).toBeInTheDocument();
 });
 
 it('still loads both controls lazily away from the home route', async () => {

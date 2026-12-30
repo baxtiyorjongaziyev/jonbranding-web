@@ -60,6 +60,33 @@ test('the assistant button stays clear of the cookie choices on tablets', async 
   await expect(assistant).toHaveCSS('bottom', '24px');
 });
 
+test('desktop services support keyboard, hover, dismissal and direct links', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/portfolio');
+  const trigger = page.locator('header nav details > summary');
+  const services = page.locator('header nav details a[href="/xizmatlar"]');
+  const logo = page.locator('header nav details a[href="/xizmatlar/logo-dizayni"]');
+  await expect(trigger).toHaveText('Xizmatlar');
+  await trigger.press('ArrowDown');
+  await expect(services).toBeFocused();
+  await services.press('ArrowDown');
+  await expect(page.locator('header nav details a[href="/xizmatlar/neyming"]')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(services).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.hover();
+  await expect(services).toBeVisible();
+  await logo.hover();
+  await expect(logo).toBeVisible();
+  await page.mouse.move(5, 500);
+  await expect(services).toBeHidden();
+  await trigger.press('Enter');
+  await expect(logo).toBeVisible();
+  await logo.click();
+  await expect(page).toHaveURL(/\/xizmatlar\/logo-dizayni$/);
+  await expect(services).toBeHidden();
+});
+
 test('a first keyboard activation, Escape and pointer hover work on desktop', async ({ page }) => {
   await page.goto('/uz');
   const toggle = page.getByRole('button', { name: 'Tilni o‘zgartirish' });

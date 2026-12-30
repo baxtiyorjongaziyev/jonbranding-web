@@ -39,7 +39,8 @@ describe('first action on streamed media', () => {
     const container = fromServer(renderToString(ui));
     const open = container.querySelector('.review-round-cover')!;
     expect(open).toBeDisabled();
-    expect(open.querySelector('img')).toBeTruthy();
+    expect(open.querySelector('img')).toHaveAttribute('src', clip.cover);
+    expect(open.querySelector('picture source')?.getAttribute('srcset')).toMatch(/^\/images\/testimonials\/small\/.+\.webp$/);
     expect(container.querySelector('iframe, video')).toBeNull();
     render(ui, { container, hydrate: true });
     const dialog = container.querySelector('dialog')!;
@@ -49,6 +50,7 @@ describe('first action on streamed media', () => {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     const still = container.querySelector('dialog .review-round-poster img');
     expect(still).toHaveAttribute('src', open.querySelector('img')!.getAttribute('src'));
+    expect(container.querySelector('dialog .review-round-poster source')).toBeNull();
     expect(container.querySelector('dialog .review-play')).toBeNull();
     const frame = container.querySelector('.review-round-frame')!;
     expect(frame.getAttribute('src')).not.toContain(encodeURIComponent(clip.cover));

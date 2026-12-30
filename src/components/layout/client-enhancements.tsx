@@ -85,6 +85,28 @@ export default function ClientEnhancements({
   const [quickActionsReady, setQuickActionsReady] = useState(false);
   const [installRequest, setInstallRequest] = useState(0);
   const [chatRequest, setChatRequest] = useState(0);
+  const [desktopChat, setDesktopChat] = useState(false);
+  const [greeting, setGreeting] = useState<string | null>(null);
+
+  // On phones the separate action bar already owns the launcher. Download the
+  // conversation only on demand, and keep it mounted across rotations.
+  useEffect(() => {
+    const desktop = window.matchMedia?.('(min-width: 768px)');
+    const enableDesktop = () => {
+      if (desktop?.matches) setDesktopChat(true);
+    };
+    const greet = (event: Event) => {
+      const message = (event as CustomEvent).detail?.message;
+      if (typeof message === 'string' && message) setGreeting(message);
+    };
+    enableDesktop();
+    desktop?.addEventListener?.('change', enableDesktop);
+    window.addEventListener('oishaProactive', greet);
+    return () => {
+      desktop?.removeEventListener?.('change', enableDesktop);
+      window.removeEventListener('oishaProactive', greet);
+    };
+  }, []);
   const [leadRequest, setLeadRequest] = useState<{ service?: string; source: string; intent: 'consultation' | 'project' } | null>(null);
 
   // Capture clicks before the lazy widgets have downloaded and mounted.
@@ -197,7 +219,9 @@ export default function ClientEnhancements({
       {quickActionsReady && !isHome && !isDeck && !isPricing && !isTeamBook && headerDictionary && <MobileNavBar lang={lang} dictionary={headerDictionary} initiallyVisible={compactActions} />}
       {quickActionsReady && !isDeck && <PwaInstaller lang={lang} dictionary={pwaDictionary} installRequest={installRequest} />}
       {enhancementsReady && !isHome && !isDeck && <CookieConsentBanner />}
-      {enhancementsReady && !isDeck && <OishaWidget lang={lang} chatRequest={chatRequest} />}
+      {enhancementsReady && !isDeck && (desktopChat || chatRequest > 0 || greeting) && (
+        <OishaWidget lang={lang} chatRequest={chatRequest} greeting={greeting} />
+      )}
       {enhancementsReady && !isDeck && !isPricing && !isTeamBook && <ProactiveTrigger lang={lang} />}
 
     </>

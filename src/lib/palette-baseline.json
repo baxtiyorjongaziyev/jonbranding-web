@@ -124,16 +124,8 @@
   "src/components/layout/header-mobile-menu.tsx": [
     "#0A0D14"
   ],
-  "src/components/layout/mobile-nav-bar.tsx": [
-    "#060A12",
-    "#070B14",
-    "#3A5CFF"
-  ],
   "src/components/layout/tab-notification.tsx": [
     "#FF0000"
-  ],
-  "src/components/pwa/pwa-installer.tsx": [
-    "#080D16"
   ],
   "src/components/sales/lead-modal.tsx": [
     "#DC2626"

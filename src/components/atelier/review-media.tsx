@@ -10,6 +10,7 @@ import type { Locale } from '@/lib/i18n/locale';
 import { cn } from '@/lib/utils';
 import type { Testimonial } from '@/lib/types';
 import { presentTestimonial } from '@/lib/testimonial-presentation';
+import thumbnails from '@/lib/review-thumbnails.json';
 
 type PlayingAudio = RefObject<HTMLAudioElement | null>;
 
@@ -63,22 +64,33 @@ function formatDuration(seconds?: number) {
 }
 
 const portraits = { cover: 'review-photo', avatar: 'review-avatar', poster: 'review-round-poster' };
+const smallCovers: Record<string, { src: string; variant: string }> = thumbnails;
 
 function ReviewPortrait({ item, variant = 'cover' }: { item: Testimonial; variant?: keyof typeof portraits }) {
   const compact = variant === 'avatar';
+  const thumbnail = smallCovers[item.image];
   const duration = formatDuration(item.durationSeconds);
   return (
     <span className={cn(portraits[variant], !compact && item.roundVideo && 'review-note')} aria-hidden="true">
       <span className="review-portrait">
         {item.image ? (
-          <Image
-            src={item.image}
-            style={item.focus ? { objectPosition: `${item.focus[0] * 100}% ${item.focus[1] * 100}%` } : undefined}
-            alt=""
-            fill
-            unoptimized={item.image.startsWith('/')}
-            sizes={compact ? '76px' : '(max-width: 639px) 46vw, (max-width: 1279px) 30vw, 300px'}
-          />
+          <picture>
+            {thumbnail?.variant === variant && (
+              <source
+                media={compact ? undefined : '(max-width: 519px)'}
+                srcSet={thumbnail.src}
+                type="image/webp"
+              />
+            )}
+            <Image
+              src={item.image}
+              style={item.focus ? { objectPosition: `${item.focus[0] * 100}% ${item.focus[1] * 100}%` } : undefined}
+              alt=""
+              fill
+              unoptimized={item.image.startsWith('/')}
+              sizes={compact ? '76px' : '(max-width: 639px) 46vw, (max-width: 1279px) 30vw, 300px'}
+            />
+          </picture>
         ) : (item.avatar || item.name.slice(0, 1))}
       </span>
       {variant === 'cover' && (

@@ -3,6 +3,7 @@
 import { useSiteContacts } from '@/components/site-contact-context';
 import { pricingWork, serviceWork } from './pricing-work';
 import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import styles from './price-index.module.css';
 import { ArrowUp, ChevronDown, List, ArrowUpRight, ArrowRight, Plus, Check } from 'lucide-react';
@@ -11,8 +12,13 @@ import { getSalesContent } from '@/lib/sales-content';
 import type { SalesUi, Service, ServiceId } from '@/lib/sales-content';
 import { cn } from '@/lib/utils';
 import FreeOffer from '@/components/sections/free-offer';
-import LeadModal from '@/components/sales/lead-modal';
 import type uz from '@/locales/uz.json';
+
+const LeadModal = dynamic(() => import('@/components/sales/lead-modal'), { ssr: false });
+function prepareEnquiry() {
+  // Only warm the dialog on intent. The click itself owns the selection.
+  void import('@/components/sales/lead-modal').catch(() => undefined);
+}
 
 export type ServiceCase = {
   slug: string;
@@ -269,6 +275,8 @@ function ServiceRow({ jumpBack, priceFromPattern, lang, service, number, ui, cas
       <button
         data-pricing-order=""
         type="button"
+        onPointerEnter={prepareEnquiry}
+        onFocus={prepareEnquiry}
         onClick={event => onCta(service.name, event.currentTarget)}
         className="flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-[#0A0B0E] px-5 py-3 text-left text-sm font-semibold text-white hover:bg-[#1D4ED8] lg:col-start-1 lg:row-start-3 lg:min-h-20 lg:px-8 lg:text-lg"
       >
@@ -352,14 +360,13 @@ export default function NarxlarClient({ lang, cases, policy, priceFromPattern }:
   const offers = ['premium', 'standard', 'identity', 'vip'].flatMap((id) =>
     packages.filter((pkg) => pkg.id === id)
   );
-  const [modalOpen, setModalOpen] = useState(false);
-  const [presetService, setPresetService] = useState(ui.notSure);
+  // Keep the dialog mounted after its first use so it can restore focus on close.
+  const [enquiry, setEnquiry] = useState<{ service: string; open: boolean } | null>(null);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const openModal = (service: string, button: HTMLButtonElement) => {
     triggerRef.current = button;
-    setPresetService(service);
-    setModalOpen(true);
+    setEnquiry({ service, open: true });
   };
 
   const casesFor = (id: ServiceId) =>
@@ -519,6 +526,8 @@ export default function NarxlarClient({ lang, cases, policy, priceFromPattern }:
                 <button
                   data-pricing-order=""
                   type="button"
+                  onPointerEnter={prepareEnquiry}
+                  onFocus={prepareEnquiry}
                   onClick={event => openModal(current.name + ' ' + ui.modal.packageSuffix, event.currentTarget)}
 
                   className="col-span-2 flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-[#0A0B0E] px-5 py-3 text-left font-semibold text-white hover:bg-[#1D4ED8] lg:col-span-5 lg:px-7 lg:text-xl"
@@ -614,15 +623,17 @@ export default function NarxlarClient({ lang, cases, policy, priceFromPattern }:
           ))}
         </details>
       </section>
-      <LeadModal
-        open={modalOpen}
-        returnFocusRef={triggerRef}
-        onClose={() => setModalOpen(false)}
-        presetService={presetService}
-        source="narxlar"
-        lang={lang}
-        intent="consultation"
-      />
+      {enquiry && (
+        <LeadModal
+          open={enquiry.open}
+          returnFocusRef={triggerRef}
+          onClose={() => setEnquiry({ ...enquiry, open: false })}
+          presetService={enquiry.service}
+          source="narxlar"
+          lang={lang}
+          intent="consultation"
+        />
+      )}
     </div>
   );
 }

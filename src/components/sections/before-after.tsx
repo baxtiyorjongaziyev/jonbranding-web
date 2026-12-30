@@ -4,7 +4,7 @@ import { useRef, useState, type FC, type KeyboardEvent } from 'react';
 import Image from 'next/image';
 import { useClientReady } from '@/hooks/use-client-ready';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { animate } from 'framer-motion/dom/mini';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Maximize2, X } from 'lucide-react';
 import { getLocalizedPath, locales, type Locale } from '@/lib/i18n/locale';
 import backgrounds from '@/data/comparison-backgrounds.json';
@@ -29,6 +29,13 @@ function region(id: string, side: number) {
     ? [3, 221, 378, 192, 800, 450] : [384, 229, 416, 220, 800, 450];
 }
 
+// Only the newly selected pair needs a fade. Keep initial SSR fully opaque.
+function revealPair(pair: HTMLDivElement | null) {
+  if (!pair?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const effect = animate(pair, { opacity: [0.76, 1] }, { duration: 0.24 });
+  return () => effect.cancel();
+}
+
 const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons, inProject = false }) => {
   const ready = useClientReady();
   const cases = comparisons ?? [];
@@ -36,7 +43,6 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons, i
   const [zoom, setZoom] = useState<0 | 1 | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const dialog = useRef<HTMLDialogElement>(null);
-  const reduced = useReducedMotion();
   const touch = useRef<{ x: number; y: number } | null>(null);
   const active = cases.find((item) => item.id === activeId) ?? cases[0];
   if (!active) return null;
@@ -144,7 +150,8 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons, i
         role={showPicker ? 'tabpanel' : undefined}
         aria-labelledby={showPicker ? `do-posle-tab-${active.id}` : undefined}
       >
-        <motion.div
+        <div
+          ref={activeId === null ? undefined : revealPair}
           className="ba-pair"
           data-case={active.id}
           data-kind={active.kind}
@@ -162,9 +169,6 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons, i
             if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.8)) cycle(dx < 0 ? 1 : -1);
           }}
           key={active.id}
-          initial={reduced ? false : { opacity: .76 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: .24 }}
         >
           {sides.map(({ label }, i) => (
             <button
@@ -182,7 +186,7 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons, i
             </button>
           ))}
           <span className="ba-arrow" aria-hidden="true"><ArrowRight size={23} /></span>
-        </motion.div>
+        </div>
         <div className="ba-detail">
           <p>{active.caption || t.cases?.[active.id] || t.subtitle}</p>
           {!inProject && active.slug && <Link href={getLocalizedPath(locale, `/portfolio/${active.slug}`)} className="home-work-link">

@@ -3,16 +3,7 @@ import { useSiteContacts } from '@/components/site-contact-context';
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from '@/components/ui/navigation-menu';
-import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { trackContactClick } from '@/lib/analytics';
 import LanguageSwitcher from '../language-switcher';
@@ -43,29 +34,100 @@ interface DesktopNavProps {
   };
 }
 
-const ListItem = React.forwardRef<
-  React.ElementRef<'a'>,
-  React.ComponentPropsWithoutRef<'a'> & { title: string; children: React.ReactNode }
->(({ className, title, children, href, ...props }, ref) => (
-  <li>
-    <NavigationMenuLink asChild>
-      <Link
-        href={href!}
-        prefetch={false}
-        ref={ref}
-        className={cn(
-          'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-secondary focus:bg-secondary',
-          className
-        )}
-        {...props}
+// A native disclosure keeps all destinations usable before hydration and
+// avoids shipping a desktop-only navigation library to phones.
+function ServicesMenu({ services, servicesHref, dictionary, className }: Pick<DesktopNavProps, 'services' | 'servicesHref' | 'dictionary'> & { className: string }) {
+  const menu = React.useRef<HTMLDetailsElement>(null);
+  const hover = React.useRef<number | undefined>(undefined);
+  const cancelHover = () => window.clearTimeout(hover.current);
+  const [open, setOpen] = React.useState(false);
+
+  React.useEffect(() => cancelHover, []);
+  React.useEffect(() => {
+    const panel = menu.current;
+    if (!panel || !open) return;
+    const closeOutside = (event: Event) => {
+      if (!panel.contains(event.target as Node)) panel.open = false;
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !panel.open) return;
+      if (panel.contains(document.activeElement)) panel.querySelector('summary')?.focus();
+      panel.open = false;
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+
+  return (
+    <details
+      ref={menu}
+      className="group relative"
+      onToggle={event => setOpen(event.currentTarget.open)}
+      onPointerEnter={event => {
+        if (event.pointerType !== 'mouse' || event.currentTarget.open) return;
+        const panel = event.currentTarget;
+        hover.current = window.setTimeout(() => { panel.open = true; }, 160);
+      }}
+      onPointerLeave={event => {
+        cancelHover();
+        const panel = event.currentTarget;
+        if (event.pointerType === 'mouse' && !panel.querySelector('a:focus-visible')) panel.open = false;
+      }}
+      onKeyDown={event => {
+        cancelHover();
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        const panel = event.currentTarget;
+        panel.open = true;
+        const links = Array.from(panel.querySelectorAll('a'));
+        const index = links.findIndex(link => link === event.target);
+        const next = event.key === 'ArrowDown' ? index + 1 : (index < 0 ? links.length - 1 : index - 1);
+        (links[next] ?? panel.querySelector('summary'))?.focus();
+      }}
+    >
+      <summary
+        className={cn(className, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden')}
+        onPointerDown={cancelHover}
       >
-        <div className="text-base font-semibold leading-none text-foreground">{title}</div>
-        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">{children}</p>
-      </Link>
-    </NavigationMenuLink>
-  </li>
-));
-ListItem.displayName = 'ListItem';
+        {dictionary.services}
+        <ChevronDown className="ml-1 size-4 motion-safe:transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
+      <div className="absolute left-0 top-full z-50 pt-3">
+        <ul
+          data-lenis-prevent=""
+          className="grid max-h-[calc(100dvh-8rem)] w-[600px] grid-cols-2 gap-1 overflow-y-auto rounded-2xl border border-black/5 bg-white p-4 shadow-xl"
+          onClick={event => {
+            if ((event.target as Element).closest('a') && menu.current) menu.current.open = false;
+          }}
+        >
+          <li className="col-span-2 border-b border-neutral-200">
+            <Link href={servicesHref} prefetch={false} className="flex min-h-11 items-center justify-between px-3 text-base font-semibold text-[#2554FF]">
+              {dictionary.allServices} <ArrowRight size={18} aria-hidden />
+            </Link>
+          </li>
+          {services.map(service => (
+            <li key={service.href}>
+              <Link
+                href={service.href}
+                prefetch={false}
+                className="block rounded-md p-3 hover:bg-secondary focus-visible:bg-secondary"
+              >
+                <div className="text-base font-semibold leading-none text-foreground">{service.title}</div>
+                <p className="mt-1 line-clamp-2 text-sm leading-snug text-muted-foreground">{service.description}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
+  );
+}
 
 export function DesktopNav({
   isShowcase = false,
@@ -87,6 +149,10 @@ export function DesktopNav({
     ? 'text-foreground hover:bg-secondary hover:text-foreground'
     : 'text-white/88 hover:bg-white/10 hover:text-white';
 
+  const linkClass = cn(
+    'inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap rounded-md px-2 py-2 text-xs font-semibold xl:px-3 xl:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+    navTextClass
+  );
   return (
     <div
       className={cn(
@@ -95,57 +161,21 @@ export function DesktopNav({
       )}
     >
       <div className="flex items-center justify-between w-full">
-        <NavigationMenu aria-label={dictionary.navigation} className="shrink-0">
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger
-                className={cn(
-                  'min-h-11 rounded-md bg-transparent px-2 text-xs font-semibold xl:px-3 xl:text-sm',
-                  navTextClass
-                )}
-              >
-                {dictionary.services}
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul data-lenis-prevent="" className="grid max-h-[calc(100dvh-8rem)] w-[600px] grid-cols-2 gap-1 overflow-y-auto p-3">
-                  <li className="col-span-2 border-b border-neutral-200">
-                    <NavigationMenuLink asChild>
-                      <Link href={servicesHref} prefetch={false} className="flex min-h-11 items-center justify-between px-3 text-base font-semibold text-[#2554FF]">
-                        {dictionary.allServices} <ArrowRight size={18} aria-hidden="true" />
-                      </Link>
-                    </NavigationMenuLink>
-                  </li>
-                  {services.map((component) => (
-                    <ListItem key={component.title} title={component.title} href={component.href}>
-                      {component.description}
-                    </ListItem>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            {links.map((item) => (
-              <NavigationMenuItem key={item.label}>
-                <NavigationMenuLink
-                  asChild
-                  className={cn(
-                    navigationMenuTriggerStyle(),
-                    'min-h-11 min-w-11 rounded-md bg-transparent px-2 text-xs font-semibold xl:px-3 xl:text-sm whitespace-nowrap',
-                    navTextClass
-                  )}
-                >
-                  <Link
-                    href={item.href}
-                    prefetch={requestedHref !== item.href ? false : null}
-                    onPointerEnter={() => setRequestedHref(item.href)}
-                    onFocus={() => setRequestedHref(item.href)}
-                  >
-                    {item.label}
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
-          </NavigationMenuList>
-        </NavigationMenu>
+        <nav aria-label={dictionary.navigation} className="relative z-10 flex shrink-0 items-center gap-1">
+          <ServicesMenu services={services} servicesHref={servicesHref} dictionary={dictionary} className={linkClass} />
+          {links.map(item => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={linkClass}
+              prefetch={requestedHref !== item.href ? false : null}
+              onPointerEnter={() => setRequestedHref(item.href)}
+              onFocus={() => setRequestedHref(item.href)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
         <div className="flex items-center space-x-1.5 xl:space-x-2 h-11 shrink-0">
           <LanguageSwitcher lang={lang as any} isInverted={!useDarkHeaderText} />
