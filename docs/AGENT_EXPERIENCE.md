@@ -16,6 +16,16 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+### Bosh sahifani oxirigacha surish sinovi — 2026-12-30
+- **Belgi** — `homepage-responsive.spec.ts` da matn uzunligi ba’zan 1 000 belgidan kam chiqadi. Qo‘lda surilganda bo‘limlar ko‘rinadi.
+- **Saboq** — sahifada silliq surish yoqilgan. Har 60 ms da yangi manzil berish oldingi harakatni to‘xtatadi. Sinovda `behavior: 'instant'` bilan qadamlang, brauzer chizishini kuting, ko‘ringan matn va enni har qadamda tekshiring. `content-visibility: auto` ishlatilganida `innerText` bir o‘qishda barcha bo‘limlarni qamramaydi.
+- **Dalil** — #602 dan keyin 375 × 812 da oxirgi 11 571 px manziliga buyruq berilganda `scrollY` 479 px edi. Matn 647 belgi chiqdi. Jonli sahifani qadamlar bilan tekshirganda 12 ta bo‘lim ko‘rindi va 3 966 belgi o‘qildi. Test 1 000 belgilik talabni saqlaydi va pastki panelga yetishni ham tekshiradi.
+
+### JavaScript o‘chirilgan brauzerda portfolio rasmlari — 2026-12-30
+- **Belgi** — Playwright’da `javaScriptEnabled: false` bilan `page.waitForFunction` kutish vaqti tugaydi, holbuki `noscript` ichidagi rasmlar ochilgan.
+- **Saboq** — rasm holatini test jarayonidan `expect.poll` va `locator.evaluateAll` bilan qayta o‘qing. Har bir rasm uchun `complete` va `naturalWidth > 0` ni tekshiring. Sahifa ichida ishlaydigan kutish sikliga tayanmang.
+- **Dalil** — #602 chiqqach, birinchi tekshiruv 13 soniyada tugamadi. Takroriy tekshiruvda ayni sahifada tashqaridan 162 ms ichida 374, 1 600, 1 280 va 374 px o‘qildi, lekin `page.waitForFunction: Timeout 8500ms exceeded` qaytdi. Tashqi tekshiruv to‘rtta tilda ham o‘tdi.
+
 ### Videoni oldinga o‘tkazish — 2026-12-30
 - **Belgi** — MP4 mahalliy serverda ishlaydi, jonli saytda boshidan o‘ynaydi, lekin o‘rtasiga o‘tkazilganda qaytadan boshlanadi yoki kutib qoladi.
 - **Saboq** — Cloudflare Workers statik fayllarida `Range` so‘rovi butun faylni 200 bilan qaytarishi mumkin. Audio va video uchun Worker’ni birinchi chaqiring. 206, Content-Range hamda so‘ralgan baytlarni bevosita tekshiring.
