@@ -7,6 +7,7 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { HoneypotField } from '@/components/ui/honeypot-field';
 import { intakePhone, validIntakeName } from '@/lib/intake-validation';
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 import { generateEventId, getGaClientId, trackLead } from '@/lib/analytics';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 
@@ -57,7 +58,7 @@ const HomeInquiry: FC<Props> = ({ copy, lang, onOpen }) => {
     const gaClientId = getGaClientId();
     let result;
     try {
-      const response = await fetch('/api/submit-form', {
+      const response = await postLead('/api/submit-form', {
         method: 'POST',
         signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json' },

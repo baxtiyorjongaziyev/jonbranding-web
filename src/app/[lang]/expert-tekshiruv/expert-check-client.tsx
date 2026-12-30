@@ -1,6 +1,7 @@
 'use client';
 
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 import { FC, ReactNode, useRef, useState } from 'react';
 import { ArrowDown, Check, Minus } from 'lucide-react';
 import { HoneypotField } from '@/components/ui/honeypot-field';
@@ -421,7 +422,7 @@ const ExpertForm: FC<{ type: CheckType; setType: (t: CheckType) => void; phoneRe
 
     let result: { eventId?: string } = {};
     try {
-      const res = await fetch('/api/submit-form', {
+      const res = await postLead('/api/submit-form', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

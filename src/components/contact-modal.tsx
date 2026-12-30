@@ -2,6 +2,7 @@
 import { useSiteContacts } from '@/components/site-contact-context';
 
 import { getLeadAttribution } from '@/lib/lead-attribution';
+import { postLead } from '@/lib/lead-request';
 import { FC, useState, useEffect, useMemo, useRef } from 'react';
 import { useForm, useWatch, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -173,7 +174,7 @@ const ContactModal: FC<ContactModalProps> = ({ isOpen, onClose, packageSummary, 
     });
 
     try {
-      const response = await fetch('/api/submit-form', {
+      const response = await postLead('/api/submit-form', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
