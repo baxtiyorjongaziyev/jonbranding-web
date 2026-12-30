@@ -140,21 +140,27 @@ test('the Chinese slide controls clear the consent bar on a wide, short screen',
 test.describe('Small-screen slideshow', () => {
   test.use({ hasTouch: true, locale: 'uz-UZ', viewport: { width: 320, height: 568 } });
 
-  test('the Russian consultation and video buttons share a row on a landscape phone', async ({ page }) => {
-    await page.setViewportSize({ width: 480, height: 320 });
+  test('Russian hero controls clear the consent bar with mobile browser toolbars visible', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 460 });
     await page.goto(`${baseUrl}/ru`, { waitUntil: 'domcontentloaded' });
     const banner = page.locator('[data-cookie-consent-banner]');
     await expect(banner).toBeVisible();
     await expect(page.getByTestId('hero-video-play')).toBeEnabled();
     await page.evaluate(() => document.fonts.ready);
-    const [contact, video, consent] = await Promise.all([
-      page.getByTestId('hero-audit-trigger').boundingBox(),
-      page.getByTestId('hero-video-play').boundingBox(),
-      banner.boundingBox(),
-    ]);
-    if (!contact || !video || !consent) throw new Error('Missing first-visit actions');
-    expect(video.x).toBeGreaterThanOrEqual(contact.x + contact.width);
-    expect(Math.max(video.y + video.height, contact.y + contact.height)).toBeLessThanOrEqual(consent.y);
+    for (const [width, height] of [[320, 460], [320, 425], [480, 320], [568, 272]]) {
+      await page.setViewportSize({ width, height });
+      const [contact, video, slides, consent] = await Promise.all([
+        page.getByTestId('hero-audit-trigger').boundingBox(),
+        page.getByTestId('hero-video-play').boundingBox(),
+        page.locator('.home-controls').boundingBox(),
+        banner.boundingBox(),
+      ]);
+      if (!contact || !video || !slides || !consent) throw new Error('Missing first-visit actions');
+      expect(video.x).toBeGreaterThanOrEqual(contact.x + contact.width);
+      for (const action of [contact, video, slides]) {
+        expect(action.y + action.height, `${width} × ${height}`).toBeLessThanOrEqual(consent.y);
+      }
+    }
   });
 
   test('controls respond without scrolling, above both fixed bars', async ({ page }) => {
@@ -179,7 +185,7 @@ test.describe('Small-screen slideshow', () => {
       await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
       expect(await page.evaluate(() => window.scrollY)).toBe(0);
     };
-    for (const [width, height] of [[320, 480], [320, 568], [375, 667], [568, 320]]) {
+    for (const [width, height] of [[320, 425], [320, 480], [320, 568], [375, 667], [568, 272], [568, 320]]) {
       await page.setViewportSize({ width, height });
       await expect(controls).toHaveCount(3);
       await expect(actions).toHaveCount(5);

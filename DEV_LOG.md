@@ -15,6 +15,8 @@
 - `verify:fast` va `verify` da 1 771/1 771 test, TypeScript, ESLint va 566/566 sahifa yig‘ilishi o‘tdi. Repo ichidagi detektor yo‘q. O‘rnatilgan Impeccable CLI ikki o‘zgargan komponentda muammo topmadi. Playwright’da 33/33 sinov o‘tdi.
 - Chromium va WebKit’da 320, 375, 390, 767 px dan 768 px ga va ortga almashish, chatni ochib-yopish va maslahat oynasi 8/8 holatda ishladi. WebKit HTTP sinovi va undan keyingi so‘rovlarni yo‘naltirish sinovi xatolari mahalliy HTTPS bilan bartaraf etildi. `docs/AGENT_EXPERIENCE.md` ga sabab va dalil kiritildi. Jonli saytdagi #607 versiyada ham WebKit’da to‘rt tilda chat va maslahat oynasi tekshirildi. Hech qanday ariza yuborilmadi.
 - #607 jonli sahifasida Lighthouse mobil ballari 67, 73 va 72, SEO 100. #608 ochilgach, #606 dan kelgan CMS yangilanishi bilan faqat shu jurnaldagi birinchi satrlar to‘qnashdi. Har ikkala yozuv saqlandi.
+- #606 bilan birgalikda `verify:fast` va `verify` 1 779/1 779 testdan o‘tdi. Brauzerning manzil satri egallagan joyni hisobga olib, yanada qisqa ekranlar sinaldi. 160 ta holatning 29 tasida boshqaruv yoki birinchi ikkita tugmaning bir qismi yopildi. Ruscha 320 × 460 oynada Playwright tugma pastini 322,02 px, rozilik paneli tepasini 307 px deb o‘lchadi.
+- Juda qisqa oynada sarlavhani bitta qatorga sig‘dirish va gorizontal holatda unga ikkala ustunni berish sinab ko‘rildi. WebKit’da 320 × 420 va 320 × 425 uchun ruscha sarlavha yana ikkiga bo‘lindi. Eng kichik o‘lcham 20 px ga moslandi. Panel, tugmalar va rasmlar to‘rt tilda, rozilik oynasi ochiq va yopiq paytda tekshirildi. Yakuniy uslubning sinovida Chromium 416/416, WebKit 416/416 natija berdi. Impeccable CSS tekshiruvida muammo chiqmadi.
 
 ## 2026-12-30 — Ariza yo‘qolmasligi uchun forma tuzatishlari (#585)
 
