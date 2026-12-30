@@ -13,7 +13,7 @@ Webhook sozlanmasa, `/portfolio` kabi sahifalar keshdan (`revalidate`, hozir por
 | URL | `https://jonbranding.uz/api/revalidate` |
 | Dataset | `production` |
 | Trigger on | Create, Update, **Delete** (unpublish ham Delete) |
-| Filter | `_type in ["portfolio","post","testimonial","comparison","brand","siteSettings","homePage","websiteText","websiteState"]` |
+| Filter | `_type in ["portfolio","post","testimonial","comparison","brand","teamMember","certificate","siteSettings","homePage","websiteText","websiteState"]` |
 | Projection | `{_type, "slug": slug.current}` |
 | HTTP method | POST |
 | Drafts | o'chiq |

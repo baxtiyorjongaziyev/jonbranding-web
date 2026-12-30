@@ -11,7 +11,7 @@
     "title": "If your name is not yours on paper, it is not yours",
     "lead": "We register your brand name and logo as a trademark: from search to certificate. You do not run between offices — documents, correspondence and monitoring are on us.",
     "format": "Search → application → examination → certificate",
-    "note": "In 2025–2026 we obtained 19 certificates for our clients. The fastest result — 17 days.",
+    "note": "In 2025–2026 we obtained {certCount} certificates for our clients. The fastest result — {fastestDays} days.",
     "primaryCta": "Check my name"
   },
   "problem": {
@@ -72,7 +72,7 @@
           "Expedited examination",
           "The timeline drops from 7 months to 20–40 days"
         ],
-        "result": "Our record — 17 days."
+        "result": "Our record — {fastestDays} days."
       },
       {
         "title": "What are classes?",
@@ -87,7 +87,7 @@
     ]
   },
   "proof": {
-    "title": "19 brands — officially protected",
+    "title": "{certCount} brands — officially protected",
     "lead": "In the standard procedure the actual timeline was usually ~7 months. Below are the clients who received certificates.",
     "quotes": [
       {
@@ -185,7 +185,7 @@
     },
     {
       "q": "How long does it take?",
-      "a": "In the standard procedure ~7 months (for our clients usually 6.7–7.4 months). In the expedited procedure 20–40 days; our fastest result is 17 days."
+      "a": "In the standard procedure ~7 months (for our clients usually 6.7–7.4 months). In the expedited procedure 20–40 days; our fastest result is {fastestDays} days."
     },
     {
       "q": "What if the patent is refused?",

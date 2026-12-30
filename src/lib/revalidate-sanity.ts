@@ -7,6 +7,8 @@ const TYPE_TO_TAGS: Record<string, readonly string[]> = {
   testimonial: [SANITY_TAGS.testimonials],
   comparison: [SANITY_TAGS.comparisons],
   brand: [SANITY_TAGS.brands],
+  teamMember: [SANITY_TAGS.team],
+  certificate: [SANITY_TAGS.certificates],
   post: [SANITY_TAGS.post],
   siteSettings: [SANITY_TAGS.settings],
   homePage: [SANITY_TAGS.home],

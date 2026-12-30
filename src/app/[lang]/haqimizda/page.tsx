@@ -5,6 +5,7 @@ import { getLocalizedAbsoluteUrl, getLocaleAlternates } from '@/lib/i18n/locale'
 import HaqimizClient from './haqimizda-client';
 import { safeJsonStringify } from '@/lib/security';
 import { ORGANIZATION_ID, FOUNDER_ID } from '@/lib/seo';
+import { getTeam } from '@/lib/data/team';
 import { FOUNDED_YEAR, clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
 
 const VALID_LOCALES: Locale[] = ['uz', 'ru', 'en', 'zh'];
@@ -70,7 +71,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonStringify(jsonLd) }} />
-      <HaqimizClient lang={safeLang} phone={(await getSiteContacts()).phoneDisplay} />
+      <HaqimizClient lang={safeLang} phone={(await getSiteContacts()).phoneDisplay} members={(await getTeam()).members} />
     </>
   );
 }

@@ -6,6 +6,7 @@ import { getLocalizedAbsoluteUrl } from '@/lib/i18n/locale';
 import { safeJsonStringify } from '@/lib/security';
 import { SITE_URL, ORGANIZATION_ID } from '@/lib/seo';
 import { patentFaqs } from '@/lib/patent-faq';
+import { getCertificates } from '@/lib/data/certificates';
 
 const CRUMBS: Record<Locale, [string, string]> = {
   uz: ['Bosh sahifa', 'Xizmatlar'],
@@ -26,7 +27,7 @@ export default async function PatentCalculatorPage({ params }: Props) {
   const url = getLocalizedAbsoluteUrl(SITE_URL, safeLang, '/xizmatlar/patent-kalkulyatori');
   const title: string = landing?.title ?? translations.title;
   const faqTitle: string | undefined = translations.faq?.title;
-  const faqs = patentFaqs(safeLang, translations.faq?.items ?? []);
+  const faqs = patentFaqs(safeLang, translations.faq?.items ?? [], await getCertificates());
 
   // Google va AI qidiruvlar sahifani bepul onlayn hisoblagich sifatida tanishi uchun.
   const jsonLd = [

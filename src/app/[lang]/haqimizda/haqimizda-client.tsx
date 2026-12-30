@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import Image from 'next/image';
 import TeamGrid from '@/components/team/team-grid';
-import { TEAM_COPY, teamLocale } from '@/lib/team';
+import { TEAM_COPY, teamLocale, type TeamMember } from '@/lib/team';
 import { FOUNDED_YEAR, clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
 import { packageDurationRange, serviceDuration } from '@/lib/sales-content/durations';
 
@@ -166,9 +166,9 @@ const t = {
   },
 } as const;
 
-interface Props { lang: string; phone: string; }
+interface Props { lang: string; phone: string; members: readonly TeamMember[]; }
 
-const HaqimizClient: FC<Props> = ({ lang = 'uz', phone }) => {
+const HaqimizClient: FC<Props> = ({ lang = 'uz', phone, members }) => {
   const l = t[(lang as Lang) in t ? (lang as Lang) : 'uz'];
   const team = TEAM_COPY[teamLocale(lang)];
   const quizHref = lang === 'uz' ? '/quiz' : `/${lang}/quiz`;
@@ -267,7 +267,7 @@ const HaqimizClient: FC<Props> = ({ lang = 'uz', phone }) => {
         <div className="max-w-[1320px] mx-auto px-5 md:px-8">
           <h2 className="font-bold text-[var(--at-ink)]" style={{ fontSize: 'clamp(28px, 4vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1 }}>{team.title}</h2>
           <p className="mt-4 mb-10 md:mb-12 text-base md:text-lg text-[var(--at-ink-2)]">{team.tagline}</p>
-          <TeamGrid lang={lang} />
+          <TeamGrid lang={lang} members={members} />
         </div>
       </section>
 

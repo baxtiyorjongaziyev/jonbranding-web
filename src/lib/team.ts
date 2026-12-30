@@ -1,5 +1,6 @@
 /**
- * Jamoa a'zolari — yagona manba (`/haqimizda` va `/credentials`).
+ * Jamoa a'zolari — `/haqimizda` va `/credentials`. Manba: Sanity `teamMember`
+ * (`lib/data/team.ts`); bu ro'yxat zaxira.
  * Ism, lavozim va tajriba egasi tomonidan berilgan (2026-12-23). Taxmin qo'shilmaydi.
  */
 export type TeamLocale = 'uz' | 'ru' | 'en' | 'zh';
@@ -9,6 +10,8 @@ export type TeamMember = {
   name: string;
   years: number;
   role: Record<TeamLocale, string>;
+  /** Sanity'dagi portret. Bo'sh bo'lsa `teamPortrait(id)`. */
+  photo?: string;
 };
 
 export const FOUNDER: TeamMember = {
