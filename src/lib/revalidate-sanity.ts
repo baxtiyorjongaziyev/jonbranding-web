@@ -84,11 +84,11 @@ export function resolveRevalidationTargets(payload: RevalidatePayload): {
   return { tags: Array.from(tags), paths: Array.from(paths) };
 }
 
-/** Marks Sanity cache tags (and bounded explicit paths, if any) stale across DO tag cache and KV. */
+/** Expire every dependent locale and route on the first request after publication. */
 export function revalidateSanityContent(payload: RevalidatePayload) {
   const { tags, paths } = resolveRevalidationTargets(payload);
   for (const tag of tags) {
-    revalidateTag(tag, 'max');
+    revalidateTag(tag, { expire: 0 });
   }
   for (const path of paths) {
     revalidatePath(path, 'page');

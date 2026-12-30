@@ -1,3 +1,8 @@
+## 2026-12-30 — Sanity nashridan keyingi kesh
+
+- Webhook barcha bog‘langan sahifalar uchun tegni darhol bekor qiladi. Hududiy teg keshi o‘chirildi, sahifa keshi saqlandi. Yangilashda Sanity API bevosita o‘qiladi.
+- Patent, jamoa, sozlamalar va tarjimalar uchun webhook testlari qo‘shildi.
+
 ## 2026-12-30 — Mijozning saytdagi yo‘li
 
 - Egasi sayt mijozga qulay bo‘lishini so‘radi. Mahalliy production rejimida bosh sahifa, mobil menyu, narxlar, Portfolio, Diletta, xizmatlar, logotip va aloqa sahifalari 375 × 667 px da tekshirildi. Saytdan chiqadigan yozish so‘rovlari sinovda to‘sildi.

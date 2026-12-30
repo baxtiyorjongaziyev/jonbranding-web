@@ -37,5 +37,8 @@ curl -X POST https://jonbranding.uz/api/revalidate \
   -d '{"_type":"portfolio"}'
 ```
 
-Javob `{"ok":true,"tags":["sanity:portfolio"],...}`. Keyin `/portfolio` ni 1-2 marta yangilang
-(`'max'` profil: birinchi so'rov eskisini beradi, fonda yangilaydi).
+Javob `{"ok":true,"tags":["sanity:portfolio"],...}`. Webhook ishlagach, tegga bog‘langan
+sahifalar keyingi so‘rovda yangilanadi (`expire: 0`). Cloudflare sahifani hududiy keshda
+saqlaydi, teg vaqtini esa Durable Object’dan tekshiradi. Yangi ma’lumot Sanity API’dan olinadi.
+Ochiq oynani yangilash kerak. Qoralamalar va nashr vaqtida yig‘iladigan narxlar katalogi
+bu mexanizmga kirmaydi (qarang [SANITY-SAYT.md](SANITY-SAYT.md)).

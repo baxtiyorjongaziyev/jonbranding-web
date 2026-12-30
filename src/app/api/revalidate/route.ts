@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const revalidated = revalidateSanityContent(payload);
-    logger.info('[api/revalidate] Marked Sanity content stale', {
+    logger.info('[api/revalidate] Expired Sanity content', {
       type: payload._type ?? 'all',
       tags: revalidated.tags,
       pathCount: revalidated.paths.length,
