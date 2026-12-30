@@ -44,12 +44,18 @@ const ClientLogos: FC<Props> = ({ title, pauseLabel, resumeLabel, facts, items =
   const rows = useMemo(() => groupLogos(items, priority), [items, priority]);
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
+  const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    if (!section || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+      // The second track is decorative. Add it once, only when the
+      // animation can actually run, then keep it for seamless resumes.
+      if (entry.isIntersecting) setStarted(true);
+    });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
@@ -78,11 +84,21 @@ const ClientLogos: FC<Props> = ({ title, pauseLabel, resumeLabel, facts, items =
         {rows.map((row, index) => (
           <div key={index} className="client-logos-row overflow-hidden" data-direction={index === 1 ? 'right' : 'left'}>
             <div className="client-logos-track">
-              {[false, true].map((clone) => (
+              {(started ? [false, true] : [false]).map((clone) => (
                 <div key={String(clone)} className={`client-logos-group${clone ? ' client-logos-clone' : ''}`} aria-hidden={clone || undefined}>
                   {row.map((brand) => (
                     <div key={brand.name} className="flex h-14 w-24 shrink-0 items-center justify-center md:h-16 md:w-32">
-                      <img alt={clone ? '' : brand.name} width={180} height={100} loading="lazy" decoding="async" className="h-full w-full object-contain grayscale hover:grayscale-0" {...brand.image} />
+                      <img
+                        alt={clone ? '' : brand.name}
+                        width={180}
+                        height={100}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-contain grayscale hover:grayscale-0"
+                        sizes={brand.image.sizes}
+                        srcSet={brand.image.srcSet}
+                        src={brand.image.src}
+                      />
                     </div>
                   ))}
                 </div>
