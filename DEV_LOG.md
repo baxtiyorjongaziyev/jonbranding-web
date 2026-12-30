@@ -1,3 +1,11 @@
+## 2026-12-30 — CMS 2-bosqich: mijoz logolari, jamoa, patent guvohnomalari
+
+- Mijoz logolari avvaldan Sanity `brand` turidan o‘qiladi (34 ta). Qo‘shildi: bo‘sh javobda repo zaxirasi va “logo yoki Logo URL” tekshiruvi. “Ishlarimiz” logo animatsiyasi `portfolio.logoAnimation` orqali Studio’da tahrirlanadi; kesish koordinatalari kodda qoldi.
+- Yangi turlar `teamMember` va `certificate`, o‘qish `src/lib/data/{team,certificates}.ts` orqali, repo ro‘yxatlari zaxira. Teglar `sanity:team`, `sanity:certificates`; webhook filtri hujjati yangilandi (Sanity’dagi webhook’ni qo‘lda yangilash kerak).
+- Patent sahifalaridagi guvohnoma soni va eng tez muddat endi ro‘yxatdan hisoblanadi.
+- `getServicePage` sonlarni Studio tahriridan oldin qo‘yadi. Keyin qo‘yilganda tahrirlangan satr jim tashlab yuborilardi; test qo‘shildi. `docs/SANITY-SAYT.md` ga jamoa va guvohnomalar bo‘limi yozildi.
+- Sanity production’da 11 `teamMember` va 19 `certificate` draft bor, e’lon qilinmagan. Hammasi birga e’lon qilinsin: bitta a’zo yoki guvohnoma e’lon qilinsa, sahifada faqat o‘sha ko‘rinadi.
+
 ## 2026-12-30 — Ariza yo‘qolmasligi uchun forma tuzatishlari (#585)
 
 - Sayt formalari arizani `postLead` orqali yuboradi. Internet almashsa yoki sahifa 6 soatdan ortiq ochiq tursa, sessiya fonda yangilanadi va o‘sha ariza bir marta qayta yuboriladi. #588 da qo‘shilgan bosh sahifa shakli ham shu yo‘lga o‘tkazildi.

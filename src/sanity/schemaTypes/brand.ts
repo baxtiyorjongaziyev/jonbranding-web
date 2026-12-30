@@ -11,5 +11,7 @@ export const brand = defineType({
     defineField({ name: 'hiddenInHero', title: 'Hero sectionda yashirish', type: 'boolean', initialValue: false }),
     defineField({ name: 'order', title: 'Tartib raqami', type: 'number', initialValue: 99 }),
   ],
+  // Logosiz brend saytda jimgina tashlab ketiladi (`fetchBrands`).
+  validation: (r) => r.custom((doc) => doc?.logo || doc?.logoUrl ? true : 'Logo rasmi yoki Logo URL kerak.'),
   preview: { select: { title: 'name', media: 'logo' } },
 })

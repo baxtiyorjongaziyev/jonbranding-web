@@ -50,6 +50,11 @@ export function certificateDays(cert: PatentCertificate): number {
   return Math.round((Date.parse(cert.registered) - Date.parse(cert.filed)) / 86_400_000);
 }
 
+/** Sahifa matnlaridagi "N ta guvohnoma, eng tez X kun" raqamlari. */
+export function certificateStats(certs: readonly PatentCertificate[]): { count: number; fastest: number } {
+  return { count: certs.length, fastest: Math.min(...certs.map(certificateDays)) };
+}
+
 /** `2025-05-22` → `22.05.2025` (guvohnomadagi ko'rinish). */
 export function formatCertDate(iso: string): string {
   const [y, m, d] = iso.split('-');

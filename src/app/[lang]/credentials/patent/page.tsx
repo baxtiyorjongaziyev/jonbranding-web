@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Locale } from '@/lib/dictionaries';
 import { getPageAlternates } from '@/lib/seo';
 import PatentClient from './patent-client';
+import { getCertificates } from '@/lib/data/certificates';
 
 /**
  * Patent bo'yicha alohida sotuv taqdimoti. `/credentials` kabi indekslanmaydi —
@@ -20,9 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   };
 }
 
-const PatentCredentialsPage = () => (
+const PatentCredentialsPage = async () => (
   <div className="flex-grow">
-    <PatentClient />
+    <PatentClient certificates={await getCertificates()} />
   </div>
 );
 

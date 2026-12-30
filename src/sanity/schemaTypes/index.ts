@@ -9,5 +9,7 @@ import { homePage } from './home-page'
 import { websiteText } from './website-text'
 import { websiteCatalog } from './website-catalog'
 import { websiteState } from './website-state'
+import { teamMember } from './team-member'
+import { certificate } from './certificate'
 
-export const schemaTypes = [homePage, websiteText, websiteCatalog, post, blogCover, comparison, portfolio, brand, testimonial, settings, websiteState]
+export const schemaTypes = [homePage, websiteText, websiteCatalog, post, blogCover, comparison, portfolio, brand, testimonial, settings, websiteState, teamMember, certificate]

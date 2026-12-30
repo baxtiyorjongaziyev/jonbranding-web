@@ -1,12 +1,10 @@
 import type { ServicePageContent } from '@/components/service-landing/types';
-import { certificateDays, PATENT_CERTIFICATES } from '@/lib/patent-certificates';
 import { PATENT_PAGE } from '../patent';
 import { russianQuotes, russianService } from './shared';
 
 const check = russianService('trademark-search');
 const standard = russianService('trademark-standard');
 const express = russianService('trademark-express');
-const fastest = Math.min(...PATENT_CERTIFICATES.map(certificateDays));
 
 export const PATENT_PAGE_RU: ServicePageContent = {
   ...PATENT_PAGE,
@@ -17,7 +15,7 @@ export const PATENT_PAGE_RU: ServicePageContent = {
     title: 'Закрепите за собой название вашего бренда',
     lead: 'Помогаем зарегистрировать название и логотип как товарный знак: от проверки до получения свидетельства. Документы, переписку и отслеживание заявки берём на себя.',
     format: 'Проверка · заявка · экспертиза · свидетельство',
-    note: `В 2025–2026 годах получили для клиентов ${PATENT_CERTIFICATES.length} свидетельств. Наш самый быстрый результат — ${fastest} дней.`,
+    note: `В 2025–2026 годах получили для клиентов {certCount} свидетельств. Наш самый быстрый результат — {fastestDays} дней.`,
     primaryCta: 'Проверить название',
   },
   problem: {
@@ -50,7 +48,7 @@ export const PATENT_PAGE_RU: ServicePageContent = {
     items: [
       { title: `${check.name} · ${check.price} сум`, subtitle: `${check.duration} · ${check.addon?.label}: ${check.addon?.price}`, details: check.deliverables, result: 'Вы узнаете о рисках до подачи заявки.' },
       { title: `Обычная регистрация · ${standard.price} сум`, subtitle: `Срок: около ${standard.duration}`, details: standard.deliverables, result: 'Экономичный вариант, если сроки не поджимают.' },
-      { title: `Ускоренная регистрация · ${express.price} сум`, subtitle: `Срок: ${express.duration}`, details: express.deliverables, result: `Наш самый быстрый результат — ${fastest} дней.` },
+      { title: `Ускоренная регистрация · ${express.price} сум`, subtitle: `Срок: ${express.duration}`, details: express.deliverables, result: `Наш самый быстрый результат — {fastestDays} дней.` },
       {
         title: 'Что такое классы?',
         subtitle: 'Защита действует для выбранных товаров и услуг',
@@ -64,7 +62,7 @@ export const PATENT_PAGE_RU: ServicePageContent = {
     ],
   },
   proof: {
-    title: `Официальные свидетельства: ${PATENT_CERTIFICATES.length} брендов`,
+    title: `Официальные свидетельства: {certCount} брендов`,
     lead: 'При обычной процедуре у наших клиентов регистрация занимала примерно семь месяцев. Ниже — примеры полученных свидетельств.',
     quotes: russianQuotes('Zayan', 'Almaz', 'Velzo', 'Fidda'),
   },
@@ -103,7 +101,7 @@ export const PATENT_PAGE_RU: ServicePageContent = {
   ],
   faqs: [
     { q: 'Сколько стоит регистрация?', a: `Проверка: ${check.price} сум за один класс; дополнительный класс — ${check.addon?.price}. Обычная регистрация: ${standard.price} сум, ускоренная: ${express.price} сум. Государственные пошлины оплачиваются отдельно.` },
-    { q: 'Сколько времени занимает регистрация?', a: `Обычная процедура — около ${standard.duration} (у наших клиентов 6,7–7,4 месяца). Ускоренная — ${express.duration}, наш самый быстрый результат — ${fastest} дней.` },
+    { q: 'Сколько времени занимает регистрация?', a: `Обычная процедура — около ${standard.duration} (у наших клиентов 6,7–7,4 месяца). Ускоренная — ${express.duration}, наш самый быстрый результат — {fastestDays} дней.` },
     { q: 'Что делать, если в регистрации откажут?', a: 'Перед подачей проверяем название по официальной базе и объясняем риски. Если риск высок, честно об этом скажем и предложим доработать название.' },
     { q: 'Как вы работаете с патентным центром?', a: 'JON Branding — частное агентство, не государственный орган. Заявку подаём в Министерство юстиции, экспертизу проводит Центр интеллектуальной собственности. Мы сопровождаем документы и переписку.' },
     { q: 'Сколько действует свидетельство?', a: 'Десять лет со дня подачи заявки. Затем срок можно продлить ещё на 10 лет.' },

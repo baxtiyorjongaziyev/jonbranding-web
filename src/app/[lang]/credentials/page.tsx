@@ -4,6 +4,8 @@ import { fetchPortfolioList } from '@/lib/data/portfolio';
 import { optimizeSanityUrl } from '@/lib/portfolio-presentation';
 import { fetchTestimonials } from '@/lib/data/testimonials';
 import { fetchBrands } from '@/lib/data/brands';
+import { getCertificates } from '@/lib/data/certificates';
+import { getTeam } from '@/lib/data/team';
 import CredentialsClient from './credentials-client';
 import { getPageAlternates } from '@/lib/seo';
 import { getSalesContent } from '@/lib/sales-content';
@@ -35,10 +37,12 @@ const CredentialsPage = async (props: { params: Promise<{ lang: Locale }> }) => 
   const { lang } = await props.params;
   const safeLang = VALID_LOCALES.includes(lang) ? lang : 'uz';
 
-  const [projects, testimonials, brands] = await Promise.all([
+  const [projects, testimonials, brands, team, certificates] = await Promise.all([
     fetchPortfolioList(safeLang),
     fetchTestimonials(safeLang),
     fetchBrands(),
+    getTeam(),
+    getCertificates(),
   ]);
 
   const content = getSalesContent(safeLang);
@@ -134,6 +138,8 @@ const CredentialsPage = async (props: { params: Promise<{ lang: Locale }> }) => 
         sales={sales}
         copy={copy}
         lang={safeLang}
+        team={team}
+        certificates={certificates}
       />
     </div>
   );
