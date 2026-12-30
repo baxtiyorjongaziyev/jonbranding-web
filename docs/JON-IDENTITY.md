@@ -42,7 +42,11 @@ Avval ro‘yxat uchun tanlangan rasm, so‘ng asosiy muqovaning Studio’da belg
 
 Ba’zi taqdimotlarda xizmat belgisi yoki mahsulot sarlavha ostida qolgan. `src/lib/portfolio-card.ts` ichida ko‘rib chiqilgan muqovaga tegishli ikkita manba IDsi yoki rasm chegaralari saqlangan. Muqova almashtirilsa yoki tanlangan rasm galereyadan olib tashlansa, tegishli tanlov qo‘llanmaydi. Rasmni yangi nusxa bilan almashtirganda eski koordinatalarni ishlatmang. Muhim materialni suratda tabiiy holda to‘liq saqlang.
 
-Toifalar `dictionary.atelier.gallery_filters` dan olinadi. Nomi va havola tilda mos bo‘lsin. `?category=packaging` kabi manzillar ishlaydi. Filtrni almashtirish UTM parametrlarini saqlaydi. Maslahat tugmasi `portfolio_list` manbasi bilan avvalgi oynani ochadi.
+Toifalar `dictionary.atelier.gallery_filters` dan olinadi. Nomi va havola tilda mos bo‘lsin. `?category=packaging` kabi manzillar ishlaydi. Filtrni almashtirish UTM parametrlarini saqlaydi. Maslahat tugmasi `portfolio_list` manbasi bilan avvalgi oynani ochadi. Bir nechta filtr tez almashtirilsa, ro‘yxat darhol yangilanadi. Uchinchi tanlovdan boshlab oxirgi tanlov manzilga 500 ms tanaffusdan keyin yoziladi. Loyiha shu vaqt ichida ochilsa ham, qaytish havolasida oxirgi tanlov saqlanadi.
+
+## Yotiq telefon
+
+460–879 px kenglikda, balandlik 459 px gacha bo‘lganda sarlavha va filtr chap ustunda qoladi. Boshqa yo‘nalish tanlangach ro‘yxat boshiga qaytiladi. O‘ng ustunda ikkita 3:2 muqova ko‘rinadi. Brauzerga kerakli rasm kengligi 32vw deb beriladi. `tests/portfolio-gallery.spec.ts` 460, 568, 640 va 812 px da cookie tanlovi ochiq turganda birinchi ikki muqova to‘liq sig‘ishini hamda filtrni pastda ham bosish mumkinligini tekshiradi.
 
 ## Ichki sahifa
 

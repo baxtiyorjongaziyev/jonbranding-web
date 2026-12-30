@@ -126,6 +126,8 @@ test('a case return link restores the chosen filter without adding parameters to
   await expect(page.locator('[data-home-actions]')).toBeAttached();
   const select = page.locator('[data-work-filter] select');
   const category = await select.locator('option').nth(1).getAttribute('value');
+  await select.selectOption({ index: 2 });
+  await select.selectOption({ index: 3 });
   await select.selectOption(category!);
   const first = page.locator(cards).first();
   const detail = await first.getAttribute('href');
@@ -151,4 +153,30 @@ test('on a short landscape screen the case artwork remains reachable above conse
     const overlap = (limit - r.top) / r.height;
     return overlap >= .99 && el.contains(document.elementFromPoint(r.left + r.width / 2, limit - 6));
   })).toBe(true);
+});
+
+test('short landscape view shows both covers and keeps the filter reachable', async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.goto('/portfolio', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('[data-cookie-consent-banner]')).toBeVisible({ timeout: 15_000 });
+  const filter = page.locator('[data-work-filter] select');
+  for (const [width, height] of [[460, 320], [568, 320], [640, 360], [812, 375]]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(() => page.locator(cards).evaluateAll(links => {
+      const top = document.querySelector('header')!.getBoundingClientRect().bottom;
+      const bottom = document.querySelector('[data-cookie-consent-banner]')!.getBoundingClientRect().top;
+      return links.slice(0, 2).filter(link => {
+        const r = link.querySelector('img')!.getBoundingClientRect();
+        return r.top >= top && r.bottom <= bottom && r.height >= 44 &&
+          link.contains(document.elementFromPoint(r.left + r.width / 2, r.bottom - 3));
+      }).length;
+    })).toBe(2);
+  }
+  await page.evaluate(() => window.scrollTo({ top: 700, behavior: 'instant' }));
+  await expect(filter).toBeInViewport({ ratio: 1 });
+  const key = await filter.locator('option').nth(1).getAttribute('value');
+  await filter.selectOption(key!);
+  await expect(page).toHaveURL(new RegExp('category=' + key));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.locator(cards).first()).toBeInViewport();
 });

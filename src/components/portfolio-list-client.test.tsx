@@ -60,6 +60,62 @@ describe('portfolio list call to action', () => {
 
 
 describe('portfolio gallery', () => {
+  it('filters immediately but only writes the last selection during a burst', () => {
+    window.history.replaceState(null, '', '/portfolio?utm_source=ref#portfolio');
+    const data = projects(3);
+    data[1].category = 'packaging';
+    const { container } = render(<PortfolioListClient projects={data} lang="uz" dictionary={dictionary} />);
+    const picker = screen.getByRole('combobox');
+    vi.useFakeTimers();
+    const replace = vi.spyOn(window.history, 'replaceState');
+    try {
+      for (const value of ['packaging', 'all', 'logo-design', 'all', 'packaging']) {
+        fireEvent.change(picker, { target: { value } });
+        expect(picker).toHaveValue(value);
+      }
+      expect(container.querySelectorAll('[data-work-card]')).toHaveLength(1);
+      expect(replace).toHaveBeenCalledTimes(2);
+      vi.advanceTimersByTime(600);
+      expect(replace).toHaveBeenCalledTimes(3);
+      expect(window.location.search + window.location.hash).toBe('?utm_source=ref&category=packaging#portfolio');
+    } finally {
+      replace.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+
+  it('cancels a pending filter write when navigating away', () => {
+    const data = projects(2);
+    data[0].category = 'packaging';
+    const { unmount } = render(<PortfolioListClient projects={data} lang="uz" dictionary={dictionary} />);
+    const picker = screen.getByRole('combobox');
+    vi.useFakeTimers();
+    try {
+      for (const value of ['packaging', 'all', 'logo-design']) {
+        fireEvent.change(picker, { target: { value } });
+      }
+      unmount();
+      vi.advanceTimersByTime(800);
+      expect(window.location.search).toBe('');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps filtering when the browser limits history updates', () => {
+    const data = projects(2);
+    data[0].category = 'packaging';
+    render(<PortfolioListClient projects={data} lang="uz" dictionary={dictionary} />);
+    const replace = vi.spyOn(window.history, 'replaceState').mockImplementationOnce(() => {
+      throw new DOMException('History update unavailable', 'SecurityError');
+    });
+    try {
+      fireEvent.change(screen.getByRole('combobox'), { target: { value: 'packaging' } });
+      expect(screen.getByRole('link')).toHaveAttribute('href', '/portfolio/keys-0');
+    } finally {
+      replace.mockRestore();
+    }
+  });
   it('keeps the published order and links the entire card directly to the localized case', () => {
     const data = projects(12);
     const { container } = render(<PortfolioListClient projects={data} lang="en" dictionary={dictionary} />);

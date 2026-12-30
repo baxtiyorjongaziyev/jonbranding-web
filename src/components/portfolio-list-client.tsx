@@ -85,7 +85,7 @@ function Cover({ item, shape, order }: {
       loading={order === 0 ? 'eager' : 'lazy'}
       fetchPriority={order === 0 ? 'high' : undefined}
       unoptimized={item.coverImage.startsWith('/') && item.coverImage.endsWith('.webp')}
-      sizes={sizes[shape]}
+      sizes={'(min-width: 460px) and (max-width: 879px) and (max-height: 459px) 32vw, ' + sizes[shape]}
       className={styles.art}
       style={item.position ? { objectPosition: item.position } : undefined}
     />
@@ -126,8 +126,36 @@ function Consultation({ copy, position }: { copy: Copy; position: 'grid' | 'end'
   );
 }
 
+// WebKit can reject frequent history writes. Keep the first choices shareable
+// immediately, then coalesce a burst without delaying the gallery itself.
+const instantChoices = 2;
+const quietPeriodMs = 500;
+
+function filterAddress(category: string) {
+  const url = new URL(window.location.href);
+  if (category === 'all') url.searchParams.delete('category');
+  else url.searchParams.set('category', category);
+  return url;
+}
+
+function writeFilterAddress(url: URL) {
+  if (window.location.pathname !== url.pathname || window.location.href === url.href) return;
+  try {
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  } catch (error) {
+    // The list and its return link still work when browser history is unavailable.
+    if (!(error instanceof DOMException && error.name === 'SecurityError')) throw error;
+  }
+}
+
+function clearChanges(state: { count: number; timer: number }) {
+  window.clearTimeout(state.timer);
+  state.count = 0;
+}
+
 export default function PortfolioListClient({ projects, lang, dictionary: copy }: Props) {
   const navigation = usePortfolioNavigation();
+  const changes = useRef({ count: 0, timer: 0 });
   const [selected, setSelected] = useState('all');
   const filters: Filter[] = ['all', ...categories.filter((key) => projects.some((p) => p.category === key))];
   const active = filters.find((key) => key === selected) ?? 'all';
@@ -136,13 +164,16 @@ export default function PortfolioListClient({ projects, lang, dictionary: copy }
   // The static response contains every case. Restore a shared filter or a browser Back
   // navigation without turning the route into a dynamic render.
   useEffect(() => {
+    const state = changes.current;
     function restore() {
+      clearChanges(state);
       setSelected(new URLSearchParams(window.location.search).get('category') || 'all');
     }
     restore();
     window.addEventListener('popstate', restore);
     window.addEventListener('pageshow', restore);
     return () => {
+      clearChanges(state);
       window.removeEventListener('popstate', restore);
       window.removeEventListener('pageshow', restore);
     };
@@ -150,11 +181,26 @@ export default function PortfolioListClient({ projects, lang, dictionary: copy }
 
   function choose(category: string) {
     if (category === active) return;
-    const url = new URL(window.location.href);
-    if (category === 'all') url.searchParams.delete('category');
-    else url.searchParams.set('category', category);
-    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     setSelected(category);
+    // The landscape filter stays visible as people browse lower rows.
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
+
+    const url = filterAddress(category);
+    const state = changes.current;
+    const deferred = ++state.count > instantChoices;
+    if (!deferred) writeFilterAddress(url);
+    window.clearTimeout(state.timer);
+    state.timer = window.setTimeout(() => {
+      state.count = 0;
+      if (deferred) writeFilterAddress(url);
+    }, quietPeriodMs);
+  }
+
+  function openProject(slug: string) {
+    const url = filterAddress(active);
+    if (changes.current.count > instantChoices) writeFilterAddress(url);
+    clearChanges(changes.current);
+    navigation?.remember({ slug, query: url.search + url.hash });
   }
 
   function grid(items: PortfolioCard[], offset = 0) {
@@ -172,9 +218,7 @@ export default function PortfolioListClient({ projects, lang, dictionary: copy }
               data-shape={shape}
               href={getLocalizedPath(lang, `/portfolio/${encodeURIComponent(item.slug)}`)}
               prefetch={false}
-              onNavigate={() => navigation?.remember({
-                slug: item.slug, query: window.location.search + window.location.hash,
-              })}
+              onNavigate={() => openProject(item.slug)}
             >
               <Cover item={item} order={offset + index} shape={shape} />
               <div className={styles.caption}>
