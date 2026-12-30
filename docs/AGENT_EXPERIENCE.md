@@ -267,3 +267,15 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi** — mijoz narxni ko‘rishga kirishida tarmoq ro‘yxatida bosh sahifa skripti va `/?_rsc` so‘rovlari paydo bo‘ladi.
 - **Saboq** — dastlabki HTMLdagi skriptlarni brauzer keyinroq so‘ragan fayllardan alohida tekshiring. Umumiy 404 sahifasidagi Link bosh sahifa JavaScript to‘plamiga bog‘langan edi. 404 alohida mijoz komponentiga o‘tkazilgach, bu skript dastlabki HTMLdan chiqdi. Logotip va xizmat namunalari havolalarida `prefetch={false}` brauzerning keraksiz sahifalarni yuklashini to‘xtatdi.
 - **Dalil** — mahalliy Lighthouse’da Narxlarda 65 ta so‘rov 56 taga, logotip sahifasida 62 ta so‘rov 43 taga tushdi. `tests/header-navigation.spec.ts` narxlar va xizmatga to‘g‘ridan-to‘g‘ri kirishda bu so‘rovlarni tekshiradi.
+
+### 2026-12-30 — Yopiq va ochiq menyularni alohida sinash
+
+- **Belgi** — JavaScript o‘chirilgan mobil sinovda `[data-site-header] summary` ikkita elementni topadi. Chromium ba’zan yopiq `details` ichidagi havolalar uchun ham musbat o‘lcham qaytaradi.
+- **Saboq** — ko‘rinadigan bosh menyu yagona ekanini tekshiring. Skriptsiz havolalarni `noscript details` orqali ochib, yakuniy manzilni ham tasdiqlang. Xizmatlar menyusini ochib, uning havolalarini alohida sinang.
+- **Dalil** — `tests/header-navigation.spec.ts` dagi skriptsiz brauzer sinovi narxlar, xizmat savollari va `/aloqa` manzilini qamraydi. Desktop sinovi xizmat menyusida klaviatura, Escape, sichqoncha va logotip sahifasiga o‘tishni tekshiradi.
+
+### 2026-12-30 — Ovozli fikrni brauzerda va sahifa ichida tinglash
+
+- **Belgi** — Playwright sahifa yuklangan zahoti «Tinglash»ni bosgach, `#audio .review-audio audio` topilmaydi. Brauzer manzili MP3 fayliga almashgan bo‘lishi mumkin.
+- **Saboq** — sharhlar bo‘limi ishga tushguncha havola yozuvni bevosita ochadi. Skriptsiz sinovda uchala MP3 havolasining ko‘rinishini va fayldan so‘ralgan baytlarni tekshiring. Sahifa ichidagi pleyer uchun shu bo‘limdagi muqova faollashishini kuting. OGG yuklanmasa tanlangan MP3 aynan shu yozuvga tegishli bo‘lib, ijro vaqti o‘sishini tekshiring.
+- **Dalil** — GitHub Actions `52794079146`, Playwright yozuvida birinchi bosishdan keyin brauzer `/audio/sevara-holmanova.mp3` faylini ochgan. `tests/p0-p1-regression.spec.ts` da ikkala holat mahalliy Chromium sinovidan o‘tdi.

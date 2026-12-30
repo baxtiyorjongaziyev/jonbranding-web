@@ -281,8 +281,15 @@ test.describe('navigation before scripts run', () => {
     const faq = page.locator('details[name="service-faq"]').first();
     await faq.locator('summary').click();
     await expect(faq.locator('div')).toBeVisible();
-    await page.locator('[data-site-header] summary').click();
-    await page.locator('[data-site-header] details a[href="/aloqa"]').click();
+    // The desktop service disclosure also has a summary in the HTML. With
+    // scripting disabled, only the fallback navigation should be visible.
+    const header = page.locator('[data-site-header]');
+    await expect(header.locator('summary:visible')).toHaveCount(1);
+    const navigation = header.locator('noscript details');
+    await expect(navigation.locator('summary')).toHaveText('Asosiy menyu');
+    await navigation.locator('summary').click();
+    await navigation.locator('a[href="/aloqa"]').click();
+    await expect(page).toHaveURL(/\/aloqa$/);
     await expect(page.locator('main h1')).toBeVisible();
   });
 });
