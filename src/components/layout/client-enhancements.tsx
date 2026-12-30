@@ -106,7 +106,7 @@ export default function ClientEnhancements({
   const pathnameWithoutLocale = pathname.replace(/^\/(uz|ru|en|zh)(?=\/|$)/, '') || '/';
   // The homepage already renders these controls with its initial content.
   const isHome = pathnameWithoutLocale === '/';
-  const isShowcaseList = /^\/(?:otzivlar|portfolio)\/?$/.test(pathnameWithoutLocale);
+  const isShowcaseList = /^\/(?:otzivlar|portfolio(?:\/[^/]+)?)\/?$/.test(pathnameWithoutLocale);
   // Taqdimot sahifasi: chat widget, popup va mobil nav slaydlar ustiga
   // tushib, ekran ulashuvda ko'rinib qoladi.
   const isDeck = pathnameWithoutLocale === '/credentials' || pathnameWithoutLocale.startsWith('/credentials/');

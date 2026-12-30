@@ -474,15 +474,37 @@ test.describe('Mobile project comparisons', () => {
     await page.goto(`${baseUrl}/#oldin-keyin`, { waitUntil: 'domcontentloaded' });
     const section = page.locator('#do-posle');
     const picker = section.locator('.ba-picker button');
-    await expect(picker.last()).toBeInViewport();
-    await picker.last().tap();
+    // Locator taps may auto-scroll an already visible button and move the
+    // comparison beneath the consent banner. Use actual viewport coordinates.
+    const tap = async (index: number) => {
+      const button = picker.nth(index);
+      await expect(button).toBeEnabled();
+      await expect(button).toBeInViewport({ ratio: 1 });
+      await expect.poll(() => button.evaluate(async element => {
+        const start = element.getBoundingClientRect();
+        await new Promise(requestAnimationFrame);
+        const r = element.getBoundingClientRect();
+        return Math.abs(start.top - r.top) < 1 &&
+          element.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+      })).toBe(true);
+      const box = await button.boundingBox();
+      if (!box) throw new Error('Missing comparison control');
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    };
+    await tap(1);
     const tabs = section.locator('[role="tab"]');
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-    await picker.first().tap();
+    await tap(0);
     await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
 
     const frame = section.locator('.ba-frame').first();
     await expect(frame).toBeInViewport({ ratio: 0.9 });
+    await expect.poll(() => frame.evaluate(element => {
+      const r = element.getBoundingClientRect();
+      return [.8, .5, .2].every(x =>
+        element.contains(document.elementFromPoint(r.left + r.width * x, r.top + r.height / 2)));
+    })).toBe(true);
     const rect = await frame.boundingBox();
     if (!rect) throw new Error('Missing comparison artwork');
     const input = await page.context().newCDPSession(page);

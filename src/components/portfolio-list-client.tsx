@@ -8,6 +8,7 @@ import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { caseBrandName, caseCategoryLabel } from '@/lib/case-naming';
 import type { PortfolioCard } from '@/lib/portfolio-card';
 import { WorkLogoMotion } from '@/components/atelier/work-logo';
+import { usePortfolioNavigation } from './portfolio-navigation';
 import styles from './portfolio-list-client.module.css';
 
 type Filter = PortfolioCard['category'] | 'all';
@@ -126,6 +127,7 @@ function Consultation({ copy, position }: { copy: Copy; position: 'grid' | 'end'
 }
 
 export default function PortfolioListClient({ projects, lang, dictionary: copy }: Props) {
+  const navigation = usePortfolioNavigation();
   const [selected, setSelected] = useState('all');
   const filters: Filter[] = ['all', ...categories.filter((key) => projects.some((p) => p.category === key))];
   const active = filters.find((key) => key === selected) ?? 'all';
@@ -170,6 +172,9 @@ export default function PortfolioListClient({ projects, lang, dictionary: copy }
               data-shape={shape}
               href={getLocalizedPath(lang, `/portfolio/${encodeURIComponent(item.slug)}`)}
               prefetch={false}
+              onNavigate={() => navigation?.remember({
+                slug: item.slug, query: window.location.search + window.location.hash,
+              })}
             >
               <Cover item={item} order={offset + index} shape={shape} />
               <div className={styles.caption}>

@@ -641,6 +641,13 @@
       }
     ]
   },
+  "portfolio": {
+    "backBtn": "Back to portfolio",
+    "resultsTitle": "Project results",
+    "galleryTitle": "Project gallery",
+    "prevImage": "Previous image",
+    "nextImage": "Next image"
+  },
   "beforeAfter": {
     "previous": "Previous project",
     "next": "Next project",

@@ -88,3 +88,67 @@ test('changing size, reloading and going Back retain the selected category', asy
   await expect(page).toHaveURL(/portfolio\?utm_source=portfolio-qa$/);
   await expect(page.locator('[data-portfolio-cta="end"] button')).toBeAttached();
 });
+
+test('a case can be reviewed by keyboard, then the consultation can be opened', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 790 });
+  await page.goto('/portfolio/savod', { waitUntil: 'domcontentloaded' });
+  const cover = page.locator('[data-case-cover]');
+  await expect(cover).toBeInViewport({ ratio: 0.8 });
+  await expect(page.locator('[data-home-actions]')).toBeAttached();
+  await expect.poll(() => cover.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const viewer = page.locator('[data-case-viewer]');
+  await cover.focus();
+  await page.keyboard.press('Enter');
+  await expect(viewer).toBeVisible();
+  const image = viewer.locator('img');
+  const original = await image.getAttribute('src');
+  await page.keyboard.press('ArrowRight');
+  await expect(image).not.toHaveAttribute('src', original!);
+  await page.keyboard.press('ArrowLeft');
+  await expect(image).toHaveAttribute('src', original!);
+  await page.keyboard.press('Escape');
+  await expect(viewer).toBeHidden();
+  await expect(cover).toBeFocused();
+  const gallery = page.locator('[data-case-gallery] a').first();
+  await gallery.click();
+  await expect(viewer).toBeVisible();
+  await expect(image).not.toHaveAttribute('src', original!);
+  await page.keyboard.press('Escape');
+  await expect(gallery).toBeFocused();
+  await page.locator('[data-case-cta]').click();
+  await expect(page.locator('[role="dialog"]:visible').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+});
+
+test('a case return link restores the chosen filter without adding parameters to the case', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/portfolio?utm_source=portfolio-qa', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('[data-home-actions]')).toBeAttached();
+  const select = page.locator('[data-work-filter] select');
+  const category = await select.locator('option').nth(1).getAttribute('value');
+  await select.selectOption(category!);
+  const first = page.locator(cards).first();
+  const detail = await first.getAttribute('href');
+  await first.click();
+  await expect(page).toHaveURL(url => url.pathname === detail && !url.search);
+  const back = page.locator('.portfolio-detail a[href*="/portfolio"]').first();
+  await expect(back).toHaveAttribute('href', '/portfolio?utm_source=portfolio-qa&category=' + category);
+  await back.click();
+  await expect(select).toHaveValue(category!);
+  await expect(first).toHaveAttribute('href', detail!);
+});
+
+test('on a short landscape screen the case artwork remains reachable above consent', async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.goto('/portfolio/savod', { waitUntil: 'domcontentloaded' });
+  // Cookie settings mount with deferred page enhancements after hydration.
+  await expect(page.locator('[data-cookie-consent-banner]')).toBeVisible({ timeout: 15_000 });
+  const art = page.locator('[data-case-cover]');
+  await expect.poll(() => art.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    const bottom = document.querySelector('[data-cookie-consent-banner]')!.getBoundingClientRect().top;
+    const limit = Math.min(r.bottom, bottom, innerHeight);
+    const overlap = (limit - r.top) / r.height;
+    return overlap >= .99 && el.contains(document.elementFromPoint(r.left + r.width / 2, limit - 6));
+  })).toBe(true);
+});

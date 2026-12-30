@@ -641,6 +641,13 @@
       }
     ]
   },
+  "portfolio": {
+    "backBtn": "Portfolioga qaytish",
+    "resultsTitle": "Loyiha natijalari",
+    "galleryTitle": "Loyiha rasmlari",
+    "prevImage": "Oldingi rasm",
+    "nextImage": "Keyingi rasm"
+  },
   "beforeAfter": {
     "previous": "Oldingi loyiha",
     "next": "Keyingi loyiha",

@@ -641,6 +641,13 @@
       }
     ]
   },
+  "portfolio": {
+    "backBtn": "返回作品集",
+    "resultsTitle": "项目成果",
+    "galleryTitle": "项目图库",
+    "prevImage": "上一张图片",
+    "nextImage": "下一张图片"
+  },
   "beforeAfter": {
     "previous": "上一个项目",
     "next": "下一个项目",

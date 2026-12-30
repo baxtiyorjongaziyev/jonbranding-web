@@ -1,6 +1,6 @@
 # Jon Branding · vizual tizim 1.0
 
-Bu birinchi taklif. Qo‘llanish sohasi — Portfolio ro‘yxati. Bosh sahifa, loyiha ichki sahifalari va mijozlarning logotiplari o‘zgarmaydi.
+Bu birinchi taklif. Qo‘llanish sohasi — Portfolio ro‘yxati va loyiha sahifalari. Mijozlarning logotiplari va asosiy sahifaning ko‘rinishi saqlanadi.
 
 ## Logotip va kompozitsiya
 
@@ -44,8 +44,25 @@ Ba’zi taqdimotlarda xizmat belgisi yoki mahsulot sarlavha ostida qolgan. `src/
 
 Toifalar `dictionary.atelier.gallery_filters` dan olinadi. Nomi va havola tilda mos bo‘lsin. `?category=packaging` kabi manzillar ishlaydi. Filtrni almashtirish UTM parametrlarini saqlaydi. Maslahat tugmasi `portfolio_list` manbasi bilan avvalgi oynani ochadi.
 
+## Ichki sahifa
+
+Asosiy rasm va galereya Studio’dagi ketma-ketlikda qoladi. Rasmga tegib katta ko‘rinishni oching. Oldinga va orqaga tugmalari, klaviatura strelkalari va yon tomonga surish ishlaydi. Escape oynani yopadi. Birinchi kadr asl muqova, qolganlari galereya rasmlari. Mahalliy WebP bevosita uzatiladi.
+
+`fetchComparisons` faqat e’lon qilingan, yashirilmagan taqqoslovlarni qaytaradi. Bir xil loyiha manzilidagi juftliklar loyiha ichida ko‘rinadi. Bitta taqqoslovga tanlov menyusi kerak emas. Qadoq va logotip alohida bo‘lganda ikkisini ham tanlash mumkin. Materialni boshqa brend nomiga qarab taxminiy bog‘lamang.
+
+Sarlavha, tugmalar va galereya matni `portfolio`, `beforeAfter` va `salesFlow` bo‘limlarida. Maslahat oynasi qaysi loyihadan ochilgani saqlanadi.
+
+## Dizayner uchun to‘plam
+
+2026-12-30 dagi `JON-1.0.zip` alohida mahalliy tarqatma. Arxivni to‘liq ochib, `JON/Boshlash.html` faylidan boshlang. Sayt kodi ishlashi uchun bu arxiv talab qilinmaydi.
+
+- `identity/JON-Asoslar.svg` va `identity/JON-Interfeys.svg` varaqlaridagi matnlar va guruhlar tahrirlanadi. Grafik dasturda ishlashdan oldin `identity/JON-Branding/Fonts/Desktop` jildidagi shriftlarni o‘rnating.
+- `identity/JON-Branding/UI/Tizim.html` orqali holatlar va kod namunalarini tekshiring. Shu jilddagi `jon.css` repo uslubi bilan bir xil bo‘lishi kerak. Ranglar, masofa yoki boshqa qiymat o‘zgarsa, tarqatma va `tokens.json` fayllarini ham yangilang.
+- `portfolio/Ishlar.html` va `portfolio/Portfolio.html` mahalliy ko‘rib chiqish nusxalari. Yangi loyiha ma’lumotlari va tasvirlarini Studio’da boshqaring. Nusxadagi tashqi havolalar jonli saytga olib boradi.
+
 ## Tekshirish
 
 - `src/components/portfolio-list-client.test.tsx` filtrlar, havolalar, tartib, muqova tanlovi va maslahat oynasini tekshiradi.
-- `tests/portfolio-gallery.spec.ts` kichik ekran, boshqa til, JavaScript o‘chirilgandagi holat, sahifaga qaytish va oynani kengaytirishni tekshiradi.
+- `src/components/portfolio-detail-client.test.tsx` muqova, loyiha matnlari, taqqoslash va maslahat manbasini tekshiradi.
+- `tests/portfolio-gallery.spec.ts` kichik ekran, boshqa til, JavaScript o‘chirilgandagi holat, filtrga qaytish, yotiq ekranda rasmning ko‘rinishi, klaviatura va suratlarni kattalashtirishni tekshiradi.
 - Yangi rasm joylashtirilganda tasvir va bosish maydonini 320, 375, 768 va 1280 px da, cookie tanlovi ochiq turganda ham tekshiring.

@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import '../../home.css';
-import '@/styles/jon.css';
 import { fetchPortfolioList } from '@/lib/data/portfolio';
 import { portfolioCard } from '@/lib/portfolio-card';
 import { getDictionary, type Locale } from '@/lib/dictionaries';

@@ -111,7 +111,7 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
   // Taqdimot sahifalarida sayt menyusi slaydlar ustiga tushib qoladi.
   if (pathnameWithoutLocale === '/pro-preview' || pathnameWithoutLocale === '/credentials' || pathnameWithoutLocale.startsWith('/credentials/')) return null;
 
-  const isShowcase = pathnameWithoutLocale === '/' || /^\/(?:otzivlar|portfolio)\/?$/.test(pathnameWithoutLocale);
+  const isShowcase = pathnameWithoutLocale === '/' || /^\/(?:otzivlar|portfolio(?:\/[^/]+)?)\/?$/.test(pathnameWithoutLocale);
   const isAvansPage = pathnameWithoutLocale === '/avans';
   const isDarkPage = isAvansPage && isSystemDark;
 

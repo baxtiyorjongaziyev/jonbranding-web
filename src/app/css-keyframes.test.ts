@@ -14,6 +14,7 @@ const STYLESHEETS: Record<string, string> = {
   'app/home.css': readFileSync('src/app/home.css', 'utf8'),
   'styles/jon.css': readFileSync('src/styles/jon.css', 'utf8'),
   'components/portfolio-list-client.module.css': readFileSync('src/components/portfolio-list-client.module.css', 'utf8'),
+  'components/portfolio-detail-client.module.css': readFileSync('src/components/portfolio-detail-client.module.css', 'utf8'),
   'components/atelier/work-logo.module.css': readFileSync('src/components/atelier/work-logo.module.css', 'utf8'),
   'app/atelier.css': readFileSync('src/app/atelier.css', 'utf8'),
   'app/[lang]/pro-preview/pro-preview.module.css': readFileSync('src/app/[lang]/pro-preview/pro-preview.module.css', 'utf8'),
