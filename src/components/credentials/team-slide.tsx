@@ -5,11 +5,13 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Display, rise, Slide } from '@/components/credentials/deck';
 import TeamGrid from '@/components/team/team-grid';
-import { FOUNDER, TEAM_COPY, experienceLabel, teamLocale, teamPortrait } from '@/lib/team';
+import { TEAM_COPY, experienceLabel, teamLocale, teamPortrait } from '@/lib/team';
+import type { TeamData } from '@/lib/data/team';
 
-const TeamSlide: FC<{ lang: string }> = ({ lang }) => {
+const TeamSlide: FC<{ lang: string; team: TeamData }> = ({ lang, team }) => {
   const locale = teamLocale(lang);
   const copy = TEAM_COPY[locale];
+  const { founder } = team;
   return (
     <Slide bg="#fff">
       <Display>{copy.title}</Display>
@@ -20,19 +22,19 @@ const TeamSlide: FC<{ lang: string }> = ({ lang }) => {
         <div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[var(--at-bg-2)]">
             <Image
-              src={teamPortrait(FOUNDER.id)}
-              alt={`${FOUNDER.name} — ${FOUNDER.role[locale]}`}
+              src={founder.photo ?? teamPortrait(founder.id)}
+              alt={`${founder.name} — ${founder.role[locale]}`}
               fill
               unoptimized
               loading="eager"
               className="object-cover object-top"
             />
           </div>
-          <h3 className="mt-4 text-2xl font-semibold leading-tight text-[var(--at-ink)]">{FOUNDER.name}</h3>
-          <p className="mt-1 text-base text-[var(--at-ink-2)]">{FOUNDER.role[locale]}</p>
-          <p className="mt-1 text-sm tabular-nums text-[var(--at-muted)]">{experienceLabel(FOUNDER.years, locale)}</p>
+          <h3 className="mt-4 text-2xl font-semibold leading-tight text-[var(--at-ink)]">{founder.name}</h3>
+          <p className="mt-1 text-base text-[var(--at-ink-2)]">{founder.role[locale]}</p>
+          <p className="mt-1 text-sm tabular-nums text-[var(--at-muted)]">{experienceLabel(founder.years, locale)}</p>
         </div>
-        <TeamGrid lang={lang} eager />
+        <TeamGrid lang={lang} members={team.members} eager />
       </motion.div>
     </Slide>
   );

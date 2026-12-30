@@ -53,6 +53,14 @@ Video yoki audioni o‘zgartirish uchun fayl maydonidan foydalaning. Yangi fayl 
 
 Sayt uchun ochiq bo‘lgan rasmlar va sharhlardan foydalaning. Ariza, telefon raqami, CRM ma’lumoti va shaxsiy yozishmalarni Sanity'dagi ochiq hujjatga joylamang.
 
+## Jamoa va patent guvohnomalari
+
+**Jamoa a’zosi** bo‘limida ism, lavozim, tajriba yili va 4:5 portret bor. Bitta kishiga **Asoschi** belgisini qo‘ying. **Patent guvohnomasi** bo‘limida guvohnoma raqami, brend, egasi, sanalar, sinflar va belgi tasviri bor. Egasining to‘liq F.I.Sh. yozilmaydi.
+
+Har bir bo‘limda birinchi nashr paytida hamma yozuvni birga **Publish** qiling. Bitta yozuv e’lon qilinishi bilan sayt faqat Studio ro‘yxatini ko‘rsatadi. Bo‘lim bo‘sh bo‘lsa, saytdagi avvalgi ro‘yxat chiqadi.
+
+Patent sahifalaridagi guvohnoma soni va eng tez muddat shu ro‘yxatdan hisoblanadi. Xizmat matnida shu sonli satrni Studio’da o‘zingiz tahrirlasangiz, u satr endi avtomatik yangilanmaydi.
+
 ## Narxlar va xizmatlar
 
 **Xizmatlar va paketlar** bo‘limida 13 ta xizmat, patent uchun qo‘shimcha sinf va 4 ta paket bor. Kerakli qatorni oching, summani butun so‘mda kiriting. Paket tarkibi avvalgidek qoladi. Sayt alohida xizmatlar yig‘indisi va mijoz tejaydigan summani o‘zi hisoblaydi. Yig‘indiga teng yoki undan qimmat paketni Studio e’lon qilishga ruxsat bermaydi.

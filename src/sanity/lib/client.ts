@@ -10,6 +10,8 @@ export const SANITY_TAGS = {
   testimonials: 'sanity:testimonials',
   comparisons: 'sanity:comparisons',
   brands: 'sanity:brands',
+  team: 'sanity:team',
+  certificates: 'sanity:certificates',
   post: 'sanity:post',
   settings: 'sanity:settings',
   home: 'sanity:home',

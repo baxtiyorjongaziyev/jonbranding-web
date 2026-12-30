@@ -7,7 +7,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import CertificateCard from '@/components/credentials/certificate-card';
 import TeamSlide from '@/components/credentials/team-slide';
 import { TEAM_COPY, teamLocale } from '@/lib/team';
-import { PATENT_CERTIFICATES, certificateDays } from '@/lib/patent-certificates';
+import { certificateStats, type PatentCertificate } from '@/lib/patent-certificates';
+import type { TeamData } from '@/lib/data/team';
 import { Deck, type DeckSlide, Display, Eyebrow, INK, mono, nums, rise, serif, Slide, stagger } from '@/components/credentials/deck';
 import { clientsLabel, projectsLabel, yearsLabel } from '@/lib/company-facts';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
@@ -51,6 +52,8 @@ type Props = {
   sales: CredentialsSales;
   copy: CredentialsCopy;
   lang: string;
+  team: TeamData;
+  certificates: PatentCertificate[];
 };
 
 function CaseImageRotator({
@@ -149,15 +152,15 @@ function CaseImageRotator({
   );
 }
 
-export default function CredentialsClient({ cases, quotes, logos, sales, copy, lang }: Props) {
+export default function CredentialsClient({ cases, quotes, logos, sales, copy, lang, team, certificates }: Props) {
   const contacts = useSiteContacts();
   const [modalOpen, setModalOpen] = useState(false);
   const [presetService, setPresetService] = useState(sales.notSure);
   const [zoomedCert, setZoomedCert] = useState<number | null>(null);
   const [certSwipeX, setCertSwipeX] = useState<number | null>(null);
 
-  const patentWithLogo = PATENT_CERTIFICATES.filter((cert) => cert.logo);
-  const fastestDays = Math.min(...PATENT_CERTIFICATES.map(certificateDays));
+  const patentWithLogo = certificates.filter((cert) => cert.logo);
+  const fastestDays = certificateStats(certificates).fastest;
   const openModal = useCallback((service: string) => {
     setPresetService(service);
     setModalOpen(true);
@@ -217,7 +220,7 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
   slides.push({
     id: 'jamoa',
     label: TEAM_COPY[teamLocale(lang)].title,
-    render: () => <TeamSlide lang={lang} />,
+    render: () => <TeamSlide lang={lang} team={team} />,
   });
 
   if (logos.length > 0) {
@@ -410,12 +413,12 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
         </Eyebrow>
         <Display light>
           {lang === 'ru'
-            ? `${PATENT_CERTIFICATES.length} брендов — официально защищены`
+            ? `${certificates.length} брендов — официально защищены`
             : lang === 'en'
-            ? `${PATENT_CERTIFICATES.length} Brands — Officially Protected`
+            ? `${certificates.length} Brands — Officially Protected`
             : lang === 'zh'
-            ? `${PATENT_CERTIFICATES.length} 个品牌 — 获得正式法律保护`
-            : `${PATENT_CERTIFICATES.length} ta brend — rasman davlat himoyasida`}
+            ? `${certificates.length} 个品牌 — 获得正式法律保护`
+            : `${certificates.length} ta brend — rasman davlat himoyasida`}
         </Display>
         <motion.p
           variants={rise}
@@ -434,7 +437,7 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
         <motion.div variants={rise} className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
           {[
             [
-              `${PATENT_CERTIFICATES.length} ta`,
+              `${certificates.length} ta`,
               lang === 'ru' ? 'Свидетельств получено' : lang === 'en' ? 'Certificates granted' : 'Guvohnoma olib berildi',
             ],
             [

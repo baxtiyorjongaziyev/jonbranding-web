@@ -1,6 +1,5 @@
 import type { ServicePageContent } from '@/components/service-landing/types';
 import { ALL_SERVICES, FAQS } from '@/lib/sales-content';
-import { certificateDays, PATENT_CERTIFICATES } from '@/lib/patent-certificates';
 import { quoteFrom } from './quotes';
 
 /**
@@ -11,7 +10,6 @@ import { quoteFrom } from './quotes';
 const check = ALL_SERVICES.find((s) => s.id === 'trademark-search')!;
 const standard = ALL_SERVICES.find((s) => s.id === 'trademark-standard')!;
 const express = ALL_SERVICES.find((s) => s.id === 'trademark-express')!;
-const fastest = Math.min(...PATENT_CERTIFICATES.map(certificateDays));
 
 export const PATENT_PAGE: ServicePageContent = {
   source: 'patent_page',
@@ -27,7 +25,7 @@ export const PATENT_PAGE: ServicePageContent = {
     title: 'Nomingiz qog‘ozda sizniki bo‘lmasa — u sizniki emas',
     lead: 'Brend nomi va logotipini tovar belgisi sifatida ro‘yxatdan o‘tkazamiz: tekshiruvdan guvohnomagacha. Idorama-idora yurmaysiz — hujjat, yozishma va kuzatuv bizda.',
     format: 'Tekshiruv → talabnoma → ekspertiza → guvohnoma',
-    note: `2025–2026 yillarda mijozlarimizga ${PATENT_CERTIFICATES.length} ta guvohnoma olib berdik. Eng tez natija — ${fastest} kun.`,
+    note: `2025–2026 yillarda mijozlarimizga {certCount} ta guvohnoma olib berdik. Eng tez natija — {fastestDays} kun.`,
     primaryCta: 'Nomimni tekshirish',
   },
 
@@ -77,7 +75,7 @@ export const PATENT_PAGE: ServicePageContent = {
         title: `${express.name} — ${express.price} so‘m`,
         subtitle: `Muddat: ${express.duration}`,
         details: express.deliverables,
-        result: `Rekordimiz — ${fastest} kun.`,
+        result: `Rekordimiz — {fastestDays} kun.`,
       },
       {
         title: 'Sinflar nima?',
@@ -93,7 +91,7 @@ export const PATENT_PAGE: ServicePageContent = {
   },
 
   proof: {
-    title: `${PATENT_CERTIFICATES.length} ta brend — rasman himoyada`,
+    title: `{certCount} ta brend — rasman himoyada`,
     lead: 'Oddiy tartibda real muddat odatda ~7 oy bo‘ldi. Quyida — guvohnoma olib bergan mijozlarimiz.',
     quotes: [quoteFrom('Zayan'), quoteFrom('Almaz'), quoteFrom('Velzo'), quoteFrom('Fidda')].filter(
       (q): q is NonNullable<typeof q> => q !== null
@@ -139,7 +137,7 @@ export const PATENT_PAGE: ServicePageContent = {
 
   faqs: [
     { q: 'Patent narxi qancha?', a: `Tekshiruv ${check.price} so‘m (1 sinf, har qo‘shimcha sinf ${check.addon?.price}). Ro‘yxatdan o‘tkazish: oddiy ${standard.price} so‘m, tezkor ${express.price} so‘m. Davlat bojlari narxga kirmaydi va alohida to‘lanadi.` },
-    { q: 'Qancha vaqt oladi?', a: `Oddiy tartibda ~${standard.duration} (mijozlarimizda odatda 6,7–7,4 oy bo‘ldi). Tezkor tartibda ${express.duration}; eng tez natijamiz ${fastest} kun.` },
+    { q: 'Qancha vaqt oladi?', a: `Oddiy tartibda ~${standard.duration} (mijozlarimizda odatda 6,7–7,4 oy bo‘ldi). Tezkor tartibda ${express.duration}; eng tez natijamiz {fastestDays} kun.` },
     FAQS[4],
     { q: 'Patent markazi bilan qanday ishlaysiz?', a: 'Biz davlat idorasi emasmiz — JON Branding xususiy patent xizmati. Talabnomani Adliya vazirligiga topshiramiz, ekspertizani Intellektual mulk markazi (patent markazi) o‘tkazadi. Siz idorama-idora yurmaysiz: hujjat, sinflar va yozishmalarni boshidan oxirigacha biz yuritamiz.' },
     { q: 'Guvohnoma qancha muddat amal qiladi?', a: 'Talabnoma topshirilgan kundan boshlab 10 yil. Keyin yana 10 yilga uzaytirish mumkin.' },

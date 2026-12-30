@@ -7,12 +7,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import CertificateCard from '@/components/credentials/certificate-card';
 import { Deck, type DeckSlide, Display, Eyebrow, INK, mono, nums, rise, serif, Slide } from '@/components/credentials/deck';
-import { certificateDays, formatCertDate, PATENT_CERTIFICATES } from '@/lib/patent-certificates';
+import { certificateDays, formatCertDate, type PatentCertificate } from '@/lib/patent-certificates';
 
 const SERVICE = 'Patent';
-const withLogo = PATENT_CERTIFICATES.filter((cert) => cert.logo);
-const fastest = [...PATENT_CERTIFICATES].sort((a, b) => certificateDays(a) - certificateDays(b))[0];
-const byDuration = [...PATENT_CERTIFICATES].sort((a, b) => certificateDays(a) - certificateDays(b));
 
 function Point({ title, children, light }: { title: string; children: React.ReactNode; light?: boolean }) {
   return (
@@ -27,7 +24,10 @@ function Point({ title, children, light }: { title: string; children: React.Reac
   );
 }
 
-export default function PatentClient() {
+export default function PatentClient({ certificates }: { certificates: PatentCertificate[] }) {
+  const withLogo = certificates.filter((cert) => cert.logo);
+  const byDuration = [...certificates].sort((a, b) => certificateDays(a) - certificateDays(b));
+  const fastest = byDuration[0];
   const contacts = useSiteContacts();
   const [modalOpen, setModalOpen] = useState(false);
   const openModal = useCallback(() => setModalOpen(true), []);
@@ -49,7 +49,7 @@ export default function PatentClient() {
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [zoomed]);
+  }, [zoomed, withLogo.length]);
 
   const slides: DeckSlide[] = [
     {
@@ -67,7 +67,7 @@ export default function PatentClient() {
           </motion.p>
           <motion.div variants={rise} className="mt-14 flex flex-wrap gap-x-14 gap-y-7">
             {[
-              [String(PATENT_CERTIFICATES.length), 'guvohnoma olib berdik'],
+              [String(certificates.length), 'guvohnoma olib berdik'],
               [`${certificateDays(fastest)} kun`, 'eng tez natija'],
               ['10 yil', 'himoya muddati'],
             ].map(([value, label]) => (
@@ -235,7 +235,7 @@ export default function PatentClient() {
       render: () => (
         <Slide>
           <Eyebrow>2025–2026 · haqiqiy guvohnomalar</Eyebrow>
-          <Display>{PATENT_CERTIFICATES.length} ta brend — rasman himoyada</Display>
+          <Display>{certificates.length} ta brend — rasman himoyada</Display>
           <motion.ul variants={rise} className="mt-10 grid gap-x-10 sm:grid-cols-2">
             {byDuration.map((cert) => (
               <li key={cert.number} className="cred-row grid grid-cols-[1fr_auto] items-baseline gap-4 border-t py-3" style={{ borderColor: 'rgba(11,11,12,.12)' }}>

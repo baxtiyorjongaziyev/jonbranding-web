@@ -1,5 +1,6 @@
 import type { ServicePageContent } from '@/components/service-landing/types';
 import type { Locale } from '@/lib/i18n/locale';
+import { certificateStats, PATENT_CERTIFICATES } from '@/lib/patent-certificates';
 import { buildServiceFaqs } from '@/components/service-landing/localized-service-facts';
 import ruDictionary from '@/locales/ru.json';
 import uzDictionary from '@/locales/uz.json';
@@ -93,15 +94,24 @@ const LOCALIZED_PAGES: Record<Exclude<Locale, 'uz'>, Record<ServicePageKey, Serv
 };
 
 const pages = new Map<string, ServicePageContent>();
+const REPO_STATS = certificateStats(PATENT_CERTIFICATES);
+
+/** Patent sahifasidagi {certCount} va {fastestDays} — guvohnomalar ro'yxatidan. */
+function fillCertificateTokens(page: ServicePageContent, stats: typeof REPO_STATS): ServicePageContent {
+  return JSON.parse(JSON.stringify(page)
+    .replaceAll('{certCount}', String(stats.count))
+    .replaceAll('{fastestDays}', String(stats.fastest)));
+}
 
 /** Til bo'yicha xizmat sahifasi mazmuni. Noma'lum til — o'zbekcha (asosiy manba). */
-export function getServicePage(lang: string, key: ServicePageKey): ServicePageContent {
+export function getServicePage(lang: string, key: ServicePageKey, stats = REPO_STATS): ServicePageContent {
   const locale = lang === 'ru' || lang === 'en' || lang === 'zh' ? lang : 'uz';
-  const id = locale + '/' + key;
+  const id = key === 'patent' ? `${locale}/${key}/${stats.count}/${stats.fastest}` : `${locale}/${key}`;
   const existing = pages.get(id);
   if (existing) return existing;
   const source = locale === 'uz' ? UZ_PAGES[key] : LOCALIZED_PAGES[locale][key];
-  const content = publishLanding(source, key, locale);
+  // Sonlar Studio tahriridan oldin qo'yiladi: tahrir to'ldirilgan matn bilan solishtiriladi.
+  const content = publishLanding(key === 'patent' ? fillCertificateTokens(source, stats) : source, key, locale);
   pages.set(id, content);
   return content;
 }
