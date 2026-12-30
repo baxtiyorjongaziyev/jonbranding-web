@@ -52,13 +52,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title: titles[safeLang],
       description: descs[safeLang],
       url: canonical,
-      images: [{ url: '/images/cms/og-image.jpeg', width: 1200, height: 630 }],
+      images: [{ url: '/images/share.jpg', width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: titles[safeLang],
       description: descs[safeLang],
-      images: ['/images/cms/og-image.jpeg'],
+      images: ['/images/share.jpg'],
     },
   };
 }

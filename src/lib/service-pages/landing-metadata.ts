@@ -4,7 +4,7 @@ import { pageTitle } from '@/lib/seo';
 
 type LandingMeta = { title: string; description: string; keywords?: string | string[] };
 
-const OG_IMAGE = '/images/cms/og-image.jpeg';
+const OG_IMAGE = '/images/share.jpg';
 
 /** Oddiy landing sahifalar (POSM, car-wrap) uchun umumiy metadata: hreflang, OG, Twitter. */
 export function toLandingLocale(lang: string): Locale {

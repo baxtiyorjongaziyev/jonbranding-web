@@ -27,8 +27,8 @@ export async function generateMetadata(props: TermsPageProps): Promise<Metadata>
     title: pageTitle(titles[safeLang] || titles.uz),
     description: descs[safeLang] || descs.uz,
     alternates,
-    openGraph: { title: titles[safeLang], description: descs[safeLang], url: alternates.canonical, images: [{ url: '/images/cms/og-image.jpeg', width: 1200, height: 630 }] },
-    twitter: { card: 'summary_large_image', title: titles[safeLang], description: descs[safeLang], images: ['/images/cms/og-image.jpeg'] },
+    openGraph: { title: titles[safeLang], description: descs[safeLang], url: alternates.canonical, images: [{ url: '/images/share.jpg', width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image', title: titles[safeLang], description: descs[safeLang], images: ['/images/share.jpg'] },
   };
 }
 

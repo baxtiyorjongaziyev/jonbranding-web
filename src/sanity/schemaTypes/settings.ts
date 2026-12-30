@@ -9,6 +9,10 @@ export const settings = defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'ogImage', title: 'Ulashish rasmi (1200×630)', type: 'image',
+      description: 'Sayt havolasi Telegram va ijtimoiy tarmoqlarda ulashilganda chiqadigan rasm. Bo‘sh bo‘lsa, saytdagi logo chiqadi.',
+    }),
+    defineField({
       name: 'phone', title: 'Telefon raqami', type: 'string', initialValue: DEFAULT_CONTACTS.phoneE164,
       description: 'Faqat agentlikning ommaviy raqamini mamlakat kodi bilan kiriting.',
       validation: rule => rule.custom(value => !value || !!contactPhone(value) || 'Telefon raqamini tekshiring.'),
