@@ -145,6 +145,10 @@
     "patent_calculator_desc": "Estimate your trademark cost in 30 seconds, free.",
     "packaging_design_simple": "Attractive packaging design that sells products on shelves.",
     "services_and_prices": "Services & Prices",
+    "home": "Home",
+    "navigation": "Main menu",
+    "reviews": "Client reviews",
+    "allServices": "All services",
     "prices": "Pricing",
     "services_and_prices_desc": "Build your package and get a price instantly.",
     "contact_by_phone": "Call",
@@ -641,6 +645,14 @@
       }
     ]
   },
+  "portfolio": {
+    "priceLink": "View pricing",
+    "backBtn": "Back to portfolio",
+    "resultsTitle": "Project results",
+    "galleryTitle": "Project gallery",
+    "prevImage": "Previous image",
+    "nextImage": "Next image"
+  },
   "beforeAfter": {
     "previous": "Previous project",
     "next": "Next project",
@@ -956,6 +968,8 @@
     "lead": {
       "header": "Book a free consultation",
       "namePlaceholder": "Your name",
+      "phoneLabel": "Phone number",
+      "more": "Project details (optional)",
       "phonePlaceholder": "+998 __ ___ __ __",
       "companyPlaceholder": "Company or brand (optional)",
       "commentPlaceholder": "Briefly: what would you like to do? (optional)",
@@ -2206,6 +2220,13 @@
     "android_instruction": "Open the browser menu ⋮ and choose ‘Install app’ or ‘Add to Home Screen’."
   },
   "salesFlow": {
+    "enquiryOptions": {
+      "naming": "Naming",
+      "logo": "Logo",
+      "patent": "Trademark",
+      "packaging": "Packaging design",
+      "consultation": "I need advice"
+    },
     "freeOffers": {
       "tooLong": "Use no more than {limit} characters.",
       "price": "0 UZS",
@@ -2476,6 +2497,9 @@
     "fromLabel": "Separately",
     "save": "You save",
     "payLabel": "Payment",
+    "jumpServices": "Service prices",
+    "jumpOffers": "Package prices",
+    "jumpBack": "Price list",
     "priceList": "Individual services",
     "accent": "prices",
     "unit": "M",

@@ -4,6 +4,7 @@ import { FC, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useScroll, useMotionValueEvent } from 'framer-motion';
+import { useSiteContacts } from '@/components/site-contact-context';
 import { Logo } from '@/components/icons/logo';
 import { cn } from '@/lib/utils';
 import { trackEvent } from '@/lib/analytics';
@@ -12,6 +13,13 @@ import { MobileMenu } from './header-mobile-menu';
 import { useMainSiteOrigin } from '@/hooks/use-main-site-origin';
 
 type Dictionary = {
+  home: string;
+  navigation: string;
+  reviews: string;
+  allServices: string;
+  consultation_short: string;
+  brand_strategy: string;
+  brand_strategy_desc: string;
   portfolio: string;
   online_brief: string;
   founder: string;
@@ -54,6 +62,7 @@ type Dictionary = {
 
 const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dictionary }) => {
   const pathname = usePathname();
+  const contacts = useSiteContacts();
   const mainSiteOrigin = useMainSiteOrigin();
   const [visible, setVisible] = useState(true);
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -111,16 +120,20 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
   // Taqdimot sahifalarida sayt menyusi slaydlar ustiga tushib qoladi.
   if (pathnameWithoutLocale === '/pro-preview' || pathnameWithoutLocale === '/credentials' || pathnameWithoutLocale.startsWith('/credentials/')) return null;
 
-  const isShowcase = pathnameWithoutLocale === '/' || /^\/otzivlar\/?$/.test(pathnameWithoutLocale);
+  const isShowcase = pathnameWithoutLocale === '/' || /^\/(?:otzivlar|portfolio(?:\/[^/]+)?)\/?$/.test(pathnameWithoutLocale);
+  const isPricing = /^\/narxlar\/?$/.test(pathnameWithoutLocale);
   const isAvansPage = pathnameWithoutLocale === '/avans';
   const isDarkPage = isAvansPage && isSystemDark;
 
   const useDarkHeaderText = !isDarkPage;
 
+  const pricesHref = getLocalizedPath('/narxlar');
+  const servicesHref = getLocalizedPath('/xizmatlar');
   const navItems = [
     { href: getLocalizedPath('/portfolio'), label: dictionary.portfolio },
-    { href: getLocalizedPath('/haqimizda'), label: dictionary.about },
-    { href: getLocalizedPath('/aloqa'), label: dictionary.contacts },
+    { href: getLocalizedPath('/otzivlar'), label: dictionary.reviews },
+    { href: getLocalizedPath('/haqimizda'), label: dictionary.about, secondary: true },
+    { href: getLocalizedPath('/aloqa'), label: dictionary.contacts, secondary: true },
   ];
 
   const services = [
@@ -141,7 +154,11 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
     ...(dictionary.patent_calculator
       ? [{ title: dictionary.patent_calculator, href: getLocalizedPath('/xizmatlar/patent-kalkulyatori'), description: dictionary.patent_calculator_desc ?? '' }]
       : []),
-    { title: dictionary.services_and_prices, href: getLocalizedPath('/narxlar'), description: dictionary.services_and_prices_desc },
+    {
+      title: dictionary.brand_strategy,
+      href: getLocalizedPath(lang === 'uz' || lang === 'ru' ? '/brand-strategy' : '/narxlar#service-brand-strategy'),
+      description: dictionary.brand_strategy_desc,
+    },
   ];
 
   return (
@@ -164,12 +181,14 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
       )}
 
       <header
+        data-site-header=""
         data-home-header={isShowcase || undefined}
         className={cn(
-          'fixed left-0 right-0 z-50 flex flex-col items-center transition-transform duration-300 ease-out'
+          'fixed left-0 right-0 z-50 flex flex-col items-center transition-transform duration-300 ease-out',
+          isPricing && 'border-b border-[#E5E7EB] bg-white'
         )}
         style={{
-          top: visible
+          top: visible || isPricing
             ? !scrolled
               ? dictionary.urgencyBadge
                 ? 40
@@ -182,23 +201,37 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
         <div
           className={cn(
             'flex h-16 w-full items-center justify-between transition-[background-color,border-color,box-shadow,border-radius] duration-500',
-            isShowcase ? 'mx-auto max-w-[1320px] px-5 md:px-8 md:h-20' : scrolled
-              ? cn('mx-auto mt-3 max-w-[95%] rounded-full liquid-glass-header px-5 py-2 lg:max-w-6xl lg:px-7', isDarkPage && 'dark-glass')
+            isShowcase ? 'mx-auto max-w-[1320px] px-5 md:px-8 md:h-20' : scrolled && !isPricing
+              ? cn('mx-auto mt-3 max-w-[95%] rounded-full liquid-glass-header px-3 py-2 sm:px-5 lg:max-w-6xl lg:px-7', isDarkPage && 'dark-glass')
               : 'mx-auto max-w-[1240px] border-b border-transparent bg-transparent px-4 sm:px-6 lg:px-7'
           )}
           suppressHydrationWarning
         >
           <Link
             href={getLocalizedPath('/')}
-            prefetch={pathnameWithoutLocale === '/' ? false : null}
-            className="flex min-h-11 min-w-0 items-center shrink [&_img]:max-[360px]:h-5"
-            aria-label="Jon Branding - Bosh sahifa"
+            prefetch={false}
+            className="flex min-h-11 min-w-0 shrink items-center max-[380px]:[&_img]:h-5 max-[340px]:[&_img]:h-[17px]"
+            aria-label={dictionary.home}
           >
             <Logo isWhite={!useDarkHeaderText} />
           </Link>
 
+          <noscript>
+            <details className="relative text-sm font-semibold text-[#0A0B0E]">
+              <summary className="cursor-pointer py-3">{dictionary.navigation}</summary>
+              <nav aria-label={dictionary.navigation} className="absolute right-0 top-full grid max-h-[calc(100dvh-5rem)] w-[min(18rem,86vw)] overflow-y-auto border border-neutral-200 bg-white px-4 [&_a]:flex [&_a]:min-h-11 [&_a]:items-center">
+                <a href={pricesHref}>{dictionary.prices}</a>
+                <a href={servicesHref}>{dictionary.allServices}</a>
+                {navItems.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}
+                <a href={contacts.phoneHref}>{dictionary.contact_by_phone}</a>
+                <a href={contacts.telegramContactUrl}>{dictionary.contact_by_telegram}</a>
+              </nav>
+            </details>
+          </noscript>
+
           <DesktopNav
-            pricesHref={isShowcase ? getLocalizedPath('/narxlar') : undefined}
+            pricesHref={pricesHref}
+            servicesHref={servicesHref}
             isShowcase={isShowcase}
             lang={lang}
             navItems={navItems}
@@ -211,6 +244,10 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
 
           <MobileMenu
             lang={lang}
+            homeHref={getLocalizedPath('/')}
+            servicesHref={servicesHref}
+            pricesHref={pricesHref}
+            onPricesPage={isPricing}
             navItems={navItems}
             services={services}
             isOpen={isMobileMenuOpen}

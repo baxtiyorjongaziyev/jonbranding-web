@@ -4,7 +4,7 @@ import { useRef, useState, type FC, type KeyboardEvent } from 'react';
 import Image from 'next/image';
 import { useClientReady } from '@/hooks/use-client-ready';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { animate } from 'framer-motion/dom/mini';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Maximize2, X } from 'lucide-react';
 import { getLocalizedPath, locales, type Locale } from '@/lib/i18n/locale';
 import backgrounds from '@/data/comparison-backgrounds.json';
@@ -15,6 +15,7 @@ interface BeforeAfterProps {
   lang: string;
   dictionary: BeforeAfterDictionary;
   comparisons?: Comparison[];
+  inProject?: boolean;
 }
 
 const colors: Record<string, string[]> = backgrounds;
@@ -28,19 +29,26 @@ function region(id: string, side: number) {
     ? [3, 221, 378, 192, 800, 450] : [384, 229, 416, 220, 800, 450];
 }
 
-const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons }) => {
+// Only the newly selected pair needs a fade. Keep initial SSR fully opaque.
+function revealPair(pair: HTMLDivElement | null) {
+  if (!pair?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const effect = animate(pair, { opacity: [0.76, 1] }, { duration: 0.24 });
+  return () => effect.cancel();
+}
+
+const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons, inProject = false }) => {
   const ready = useClientReady();
   const cases = comparisons ?? [];
   const [activeId, setActiveId] = useState<string | null>(null);
   const [zoom, setZoom] = useState<0 | 1 | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const dialog = useRef<HTMLDialogElement>(null);
-  const reduced = useReducedMotion();
   const touch = useRef<{ x: number; y: number } | null>(null);
   const active = cases.find((item) => item.id === activeId) ?? cases[0];
   if (!active) return null;
 
   const locale: Locale = locales.includes(lang as Locale) ? lang as Locale : 'uz';
+  const showPicker = !inProject || cases.length > 1;
   const index = cases.indexOf(active);
   const cycle = (step: number) => setActiveId(cases[(index + step + cases.length) % cases.length].id);
   const labelFor = (item: Comparison) => item.label || t.labels?.[item.id] || item.brand;
@@ -98,43 +106,52 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons })
   };
 
   return (
-    <section className="home-wrap ba-showcase" id="do-posle" aria-labelledby="do-posle-title">
+    <section className={inProject ? 'ba-showcase' : 'home-wrap ba-showcase'} id="do-posle" aria-labelledby="do-posle-title">
       <header className="ba-head scroll-mt-24" id="oldin-keyin">
         <h2 className="home-heading" id="do-posle-title">{t.title}</h2>
-        <div role="tablist" aria-label={t.casesLabel} className="ba-tabs">
-          {cases.map((item, index) => (
-            <button
-              key={item.id}
-              ref={(el) => { tabRefs.current[index] = el; }}
-              id={`do-posle-tab-${item.id}`}
-              role="tab"
-              disabled={!ready}
-              type="button"
-              aria-selected={item.id === active.id}
-              aria-controls="do-posle-panel"
-              tabIndex={item.id === active.id ? 0 : -1}
-              onClick={() => setActiveId(item.id)}
-              onKeyDown={(event) => navigate(event, index)}
-            >
-              {labelFor(item)}
-            </button>
-          ))}
-        </div>
-        <div className="ba-picker">
-          <label>
-            <select disabled={!ready} aria-label={t.casesLabel} value={active.id} onChange={(event) => setActiveId(event.target.value)}>
-              {cases.map((item) => <option key={item.id} value={item.id}>{labelFor(item)}</option>)}
-            </select>
-            <ChevronDown size={16} aria-hidden="true" />
-          </label>
-          <span aria-hidden="true">{index + 1} / {cases.length}</span>
-          <button type="button" disabled={!ready} aria-label={t.previous} onClick={() => cycle(-1)}><ArrowLeft size={18} /></button>
-          <button type="button" disabled={!ready} aria-label={t.next} onClick={() => cycle(1)}><ArrowRight size={18} /></button>
-        </div>
+        {showPicker && (
+          <>
+            <div role="tablist" aria-label={t.casesLabel} className="ba-tabs">
+              {cases.map((item, index) => (
+                <button
+                  key={item.id}
+                  ref={(el) => { tabRefs.current[index] = el; }}
+                  id={`do-posle-tab-${item.id}`}
+                  role="tab"
+                  disabled={!ready}
+                  type="button"
+                  aria-selected={item.id === active.id}
+                  aria-controls="do-posle-panel"
+                  tabIndex={item.id === active.id ? 0 : -1}
+                  onClick={() => setActiveId(item.id)}
+                  onKeyDown={(event) => navigate(event, index)}
+                >
+                  {labelFor(item)}
+                </button>
+              ))}
+            </div>
+            <div className="ba-picker">
+              <label>
+                <select disabled={!ready} aria-label={t.casesLabel} value={active.id} onChange={(event) => setActiveId(event.target.value)}>
+                  {cases.map((item) => <option key={item.id} value={item.id}>{labelFor(item)}</option>)}
+                </select>
+                <ChevronDown size={16} aria-hidden="true" />
+              </label>
+              <span aria-hidden="true">{index + 1} / {cases.length}</span>
+              <button type="button" disabled={!ready} aria-label={t.previous} onClick={() => cycle(-1)}><ArrowLeft size={18} /></button>
+              <button type="button" disabled={!ready} aria-label={t.next} onClick={() => cycle(1)}><ArrowRight size={18} /></button>
+            </div>
+          </>
+        )}
       </header>
 
-      <div id="do-posle-panel" role="tabpanel" aria-labelledby={`do-posle-tab-${active.id}`}>
-        <motion.div
+      <div
+        id="do-posle-panel"
+        role={showPicker ? 'tabpanel' : undefined}
+        aria-labelledby={showPicker ? `do-posle-tab-${active.id}` : undefined}
+      >
+        <div
+          ref={activeId === null ? undefined : revealPair}
           className="ba-pair"
           data-case={active.id}
           data-kind={active.kind}
@@ -152,9 +169,6 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons })
             if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.8)) cycle(dx < 0 ? 1 : -1);
           }}
           key={active.id}
-          initial={reduced ? false : { opacity: .76 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: .24 }}
         >
           {sides.map(({ label }, i) => (
             <button
@@ -172,10 +186,10 @@ const BeforeAfter: FC<BeforeAfterProps> = ({ lang, dictionary: t, comparisons })
             </button>
           ))}
           <span className="ba-arrow" aria-hidden="true"><ArrowRight size={23} /></span>
-        </motion.div>
+        </div>
         <div className="ba-detail">
           <p>{active.caption || t.cases?.[active.id] || t.subtitle}</p>
-          {active.slug && <Link href={getLocalizedPath(locale, `/portfolio/${active.slug}`)} className="home-work-link">
+          {!inProject && active.slug && <Link href={getLocalizedPath(locale, `/portfolio/${active.slug}`)} className="home-work-link">
             {t.viewCase?.replace('{brand}', active.brand)}
             <ArrowUpRight size={18} aria-hidden="true" />
           </Link>}

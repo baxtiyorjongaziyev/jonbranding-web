@@ -1,0 +1,91 @@
+.top, .menu, .actions {
+  --inset: clamp(16px, 5.33vw, 24px);
+  padding-inline: var(--inset);
+  color: var(--at-ink);
+  font: 550 1rem/1.25 var(--font-inter);
+}
+.top, .top a, .top button, .menu a, .install, .actions, .actions > * {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.top, .actions { flex: none; }
+.top {
+  justify-content: space-between;
+  min-height: 64px;
+  border-bottom: 1px solid var(--at-line);
+}
+.top button, .actions a {
+  justify-content: center;
+  width: 44px;
+  flex: none;
+}
+.menu {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 10px 16px;
+  scroll-padding-block: 6px;
+}
+.primary a, .all {
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  font-size: clamp(1.25rem, 5vw, 1.5rem);
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+.primary a { border-bottom: 1px solid var(--at-line); }
+.primary svg, .install svg, .all svg { flex: none; }
+.secondary, .services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  overflow-wrap: anywhere;
+}
+.secondary a { min-height: 48px; }
+.all {
+  margin-top: 8px;
+  color: var(--at-accent);
+  font-size: 1.0625rem;
+  min-height: 46px;
+}
+.services a {
+  height: 100%;
+  font-size: .9375rem;
+  color: var(--at-ink);
+  padding-block: 9px;
+}
+.number, .install { color: #4B5563; font-size: .9375rem; }
+.number { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--at-line); }
+.install { gap: 8px; }
+.actions {
+  border-top: 1px solid var(--at-line);
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  gap: 6px;
+}
+.actions button {
+  flex: 1;
+  background: var(--at-accent);
+  color: white;
+  border-radius: 6px;
+  justify-content: center;
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: .9375rem;
+  text-align: center;
+}
+.top :focus-visible, .actions :focus-visible, .menu :focus-visible {
+  outline: 2px solid var(--at-accent);
+  outline-offset: 2px;
+}
+.menu a:is(:hover, :focus-visible, [aria-current="page"]), .actions a:hover { color: var(--at-accent); }
+.actions button:hover { background: #1D4ED8; }
+@media (max-height: 500px) {
+  .top { min-height: 48px; }
+  .top img { height: 20px; }
+  .menu { padding-top: 0; }
+  .primary a, .secondary a { min-height: 44px; font-size: 1.0625rem; }
+  .actions { padding-block: 4px calc(4px + env(safe-area-inset-bottom, 0px)); }
+}

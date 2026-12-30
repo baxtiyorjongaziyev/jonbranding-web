@@ -16,6 +16,12 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+### Portfolio sahifasi JavaScriptsiz ochilganda yuklanish belgisi qoladi
+
+- **Belgi:** HTML ichida havolalar va rasm manzillari bor, rasm ham yuklangan. Brauzerda esa faqat yuklanish belgisi ko‘rinadi.
+- **Saboq:** Oqim bilan kelgan HTML `hidden` ichida qolishi mumkin. Oldindan yaratiladigan ro‘yxatda ortiqcha `loading.tsx` chegarasini olib tashlang. Testda rasmning haqiqiy balandligi, ustidagi bosish nuqtasi va ichki sahifaga o‘tishni tekshiring.
+- **Dalil:** `tests/portfolio-gallery.spec.ts`, `javaScriptEnabled: false`. 320 px ekranda birinchi muqova avval 0 px balandlikda edi. Portfolio chegarasi olingach 280 × 187 px bo‘ldi. Chromium va WebKit’da to‘rt tilda birinchi loyiha sarlavhasi ochildi (2026-12-30).
+
 ### WebKit’da mahalliy production sinovi — 2026-12-30
 - **Belgi** — WebKit’da bosh sahifa mahalliy HTTP serverdan uslubsiz ochiladi yoki chatni bosganda sahifa qayta yuklanadi. Chromium’da shu kod ishlaydi.
 - **Saboq** — production javobidagi `upgrade-insecure-requests` sababli WebKit ichki fayllarni HTTPS orqali so‘radi. Faqat sahifa so‘rovlarini Playwright’da qayta yo‘naltirish yetmaydi. Service worker keyingi JS fayllarini o‘zi oladi. Mahalliy serverga sinov uchun HTTPS orqali kiring. Sertifikatga berilgan istisnoni faqat shu sinov bilan cheklang. Jonli saytda ham qayta tekshiring.
@@ -230,3 +236,34 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi** — Havola to‘g‘ri profilni ochadi, ammo mijoz ekrandagi nomni qidirsa boshqa hisob chiqadi. Telefonni paneldan yangilaganda eski qiymat ayrim sahifalarda qoladi.
 - **Saboq** — Ekrandagi nomni tasdiqlangan profil havolasidan oling. Menyu, mobil tugmalar, aloqa sahifasi, taqdimot va qidiruv tizimlari uchun bir xil e’lon qilingan kontaktlarni ishlating. Portfolio kanaliga yozish tugmasini bog‘lamang.
 - **Dalil** — 2026-12-29 22:22 UTC kuni to‘rt tildagi aloqa sahifalarida yozuv `@jonbranding.uz`, havola esa `@jon.branding` profiliga tegishli edi. `site-contact-context.test.tsx` barcha tillar uchun telefon, profil, mobil tugmalar, SEO va ochiq ma’lumot faylini tekshiradi. #595 da sayt yig‘ildi, lekin `node scripts/migrate-settings-to-sanity.mts` yangi `@/data/home-page.json` yo‘lida `ERR_MODULE_NOT_FOUND` qaytardi. LinkedIn manzilini qolgan kontaktlar yoniga olgach `contacts.test.ts` dagi alohida Node sinovi va yozishsiz ko‘chirish tekshiruvi o‘tdi.
+
+### 2026-12-30 — Mobil taqqoslash va sinovdagi avtomatik surish
+
+- **Belgi** — `/#oldin-keyin` ochilganda tanlash tugmalari ishlaydi, ammo darhol keyingi surish tasvirga tegmay qoladi. 375 × 812 ekran, Chromium va sekinlashtirilgan protsessorda harakat beqaror.
+- **Saboq** — `locator.tap()` ko‘rinayotgan elementni ham ekran ichida qayta joylashtirishi mumkin. Birinchi ekranda turishi kerak bo‘lgan tugmani tekshirganda avval faolligini, to‘liq ko‘rinishini, barqaror koordinatasini va markaziga teginish mumkinligini tekshiring. `page.touchscreen.tap` bilan shu nuqtani bosing. Galereya suriladigan yo‘lning boshi, o‘rtasi va oxiri ham tasvirga tegishi kerak.
+- **Dalil** — O‘sha mahalliy sahifa va 375 px oynada o‘lchamlar o‘zgarmaganiga qaramay, avtomatik joylashtirish bilan birinchi tasvir tepasi 309 px dan 689 px ga surildi. Bunda cookie tanlovi 676 px da edi. To‘g‘ridan-to‘g‘ri teginishda uch oddiy va besh tezkor takrorda rasm 309–310 px da qoldi. Manba — `tests/p0-p1-regression.spec.ts` va 2026-12-30 dagi Chromium koordinata yozuvlari.
+
+### 2026-12-30 — Portfolio filtrini tez almashtirish
+
+- **Belgi** — WebKit’da filtr tez-tez almashtirilganda manzil yozuvlari cheklanib, oxirgi tanlov va manzil farq qilishi mumkin. Ruscha «Фирменный стиль» uchun 460 va 480 px da label elementining scrollWidth qiymati ham ortiqcha chiqdi.
+- **Saboq** — Ro‘yxatni tanlov bilan birga yangilang. Manzilga takroriy yozuvlarni birlashtiring. Foydalanuvchi shu vaqt ichida loyihani ochsa, oxirgi tanlovni saqlang. Brauzerning ichki select menyusi joylashuvini tekshirishda ko‘rinadigan matn qatorlari, belgi va bosish maydonini alohida o‘lchang.
+- **Dalil** — WebKit’da har bir til uchun 77 holat sinovdan o‘tdi. Manzil yozuvlarining hech biri rad etilmadi. Ketma-ket uchta filtr tanlangach, Master Mould sahifasidan qaytishda tanlov va utm_source to‘rt tilda ham saqlandi. 460 px ekran uchun label eni 135 px, ichki scrollWidth 149 px edi. Matn satrlari 83 va 40 px, strelka va tanlash tugmasi 135 px ichida qoldi. Yashirin select vaqtincha o‘chirilganda scrollWidth ham 135 px bo‘ldi. Manba — `src/components/portfolio-list-client.test.tsx`, `tests/portfolio-gallery.spec.ts` va mahalliy WebKit tekshiruvi.
+
+### 2026-12-30 — Portfolio ishidan xizmat narxiga o‘tish
+
+- **Belgi** — Diletta sahifasida «Narxini ko‘rish» bosilganda manzil `/narxlar#service-visual-identity` bo‘lsa ham ekranda birinchi paket qoldi. Narx bo‘limi 5 747 px pastda edi. JavaScript o‘chiq bo‘lsa, ushbu va boshqa asosiy sahifalarda `h1` yashirin konteynerda, balandligi 0 px edi.
+- **Sabab** — ichki yo‘nalishning `loading.tsx` qobig‘i chiqayotgan paytda nishon elementi hali ko‘rinmaydi. Bo‘lim tayyor bo‘lganda havola manziliga siljish qayta bajarilmadi.
+- **Saboq** — oldindan tayyorlanadigan narxlar, xizmatlar, brend strategiyasi, agentlik, mijozlar fikri va aloqa yo‘llarida takroriy kutish qobig‘i olib tashlandi. Har bir narx manzili uchun elementga `tabIndex={-1}` berildi. Yuqori menyuga joy ajratildi.
+- **Dalil** — 375 × 667 ekranli Chromium sinovida o‘sha havola xizmatni 59 px ga olib keldi va matn yuqori menyudan pastda qoldi. JavaScriptsiz matnlar ham o‘qildi. `tests/header-navigation.spec.ts` manzil, ko‘rinish va keyingi amalni birga tekshiradi.
+
+### 2026-12-30 — Sinovda arizalarni ajratish
+
+- **Belgi** — WebKit uchun mahalliy TLS sinovida Playwright `page.route` kuzatuvchisi yozish so‘rovini qayd qilmagan bo‘lsa ham, localhost jurnali `/api/submit-form` uchun `Lead not saved anywhere` va Telegram sozlanmagani haqida yozuv chiqardi. Sinov uchun ajratilgan raqamdan foydalanildi. Hech qanday muvaffaqiyat tasdiqlanmadi.
+- **Saboq** — brauzerda ariza jo‘natilmasdan avval sinovdagi `fetch` ajratiladi. Tarmoqdagi ariza yo‘li ham to‘siladi. WebKit uchun mahalliy sinov serveri yozishlarni ilovaga uzatmaydi. Sinovlar faqat ajratilgan raqam, so‘rovlar soni, xizmat va takroriy urinish identifikatorini tekshiradi.
+- **Dalil** — `tests/header-navigation.spec.ts` ichidagi uzilish va qayta yuborish sinovi. `src/app/api/submit-form/route.ts` hech qayerda saqlanmagan arizaga 503 qaytaradi.
+
+### 2026-12-30 — Boshqa sahifaga kirganda bosh sahifa ham yuklanadi
+
+- **Belgi** — mijoz narxni ko‘rishga kirishida tarmoq ro‘yxatida bosh sahifa skripti va `/?_rsc` so‘rovlari paydo bo‘ladi.
+- **Saboq** — dastlabki HTMLdagi skriptlarni brauzer keyinroq so‘ragan fayllardan alohida tekshiring. Umumiy 404 sahifasidagi Link bosh sahifa JavaScript to‘plamiga bog‘langan edi. 404 alohida mijoz komponentiga o‘tkazilgach, bu skript dastlabki HTMLdan chiqdi. Logotip va xizmat namunalari havolalarida `prefetch={false}` brauzerning keraksiz sahifalarni yuklashini to‘xtatdi.
+- **Dalil** — mahalliy Lighthouse’da Narxlarda 65 ta so‘rov 56 taga, logotip sahifasida 62 ta so‘rov 43 taga tushdi. `tests/header-navigation.spec.ts` narxlar va xizmatga to‘g‘ridan-to‘g‘ri kirishda bu so‘rovlarni tekshiradi.

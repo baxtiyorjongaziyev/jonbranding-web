@@ -1,0 +1,182 @@
+/* Jon Branding · visual identity 1.0. Scope to the surface adopting the system. */
+.jon {
+  /* 1. Source values. The SVG master keeps its warm black. */
+  --jon-white: #ffffff;
+  --jon-50: #f8f9fb;
+  --jon-100: color-mix(in srgb, var(--jon-blue-600) 8%, var(--jon-white));
+  --jon-200: #e5e7eb;
+  --jon-400: color-mix(in srgb, var(--jon-500) 50%, var(--jon-200));
+  --jon-500: #6b7280;
+  --jon-600: #4b5563;
+  --jon-800: color-mix(in srgb, var(--jon-950) 66%, var(--jon-600));
+  --jon-900: color-mix(in srgb, var(--jon-950) 82%, var(--jon-600));
+  --jon-950: #0a0b0e;
+  --jon-blue-200: color-mix(in srgb, var(--jon-blue-600) 25%, var(--jon-white));
+  --jon-blue-300: color-mix(in srgb, var(--jon-blue-600) 44%, var(--jon-white));
+  --jon-blue-600: #2554ff;
+  --jon-blue-700: #1d4ed8;
+  --jon-blue-800: color-mix(in srgb, var(--jon-blue-700) 80%, var(--jon-950));
+  --jon-sans: var(--font-hanken, "Hanken Grotesk"), "Segoe UI", sans-serif;
+  --jon-serif: var(--font-serif, "Instrument Serif"), var(--font-serif-cyrillic, "Cormorant Garamond"), Georgia, serif;
+  --jon-mono: var(--font-mono, "JetBrains Mono"), Consolas, monospace;
+  --jon-12px: 0.75rem;
+  --jon-14px: 0.875rem;
+  --jon-16px: 1rem;
+  --jon-18px: 1.125rem;
+  --jon-20px: 1.25rem;
+  --jon-24px: 1.5rem;
+  --jon-32px: 2rem;
+  --jon-40px: 2.5rem;
+  --jon-72px: 4.5rem;
+  --jon-u1: 4px;
+  --jon-u2: 8px;
+  --jon-u3: 12px;
+  --jon-u4: 16px;
+  --jon-u5: 20px;
+  --jon-u6: 24px;
+  --jon-u8: 32px;
+  --jon-u10: 40px;
+  --jon-u11: 44px;
+  --jon-u12: 48px;
+  --jon-u16: 64px;
+  --jon-u20: 80px;
+  --jon-u24: 96px;
+  --jon-r0: 0;
+  --jon-r6: 6px;
+  --jon-r12: 12px;
+  --jon-hairline: 1px;
+  --jon-line2: 2px;
+  --jon-150ms: 150ms;
+  --jon-320ms: 320ms;
+  --jon-ease-out: cubic-bezier(.18,.8,.22,1);
+  --jon-depth-0: none;
+  --jon-depth-1: 0 12px 40px rgb(10 11 14 / 12%);
+  --jon-z1: 1;
+  --jon-z10: 10;
+  --jon-z50: 50;
+
+  /* 2. Roles. Light is the default. The inverse is opt-in per surface. */
+  --jon-canvas: var(--jon-white);
+  --jon-surface: var(--jon-50);
+  --jon-text: var(--jon-950);
+  --jon-secondary: var(--jon-600);
+  --jon-rule: var(--jon-200);
+  --jon-boundary: var(--jon-500);
+  --jon-action: var(--jon-blue-600);
+  --jon-hover: var(--jon-blue-700);
+  --jon-pressed: var(--jon-blue-800);
+  --jon-on-action: var(--jon-white);
+  --jon-tint: var(--jon-100);
+  --jon-display: clamp(var(--jon-32px), 6vw, var(--jon-72px));
+  --jon-heading: clamp(var(--jon-24px), 3vw, var(--jon-40px));
+  --jon-body: var(--jon-16px);
+  --jon-caption: var(--jon-14px);
+  --jon-label: var(--jon-12px);
+  --jon-gutter: clamp(var(--jon-u4), 2vw, var(--jon-u8));
+  --jon-section: clamp(var(--jon-u10), 6vw, var(--jon-u20));
+  --jon-target: var(--jon-u11);
+  --jon-radius: var(--jon-r6);
+  --jon-flat: var(--jon-depth-0);
+  --jon-overlay: var(--jon-depth-1);
+  --jon-quick: var(--jon-150ms);
+  --jon-enter: var(--jon-320ms);
+  --jon-above: var(--jon-z1);
+  --jon-sticky: var(--jon-z10);
+  --jon-modal: var(--jon-z50);
+}
+
+.jon[data-jon-tone="ink"] {
+  --jon-canvas: var(--jon-950);
+  --jon-surface: var(--jon-900);
+  --jon-text: var(--jon-white);
+  --jon-secondary: var(--jon-200);
+  --jon-rule: var(--jon-800);
+  --jon-boundary: var(--jon-400);
+  --jon-action: var(--jon-blue-300);
+  --jon-hover: var(--jon-blue-200);
+  --jon-pressed: var(--jon-100);
+  --jon-on-action: var(--jon-950);
+  --jon-tint: var(--jon-800);
+  --jon-overlay: 0 0 0 var(--jon-hairline) var(--jon-boundary);
+}
+
+/* 3. Components. Roles resolve within the chosen surface. */
+.jon {
+  --jon-button-fill: var(--jon-action);
+  --jon-button-ink: var(--jon-on-action);
+  --jon-button-min: var(--jon-target);
+  --jon-button-radius: var(--jon-radius);
+  --jon-field-border: var(--jon-boundary);
+  --jon-field-fill: var(--jon-canvas);
+  --jon-filter-text: var(--jon-secondary);
+  --jon-filter-active: var(--jon-action);
+  --jon-art-fill: var(--jon-surface);
+  --jon-art-radius: var(--jon-r0);
+  --jon-art-gap: var(--jon-gutter);
+  --jon-art-title: clamp(var(--jon-18px), 1.55vw, var(--jon-24px));
+  --jon-art-meta: var(--jon-caption);
+  --jon-focus: var(--jon-line2) solid var(--jon-action);
+  --jon-float: var(--jon-overlay);
+  font-family: var(--jon-sans);
+  color: var(--jon-text);
+  background: var(--jon-canvas);
+}
+
+.jon :where(a, button, select, input, textarea):focus-visible {
+  outline: var(--jon-focus);
+  outline-offset: var(--jon-u1);
+}
+
+.jon .jon-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--jon-u3);
+  min-height: var(--jon-button-min);
+  min-width: var(--jon-button-min);
+  border: 0;
+  border-radius: var(--jon-button-radius);
+  padding: var(--jon-u3) var(--jon-u5);
+  background: var(--jon-button-fill);
+  color: var(--jon-button-ink);
+  font: 600 var(--jon-body)/1.25 var(--jon-sans);
+  letter-spacing: -.015em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.jon .jon-button:not(:disabled):hover { background: var(--jon-hover); }
+.jon .jon-button:not(:disabled):active { background: var(--jon-pressed); }
+.jon .jon-button:disabled {
+  background: var(--jon-rule);
+  color: var(--jon-secondary);
+  cursor: not-allowed;
+}
+.jon .jon-button > svg { flex: none; }
+.jon .jon-field {
+  min-height: var(--jon-target);
+  padding: var(--jon-u2) var(--jon-u3);
+  border: var(--jon-hairline) solid var(--jon-field-border);
+  border-radius: var(--jon-radius);
+  background: var(--jon-field-fill);
+  color: var(--jon-text);
+  font: 400 var(--jon-body)/1.5 var(--jon-sans);
+}
+.jon .jon-field[aria-invalid="true"] {
+  border: var(--jon-line2) solid var(--jon-text);
+}
+.jon .jon-oval {
+  display: inline-block;
+  flex: none;
+  width: var(--jon-u6);
+  aspect-ratio: 3 / 2;
+  background: currentColor;
+  /* Outer and inner curves measured on JON’s O. This is a motif, never a stand-alone logo. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 223.533 149.072'%3E%3Cpath fill-rule='evenodd' d='M74.535 149.072A74.536 74.536 0 0 1 74.535 0H148.997A74.536 74.536 0 0 1 148.997 149.072ZM74.535 118.173H148.997A43.637 43.637 0 0 0 148.997 30.899H74.535A43.637 43.637 0 0 0 74.535 118.173Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jon {
+    --jon-quick: 0ms;
+    --jon-enter: 0ms;
+  }
+}

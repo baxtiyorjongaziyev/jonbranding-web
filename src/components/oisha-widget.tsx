@@ -42,7 +42,7 @@ export function createOishaUserId() {
   return `web_${crypto.randomUUID()}`;
 }
 
-const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatRequest }) => {
+const OishaWidget: FC<{ lang: string; chatRequest?: number; greeting?: string | null }> = ({ lang, chatRequest, greeting }) => {
   const [isOpen, setIsOpen] = useState(false);
   const visibleViewport = useVisualViewport(isOpen);
   const [messages, setMessages] = useState<OishaMessage[]>([]);
@@ -156,16 +156,20 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number }> = ({ lang, chatReq
   }, [chatRequest, order.step]);
 
   useEffect(() => {
-    const handler = (e: CustomEvent) => {
-      const msg = e.detail?.message;
-      if (msg && typeof msg === 'string') {
-        setProactiveMsg(msg);
+    const show = (message: unknown) => {
+      if (typeof message === 'string' && message) {
+        setProactiveMsg(message);
         setIsOpen(true);
       }
     };
-    window.addEventListener('oishaProactive', handler as EventListener);
-    return () => window.removeEventListener('oishaProactive', handler as EventListener);
-  }, []);
+    if (greeting !== undefined) {
+      show(greeting);
+      return;
+    }
+    const handler = (event: Event) => show((event as CustomEvent).detail?.message);
+    window.addEventListener('oishaProactive', handler);
+    return () => window.removeEventListener('oishaProactive', handler);
+  }, [greeting]);
 
   // Proaktiv xabar — Oisha'ning o'z savoli. U mehmon nomidan backend'ga
   // yuborilmaydi: aks holda har bir tashrif lid guruhiga "savol" bo'lib tushadi.

@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import { FC, ReactNode } from 'react';
 import { getDictionary, Locale } from '@/lib/dictionaries';
-import { pageTitle } from '@/lib/seo';
+import { getPageAlternates, pageTitle } from '@/lib/seo';
 import { fillServiceTokens } from '@/lib/service-pages/localized-facts';
 
 type Props = {
@@ -22,7 +22,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const fill = (v?: string) => (v ? fillServiceTokens(v, lang, 'brandbook', currency) : v);
   const t = { title: fill(raw.title) as string, description: fill(raw.description) as string, keywords: fill(raw.keywords) };
 
-  const canonicalUrl = `https://www.jonbranding.uz/${lang === 'uz' ? '' : lang + '/'}xizmatlar/brandbook`;
+  const alternates = getPageAlternates(lang as Locale, '/xizmatlar/brandbook');
 
   return {
     metadataBase: new URL('https://www.jonbranding.uz'),
@@ -32,7 +32,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     openGraph: {
       title: t.title,
       description: t.description,
-      url: canonicalUrl,
+      url: alternates.canonical,
       siteName: 'Jon.Branding',
       images: [
         {
@@ -50,15 +50,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       description: t.description,
       images: ['/share.jpg'],
     },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'uz': 'https://www.jonbranding.uz/xizmatlar/brandbook',
-        'ru': 'https://www.jonbranding.uz/ru/xizmatlar/brandbook',
-        'en': 'https://www.jonbranding.uz/en/xizmatlar/brandbook',
-        'zh': 'https://www.jonbranding.uz/zh/xizmatlar/brandbook',
-      },
-    },
+    alternates,
   };
 }
 

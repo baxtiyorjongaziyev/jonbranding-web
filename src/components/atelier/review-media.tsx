@@ -10,6 +10,7 @@ import type { Locale } from '@/lib/i18n/locale';
 import { cn } from '@/lib/utils';
 import type { Testimonial } from '@/lib/types';
 import { presentTestimonial } from '@/lib/testimonial-presentation';
+import thumbnails from '@/lib/review-thumbnails.json';
 
 type PlayingAudio = RefObject<HTMLAudioElement | null>;
 
@@ -63,22 +64,33 @@ function formatDuration(seconds?: number) {
 }
 
 const portraits = { cover: 'review-photo', avatar: 'review-avatar', poster: 'review-round-poster' };
+const smallCovers: Record<string, { src: string; variant: string }> = thumbnails;
 
 function ReviewPortrait({ item, variant = 'cover' }: { item: Testimonial; variant?: keyof typeof portraits }) {
   const compact = variant === 'avatar';
+  const thumbnail = smallCovers[item.image];
   const duration = formatDuration(item.durationSeconds);
   return (
     <span className={cn(portraits[variant], !compact && item.roundVideo && 'review-note')} aria-hidden="true">
       <span className="review-portrait">
         {item.image ? (
-          <Image
-            src={item.image}
-            style={item.focus ? { objectPosition: `${item.focus[0] * 100}% ${item.focus[1] * 100}%` } : undefined}
-            alt=""
-            fill
-            unoptimized={item.image.startsWith('/')}
-            sizes={compact ? '76px' : '(max-width: 639px) 46vw, (max-width: 1279px) 30vw, 300px'}
-          />
+          <picture>
+            {thumbnail?.variant === variant && (
+              <source
+                media={compact ? undefined : '(max-width: 519px)'}
+                srcSet={thumbnail.src}
+                type="image/webp"
+              />
+            )}
+            <Image
+              src={item.image}
+              style={item.focus ? { objectPosition: `${item.focus[0] * 100}% ${item.focus[1] * 100}%` } : undefined}
+              alt=""
+              fill
+              unoptimized={item.image.startsWith('/')}
+              sizes={compact ? '76px' : '(max-width: 639px) 46vw, (max-width: 1279px) 30vw, 300px'}
+            />
+          </picture>
         ) : (item.avatar || item.name.slice(0, 1))}
       </span>
       {variant === 'cover' && (
@@ -128,7 +140,6 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
             type="button"
             disabled={!ready}
             className={cn('review-cover', item.roundVideo && 'review-round-cover')}
-            aria-label={`${watch} · ${item.name}`}
             aria-haspopup="dialog"
             onClick={() => {
               playing.current?.pause();
@@ -137,7 +148,10 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
             }}
           >
             <ReviewPortrait item={item} />
-            <span className="review-name">{item.name}</span>
+            <span className="sr-only">
+              {watch} {item.roundVideo && formatDuration(item.durationSeconds)} ·{' '}
+            </span>
+            <span className="review-name">{item.name}</span>{' '}
             {item.company && <span className="review-company">{item.company}</span>}
           </button>
         ))}
@@ -196,6 +210,7 @@ function ReviewAudio({ item, playing: playingRef, listen, retry }: VoiceControls
   const player = useRef<HTMLAudioElement>(null);
   const [state, setState] = useState<'idle' | 'active' | 'retry'>('idle');
   const label = state === 'retry' ? retry : listen;
+  const duration = state === 'retry' ? null : formatDuration(item.durationSeconds);
   const source = item.audioFileUrl || item.audioUrl;
   const fail = () => setState('retry');
   const active = state === 'active';
@@ -214,8 +229,9 @@ function ReviewAudio({ item, playing: playingRef, listen, retry }: VoiceControls
   const content = (
     <>
       <Play size={16} fill="currentColor" aria-hidden="true" />
-      <span>{label}</span>
-      {state !== 'retry' && item.durationSeconds && <span>{formatDuration(item.durationSeconds)}</span>}
+      <span>{label}</span>{' '}
+      {duration && <span>{duration}</span>}
+      <span className="sr-only"> · {item.name}</span>
     </>
   );
 
@@ -225,7 +241,6 @@ function ReviewAudio({ item, playing: playingRef, listen, retry }: VoiceControls
         <a
           href={item.audioMp3Url}
           className="review-listen"
-          aria-label={`${label} · ${item.name}`}
           onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
@@ -235,7 +250,7 @@ function ReviewAudio({ item, playing: playingRef, listen, retry }: VoiceControls
           {content}
         </a>
       ) : (
-        <button type="button" className="review-listen" aria-label={`${label} · ${item.name}`} onClick={start}>
+        <button type="button" className="review-listen" onClick={start}>
           {content}
         </button>
       ))}

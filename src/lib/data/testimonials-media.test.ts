@@ -8,16 +8,22 @@ vi.mock('@/sanity/lib/client', () => ({
 }));
 
 describe('published testimonial media', () => {
-  it.each(['uz','ru','en','zh'])('includes the four channel posts once for %s, with one joined video', async (lang) => {
+  it.each(['uz','ru','en','zh'])('groups both sets of channel clips by customer in %s', async (lang) => {
     vi.mocked(sanityFetch).mockResolvedValue([]);
     const items = await fetchTestimonials(lang);
     const clips = items.filter((item) => item.videoFileUrl?.includes('sherbek-muborak-davra'));
     expect(clips).toHaveLength(1);
-    expect(items.some((item) => item.videoFileUrl?.includes('qadoq-patent'))).toBe(true);
+    const tulqin = items.filter(item => /tulqin|qadoq-patent/.test(item.videoFileUrl || ''));
+    expect(tulqin).toHaveLength(1);
+    expect(tulqin[0]).toMatchObject({
+      videoFileUrl: '/videos/testimonials/tulqin-xolmirzayev-qadoq.mp4',
+      image: '/images/testimonials/covers/tulqin-xolmirzayev.jpg',
+      roundVideo: true, durationSeconds: 47,
+    });
     const written = items.find((item) => item._id === 'mohim-pardalari');
     expect(written?.quote).toBeTruthy();
     expect(written?.image).toBe('/images/testimonials/covers/mohim-pardalari.jpg');
-    expect(items.filter((item) => item.roundVideo)).toHaveLength(6);
+    expect(items.filter((item) => item.roundVideo)).toHaveLength(5);
     const voices = items.filter((item) => item.audioUrl);
     expect(voices).toHaveLength(3);
     for (const voice of voices) {
@@ -31,6 +37,28 @@ describe('published testimonial media', () => {
       if (item.image?.startsWith('/')) expect(existsSync('public' + item.image)).toBe(true);
       if (item.videoFileUrl?.startsWith('/')) expect(existsSync('public' + item.videoFileUrl)).toBe(true);
     }
+  });
+
+  it('joins only the two visible original recordings and preserves editorial changes', async () => {
+    const first = {
+      _id: 'testimonial-tulqin-xolmirzayev', name: 'Tulqin Xolmirzayev',
+      videoUrl: '/videos/testimonials/tulqin-xolmirzayev.mp4', videoShape: 'round',
+      videoFileId: 'file-0ec03f9ae603024e9a518f2d5862dd13bca0c94b-mp4',
+      videoFileUrl: 'https://cdn.sanity.io/files/h6ymmj0v/production/0ec03f9ae603024e9a518f2d5862dd13bca0c94b.mp4',
+    };
+    const second = { _id: 'qadoq-patent', company: 'Logotip va qutilar dizayni', videoUrl: '/videos/testimonials/qadoq-patent.mp4', videoShape: 'round' };
+    const other = { _id: 'mohim-pardalari', name: 'Mohim' };
+    const read = async (items: unknown[]) => {
+      vi.mocked(sanityFetch).mockResolvedValue({ managed: true, items });
+      return fetchTestimonials('uz');
+    };
+    const combined = await read([second, other, first]);
+    expect(combined.map(row => row._id)).toEqual([first._id, other._id]);
+    expect(combined[0]).toMatchObject({ name: first.name, company: second.company, durationSeconds: 47 });
+    expect(await read([first, { ...second, hidden: true }])).toMatchObject([{ videoFileUrl: first.videoUrl, durationSeconds: 21 }]);
+    expect(await read([second])).toMatchObject([{ videoFileUrl: second.videoUrl, durationSeconds: 26 }]);
+    const replacement = { ...second, videoFileId: 'new-upload', videoFileUrl: '/videos/changed.mp4' };
+    expect((await read([first, replacement])).map(row => row.videoFileUrl)).toEqual([first.videoUrl, replacement.videoFileUrl]);
   });
 
   it('drops the previous MP3 when the recording is replaced in Studio', async () => {

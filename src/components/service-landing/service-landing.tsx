@@ -1,14 +1,15 @@
 'use client';
 import { useSiteContacts } from '@/components/site-contact-context';
 
-import { FC, ReactNode, useEffect, useRef, useState } from 'react';
+import { FC, ReactNode, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, ChevronDown, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, ChevronDown, X } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/i18n/locale';
 import { trackEvent } from '@/lib/analytics';
 import FreeOffer from '@/components/sections/free-offer';
 import { ServiceLeadForm } from './service-lead-form';
+import styles from './service-intro.module.css';
 import type { ServicePageContent, ServiceWork } from './types';
 import { formatServicePrice, type ServiceLandingCopy, type ServiceLang } from './ui-copy';
 
@@ -37,11 +38,11 @@ const btnBase =
  */
 const HeroWorks: FC<{ works: ServiceWork[]; lang: ServiceLang; label: string }> = ({ works, lang, label }) => (
   <figure className="mt-12 lg:mt-0" data-service-hero-works="">
-    <figcaption className="mb-3 text-[11px] uppercase text-neutral-400" style={mono}>{label}</figcaption>
+    <figcaption className="mb-3 text-[11px] uppercase text-neutral-600" style={mono}>{label}</figcaption>
     <ul className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-2">
       {works.map((work, i) => (
         <li key={work.slug} className={i === 0 ? 'lg:col-span-2' : undefined}>
-          <Link href={getLocalizedPath(lang, '/portfolio/' + work.slug)} className="group block">
+          <Link prefetch={false} href={getLocalizedPath(lang, '/portfolio/' + work.slug)} className="group block">
             <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-neutral-100 sm:rounded-2xl">
               <Image
                 src={work.coverImage}
@@ -51,7 +52,7 @@ const HeroWorks: FC<{ works: ServiceWork[]; lang: ServiceLang; label: string }> 
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
             </span>
-            <span className="mt-1.5 block truncate text-xs text-neutral-500">{work.client}</span>
+            <span className="mt-1.5 block truncate text-xs text-neutral-600">{work.client}</span>
           </Link>
         </li>
       ))}
@@ -74,8 +75,6 @@ export const ServiceLanding: FC<{
   const contacts = useSiteContacts();
   const priceText = formatServicePrice(c.price, c.priceFrom, copy);
   const formRef = useRef<HTMLDivElement | null>(null);
-  const phoneRef = useRef<HTMLInputElement | null>(null);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
     trackEvent({ action: 'service_page_view', category: 'Service Page', label: c.serviceKey, source: c.source });
@@ -83,52 +82,53 @@ export const ServiceLanding: FC<{
 
   const toForm = (label: string) => {
     trackEvent({ action: 'service_cta_click', category: 'Service CTA', label: `${c.serviceKey}_${label}`, source: c.source });
-    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.setTimeout(() => phoneRef.current?.focus({ preventScroll: true }), 500);
+    const form = formRef.current;
+    if (!form) return;
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement>('input[required]'));
+    const first = fields.find((field) => !field.value.trim() || field.getAttribute('aria-invalid') === 'true');
+    (first ?? form.querySelector<HTMLElement>('button[type="submit"]') ?? form).focus({ preventScroll: true });
+    form.scrollIntoView({ behavior: 'instant', block: 'start' });
   };
-
-  const toContent = () => document.getElementById('tarkib')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
     <div className="bg-white text-neutral-950">
       {/* 1. HERO */}
-      <section className="px-5 pb-16 pt-28 sm:px-8 md:pb-24 md:pt-36">
-        <div className={`mx-auto ${works.length ? 'grid max-w-6xl lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14' : 'max-w-5xl'}`}>
-          <div>
-            <Eyebrow>{c.hero.eyebrow}</Eyebrow>
-            <h1 className="max-w-[20ch] font-bold tracking-tight" style={{ fontSize: 'clamp(34px, 5.2vw, 62px)', letterSpacing: '-0.04em', lineHeight: 1.05 }}>
-              {c.hero.title}
-            </h1>
-            <p className="mt-6 max-w-[58ch] text-neutral-600" style={{ fontSize: 18, lineHeight: 1.65 }}>
-              {c.hero.lead}
-            </p>
-
-            <dl className="mt-8 flex flex-wrap items-baseline gap-x-10 gap-y-4 border-t border-neutral-200 pt-6">
-              <div>
-                <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{copy.priceLabel}</dt>
-                <dd className="mt-1 text-3xl font-bold tracking-tight">{priceText}</dd>
-              </div>
-              {c.duration ? (
-                <div>
-                  <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{copy.durationLabel}</dt>
-                  <dd className="mt-1 text-3xl font-bold tracking-tight">{c.duration}</dd>
-                </div>
-              ) : null}
-              <div>
-                <dt className="text-[11px] uppercase text-neutral-400" style={mono}>{copy.formatLabel}</dt>
-                <dd className="mt-1 text-base font-semibold text-neutral-800">{c.hero.format}</dd>
-              </div>
-            </dl>
-
-            <div className="mt-9 flex flex-col gap-3.5 sm:flex-row">
-              <button type="button" onClick={() => toForm('hero')} className={`${btnBase} bg-black text-white hover:bg-neutral-800`}>
-                {c.hero.primaryCta}
-              </button>
-              <button type="button" onClick={toContent} className={`${btnBase} border border-neutral-300 text-neutral-900 hover:bg-neutral-50`}>
-                {copy.viewContents}
-              </button>
+      <section className="px-5 pb-12 pt-20 sm:px-8 sm:pt-24 md:pb-24 md:pt-32" data-service-intro="">
+        <div className={`mx-auto ${works.length ? 'grid max-w-6xl lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-14' : 'max-w-5xl'}`}>
+          <div className={styles.intro}>
+            <div className={styles.title}>
+              <Eyebrow>{c.hero.eyebrow}</Eyebrow>
+              <h1>{c.hero.title}</h1>
             </div>
-            {c.hero.note ? <p className="mt-6 max-w-[58ch] text-xs leading-relaxed text-neutral-500">{c.hero.note}</p> : null}
+            <dl className={styles.facts}>
+              <div>
+                <dt>{copy.priceLabel}</dt>
+                <dd>{priceText}</dd>
+              </div>
+              {c.duration && (
+                <div>
+                  <dt>{copy.durationLabel}</dt>
+                  <dd>{c.duration}</dd>
+                </div>
+              )}
+            </dl>
+            <div className={styles.actions}>
+              <button type="button" onClick={() => toForm('hero')}>
+                {c.hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
+              </button>
+              <noscript>
+                <a href="#service-contact">{c.hero.primaryCta}</a>
+              </noscript>
+              <a href="#tarkib">
+                {copy.viewContents} <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
+            <p className={styles.lead}>{c.hero.lead}</p>
+            <dl className={styles.format}>
+              <dt>{copy.formatLabel}</dt>
+              <dd>{c.hero.format}</dd>
+            </dl>
+            {c.hero.note && <p className={styles.note}>{c.hero.note}</p>}
           </div>
           {works.length ? <HeroWorks works={works} lang={lang} label={copy.worksLabel} /> : null}
         </div>
@@ -170,7 +170,7 @@ export const ServiceLanding: FC<{
             ))}
           </div>
           <div className="self-start rounded-3xl border border-neutral-200 p-6 sm:p-8">
-            <p className="text-[11px] font-semibold uppercase text-neutral-400" style={mono}>{copy.notIncluded}</p>
+            <p className="text-[11px] font-semibold uppercase text-neutral-600" style={mono}>{copy.notIncluded}</p>
             <ul className="mt-4 space-y-3">
               {c.whatIs.isNot.map((item) => (
                 <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-neutral-700">
@@ -191,9 +191,9 @@ export const ServiceLanding: FC<{
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {c.deliverables.items.map((item, i) => (
             <article key={item.title} className="flex flex-col rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8">
-              <p className="text-[11px] text-neutral-400" style={mono}>{String(i + 1).padStart(2, '0')}</p>
+              <p className="text-[11px] text-neutral-600" style={mono}>{String(i + 1).padStart(2, '0')}</p>
               <h3 className="mt-3 text-xl font-bold tracking-tight">{item.title}</h3>
-              <p className="mt-1 text-sm text-neutral-500">{item.subtitle}</p>
+              <p className="mt-1 text-sm text-neutral-600">{item.subtitle}</p>
               <ul className="mt-5 space-y-2">
                 {item.details.map((d) => (
                   <li key={d} className="flex gap-2.5 text-[15px] leading-relaxed text-neutral-700">
@@ -214,7 +214,7 @@ export const ServiceLanding: FC<{
 
       {/* 5. DALIL */}
       {c.proof ? (
-        <section className="bg-black px-5 py-24 text-white sm:px-8 md:py-32">
+        <section className="bg-[#0A0B0E] px-5 py-24 text-white sm:px-8 md:py-32">
           <div className="mx-auto max-w-5xl">
             <Eyebrow light>{copy.results}</Eyebrow>
             <h2 className="max-w-3xl font-bold text-white" style={h2Style}>{c.proof.title}</h2>
@@ -233,7 +233,7 @@ export const ServiceLanding: FC<{
                     <blockquote className="text-[15px] leading-relaxed text-neutral-200">“{q.quote}”</blockquote>
                     <figcaption className="mt-5 text-sm">
                       <span className="font-semibold text-white">{q.name}</span>
-                      <span className="text-neutral-500"> · {q.company}</span>
+                      <span className="text-neutral-300"> · {q.company}</span>
                     </figcaption>
                   </figure>
                 ))}
@@ -257,13 +257,13 @@ export const ServiceLanding: FC<{
         <ol className="mt-12 border-b border-neutral-200">
           {c.process.steps.map((step, i) => (
             <li key={step.title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-neutral-200 py-6 sm:grid-cols-[3rem_1fr_auto]">
-              <span className="text-[12px] text-neutral-400" style={mono}>{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-[12px] text-neutral-600" style={mono}>{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <p className="text-lg font-bold">{step.title}</p>
                 <p className="mt-1 text-[15px] leading-relaxed text-neutral-600">{step.desc}</p>
               </div>
               {step.time ? (
-                <span className="col-start-2 text-[11px] uppercase text-neutral-500 sm:col-start-3" style={mono}>{step.time}</span>
+                <span className="col-start-2 text-[11px] uppercase text-neutral-600 sm:col-start-3" style={mono}>{step.time}</span>
               ) : null}
             </li>
           ))}
@@ -285,11 +285,11 @@ export const ServiceLanding: FC<{
             </ul>
           </div>
           <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8">
-            <p className="text-[11px] font-semibold uppercase text-neutral-400" style={mono}>{copy.notFit}</p>
+            <p className="text-[11px] font-semibold uppercase text-neutral-600" style={mono}>{copy.notFit}</p>
             <ul className="mt-5 space-y-3">
               {c.audience.notFit.map((item) => (
                 <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-neutral-600">
-                  <span className="text-neutral-400">—</span>
+                  <span className="text-neutral-600">—</span>
                   {item}
                 </li>
               ))}
@@ -334,28 +334,20 @@ export const ServiceLanding: FC<{
         <Eyebrow>{copy.faqEyebrow}</Eyebrow>
         <h2 className="font-bold" style={h2Style}>{copy.faqTitle}</h2>
         <div className="mt-12 space-y-4">
-          {c.faqs.map((faq, i) => {
-            const open = openFaq === i;
-            return (
-              <div key={faq.q} className="rounded-2xl border border-neutral-200 bg-white">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(open ? null : i)}
-                  aria-expanded={open}
-                  className="flex w-full items-center justify-between p-6 text-left text-base font-bold text-neutral-900"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown className={`ml-4 h-5 w-5 shrink-0 text-neutral-400 transition-transform ${open ? 'rotate-180' : ''}`} />
-                </button>
-                {open ? <div className="border-t border-neutral-100 px-6 pb-6 pt-4 text-sm leading-relaxed text-neutral-600">{faq.a}</div> : null}
-              </div>
-            );
-          })}
+          {c.faqs.map(faq => (
+            <details key={faq.q} name="service-faq" className="group rounded-2xl border border-neutral-200 bg-white">
+              <summary className="flex cursor-pointer list-none items-center justify-between p-6 text-left text-base font-bold text-neutral-900 [&::-webkit-details-marker]:hidden">
+                <span>{faq.q}</span>
+                <ChevronDown aria-hidden="true" className="ml-4 size-5 shrink-0 text-neutral-600 group-open:rotate-180" />
+              </summary>
+              <div className="border-t border-neutral-100 px-6 pb-6 pt-4 text-sm leading-relaxed text-neutral-600">{faq.a}</div>
+            </details>
+          ))}
         </div>
       </Section>
 
       {/* 10. ARIZA */}
-      <section className="bg-neutral-950 px-5 py-24 text-white sm:px-8 md:py-32">
+      <section id="service-contact" className="scroll-mt-20 bg-neutral-950 px-5 py-24 text-white sm:px-8 md:py-32">
         <div className="mx-auto grid max-w-5xl items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <Eyebrow light>{copy.nextStep}</Eyebrow>
@@ -376,7 +368,7 @@ export const ServiceLanding: FC<{
               </a>
             </div>
           </div>
-          <ServiceLeadForm content={c} formRef={formRef} phoneRef={phoneRef} lang={lang} copy={copy.lead} priceText={priceText} />
+          <ServiceLeadForm content={c} formRef={formRef} lang={lang} copy={copy.lead} priceText={priceText} />
         </div>
       </section>
     </div>

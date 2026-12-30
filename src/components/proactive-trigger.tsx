@@ -51,22 +51,40 @@ const ROUTE_TIMING: Record<string, { pathTest: (p: string) => boolean; delayMs: 
   },
 };
 
+const FIRED = 'oisha_proactive_fired';
+
+function claimGreeting() {
+  if (document.hidden || document.querySelector(
+    '[data-mobile-overlay="true"], [role="dialog"][data-state="open"], [data-callback-open="true"]'
+  )) return false;
+  if (document.activeElement?.closest('input, textarea, select, [contenteditable="true"], [data-service-lead]')) return false;
+
+  // A customer may have dismissed the keyboard to read or submit the form.
+  const enquiry = document.querySelector('[data-service-lead]')?.getBoundingClientRect();
+  if (enquiry && enquiry.bottom > 0 && enquiry.top < window.innerHeight && enquiry.height > 0) return false;
+
+  try {
+    if (sessionStorage.getItem(FIRED)) return false;
+    sessionStorage.setItem(FIRED, '1');
+    return true;
+  } catch {
+    // Manual chat still works when the browser blocks session storage.
+    return false;
+  }
+}
+
 export default function ProactiveTrigger({ lang }: { lang: string }) {
   const pathname = usePathname();
   const l = messages[(lang as Lang) in messages ? (lang as Lang) : 'uz'];
 
   useEffect(() => {
-    const KEY = 'oisha_proactive_fired';
-    if (sessionStorage.getItem(KEY)) return;
-
     for (const [key, cfg] of Object.entries(ROUTE_TIMING)) {
       if (cfg.pathTest(pathname)) {
         const msg = l[key];
         if (!msg) return;
 
         const timer = setTimeout(() => {
-          if (sessionStorage.getItem(KEY)) return;
-          sessionStorage.setItem(KEY, '1');
+          if (!claimGreeting()) return;
           window.dispatchEvent(new CustomEvent('oishaProactive', { detail: { message: msg } }));
         }, cfg.delayMs);
 

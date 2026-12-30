@@ -117,6 +117,26 @@ function getFallback(lang: string): Testimonial[] {
   return prepareReviews(staticTestimonials);
 }
 
+// These two already-published clips are one customer's review. Only present
+// the joined recording while both original sources are still visible in Studio.
+function groupCustomerClips(items: Testimonial[]) {
+  const introduction = items.find(item => item.roundVideo && item.videoFileUrl === '/videos/testimonials/tulqin-xolmirzayev.mp4');
+  const packaging = items.find(item => item.roundVideo && item.videoFileUrl === '/videos/testimonials/qadoq-patent.mp4');
+  if (!introduction || !packaging) return items;
+
+  const video = '/videos/testimonials/tulqin-xolmirzayev-qadoq.mp4';
+  const position = items.findIndex(item => item === introduction || item === packaging);
+  const grouped = items.filter(item => item !== introduction && item !== packaging);
+  grouped.splice(position, 0, {
+    ...introduction,
+    company: packaging.company || introduction.company,
+    videoUrl: video,
+    videoFileUrl: video,
+    durationSeconds: 47,
+  });
+  return grouped;
+}
+
 export async function fetchTestimonials(lang: string): Promise<Testimonial[]> {
   let existing: Testimonial[] = [];
   try {
@@ -124,7 +144,7 @@ export async function fetchTestimonials(lang: string): Promise<Testimonial[]> {
     const rows = Array.isArray(result) ? result : result.items;
     existing = prepareReviews(rows.filter((row) => !row.hidden));
     // An unpublish or deliberate empty list must not resurrect a removed review.
-    if (!Array.isArray(result) && result.managed) return existing;
+    if (!Array.isArray(result) && result.managed) return groupCustomerClips(existing);
   } catch (e) {
     logger.error('Sanity testimonials fetch failed, using fallback:', e);
   }
@@ -136,9 +156,9 @@ export async function fetchTestimonials(lang: string): Promise<Testimonial[]> {
   const missing = (row: Testimonial) => !identities.has(row._id)
     && !names.has(row.name.trim().toLowerCase())
     && !files.has(row.videoFileUrl || row.videoUrl || row.audioUrl);
-  return [
+  return groupCustomerClips([
     ...prepareReviews(channelReviews(dictionary.channelReviews)).filter(missing),
     ...existing,
     ...getFallback(lang).filter(missing),
-  ];
+  ]);
 }

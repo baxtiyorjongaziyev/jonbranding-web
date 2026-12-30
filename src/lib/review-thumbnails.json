@@ -1,0 +1,38 @@
+{
+  "/images/testimonials/covers/sherbek-muborak-davra.jpg": {
+    "src": "/images/testimonials/small/sherbek-muborak-davra.7b6d7b2fdd.webp",
+    "variant": "cover"
+  },
+  "/images/testimonials/covers/qadoq-patent.webp": {
+    "src": "/images/testimonials/small/qadoq-patent.bd8e245ee5.webp",
+    "variant": "cover"
+  },
+  "/images/testimonials/den-aroma.webp": {
+    "src": "/images/testimonials/small/den-aroma.df12fb1ded.webp",
+    "variant": "cover"
+  },
+  "/images/testimonials/sherzod-beknazarov.webp": {
+    "src": "/images/testimonials/small/sherzod-beknazarov.40783f40fe.webp",
+    "variant": "cover"
+  },
+  "/images/testimonials/covers/umidjon-velzo.webp": {
+    "src": "/images/testimonials/small/umidjon-velzo.519cc0e08f.webp",
+    "variant": "cover"
+  },
+  "/images/testimonials/covers/tulqin-xolmirzayev.jpg": {
+    "src": "/images/testimonials/small/tulqin-xolmirzayev.2cec5bbf5d.webp",
+    "variant": "cover"
+  },
+  "/images/testimonials/covers/javohir-haqberdiyev.jpg": {
+    "src": "/images/testimonials/small/javohir-haqberdiyev.b035d09b08.webp",
+    "variant": "avatar"
+  },
+  "/images/testimonials/covers/nodirbek.jpg": {
+    "src": "/images/testimonials/small/nodirbek.863ad9bf14.webp",
+    "variant": "avatar"
+  },
+  "/images/testimonials/covers/mohim-pardalari.jpg": {
+    "src": "/images/testimonials/small/mohim-pardalari.68b17b10a1.webp",
+    "variant": "avatar"
+  }
+}

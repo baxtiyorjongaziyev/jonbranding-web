@@ -109,7 +109,9 @@ describe('review media', () => {
     const { retry } = uz.atelier.roundVideo;
     const { container } = render(<ReviewEntries items={items} playing={{ current: null }} listen={listen} retry={retry} />);
     expect(container.querySelector('audio[src], audio source')).toBeNull();
-    const button = screen.getByRole('link', { name: `${listen} · ${voice.name}` });
+    const seconds = voice.durationSeconds;
+    const duration = seconds ? ' ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') : '';
+    const button = screen.getByRole('link', { name: `${listen}${duration} · ${voice.name}` });
     expect(button).toHaveAttribute('href', items[0].audioMp3Url);
     fireEvent.click(button);
     expect(play).toHaveBeenCalledOnce();

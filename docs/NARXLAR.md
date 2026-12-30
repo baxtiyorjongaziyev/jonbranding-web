@@ -135,25 +135,13 @@ Kafolat — biznes majburiyati, uni faqat egasi (Baxtiyorjon) belgilaydi.
 
 ## 6. Sahifa tuzilishi
 
-2026-11-07 dan (konversiya auditi, K-5) tartib shunday — eng foydali taklif (paket) va
-eng kuchli e'tiroz javobi ("nega arzon dizayner emas") yuqorida:
+1. **Narxlar ro‘yxati** (`#price-index`) sarlavha ostida ochiladi. `getSalesContent(lang)` dan olingan alohida xizmatlar va paketlar summasi tegishli bo‘limga havola qiladi. Boshlang‘ich narxning valyutasi `serviceLanding.priceFromPattern` ichida keladi.
+2. **Paketlar** (`#packages`). Har bir paketda ish namunalari, tarkib, summa, tejam, muddat, to‘lov va maslahat tugmasi bor. `#offer-{id}` shu paketga, yuqoriga yo‘naltirilgan tugma ro‘yxatga qaytaradi.
+3. Paketlarni taqqoslash jadvali, to‘lov shartlari va diagnostika havolasi keladi.
+4. **Alohida xizmatlar** (`#services`). `#service-{id}` havolasi to‘g‘ri xizmatga olib keladi. Mobil telefonda nom, izoh, narx va maslahat tugmasi ish namunalaridan oldin ko‘rinadi. Ro‘yxatga qaytish havolasi uni ochadi. Portfolio ishidan tegishli narxga o‘tish ham shu identifikatorga bog‘langan.
+5. Savol-javoblar alohida ochiladi.
 
-1. Hero — "Narxlarimiz ochiq, hamma uchun birdek"; darhol 4 narx yo‘li va barcha xizmat/paketga havolalar
-2. **Paketlar** (`#packages`) — tejaladigan summa ko'rsatilgan holda
-3. **Nega arzon dizayner emas** + kafolatlar
-4. **Xizmatlar — yig'iladigan ro'yxat.** Har xizmat bitta qator (nom, narx, muddat);
-   bosilganda lead, foyda, kimga, tarkib, dalil, keyslar va xizmatga bog'langan tugma ochiladi.
-   Qator `id="service-{id}"`: `/narxlar#service-logo` havolasi shu qatorni ochib beradi
-5. JTBD — mijoz qaysi azobdan qutuladi, qaysi natijaga keladi
-6. Ijtimoiy isbot — logotiplar, mijoz fikrlari
-7. Jarayon + to'lov
-8. Narxga ta'sir qiluvchi omillar
-9. FAQ
-10. Suhbat (CTA)
-
-**Tugmalar:** umumiy "Ariza qoldirish" yo'q. Har xizmat tugmasi o'z matni bilan
-(`Service.cta`, masalan "Logotip bo‘yicha maslahat"), paketlarda `ui.packages.cta`.
-Hammasi maslahat formasini ochadi, xizmat oldindan belgilangan bo'ladi.
+**Maslahat tugmalari** xizmat uchun `service.cta`, paket uchun `pricingPolicy.ask` matnidan foydalanadi. Mijoz alohida xizmatni almashtirishi yoki qo‘shimcha xizmatni belgilashi mumkin. Paket tanlanganda uning tarkibi saqlanadi. Hech narsa belgilanmasa, ariza maslahat so‘rovi sifatida qoladi.
 
 ---
 

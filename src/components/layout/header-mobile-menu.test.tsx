@@ -13,6 +13,10 @@ function Menu() {
     <MobileMenu
       lang="uz"
       dictionary={uz.header}
+      homeHref="/"
+      pricesHref="/narxlar"
+      onPricesPage={false}
+      servicesHref="/xizmatlar"
       navItems={[{ href: '/portfolio', label: uz.header.portfolio }]}
       services={[{ href: '/xizmatlar/neyming', title: uz.header.naming, description: uz.header.naming_desc }]}
       isOpen={open}
@@ -35,6 +39,7 @@ it('keeps the SSR trigger while preloading, opens once and restores focus after 
   vi.doMock('./header-mobile-panel', load);
   expect(renderToStaticMarkup(<Menu />)).toContain(uz.header.open_menu);
   render(<Menu />);
+  expect(screen.getByRole('link', { name: uz.header.prices })).toHaveAttribute('href', '/narxlar');
   const button = trigger();
   expect(button).toHaveClass('h-11', 'w-11');
   expect(button).toHaveAttribute('aria-haspopup', 'dialog');
@@ -51,6 +56,9 @@ it('keeps the SSR trigger while preloading, opens once and restores focus after 
   expect(button).toHaveAttribute('aria-expanded', 'true');
   expect(screen.getByRole('link', { name: uz.header.portfolio })).toHaveAttribute('href', '/portfolio');
   expect(screen.getByRole('link', { name: uz.header.naming })).toHaveAttribute('href', '/xizmatlar/neyming');
+  expect(screen.getByRole('link', { name: uz.header.allServices })).toHaveAttribute('href', '/xizmatlar');
+  expect(screen.getByRole('link', { name: uz.header.contact_by_telegram })).toHaveAttribute('target', '_blank');
+  expect(screen.getByRole('button', { name: uz.header.consultation_short })).toBeInTheDocument();
   fireEvent.keyDown(document, { key: 'Escape' });
   await waitFor(() => expect(button).toHaveFocus());
   expect(trigger()).toBe(button);

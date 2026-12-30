@@ -145,6 +145,10 @@
     "patent_calculator_desc": "Patent narxini 30 soniyada bepul hisoblang.",
     "packaging_design_simple": "Mahsulot qadoqini sotishi kerak shunchalik chiroyli qilish.",
     "services_and_prices": "Xizmatlar va narxlar",
+    "home": "Bosh sahifa",
+    "navigation": "Asosiy menyu",
+    "reviews": "Mijozlar fikri",
+    "allServices": "Barcha xizmatlar",
     "prices": "Narxlar",
     "services_and_prices_desc": "O'z paketingizni yig'ing va narxni darhol biling.",
     "contact_by_phone": "Qo'ng'iroq",
@@ -641,6 +645,14 @@
       }
     ]
   },
+  "portfolio": {
+    "priceLink": "Narxini ko‘rish",
+    "backBtn": "Portfolioga qaytish",
+    "resultsTitle": "Loyiha natijalari",
+    "galleryTitle": "Loyiha rasmlari",
+    "prevImage": "Oldingi rasm",
+    "nextImage": "Keyingi rasm"
+  },
   "beforeAfter": {
     "previous": "Oldingi loyiha",
     "next": "Keyingi loyiha",
@@ -956,6 +968,8 @@
     "lead": {
       "header": "Bepul maslahatga yoziling",
       "namePlaceholder": "Ismingiz",
+      "phoneLabel": "Telefon raqamingiz",
+      "more": "Loyiha haqida qo‘shimcha (ixtiyoriy)",
       "phonePlaceholder": "+998 __ ___ __ __",
       "companyPlaceholder": "Kompaniya yoki brend (ixtiyoriy)",
       "commentPlaceholder": "Qisqacha: nima qilmoqchisiz? (ixtiyoriy)",
@@ -2210,6 +2224,13 @@
     "android_instruction": "Brauzer menyusi ⋮ ni oching va «Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish»ni tanlang."
   },
   "salesFlow": {
+    "enquiryOptions": {
+      "naming": "Neyming",
+      "logo": "Logotip",
+      "patent": "Patent",
+      "packaging": "Qadoq dizayni",
+      "consultation": "Maslahat kerak"
+    },
     "freeOffers": {
       "tooLong": "Bu maydonga ko‘pi bilan {limit} ta belgi kiriting.",
       "price": "0 so‘m",
@@ -2480,6 +2501,9 @@
     "fromLabel": "Alohida olinsa",
     "save": "Tejam",
     "payLabel": "To‘lov",
+    "jumpServices": "Xizmatlar narxi",
+    "jumpOffers": "Paketlar narxi",
+    "jumpBack": "Narxlar ro‘yxati",
     "priceList": "Alohida xizmatlar",
     "accent": "narxlari",
     "unit": "mln",
