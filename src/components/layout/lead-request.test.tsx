@@ -13,7 +13,6 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => null,
 }));
 vi.mock('@/components/ui/toaster', () => ({ Toaster: () => null }));
-vi.mock('@/components/ui/oisha-orb', () => ({ OishaOrb: () => null }));
 vi.mock('@/components/oisha-widget', () => ({
   default: ({ chatRequest }: { chatRequest: number }) => <div>chat {chatRequest}</div>,
 }));
@@ -39,6 +38,8 @@ it('serves the home bar visible before hydration and consumes one early chat cli
   const html = renderToStaticMarkup(bar);
   expect(html).toContain('data-mobile-quick-actions');
   expect(html).toContain('opacity:1');
+  expect(html).toContain('fx-orb__wave');
+  expect(html).not.toContain('<canvas');
   render(bar);
   fireEvent.click(screen.getByRole('button', { name: 'Oisha AI' }));
   render(<ClientEnhancements lang="en" headerDictionary={{}} />);

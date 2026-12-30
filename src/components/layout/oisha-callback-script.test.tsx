@@ -1,10 +1,55 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, waitFor } from '@testing-library/react';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import OishaPhoneSync from './oisha-callback-script';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/', useSearchParams: () => null }));
 
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
 describe('external callback overlay state', () => {
+  it('only tracks scrolling while the floating button is available', () => {
+    const phone = Object.assign(new EventTarget(), { matches: true });
+    const matchMedia = vi.fn(() => phone);
+    vi.stubGlobal('matchMedia', matchMedia);
+    const scroll = vi.spyOn(window, 'addEventListener');
+    vi.stubGlobal('scrollY', 800);
+    const { unmount } = render(<OishaPhoneSync />);
+    expect(matchMedia).toHaveBeenCalledWith('(max-width: 767px)');
+    expect(scroll.mock.calls.some(([type]) => type === 'scroll')).toBe(false);
+    fireEvent.scroll(window);
+    expect(document.body.dataset.scrolledPastHero).toBeUndefined();
+
+    const resize = (matches: boolean) => {
+      phone.matches = matches;
+      phone.dispatchEvent(new Event('change'));
+    };
+    resize(false);
+    expect(document.body.dataset.scrolledPastHero).toBe('true');
+    const mutations = new MutationObserver(() => {});
+    mutations.observe(document.body, { attributes: true, attributeFilter: ['data-scrolled-past-hero'] });
+    fireEvent.scroll(window);
+    expect(mutations.takeRecords()).toHaveLength(0);
+    mutations.disconnect();
+    vi.stubGlobal('scrollY', 260);
+    fireEvent.scroll(window);
+    expect(document.body.dataset.scrolledPastHero).toBe('false');
+    resize(true);
+    vi.stubGlobal('scrollY', 261);
+    fireEvent.scroll(window);
+    expect(document.body.dataset.scrolledPastHero).toBeUndefined();
+    resize(false);
+    expect(document.body.dataset.scrolledPastHero).toBe('true');
+    unmount();
+    resize(true);
+    resize(false);
+    fireEvent.scroll(window);
+    expect(document.body.dataset.scrolledPastHero).toBeUndefined();
+  });
+
   it('releases inert background when an open widget is removed', async () => {
     const background = document.createElement('main');
     document.body.append(background);

@@ -16,6 +16,11 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+### WebKit’da mahalliy production sinovi — 2026-12-30
+- **Belgi** — WebKit’da bosh sahifa mahalliy HTTP serverdan uslubsiz ochiladi yoki chatni bosganda sahifa qayta yuklanadi. Chromium’da shu kod ishlaydi.
+- **Saboq** — production javobidagi `upgrade-insecure-requests` sababli WebKit ichki fayllarni HTTPS orqali so‘radi. Faqat sahifa so‘rovlarini Playwright’da qayta yo‘naltirish yetmaydi. Service worker keyingi JS fayllarini o‘zi oladi. Mahalliy serverga sinov uchun HTTPS orqali kiring. Sertifikatga berilgan istisnoni faqat shu sinov bilan cheklang. Jonli saytda ham qayta tekshiring.
+- **Dalil** — 320 × 568 da avval `SSL connect error`, so‘rovlar yo‘naltirilgach `ChunkLoadError: Loading chunk 3148 failed` va statik fayllar uchun 503 olindi. Mahalliy HTTPS orqali WebKit’da to‘rt tilda chat, yopish va maslahat tugmalari ishladi. #607 jonli versiyasida ham shu amallar o‘tdi.
+
 ### Bosh sahifani oxirigacha surish sinovi — 2026-12-30
 - **Belgi** — `homepage-responsive.spec.ts` da matn uzunligi ba’zan 1 000 belgidan kam chiqadi. Qo‘lda surilganda bo‘limlar ko‘rinadi.
 - **Saboq** — sahifada silliq surish yoqilgan. Har 60 ms da yangi manzil berish oldingi harakatni to‘xtatadi. Sinovda `behavior: 'instant'` bilan qadamlang, brauzer chizishini kuting, ko‘ringan matn va enni har qadamda tekshiring. `content-visibility: auto` ishlatilganida `innerText` bir o‘qishda barcha bo‘limlarni qamramaydi.
