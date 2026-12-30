@@ -43,8 +43,12 @@ export const OishaOrb: FC<OishaOrbProps> = ({
   const probeRef = useRef<HTMLElement>(null);
   const stateRef = useRef<OishaOrbState>(state);
   stateRef.current = state;
+  // The 22px navigation mark already has three animated CSS waves. Only
+  // mount the canvas renderer when it can convey additional detail or state.
+  const showLines = size !== 'sm' || !decorative || state !== 'idle';
 
   useEffect(() => {
+    if (!showLines) return;
     const root = rootRef.current;
     const cv = canvasRef.current;
     const probe = probeRef.current;
@@ -200,14 +204,14 @@ export const OishaOrb: FC<OishaOrbProps> = ({
       mutationObserver?.disconnect();
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, []);
+  }, [showLines]);
 
   return (
     <span
       ref={rootRef}
       className={cn('fx-orb', className)}
       data-fx-orb=""
-      data-lines=""
+      data-lines={showLines ? '' : undefined}
       data-size={size}
       data-state={state}
       data-color={color === 'brand' ? undefined : color}
@@ -218,8 +222,12 @@ export const OishaOrb: FC<OishaOrbProps> = ({
       <span className="fx-orb__wave" />
       <span className="fx-orb__wave" />
       <span className="fx-orb__wave" />
-      <canvas ref={canvasRef} className="fx-orb__lines" aria-hidden="true" />
-      <i ref={probeRef} hidden aria-hidden="true" />
+      {showLines && (
+        <>
+          <canvas ref={canvasRef} className="fx-orb__lines" aria-hidden="true" />
+          <i ref={probeRef} hidden aria-hidden="true" />
+        </>
+      )}
     </span>
   );
 };

@@ -20,6 +20,33 @@ function containsPhone(node: Node): boolean {
   return node instanceof Element && (node.matches(PHONE_SELECTOR) || node.querySelector(PHONE_SELECTOR) !== null);
 }
 
+// Match globals.css. Phones use the bottom bar, so reading scrollY for the
+// hidden floating button would force a layout during hydration for no benefit.
+function bindFloatingButtonScroll() {
+  const phone = window.matchMedia?.('(max-width: 767px)');
+  const update = () => {
+    const pastHero = String(window.scrollY > 260);
+    if (document.body.dataset.scrolledPastHero !== pastHero) {
+      document.body.dataset.scrolledPastHero = pastHero;
+    }
+  };
+  const stop = () => {
+    window.removeEventListener('scroll', update);
+    delete document.body.dataset.scrolledPastHero;
+  };
+  const sync = () => {
+    if (phone?.matches) return stop();
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  };
+  sync();
+  phone?.addEventListener('change', sync);
+  return () => {
+    phone?.removeEventListener('change', sync);
+    stop();
+  };
+}
+
 /**
  * Oisha call tracking: SPA'da raqamlarni qayta almashtirish.
  *
@@ -52,11 +79,7 @@ export default function OishaPhoneSync() {
       }
       releaseCallback = bindCallbackAccessibility(host as HTMLElement);
     };
-    const updateScrollState = () => {
-      document.body.dataset.scrolledPastHero = String(window.scrollY > 260);
-    };
-    updateScrollState();
-    window.addEventListener('scroll', updateScrollState, { passive: true });
+    const releaseScroll = bindFloatingButtonScroll();
     observeCallback();
     const observer = new MutationObserver((mutations) => {
       observeCallback();
@@ -70,11 +93,10 @@ export default function OishaPhoneSync() {
     });
     observer.observe(document.body, { childList: true, subtree: true });
     return () => {
-      window.removeEventListener('scroll', updateScrollState);
+      releaseScroll();
       observer.disconnect();
       releaseCallback?.();
       delete document.body.dataset.callbackOpen;
-      delete document.body.dataset.scrolledPastHero;
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);

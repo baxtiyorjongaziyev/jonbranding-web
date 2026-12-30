@@ -1,3 +1,12 @@
+## 2026-12-30 — Telefonda birinchi ochilish va pastki panel
+
+- #604 chiqqach, Chromium va WebKit’da asosiy 416 ekran holati, chegaradagi 328 holat va xitoycha 60 keng ekran tekshirildi. Boshqaruvlar ko‘rindi. 288 bosish, to‘rt til va JavaScript o‘chirilgan portfolio sinovlari o‘tdi. #601 dagi 3 Lighthouse o‘lchovida mobil mediana 68, #604 dagi 6 o‘lchovda 72,5, sahifa hajmi 876 → 581 KiB, SEO 100. Keyingi #585 chiqqach 3 ta natija 68, 66 va 64 bo‘ldi. Alohida nashr sabab ekaniga dalil yo‘q.
+- Tezligi 4 marta pasaytirilgan Chromium’da bir xil resurslar bilan 16 marta sinov qilindi. Har bir variant to‘rt martadan navbat bilan ochildi. Ikkala o‘zgarish birga sinab ko‘rilganda, boshlang‘ich uzoq vazifalarning 50 ms dan oshgan qismlari yig‘indisi medianasi 567 → 503 ms bo‘ldi. Bu alohida tajriba, Lighthouse balli emas.
+- Telefonda yashirilgan suzuvchi tugma 767 px gacha sahifaning siljishini o‘lchamaydi. Keng ekranda 260 px chegarasidan o‘tilganda belgi yangilanadi. Vidjetning oynasi va telefon raqamlarini kuzatish ishlayveradi. 22 px kichik Oisha belgisida uchta CSS to‘lqini qoldi. Chatdagi katta belgilar va faol holatlar avvalgidek canvas ishlatadi.
+- Eski kodda ikki yangi tekshiruv yiqildi. Tuzatishdan keyin uch fayldagi 13 ta maqsadli test o‘tdi. #607 dagi ulashish havolasi o‘zgarishi asosiy tarmoqdan olindi.
+- `verify:fast` va `verify` da 1 771/1 771 test, TypeScript, ESLint va 566/566 sahifa yig‘ilishi o‘tdi. Repo ichidagi detektor yo‘q. O‘rnatilgan Impeccable CLI ikki o‘zgargan komponentda muammo topmadi. Playwright’da 33/33 sinov o‘tdi.
+- Chromium va WebKit’da 320, 375, 390, 767 px dan 768 px ga va ortga almashish, chatni ochib-yopish va maslahat oynasi 8/8 holatda ishladi. WebKit HTTP sinovi va undan keyingi so‘rovlarni yo‘naltirish sinovi xatolari mahalliy HTTPS bilan bartaraf etildi. `docs/AGENT_EXPERIENCE.md` ga sabab va dalil kiritildi. Jonli saytdagi #607 versiyada ham WebKit’da to‘rt tilda chat va maslahat oynasi tekshirildi. Hech qanday ariza yuborilmadi.
+
 ## 2026-12-30 — Ariza yo‘qolmasligi uchun forma tuzatishlari (#585)
 
 - Sayt formalari arizani `postLead` orqali yuboradi. Internet almashsa yoki sahifa 6 soatdan ortiq ochiq tursa, sessiya fonda yangilanadi va o‘sha ariza bir marta qayta yuboriladi. #588 da qo‘shilgan bosh sahifa shakli ham shu yo‘lga o‘tkazildi.
