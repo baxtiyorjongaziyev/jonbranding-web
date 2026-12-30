@@ -9,6 +9,7 @@
 - Ishchi tarmoq #600 va #599 bilan 7376a434 gacha oldinga surildi. Yangi ulashish rasmi va grpc-js 1.14.7 saqlandi. Logotip manzillari JSX’da ochiq ko‘rsatildi, o‘zgargan to‘rtta ishlab chiqarish faylida impeccable tekshiruvi toza.
 - 43 ekran × 4 til × 2 rozilik holatida 344/344 tekshiruv o‘tdi. 7 bo‘limga to‘g‘ridan-to‘g‘ri kirish, mobil va desktop portfolio, 34 mijoz logotipi, JavaScript o‘chirilganda 4 ta muqova ham tekshirildi. 375, 768 va 1 440 piksellarda SAVOD, logo animatsiyasi va aloqa shaklining xatodan so‘ng qayta yuborilishi ishladi. Forma sinovida server javobi almashtirildi, CRM’ga ariza yuborilmadi.
 - 7376a434 asosida verify:fast, verify (1 747 test), lint va build (567/567) o‘tdi. Playwright’da yopiq dialog ichidagi tugma hisobga tushgani uchun bir tekshiruv xato chiqdi. Faqat boshqaruv qatorining bevosita tugmalarini tanlash bilan takroriy sinov o‘tdi. Alohida #601 dagi ulashish rasmi uchun 404 tuzatmasi 6dc9d5f5 orqali olindi. To‘liq nashr tekshiruvlari shu versiya ustida takrorlanadi.
+- #602 ochildi. WebKit’da 480 × 320 ruscha sahifada uzun maslahat tugmasi video tugmasini pastga surdi. Tugmalar bir qatorda qoldirildi, uzun matn o‘z tugmasida o‘raladi. 72/72 WebKit tekshiruvi o‘tdi, ruscha holat Playwright sinoviga qo‘shildi. Mobil 4G taqlidida o‘zgarishdan avval jonli sahifada uch sinov medianasi 3,77 s LCP va ilk ochilishdagi 4 ta portfolio muqovasi bo‘ldi.
 
 ## 2026-12-30 — Aylana videolarni alohida ko‘rsatish
 

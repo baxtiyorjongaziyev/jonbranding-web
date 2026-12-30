@@ -394,7 +394,9 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
   .home-intro:lang(zh) h1 { line-height: 1.1; }
   .home-intro-actions .home-work-link .tabular-nums { display: none; }
   .home-intro .home-intro-actions .home-contact { padding-inline: 8px; }
-  .home-intro-actions { column-gap: 8px; }
+  .home-intro-actions { column-gap: 8px; flex-wrap: nowrap; }
+  .home-intro-actions .home-work-link { flex-shrink: 0; }
+  .home-intro:lang(ru) .home-contact { padding-block: 4px; }
   .home-intro:lang(ru) .home-intro-actions,
   .home-intro:lang(ru) .home-work-link > span { gap: 4px; }
   .home-intro:lang(ru) .home-intro-actions :is(.home-contact, .home-work-link) { font-size: 13px; }

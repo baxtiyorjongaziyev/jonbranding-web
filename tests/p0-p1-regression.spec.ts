@@ -126,6 +126,23 @@ test('mobile quick actions keep a visible Oisha callback CTA after scrolling', a
 test.describe('Small-screen slideshow', () => {
   test.use({ hasTouch: true, locale: 'uz-UZ', viewport: { width: 320, height: 568 } });
 
+  test('the Russian consultation and video buttons share a row on a landscape phone', async ({ page }) => {
+    await page.setViewportSize({ width: 480, height: 320 });
+    await page.goto(`${baseUrl}/ru`, { waitUntil: 'domcontentloaded' });
+    const banner = page.locator('[data-cookie-consent-banner]');
+    await expect(banner).toBeVisible();
+    await expect(page.getByTestId('hero-video-play')).toBeEnabled();
+    await page.evaluate(() => document.fonts.ready);
+    const [contact, video, consent] = await Promise.all([
+      page.getByTestId('hero-audit-trigger').boundingBox(),
+      page.getByTestId('hero-video-play').boundingBox(),
+      banner.boundingBox(),
+    ]);
+    if (!contact || !video || !consent) throw new Error('Missing first-visit actions');
+    expect(video.x).toBeGreaterThanOrEqual(contact.x + contact.width);
+    expect(Math.max(video.y + video.height, contact.y + contact.height)).toBeLessThanOrEqual(consent.y);
+  });
+
   test('controls respond without scrolling, above both fixed bars', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.addInitScript(() => sessionStorage.setItem('at_modal_auto_popup_v1', '1'));
