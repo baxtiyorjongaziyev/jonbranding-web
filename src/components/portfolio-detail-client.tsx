@@ -3,9 +3,10 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { caseCategoryLabel } from '@/lib/case-naming';
+import type { ServiceId } from '@/lib/sales-content';
 import type { PortfolioProject } from '@/lib/portfolio-fallbacks';
 import { useSalesFlow } from '@/components/website-text';
 import { usePortfolioNavigation } from './portfolio-navigation';
@@ -24,6 +25,7 @@ type Project = Pick<PortfolioProject,
 
 interface Copy {
   backBtn: string;
+  priceLink: string;
   resultsTitle: string;
   galleryTitle: string;
   zoom: string;
@@ -38,6 +40,16 @@ interface Props {
   dictionary: Copy;
   children?: ReactNode;
 }
+
+// Keep the price destination independent of translated category names.
+const priceSection: Record<Project['category'], ServiceId> = {
+  'brand-strategy': 'brand-strategy',
+  'logo-design': 'logo',
+  'corporate-style': 'visual-identity',
+  brandbook: 'brandbook',
+  packaging: 'packaging',
+  naming: 'naming',
+};
 
 function aspect(src: string) {
   const match = src.match(/-(\d+)x(\d+)\.[a-z]+(?:\?|$)/i);
@@ -92,6 +104,7 @@ export default function PortfolioDetailClient({ project, lang, dictionary: t, ch
   const [active, setActive] = useState<number | null>(null);
   const name = project.title || project.client;
   const service = caseCategoryLabel(project.category, lang);
+  const serviceId = priceSection[project.category];
   const cover = project.coverImage;
   const gallery = project.galleryImages?.filter(Boolean) ?? [];
   const images = cover ? [cover, ...gallery] : gallery;
@@ -117,6 +130,7 @@ export default function PortfolioDetailClient({ project, lang, dictionary: t, ch
         section: 'case_study_detail_cta',
         ctaText: flow.cta,
         source: 'portfolio_' + project.slug,
+        service,
         intent: 'consultation',
       },
     }));
@@ -127,10 +141,18 @@ export default function PortfolioDetailClient({ project, lang, dictionary: t, ch
       <div className="home-wrap">
         <div className={styles.casePage}>
           <div className={styles.overview}>
-            <Link href={returnTo} className={styles.back}>
-              <ArrowLeft size={18} aria-hidden="true" />
-              {t.backBtn}
-            </Link>
+            <div className={styles.destinations}>
+              <Link href={returnTo} className={styles.back}>
+                <ArrowLeft size={18} aria-hidden="true" />
+                {t.backBtn}
+              </Link>
+              {serviceId && (
+                <Link href={getLocalizedPath(lang, '/narxlar') + '#service-' + serviceId}
+                  className={styles.price} prefetch={false} data-case-price="">
+                  {t.priceLink} <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              )}
+            </div>
             <div className={styles.lead} data-portrait={portrait || undefined}>
               <div className={styles.heading}>
                 <h1>{name}</h1>

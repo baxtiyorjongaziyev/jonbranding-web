@@ -8,7 +8,11 @@ import NarxlarClient, { type ServiceCase } from './narxlar-client';
 
 const leadModal = vi.hoisted(() => vi.fn());
 
-vi.mock('next/image', () => ({ default: () => null }));
+vi.mock('next/image', () => ({
+  default: ({ alt, sizes, loading, fetchPriority }: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img alt={alt ?? ''} sizes={sizes} loading={loading} fetchPriority={fetchPriority} />
+  ),
+}));
 vi.mock('@/lib/analytics', () => ({ trackEvent: vi.fn() }));
 vi.mock('@/components/sections/client-logos', () => ({ default: () => null }));
 vi.mock('@/components/sales/lead-modal', () => ({
@@ -19,8 +23,14 @@ vi.mock('@/components/sales/lead-modal', () => ({
 }));
 
 import uz from '@/locales/uz.json';
+import ru from '@/locales/ru.json';
+import en from '@/locales/en.json';
+import zh from '@/locales/zh.json';
+
+const copy = { uz, ru, en, zh };
 const renderPage = (lang: Locale = 'uz', cases: ServiceCase[] = []) =>
-  render(<NarxlarClient lang={lang} cases={cases} policy={uz.pricingPolicy} />);
+  render(<NarxlarClient lang={lang} cases={cases} policy={copy[lang].pricingPolicy}
+    priceFromPattern={copy[lang].serviceLanding.priceFromPattern} />);
 
 const servicesOf = (lang: string): Service[] =>
   getSalesContent(lang).serviceGroups.flatMap((group) => group.items);
@@ -69,6 +79,32 @@ describe('/narxlar layout (conversion audit K-5)', () => {
     expect(precedes(link, el(container, '#services'))).toBe(true);
   });
 
+  it.each(['uz', 'ru', 'en', 'zh'] as const)('lists the published amounts and links to every offer and service (%s)', (lang) => {
+    const { container } = renderPage(lang);
+    const index = el<HTMLDetailsElement>(container, '#price-index');
+    expect(index.open).toBe(false);
+    const { packages, ui } = getSalesContent(lang);
+    const services = servicesOf(lang);
+    expect(index.querySelectorAll('a')).toHaveLength(packages.length + services.length);
+    for (const [prefix, items] of [['service', services], ['offer', packages]] as const) {
+      for (const item of items) {
+        const hash = '#' + prefix + '-' + item.id;
+        const link = el(index, 'a[href="' + hash + '"]');
+        expect(link).toHaveTextContent(item.name);
+        const price = item.id === 'packaging-extra' ? copy[lang].serviceLanding.priceFromPattern
+          .replace('{amount}', item.price.match(/\d[\d\s]*\d/u)![0] + ' ' + ui.currency) : item.price + ' ' + ui.currency;
+        expect(link).toHaveTextContent(price);
+        expect(el(container, hash)).toHaveTextContent(price);
+        expect(el(container, hash)).toHaveAttribute('tabindex', '-1');
+      }
+    }
+    for (const section of container.querySelectorAll('article[id^="offer-"], article[id^="service-"]')) {
+      index.open = false;
+      fireEvent.click(el(section, 'a[href="#price-index"]'));
+      expect(index.open).toBe(true);
+    }
+  });
+
   it('prioritizes packages and opens the exact offer selected', () => {
     const { container } = renderPage();
     expect(precedes(el(container, '#packages'), el(container, '#services'))).toBe(true);
@@ -89,7 +125,11 @@ describe('/narxlar layout (conversion audit K-5)', () => {
     for (const item of [...getSalesContent('uz').packages, ...servicesOf('uz')]) {
       const section = el(container, '#offer-' + item.id + ', #service-' + item.id);
       expect(section.closest('details')).toBeNull();
-      expect(section.textContent).toContain(item.price);
+      if (item.id === 'packaging-extra') {
+        expect(section.textContent).toContain(item.price.replace(/ dan$/, ' so‘mdan'));
+      } else {
+        expect(section.textContent).toContain(item.price);
+      }
     }
     expect(container.querySelectorAll('#services article')).toHaveLength(servicesOf('uz').length);
   });
@@ -107,6 +147,20 @@ describe('/narxlar layout (conversion audit K-5)', () => {
       expect(container.textContent).not.toContain('Kimga');
       expect(container.textContent).not.toContain('Muddat:');
     }
+  });
+
+  it('sizes the two leading examples for their columns and reserves high priority for the first', () => {
+    const { container } = renderPage('uz', pricingWork.premium.map(slug => ({
+      slug, title: slug, client: slug, category: 'packaging', categoryLabel: uz.atelier.gallery_label,
+      coverImage: '/sample-1600x900.jpg',
+    })));
+    const images = el(container, '#offer-premium').querySelectorAll('img[sizes]');
+    expect(images).toHaveLength(2);
+    expect(images[0]).toHaveAttribute('sizes', '(min-width:1360px) 624px, (min-width:1024px) 50vw, 50vw');
+    expect(images[0]).toHaveAttribute('loading', 'eager');
+    expect(images[0]).toHaveAttribute('fetchpriority', 'high');
+    expect(images[1]).not.toHaveAttribute('fetchpriority', 'high');
+    expect(el(container, '#service-naming img')).toHaveAttribute('loading', 'lazy');
   });
 
   it('keeps a portfolio proof link in the current Russian locale', () => {

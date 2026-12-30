@@ -99,14 +99,11 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ lang, isInverted = 
   });
 
   const CurrentLangIcon = localeIcons[lang];
-  const useInvertedTone = isInverted;
-  const triggerTone = useInvertedTone
+  const triggerTone = isInverted
     ? scrolled
       ? "bg-white/15 text-white hover:bg-white/25"
       : "bg-white/10 text-white hover:bg-white/15"
-    : scrolled
-      ? "bg-black/5 text-foreground hover:bg-black/10"
-      : "bg-black/5 text-foreground hover:bg-black/10";
+    : "bg-[#0A0B0E]/5 text-foreground hover:bg-[#0A0B0E]/10";
 
   const trigger = (
     <Button
@@ -117,7 +114,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ lang, isInverted = 
       aria-busy={!menu && open || undefined}
       aria-label={languageLabels[lang]}
       className={cn(
-        "h-11 min-w-11 px-2 sm:px-4 w-auto justify-start gap-1 sm:gap-2 font-semibold !shadow-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full",
+        "h-11 min-w-11 px-2 sm:px-4 lg:max-[1120px]:px-2 w-auto justify-start gap-1 sm:gap-2 font-semibold !shadow-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full",
         triggerTone
       )}
       style={{ border: 'none', boxShadow: 'none' }}
@@ -136,7 +133,8 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ lang, isInverted = 
       }}
     >
       <CurrentLangIcon />
-      <span className="hidden sm:inline">{localeNames[lang]}</span>
+      <span className="hidden sm:inline lg:max-[1120px]:hidden">{localeNames[lang]}</span>
+      <span className="hidden uppercase lg:max-[1120px]:inline">{lang}</span>
       <ChevronsUpDown className="ml-1 h-4 w-4 shrink-0 opacity-50" />
     </Button>
   );

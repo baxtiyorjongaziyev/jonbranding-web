@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import english from '../src/locales/en.json';
 
 const baseUrl = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:9002';
 
@@ -105,8 +106,11 @@ test('English hero CTA opens the site lead form in English, without the Oisha wi
   // LeadModal'da xizmat tanlovi dropdown emas, checkbox'lar (238d9bd). Vidjetsiz
   // ochilganda "maslahat kerak" tanlangan bo'lishi va CRM'ga aynan shu qiymat
   // ketishi kerak — mijozga tasodifiy xizmat belgilanib qolmasin.
-  await expect(dialog.getByRole('checkbox', { name: 'Need advice', exact: true })).toBeChecked();
-  for (const service of ['Naming', 'Logo', 'Patent', 'Packaging']) {
+  const options = english.salesFlow.enquiryOptions;
+  await expect(dialog.getByRole('checkbox')).toHaveCount(5);
+  await expect(dialog.getByRole('checkbox', { checked: true })).toHaveCount(1);
+  await expect(dialog.getByRole('checkbox', { name: options.consultation, exact: true })).toBeChecked();
+  for (const service of [options.naming, options.logo, options.patent, options.packaging]) {
     await expect(dialog.getByRole('checkbox', { name: service, exact: true })).not.toBeChecked();
   }
   await expect(dialog.locator('#tariflar-service')).toHaveValue('Not sure — I need advice');

@@ -1,3 +1,7 @@
+'use client';
+
+// Isolate the fallback's Link imports. The root error boundary is shared by
+// every route and should not make readers download the homepage bundle.
 import Link from 'next/link';
 
 export default function NotFound() {
@@ -40,6 +44,7 @@ export default function NotFound() {
       </p>
       <div className="mt-8 flex flex-col sm:flex-row gap-3">
         <Link
+          prefetch={false}
           href="/"
           className="inline-flex items-center justify-center gap-2 font-semibold rounded-full px-7 py-4 text-sm hover:-translate-y-0.5 transition-transform"
           style={{ background: 'var(--at-accent)', color: '#fff' }}
@@ -47,6 +52,7 @@ export default function NotFound() {
           ← Bosh sahifa
         </Link>
         <Link
+          prefetch={false}
           href="/aloqa"
           className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm transition-colors"
           style={{ border: '1px solid var(--at-line)', color: 'var(--at-ink-2)' }}

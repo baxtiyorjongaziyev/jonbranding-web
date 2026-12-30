@@ -33,6 +33,16 @@ describe('portfolio detail', () => {
     expect(container.querySelector('[data-case-gallery] a')).toHaveAttribute('href', item.galleryImages[0]);
   });
 
+  it.each([
+    ['brandbook', 'brandbook'], ['logo-design', 'logo'], ['packaging', 'packaging'],
+    ['corporate-style', 'visual-identity'], ['naming', 'naming'], ['brand-strategy', 'brand-strategy'],
+  ] as const)('links %s to its own localized price', (category, key) => {
+    render(
+      <PortfolioDetailClient project={{ ...item, category }} lang="ru" dictionary={{ ...uz.portfolio, ...uz.beforeAfter }} />,
+    );
+    expect(screen.getByRole('link', { name: uz.portfolio.priceLink })).toHaveAttribute('href', '/ru/narxlar#service-' + key);
+  });
+
   it('does not render empty sections, and keeps the lead attributed to the case', () => {
     const listener = vi.fn();
     window.addEventListener('openContactModal', listener);
@@ -44,7 +54,7 @@ describe('portfolio detail', () => {
     fireEvent.click(screen.getByRole('button', { name: uz.salesFlow.cta }));
     expect(listener).toHaveBeenCalledTimes(1);
     expect((listener.mock.calls[0][0] as CustomEvent).detail).toMatchObject({
-      section: 'case_study_detail_cta', source: 'portfolio_savod', ctaText: uz.salesFlow.cta,
+      section: 'case_study_detail_cta', source: 'portfolio_savod', ctaText: uz.salesFlow.cta, service: 'Brendbuk',
     });
     window.removeEventListener('openContactModal', listener);
   });

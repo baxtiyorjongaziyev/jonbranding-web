@@ -1,9 +1,11 @@
 'use client';
 
+import { useSiteContacts } from '@/components/site-contact-context';
 import { pricingWork, serviceWork } from './pricing-work';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight, ArrowRight, Plus, Check } from 'lucide-react';
+import styles from './price-index.module.css';
+import { ArrowUp, ChevronDown, List, ArrowUpRight, ArrowRight, Plus, Check } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { getSalesContent } from '@/lib/sales-content';
 import type { SalesUi, Service, ServiceId } from '@/lib/sales-content';
@@ -28,6 +30,7 @@ type Props = {
   lang: Locale;
   cases: ServiceCase[];
   policy: typeof uz.pricingPolicy;
+  priceFromPattern: string;
 };
 
 // Sanity embeds the original pixel dimensions in the asset filename.
@@ -38,17 +41,26 @@ function photoRatio(item: ServiceCase) {
   return size && Number(size[2]) > 0 ? Number(size[1]) / Number(size[2]) : 1.5;
 }
 
+// The grid divides the available row in proportion to each original image.
+// Narrow rows occupy seven of the twelve columns on larger screens.
+function workImageSizes(share: number, fullWidth: boolean) {
+  const desktop = (fullWidth ? 1 : 7 / 12) * share;
+  return `(min-width:1360px) ${Math.ceil(1248 * desktop)}px, (min-width:1024px) ${Math.ceil(100 * desktop)}vw, ${Math.ceil(100 * share)}vw`;
+}
+
 function WorkRow({
   items,
   lang,
   compact = false,
   priority = false,
+  fullWidth = false,
   limit,
 }: {
   items: ServiceCase[];
   lang: Locale;
   compact?: boolean;
   priority?: boolean;
+  fullWidth?: boolean;
   limit: number;
 }) {
   const ratios = items.map(photoRatio);
@@ -79,12 +91,9 @@ function WorkRow({
               unoptimized={item.coverImage.startsWith('/')}
               alt={item.title}
               fill
-              priority={priority}
-              sizes={
-                compact
-                  ? '(min-width:1024px) 32vw, 48vw'
-                  : '(min-width:1360px) 680px, (min-width:1024px) 52vw, 75vw'
-              }
+              loading={priority ? 'eager' : 'lazy'}
+              fetchPriority={priority && i === 0 ? 'high' : priority ? undefined : 'low'}
+              sizes={workImageSizes(items.length === 1 ? 1 : ratios[i] / sum, fullWidth)}
               className="object-contain"
             />
           </span>
@@ -131,7 +140,73 @@ function Label({ children }: { children: string }) {
   );
 }
 
+type PriceEntry = { id: string; name: string; price: string; priceKind?: Service['priceKind'] };
+
+// Starting prices already contain a localized prefix or suffix. Put the
+// currency inside the translated phrase, keeping the catalog amount intact.
+function priceText(item: PriceEntry, currency: string, pattern: string) {
+  const digits = item.priceKind === 'starting' && item.price.match(/\d[\d\s]*\d/u)?.[0];
+  return digits ? pattern.replace('{amount}', digits + ' ' + currency) : item.price + ' ' + currency;
+}
+
+function PriceIndex({ services, offers, policy, currency, priceFromPattern }: {
+  services: PriceEntry[];
+  offers: PriceEntry[];
+  policy: Props['policy'];
+  priceFromPattern: string;
+  currency: string;
+}) {
+  const contacts = useSiteContacts();
+  const groups = [
+    { label: policy.jumpServices, prefix: 'service', items: services },
+    { label: policy.jumpOffers, prefix: 'offer', items: offers },
+  ];
+  return (
+    <div className={styles.heading}>
+      <h1 className="text-[clamp(2rem,4vw,4rem)] font-semibold leading-[1.06] tracking-[-0.055em]">
+        {policy.title} <em className="serif-highlight text-[#2554FF]">{policy.accent}</em>
+      </h1>
+      <details id="price-index" className={styles.index} data-price-index="">
+        <summary>
+          <List size={19} aria-hidden="true" />
+          {policy.jumpBack}
+          <ChevronDown size={18} aria-hidden="true" />
+        </summary>
+        <nav aria-label={policy.jumpBack}>
+          {groups.map(({ label, prefix, items }) => (
+            <div key={prefix}>
+              <p>{label}</p>
+              <ul>
+                {items.map((item) => (
+                  <li key={item.id}>
+                    <a href={'#' + prefix + '-' + item.id}>
+                      <span>{item.name}</span>
+                      <span>{priceText(item, currency, priceFromPattern)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </details>
+      <noscript>
+        <a className="inline-flex min-h-11 items-center font-semibold text-[#2554FF]" href={contacts.phoneHref}>
+          {contacts.phoneDisplay}
+        </a>
+      </noscript>
+    </div>
+  );
+}
+
+function openPriceIndex() {
+  const index = document.getElementById('price-index');
+  if (index instanceof HTMLDetailsElement) index.open = true;
+}
+
 type ServiceRowProps = {
+  priceFromPattern: string;
+  jumpBack: string;
   lang: Locale;
   service: Service;
   number: number;
@@ -139,19 +214,22 @@ type ServiceRowProps = {
   cases: ServiceCase[];
   certificates: string;
   report: typeof uz.pricingPolicy.report;
-  onCta: (service: string) => void;
+  onCta: (service: string, button: HTMLButtonElement) => void;
 };
 
-function ServiceRow({ lang, service, number, ui, cases, certificates, report, onCta }: ServiceRowProps) {
+function ServiceRow({ jumpBack, priceFromPattern, lang, service, number, ui, cases, certificates, report, onCta }: ServiceRowProps) {
   return (
     <article
       id={'service-' + service.id}
-
-      className="grid min-h-[calc(100svh-4rem)] scroll-mt-16 content-center gap-2 py-4 lg:grid-cols-[5fr_7fr] lg:gap-3 lg:py-8"
+      tabIndex={-1}
+      className="grid min-h-[calc(100svh-4rem)] content-center gap-2 py-4 lg:grid-cols-[5fr_7fr] lg:gap-3 lg:py-8"
     >
       <div className="rounded-2xl bg-[#F4F5F7] p-3 lg:flex lg:min-h-[28svh] lg:flex-col lg:justify-center lg:p-8">
-        <div className="mb-2 text-sm font-medium text-[#2554FF]" style={mono}>
-          {String(number).padStart(2, '0')} / {ui.eyebrows.services}
+        <div className={styles.serviceLine}>
+          <span style={mono}>{String(number).padStart(2, '0')} / {ui.eyebrows.services}</span>
+          <a href="#price-index" onClick={openPriceIndex}>
+            <ArrowUp size={16} aria-hidden="true" /> {jumpBack}
+          </a>
         </div>
         <h3 className="text-[clamp(2rem,4vw,4rem)] font-semibold leading-[1.06] tracking-[-0.04em]">
           {service.name}
@@ -168,7 +246,9 @@ function ServiceRow({ lang, service, number, ui, cases, certificates, report, on
       <div className="rounded-2xl bg-[#2554FF] px-4 py-3 text-white lg:col-start-1 lg:row-start-2 lg:p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <p className="text-2xl font-semibold sm:text-4xl" style={numerals}>
-            {service.price} <span className="text-base font-normal">{ui.currency}</span>
+            {service.priceKind === 'starting' ? priceText(service, ui.currency, priceFromPattern) : (
+              <>{service.price} <span className="text-base font-normal">{ui.currency}</span></>
+            )}
           </p>
           {service.duration && <p className="mt-1 text-sm text-white">{service.duration}</p>}
         </div>
@@ -186,6 +266,15 @@ function ServiceRow({ lang, service, number, ui, cases, certificates, report, on
           </p>
         )}
       </div>
+      <button
+        data-pricing-order=""
+        type="button"
+        onClick={event => onCta(service.name, event.currentTarget)}
+        className="flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-[#0A0B0E] px-5 py-3 text-left text-sm font-semibold text-white hover:bg-[#1D4ED8] lg:col-start-1 lg:row-start-3 lg:min-h-20 lg:px-8 lg:text-lg"
+      >
+        {service.cta}
+        <ArrowRight className="shrink-0" size={20} />
+      </button>
       <div className="grid gap-2 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:gap-3">
         {service.id.startsWith('targeting-') && (
           <section className="rounded-2xl bg-[#F4F5F7] p-4 lg:p-7">
@@ -225,22 +314,12 @@ function ServiceRow({ lang, service, number, ui, cases, certificates, report, on
           </ul>
         </div>
       </div>
-      <button
-        data-pricing-order=""
-        type="button"
-        onClick={() => onCta(service.name)}
-
-        className="flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-[#0A0B0E] px-5 py-3 text-left text-sm font-semibold text-white hover:bg-[#1D4ED8] lg:min-h-20 lg:px-8 lg:text-lg"
-      >
-        {service.cta}
-        <ArrowRight className="shrink-0" size={20} />
-      </button>
     </article>
   );
 }
 
 /** Narxlar, tarkib va to‘lov tartibi, keyin alohida xizmatlar. */
-export default function NarxlarClient({ lang, cases, policy }: Props) {
+export default function NarxlarClient({ lang, cases, policy, priceFromPattern }: Props) {
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
 
@@ -276,7 +355,9 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
   const [modalOpen, setModalOpen] = useState(false);
   const [presetService, setPresetService] = useState(ui.notSure);
 
-  const openModal = (service: string) => {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const openModal = (service: string, button: HTMLButtonElement) => {
+    triggerRef.current = button;
     setPresetService(service);
     setModalOpen(true);
   };
@@ -290,10 +371,7 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
         list.push({ ...item, title: policy.miroSirok, coverImage: item.sirokImage });
       return list;
     });
-  // Raqamlash guruhlar bo'ylab davom etadi: 01…10.
-  const serviceNumbers = new Map(
-    SERVICE_GROUPS.flatMap((group) => group.items).map((service, i) => [service.id, i + 1])
-  );
+  const services = SERVICE_GROUPS.flatMap(group => group.items);
 
   const displayName = (name: string) =>
     name.length > 8 || name === 'VIP' ? name : name.slice(0, 1) + name.slice(1).toLowerCase();
@@ -301,6 +379,7 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
   return (
     <div className="bg-white text-black">
       <section id="packages" className="mx-auto max-w-[1360px] scroll-mt-20 px-4 pt-16 sm:px-9 xl:px-14">
+        <PriceIndex priceFromPattern={priceFromPattern} services={services} offers={offers} policy={policy} currency={ui.currency} />
         {offers.map((current, index) => {
           const examples = pricingWork[current.id].flatMap((slug) =>
             cases.filter((item) => item.slug === slug).slice(0, 1)
@@ -317,27 +396,14 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
             <article
               key={current.id}
               id={'offer-' + current.id}
+              tabIndex={-1}
               className={cn(
-                'flex min-h-[calc(100svh-4rem)] scroll-mt-16 flex-col justify-center py-2 sm:py-5',
+                'flex flex-col justify-center py-2 sm:py-5',
+                index > 0 && 'min-h-[calc(100svh-4rem)]',
                 lang === 'ru' && current.id === 'vip' && 'md:max-lg:py-2',
                 index > 0 && 'border-t border-neutral-200'
               )}
             >
-              {index === 0 && (
-                <div className="mb-4 flex flex-wrap items-end justify-between gap-3 md:mb-6">
-                  <h1 className="text-[clamp(2rem,4vw,4rem)] font-semibold leading-[1.06] tracking-[-0.055em]">
-                    {policy.title} <em className="serif-highlight text-[#2554FF]">{policy.accent}</em>
-                  </h1>
-                  <a
-                    className="hidden min-h-11 items-center gap-4 border-b border-black text-sm font-medium hover:text-[#2554FF] md:inline-flex"
-                    href="#services"
-                  >
-                    {policy.priceList}
-                    <ArrowDown size={17} />
-                  </a>
-                </div>
-              )}
-
               <div
                 className={cn(
                   'grid grid-cols-2 gap-2 lg:grid-cols-12 lg:gap-3',
@@ -353,11 +419,11 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
                   {examples.length ? (
                     current.id === 'vip' ? (
                       <>
-                        <WorkRow lang={lang} items={examples.slice(0, 2)} limit={19} />
-                        {examples.length > 2 && <WorkRow lang={lang} items={examples.slice(2)} limit={19} />}
+                        <WorkRow lang={lang} fullWidth={wide} items={examples.slice(0, 2)} limit={19} />
+                        {examples.length > 2 && <WorkRow lang={lang} fullWidth={wide} items={examples.slice(2)} limit={19} />}
                       </>
                     ) : (
-                      <WorkRow lang={lang} items={examples} priority={index === 0} limit={wide ? 36 : 47} />
+                      <WorkRow lang={lang} fullWidth={wide} items={examples} priority={index === 0} limit={wide ? 36 : 47} />
                     )
                   ) : (
                     <div className="flex flex-col justify-center rounded-2xl bg-[#0A0B0E] p-5 text-white sm:p-10">
@@ -383,14 +449,25 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
                     !examples.length && 'lg:row-span-2'
                   )}
                 >
-                  <h2
-                    className={cn(
-                      'font-semibold leading-[1.08] tracking-[-0.045em]',
-                      current.id === 'identity' ? 'text-3xl sm:text-4xl' : 'text-[32px] sm:text-[56px]'
-                    )}
-                  >
-                    {displayName(current.name)}
-                  </h2>
+                  <div className="flex items-start justify-between gap-2">
+                    <h2
+                      className={cn(
+                        'min-w-0 font-semibold leading-[1.08] [overflow-wrap:anywhere] tracking-[-0.045em]',
+                        current.id === 'identity' ? 'text-3xl sm:text-4xl' : 'text-[32px] sm:text-[56px]'
+                      )}
+                    >
+                      {displayName(current.name)}
+                    </h2>
+                    <a
+                      href="#price-index"
+                      aria-label={policy.jumpBack}
+                      title={policy.jumpBack}
+                      onClick={openPriceIndex}
+                      className="-me-2 -mt-1 inline-flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-700 hover:text-[#2554FF]"
+                    >
+                      <ArrowUp size={18} aria-hidden="true" />
+                    </a>
+                  </div>
                   <p className="mt-1 text-sm text-neutral-600 sm:text-base">{policy.summary[current.id]}</p>
                 </div>
                 {examples.length > 0 && (
@@ -442,7 +519,7 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
                 <button
                   data-pricing-order=""
                   type="button"
-                  onClick={() => openModal(current.name + ' ' + ui.modal.packageSuffix)}
+                  onClick={event => openModal(current.name + ' ' + ui.modal.packageSuffix, event.currentTarget)}
 
                   className="col-span-2 flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-[#0A0B0E] px-5 py-3 text-left font-semibold text-white hover:bg-[#1D4ED8] lg:col-span-5 lg:px-7 lg:text-xl"
                 >
@@ -497,12 +574,14 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
         </div>
         <section id="services" className="scroll-mt-16">
           <h2 className="mb-5 text-3xl font-semibold tracking-tight sm:text-5xl">{policy.priceList}</h2>
-          {SERVICE_GROUPS.flatMap((group) => group.items).map((service) => (
+          {services.map((service, i) => (
             <ServiceRow
               lang={lang}
               key={service.id}
               service={service}
-              number={serviceNumbers.get(service.id) ?? 0}
+              number={i + 1}
+              jumpBack={policy.jumpBack}
+              priceFromPattern={priceFromPattern}
               ui={ui}
               cases={casesFor(service.id)}
               certificates={policy.certificates}
@@ -537,6 +616,7 @@ export default function NarxlarClient({ lang, cases, policy }: Props) {
       </section>
       <LeadModal
         open={modalOpen}
+        returnFocusRef={triggerRef}
         onClose={() => setModalOpen(false)}
         presetService={presetService}
         source="narxlar"

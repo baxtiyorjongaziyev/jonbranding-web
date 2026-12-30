@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Play } from 'lucide-react';
 import { useClientReady } from '@/hooks/use-client-ready';
@@ -26,6 +26,7 @@ export function AgencyFilm({
   dictionary: t, close, lang, compact, wideFilm = defaultHome.agencyWide, phoneFilm = defaultHome.agencyPhone,
 }: AgencyFilmProps & { compact?: boolean }) {
   const player = useRef<HTMLDialogElement>(null);
+  const labelId = useId();
   const ready = useClientReady();
   const [format, setFormat] = useState<'wide' | 'portrait' | null>(null);
   const [failed, setFailed] = useState(false);
@@ -40,7 +41,8 @@ export function AgencyFilm({
         type="button"
         disabled={!ready}
         data-testid={compact ? 'hero-video-play' : 'process-video-play'}
-        aria-label={t.play}
+        aria-labelledby={labelId}
+        aria-describedby={labelId + '-description'}
         aria-haspopup="dialog"
         onClick={() => {
           // Select one file on demand. Rotation during playback must not restart the film.
@@ -61,7 +63,7 @@ export function AgencyFilm({
             />
           </picture>
         )}
-        <span className={compact ? 'inline-flex items-center gap-2' : 'home-play'}>
+        <span id={labelId} className={compact ? 'inline-flex items-center gap-2' : 'home-play'}>
           <Play size={15} fill="currentColor" aria-hidden="true" />
           {t.shortLabel}{' '}
           {wideDuration === phoneDuration
@@ -72,6 +74,7 @@ export function AgencyFilm({
               </>}
         </span>
       </button>
+      <span id={labelId + '-description'} hidden>{t.play}</span>
       <MediaDialog
         player={player}
         title={t.videoTitle}

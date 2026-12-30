@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import { FC, ReactNode } from 'react';
 import { getDictionary, Locale } from '@/lib/dictionaries';
-import { pageTitle } from '@/lib/seo';
+import { getPageAlternates, pageTitle } from '@/lib/seo';
 import { fillServiceTokens } from '@/lib/service-pages/localized-facts';
 
 type Props = {
@@ -22,7 +22,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const fill = (v?: string) => (v ? fillServiceTokens(v, lang, 'logo', currency) : v);
   const t = { title: fill(raw.title) as string, description: fill(raw.description) as string, keywords: fill(raw.keywords) };
 
-  const canonicalUrl = `https://www.jonbranding.uz/${lang === 'uz' ? '' : lang + '/'}xizmatlar/logo-dizayni`;
+  const alternates = getPageAlternates(lang as Locale, '/xizmatlar/logo-dizayni');
 
   return {
     metadataBase: new URL('https://www.jonbranding.uz'),
@@ -32,7 +32,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     openGraph: {
       title: t.title,
       description: t.description,
-      url: canonicalUrl,
+      url: alternates.canonical,
       siteName: 'Jon.Branding',
       images: [
         {
@@ -50,15 +50,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       description: t.description,
       images: ['/share.jpg'],
     },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'uz': 'https://www.jonbranding.uz/xizmatlar/logo-dizayni',
-        'ru': 'https://www.jonbranding.uz/ru/xizmatlar/logo-dizayni',
-        'en': 'https://www.jonbranding.uz/en/xizmatlar/logo-dizayni',
-        'zh': 'https://www.jonbranding.uz/zh/xizmatlar/logo-dizayni',
-      },
-    },
+    alternates,
   };
 }
 

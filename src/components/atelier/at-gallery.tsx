@@ -1,6 +1,6 @@
 'use client';
 
-import { type FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowRight, Plus, Minus } from 'lucide-react';
@@ -80,6 +80,7 @@ function WorkImage({ item, name, wide }: { item: ATGalleryProject; name: string;
 }
 
 export const ATGallery: FC<ATGalleryProps> = ({ dictionary: t, onOpen, lang, projects = [] }) => {
+  const captionId = useId();
   const [filter, setFilter] = useState('all');
   const [expanded, setExpanded] = useState(false);
   const items = projects.filter((p) => p.coverImage);
@@ -123,13 +124,13 @@ export const ATGallery: FC<ATGalleryProps> = ({ dictionary: t, onOpen, lang, pro
               key={item.slug}
               data-project={item.slug}
               href={getLocalizedPath(lang, `/portfolio/${encodeURIComponent(item.slug)}`)}
-              aria-label={[name, category].filter(Boolean).join(' ')}
+              aria-labelledby={captionId + item.slug}
               prefetch={false}
               className={cn('gal-tile', wide && 'work-wide', displayed.length === 1 && 'work-only')}
             >
               <WorkImage item={item} name={name} wide={wide} />
-              <span className="work-caption">
-                <span aria-hidden="true">{name}</span>
+              <span id={captionId + item.slug} className="work-caption">
+                <span>{name}</span>{' '}
                 <span className="work-service">{category}</span>
                 <ArrowUpRight aria-hidden="true" size={20} />
               </span>

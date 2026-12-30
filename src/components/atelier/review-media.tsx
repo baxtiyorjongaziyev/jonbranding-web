@@ -128,7 +128,6 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
             type="button"
             disabled={!ready}
             className={cn('review-cover', item.roundVideo && 'review-round-cover')}
-            aria-label={`${watch} · ${item.name}`}
             aria-haspopup="dialog"
             onClick={() => {
               playing.current?.pause();
@@ -137,7 +136,10 @@ export function ReviewVideos({ items, playing, watch, close, rail, controls, lan
             }}
           >
             <ReviewPortrait item={item} />
-            <span className="review-name">{item.name}</span>
+            <span className="sr-only">
+              {watch} {item.roundVideo && formatDuration(item.durationSeconds)} ·{' '}
+            </span>
+            <span className="review-name">{item.name}</span>{' '}
             {item.company && <span className="review-company">{item.company}</span>}
           </button>
         ))}
@@ -196,6 +198,7 @@ function ReviewAudio({ item, playing: playingRef, listen, retry }: VoiceControls
   const player = useRef<HTMLAudioElement>(null);
   const [state, setState] = useState<'idle' | 'active' | 'retry'>('idle');
   const label = state === 'retry' ? retry : listen;
+  const duration = state === 'retry' ? null : formatDuration(item.durationSeconds);
   const source = item.audioFileUrl || item.audioUrl;
   const fail = () => setState('retry');
   const active = state === 'active';
@@ -214,8 +217,9 @@ function ReviewAudio({ item, playing: playingRef, listen, retry }: VoiceControls
   const content = (
     <>
       <Play size={16} fill="currentColor" aria-hidden="true" />
-      <span>{label}</span>
-      {state !== 'retry' && item.durationSeconds && <span>{formatDuration(item.durationSeconds)}</span>}
+      <span>{label}</span>{' '}
+      {duration && <span>{duration}</span>}
+      <span className="sr-only"> · {item.name}</span>
     </>
   );
 
@@ -225,7 +229,6 @@ function ReviewAudio({ item, playing: playingRef, listen, retry }: VoiceControls
         <a
           href={item.audioMp3Url}
           className="review-listen"
-          aria-label={`${label} · ${item.name}`}
           onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
@@ -235,7 +238,7 @@ function ReviewAudio({ item, playing: playingRef, listen, retry }: VoiceControls
           {content}
         </a>
       ) : (
-        <button type="button" className="review-listen" aria-label={`${label} · ${item.name}`} onClick={start}>
+        <button type="button" className="review-listen" onClick={start}>
           {content}
         </button>
       ))}

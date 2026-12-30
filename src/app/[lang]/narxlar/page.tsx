@@ -130,7 +130,8 @@ const TariflarPage = async (props: { params: Promise<{ lang: Locale }> }) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonStringify(breadcrumbSchema) }}
       />
-      <NarxlarClient lang={safeLang} cases={cases} policy={dictionary.pricingPolicy} />
+      <NarxlarClient lang={safeLang} cases={cases} policy={dictionary.pricingPolicy}
+        priceFromPattern={dictionary.serviceLanding.priceFromPattern} />
     </div>
   );
 };

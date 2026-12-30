@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
       ...((lang === 'uz' || isRu) && { languages: {
         uz: getLocalizedAbsoluteUrl(BASE_URL, 'uz', ROUTE),
         ru: getLocalizedAbsoluteUrl(BASE_URL, 'ru', ROUTE),
+        'x-default': getLocalizedAbsoluteUrl(BASE_URL, 'uz', ROUTE),
       } }),
     },
     openGraph: {

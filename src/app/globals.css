@@ -76,45 +76,132 @@ body:has(.jon-home) {
   }
 }
 
-/* Keep the pricing prompt inside the 128px strip observed by NarxlarClient. */
-body [data-pricing-cookie] {
-  inset: auto 12px 8px;
-  gap: 6px;
-  margin-inline: auto;
-  max-width: 36rem;
-  max-height: 112px;
-  overflow-y: auto;
+/* One shallow row for contact, with the consent choice directly above it. */
+[data-home-actions] {
+  border-top: 1px solid var(--at-line);
+  background: var(--at-bg);
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+
+[data-home-actions] > div[aria-hidden],
+[data-home-actions] nav > div,
+[data-home-actions] nav [data-oisha-callback] > :is(svg, span[aria-hidden]),
+[data-home-actions] nav [data-oisha-callback] > span:first-child { display: none; }
+
+[data-home-actions] nav {
+  background: var(--at-bg);
+  box-shadow: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  gap: 2px;
+  align-items: center;
+}
+
+[data-home-actions] nav > :is(a, button) {
+  min-width: 44px;
+  height: 50px;
+  padding: 2px;
+  color: var(--at-ink);
+  gap: 2px;
+}
+
+[data-home-actions] nav > :is(a, button) > span:last-child {
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.1;
+}
+
+[data-home-actions] nav [data-oisha-callback] {
+  flex: 2.3;
+  background: var(--at-accent);
+  color: var(--at-bg);
+  margin: 0 0 0 6px;
+  border-radius: 6px;
+  box-shadow: none;
+  padding-inline: 6px;
+  height: 44px;
+}
+
+[data-home-actions] nav button[data-oisha-callback] > span:last-child {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body:has([data-home-actions], [data-pricing-cookie]) [data-cookie-consent-banner] {
   display: flex;
-  padding: 6px 10px;
+  gap: 10px;
+  align-items: center;
+  inset: auto 0 calc(63px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 12px;
+  border: 0;
+  border-top: 1px solid var(--at-line);
+  border-radius: 0;
+  max-width: none;
+  box-shadow: none;
 }
 
-[data-pricing-cookie] p span:first-child { display: inline; }
-[data-pricing-cookie] p span:last-of-type { display: none; }
-[data-pricing-cookie] > div { margin-top: 0; }
-[data-pricing-cookie] button { min-height: 44px; }
-
-body[data-order-at-bottom] [data-pricing-cookie] {
-  top: 4.5rem;
-  bottom: auto;
+body:has([data-home-actions], [data-pricing-cookie]) [data-cookie-consent-banner] > div { margin: 0; }
+body:has([data-home-actions], [data-pricing-cookie]) [data-cookie-consent-banner] button {
+  min-height: 44px;
+  border-radius: 6px;
+  padding: 5px 10px;
 }
 
-@media (min-width: 768px) and (max-width: 1040px) {
-  body:not([data-order-at-bottom]) [data-pricing-cookie] {
-    left: 232px;
-    right: 96px;
+body:has([data-home-actions], [data-pricing-cookie]) [data-cookie-consent-banner] p span:first-child { display: inline; }
+body:has([data-home-actions], [data-pricing-cookie]) [data-cookie-consent-banner] p span:last-of-type { display: none; }
+/* The native header menu and direct contacts remain usable without hydration. */
+@media (scripting: none) {
+  [data-site-header] { background: var(--at-bg); }
+  [data-site-header] > div > div,
+  [data-service-intro] button,
+  [data-service-proof-cta],
+  [data-service-lead],
+  [data-pricing-order] { display: none; }
+  [data-service-intro] noscript a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 16px;
+    border-radius: 6px;
+    background: var(--at-accent);
+    color: white;
   }
 }
 
-@media (max-width: 420px) {
-  body [data-pricing-cookie] {
-    flex-direction: column;
-    gap: 2px;
-    padding: 4px;
-    text-align: center;
+html:has([data-price-index]) {
+  scroll-behavior: auto;
+  scroll-padding-top: 65px;
+}
+[data-price-index] { scroll-margin-top: 80px; }
+body:has([data-pricing-cookie]) [data-pricing-cookie] { bottom: env(safe-area-inset-bottom, 0px); }
+body:has([data-pricing-cookie]) [data-pricing-order] { scroll-margin-bottom: 120px; }
+
+/* Avoid putting a second consultation action over the form while the customer types. */
+@media (max-width: 767px) {
+  body:has([data-service-lead]:focus-within) [data-mobile-quick-actions] { display: none; }
+  body:has([data-service-lead]:focus-within) [data-cookie-consent-banner] {
+    bottom: env(safe-area-inset-bottom, 0px);
   }
 }
 
-body[data-order-at-bottom] [data-oisha-launcher],
+@media (min-width: 768px) {
+  body:has([data-home-actions], [data-pricing-cookie]) [data-cookie-consent-banner] {
+    bottom: 0;
+    padding: 10px 32px;
+    justify-content: center;
+    gap: 24px;
+  }
+  body:has([data-home-actions], [data-pricing-cookie]) [data-cookie-consent-banner] p { flex: initial; }
+  body:has([data-home-actions], [data-pricing-cookie]) [data-cookie-consent-banner] button { padding-inline: 18px; }
+  /* A 56px launcher plus this gap stays within the 128px order-button guard. */
+  body:has([data-home-actions], [data-pricing-cookie]):has([data-cookie-consent-banner]) [data-oisha-launcher] {
+    bottom: 72px;
+  }
+}
+
+body[data-order-at-bottom] [data-oisha-launcher] { display: none; }
 body[data-order-at-bottom]:not([data-callback-open="true"]) [data-oisha-callback-host] {
   visibility: hidden;
 }

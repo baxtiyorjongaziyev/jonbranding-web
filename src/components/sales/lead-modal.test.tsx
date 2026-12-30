@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import LeadModal from './lead-modal';
 import { getSalesContent } from '@/lib/sales-content';
 import { getSalesFlow } from '@/lib/sales-flow';
-import { TELEGRAM_CONTACT_URL } from '@/lib/contacts';
+import { DEFAULT_CONTACTS, TELEGRAM_CONTACT_URL } from '@/lib/contacts';
 import { trackEvent, trackLead } from '@/lib/analytics';
 import { submitFormSchema } from '@/lib/validation/submit-form';
 
@@ -174,7 +174,8 @@ describe('contextual lead form', () => {
     expect(screen.getByRole('dialog')).toHaveAccessibleName(getSalesFlow('uz').consultation);
     fireEvent.change(screen.getByLabelText('Telefon *'), { target: { value: '+998901234567' } });
     fireEvent.click(screen.getByRole('button', { name: getSalesFlow('uz').submit }));
-    await screen.findByRole('alert');
+    const error = await screen.findByRole('alert');
+    expect(error.querySelector('a')).toHaveAttribute('href', DEFAULT_CONTACTS.phoneHref);
     expect(screen.getByRole('button', { name: getSalesFlow('uz').submit })).toBeEnabled();
   });
   // Xizmat tanlovi matnlari JSX'da qattiq yozilgan edi: ru/zh'da inglizcha izoh,
@@ -192,6 +193,80 @@ describe('contextual lead form', () => {
       expect(screen.queryByText('Multiple options allowed')).toBeNull();
     }
   });
+  it.each(['uz', 'ru', 'en', 'zh'] as const)('never picks a service on the customer’s behalf in %s', async lang => {
+    const { ui } = getSalesContent(lang);
+    const labels = getSalesFlow(lang).enquiryOptions;
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    vi.stubGlobal('fetch', fetch);
+    render(<LeadModal open onClose={() => {}} lang={lang} />);
+    const advice = screen.getByRole('checkbox', { name: labels.consultation });
+    expect(advice).toBeChecked();
+    fireEvent.click(advice);
+    expect(screen.getByRole('checkbox', { name: labels.naming })).not.toBeChecked();
+    expect(screen.getByLabelText(ui.modal.service)).toHaveValue(ui.notSure);
+    fireEvent.click(screen.getByRole('checkbox', { name: labels.packaging }));
+    expect(screen.getByLabelText(ui.modal.service)).toHaveValue(labels.packaging);
+    fireEvent.change(screen.getByLabelText(ui.modal.phone), { target: { value: '+12025550186' } });
+    fireEvent.click(screen.getByRole('button', { name: getSalesFlow(lang).submit }));
+    await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({ role: labels.packaging, lang });
+  });
+
+  it.each(['uz', 'ru', 'en', 'zh'] as const)('shows only the actual selections when switching from a specific offer in %s', lang => {
+    const content = getSalesContent(lang);
+    const { modal, notSure } = content.ui;
+    const labels = getSalesFlow(lang).enquiryOptions;
+    const name = content.serviceGroups.flatMap(group => group.items).find(item => item.id === 'trademark-express')!.name;
+    render(<LeadModal open onClose={() => {}} lang={lang} presetService={name} />);
+    const field = screen.getByLabelText(modal.service);
+    const custom = screen.getByRole('checkbox', { name: `${modal.selectedPrefix}: ${name}` });
+    expect(custom).toBeChecked();
+    expect(field).toHaveValue(name);
+    fireEvent.click(screen.getByRole('checkbox', { name: labels.consultation }));
+    expect(custom).not.toBeChecked();
+    expect(field).toHaveValue(notSure);
+    expect(screen.queryByText(`${modal.selectedPrefix}: ${name}`)).toBeNull();
+    fireEvent.click(custom);
+    expect(field).toHaveValue(name);
+    expect(screen.getByRole('checkbox', { name: labels.consultation })).not.toBeChecked();
+    fireEvent.click(custom);
+    expect(field).toHaveValue(notSure);
+  });
+
+  it('prevents duplicate submissions and puts keyboard focus on the phone error', async () => {
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    vi.stubGlobal('fetch', fetch);
+    render(<LeadModal open onClose={() => {}} />);
+    const phone = screen.getByLabelText('Telefon *');
+    const form = phone.closest('form')!;
+    fireEvent.submit(form);
+    expect(phone).toHaveFocus();
+    expect(phone).toHaveAccessibleDescription(getSalesContent('uz').ui.modal.phoneError);
+    expect(fetch).not.toHaveBeenCalled();
+    fireEvent.change(phone, { target: { value: '+12025550186' } });
+    fireEvent.submit(form);
+    fireEvent.submit(form);
+    await screen.findByRole('link', { name: getSalesFlow('uz').doneTelegram });
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+
+  it('does not confirm a new enquiry when the previous response arrives late', async () => {
+    let resolve!: (response: Response) => void;
+    const response = new Promise<Response>(done => { resolve = done; });
+    const fetch = vi.fn().mockReturnValueOnce(response);
+    vi.stubGlobal('fetch', fetch);
+    const view = render(<LeadModal open onClose={() => {}} presetService="Logotip" />);
+    fireEvent.change(screen.getByLabelText('Telefon *'), { target: { value: '+12025550186' } });
+    fireEvent.click(screen.getByRole('button', { name: getSalesFlow('uz').submit }));
+    expect(fetch).toHaveBeenCalledOnce();
+    view.rerender(<LeadModal open={false} onClose={() => {}} presetService="Logotip" />);
+    view.rerender(<LeadModal open onClose={() => {}} presetService="Brendbuk" />);
+    await act(async () => { resolve(Response.json({ ok: true })); });
+    expect(screen.getByLabelText('Xizmat')).toHaveValue('Brendbuk');
+    expect(screen.getByRole('button', { name: getSalesFlow('uz').submit })).toBeEnabled();
+    expect(screen.queryByText(getSalesFlow('uz').done)).toBeNull();
+  });
+
   // Yuborilgandan keyin mijozga darhol qadam: kanalga emas, yoziladigan akkauntga.
   it('offers an immediate Telegram next step after a successful submit', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) }));

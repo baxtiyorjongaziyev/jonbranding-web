@@ -13,6 +13,23 @@
   letter-spacing: -.04em;
   text-wrap: balance;
 }
+.destinations {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--jon-u3);
+}
+.destinations .back, .destinations .price { font-size: var(--jon-caption); }
+.price {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--jon-target);
+  gap: var(--jon-u1);
+  color: var(--jon-action);
+  font-weight: 600;
+  text-align: right;
+}
+.price svg { flex: none; }
 .back {
   display: inline-flex;
   min-height: var(--jon-target);
@@ -197,6 +214,7 @@
 .stage { position: relative; min-width: 0; min-height: 0; touch-action: pan-y pinch-zoom; }
 @media (min-width: 640px) {
   .casePage { padding-top: var(--jon-u24); }
+  .destinations .back, .destinations .price { font-size: var(--jon-body); }
   .lead { gap: var(--jon-u8); }
   .row { display: flex; align-items: center; }
   .row a { flex-basis: 0; width: auto; min-height: var(--jon-target); }
@@ -239,7 +257,9 @@
     align-items: start;
     gap: var(--jon-u1) var(--jon-u4);
   }
-  .overview .back { grid-area: back; justify-self: start; }
+  .destinations { grid-area: back; column-gap: var(--jon-u2); }
+  .destinations .back, .destinations .price { font-size: var(--jon-caption); }
+  .destinations .back { gap: var(--jon-u1); }
   .lead { display: contents; }
   .heading h1 { font-size: var(--jon-32px); }
   .heading p { font-size: var(--jon-caption); margin-top: var(--jon-u1); }
@@ -255,6 +275,7 @@
   .cover { max-height: 45svh; }
 }
 @media (hover: hover) and (pointer: fine) {
+  .price:hover { text-decoration: underline; }
   .back:hover { color: var(--jon-action); }
   .back:hover svg { transform: translateX(-3px); }
   .cover:hover > svg, .row a:hover > svg { opacity: 1; }

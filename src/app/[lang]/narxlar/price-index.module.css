@@ -1,0 +1,85 @@
+.heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding-block: 12px 4px;
+  gap: 8px;
+}
+.index summary, .index a, .serviceLine, .serviceLine a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.index summary {
+  list-style: none;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--at-accent);
+  cursor: pointer;
+  border-block: 1px solid var(--at-line);
+}
+.index summary::-webkit-details-marker { display: none; }
+.index summary svg:last-child { margin-left: auto; }
+.index[open] summary svg:last-child { transform: rotate(180deg); }
+.index nav {
+  display: grid;
+  gap: 20px;
+  margin-block: 8px 24px;
+}
+.index p {
+  padding-block: 10px;
+  font-size: .875rem;
+  font-weight: 600;
+  color: #4B5563;
+}
+.index a {
+  justify-content: space-between;
+  font-size: .9375rem;
+  column-gap: 12px;
+  line-height: 1.28;
+  border-bottom: 1px solid var(--at-line);
+  padding-block: 10px;
+  scroll-margin-bottom: 128px;
+}
+.index a span:first-child { overflow-wrap: anywhere; }
+.index a span:last-child {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.index a:is(:hover, :focus-visible), .serviceLine a:hover { color: var(--at-accent); }
+.index :focus-visible, .serviceLine :focus-visible {
+  outline: 2px solid var(--at-accent);
+  outline-offset: 2px;
+}
+.serviceLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: -6px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+  font-size: .8125rem;
+  font-weight: 550;
+  color: var(--at-accent);
+}
+.serviceLine a {
+  gap: 4px;
+  color: var(--at-ink);
+  scroll-margin-bottom: 128px;
+}
+@media (min-width: 768px) {
+  .heading { padding-block: 32px 0; grid-template-columns: auto 1fr; }
+  .index:not([open]) { justify-self: end; }
+  .index[open] { grid-column: 1/-1; }
+  .index summary { min-width: 188px; border-top: 0; }
+  .index nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .index a { font-size: 1rem; }
+  .serviceLine { font-size: .9375rem; }
+}
+@media (max-width: 350px) {
+  .index a { font-size: .875rem; column-gap: 8px; }
+}

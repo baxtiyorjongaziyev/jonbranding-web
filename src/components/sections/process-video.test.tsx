@@ -30,7 +30,9 @@ describe('Agency portfolio film', () => {
     expect(screen.getByRole('img', { name: t.posterAlt })).toHaveAttribute('src', '/videos/agency/jon-portfolio-wide.webp');
     expect(container.querySelector('source')).toHaveAttribute('srcset', '/videos/agency/jon-portfolio-portrait.webp');
     expect(screen.getByRole('link', { name: t.portfolioLink })).toHaveAttribute('href', '/portfolio');
-    fireEvent.click(screen.getByRole('button', { name: t.play }));
+    const open = screen.getByRole('button', { name: t.shortLabel + ' 0:24' });
+    expect(open).toHaveAccessibleDescription(t.play);
+    fireEvent.click(open);
 
     const video = dialog.querySelector('video')!;
     expect(dialog.showModal).toHaveBeenCalledOnce();
@@ -48,7 +50,8 @@ describe('Agency portfolio film', () => {
     expect(container.querySelector('picture')).toBeNull();
     const dialog = container.querySelector('dialog')!;
     dialog.showModal = vi.fn(() => { dialog.open = true; });
-    const open = screen.getByRole('button', { name: t.play });
+    const open = screen.getByRole('button', { name: t.shortLabel + ' 0:24' });
+    expect(open).toHaveAccessibleDescription(t.play);
     fireEvent.click(open);
     fireEvent.error(dialog.querySelector('video')!);
     expect(screen.getByRole('alert')).toHaveTextContent(t.videoError);

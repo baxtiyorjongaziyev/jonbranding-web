@@ -2,20 +2,23 @@
 
 import { getLeadAttribution } from '@/lib/lead-attribution';
 import { postLead } from '@/lib/lead-request';
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, type RefObject } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Check, Send } from 'lucide-react';
+import { Check, Send, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { EnquiryError } from './enquiry-error';
 import { HoneypotField } from '@/components/ui/honeypot-field';
 import { generateEventId, getGaClientId, trackContactClick, trackEvent, trackLead } from '@/lib/analytics';
 import { useSiteContacts } from '@/components/site-contact-context';
 import { isValidPhone, normalizePhone } from '@/lib/lead-contact';
 import { getSalesContent } from '@/lib/sales-content';
+import { caseCategoryLabel } from '@/lib/case-naming';
 import { useSalesFlow } from '@/components/website-text';
 
 type LeadModalProps = {
   open: boolean;
   onClose: () => void;
+  returnFocusRef?: RefObject<HTMLElement | null>;
   presetService?: string;
   /** Project-specific enquiry with fixed scope, separate from a pre-priced package. */
   projectScope?: { title: string; serviceKeys: string[]; audit?: 'logo' | 'naming' | 'packaging' };
@@ -42,114 +45,32 @@ export type ServiceOption = {
   value: string;
 };
 
-function getCoreOptions(lang: string = 'uz'): { primary: ServiceOption[]; secondary: ServiceOption[] } {
-  if (lang === 'ru') {
-    return {
-      primary: [
-        { id: 'naming', label: 'Naming', value: 'Нейминг' },
-        { id: 'logo', label: 'Logo', value: 'Логотип' },
-        { id: 'patent', label: 'Patent', value: 'Патент' },
-      ],
-      secondary: [
-        { id: 'packaging', label: 'Упаковка', value: 'Qadoq dizayni' },
-        { id: 'consultation', label: 'Консультация', value: 'Не уверен — нужна консультация' },
-      ],
-    };
-  }
-  if (lang === 'en') {
-    return {
-      primary: [
-        { id: 'naming', label: 'Naming', value: 'Naming' },
-        { id: 'logo', label: 'Logo', value: 'Logo' },
-        { id: 'patent', label: 'Patent', value: 'Patent' },
-      ],
-      secondary: [
-        { id: 'packaging', label: 'Packaging', value: 'Packaging design' },
-        { id: 'consultation', label: 'Need advice', value: 'Not sure — I need advice' },
-      ],
-    };
-  }
-  if (lang === 'zh') {
-    return {
-      primary: [
-        { id: 'naming', label: 'Naming', value: '命名' },
-        { id: 'logo', label: 'Logo', value: '标志' },
-        { id: 'patent', label: 'Patent', value: '专利' },
-      ],
-      secondary: [
-        { id: 'packaging', label: 'Packaging', value: '包装设计' },
-        { id: 'consultation', label: '咨询', value: '还不确定——需要咨询' },
-      ],
-    };
-  }
-  // uz (default)
-  return {
-    primary: [
-      { id: 'naming', label: 'Naming', value: 'Naming' },
-      { id: 'logo', label: 'Logo', value: 'Logo' },
-      { id: 'patent', label: 'Patent', value: 'Patent' },
-    ],
-    secondary: [
-      { id: 'packaging', label: 'Qadoq dizayni', value: 'Qadoq dizayni' },
-      { id: 'consultation', label: 'Maslahat kerak', value: 'Aniq emas — maslahat kerak' },
-    ],
-  };
-}
-
-function parseInitialServices(preset: string, allOptions: ServiceOption[], notSureValue: string, source?: string): string[] {
-  if (!preset) return ['Naming'];
-  if (source && ['posm-materiallar_page', 'car-wrap-design_page', 'website_development', 'targeting_page'].includes(source)) return [preset];
-  const pLower = preset.toLowerCase();
-
-  if (
-    pLower === notSureValue.toLowerCase() ||
-    pLower.includes('maslahat') ||
-    pLower.includes('aniq emas') ||
-    pLower.includes('not sure') ||
-    pLower.includes('не уверен') ||
-    pLower.includes('不确定') ||
-    pLower.includes('咨询')
-  ) {
-    return [notSureValue];
-  }
-
-  // Targeting tariflari ham "Standart/Premium/VIP" deb nomlanadi: brending paketi bilan adashmasin.
-  if (['target', 'таргет', '定向'].some((word) => pLower.includes(word))) return [preset];
-
-  // Check if preset matches one of our options
-  if (pLower.includes('logo')) return [preset];
-  if (pLower.includes('neyming') || pLower.includes('naming')) return [preset];
-  if (pLower.includes('patent')) return [preset];
-  if (pLower.includes('qadoq') || pLower.includes('packaging')) return [preset];
-
-  return [preset];
-}
-
-function isOptionChecked(opt: ServiceOption, selected: string[]): boolean {
-  return selected.some((s) => {
-    const sLower = s.toLowerCase();
-    if (sLower === opt.value.toLowerCase() || sLower === opt.id.toLowerCase() || sLower === opt.label.toLowerCase()) {
-      return true;
-    }
-    if (opt.id === 'logo' && sLower.includes('logo')) return true;
-    if (opt.id === 'naming' && (sLower.includes('naming') || sLower.includes('neyming') || sLower.includes('nom'))) {
-      return true;
-    }
-    if (opt.id === 'patent' && sLower.includes('patent')) return true;
-    if (opt.id === 'packaging' && (sLower.includes('qadoq') || sLower.includes('packaging'))) return true;
-    if (
-      opt.id === 'consultation' &&
-      (sLower.includes('maslahat') || sLower.includes('aniq emas') || sLower.includes('advice') || sLower.includes('consultation'))
-    ) {
-      return true;
-    }
-    return false;
+function serviceOptions(
+  lang: string,
+  labels: ReturnType<typeof useSalesFlow>['enquiryOptions'],
+  preset: string,
+) {
+  const content = getSalesContent(lang);
+  const services = content.serviceGroups.flatMap(group => group.items);
+  const keys = ['naming', 'logo', 'patent', 'packaging', 'consultation'] as const;
+  const options: ServiceOption[] = keys.map(id => {
+    const label = labels[id];
+    const value = id === 'consultation' ? content.ui.notSure : label;
+    const category = id === 'logo' ? 'logo-design' : id;
+    const names = [id, label, value, services.find(item => item.id === id)?.name, caseCategoryLabel(category, lang)];
+    // Keep the specific wording the customer chose, including a full catalogue name.
+    return { id, label, value: names.some(n => n?.toLowerCase() === preset.toLowerCase()) ? preset : value };
   });
+  if (!options.some(opt => opt.value === preset)) {
+    options.unshift({ id: 'preset', label: preset, value: preset });
+  }
+  return options;
 }
 
 export default function LeadModal({
   open,
   onClose,
+  returnFocusRef,
   presetService: requestedService,
   projectScope,
   source = 'narxlar',
@@ -158,7 +79,7 @@ export default function LeadModal({
 }: LeadModalProps) {
   const contacts = useSiteContacts();
   const content = getSalesContent(lang);
-  const presetService = requestedService ?? content.ui.notSure;
+  const presetService = requestedService?.trim() || content.ui.notSure;
   const t = content.ui.modal;
   const flow = useSalesFlow(lang);
   const audit = projectScope?.audit;
@@ -167,16 +88,11 @@ export default function LeadModal({
   const title = offer?.label ?? (consultation ? flow.consultation : t.title);
   const description = offer?.formIntro ?? (consultation ? flow.consultationDesc : flow.projectDesc);
 
-  const { primary: primaryOptions, secondary: secondaryOptions, all: allCoreOptions } = useMemo(() => {
-    const opts = getCoreOptions(lang);
-    return { ...opts, all: [...opts.primary, ...opts.secondary] };
-  }, [lang]);
+  const options = serviceOptions(lang, flow.enquiryOptions, presetService);
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [selectedServices, setSelectedServices] = useState<string[]>(() =>
-    parseInitialServices(presetService, allCoreOptions, content.ui.notSure, source)
-  );
+  const [selectedServices, setSelectedServices] = useState<string[]>([presetService]);
   const [phoneErr, setPhoneErr] = useState('');
   const [auditInput, setAuditInput] = useState('');
   const [auditErr, setAuditErr] = useState('');
@@ -185,13 +101,19 @@ export default function LeadModal({
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [honeypot, setHoneypot] = useState('');
+  const pending = useRef<AbortController | null>(null);
+  const retryId = useRef<string | undefined>(undefined);
+  const opener = useRef<HTMLElement | null>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    // A late response from another enquiry must not affect this dialog.
+    pending.current = null;
     if (open) {
       setName('');
       setPhone('');
-      setSelectedServices(parseInitialServices(presetService, allCoreOptions, content.ui.notSure, source));
+      setSelectedServices([presetService]);
+      retryId.current = undefined;
       setPhoneErr('');
       setAuditInput('');
       setAuditErr('');
@@ -200,47 +122,14 @@ export default function LeadModal({
       setDone(false);
       trackEvent({ action: 'modal_open', category: 'Lead Form', label: source, source: `${source}_modal` });
     }
-  }, [open, presetService, source, content.ui.notSure, allCoreOptions, audit]);
+  }, [open, presetService, source, audit]);
 
   const toggleOption = (opt: ServiceOption) => {
-    setSelectedServices((prev) => {
-      const isCurrentlyChecked = isOptionChecked(opt, prev);
-
-      // If selecting consultation/not_sure, clear other specific services
-      if (opt.id === 'consultation') {
-        return isCurrentlyChecked ? ['Naming'] : [opt.value];
-      }
-
-      // If selecting a specific service, remove consultation
-      const withoutConsultation = prev.filter((s) => {
-        const sLower = s.toLowerCase();
-        return (
-          !sLower.includes('maslahat') &&
-          !sLower.includes('aniq emas') &&
-          !sLower.includes('consultation') &&
-          !sLower.includes('advice') &&
-          !sLower.includes('不确定') &&
-          !sLower.includes('咨询')
-        );
-      });
-
-      if (isCurrentlyChecked) {
-        // Remove this option
-        const filtered = withoutConsultation.filter((s) => {
-          const sLower = s.toLowerCase();
-          if (opt.id === 'logo' && sLower.includes('logo')) return false;
-          if (opt.id === 'naming' && (sLower.includes('naming') || sLower.includes('neyming') || sLower.includes('nom'))) {
-            return false;
-          }
-          if (opt.id === 'patent' && sLower.includes('patent')) return false;
-          if (opt.id === 'packaging' && (sLower.includes('qadoq') || sLower.includes('packaging'))) return false;
-          return sLower !== opt.value.toLowerCase() && sLower !== opt.label.toLowerCase();
-        });
-        return filtered;
-      } else {
-        // Add this option
-        return [...withoutConsultation, opt.label];
-      }
+    setSelectedServices(prev => {
+      if (prev.includes(opt.value)) return prev.filter(value => value !== opt.value);
+      if (opt.id === 'consultation') return [opt.value];
+      const advice = options.find(item => item.id === 'consultation')?.value;
+      return [...prev.filter(value => value !== advice), opt.value];
     });
   };
 
@@ -250,15 +139,9 @@ export default function LeadModal({
     :
     selectedServices.length > 0 ? selectedServices.join(', ') : content.ui.notSure;
 
-  // Check if preset is a custom service not covered in core options
-  const isPresetCustom =
-    Boolean(presetService) &&
-    !allCoreOptions.some((o) => isOptionChecked(o, [presetService])) &&
-    !presetService.toLowerCase().includes('maslahat') &&
-    !presetService.toLowerCase().includes('aniq emas');
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (pending.current || done) return;
     // Keep the submitted name/link out of the analytics service label and Telegram draft.
     const material = auditInput.trim();
     const packageSummary = offer && material ? `${finalServiceString}\n${material}` : finalServiceString;
@@ -278,10 +161,13 @@ export default function LeadModal({
     }
     setPhoneErr('');
     setSubmitErr('');
+    const controller = new AbortController();
+    pending.current = controller;
     setSending(true);
 
     const normalizedPhone = normalizePhone(phone);
-    const eventId = generateEventId('lead');
+    const eventId = retryId.current ?? generateEventId('lead');
+    retryId.current = eventId;
     const gaClientId = getGaClientId();
     const pageLocation = typeof window !== 'undefined' ? window.location.href : undefined;
 
@@ -296,7 +182,6 @@ export default function LeadModal({
     });
 
     let result: { ok?: boolean; eventId?: string; error?: string } = {};
-    const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
       const res = await postLead('/api/submit-form', {
@@ -320,14 +205,13 @@ export default function LeadModal({
         }),
       });
       result = await res.json().catch(() => ({}));
-      if (!res.ok || (result as { ok?: boolean }).ok !== true) {
+      if (!res.ok || result.ok !== true) throw new Error('Lead not accepted');
+    } catch {
+      if (pending.current === controller) {
+        pending.current = null;
         setSubmitErr(t.submitError);
         setSending(false);
-        return;
       }
-    } catch {
-      setSubmitErr(t.submitError);
-      setSending(false);
       return;
     } finally {
       window.clearTimeout(timeout);
@@ -342,35 +226,51 @@ export default function LeadModal({
       form_name: `${source}_page`,
       cta_source: `${source}_modal`,
     });
-    setSending(false);
-    setDone(true);
+    if (pending.current === controller) {
+      pending.current = null;
+      setSending(false);
+      setDone(true);
+    }
   };
 
   return (
     <Dialog.Root open={open} onOpenChange={(next) => { if (!next) onClose(); }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0A0B0E]/60 backdrop-blur-sm" />
         <Dialog.Content
           data-mobile-overlay="true"
-          className="fixed inset-x-0 bottom-0 top-auto z-50 max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-[28px] rounded-b-none bg-white p-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:max-w-md sm:rounded-2xl sm:p-8"
-          onOpenAutoFocus={(e) => { e.preventDefault(); (auditRef.current ?? phoneRef.current)?.focus(); }}
+          className="fixed inset-x-0 bottom-0 z-50 flex max-h-[calc(100dvh-1rem)] flex-col overflow-clip rounded-t-2xl bg-white text-[#0A0B0E] shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-[calc(100%-2rem)] sm:max-w-md sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl"
+          onOpenAutoFocus={event => {
+            event.preventDefault();
+            opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            (auditRef.current ?? phoneRef.current)?.focus();
+          }}
+          onCloseAutoFocus={event => {
+            const button = returnFocusRef?.current ?? opener.current;
+            if (button?.isConnected && button !== document.body) {
+              event.preventDefault();
+              button.focus({ preventScroll: true });
+            }
+          }}
         >
-          {/* Mobile pull/sheet indicator handle */}
-          <div className="mx-auto -mt-2 mb-4 h-1.5 w-12 rounded-full bg-neutral-300 sm:hidden" aria-hidden="true" />
-          <Dialog.Title className="mb-1.5 pr-9 text-2xl font-bold text-black" style={{ letterSpacing: '-0.03em' }}>
-            {done ? t.titleDone : title}
-          </Dialog.Title>
-          <Dialog.Description className="mb-6 text-sm text-neutral-500" style={{ lineHeight: 1.6 }}>
-            {done ? (offer?.done ?? flow.done) : description}
-          </Dialog.Description>
-          <Dialog.Close asChild>
-            <button aria-label={t.close} className="absolute top-3 right-3 w-11 h-11 rounded-full grid place-items-center border border-neutral-200 text-neutral-500 hover:bg-neutral-50">✕</button>
-          </Dialog.Close>
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-neutral-200 py-2 pl-4 pr-2 sm:pl-6 sm:pr-4">
+            <Dialog.Title className="min-w-0 text-xl font-semibold leading-tight tracking-tight">
+              {done ? t.titleDone : title}
+            </Dialog.Title>
+            <Dialog.Close asChild>
+              <button type="button" aria-label={t.close} className="grid size-11 shrink-0 place-items-center rounded-md hover:bg-neutral-100">
+                <X className="size-5" aria-hidden="true" />
+              </button>
+            </Dialog.Close>
+          </div>
 
           {done ? (
             // Ariza yuborilgandan keyin darhol qilinadigan qadam: kutishni xohlamagan
             // mijoz Telegram'da yozadi (konversiya auditi, K-7).
-            <div className="flex flex-col gap-3">
+            <div className="flex min-h-0 flex-col gap-3 overflow-y-auto p-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]">
+              <Dialog.Description className="text-base text-neutral-600">
+                {offer?.done ?? flow.done}
+              </Dialog.Description>
               <a
                 href={offer ? `${contacts.telegramContactUrl}?text=${encodeURIComponent(offer.telegramDraft)}` : contacts.telegramContactUrl}
                 target="_blank"
@@ -384,150 +284,120 @@ export default function LeadModal({
               <button onClick={onClose} className="flex w-full items-center justify-center rounded-full border border-neutral-200 text-black font-semibold py-4 text-sm hover:bg-neutral-50 transition-colors">{t.close}</button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate={!!offer} className="flex flex-col gap-4">
-              <HoneypotField value={honeypot} onChange={setHoneypot} />
-              {offer && (
-                <div className="flex flex-col gap-1">
-                  <label htmlFor="audit-material" className="text-sm font-medium text-neutral-700">{offer.field}</label>
-                  <input
-                    ref={auditRef}
-                    id="audit-material"
-                    type={audit === 'naming' ? 'text' : 'url'}
-                    required={audit === 'naming'}
-                    autoComplete="off"
-                    spellCheck={false}
-                    value={auditInput}
-                    onChange={(e) => { setAuditInput(e.target.value); setAuditErr(''); }}
-                    placeholder={offer.placeholder}
-                    aria-invalid={!!auditErr}
-                    aria-describedby={auditErr ? 'audit-error' : undefined}
-                    className="rounded-xl border border-neutral-200 px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-[#2554FF] aria-invalid:border-red-600 md:text-sm"
-                  />
-                  {auditErr && <span id="audit-error" role="alert" className="text-xs text-red-600">{auditErr}</span>}
-                </div>
-              )}
-              <div className="flex flex-col gap-1">
-                <label htmlFor="tariflar-name" className="text-sm font-medium text-neutral-700">{t.name}</label>
-                <input
-                  id="tariflar-name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={t.namePlaceholder}
-                  className="rounded-xl border border-neutral-200 px-4 py-3 text-base md:text-sm outline-none focus-visible:ring-2 focus-visible:ring-black"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label htmlFor="tariflar-phone" className="text-sm font-medium text-neutral-700">{t.phone}</label>
-                <input
-                  id="tariflar-phone"
-                  ref={phoneRef}
-                  type="tel"
-                  inputMode="tel"
-                  required
-                  value={phone}
-                  onChange={(e) => { setPhone(e.target.value); setPhoneErr(''); }}
-                  placeholder={t.phonePlaceholder}
-                  aria-invalid={Boolean(phoneErr)}
-                  className="rounded-xl border px-4 py-3 text-base md:text-sm outline-none focus-visible:ring-2 focus-visible:ring-black"
-                  style={{ borderColor: phoneErr ? '#dc2626' : undefined }}
-                />
-                {phoneErr && <span role="alert" className="text-xs text-red-600">{phoneErr}</span>}
-              </div>
-
-              {offer ? null : projectScope ? <p className="mt-4 border-y border-neutral-200 py-4 font-semibold">
-                {projectScope.title}
-              </p> : selectedPackage ? <section className="mt-4 border-y border-neutral-200 py-4">
-                <p className="font-semibold">{selectedPackage.name} · {selectedPackage.price} {content.ui.currency}</p>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-700">{selectedPackage.features.join(' · ')}</p>
-                <p className="mt-2 text-xs">{content.ui.services.note}</p>
-              </section> : <>
-              <div className="flex flex-col gap-2 pt-1">
-                <div className="flex items-center justify-between">
-                  <label id="tariflar-service-label" className="text-sm font-medium text-neutral-700">
-                    {t.servicesLabel}
-                  </label>
-                  <span className="text-[11px] text-neutral-400">
-                    {t.multiSelectHint}
-                  </span>
-                </div>
-
-                {/* Primary 3 Options: Naming, Logo, Patent */}
-                <div role="group" aria-labelledby="tariflar-service-label" className="grid grid-cols-3 gap-2">
-                  {primaryOptions.map((opt) => {
-                    const checked = isOptionChecked(opt, selectedServices);
-                    return (
-                      <label
-                        key={opt.id}
-                        className={cn(
-                          'relative flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-3 text-xs sm:text-sm font-bold transition duration-200 select-none text-center',
-                          checked
-                            ? 'border-black bg-black text-white shadow-sm ring-1 ring-black'
-                            : 'border-neutral-200 bg-neutral-50/70 text-neutral-800 hover:border-neutral-300 hover:bg-neutral-100'
-                        )}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleOption(opt)}
-                          className="sr-only"
-                        />
-                        <div
-                          className={cn(
-                            'flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors',
-                            checked ? 'border-white bg-white text-black' : 'border-neutral-300 bg-white'
-                          )}
-                        >
-                          {checked && <Check className="h-3 w-3 stroke-[3]" />}
-                        </div>
-                        <span className="truncate">{opt.label}</span>
-                      </label>
-                    );
-                  })}
+            <form
+              method="post"
+              onSubmit={handleSubmit}
+              onChangeCapture={() => { retryId.current = undefined; setSubmitErr(''); }}
+              noValidate
+              aria-busy={sending}
+              className="flex min-h-0 flex-col"
+            >
+              <div data-enquiry-fields="" data-lenis-prevent="" className="min-h-0 space-y-3 overflow-y-auto overscroll-contain scroll-py-4 px-4 py-3 sm:px-6 sm:py-4">
+                <Dialog.Description className="text-sm leading-snug text-neutral-600">{description}</Dialog.Description>
+                <HoneypotField value={honeypot} onChange={setHoneypot} />
+                {offer && (
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="audit-material" className="text-sm font-medium text-neutral-700">{offer.field}</label>
+                    <input
+                      ref={auditRef}
+                      id="audit-material"
+                      type={audit === 'naming' ? 'text' : 'url'}
+                      required={audit === 'naming'}
+                      autoComplete="off"
+                      spellCheck={false}
+                      disabled={sending}
+                      value={auditInput}
+                      onChange={(e) => { setAuditInput(e.target.value); setAuditErr(''); }}
+                      placeholder={offer.placeholder}
+                      aria-invalid={!!auditErr}
+                      aria-describedby={auditErr ? 'audit-error' : undefined}
+                      className="min-h-11 w-full min-w-0 rounded-md border border-neutral-400 px-2.5 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-[#2554FF] aria-invalid:border-red-600 md:text-sm"
+                    />
+                    {auditErr && <span id="audit-error" role="alert" className="text-xs text-red-600">{auditErr}</span>}
+                  </div>
+                )}
+                <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="tariflar-name" className="text-sm font-medium text-neutral-700">{t.name}</label>
+                    <input
+                      id="tariflar-name"
+                      autoComplete="name"
+                      disabled={sending}
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder={t.namePlaceholder}
+                      className="min-h-11 w-full min-w-0 rounded-md border border-neutral-400 px-2.5 py-2 text-base md:text-sm outline-none focus-visible:ring-2 focus-visible:ring-black"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="tariflar-phone" className="text-sm font-medium text-neutral-700">{t.phone}</label>
+                    <input
+                      id="tariflar-phone"
+                      ref={phoneRef}
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      aria-describedby={phoneErr ? 'tariflar-phone-error' : undefined}
+                      required
+                      disabled={sending}
+                      value={phone}
+                      onChange={(e) => { setPhone(e.target.value); setPhoneErr(''); }}
+                      placeholder={t.phonePlaceholder}
+                      aria-invalid={Boolean(phoneErr)}
+                      className="min-h-11 w-full min-w-0 rounded-md border border-neutral-400 px-2.5 py-2 text-base md:text-sm outline-none focus-visible:ring-2 focus-visible:ring-black"
+                      style={{ borderColor: phoneErr ? '#dc2626' : undefined }}
+                    />
+                    {phoneErr && <span id="tariflar-phone-error" role="alert" className="text-xs text-red-600">{phoneErr}</span>}
+                  </div>
                 </div>
 
-                {/* Secondary Options: Packaging & Consultation + Optional Custom Preset */}
-                <div className="grid grid-cols-2 gap-2 mt-1">
-                  {isPresetCustom && (
-                    <div className="col-span-2 flex items-center justify-between rounded-xl border border-black/80 bg-neutral-900 px-3.5 py-2.5 text-xs font-semibold text-white">
-                      <span className="truncate">{t.selectedPrefix}: {presetService}</span>
-                      <Check className="h-4 w-4 text-[#2ccc5a]" />
+                {offer ? null : projectScope ? <p className="border-y border-neutral-200 py-3 font-semibold">
+                  {projectScope.title}
+                </p> : selectedPackage ? <section className="border-y border-neutral-200 py-3">
+                  <p className="font-semibold">{selectedPackage.name} · {selectedPackage.price} {content.ui.currency}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-700">{selectedPackage.features.join(' · ')}</p>
+                  <p className="mt-2 text-xs">{content.ui.services.note}</p>
+                </section> : (
+                  <fieldset className="min-w-0" aria-describedby="tariflar-hint" disabled={sending}>
+                    <legend className="text-sm font-semibold text-neutral-900">{t.servicesLabel}</legend>
+                    <p id="tariflar-hint" className="mb-2 text-xs text-neutral-600">{t.multiSelectHint}</p>
+                    <div className="grid grid-cols-2 gap-2">
+                      {options.map(opt => {
+                        const checked = selectedServices.includes(opt.value);
+                        const custom = opt.id === 'preset';
+                        return (
+                          <label
+                            key={opt.id}
+                            className={cn(
+                              'flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-2.5 py-2 text-sm font-medium has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#2554FF]',
+                              (custom || opt.id === 'consultation') && 'col-span-2',
+                              checked ? 'border-[#0A0B0E] bg-[#0A0B0E] text-white' : 'border-neutral-200 text-neutral-800 hover:border-neutral-500'
+                            )}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleOption(opt)}
+                              className="sr-only"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                'grid size-4 shrink-0 place-items-center rounded border bg-white',
+                                checked ? 'border-white text-black' : 'border-neutral-500'
+                              )}
+                            >
+                              {checked && <Check className="size-3 stroke-[3]" />}
+                            </span>
+                            <span className="min-w-0 [overflow-wrap:anywhere]">
+                              {custom && checked ? `${t.selectedPrefix}: ${opt.label}` : opt.label}
+                            </span>
+                          </label>
+                        );
+                      })}
                     </div>
-                  )}
-
-                  {secondaryOptions.map((opt) => {
-                    const checked = isOptionChecked(opt, selectedServices);
-                    return (
-                      <label
-                        key={opt.id}
-                        className={cn(
-                          'relative flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition duration-200 select-none text-center',
-                          checked
-                            ? 'border-black bg-black text-white shadow-sm ring-1 ring-black'
-                            : 'border-neutral-200 bg-neutral-50/70 text-neutral-600 hover:border-neutral-300 hover:bg-neutral-100'
-                        )}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleOption(opt)}
-                          className="sr-only"
-                        />
-                        <div
-                          className={cn(
-                            'flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border transition-colors',
-                            checked ? 'border-white bg-white text-black' : 'border-neutral-300 bg-white'
-                          )}
-                        >
-                          {checked && <Check className="h-2.5 w-2.5 stroke-[3]" />}
-                        </div>
-                        <span className="truncate">{opt.label}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-
-              </div></>}
-                {/* Hidden input to maintain accessible name and compatibility for forms and tests */}
+                  </fieldset>
+                )}
                 <input
                   type="hidden"
                   id="tariflar-service"
@@ -535,17 +405,19 @@ export default function LeadModal({
                   value={finalServiceString}
                   readOnly
                 />
-
-              {submitErr && <p role="alert" className="text-xs text-red-600 text-center">{submitErr}</p>}
-              <button
-                type="submit"
-                disabled={sending}
-                aria-busy={sending}
-                className="flex w-full items-center justify-center rounded-full bg-black text-white font-semibold py-4 text-sm text-center disabled:opacity-60 transition hover:bg-neutral-800"
-              >
-                {sending ? t.sending : offer ? flow.freeOffers.submit : flow.submit}
-              </button>
-              <p className="text-xs leading-relaxed text-neutral-600">{flow.privacy}</p>
+                <p className="text-xs leading-relaxed text-neutral-600">{flow.privacy}</p>
+              </div>
+              <div className="shrink-0 border-t border-neutral-200 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] sm:px-6">
+                {submitErr && <EnquiryError message={submitErr} source={`${source}_modal_error`} />}
+                <button
+                  type="submit"
+                  disabled={sending}
+                  aria-busy={sending}
+                  className="flex min-h-12 w-full items-center justify-center rounded-md bg-[#2554FF] px-3 py-2 text-center text-base font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60"
+                >
+                  {sending ? t.sending : offer ? flow.freeOffers.submit : flow.submit}
+                </button>
+              </div>
             </form>
           )}
         </Dialog.Content>
