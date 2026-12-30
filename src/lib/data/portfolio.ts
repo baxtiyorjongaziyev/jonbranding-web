@@ -22,6 +22,10 @@ const LIST_QUERY = `
     industry,
     tags,
     "coverImage": coverImage.asset->url + "?w=800&q=80&auto=format",
+    "listCover": select(
+      defined(listCover.asset->url) => listCover{asset{_ref}, crop, hotspot, contain, wide},
+      defined(coverImage.crop) || defined(coverImage.hotspot) => coverImage{asset{_ref}, crop, hotspot}
+    ),
     logoAnimation {
       enabled, motion, division, background,
       "url": image.asset->url, "ratio": image.asset->metadata.dimensions.aspectRatio,

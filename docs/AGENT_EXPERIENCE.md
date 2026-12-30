@@ -16,6 +16,12 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 
 ## Saboqlar
 
+### Portfolio sahifasi JavaScriptsiz ochilganda yuklanish belgisi qoladi
+
+- **Belgi:** HTML ichida havolalar va rasm manzillari bor, rasm ham yuklangan. Brauzerda esa faqat yuklanish belgisi ko‘rinadi.
+- **Saboq:** Oqim bilan kelgan HTML `hidden` ichida qolishi mumkin. Oldindan yaratiladigan ro‘yxatda ortiqcha `loading.tsx` chegarasini olib tashlang. Testda rasmning haqiqiy balandligi, ustidagi bosish nuqtasi va ichki sahifaga o‘tishni tekshiring.
+- **Dalil:** `tests/portfolio-gallery.spec.ts`, `javaScriptEnabled: false`. 320 px ekranda birinchi muqova avval 0 px balandlikda edi. Portfolio chegarasi olingach 280 × 187 px bo‘ldi. Chromium va WebKit’da to‘rt tilda birinchi loyiha sarlavhasi ochildi (2026-12-30).
+
 ### WebKit’da mahalliy production sinovi — 2026-12-30
 - **Belgi** — WebKit’da bosh sahifa mahalliy HTTP serverdan uslubsiz ochiladi yoki chatni bosganda sahifa qayta yuklanadi. Chromium’da shu kod ishlaydi.
 - **Saboq** — production javobidagi `upgrade-insecure-requests` sababli WebKit ichki fayllarni HTTPS orqali so‘radi. Faqat sahifa so‘rovlarini Playwright’da qayta yo‘naltirish yetmaydi. Service worker keyingi JS fayllarini o‘zi oladi. Mahalliy serverga sinov uchun HTTPS orqali kiring. Sertifikatga berilgan istisnoni faqat shu sinov bilan cheklang. Jonli saytda ham qayta tekshiring.

@@ -12,6 +12,10 @@ export interface PortfolioProject {
   industry?: 'food' | 'fmcg' | 'fintech' | 'fashion';
   tags: string[];
   coverImage: string;
+  listCover?: (import('@sanity/image-url').SanityImageObject & {
+    contain?: boolean;
+    wide?: boolean;
+  }) | null;
   logoAnimation?: import('@/lib/work-logos').LogoAnimation;
   publishedAt?: string;
   beforeImage?: string;

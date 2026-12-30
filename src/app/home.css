@@ -1,4 +1,4 @@
-body:has(.jon-home, .reviews-page)::before { content: none; }
+body:has(.jon-home, .reviews-page, .portfolio-index)::before { content: none; }
 
 [data-home-header] {
   background: var(--at-bg);
@@ -72,7 +72,7 @@ body:has(.jon-home, .reviews-page)::before { content: none; }
   font-weight: 600;
 }
 
-body:has(.jon-home, .reviews-page) [data-cookie-consent-banner] {
+body:has(.jon-home, .reviews-page, .portfolio-index) [data-cookie-consent-banner] {
   display: flex;
   gap: 10px;
   align-items: center;
@@ -85,26 +85,26 @@ body:has(.jon-home, .reviews-page) [data-cookie-consent-banner] {
   box-shadow: none;
 }
 
-body:has(.jon-home, .reviews-page) [data-cookie-consent-banner] > div { margin: 0; }
-body:has(.jon-home, .reviews-page) [data-cookie-consent-banner] button {
+body:has(.jon-home, .reviews-page, .portfolio-index) [data-cookie-consent-banner] > div { margin: 0; }
+body:has(.jon-home, .reviews-page, .portfolio-index) [data-cookie-consent-banner] button {
   min-height: 44px;
   border-radius: 6px;
   padding: 5px 10px;
 }
 
-body:has(.jon-home, .reviews-page) [data-cookie-consent-banner] p span:first-child { display: inline; }
-body:has(.jon-home, .reviews-page) [data-cookie-consent-banner] p span:last-of-type { display: none; }
+body:has(.jon-home, .reviews-page, .portfolio-index) [data-cookie-consent-banner] p span:first-child { display: inline; }
+body:has(.jon-home, .reviews-page, .portfolio-index) [data-cookie-consent-banner] p span:last-of-type { display: none; }
 body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibility: hidden; }
 
 @media (min-width: 768px) {
-  body:has(.jon-home, .reviews-page) [data-cookie-consent-banner] {
+  body:has(.jon-home, .reviews-page, .portfolio-index) [data-cookie-consent-banner] {
     bottom: 0;
     padding: 10px 32px;
     justify-content: center;
     gap: 24px;
   }
-  body:has(.jon-home, .reviews-page) [data-cookie-consent-banner] p { flex: initial; }
-  body:has(.jon-home, .reviews-page) [data-cookie-consent-banner] button { padding-inline: 18px; }
+  body:has(.jon-home, .reviews-page, .portfolio-index) [data-cookie-consent-banner] p { flex: initial; }
+  body:has(.jon-home, .reviews-page, .portfolio-index) [data-cookie-consent-banner] button { padding-inline: 18px; }
 }
 
 /* Homepage: keep the artwork, masthead and section edges on the same grid. */
@@ -279,7 +279,7 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
   [data-home-header] > div {
     padding-inline: clamp(32px, 720px - 50vw, 60px);
   }
-  body:has(.jon-home, .reviews-page) [data-oisha-callback-host]::part(button) {
+  body:has(.jon-home, .reviews-page, .portfolio-index) [data-oisha-callback-host]::part(button) {
     display: grid;
     grid-template-columns: 20px 0;
     align-items: center;

@@ -106,7 +106,7 @@ export default function ClientEnhancements({
   const pathnameWithoutLocale = pathname.replace(/^\/(uz|ru|en|zh)(?=\/|$)/, '') || '/';
   // The homepage already renders these controls with its initial content.
   const isHome = pathnameWithoutLocale === '/';
-  const isReviews = /^\/otzivlar\/?$/.test(pathnameWithoutLocale);
+  const isShowcaseList = /^\/(?:otzivlar|portfolio)\/?$/.test(pathnameWithoutLocale);
   // Taqdimot sahifasi: chat widget, popup va mobil nav slaydlar ustiga
   // tushib, ekran ulashuvda ko'rinib qoladi.
   const isDeck = pathnameWithoutLocale === '/credentials' || pathnameWithoutLocale.startsWith('/credentials/');
@@ -194,7 +194,7 @@ export default function ClientEnhancements({
       <Toaster />
       {leadRequest && <LeadModal open onClose={() => setLeadRequest(null)} presetService={leadRequest.service} source={leadRequest.source} intent={leadRequest.intent} lang={lang} />}
       {quickActionsReady && tabNotificationMessage && <TabNotification message={tabNotificationMessage} />}
-      {quickActionsReady && !isHome && !isDeck && !isPricing && !isTeamBook && headerDictionary && <MobileNavBar lang={lang} dictionary={headerDictionary} initiallyVisible={isReviews} />}
+      {quickActionsReady && !isHome && !isDeck && !isPricing && !isTeamBook && headerDictionary && <MobileNavBar lang={lang} dictionary={headerDictionary} initiallyVisible={isShowcaseList} />}
       {quickActionsReady && !isDeck && <PwaInstaller lang={lang} dictionary={pwaDictionary} installRequest={installRequest} />}
       {enhancementsReady && !isHome && !isDeck && <CookieConsentBanner />}
       {enhancementsReady && !isDeck && <OishaWidget lang={lang} chatRequest={chatRequest} />}

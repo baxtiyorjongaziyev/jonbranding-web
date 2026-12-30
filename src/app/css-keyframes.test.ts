@@ -12,6 +12,8 @@ import { describe, expect, it } from 'vitest';
 const STYLESHEETS: Record<string, string> = {
   'app/globals.css': readFileSync('src/app/globals.css', 'utf8'),
   'app/home.css': readFileSync('src/app/home.css', 'utf8'),
+  'styles/jon.css': readFileSync('src/styles/jon.css', 'utf8'),
+  'components/portfolio-list-client.module.css': readFileSync('src/components/portfolio-list-client.module.css', 'utf8'),
   'components/atelier/work-logo.module.css': readFileSync('src/components/atelier/work-logo.module.css', 'utf8'),
   'app/atelier.css': readFileSync('src/app/atelier.css', 'utf8'),
   'app/[lang]/pro-preview/pro-preview.module.css': readFileSync('src/app/[lang]/pro-preview/pro-preview.module.css', 'utf8'),

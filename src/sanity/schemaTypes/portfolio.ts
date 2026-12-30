@@ -76,6 +76,17 @@ export const portfolio = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'listCover',
+      title: 'Portfolio ro‘yxatidagi muqova',
+      type: 'image',
+      description: 'Faqat Portfolio ro‘yxati uchun. Asosiy muqova o‘zgarmaydi. Muhim joyni rasmda belgilang. Bo‘sh qoldirsangiz, avtomatik tanlov ishlaydi.',
+      options: { hotspot: true, accept: 'image/jpeg,image/webp,image/png' },
+      fields: [
+        defineField({ name: 'contain', type: 'boolean', title: 'Rasmni kesmasdan to‘liq ko‘rsatish' }),
+        defineField({ name: 'wide', type: 'boolean', title: 'Juft qatorda imkon bo‘lsa keng joy ajratish' }),
+      ],
+    }),
+    defineField({
       name: 'logoAnimation', title: 'Ishlarimiz · logotip animatsiyasi', type: 'object',
       description: 'Faqat logotip yaratilgan loyihalar uchun. Muqovada qisqa animatsiyadan keyin loyiha rasmi qoladi.',
       options: { collapsible: true, collapsed: true },

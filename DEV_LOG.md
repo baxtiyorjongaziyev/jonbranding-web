@@ -1,3 +1,16 @@
+## 2026-12-30 — Portfolio va Jon Branding vizual tizimi
+
+- Jonli sahifaning 320, 390, 768 va 1440 px nusxalari tekshirildi. 320 px ekranda birinchi muqova 606 px dan boshlangan. Katta ekranda filtr satrining ikki cheti kesilgan. Manba — 50dc6408, /portfolio, Playwright.
+- Mavjud 49 loyiha, 6 yo‘nalish, Sanity tartibi va animatsiyalar saqlanadi. Logotip manbasi — public/assets/logos ichidagi uch SVG. Yangi vizual qoidalar loyiha sifatida tayyorlanadi.
+- Portfolio birinchi ekranida ixcham sarlavha, telefon uchun tanlov menyusi va katta ekran uchun sig‘adigan filtrlar. Har bir loyiha bitta havola. Toifa URLda, maslahat oluvchilar uchun avvalgi portfolio_list manbasi saqlandi. Bosh sahifadagi ixcham navigatsiya va cookie tanlovi moslashtirildi.
+- Kartochkalarga faqat ko‘rsatiladigan ma’lumot uzatiladi. 9 ta muqova o‘z loyihasining e’lon qilingan galereyasidan tanlandi. Ikkala Sanity fayli mosligi tekshiriladi. Studio’da muqovani almashtirish yoki rasmni olib tashlash tanlovni bekor qiladi.
+- 49 ta muqova va 35 ta animatsiya tekshirildi. Harakatni kamaytirish yoqilganda animatsiya ishlamadi. Chromium va WebKit’da to‘rt tilda 120 ta ko‘rinish, 6 ta filtr va maslahat oynasi tekshirildi. Ma’lumot yuborilmadi.
+- JavaScript o‘chirilganida `loading.tsx` sabab ro‘yxat yashirin qolgandi. Ortiqcha chegara olindi. Birinchi ikki rasm server javobida, qolganlari ekranga yaqinlashganda yuklanadi. JavaScriptsiz ro‘yxat va loyihaga o‘tish uchun alohida sinov qo‘shildi.
+- Sanity’da `listCover` qo‘shildi. Ro‘yxat rasmiga alohida kesim, muhim nuqta va to‘liq sig‘dirish sozlamalari beriladi. Maydon ixtiyoriy. Mavjud ma’lumotlar o‘zgartirilmadi. O‘qish so‘rovi va 12 ta komponent testi tekshirildi.
+- src/styles/jon.css da asosiy qiymatlar, vazifalar, yorug‘ va to‘q fondagi komponentlar. O shakli JON logotipidagi o‘lchovdan olindi. Birinchi sinovda palitra va CSS ro‘yxati nomuvofiqligi aniqlandi. Qo‘shimcha tuslar asosiy palitradan olinadi. Eski istisno olib tashlandi va ikkala CSS fayl global animatsiya tekshiruviga qo‘shildi.
+- Birinchi bosqichda 566 sahifa yig‘ildi. `verify:fast` 197 fayldagi 1 788 test, Playwright 39 ta sinov, yangi galereyada Impeccable 0 ta topilma. 320 / 390 / 768 / 1440 px bo‘yicha rasm boshi mos ravishda 606 → 144, 568 → 144, 619 → 190, 656 → 248 px ga o‘zgardi.
+- Asl uchta SVG, to‘rt formatdagi shablon va muharrir, HTML/PDF qo‘llanma, interaktiv dizayn tizimi, 95 ta qiymat, 12 ta Lucide ikonka hamda TTF/WOFF2 shriftlardan iborat mahalliy to‘plam tekshirildi. Oq va to‘q rejimdagi UI har ikki brauzerda 14 tadan holatda sinovdan o‘tdi. Arxivdagi 56 fayl mazmuni asl fayllar bilan solishtirildi.
+
 ## 2026-12-30 — CMS 2-bosqich: mijoz logolari, jamoa, patent guvohnomalari
 
 - Mijoz logolari avvaldan Sanity `brand` turidan o‘qiladi (34 ta). Qo‘shildi: bo‘sh javobda repo zaxirasi va “logo yoki Logo URL” tekshiruvi. “Ishlarimiz” logo animatsiyasi `portfolio.logoAnimation` orqali Studio’da tahrirlanadi; kesish koordinatalari kodda qoldi.
