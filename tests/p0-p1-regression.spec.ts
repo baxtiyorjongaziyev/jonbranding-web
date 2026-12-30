@@ -123,6 +123,20 @@ test('mobile quick actions keep a visible Oisha callback CTA after scrolling', a
   await expect(cta).toBeVisible();
 });
 
+test('the Chinese slide controls clear the consent bar on a wide, short screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 820 });
+  await page.goto(`${baseUrl}/zh`, { waitUntil: 'domcontentloaded' });
+  const banner = page.locator('[data-cookie-consent-banner]');
+  await expect(banner).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const [controls, consent] = await Promise.all([
+    page.locator('.home-controls').boundingBox(),
+    banner.boundingBox(),
+  ]);
+  if (!controls || !consent) throw new Error('Missing slideshow or consent bar');
+  expect(controls.y + controls.height).toBeLessThanOrEqual(consent.y);
+});
+
 test.describe('Small-screen slideshow', () => {
   test.use({ hasTouch: true, locale: 'uz-UZ', viewport: { width: 320, height: 568 } });
 

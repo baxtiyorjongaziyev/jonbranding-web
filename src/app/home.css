@@ -296,8 +296,10 @@ body:has([data-cookie-consent-banner]) .jon-home [data-sticky-audit] { visibilit
     grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
     gap: 32px;
     align-items: center;
-    padding: clamp(112px, 8.8vw, 142px) 0 clamp(28px, 2.85vw, 48px);
+    padding: clamp(112px, 8.8vw, var(--intro-top-limit, 142px)) 0 clamp(28px, 2.85vw, 48px);
   }
+  /* Allow for the taller Chinese line boxes without cropping more of the artwork. */
+  .home-intro:lang(zh) { --intro-top-limit: 128px; }
   .home-intro h1 { font-size: clamp(46px, 6.2vw, 88px); }
   .home-intro-copy { font-size: clamp(16px, 1.4vw, 19px); justify-self: end; }
   .home-intro-actions { margin-top: 22px; }
