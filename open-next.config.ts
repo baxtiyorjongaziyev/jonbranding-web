@@ -17,8 +17,8 @@ export default defineCloudflareConfig({
   tagCache: () =>
     doShardedTagCache({
       baseShardSize: 2,
-      regionalCache: true,
-      regionalCacheTtlSec: 60,
+      // Cache pages regionally, but check invalidation times at the Durable Object.
+      regionalCache: false,
     }),
   queue: () =>
     queueCache(doQueue, {

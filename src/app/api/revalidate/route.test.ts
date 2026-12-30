@@ -52,7 +52,20 @@ describe('POST /api/revalidate', () => {
     expect(json.ok).toBe(true);
     expect(json.tags).toEqual(['sanity:portfolio']);
     expect(json.paths).toEqual([]);
-    expect(revalidateTagMock).toHaveBeenCalledWith('sanity:portfolio', 'max');
+    expect(revalidateTagMock).toHaveBeenCalledWith('sanity:portfolio', { expire: 0 });
+    expect(revalidatePathMock).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['certificate', 'sanity:certificates'],
+    ['teamMember', 'sanity:team'],
+    ['siteSettings', 'sanity:settings'],
+    ['websiteText', 'sanity:text'],
+  ])('expires the shared %s tag without serving stale content first', async (_type, tag) => {
+    process.env.REVALIDATE_SECRET = 'secret-123';
+    const res = await postRevalidate({ _type }, { authorization: 'Bearer secret-123' });
+    expect(res.status).toBe(200);
+    expect(revalidateTagMock).toHaveBeenCalledExactlyOnceWith(tag, { expire: 0 });
     expect(revalidatePathMock).not.toHaveBeenCalled();
   });
 
@@ -63,7 +76,7 @@ describe('POST /api/revalidate', () => {
       { authorization: 'Bearer cron-456' },
     );
     expect(res.status).toBe(200);
-    expect(revalidateTagMock).toHaveBeenCalledWith('sanity:post', 'max');
+    expect(revalidateTagMock).toHaveBeenCalledWith('sanity:post', { expire: 0 });
     expect(revalidatePathMock).toHaveBeenCalledWith('/uz/blog/yangi-maqola', 'page');
     expect(revalidatePathMock).toHaveBeenCalledWith('/feed.xml', 'page');
   });

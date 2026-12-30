@@ -22,7 +22,8 @@ export const client = createClient({
   projectId: sanityProjectId,
   dataset: sanityDataset,
   apiVersion: '2024-04-14',
-  useCdn: process.env.NODE_ENV === 'production', // In production, this should be true for faster delivery
+  // Avoid refilling the Next cache from stale CDN responses after publication.
+  useCdn: false,
 })
 
 /** Cached Sanity fetch with shared tag/ISR defaults so webhook revalidation updates pages cleanly. */
