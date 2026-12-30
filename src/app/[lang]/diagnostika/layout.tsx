@@ -24,14 +24,14 @@ export async function generateMetadata(props: {
       description: DESCRIPTION,
       url: canonicalUrl,
       siteName: 'Jon.Branding',
-      images: [{ url: '/images/share.jpg', width: 1200, height: 630, alt: TITLE }],
+      images: [{ url: '/images/cms/og-image-v2.jpeg', width: 1200, height: 630, alt: TITLE }],
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
       title: TITLE,
       description: DESCRIPTION,
-      images: ['/images/share.jpg'],
+      images: ['/images/cms/og-image-v2.jpeg'],
     },
     alternates: {
       canonical: canonicalUrl,
