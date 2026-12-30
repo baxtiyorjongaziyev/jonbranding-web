@@ -55,13 +55,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       url: canonical,
       locale: lang === 'uz' ? 'uz_UZ' : lang === 'ru' ? 'ru_RU' : lang === 'zh' ? 'zh_CN' : 'en_US',
       siteName: 'Jon.Branding',
-      images: [{ url: '/images/share.jpg', width: 1200, height: 630, alt: 'Jon Branding Agency' }],
+      images: [{ url: '/images/cms/og-image-v2.jpeg', width: 1200, height: 630, alt: 'Jon Branding Agency' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: seo.title,
       description: seo.description,
-      images: ['/images/share.jpg'],
+      images: ['/images/cms/og-image-v2.jpeg'],
     },
   };
 }

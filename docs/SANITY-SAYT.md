@@ -73,10 +73,6 @@ Maqolaga muqova biriktirilgan bo‘lsa, shu rasm ishlatiladi. Do‘kon nomini ta
 
 `node --import tsx scripts/migrate-blog-to-sanity.mts` saytda allaqachon e’lon qilingan maqolalar bilan Sanity ro‘yxatini yozishsiz solishtiradi. Saytdagi zaxira matnlar saqlanadi. `blog` ko‘chirish amali bir xil ID yoki til va manzil juftligi bo‘yicha mavjud maqolani ham, qoralamani ham saqlaydi. Faqat yetishmagan yozuvlar bitta tranzaksiyada yaratiladi. Maqolani ko‘chirish uning dastlabki nashr sanasini o‘zgartirmaydi.
 
-## Ulashish rasmi
-
-**Kontaktlar** yozuvidagi **Ulashish rasmi** maydoniga 1200×630 rasm yuklang va **Publish** qiling. Sayt havolasi ulashilganda shu rasm chiqadi. Maydon bo‘sh bo‘lsa, saytdagi logo ishlatiladi. Telegram va boshqa ilovalar eski rasmni keshda bir muddat saqlashi mumkin.
-
 ## Nashr va texnik tekshiruv
 
 Sayt Sanity’dan e’lon qilingan yozuvlarni o‘qiydi. Keshni yangilash tafsilotlari [SANITY-WEBHOOK.md](./SANITY-WEBHOOK.md) da. Tekshiruv uchun bosh sahifani va [mijozlar fikrlarini](https://jonbranding.uz/otzivlar) telefon va kompyuterda oching.
