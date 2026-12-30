@@ -44,13 +44,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       type: 'website',
       url: alternates.canonical,
       siteName: 'Jon.Branding',
-      images: [{ url: '/images/cms/og-image-v2.jpeg', width: 1200, height: 630 }],
+      images: [{ url: '/share.jpg', width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${rawTitle} | Jon.Branding`,
       description: descriptions[lang] || descriptions.uz,
-      images: ['/images/cms/og-image-v2.jpeg'],
+      images: ['/share.jpg'],
     },
   };
 }

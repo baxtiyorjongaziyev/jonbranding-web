@@ -34,7 +34,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       siteName: 'Jon.Branding',
       images: [
         {
-          url: '/images/cms/og-image-v2.jpeg',
+          url: '/share.jpg',
           width: 1200,
           height: 630,
           alt: t.description,
@@ -46,7 +46,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: t.title,
       description: t.description,
-      images: ['/images/cms/og-image-v2.jpeg'],
+      images: ['/share.jpg'],
     },
     alternates: {
       canonical: canonicalUrl,

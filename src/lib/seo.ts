@@ -179,7 +179,7 @@ export function getSiteEntityGraph(locale: Locale, contacts = DEFAULT_CONTACTS) 
         url: SITE_URL,
         foundingDate: '2018-11-27',
         logo: `${SITE_URL}/icon.svg`,
-        image: `${SITE_URL}/images/cms/og-image-v2.jpeg`,
+        image: `${SITE_URL}/share.jpg`,
         telephone: contacts.phoneE164,
         priceRange: '$$$',
         address: {
