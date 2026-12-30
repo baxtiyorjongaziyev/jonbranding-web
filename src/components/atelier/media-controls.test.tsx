@@ -32,7 +32,7 @@ describe('first action on streamed media', () => {
   it('renders the cover without media and accepts a single tap after hydration', () => {
     const clip = media.find(item => item.id === 'sherbek-muborak-davra')!;
     const { sherbek: name, projects: company } = uz.channelReviews;
-    const ui = <ATQuotes dictionary={uz.atelier} lang="uz" testimonials={[{
+    const ui = <ATQuotes dictionary={uz.atelier} titles={uz.reviewsPage} lang="uz" testimonials={[{
       _id: clip.id, name, company, quote: '', imageHint: name, avatar: name[0],
       image: clip.cover, videoFileUrl: clip.video, roundVideo: true,
     }]} />;

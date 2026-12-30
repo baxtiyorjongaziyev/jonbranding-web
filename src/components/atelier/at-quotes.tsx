@@ -1,13 +1,13 @@
 'use client';
 
-import { type FC, useState, useEffect, useRef } from 'react';
+import { type FC, type RefObject, useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { useReducedMotion } from 'framer-motion';
 import { useClientReady } from '@/hooks/use-client-ready';
 import type { Testimonial } from '@/lib/types';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
-import { ReviewEntries, ReviewVideos, reviewGroups } from './review-media';
+import { ReviewEntries, ReviewVideos, reviewGroups, type ReviewTitles } from './review-media';
 import {
   staticTestimonials,
   staticTestimonialsEn,
@@ -19,18 +19,77 @@ export interface ATQuotesProps {
   dictionary: Pick<typeof import('@/locales/uz.json')['atelier'],
     'quotes_title' | 'reviews_previous' | 'reviews_next' | 'reviews_all' | 'reviews_more' | 'reviews_less' | 'video_label' | 'video_close' | 'roundVideo'>;
   testimonials?: Testimonial[];
+  titles: ReviewTitles;
   lang: Locale;
+}
+
+type RowProps = Pick<ATQuotesProps, 'dictionary' | 'lang'> & {
+  group: ReturnType<typeof reviewGroups>['videos'][number];
+  playing: RefObject<HTMLAudioElement | null>;
+};
+
+function VideoRow({ group, playing, dictionary, lang }: RowProps) {
+  const rail = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const [scrollable, setScrollable] = useState(false);
+  const id = `${group.id}-sharhlar`;
+
+  useEffect(() => {
+    const strip = rail.current;
+    if (!strip || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      setScrollable(strip.scrollWidth > strip.clientWidth + 1);
+    });
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, [group.items.length]);
+
+  const move = (direction: number) => {
+    const strip = rail.current;
+    if (!strip) return;
+    const end = strip.scrollWidth - strip.clientWidth;
+    const next = strip.scrollLeft + direction * strip.clientWidth;
+    const atStart = direction < 0 && strip.scrollLeft <= 1;
+    const atEnd = direction > 0 && strip.scrollLeft >= end - 1;
+    strip.scrollTo({ left: atStart ? end : atEnd ? 0 : next, behavior: reduce ? 'instant' : 'smooth' });
+  };
+
+  return (
+    <section id={id} className="review-row" aria-labelledby={`${id}-title`}>
+      <div className="review-row-heading">
+        <h3 id={`${id}-title`}>{group.label} <span>{group.items.length}</span></h3>
+        {scrollable && (
+          <div className="review-controls">
+            <button type="button" aria-label={`${dictionary.reviews_previous} · ${group.label}`} onClick={() => move(-1)}>
+              <ArrowLeft size={22} aria-hidden="true" />
+            </button>
+            <button type="button" aria-label={`${dictionary.reviews_next} · ${group.label}`} onClick={() => move(1)}>
+              <ArrowRight size={22} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </div>
+      <ReviewVideos
+        items={group.items}
+        controls={dictionary.roundVideo}
+        lang={lang}
+        rail={rail}
+        playing={playing}
+        watch={dictionary.video_label}
+        close={dictionary.video_close}
+      />
+    </section>
+  );
 }
 
 export const ATQuotes: FC<ATQuotesProps> = ({
   dictionary,
+  titles,
   testimonials: testimonialsProp,
   lang,
 }) => {
   const ready = useClientReady();
   const [expanded, setExpanded] = useState(false);
-  const rail = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const [apiTestimonials, setApiTestimonials] = useState<Testimonial[] | null>(null);
   const playing = useRef<HTMLAudioElement | null>(null);
 
@@ -77,46 +136,18 @@ export const ATQuotes: FC<ATQuotesProps> = ({
             }
           })();
 
-  const { videos, audio, text } = reviewGroups(list);
+  const { videos, audio, text } = reviewGroups(list, titles);
   const reviews = [...audio, ...text];
   const showReviews = expanded || !videos.length;
-
-  const move = (direction: number) => {
-    const strip = rail.current;
-    if (!strip) return;
-    const end = strip.scrollWidth - strip.clientWidth;
-    const next = strip.scrollLeft + direction * strip.clientWidth * 0.85;
-    const atStart = direction < 0 && strip.scrollLeft <= 1;
-    const atEnd = direction > 0 && strip.scrollLeft >= end - 1;
-    strip.scrollTo({ left: atStart ? end : atEnd ? 0 : next, behavior: reduce ? 'instant' : 'smooth' });
-  };
 
   return (
     <section className="home-wrap home-reviews" id="sharhlar" aria-labelledby="reviews-heading">
       <div className="work-heading">
         <h2 id="reviews-heading">{dictionary.quotes_title}</h2>
-        {videos.length > 1 && (
-          <div className="review-controls">
-            <button type="button" disabled={!ready} aria-label={dictionary.reviews_previous} onClick={() => move(-1)}>
-              <ArrowLeft size={22} aria-hidden="true" />
-            </button>
-            <button type="button" disabled={!ready} aria-label={dictionary.reviews_next} onClick={() => move(1)}>
-              <ArrowRight size={22} aria-hidden="true" />
-            </button>
-          </div>
-        )}
       </div>
-      {videos.length > 0 && (
-        <ReviewVideos
-          items={videos}
-          controls={dictionary.roundVideo}
-          lang={lang}
-          rail={rail}
-          playing={playing}
-          watch={dictionary.video_label}
-          close={dictionary.video_close}
-        />
-      )}
+      {videos.map(group => (
+        <VideoRow key={group.id} group={group} playing={playing} dictionary={dictionary} lang={lang} />
+      ))}
       <div className="review-links">
         {reviews.length > 0 && videos.length > 0 && (
           <button

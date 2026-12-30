@@ -49,7 +49,31 @@ const existing = await client.fetch('*[_id in $ids]{_id,_type,_rev,homeManaged,c
 });
 const status = existing.find(row => row._id === stateId);
 if (status?.homeManaged && status?.copyManaged) {
-  console.info('CMS content transfer already complete. Editorial changes preserved.');
+  // The original import predated the separate round video section.
+  // Do not regenerate the array: its keys and translated values belong to the editor.
+  const id = 'web-text-reviewsPage';
+  const doc = existing.find(row => row._id === id && row._type === 'websiteText');
+  if (!doc || existing.some(row => row._id === 'drafts.' + id)) {
+    throw Error('Review texts are missing or have an open draft. No changes made.');
+  }
+  const current = await client.fetch('*[_id == $id && section == "reviewsPage"][0].entries[]{_key,path}', { id });
+  const entry = documents.find(row => row._id === id)?.entries.find(row => row.path === 'round');
+  if (!entry || !Array.isArray(current) || !current.some(row => row.path === 'video')) {
+    throw Error('Expected review labels not found');
+  }
+  if (current.some(row => row.path === entry.path)) {
+    console.info('Round video label already exists. Editorial changes preserved.');
+    process.exit(0);
+  }
+  const key = 'roundVideoTitle';
+  if (current.some(row => row._key === key)) throw Error('Review label key already in use');
+  if (write) {
+    await client.patch(id).ifRevisionId(doc._rev).append('entries', [{ ...entry, _key: key }])
+      .commit({ visibility: 'sync' });
+    const added = await client.fetch('count(*[_id == $id][0].entries[path == "round" && _key == $key])', { id, key });
+    if (added !== 1) throw Error('Round video label verification failed');
+  }
+  console.info(write ? 'Round video label added and verified.' : 'Dry run: one new round video label.');
   process.exit(0);
 }
 if (!status?.reviewsManaged || !status?.comparisonsManaged || status._type !== stateId) throw Error('Missing website state');

@@ -41,7 +41,11 @@ Bosh sahifa sozlamalari va tarjimalar saytda bir soatlik kesh bilan o‘qiladi. 
 
 ## Mijoz sharhlari
 
-**Muqova** orqali yangi rasm tanlang. Rasm ichidagi nuqta yordamida yuzni belgilang va kerakli joyini kesing. Aylana videoda yuzni kadr markazida qoldiring. Oddiy videoning muqovasi 3:4 nisbatda chiqadi. **Video shakli** orqali Telegram video xabariga **Aylana video** ni tanlang. Davomiylik soniyada kiritiladi. Sharhlar sahifasida avval aylana, keyin oddiy videolar chiqadi. Har bir guruh ichida Sanity tartibi saqlanadi. Bosh sahifada umumiy tartib qoladi.
+**Muqova** orqali yangi rasm tanlang. Rasm ichidagi nuqtani yuz markaziga qo‘ying. Oddiy videoning muqovasi 3:4 nisbatda chiqadi. Telegram video xabari uchun **Video shakli** maydonida **Aylana video**ni tanlang. Davomiylikni soniyada kiriting.
+
+Bosh sahifada [aylana videolar](https://jonbranding.uz/#aylana-sharhlar) va [boshqa videolar](https://jonbranding.uz/#video-sharhlar) alohida qatorlarda turadi. Har bir qator ichida Sanity tartibi saqlanadi. Shaklini almashtirganingizda video boshqa qatorga o‘tadi. Qayta yuklash kerak emas. Yozuv qolmagan bo‘lim yashiriladi.
+
+Sharhlar sahifasida [aylana videolar](https://jonbranding.uz/otzivlar#aylana), [video sharhlar](https://jonbranding.uz/otzivlar#video), [audio](https://jonbranding.uz/otzivlar#audio) va [yozma sharhlar](https://jonbranding.uz/otzivlar#text) uchun alohida havola bor. Ikki video sarlavhasini **Sayt matnlari → Sharhlar sahifasi** ichidagi `round` va `video` satrlaridan tahrirlang. Ular ikkala sahifada ham yangilanadi.
 
 Yangi ovozli sharhni MP3 formatida yuklash tavsiya etiladi. Hozirgi uchta sharhning asl OGG yozuvi va unga mos MP3 nusxasi bor. Brauzer mos faylni ijro tugmasi bosilganda yuklaydi. Sanity’da yangi audio yuklansa, eski ovozga tegishli MP3 ishlatilmaydi.
 
