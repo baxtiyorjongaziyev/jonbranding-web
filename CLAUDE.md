@@ -34,6 +34,7 @@ src/lib/static-data.ts           # staticBrands, staticTestimonials
 4. Yangi section — `src/components/sections/` + `export default FC<Props>`
 5. TypeScript: `FC<Props>` pattern, `ignoreBuildErrors: false` (tip xatosi build'ni to'xtatadi). Server log uchun `console.log` emas, `logger` (`src/lib/logger.ts`)
 6. **Uzbek-first Policy** — O'zbek tili saytimizning asosiy tili. Har qanday matn yoki o'zgarish birinchi navbatda o'zbek tilida (uz.json da) amalga oshiriladi, so'ngra boshqa 3 ta tilga tarjima qilinadi.
+   - **Dizayn o'zgarsa ham ma'lumot CMS'dan olinadi** (egasi, 2026-12-31): tafsiloti `AGENTS.md`, 12-qoida.
 7. **Master Design & Anti-AI-Slop Qoidalari (.claude/skills/ va .agents/skills/)**:
    - Har qanday UI/UX yoki sahifa yaratish/tahrirlashda `design-taste-frontend`, `ui-craft`, `ui-craft-editorial`, `colorize`, `kinetic-typography` skill'lariga amal qilinadi.
    - **60-30-10 tizimi:** 60% fon oq `#FFFFFF`, 30% struktura to'q siyoh `#0A0B0E`, 10% elektr aksent `#2554FF` (hover `#1D4ED8`).

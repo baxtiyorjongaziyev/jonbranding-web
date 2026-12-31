@@ -1,3 +1,11 @@
+## 2026-12-31 — Dizayn o‘zgarsa ham ma’lumot CMS’dan
+
+- Egasi talabi: sayt dizayni o‘zgarganda ham ma’lumotlar CMS’dan olinsin. Qoida `AGENTS.md` (12) va `CLAUDE.md` ga yozildi.
+- Studio matnlari lug‘at kalitiga bog‘langan. Kalit nomi almashsa, tahrir ogohlantirishsiz tushib qolardi. `prepare-website-catalog.mts` endi buni solishtiradi: tahrirlangan matn kodda topilmasa build to‘xtaydi, Studio’da yo‘q yangi matnlar ogohlantirishda chiqadi.
+- Sahifa va komponentga repo’dagi zaxira ro‘yxatni bevosita ulash ESLint bilan taqiqlandi. To‘rtta fayl istisno, ularda ro‘yxat faqat zaxira.
+- O‘lchov: Studio’dagi 42 bo‘limda yo‘qolgan matn yo‘q. 14 ta yangi matn (`header`, `pricingPolicy`, `salesFlow`, `serviceLanding`) Studio’ga hali qo‘shilmagan.
+- 2026-12-30 da jamoaning 11 a’zosi va 19 guvohnoma Sanity’da e’lon qilindi, kesh webhooki ulandi.
+
 ## 2026-12-30 — Sanity nashridan keyingi kesh
 
 - Webhook barcha bog‘langan sahifalar uchun tegni darhol bekor qiladi. Hududiy teg keshi o‘chirildi, sahifa keshi saqlandi. Yangilashda Sanity API bevosita o‘qiladi.
