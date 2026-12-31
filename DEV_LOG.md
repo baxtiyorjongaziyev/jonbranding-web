@@ -5,6 +5,7 @@
 - Sahifa va komponentga repo’dagi zaxira ro‘yxatni bevosita ulash ESLint bilan taqiqlandi. To‘rtta fayl istisno, ularda ro‘yxat faqat zaxira.
 - O‘lchov: Studio’dagi 42 bo‘limda yo‘qolgan matn yo‘q. 14 ta yangi matn (`header`, `pricingPolicy`, `salesFlow`, `serviceLanding`) Sanity’ga to‘rtta qoralama qilib qo‘shildi, e’lonni egasi tasdiqlaydi.
 - 2026-12-30 da jamoaning 11 a’zosi va 19 guvohnoma Sanity’da e’lon qilindi, kesh webhooki ulandi.
+- `ws` 8.23.1 dan 8.23.4 ga ko‘tarildi: 30 va 31-dekabrda e’lon qilingan 4 ta yuqori darajali zaiflik barcha PR’larda `npm audit` ni yiqitayotgan edi.
 
 ## 2026-12-30 — Sanity nashridan keyingi kesh
 
