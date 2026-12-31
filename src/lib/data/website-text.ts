@@ -19,7 +19,7 @@ export const getPublishedText = cache(async (lang: Locale): Promise<PublicEdits>
   if (!base) return {};
   try {
     const rows = await sanityFetch<CopyGroup[]>(query, { lang }, {
-      tags: [SANITY_TAGS.all, SANITY_TAGS.text], revalidate: 3600,
+      tags: [SANITY_TAGS.all, SANITY_TAGS.text],
     });
     return Object.fromEntries(rows.flatMap(({ _id, section, edits }) => {
       if (!Object.hasOwn(base, section) || _id !== 'web-text-' + section || !Array.isArray(edits)) return [];

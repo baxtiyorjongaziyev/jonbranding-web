@@ -61,6 +61,12 @@ describe('POST /api/revalidate', () => {
     ['teamMember', 'sanity:team'],
     ['siteSettings', 'sanity:settings'],
     ['websiteText', 'sanity:text'],
+    ['homePage', 'sanity:home'],
+    ['testimonial', 'sanity:testimonials'],
+    ['comparison', 'sanity:comparisons'],
+    ['brand', 'sanity:brands'],
+    ['post', 'sanity:post'],
+    ['websiteState', 'sanity:settings'],
   ])('expires the shared %s tag without serving stale content first', async (_type, tag) => {
     process.env.REVALIDATE_SECRET = 'secret-123';
     const res = await postRevalidate({ _type }, { authorization: 'Bearer secret-123' });

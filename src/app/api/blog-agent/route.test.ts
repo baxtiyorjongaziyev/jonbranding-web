@@ -50,6 +50,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  // A blog or cover update must not expire unrelated portfolio, home or text data.
+  expect(mocks.revalidateTag).not.toHaveBeenCalledWith('sanity:all', expect.anything());
   vi.unstubAllGlobals();
   Object.values(mocks).forEach((mock) => mock.mockReset());
   process.env = { ...ENV };
@@ -81,7 +83,7 @@ describe('/api/blog-agent autopilot', () => {
     expect(doc.autopilotTopicId).toBeTruthy();
     expect(doc.faq).toHaveLength(3);
     expect(doc.relatedService).toMatch(/^\/xizmatlar\//);
-    expect(mocks.revalidateTag).toHaveBeenCalledWith('sanity:post', 'max');
+    expect(mocks.revalidateTag).toHaveBeenCalledExactlyOnceWith('sanity:post', { expire: 0 });
     const indexNowCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('indexnow'));
     expect(indexNowCalls).toHaveLength(2);
     expect(JSON.parse(indexNowCalls[0][1].body).urlList[0]).toBe(json.url);
@@ -125,7 +127,7 @@ describe('/api/blog-agent autopilot', () => {
     process.env.BLOG_AUTOPILOT = 'off'; // muqovalar baribir qo'yiladi, xabar yo'qolmasin
     const json = await (await call('?covers=1&logo=logo-nima,<b>x</b>&plain=qadoq')).json();
     expect(json).toEqual({ reported: 2 });
-    expect(mocks.revalidateTag).toHaveBeenCalledWith('sanity:post', 'max');
+    expect(mocks.revalidateTag).toHaveBeenCalledExactlyOnceWith('sanity:post', { expire: 0 });
     expect(telegramTexts()).toHaveLength(1);
     expect(telegramTexts()[0]).toMatch(/✅ logo bilan: .*\/blog\/logo-nima/);
     expect(telegramTexts()[0]).toMatch(/⚠️ logosiz .*\/blog\/qadoq/);

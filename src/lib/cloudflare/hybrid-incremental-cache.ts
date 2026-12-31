@@ -6,19 +6,22 @@ import type {
   WithLastModified,
 } from '@opennextjs/aws/types/overrides.js';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
-import kvIncrementalCache, {
+import {
   BINDING_NAME as KV_BINDING_NAME,
   PREFIX_ENV_NAME as KV_PREFIX_ENV_NAME,
 } from '@opennextjs/cloudflare/overrides/incremental-cache/kv-incremental-cache';
 import staticAssetsIncrementalCache from '@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache';
 import { computeCacheKey } from '@opennextjs/cloudflare/overrides/internal';
+import { KvBackoff } from './kv-backoff';
 
 export const NAME = 'cf-kv-hybrid-incremental-cache';
 // Expire runtime KV revalidation entries after 14 days so old deploy buildIds do not accumulate indefinitely.
 const KV_CACHE_TTL_SECONDS = 14 * 24 * 60 * 60;
 
-type KvPutBinding = {
+type KvBinding = {
+  get: <T>(key: string, type: 'json') => Promise<T | null>;
   put: (key: string, value: string, options?: { expirationTtl?: number }) => Promise<void>;
+  delete: (key: string) => Promise<void>;
 };
 
 /**
@@ -29,18 +32,42 @@ type KvPutBinding = {
  */
 export class HybridKvStaticIncrementalCache implements IncrementalCache {
   readonly name = NAME;
+  private readonly backoff = new KvBackoff();
+
+  private binding() {
+    const env = getCloudflareContext().env as unknown as Record<string, unknown>;
+    return { kv: env[KV_BINDING_NAME] as KvBinding | undefined, prefix: env[KV_PREFIX_ENV_NAME] };
+  }
+
+  private key(key: string, cacheType?: CacheEntryType) {
+    const { prefix } = this.binding();
+    return computeCacheKey(key, {
+      prefix: typeof prefix === 'string' ? prefix : undefined,
+      buildId: process.env.OPEN_NEXT_BUILD_ID,
+      cacheType,
+    });
+  }
 
   async get<CacheType extends CacheEntryType = 'cache'>(
     key: string,
     cacheType?: CacheType,
   ): Promise<WithLastModified<CacheValue<CacheType>> | null> {
-    try {
-      const kvHit = await kvIncrementalCache.get(key, cacheType);
-      if (kvHit) {
-        return kvHit;
+    if (this.backoff.allows('get')) {
+      try {
+        // Read the binding directly: the upstream adapter swallows KV errors.
+        const { kv } = this.binding();
+        const hit = await kv?.get<WithLastModified<CacheValue<CacheType>> | CacheValue<CacheType>>(
+          this.key(key, cacheType), 'json',
+        );
+        if (hit) {
+          if ('lastModified' in hit) return hit;
+          // Compatibility with build-populated entries from earlier deployments.
+          const builtAt = (globalThis as typeof globalThis & { __BUILD_TIMESTAMP_MS__?: number }).__BUILD_TIMESTAMP_MS__;
+          return { value: hit as CacheValue<CacheType>, lastModified: builtAt };
+        }
+      } catch (error) {
+        this.backoff.record('get', error);
       }
-    } catch {
-      // Fall back to static assets when KV binding is absent (e.g., isolated preview/tests).
     }
 
     try {
@@ -55,22 +82,12 @@ export class HybridKvStaticIncrementalCache implements IncrementalCache {
     value: CacheValue<CacheType>,
     cacheType?: CacheType,
   ): Promise<void> {
-    const cfEnv = getCloudflareContext().env as unknown as Record<string, unknown>;
-    const kv = cfEnv[KV_BINDING_NAME] as KvPutBinding | undefined;
-    if (!kv) {
-      return;
-    }
-
-    const prefix = cfEnv[KV_PREFIX_ENV_NAME];
-    const kvKey = computeCacheKey(key, {
-      prefix: typeof prefix === 'string' ? prefix : undefined,
-      buildId: process.env.OPEN_NEXT_BUILD_ID,
-      cacheType,
-    });
-
+    if (!this.backoff.allows('put')) return;
     try {
+      const { kv } = this.binding();
+      if (!kv) return;
       await kv.put(
-        kvKey,
+        this.key(key, cacheType),
         JSON.stringify({
           value,
           lastModified: Date.now(),
@@ -78,15 +95,18 @@ export class HybridKvStaticIncrementalCache implements IncrementalCache {
         { expirationTtl: KV_CACHE_TTL_SECONDS },
       );
     } catch (err) {
+      this.backoff.record('put', err);
       logCacheError('[hybrid-cache] Failed to write KV entry:', err);
     }
   }
 
   async delete(key: string): Promise<void> {
+    if (!this.backoff.allows('delete')) return;
     try {
-      await kvIncrementalCache.delete(key);
-    } catch {
-      // Ignore missing KV binding or already-absent key during delete.
+      const { kv } = this.binding();
+      await kv?.delete(this.key(key, 'cache'));
+    } catch (error) {
+      this.backoff.record('delete', error);
     }
   }
 }

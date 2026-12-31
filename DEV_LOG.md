@@ -703,3 +703,11 @@ Kartalar rasmning asl nisbatidan hisoblanadi. Kulrang bo‘sh joy olib tashlandi
 - The owner uses the Cloudflare production website. The original chat credential was rejected by the storage route. Require a dedicated server-side binding. Block previews, the alternate host and local clients. Chat and lead secrets cannot authorize storage.
 - Verified 131 tests, TypeScript and a synthetic Miniflare transport check for success and rejected redirects. Wait for the matching Hetzner identity check before live verification. No production customer or payment test.
 - Added the blank Worker binding to the tracked public configuration template. Verified the variable inventory, Worker identity and edge guard in synthetic tests. No credential value in the repository.
+## 2026-12-31 — KV bepul limitining yozish sarfi
+
+- `main` 0f94bfb5 va PR #611 asosida patch tayyorlandi. Cloudflare xati 1 000 ta kunlik `put` tugaganini tasdiqlaydi; 90% xati #611 merge’idan oldin kelgan.
+- Home va umumiy matn so‘rovlari hamda portfolio sahifalari/so‘rovlari uchun kunlik ISR fallback. Sanity webhook’ining darhol teg bekor qilishi, API origin va DO teg tekshiruvi saqlandi.
+- Regional hit’dagi fon KV o‘qishi o‘chirildi. Blog nashri va muqovasi faqat `sanity:post` tegini darhol bekor qiladi; umumiy tegga tarqalish olib tashlandi. KV binding xatolari bevosita aniqlanadi: operatsiyalar bo‘yicha 429 backoff, kunlik limitda 00:00 UTC gacha, vaqtinchalik limitda 60 soniya. Bu global kvota hisoblagichi emas.
+- Regressiyalar: haqiqiy OpenNext adapterlari, 100 regional hit, ikki hududda teg invalidatsiyasi, KV yozish xatosida yangi regional render, reset va to‘rt til. Tafsilotlar: `docs/CLOUDFLARE-KV-BUDGET.md`.
+- 46 ta kesh/webhook/blog testi, TypeScript va o‘zgargan fayllar lint tekshiruvi o‘tdi. `verify:fast` 1 854 passed / 1 failed: mobil menyu dialog sinovi yiqildi; patchsiz `main` nusxasida ham aynan shu holat takrorlandi (1 failed, 4 passed). `npm run build` muvaffaqiyatli, 566 ta sahifa. To‘liq harness yashil deb belgilanmadi.
+- Patch mahalliy tayyorlandi; production, tarif, binding va Quality Gate talablari o‘zgartirilmadi. Build va to‘liq harness’ning yakuniy natijalari audit artefaktida qayd etiladi.
