@@ -34,7 +34,7 @@ const [uz, ru, en, zh] = await Promise.all(['uz', 'ru', 'en', 'zh'].map(async la
 const { lost, ignored, unlisted } = checkWebsiteText({ uz, ru, en, zh }, snapshot.texts);
 if (lost.length) {
   const message = 'Studio’da tahrirlangan matn kodda topilmadi: ' + lost.join(', ')
-    + '. Dizayn o‘zgarganda ham kalit nomini saqlang yoki matnni Studio’da yangi joyiga ko‘chiring.';
+    + '. Dizayn o‘zgarganda ham kalit nomini saqlang yoki tahrirni yangi kalitli qatorga ko‘chiring.';
   if (!dev) throw Error(message);
   console.warn(message);
 }

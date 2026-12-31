@@ -37,8 +37,8 @@ Loyihalar, logotiplar, sharhlar, jamoa, guvohnomalar, narxlar va kontaktlar diza
 
 **Sayt matnlari** esa bo‘lim va satr nomiga bog‘langan. Dizayn bilan bu nom almashsa, Studio’dagi tahrir saytda chiqmay qoladi. Shuning uchun `npm run build` nashrdan oldin ikkalasini solishtiradi:
 
-- Tahrirlangan matnning joyi kodda topilmasa, nashr to‘xtaydi va saytda avvalgi ko‘rinish qoladi. Kodda eski nomni qaytaring yoki matnni Studio’da yangi satrga ko‘chiring.
-- Saytda bor, Studio’da yo‘q yangi matnlar ogohlantirishda sanab beriladi. Ularni tegishli **Sayt matnlari** yozuviga qo‘shing.
+- Tahrirlangan matnning joyi kodda topilmasa, nashr to‘xtaydi va saytda avvalgi ko‘rinish qoladi. Kodda eski nomni qaytaring yoki tahrirni yangi nomdagi qatorga ko‘chiring.
+- Saytda bor, Studio’da yo‘q yangi matnlar ogohlantirishda sanab beriladi. Studio’da qator qo‘shish tugmasi yo‘q: yangi qatorni dizaynni o‘zgartirgan dasturchi yoki agent qoralama qilib qo‘shadi, egasi **Publish** qiladi.
 
 ## Oldin/Keyin
 
