@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/format-date';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDictionary, Locale } from '@/lib/dictionaries';
@@ -90,7 +91,7 @@ export default async function AffiliateDashboardPage({
                 return (
                   <tr key={r.id} className="border-b">
                     <td className="py-2 pr-3 font-medium">{shortenName(r.leadName)}</td>
-                    <td className="py-2 pr-3 text-slate-500">{new Date(r.createdAt).toLocaleDateString('uz-UZ')}</td>
+                    <td className="py-2 pr-3 text-slate-500">{formatDate(r.createdAt, 'uz', 'short')}</td>
                     <td className="py-2 pr-3">{svc ?? '—'}</td>
                     <td className="py-2 pr-3">{statusLabel(r.status)}</td>
                     <td className="py-2 pr-3">{payout ? fmtSom(payout.amount, lang) : '—'}</td>

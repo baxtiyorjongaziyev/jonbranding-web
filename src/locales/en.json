@@ -1,4 +1,21 @@
 {
+  "dateTime": {
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "long": "{month} {day}, {year}"
+  },
   "websiteDevelopment": {
     "founderName": "Baxtiyorjon Gaziyev",
     "founderRole": "Founder of Jon.Branding",

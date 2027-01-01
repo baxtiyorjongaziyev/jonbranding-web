@@ -186,19 +186,15 @@ export function getSortedPostsData(lang = 'uz') {
   const langDirectory = resolveLangDirectory(lang);
   if (!langDirectory) return [];
 
-  // Cloudflare Workers edge isolates do not expose local src/posts files via fs.
-  if (!fs.existsSync(postsRoot)) {
-    return fallbackMarkdownIndex[lang] ?? [];
-  }
-
   try {
+    // Workers may throw from existsSync as well as directory/file reads.
+    if (!fs.existsSync(postsRoot)) return fallbackMarkdownIndex[lang] ?? [];
     const fileNames = fs
       .readdirSync(langDirectory)
       .filter((fileName) => fileName.endsWith('.md'));
     return processFiles(fileNames, langDirectory);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException)?.code === 'ENOENT') return [];
-    throw error;
+  } catch {
+    return fallbackMarkdownIndex[lang] ?? [];
   }
 }
 

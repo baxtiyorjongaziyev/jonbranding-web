@@ -284,3 +284,16 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi** — Sahifada `revalidate = 86400` bo‘lsa ham kunlik 1 000 `put` limiti tugaydi; regional cache hit KV o‘qishini kamaytirmaydi.
 - **Saboq** — Sahifaga bog‘langan barcha `fetch` TTL’larini tekshiring: eng kichigi route regeneratsiyasini tezlashtiradi. Next 16 regional cache standartida backing store’ni hit’da ham fon orqali o‘qishi mumkin. Uni o‘chirganda DO teg tekshiruvini saqlang. KV adapteri xatoni yutsa, tashqi backoff 429’ni ko‘rmaydi.
 - **Dalil** — 30-dekabr Cloudflare xati `put` 1 000 limitini ko‘rsatdi. Home va umumiy matn TTL’i 3 600 edi; portfolio 21 600 edi. `regional-cache.test.ts` o‘rnatilgan OpenNext adapterlari bilan 100 regional hit’da 0 backing o‘qish va 100 teg tekshiruvini, ikki hududda invalidatsiya hamda KV yozish xatosida yangi render saqlanishini tekshiradi.
+
+## 2027-01-01 — Workers’da o‘zbekcha sana va fs
+
+- **Belgi** — mahalliyda to‘g‘ri sahifa jonli saytda «2026 M12 20» sanasini yoki bo‘sh maqola ro‘yxatini ko‘rsatadi, ko‘pincha deploydan keyin emas, qayta render’dan so‘ng.
+- **Saboq** — `workerd`da `uz` locale ma’lumoti yo‘q: `toLocale*('uz-UZ')` ishlatmang, `formatDate`ni oling. So‘rov paytida `src/` fayllarini `fs` bilan o‘qimang. Jonli sayt nusxasi Node’da tayyorlangan bo‘lishi mumkin, shuning uchun to‘g‘ri ko‘rinishi dalil emas.
+- **Dalil** — `wrangler`ning `workerd` fayli bilan kichik worker: `uz-UZ` → «2026 M12 20». Testlar: `format-date.test.ts`, `blog-dates.test.tsx`, `sitemap-page.test.tsx`.
+
+
+## 2027-01-01 — Sitemap regressiyalarida haqiqiy chekka holatlar
+
+- **Belgi** — sitemap testi yashil, lekin Studio maqolasi yo‘qoladi yoki Worker qayta renderida `existsSync`/`localeCompare` xatosi chiqadi.
+- **Saboq** — fs mock faqat `false` qaytarmasin: tekshirish, katalog va fayl o‘qish xatolarini ham sinang. Sanity mock til filtrini yashirmasligi uchun GROQ’ni fixture bilan baholang; til belgilanmagan maqola faqat `uz`. Ro‘yxat va maqola sahifasi bir xil til qoidasini ishlatsin. Sitemap havolalarining to‘liq ro‘yxatini solishtiring. Intl’siz oy nomlari ham tarjima lug‘atidan keladi.
+- **Dalil** — PR #617 `260b2bbd`: `blog-list.test.ts`, `sitemap-page.test.tsx`, `format-date.test.ts` va `blog-dates.test.tsx` chekka holatlarni tekshiradi; barcha tashqi ma’lumotlar test fixture/mock’lari.

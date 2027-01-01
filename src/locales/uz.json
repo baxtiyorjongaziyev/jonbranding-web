@@ -1,4 +1,21 @@
 {
+  "dateTime": {
+    "months": [
+      "yanvar",
+      "fevral",
+      "mart",
+      "aprel",
+      "may",
+      "iyun",
+      "iyul",
+      "avgust",
+      "sentabr",
+      "oktabr",
+      "noyabr",
+      "dekabr"
+    ],
+    "long": "{day}-{month}, {year}"
+  },
   "websiteDevelopment": {
     "founderName": "Baxtiyorjon Gaziyev",
     "founderRole": "Jon.Branding asoschisi",
