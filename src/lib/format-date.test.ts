@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { formatDate } from './format-date';
+import uz from '@/locales/uz.json';
+import ru from '@/locales/ru.json';
+import en from '@/locales/en.json';
+import zh from '@/locales/zh.json';
 
 describe('formatDate', () => {
   afterEach(() => vi.restoreAllMocks());
@@ -25,6 +29,22 @@ describe('formatDate', () => {
       expect(new Set(dates).size).toBe(12);
       expect(dates.join(' ')).not.toContain('undefined');
     }
+  });
+
+  it.each(['uz', 'ru', 'en', 'zh'] as const)('reads %s month labels from its locale dictionary', (lang) => {
+    const dictionary = { uz, ru, en, zh }[lang];
+    expect(dictionary.dateTime.months).toHaveLength(12);
+    const original = dictionary.dateTime.months[0];
+    try {
+      dictionary.dateTime.months[0] = 'Locale month';
+      expect(formatDate('2026-01-05', lang)).toContain('Locale month');
+    } finally {
+      dictionary.dateTime.months[0] = original;
+    }
+  });
+
+  it.each(['uz', 'ru', 'en', 'zh'] as const)('keeps %s dates in UTC across a year boundary', (lang) => {
+    expect(formatDate('2027-01-01T01:00:00+05:00', lang)).toBe(formatDate('2026-12-31', lang));
   });
 
   it('returns an empty string for an invalid date', () => {

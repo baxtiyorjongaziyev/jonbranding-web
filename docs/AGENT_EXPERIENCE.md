@@ -290,3 +290,10 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi** — mahalliyda to‘g‘ri sahifa jonli saytda «2026 M12 20» sanasini yoki bo‘sh maqola ro‘yxatini ko‘rsatadi, ko‘pincha deploydan keyin emas, qayta render’dan so‘ng.
 - **Saboq** — `workerd`da `uz` locale ma’lumoti yo‘q: `toLocale*('uz-UZ')` ishlatmang, `formatDate`ni oling. So‘rov paytida `src/` fayllarini `fs` bilan o‘qimang. Jonli sayt nusxasi Node’da tayyorlangan bo‘lishi mumkin, shuning uchun to‘g‘ri ko‘rinishi dalil emas.
 - **Dalil** — `wrangler`ning `workerd` fayli bilan kichik worker: `uz-UZ` → «2026 M12 20». Testlar: `format-date.test.ts`, `blog-dates.test.tsx`, `sitemap-page.test.tsx`.
+
+
+## 2027-01-01 — Sitemap regressiyalarida haqiqiy chekka holatlar
+
+- **Belgi** — sitemap testi yashil, lekin Studio maqolasi yo‘qoladi yoki Worker qayta renderida `existsSync`/`localeCompare` xatosi chiqadi.
+- **Saboq** — fs mock faqat `false` qaytarmasin: tekshirish, katalog va fayl o‘qish xatolarini ham sinang. Sanity mock til filtrini yashirmasligi uchun GROQ’ni fixture bilan baholang; til belgilanmagan maqola faqat `uz`. Ro‘yxat va maqola sahifasi bir xil til qoidasini ishlatsin. Sitemap havolalarining to‘liq ro‘yxatini solishtiring. Intl’siz oy nomlari ham tarjima lug‘atidan keladi.
+- **Dalil** — PR #617 `260b2bbd`: `blog-list.test.ts`, `sitemap-page.test.tsx`, `format-date.test.ts` va `blog-dates.test.tsx` chekka holatlarni tekshiradi; barcha tashqi ma’lumotlar test fixture/mock’lari.

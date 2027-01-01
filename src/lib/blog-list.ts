@@ -4,7 +4,7 @@ import { getSortedPostsData } from '@/lib/blog-posts';
 import type { Locale } from '@/lib/i18n/locale';
 import { logger } from '@/lib/logger';
 
-const postsQuery = `*[_type == "post" && !(_id in path("drafts.**")) && language == $lang] | order(publishedAt desc) {
+const postsQuery = `*[_type == "post" && !(_id in path("drafts.**")) && coalesce(language, "uz") == $lang && defined(slug.current) && slug.current != ""] | order(publishedAt desc) {
     title,
     "slug": slug.current,
     description,
@@ -34,7 +34,9 @@ export async function getBlogList(lang: Locale, covers: Map<string, string> = ne
     updatedAt: post.date,
   }));
   return Array.from(
-    new Map([...markdownPosts, ...(posts ?? [])].map((post) => [post.slug, post])).values(),
+    new Map([...markdownPosts, ...(posts ?? [])]
+      .filter((post) => typeof post?.slug === 'string' && post.slug.trim().length > 0)
+      .map((post) => [post.slug, post])).values(),
   ).sort(
     (a, b) =>
       new Date(b.publishedAt || b.updatedAt || 0).getTime() -

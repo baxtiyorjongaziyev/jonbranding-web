@@ -4,9 +4,12 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import ArticlePage from './[slug]/page';
 import BlogPage from './page';
 
+const { sanityFetch } = vi.hoisted(() => ({
+  sanityFetch: vi.fn(async (query: string) => query.includes('[0]') ? null : []),
+}));
 vi.mock('@/sanity/lib/client', async (original) => ({
   ...(await original<object>()),
-  sanityFetch: async (query: string) => (query.includes('[0]') ? null : []),
+  sanityFetch,
 }));
 
 // Cloudflare Workers'dagi workerd: o'zbekcha locale ma'lumoti yo'q.
@@ -35,6 +38,11 @@ describe.each(Object.entries(expected))('blog dates in %s', (lang, date) => {
 
   it('on the article page', async () => {
     const page = await ArticlePage({ params: Promise.resolve({ lang, slug: 'dokonga-nom-tanlash' }) } as never);
+    expect(sanityFetch).toHaveBeenCalledWith(
+      expect.stringContaining('slug.current == $slug && coalesce(language, "uz") == $lang'),
+      { lang, slug: 'dokonga-nom-tanlash' },
+      expect.anything(),
+    );
     expect((await dates(page))[0]).toBe(date);
   });
 

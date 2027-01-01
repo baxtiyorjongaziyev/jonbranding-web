@@ -47,7 +47,7 @@ export const revalidate = 86400;
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
 const fetchSanityPost = cache(async (slug: string, lang: Locale) => {
-  const query = `*[_type == "post" && !(_id in path("drafts.**")) && slug.current == $slug && language == $lang][0] {
+  const query = `*[_type == "post" && !(_id in path("drafts.**")) && slug.current == $slug && coalesce(language, "uz") == $lang][0] {
     title, description, "image": image.asset->url, "generatedCover": coverImage.asset->url, ${blogDates}, content, author, keywords,
     sources[]{title, url, publisher},
     faq[]{question, answer}, relatedService

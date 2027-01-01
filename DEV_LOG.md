@@ -1,3 +1,13 @@
+## 2027-01-01 — PR #617 ochiq review e’tirozlari uchun minimal patch
+
+- Asos: PR head `260b2bbd74a9c8493a03334a9ba4d9699991d54a`; tekshirilgan main `e823e3dbf2632f4a2c58291bf1355daf3b784edd`. Yettita ochiq Sourcery/Codex izohi beshta masalaga tegishli.
+- Sanity ro‘yxat so‘rovi slugsiz maqolalarni chiqarib tashlaydi; merge oldidan bo‘sh, noto‘g‘ri tipli va faqat bo‘shliqli sluglar ham filtrlanadi. Studio bir xil slugda ustun, sana bo‘yicha tartib va muqova zaxirasi saqlandi.
+- Til belgilanmagan yoki `null` maqola `coalesce(language, "uz")` bilan faqat o‘zbekcha ro‘yxatga tushadi. Maqola sahifasi so‘rovi ham shu qoidaga moslandi, aks holda yangi havola 404 berardi.
+- `getSortedPostsData` fayl tizimi tekshiruvi va o‘qishlaridagi xatoda build indeksiga qaytadi, jumladan `existsSync` xato tashlaganda.
+- `formatDate` uzun sana shakli va 12 ta oy nomini to‘rtta `src/locales/*.json` faylidagi `dateTime` bo‘limidan oladi; UTC va Intl’siz ishlash saqlandi. Production CMS o‘zgartirilmadi.
+- To‘rt til regressiyalari: slugsiz/noto‘g‘ri slug, merge va Studio ustunligi, Sanity uzilishi, haqiqiy GROQ til/draft/slug filtrlari, to‘rtta fs xato holati, barcha sitemap havolalarining aniq tengligi, lug‘atdagi oy nomi va UTC yil chegarasi. `groq-js` allaqachon lockfile’da bor versiyasi bilan faqat test uchun bevosita devDependency qilindi.
+- Tekshiruv: yakuniy yo‘naltirilgan 7 fayl / 70 test, TypeScript va o‘zgargan fayllar ESLint’i o‘tdi. Asl PR implementatsiyasiga qarshi shu regressiyalarning 32 tasi yiqildi. To‘liq verify: 1947/1951 o‘tdi, 4 ta o‘zgartirilmagan diagnostika/patent render holati 5000 ms limitga urildi; shu ikki fayl alohida 30000 ms limitda 36/36 o‘tdi. Quality Gate/test sozlamalari o‘zgarmadi. verify:fast: 1949/1951 o‘tdi, CRM va veb-sayt testlarida 2 ta 5000 ms timeout; shu fayllar alohida 30000 ms limitda 18/18 o‘tdi. Production, CMS va masofadagi branchlar o‘zgartirilmadi.
+
 ## 2027-01-01 — Blog sanasi va sayt xaritasi Workers’da tuzatildi
 
 - Sabab: `workerd`da o‘zbekcha locale ma’lumoti yo‘q, `toLocaleDateString('uz-UZ')` «2026 M12 20» qaytaradi (mahalliy `workerd` 2026-09-11 da takrorlandi; ru, en, zh joyida). `/sitemap` esa `src/posts`ni `fs` bilan o‘qirdi, Workers’da u yo‘q. Ikkalasi deploy paytida Node’da tayyorlangan nusxada ko‘rinmaydi, Worker qayta render qilganda chiqadi.

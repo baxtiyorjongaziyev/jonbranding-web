@@ -1,12 +1,12 @@
 import type { Locale } from '@/lib/i18n/locale';
+import uz from '@/locales/uz.json';
+import ru from '@/locales/ru.json';
+import en from '@/locales/en.json';
+import zh from '@/locales/zh.json';
 
 // Cloudflare Workers'dagi workerd'da o'zbekcha locale ma'lumoti yo'q:
-// toLocaleDateString('uz-UZ') "2026 M12 20" qaytaradi. Shuning uchun oy nomlari shu yerda.
-const MONTHS = {
-  uz: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'],
-  ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
-  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-};
+// toLocaleDateString('uz-UZ') "2026 M12 20" qaytaradi. Tarjima lug'atlardan olinadi.
+const dictionaries = { uz, ru, en, zh };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -23,8 +23,9 @@ export function formatDate(value: string | number | Date, lang: Locale, style: '
     if (lang === 'en') return `${m + 1}/${d}/${y}`;
     return `${pad(d)}${lang === 'uz' ? '/' : '.'}${pad(m + 1)}${lang === 'uz' ? '/' : '.'}${y}`;
   }
-  if (lang === 'zh') return `${y}年${m + 1}月${d}日`;
-  if (lang === 'ru') return `${d} ${MONTHS.ru[m]} ${y} г.`;
-  if (lang === 'en') return `${MONTHS.en[m]} ${d}, ${y}`;
-  return `${d}-${MONTHS.uz[m]}, ${y}`;
+  const dictionary = dictionaries[lang];
+  return dictionary.dateTime.long
+    .replace('{day}', String(d))
+    .replace('{month}', dictionary.dateTime.months[m])
+    .replace('{year}', String(y));
 }
