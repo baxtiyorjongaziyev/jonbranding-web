@@ -1,3 +1,9 @@
+## 2027-01-01 — Blog sanasi va sayt xaritasi Workers’da tuzatildi
+
+- Sabab: `workerd`da o‘zbekcha locale ma’lumoti yo‘q, `toLocaleDateString('uz-UZ')` «2026 M12 20» qaytaradi (mahalliy `workerd` 2026-09-11 da takrorlandi; ru, en, zh joyida). `/sitemap` esa `src/posts`ni `fs` bilan o‘qirdi, Workers’da u yo‘q. Ikkalasi deploy paytida Node’da tayyorlangan nusxada ko‘rinmaydi, Worker qayta render qilganda chiqadi.
+- Sana endi `src/lib/format-date.ts` da, `Intl`siz formatlanadi (maqola, blog ro‘yxati, hamkor kabineti). UTC bo‘yicha, production avval ham shunday hisoblagan.
+- Blog ro‘yxati va sayt xaritasi bitta manbadan o‘qiydi: `src/lib/blog-list.ts` (Studio va repodagi maqolalar). So‘rov matni bir xil, qo‘shimcha kesh yozuvi paydo bo‘lmaydi. Sayt xaritasiga endi Studio’dagi maqolalar ham kiradi.
+
 ## 2027-01-01 — Qolgan sahifa matnlari Sanity Studio’da
 
 - Egasi talabi: sayt matnlarini Sanity’dan o‘zi tahrirlay olsin. Targeting, POSM, to‘rtta yechim sahifasi, neyming, patent va bosmaxona chek-listlari, xizmat arizasidagi maqsadlar shu paytgacha faqat repo’dan o‘qilardi.
