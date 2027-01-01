@@ -40,5 +40,18 @@
   "salesFlow": "Maslahat, jarayon va savollar",
   "priceStrip": "Bosh sahifa · narxlar bo‘limi",
   "serviceFacts": "Xizmatlar haqida",
-  "pricingPolicy": "Narx siyosati"
+  "pricingPolicy": "Narx siyosati",
+  "targetingPage": "Targeting reklama",
+  "targetingReport": "Targeting · hisobot va kalkulyator",
+  "posmPage": "POSM materiallar",
+  "posmShelf": "POSM · polka namunasi",
+  "solutionPages": "Yechimlar · kafe, oziq-ovqat, logotip, neyming",
+  "solutionLabels": "Yechimlar · umumiy yozuvlar",
+  "relatedSolutions": "Yechimlar · xizmat sahifasidagi havolalar",
+  "serviceGoals": "Xizmat arizasi · maqsad tanlovi",
+  "namingChecklist": "Neyming chek-listi",
+  "patentCheck": "Patent chek-listi · sahifadagi matn",
+  "printCheck": "Bosmaxona chek-listi · sahifadagi matn",
+  "affiliate": "Hamkorlik dasturi",
+  "portfolio": "Portfolio · tugmalar"
 }

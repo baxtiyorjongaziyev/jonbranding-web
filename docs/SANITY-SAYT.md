@@ -23,6 +23,16 @@ Shirona va Rash Milk slaydlarining tasdiqlangan o‘lchamlari tezroq yuklanishi 
 
 **Sayt matnlari** ichida bo‘lim nomini oching. Sarlavha yoki tugma matnini tanlang. O‘zbekcha, ruscha, inglizcha va xitoycha tarjimalar alohida maydonlarda. Tilni tahrirlash boshqa tillarni o‘zgartirmaydi. `{{years}}`, `{{clients}}`, `{{projects}}` va boshqa o‘rin tutuvchi belgilar saqlanishi kerak.
 
+Alohida sahifalarning matnlari ham shu ro‘yxatda:
+
+- **Targeting reklama**, **Targeting · hisobot va kalkulyator**
+- **POSM materiallar**, **POSM · polka namunasi**
+- **Yechimlar** bilan boshlanadigan uchta bo‘lim: to‘rtta yechim sahifasi, ularning umumiy yozuvlari va xizmat sahifasidagi havolalar
+- **Neyming chek-listi**, **Patent chek-listi**, **Bosmaxona chek-listi**
+- **Xizmat arizasi · maqsad tanlovi**, **Hamkorlik dasturi**, **Portfolio · tugmalar**
+
+Patent va bosmaxona chek-listlarida faqat sahifadagi matn o‘zgaradi. PDF faylni dasturchi qayta yig‘adi. Matnga narx yozilmaydi: `{standardPrice}` kabi belgi o‘rniga narxni sayt qo‘yadi. POSM tariflari va hamkorlik bonuslarining summasi Studio’da yo‘q, ularni dasturchi o‘zgartiradi. Oisha chati POSM tariflarini saytdagi dastlabki nomi bilan aytadi.
+
 **Kontaktlar** ichida agentlikning telefonini mamlakat kodi bilan va ijtimoiy tarmoqlarning profil havolalarini kiriting. Instagram va Telegram nomlari havoladan olinadi. Mijozga yozish uchun ochiq Telegram hisobi bilan portfolio kanalini alohida belgilang. Tasdiqlashdan oldin hisobga yozish mumkinligini tekshiring. Noto‘g‘ri havolalarda saytdagi avvalgi rasmiy kontaktlar ishlaydi.
 
 Nashrdan keyin [Aloqa](https://jonbranding.uz/aloqa), yuqori menyu, pastki tugmalar, maslahat shakli va xizmat sahifalaridagi manzillarni tekshiring. Telefon va ijtimoiy tarmoqlar qidiruv tizimlariga ham shu ma’lumotlardan beriladi. Oisha qo‘ng‘iroqlarni hisoblash uchun tashrifga qarab alohida raqam ko‘rsatishi mumkin. Statik `llms.txt` saytdagi navbatdagi nashr bilan yangilanadi.
@@ -39,6 +49,9 @@ Loyihalar, logotiplar, sharhlar, jamoa, guvohnomalar, narxlar va kontaktlar diza
 
 - Tahrirlangan matnning joyi kodda topilmasa, nashr to‘xtaydi va saytda avvalgi ko‘rinish qoladi. Kodda eski nomni qaytaring yoki tahrirni yangi nomdagi qatorga ko‘chiring.
 - Saytda bor, Studio’da yo‘q yangi matnlar ogohlantirishda sanab beriladi. Studio’da qator qo‘shish tugmasi yo‘q: yangi qatorni dizaynni o‘zgartirgan dasturchi yoki agent qoralama qilib qo‘shadi, egasi **Publish** qiladi.
+- Yangi bo‘lim uchun nomini `scripts/lib/public-copy-groups.json` ga yozing va `node --import tsx scripts/migrate-website-content.mts --missing` ni ishga tushiring. U Studio’da yo‘q bo‘limlarni qoralama fayliga yozadi va Sanity’ga qo‘shish buyrug‘ini chiqaradi. Mavjud yozuv va qoralamaga tegmaydi.
+
+Mahsulot kitobi va sotuv texnikalari jamoa paroli ostida. Sanity dataset’i ochiq, shuning uchun ularning matni Studio’ga qo‘shilmaydi.
 
 ## Oldin/Keyin
 

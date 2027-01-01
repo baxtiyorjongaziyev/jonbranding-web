@@ -6,6 +6,7 @@ import MobileNavBar from '@/components/layout/mobile-nav-bar';
 import AtServices from '@/components/sections/at-services';
 import AtPriceStrip from '@/components/sections/at-price-strip';
 import SolutionDirectory from '@/components/solutions/solution-directory';
+import { solutionDirectory } from '@/lib/solutions/catalog';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { Metadata } from 'next';
 import { fetchComparisons } from '@/lib/data/comparisons';
@@ -168,7 +169,7 @@ export default async function Page(props: Props) {
             <AtPriceStrip lang={safeLang} dictionary={dictionary.priceStrip} />
           </>
         }
-        solutions={<SolutionDirectory lang={safeLang} compact />}
+        solutions={<SolutionDirectory lang={safeLang} compact {...await solutionDirectory(safeLang)} />}
       />
       <MobileNavBar lang={safeLang} dictionary={dictionary.header} initiallyVisible />
       <CookieConsentBanner />

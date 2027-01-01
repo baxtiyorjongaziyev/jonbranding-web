@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import { Download } from 'lucide-react';
+import { usePublishedSection } from '@/components/website-text';
 import type { Locale } from '@/lib/i18n/locale';
 import copy from '@/locales/resources/naming.json';
 
 export default function NamingChecklist({ lang }: { lang: Locale }) {
-  const t = copy[lang];
+  const t = usePublishedSection(lang, 'namingChecklist', copy[lang]);
   const [checked, setChecked] = useState<string[]>([]);
   const next = t.items.find(([title]) => !checked.includes(title));
   return (

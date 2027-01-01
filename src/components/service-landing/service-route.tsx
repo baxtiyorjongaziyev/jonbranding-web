@@ -9,7 +9,7 @@ import { getServicePage } from '@/lib/service-pages/i18n';
 import { fillServiceTokens } from '@/lib/service-pages/localized-facts';
 import { fetchServiceWorks } from '@/lib/service-pages/works';
 import fallback from '@/locales/service-landing/metadata-fallback-uz.json';
-import RelatedSolutions from './related-solutions';
+import RelatedSolutions, { relatedCopy } from './related-solutions';
 import ServiceLanding from './service-landing';
 
 export type ServiceRouteProps = { params: Promise<{ lang: string }> };
@@ -52,9 +52,10 @@ export async function renderServiceRoute(
   const locale = resolveLocale(lang);
   const route = routes[key];
   const content = getServicePage(locale, key);
-  const [dictionary, works] = await Promise.all([
+  const [dictionary, works, related] = await Promise.all([
     getDictionary(locale),
     fetchServiceWorks(content.serviceKey, locale),
+    relatedCopy(locale),
   ]);
   const description = key === 'naming' && !dictionary.namingPage?.metadata?.description
     ? content.hero.lead
@@ -73,7 +74,7 @@ export async function renderServiceRoute(
       />
       <ServiceLanding content={content} copy={dictionary.serviceLanding} works={works} lang={locale}>
         {extra?.(locale)}
-        <RelatedSolutions lang={locale} topic={route.topic} />
+        <RelatedSolutions lang={locale} topic={route.topic} copy={related} />
       </ServiceLanding>
       <TopicLinks lang={lang} topic={route.topic} />
     </>

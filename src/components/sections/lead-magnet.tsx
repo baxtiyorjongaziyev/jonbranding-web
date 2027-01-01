@@ -3,9 +3,11 @@
 import { type FC, type FormEvent, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Check, Download, Phone } from 'lucide-react';
+import { usePublishedSection } from '@/components/website-text';
 import { HoneypotField } from '@/components/ui/honeypot-field';
 import { generateEventId, getGaClientId, trackEvent, trackLead } from '@/lib/analytics';
 import type { Locale } from '@/lib/i18n/locale';
+import type { PageSection } from '@/lib/page-sections';
 import { intakePhone, validIntakeName } from '@/lib/intake-validation';
 import { getLeadAttribution } from '@/lib/lead-attribution';
 import { postLead } from '@/lib/lead-request';
@@ -16,8 +18,8 @@ type MagnetText = {
   lead: string;
   points: string[];
   previewAlt: string;
-  form: Record<'name' | 'contact' | 'contactHint' | 'submit' | 'sending' | 'note' | 'nameError' | 'contactError' | 'submitError', string>;
-  done: Record<'title' | 'text' | 'download' | 'callText' | 'call' | 'called', string>;
+  form: Record<'name' | 'contact' | 'contactHint' | 'submit' | 'sending' | 'note' | 'nameError' | 'contactError' | 'submitError', string> & { naming?: string };
+  done: Record<'title' | 'text' | 'download' | 'callText' | 'call' | 'called', string> & { naming?: string };
 };
 
 export type MagnetPlacement = {
@@ -30,20 +32,23 @@ export type MagnetPlacement = {
 
 type Props = MagnetPlacement & {
   text: MagnetText;
+  /** Studio'dagi matn bo'limi: tahrir shu nom bilan keladi. */
+  section: PageSection;
   /** Bo'lim manzili (`#...`): kalitsiz PDF so'ragan odam shu yerga keladi (src/lib/pdf-access.ts). */
   anchor: string;
   /** `public/magnets/{file}-{lang}.pdf` va `public/assets/magnets/{file}-muqova-{lang}.webp`. */
   file: string;
   /** Sotuvchi CRM'da ko'radigan ma'lumot. */
   crm: { source: string; role: string; serviceKey: string; pdfSummary: string; callSummary: string };
-  /** Shu raqam evaziga ochiladigan ikkinchi PDF. */
-  extra?: { file: string; note: string; download: string; label: string };
+  /** Shu raqam evaziga ochiladigan ikkinchi PDF. Yozuvi — matnning `naming` maydonlari. */
+  extra?: { file: string; label: string };
 };
 
 type Request = 'pdf' | 'call';
 
 /** Chek-list bo'limi: ism va telefon raqami evaziga PDF. Har magnetning matni va CRM belgisi o'z faylida. */
-const LeadMagnet: FC<Props> = ({ lang, placement, variant = 'section', text: t, anchor, file, crm, extra }) => {
+const LeadMagnet: FC<Props> = ({ lang, placement, variant = 'section', text, section, anchor, file, crm, extra }) => {
+  const t = usePublishedSection(lang, section, text);
   const article = variant === 'article';
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
@@ -192,7 +197,7 @@ const LeadMagnet: FC<Props> = ({ lang, placement, variant = 'section', text: t, 
                   onClick={() => trackEvent({ action: 'lead_magnet_open', category: 'Lead Magnet', label: `${label}_${extra.label}` })}
                   className={`${button} mt-3 border border-gray-300 hover:border-[#0A0B0E] sm:ml-3`}>
                   <Download size={18} aria-hidden="true" />
-                  {extra.download}
+                  {t.done.naming}
                 </a>
               )}
               <div className="mt-7" aria-live="polite">
@@ -234,7 +239,7 @@ const LeadMagnet: FC<Props> = ({ lang, placement, variant = 'section', text: t, 
               </button>
               <p className="max-w-prose text-sm leading-relaxed text-[#4B5563]">
                 {t.form.note}
-                {extra && <> <span>{extra.note}</span></>}
+                {extra && <> <span>{t.form.naming}</span></>}
               </p>
             </form>
           )}

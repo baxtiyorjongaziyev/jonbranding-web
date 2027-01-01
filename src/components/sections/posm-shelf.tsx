@@ -3,13 +3,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
+import { usePublishedSection } from '@/components/website-text';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { cn } from '@/lib/utils';
 import copy from '@/locales/resources/shelf.json';
 
 export default function PosmShelf({ lang }: { lang: Locale }) {
   const [format, setFormat] = useState(0);
-  const t = copy[lang];
+  const t = usePublishedSection(lang, 'posmShelf', copy[lang]);
   const [label, heading, hint] = t.variants[format];
   return (
     <section id="posm-javon" aria-labelledby="shelf-title"

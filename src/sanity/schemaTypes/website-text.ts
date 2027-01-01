@@ -34,10 +34,11 @@ export const websiteText = defineType({
               if (!value) return true
               const entry = context.parent as Entry
               if (!entry?.path || !isEditorialText(entry.path, value)) return 'Oddiy matn kiriting. HTML va telefon raqamlari uchun boshqa maydonlar bor.'
-              if (context.document?.catalogContent && containsPrice(value)) {
+              const original = entry.baseline?.[name] || ''
+              if (containsPrice(value) && (context.document?.catalogContent || !containsPrice(original))) {
                 return 'Narxni “Xizmatlar va paketlar” bo‘limida yangilang.'
               }
-              const tokens = formatTokens(entry.baseline?.[name] || '')
+              const tokens = formatTokens(original)
               return formatTokens(value) === tokens || 'O‘zgaruvchi belgilarni aslicha qoldiring. ' + tokens
             }),
           })),

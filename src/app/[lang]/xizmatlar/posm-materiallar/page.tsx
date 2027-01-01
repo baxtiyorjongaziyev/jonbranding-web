@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import TopicLinks from '@/components/sections/topic-links';
 import PosmShelf from '@/components/sections/posm-shelf';
 import { LandingServiceJsonLd } from '@/components/structured-data/service-json-ld';
-import { getDictionary, Locale } from '@/lib/dictionaries';
+import { getPublishedSection } from '@/lib/data/website-text';
 import PosmMateriallarClient from './posm-materiallar-client';
 import posmUz from '@/locales/posm-uz.json';
 import posmRu from '@/locales/posm-ru.json';
@@ -19,9 +19,8 @@ type Props = {
 const POSM_BY_LANG: Record<string, typeof posmUz> = { uz: posmUz, ru: posmRu, en: posmEn, zh: posmZh };
 
 async function getPageTranslations(lang: string) {
-  const dictionary = await getDictionary(lang as Locale);
-  if (dictionary.posmPage) return dictionary.posmPage;
-  return POSM_BY_LANG[lang] ?? posmUz;
+  const locale = toLandingLocale(lang);
+  return getPublishedSection(locale, 'posmPage', POSM_BY_LANG[locale] ?? posmUz);
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
