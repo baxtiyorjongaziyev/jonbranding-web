@@ -5,7 +5,7 @@ import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { getSalesContent, type ServiceId } from '@/lib/sales-content';
 import { priceNumber } from '@/lib/sales-content/quote';
 import { getServiceFact } from '@/lib/service-pages/localized-facts';
-import { solutionContent, solutionPath, type SolutionSlug } from '@/lib/solutions/catalog';
+import { solutionPath, type solutionContent, type SolutionSlug } from '@/lib/solutions/catalog';
 import { servicePrice } from '@/lib/solutions/price';
 import { cn } from '@/lib/utils';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
@@ -23,8 +23,10 @@ const section = 'grid gap-10 border-t border-neutral-200 py-14 sm:py-20 lg:grid-
 const heading = 'text-balance text-3xl font-semibold leading-[1.13] tracking-tight sm:text-4xl';
 const textLink = 'inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--at-accent)] hover:underline focus-visible:outline-offset-4';
 
-export default function SolutionPage({ lang, slug }: { lang: Locale; slug: SolutionSlug }) {
-  const { copy, ui, services, packageId, projects } = solutionContent(lang, slug);
+type Props = { lang: Locale; slug: SolutionSlug; content: Awaited<ReturnType<typeof solutionContent>> };
+
+export default function SolutionPage({ lang, slug, content }: Props) {
+  const { copy, ui, services, packageId, projects } = content;
   const local = (path: string) => getLocalizedPath(lang, path);
   const { packages, ui: sales } = getSalesContent(lang);
   const bundle = packages.find(p => p.id === packageId);
@@ -117,7 +119,7 @@ export default function SolutionPage({ lang, slug }: { lang: Locale; slug: Solut
               ))}
               {bundle && <>
                 <div className="flex flex-wrap justify-between gap-x-5 gap-y-2 py-5">
-                  <dt>{ui.separate}</dt>
+                  <dt>{ui.separateTotal}</dt>
                   <dd className="font-semibold tabular-nums">{separate.toLocaleString('en-US').replaceAll(',', ' ')} {sales.currency}</dd>
                 </div>
                 <div className="py-6">

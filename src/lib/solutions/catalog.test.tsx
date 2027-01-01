@@ -18,16 +18,17 @@ describe('Search intent pages', () => {
   for (const lang of locales) {
     it(`shows each ${lang} offer, its proof, localized prices and matching structured data`, async () => {
       const headings = new Set<string>();
-      const directory = solutionLinks(lang);
+      const directory = await solutionLinks(lang);
       for (const solution of solutionSlugs) {
-        const { copy, services, projects, packageId } = solutionContent(lang, solution);
+        const content = await solutionContent(lang, solution);
+        const { copy, services, projects, packageId } = content;
         const path = solutionPath(solution);
         expect(directory).toContainEqual({ href: path, label: copy.link });
         const metadata = await generateMetadata({ params: Promise.resolve({ lang, solution }) });
         expect(metadata.alternates).toEqual(getPageAlternates(lang, path));
         expect(metadata.description).toEqual(copy.description);
         const doc = new DOMParser().parseFromString(
-          renderToStaticMarkup(<SolutionPage lang={lang} slug={solution} />), 'text/html'
+          renderToStaticMarkup(<SolutionPage lang={lang} slug={solution} content={content} />), 'text/html'
         );
         expect(doc.querySelectorAll('h1')).toHaveLength(1);
         expect(doc.querySelector('h1')?.textContent).toBe(copy.heading);

@@ -10,6 +10,7 @@ import { postLead } from '@/lib/lead-request';
 import React, { FC, useEffect, useId, useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { EnquiryError } from '@/components/sales/enquiry-error';
+import { usePublishedSection } from '@/components/website-text';
 import { HoneypotField } from '@/components/ui/honeypot-field';
 import { generateEventId, getGaClientId, trackEvent, trackLead } from '@/lib/analytics';
 import { intakePhone, validIntakeName } from '@/lib/intake-validation';
@@ -32,7 +33,7 @@ export const ServiceLeadForm: FC<{
   formRef: React.RefObject<HTMLDivElement | null>;
 }> = ({ content, copy, priceText, formRef, lang = 'uz' }) => {
   const { source, serviceKey, serviceName, priceValue } = content;
-  const goals = GOALS[lang] ?? GOALS.uz;
+  const goals = usePublishedSection(lang, 'serviceGoals', GOALS[lang] ?? GOALS.uz);
   const options: Record<string, string[]> = goals.options;
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');

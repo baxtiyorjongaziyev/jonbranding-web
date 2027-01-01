@@ -97,7 +97,7 @@ const SitemapPage = async (props: Props) => {
         { href: '/xizmatlar', label: t.links?.services_prices || 'Xizmatlar va narxlar', icon: List },
         { href: '/brand-strategy', label: t.links?.brand_strategy || 'Brend strategiyasi', icon: BrainCircuit },
         { href: '/xizmatlar/patent-kalkulyatori', label: t.links?.patent_calculator || 'Patent kalkulyatori', icon: PenSquare },
-        ...solutionLinks(lang as Locale).map(link => ({ ...link, icon: List })),
+        ...(await solutionLinks(lang as Locale)).map(link => ({ ...link, icon: List })),
       ],
     },
     {

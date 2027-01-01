@@ -7,6 +7,11 @@ const row = (path: string, uz: string, baseline: string) => ({ path, uz, baselin
 const all = [row('title', 'Brend {{years}} yil', 'Brend {{years}} yil'), row('cta', 'Bog‘lanish', 'Bog‘lanish')];
 
 describe('Studio texts after a redesign', () => {
+  it('does not ask the editor for a text that holds a price', () => {
+    const prices = { hero: { ...text.hero, bonus: 'Logo — 500 000 so‘m' } };
+    expect(checkWebsiteText({ ...locales, uz: prices }, [{ section: 'hero', entries: all }]).unlisted).toEqual([]);
+  });
+
   it('accepts edited and untouched texts that still have a place on the site', () => {
     expect(checkWebsiteText(locales, [{ section: 'hero', entries: [all[0], row('cta', 'Yozing', 'Bog‘lanish')] }]))
       .toEqual({ lost: [], ignored: [], unlisted: [] });

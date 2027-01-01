@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { usePublishedSection } from '@/components/website-text';
 import type { Locale } from '@/lib/i18n/locale';
 import copy from '@/locales/resources/targeting.json';
 
@@ -23,7 +24,7 @@ export function evaluateCampaign(fields: string[]) {
 }
 
 export default function TargetingReport({ lang }: { lang: Locale }) {
-  const t = copy[lang];
+  const t = usePublishedSection(lang, 'targetingReport', copy[lang]);
   const [fields, setFields] = useState(empty);
   const results = evaluateCampaign(fields);
   const money = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });

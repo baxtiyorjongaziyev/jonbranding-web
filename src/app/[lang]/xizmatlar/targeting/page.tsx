@@ -11,6 +11,7 @@ import targetingZh from '@/locales/targeting-zh.json';
 import { buildLandingMetadata, toLandingLocale } from '@/lib/service-pages/landing-metadata';
 import { fillTargetingTokens, getTargetingTiers } from '@/lib/service-pages/targeting';
 import { getPageAlternates } from '@/lib/seo';
+import { getPublishedSection } from '@/lib/data/website-text';
 
 export const revalidate = 86400;
 
@@ -22,26 +23,30 @@ type Props = {
 };
 
 /** Matn lug'atdan, narx `sales-content` dan: `{standardPrice}` kabi belgilar shu yerda to'ldiriladi. */
-function getCopy(lang: string) {
+async function getCopy(lang: string) {
   const locale = toLandingLocale(lang);
-  return fillTargetingTokens(COPY_BY_LANG[locale] ?? targetingUz, locale);
+  const copy = await getPublishedSection(locale, 'targetingPage', COPY_BY_LANG[locale] ?? targetingUz);
+  return fillTargetingTokens(copy, locale);
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { lang } = await props.params;
-  return buildLandingMetadata(lang, PATH, getCopy(lang).metadata, getPageAlternates(toLandingLocale(lang), PATH));
+  return buildLandingMetadata(lang, PATH, (await getCopy(lang)).metadata, getPageAlternates(toLandingLocale(lang), PATH));
 }
 
 export default async function Page(props: Props) {
   const { lang } = await props.params;
-  const copy = getCopy(lang);
-  const { tiers, currency } = getTargetingTiers(toLandingLocale(lang));
+  const locale = toLandingLocale(lang);
+  const [copy, report] = await Promise.all([
+    getCopy(lang), getPublishedSection(locale, 'targetingReport', reportCopy[locale]),
+  ]);
+  const { tiers, currency } = getTargetingTiers(locale);
 
   return (
     <>
       <LandingServiceJsonLd lang={lang} path={PATH} copy={copy} />
-      <TargetingClient copy={copy} tiers={tiers} currency={currency} reportLink={reportCopy[toLandingLocale(lang)].link} />
-      <TargetingReport lang={toLandingLocale(lang)} />
+      <TargetingClient copy={copy} tiers={tiers} currency={currency} reportLink={report.link} />
+      <TargetingReport lang={locale} />
       <TopicLinks lang={lang} topic="targeting" />
     </>
   );

@@ -10,6 +10,8 @@ import AtMarquee from '@/components/sections/at-marquee';
 import AtManifesto from '@/components/sections/at-manifesto';
 import ServicesOverview from '@/components/service-landing/services-overview';
 import SolutionDirectory from '@/components/solutions/solution-directory';
+import { getPublishedSection } from '@/lib/data/website-text';
+import { solutionDirectory } from '@/lib/solutions/catalog';
 import ServiceJsonLd from '@/components/structured-data/service-json-ld';
 import { buildOverviewFaqs, fillOverviewTokens } from '@/lib/service-pages/overview-facts';
 import { XizmatlarHero, XizmatlarServices, XizmatlarFinalCta } from './xizmatlar-interactive';
@@ -59,7 +61,9 @@ const ServicesPage = async (props: { params: Promise<{ lang: Locale }> }) => {
   const dictionary = await getDictionary(safeLang);
 
   const carWrap = dictionary.carWrapPage;
-  const posm = dictionary.posmPage ?? posmByLang[safeLang];
+  const [posm, directory] = await Promise.all([
+    getPublishedSection(safeLang, 'posmPage', posmByLang[safeLang]), solutionDirectory(safeLang),
+  ]);
 
   const currency = dictionary.serviceFacts?.currency ?? '';
   const overview = dictionary.servicesPage.overview;
@@ -101,7 +105,7 @@ const ServicesPage = async (props: { params: Promise<{ lang: Locale }> }) => {
       <AtMarquee lang={safeLang} />
       <AtManifesto lang={safeLang} />
       <XizmatlarServices lang={safeLang} />
-      <SolutionDirectory lang={safeLang} />
+      <SolutionDirectory lang={safeLang} {...directory} />
       <ServicesOverview lang={safeLang} copy={overview} currency={currency} />
       <XizmatlarFinalCta lang={safeLang} />
     </div>

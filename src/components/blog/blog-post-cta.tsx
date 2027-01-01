@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowRight, Calculator, Sparkles } from 'lucide-react';
+import { usePublishedSection } from '@/components/website-text';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { resolveBlogCtaTarget } from '@/lib/blog-cta';
 import { trackCtaClick } from '@/lib/analytics';
@@ -37,7 +38,8 @@ export function BlogPostCta({ lang, slug, title, keywords, copy, service }: Blog
   const serviceLabel = service?.label ?? copy[target.serviceKey];
   const servicePath = service?.href ?? target.href;
   const shopGuide = slug === 'dokonga-nom-tanlash' && servicePath === '/xizmatlar/neyming';
-  const secondaryLabel = shopGuide ? solutionLabels[lang].shopAction : (service?.label ?? copy[target.secondaryKey]);
+  const labels = usePublishedSection(lang, 'solutionLabels', solutionLabels[lang]);
+  const secondaryLabel = shopGuide ? labels.shopAction : (service?.label ?? copy[target.secondaryKey]);
 
   const handleConsultClick = () => {
     window.dispatchEvent(

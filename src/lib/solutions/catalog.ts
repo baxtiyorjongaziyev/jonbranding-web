@@ -1,3 +1,4 @@
+import { getPublishedSection } from '@/lib/data/website-text';
 import type { Locale } from '@/lib/i18n/locale';
 import type { Package, ServiceId } from '@/lib/sales-content';
 import uzSectors from '@/locales/solutions/sectors/uz.json';
@@ -67,10 +68,20 @@ export const solutions: Record<SolutionSlug, Solution> = {
 export const solutionSlugs = Object.keys(solutions) as SolutionSlug[];
 export const solutionPath = (slug: SolutionSlug) => `/xizmatlar/${slug}`;
 
-export function solutionLinks(lang: Locale) {
-  return solutionSlugs.map(slug => ({ href: solutionPath(slug), label: texts[lang][slug].link }));
+const pages = (lang: Locale) => getPublishedSection(lang, 'solutionPages', texts[lang]);
+export const solutionLabels = (lang: Locale) => getPublishedSection(lang, 'solutionLabels', ui[lang]);
+
+export async function solutionLinks(lang: Locale) {
+  const copy = await pages(lang);
+  return solutionSlugs.map(slug => ({ href: solutionPath(slug), label: copy[slug].link }));
 }
 
-export function solutionContent(lang: Locale, slug: SolutionSlug) {
-  return { ...solutions[slug], copy: texts[lang][slug], ui: ui[lang] };
+export async function solutionDirectory(lang: Locale) {
+  const [links, labels] = await Promise.all([solutionLinks(lang), solutionLabels(lang)]);
+  return { title: labels.solutions, links: [...links, { href: '/narxlar#packages', label: labels.compare }] };
+}
+
+export async function solutionContent(lang: Locale, slug: SolutionSlug) {
+  const [copy, labels] = await Promise.all([pages(lang), solutionLabels(lang)]);
+  return { ...solutions[slug], copy: copy[slug], ui: labels };
 }

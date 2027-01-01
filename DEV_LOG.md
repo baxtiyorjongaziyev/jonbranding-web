@@ -1,3 +1,15 @@
+## 2027-01-01 — Qolgan sahifa matnlari Sanity Studio’da
+
+- Egasi talabi: sayt matnlarini Sanity’dan o‘zi tahrirlay olsin. Targeting, POSM, to‘rtta yechim sahifasi, neyming, patent va bosmaxona chek-listlari, xizmat arizasidagi maqsadlar shu paytgacha faqat repo’dan o‘qilardi.
+- 11 ta sahifa bo‘limi va lug‘atdagi `affiliate`, `portfolio` matn ro‘yxatiga qo‘shildi. Serverda `getPublishedSection`, brauzerda `usePublishedSection` o‘qiydi, bo‘lim nomlari `src/lib/page-sections.ts` da. Repo’dagi matn zaxira bo‘lib qoladi.
+- Tahrirlar avvalgidek bitta so‘rov bilan olinadi va keshlanadi. Faqat sahifa matni o‘zgarganda umumiy lug‘at qayta yig‘ilmaydi.
+- Narx matn maydoniga tushmaydi: POSM tariflari va hamkorlik bonuslari kodda qoldi, asl matnida narx bo‘lmagan qatorga narx yozilsa Studio e’londan to‘xtatadi.
+- `prepare-website-catalog.mts` yangi bo‘limlarni ham tekshiradi va Studio’da e’lon qilinmagan bo‘limlarni ogohlantirishda aytadi. `migrate-website-content.mts --missing` faqat yo‘q bo‘limlarning qoralama faylini tayyorlaydi.
+- `solutions/ui.json` dagi `separate` kaliti `separateTotal` bo‘ldi: eski nom narx belgisi uchun band edi va tahrirni to‘sardi. `resources/naming.json` dan hech qayerda chiqmaydigan uchta kalit olib tashlandi.
+- Kiritilmadi: `productBook` va `salesBook` (jamoa paroli ostida, dataset ochiq), `channelReviews` (mijoz ismlari va gaplari, sharhlar Sanity’da alohida), hech qaysi sahifa chiqarmaydigan bo‘limlar.
+- Mahalliy serverda 4 tilda 20 ta sahifa Studio javobiga belgi qo‘yib tekshirildi: belgi sahifa matni, sarlavha va JSON-LD’da chiqdi. Targeting, neyming va POSM brauzerda ham ochildi, konsolda xato yo‘q. Tahrirsiz holatda 19 ta sahifaning matni jonli sayt bilan solishtirildi: farq faqat eski ikki xatoda. Jonli saytda blog sanasi «2026 M12 20» bo‘lib chiqadi, sayt xaritasida blog maqolalari yo‘q.
+- 13 ta bo‘lim (457 qator) Sanity’ga qoralama bo‘lib yozildi, e’lonni egasi tasdiqlaydi. `sanity.cli.ts` qo‘shildi: qoralama buyrug‘i usiz ishlamaydi.
+
 ## 2026-12-31 — Dizayn o‘zgarsa ham ma’lumot CMS’dan
 
 - Egasi talabi: sayt dizayni o‘zgarganda ham ma’lumotlar CMS’dan olinsin. Qoida `AGENTS.md` (12) va `CLAUDE.md` ga yozildi.

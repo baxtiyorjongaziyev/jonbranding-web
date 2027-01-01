@@ -9,6 +9,7 @@ import { blogDates } from '@/lib/blog-publication';
 import { safeJsonStringify } from '@/lib/security';
 import { translatedBlogSlug } from '@/lib/i18n/blog-slugs';
 import solutionLabels from '@/locales/solutions/ui.json';
+import { getPublishedSection } from '@/lib/data/website-text';
 import {
   defaultLocale,
   getLocalizedAbsoluteUrl,
@@ -350,7 +351,7 @@ export default async function BlogPostPage(props: Props) {
             <NamingChecklist lang={safeLang} />
             <Link href={getLocalizedPath(safeLang, '/blog/dokonga-nom-tanlash')}
               className="mt-6 flex min-h-12 items-center border-y border-neutral-200 py-4 text-lg font-semibold text-[var(--at-accent)] underline underline-offset-4">
-              {solutionLabels[safeLang].shop}
+              {(await getPublishedSection(safeLang, 'solutionLabels', solutionLabels[safeLang])).shop}
             </Link>
           </>
         )}

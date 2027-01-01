@@ -9,6 +9,7 @@ const PrintCheckMagnet: FC<MagnetPlacement> = (place) => (
   <LeadMagnet
     {...place}
     text={copy[place.lang]}
+    section="printCheck"
     anchor="bosmaxona-chek-list"
     file="bosmaxona"
     crm={{

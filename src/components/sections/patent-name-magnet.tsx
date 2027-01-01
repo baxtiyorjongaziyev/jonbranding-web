@@ -11,11 +11,11 @@ type Props = MagnetPlacement & {
 
 /** "Nomingiz patentdan o'tadimi?" chek-listi: ism va telefon raqami evaziga PDF. */
 const PatentNameMagnet: FC<Props> = ({ withNaming = false, ...place }) => {
-  const text = copy[place.lang];
   return (
     <LeadMagnet
       {...place}
-      text={text}
+      text={copy[place.lang]}
+      section="patentCheck"
       anchor="patent-chek-list"
       file="nom-patent"
       crm={{
@@ -26,7 +26,7 @@ const PatentNameMagnet: FC<Props> = ({ withNaming = false, ...place }) => {
         pdfSummary: 'Chek-list oldi: “Nomingiz patentdan o‘tadimi?” (PDF)',
         callSummary: 'Chek-listdan keyin 20 daqiqalik bepul suhbat so‘radi. Qo‘ng‘iroq kutyapti.',
       }}
-      extra={withNaming ? { file: 'neyming', note: text.form.naming, download: text.done.naming, label: 'naming' } : undefined}
+      extra={withNaming ? { file: 'neyming', label: 'naming' } : undefined}
     />
   );
 };

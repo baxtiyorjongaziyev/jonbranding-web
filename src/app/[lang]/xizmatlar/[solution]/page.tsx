@@ -21,7 +21,7 @@ async function resolveParams(params: Props['params']) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, solution } = await resolveParams(params);
-  const { copy, projects } = solutionContent(lang, solution);
+  const { copy, projects } = await solutionContent(lang, solution);
   const alternates = getPageAlternates(lang, solutionPath(solution));
   const image = projects[0].image + '?w=1200&h=630&fit=crop&fm=jpg';
   return {
@@ -38,5 +38,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { lang, solution } = await resolveParams(params);
-  return <SolutionPage lang={lang} slug={solution} />;
+  return <SolutionPage lang={lang} slug={solution} content={await solutionContent(lang, solution)} />;
 }

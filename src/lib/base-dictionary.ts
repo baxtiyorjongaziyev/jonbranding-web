@@ -17,7 +17,8 @@ const filled = new Map<string, DeepDictionary>();
 
 export function dictionaryFor(locale: Locale, edits: PublicEdits = {}): DeepDictionary {
   const safe = Object.hasOwn(dictionaries, locale) ? locale : 'uz';
-  if (Object.keys(edits).length) return fillFacts(applySections(dictionaries[safe], edits));
+  const edited = applySections(dictionaries[safe], edits);
+  if (edited !== dictionaries[safe]) return fillFacts(edited);
   const key = `${safe}:${yearsOfExperience()}`;
   let dict = filled.get(key);
   if (!dict) {

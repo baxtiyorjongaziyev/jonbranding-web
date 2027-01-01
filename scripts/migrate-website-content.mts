@@ -1,11 +1,11 @@
 // One-time Studio setup using the already published site and approved artwork.
 // The workflow does not read chats, customer records, secrets or draft bodies.
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createClient } from '@sanity/client';
 import { workLogos, logoSource } from '../src/lib/approved-work-logos.ts';
-import { textFields } from '../src/lib/website-copy.ts';
+import { publicTexts, textDocument } from './lib/website-text-sources.mts';
 
 const json = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
 const home = json('src/data/home-page.json');
@@ -13,8 +13,6 @@ const backgrounds = json('src/data/logo-backgrounds.json');
 const projectIds = json('scripts/lib/home-projects.json');
 const approved = json('scripts/lib/home-artwork-sha256.json');
 const sections = json('scripts/lib/public-copy-groups.json');
-const languages = ['uz', 'ru', 'en', 'zh'];
-const locale = Object.fromEntries(languages.map(lang => [lang, json('src/locales/' + lang + '.json')]));
 
 const write = process.argv.includes('--write');
 const token = process.env.SANITY_TOKEN;
@@ -29,24 +27,25 @@ const stateId = 'websiteState';
 const homeId = 'website-home';
 const reference = (id: string) => ({ _type: 'reference', _ref: id, _weak: true });
 
-function group(section: string, title: unknown) {
-  const content = Object.fromEntries(languages.map(lang => [lang, textFields(locale[lang][section])]));
-  const entries = [...content.uz.keys()].map((path, index) => {
-    const values = Object.fromEntries(languages.filter(lang => content[lang].has(path))
-      .map(lang => [lang, content[lang].get(path)]));
-    return { _type: 'websiteTextRow', _key: 'text' + index, path, ...values, baseline: values };
-  });
-  if (!entries.length) throw Error('Missing source for public section ' + section);
-  return { _id: 'web-text-' + section, _type: 'websiteText', section, title, entries };
-}
-
-const documents = Object.entries(sections).map(([section, title]) => group(section, title));
+const texts = publicTexts();
+const documents = Object.entries(sections).map(([section, title]) => textDocument(texts, section, title));
 const bytes = Buffer.byteLength(JSON.stringify(documents));
 if (bytes > 3_500_000) throw Error('Public text exceeds the import size budget');
 const targets = [stateId, homeId, ...documents.map(d => d._id)];
 const existing = await client.fetch('*[_id in $ids]{_id,_type,_rev,homeManaged,copyManaged,reviewsManaged,comparisonsManaged}', {
   ids: [...targets, ...targets.map(id => 'drafts.' + id)],
 });
+if (process.argv.includes('--missing')) {
+  // Sections added after the first import. The file holds drafts only: the owner publishes them in Studio.
+  const drafts = documents.filter(doc => !existing.some(row => row._id === doc._id))
+    .map(doc => ({ ...doc, _id: 'drafts.' + doc._id }));
+  const file = 'node_modules/.cache/jonbranding/text-drafts.json';
+  mkdirSync('node_modules/.cache/jonbranding', { recursive: true });
+  writeFileSync(file, JSON.stringify(drafts, null, 1));
+  console.info(drafts.map(doc => doc.section + ': ' + doc.entries.length).join('\n') || 'Every section is already in Studio.');
+  console.info('Drafts file:', file, '\nnpx sanity documents create ' + file + ' --missing');
+  process.exit(0);
+}
 const status = existing.find(row => row._id === stateId);
 if (status?.homeManaged && status?.copyManaged) {
   // The original import predated the separate round video section.

@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { createClient } from '@sanity/client';
 import { approvedRelease, catalogId, copyIds, stateId } from './lib/website-catalog.mts';
 import { checkWebsiteText } from './lib/website-text-check.mts';
+import { publicTexts } from './lib/website-text-sources.mts';
 
 const dev = process.argv.includes('--dev');
 const target = join(process.cwd(), 'node_modules/.cache/jonbranding/catalog.json');
@@ -29,9 +30,7 @@ const snapshot = await client.fetch(query, { stateId, catalogId, copyIds }, { ti
   return { groups: [], texts: [] };
 });
 
-const [uz, ru, en, zh] = await Promise.all(['uz', 'ru', 'en', 'zh'].map(async lang =>
-  JSON.parse(await readFile(join(process.cwd(), 'src/locales', lang + '.json'), 'utf8'))));
-const { lost, ignored, unlisted } = checkWebsiteText({ uz, ru, en, zh }, snapshot.texts);
+const { lost, ignored, unlisted } = checkWebsiteText(publicTexts(), snapshot.texts);
 if (lost.length) {
   const message = 'Studio’da tahrirlangan matn kodda topilmadi: ' + lost.join(', ')
     + '. Dizayn o‘zgarganda ham kalit nomini saqlang yoki tahrirni yangi kalitli qatorga ko‘chiring.';
@@ -40,6 +39,9 @@ if (lost.length) {
 }
 if (ignored.length) console.warn('Studio tahriri saytda chiqmaydi (belgi yoki uzunlik mos emas):', ignored.join(', '));
 if (unlisted.length) console.warn('Saytda bor, Studio’da yo‘q matnlar:', unlisted.join(', '));
+const titles = JSON.parse(await readFile(join(process.cwd(), 'scripts/lib/public-copy-groups.json'), 'utf8'));
+const absent = Object.keys(titles).filter(section => !snapshot.texts.some(row => row.section === section));
+if (absent.length) console.warn('Studio’da e’lon qilinmagan bo‘limlar:', absent.map(section => titles[section]).join(', '));
 
 const release = approvedRelease(snapshot);
 const json = JSON.stringify(release);

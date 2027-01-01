@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
+import { getPublishedSection } from '@/lib/data/website-text';
 import { getServiceFact } from '@/lib/service-pages/localized-facts';
 import { servicePrice } from '@/lib/solutions/price';
 import uz from '@/locales/solutions/related/uz.json';
@@ -9,7 +10,8 @@ import ru from '@/locales/solutions/related/ru.json';
 import en from '@/locales/solutions/related/en.json';
 import zh from '@/locales/solutions/related/zh.json';
 
-const copy = { uz, ru, en, zh };
+const texts = { uz, ru, en, zh };
+export const relatedCopy = (lang: Locale) => getPublishedSection(lang, 'relatedSolutions', texts[lang]);
 
 const destinations = {
   shop: '/blog/dokonga-nom-tanlash',
@@ -28,9 +30,8 @@ const options = {
   packaging: ['food', 'rashMilk'],
 } as const;
 
-const RelatedSolutions: FC<{ lang: Locale; topic: keyof typeof options }> = ({ lang, topic }) => {
-  const dictionary = copy[lang];
-  const { title, body } = dictionary[topic];
+const RelatedSolutions: FC<{ lang: Locale; topic: keyof typeof options; copy: typeof uz }> = ({ lang, topic, copy }) => {
+  const { title, body } = copy[topic];
 
   return (
     <section aria-labelledby="related-solutions" className="border-b border-neutral-200 bg-white px-5 py-12 sm:px-8 md:py-16">
@@ -63,7 +64,7 @@ const RelatedSolutions: FC<{ lang: Locale; topic: keyof typeof options }> = ({ l
                     href={getLocalizedPath(lang, destinations[key])}
                     className="group flex min-h-12 items-center justify-between gap-4 py-3 font-semibold text-[var(--at-accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
-                    {dictionary.links[key]}
+                    {copy.links[key]}
                     <ArrowRight aria-hidden="true" className="size-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
                   </Link>
                 </li>
