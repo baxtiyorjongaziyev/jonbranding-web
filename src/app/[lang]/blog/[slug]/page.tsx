@@ -25,6 +25,7 @@ import {
   getAllPostSlugs,
   getPostData,
 } from '@/lib/blog-posts';
+import { formatDate } from '@/lib/format-date';
 import { articleTopic, serviceTopics, topicDestination } from '@/lib/service-topics';
 import TopicLinks from '@/components/sections/topic-links';
 import NamingChecklist from '@/components/sections/naming-checklist';
@@ -291,7 +292,7 @@ export default async function BlogPostPage(props: Props) {
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-widest text-slate-400">
           {post.publishedAt && (
             <time dateTime={post.publishedAt}>
-              {new Date(post.publishedAt).toLocaleDateString(safeLang === 'uz' ? 'uz-UZ' : safeLang === 'ru' ? 'ru-RU' : safeLang === 'zh' ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              {formatDate(post.publishedAt, safeLang)}
             </time>
           )}
           <span aria-hidden="true">·</span>
@@ -303,7 +304,7 @@ export default async function BlogPostPage(props: Props) {
               <span aria-hidden="true">·</span>
               <time dateTime={post.updatedAt}>
                 {safeLang === 'uz' ? 'Yangilangan' : safeLang === 'ru' ? 'Обновлено' : safeLang === 'zh' ? '更新于' : 'Updated'}{' '}
-                {new Date(post.updatedAt).toLocaleDateString(safeLang === 'uz' ? 'uz-UZ' : safeLang === 'ru' ? 'ru-RU' : safeLang === 'zh' ? 'zh-CN' : 'en-US')}
+                {formatDate(post.updatedAt, safeLang, 'short')}
               </time>
             </>
           )}

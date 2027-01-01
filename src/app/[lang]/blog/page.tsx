@@ -3,8 +3,6 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getDictionary, Locale } from '@/lib/dictionaries';
-import { SANITY_TAGS, sanityFetch } from '@/sanity/lib/client';
-import { blogDates } from '@/lib/blog-publication';
 import { safeJsonStringify } from '@/lib/security';
 import {
   getLocalizedAbsoluteUrl,
@@ -12,7 +10,8 @@ import {
   getLocaleAlternates,
 } from '@/lib/i18n/locale';
 import { ORGANIZATION_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo';
-import { getSortedPostsData } from '@/lib/blog-posts';
+import { getBlogList } from '@/lib/blog-list';
+import { formatDate } from '@/lib/format-date';
 import { PreferredSourcesCard } from '@/components/blog/preferred-sources-card';
 import FreeOffer from '@/components/sections/free-offer';
 import { getBlogCoverImage } from '@/lib/blog-cover';
@@ -67,40 +66,8 @@ export default async function BlogPage(props: Props) {
   const { lang } = await props.params;
   const safeLang = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as Locale;
 
-  const postsQuery = `*[_type == "post" && !(_id in path("drafts.**")) && language == $lang] | order(publishedAt desc) {
-    title,
-    "slug": slug.current,
-    description,
-    "image": image.asset->url,
-    "generatedCover": coverImage.asset->url,
-    ${blogDates},
-    author,
-    keywords,
-    relatedService
-  }`;
-  
-  let posts: any[] = [];
-  try {
-    posts = await sanityFetch<any[]>(postsQuery, { lang: safeLang }, { tags: [SANITY_TAGS.all, SANITY_TAGS.post] });
-  } catch (error) {
-    console.error("Failed to fetch blog posts from Sanity:", error);
-  }
-  const staticCovers = await fetchStaticCovers();
-  const markdownPosts = getSortedPostsData(safeLang).map((post) => ({
-    ...post,
-    generatedCover: staticCovers.get(post.slug),
-    publishedAt: post.date,
-    updatedAt: post.date,
-  }));
-  posts = Array.from(
-    new Map(
-      [...markdownPosts, ...posts].map((post) => [post.slug, post]),
-    ).values(),
-  ).sort(
-    (a, b) =>
-      new Date(b.publishedAt || b.updatedAt || 0).getTime() -
-      new Date(a.publishedAt || a.updatedAt || 0).getTime(),
-  ).map((post) => ({ ...post, image: getBlogCoverImage(post) }));
+  const posts = (await getBlogList(safeLang, await fetchStaticCovers()))
+    .map((post) => ({ ...post, image: getBlogCoverImage(post) }));
 
   let dictionary;
   try { dictionary = await getDictionary(safeLang); } catch { dictionary = await getDictionary('uz'); }
@@ -198,7 +165,7 @@ export default async function BlogPage(props: Props) {
                   )}
                   {post.publishedAt && (
                     <time className="text-xs text-slate-400 mt-2 block font-medium">
-                      {new Date(post.publishedAt).toLocaleDateString(safeLang === 'uz' ? 'uz-UZ' : safeLang === 'ru' ? 'ru-RU' : safeLang === 'zh' ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                      {formatDate(post.publishedAt, safeLang)}
                     </time>
                   )}
                 </Link>

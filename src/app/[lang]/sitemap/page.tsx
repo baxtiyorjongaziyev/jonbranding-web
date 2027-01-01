@@ -6,8 +6,7 @@ import { getPageAlternates, pageTitle } from '@/lib/seo';
 import { solutionLinks } from '@/lib/solutions/catalog';
 import { getLocalizedPath } from '@/lib/i18n/locale';
 import { Home, List, PenSquare, Rss, Settings, Package, BrainCircuit, ScanText, Paintbrush, Fingerprint, Book, Truck, Target } from 'lucide-react';
-import fs from 'fs';
-import path from 'path';
+import { getBlogList } from '@/lib/blog-list';
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -25,22 +24,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return { title: pageTitle(titles[safeLang] || titles.uz), alternates: getPageAlternates(safeLang, '/sitemap') };
 }
 
-function getSitemapBlogPosts(lang: string) {
-  try {
-    const dir = path.join(process.cwd(), 'src/posts', ['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz');
-    if (!fs.existsSync(dir)) return [];
-    return fs.readdirSync(dir).filter(f => f.endsWith('.md')).map(fileName => {
-      const slug = fileName.replace(/\.md$/, '');
-      const content = fs.readFileSync(path.join(dir, fileName), 'utf8');
-      const title = content.startsWith('---') ? content.split('---')[1]?.split('\n').find(l => l.startsWith('title:'))?.replace(/^title:\s*/,'').replace(/^["']|["']$/g,'').trim() : slug;
-      return { slug, title: title || slug };
-    }).sort((a, b) => a.slug.localeCompare(b.slug));
-  } catch { return []; }
-}
-
 const SitemapPage = async (props: Props) => {
   const { lang } = await props.params;
-  const sortedPosts = getSitemapBlogPosts(lang);
+  const safeLang = (['uz', 'ru', 'en', 'zh'].includes(lang) ? lang : 'uz') as Locale;
+  const sortedPosts = (await getBlogList(safeLang)).sort((a, b) => a.slug.localeCompare(b.slug));
   const dictionary = await getDictionary(lang as Locale);
   
   const t = dictionary.sitemapPage || {
@@ -103,7 +90,7 @@ const SitemapPage = async (props: Props) => {
     {
       title: t.sections?.blog || 'Blog maqolalari',
       icon: Rss,
-      links: sortedPosts.map(post => ({ href: `/blog/${post.slug}`, label: post.title })),
+      links: sortedPosts.map(post => ({ href: `/blog/${post.slug}`, label: post.title || post.slug })),
     },
   ];
 
