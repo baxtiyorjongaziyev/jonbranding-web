@@ -17,6 +17,11 @@ import { KvBackoff } from './kv-backoff';
 export const NAME = 'cf-kv-hybrid-incremental-cache';
 // Expire runtime KV revalidation entries after 14 days so old deploy buildIds do not accumulate indefinitely.
 const KV_CACHE_TTL_SECONDS = 14 * 24 * 60 * 60;
+// Cache writes are best-effort. Bound waiting so a cancelled or slow request cannot
+// leave other requests stuck behind its I/O. No request-scoped promise is shared.
+const PUT_WAIT_MS = 1_000;
+const PUT_POLL_MS = 25;
+const PUT_LEASE_MS = 15_000;
 
 type KvBinding = {
   get: <T>(key: string, type: 'json') => Promise<T | null>;
@@ -33,6 +38,23 @@ type KvBinding = {
 export class HybridKvStaticIncrementalCache implements IncrementalCache {
   readonly name = NAME;
   private readonly backoff = new KvBackoff();
+  private putLease?: { token: symbol; until: number };
+
+  private async acquirePut(): Promise<symbol | null> {
+    const deadline = Date.now() + PUT_WAIT_MS;
+    while (this.backoff.allows('put')) {
+      const now = Date.now();
+      if (!this.putLease || now >= this.putLease.until) {
+        const token = Symbol('put');
+        this.putLease = { token, until: now + PUT_LEASE_MS };
+        return token;
+      }
+      if (now >= deadline) return null;
+      // Each caller waits in its own request context, not on another request's I/O.
+      await new Promise<void>((resolve) => setTimeout(resolve, Math.min(PUT_POLL_MS, deadline - now)));
+    }
+    return null;
+  }
 
   private binding() {
     const env = getCloudflareContext().env as unknown as Record<string, unknown>;
@@ -82,8 +104,10 @@ export class HybridKvStaticIncrementalCache implements IncrementalCache {
     value: CacheValue<CacheType>,
     cacheType?: CacheType,
   ): Promise<void> {
-    if (!this.backoff.allows('put')) return;
+    const lease = await this.acquirePut();
+    if (!lease) return;
     try {
+      if (!this.backoff.allows('put')) return;
       const { kv } = this.binding();
       if (!kv) return;
       await kv.put(
@@ -97,6 +121,8 @@ export class HybridKvStaticIncrementalCache implements IncrementalCache {
     } catch (err) {
       this.backoff.record('put', err);
       logCacheError('[hybrid-cache] Failed to write KV entry:', err);
+    } finally {
+      if (this.putLease?.token === lease) this.putLease = undefined;
     }
   }
 

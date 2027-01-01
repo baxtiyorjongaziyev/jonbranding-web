@@ -66,6 +66,7 @@ describe('POST /api/revalidate', () => {
     ['comparison', 'sanity:comparisons'],
     ['brand', 'sanity:brands'],
     ['post', 'sanity:post'],
+    ['blogCover', 'sanity:post'],
     ['websiteState', 'sanity:settings'],
   ])('expires the shared %s tag without serving stale content first', async (_type, tag) => {
     process.env.REVALIDATE_SECRET = 'secret-123';

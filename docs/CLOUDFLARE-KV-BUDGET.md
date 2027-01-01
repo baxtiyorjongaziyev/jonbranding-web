@@ -23,7 +23,7 @@ Email hisob darajasidagi sarfni ko‘rsatadi; unda loyiha yoki namespace kesimid
 | Portfolio so‘rovlari va ikkala sahifa turi | 21 600 soniya | 86 400 soniya |
 | Blog nashri va muqova yangilanishi | Uch joyda `sanity` umumiy tegi ham bekor qilinadi | Faqat `sanity:post`, darhol `expire: 0`; blogga bog‘lanmagan ma’lumotlar eskirtirilmaydi |
 | Regional keshga tushgan so‘rov | Next 16 standartida fon orqali backing store’dan yana o‘qiydi | Fon o‘qishi o‘chirilgan; teg tekshiruvi saqlangan |
-| `put` cheklovi | Har keyingi render yana yozishga urinadi | Faqat shu operatsiya uchun backoff |
+| `put` cheklovi | Har keyingi render yana yozishga urinadi | Faqat shu operatsiya uchun backoff; bir isolate ichida yozishlar navbat bilan tekshiriladi |
 | KV `get` xatosi | Upstream adapter xatoni ichkarida yutadi | Binding bevosita o‘qiladi; cheklov aniqlanadi |
 | Deploy | Build keshi Static Assets’ga nusxalanadi | Saqlangan; KV’ni bulk-populate qilish qo‘shilmagan |
 
@@ -34,9 +34,10 @@ Portfolio uchun vaqt bo‘yicha eskirish imkoniyati kuniga to‘rttadan bittaga 
 `blog-agent`dagi umumiy teg hammasini eskirtirardi: maqola yoki muqova yangilanishi portfolio, matn va boshqa so‘rovlarni ham qayta yozishga olib kelishi mumkin edi.
 Blog, feed, sitemap va statik muqova so‘rovlari `sanity:post` bilan teglanganligi tekshirildi.
 Mavzu havolalarini chiqaradigan sahifalar ham blogga bog‘liq; ular shu teg orqali yangilanishda davom etadi.
-Shuning uchun blog uchun umumiy tegni bekor qilish talab qilinmaydi. Sitemap yo‘lining yangilanishi saqlangan.
+Shuning uchun blog uchun umumiy tegni bekor qilish talab qilinmaydi. Sitemap yo‘lining yangilanishi saqlangan. `blogCover` webhooki ham `sanity:post` sifatida taniladi.
 Tashrif bo‘lmasa ISR o‘z-o‘zidan har soatda yozmaydi: regeneratsiya so‘rov bilan boshlanadi.
 KV yozuvining 14 kunlik `expirationTtl` qiymati saqlash hajmini chegaralaydi, yozishlar sonini emas.
+Bir isolate ichida bir vaqtdagi `put` urinishlari oldingi natijani kutadi (ko‘pi bilan 1 soniya); uzoq yoki bekor qilingan yozuv 15 soniyadan so‘ng navbatni to‘sib qo‘ymaydi. Kesh yozuvi yordamchi amal, o‘ta band davrda o‘tkazib yuborilishi mumkin. Turli isolate’lar uchun yagona limit kafolatlanmaydi.
 
 ## Sanity tezligi
 

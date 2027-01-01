@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('next/cache', () => ({ revalidateTag: mocks.revalidateTag, revalidatePath: mocks.revalidatePath }));
 vi.mock('@/sanity/lib/client', () => ({
-  SANITY_TAGS: { all: 'sanity:all', post: 'sanity:post' },
+  SANITY_TAGS: { all: 'sanity', post: 'sanity:post' },
   client: { withConfig: () => ({ fetch: mocks.fetchSanity, create: mocks.create }) },
 }));
 vi.mock('@/lib/blog-autopilot/generate', () => ({ generateArticle: mocks.generate }));
@@ -51,10 +51,11 @@ beforeEach(() => {
 
 afterEach(() => {
   // A blog or cover update must not expire unrelated portfolio, home or text data.
-  expect(mocks.revalidateTag).not.toHaveBeenCalledWith('sanity:all', expect.anything());
+  const unexpectedTags = mocks.revalidateTag.mock.calls.map(([tag]) => tag).filter((tag) => tag !== 'sanity:post');
   vi.unstubAllGlobals();
   Object.values(mocks).forEach((mock) => mock.mockReset());
   process.env = { ...ENV };
+  expect(unexpectedTags).toEqual([]);
 });
 
 const call = (query = '', auth = 'Bearer cron-secret') =>

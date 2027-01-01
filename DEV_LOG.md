@@ -1,5 +1,7 @@
 ## 2027-01-01 — KV limit tuzatishini main bilan yangilash
 
+- Yangi ko‘rikda aniqlangan uch masala tuzatildi: bir vaqtda KV yozishlarda backoffdan oldin navbat, `blogCover` webhooki faqat blog tegini bekor qiladi, test umumiy tegni argumentlar sonidan qat’i nazar ushlaydi. Navbat kutish va lease muddati chegaralangan; mahalliy 50/50 fokus sinovlari, TypeScript va ESLint o‘tdi. Eski kodda yangi uch sinov yiqildi; bitta argumentli umumiy teg qo‘shilgan mutatsiya blog sinovlarini yiqitdi. CI qayta bajariladi.
+
 - #612 egasi deploy qilishni so‘radi. #615 bilan kelgan ws 8.23.4 va CMS himoyasi konfliktlarsiz birlashtirildi. Eski xavfsizlik auditida to‘rtta ws zaifligi sabab blok bo‘lgan; yangi CI, audit va sifat tekshiruvlari o‘tmaguncha production o‘zgarmaydi. Tarif va Sanity ma’lumotlari o‘zgartirilmadi.
 
 ## 2026-12-31 — Dizayn o‘zgarsa ham ma’lumot CMS’dan

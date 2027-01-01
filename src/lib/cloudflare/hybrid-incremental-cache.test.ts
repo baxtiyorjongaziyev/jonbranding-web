@@ -75,6 +75,52 @@ describe('HybridKvStaticIncrementalCache', () => {
     expect(put).toHaveBeenCalledTimes(2);
   });
 
+  it('observes the quota response before concurrent writes in the same isolate', async () => {
+    let rejectFirst!: (error: Error) => void;
+    const pending = new Promise<void>((_, reject) => { rejectFirst = reject; });
+    const put = vi.fn().mockReturnValueOnce(pending).mockResolvedValue(undefined);
+    getCloudflareContextMock.mockReturnValue({ env: { NEXT_INC_CACHE_KV: { put } } });
+    const cache = new HybridKvStaticIncrementalCache();
+    const first = cache.set('/uz', {} as never);
+    const second = cache.set('/ru', {} as never);
+    const third = cache.set('/en', {} as never);
+    rejectFirst(new Error('KV put() limit exceeded for the day.'));
+    await Promise.all([first, second, third]);
+    expect(put).toHaveBeenCalledTimes(1);
+  });
+
+  it('persists concurrent healthy writes rather than dropping them', async () => {
+    let resolveFirst!: () => void;
+    const pending = new Promise<void>((resolve) => { resolveFirst = resolve; });
+    const put = vi.fn().mockReturnValueOnce(pending).mockResolvedValue(undefined);
+    getCloudflareContextMock.mockReturnValue({ env: { NEXT_INC_CACHE_KV: { put } } });
+    const cache = new HybridKvStaticIncrementalCache();
+    const first = cache.set('/uz', { html: 'first' } as never);
+    const second = cache.set('/ru', { html: 'second' } as never);
+    resolveFirst();
+    await Promise.all([first, second]);
+    expect(put).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(put.mock.calls[1][1])).toMatchObject({ value: { html: 'second' } });
+  });
+
+  it('bounds waits behind a stalled put and recovers when it settles', async () => {
+    vi.useFakeTimers();
+    let resolveFirst!: () => void;
+    const pending = new Promise<void>((resolve) => { resolveFirst = resolve; });
+    const put = vi.fn().mockReturnValueOnce(pending).mockResolvedValue(undefined);
+    getCloudflareContextMock.mockReturnValue({ env: { NEXT_INC_CACHE_KV: { put } } });
+    const cache = new HybridKvStaticIncrementalCache();
+    const first = cache.set('/uz', {} as never);
+    const waiting = cache.set('/ru', {} as never);
+    await vi.advanceTimersByTimeAsync(1_000);
+    await expect(waiting).resolves.toBeUndefined();
+    expect(put).toHaveBeenCalledTimes(1);
+    resolveFirst();
+    await first;
+    await cache.set('/en', {} as never);
+    expect(put).toHaveBeenCalledTimes(2);
+  });
+
   it('backs off transient 429 writes for one minute and recovers', async () => {
     vi.useFakeTimers();
     const put = vi.fn().mockRejectedValueOnce({ status: 429 }).mockResolvedValue(undefined);
