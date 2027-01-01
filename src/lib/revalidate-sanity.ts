@@ -10,6 +10,7 @@ const TYPE_TO_TAGS: Record<string, readonly string[]> = {
   teamMember: [SANITY_TAGS.team],
   certificate: [SANITY_TAGS.certificates],
   post: [SANITY_TAGS.post],
+  blogCover: [SANITY_TAGS.post],
   siteSettings: [SANITY_TAGS.settings],
   homePage: [SANITY_TAGS.home],
   websiteText: [SANITY_TAGS.text],

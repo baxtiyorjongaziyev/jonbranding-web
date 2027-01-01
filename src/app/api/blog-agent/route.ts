@@ -58,8 +58,7 @@ async function runDriveCovers(writer: SanityWriter): Promise<DriveSyncResult | {
       staticPosts: markdownIndex.uz,
     });
     if (result.done.length) {
-      revalidateTag(SANITY_TAGS.post, 'max');
-      revalidateTag(SANITY_TAGS.all, 'max');
+      revalidateTag(SANITY_TAGS.post, { expire: 0 });
     }
     if (result.failed.length) logger.warn('[blog-agent] drive covers failed', result.failed);
     // Egasi nazorati: saytga qo'yilgan har bir Drive muqovasi haqida darhol xabar.
@@ -100,8 +99,7 @@ const reportedSlugs = (value: string | null) => (value ?? '').split(',').filter(
 
 /** GitHub Actions logoni bosib, muqovani qo'ydi (scripts/blog-cover-sync.ts): kesh yangilanadi, egasiga xabar boradi. */
 async function reportLogoCovers(logo: string[], plain: string[]) {
-  revalidateTag(SANITY_TAGS.post, 'max');
-  revalidateTag(SANITY_TAGS.all, 'max');
+  revalidateTag(SANITY_TAGS.post, { expire: 0 });
   const url = (slug: string) => escapeTelegramHtml(getLocalizedAbsoluteUrl(SITE_URL, 'uz', `/blog/${slug}`));
   const lines = [
     ...logo.map((slug) => `✅ logo bilan: ${url(slug)}`),
@@ -268,8 +266,7 @@ export async function GET(req: NextRequest) {
     // 4B va markazdagi logo GitHub Actions'da: bu Worker pullik rasm API'sini chaqirmaydi.
     const coverNote = 'hozircha chizma; muqova Cloudflare 4B bepul limiti doirasida, markazdagi original logo bilan qo‘yiladi';
 
-    revalidateTag(SANITY_TAGS.post, 'max');
-    revalidateTag(SANITY_TAGS.all, 'max');
+    revalidateTag(SANITY_TAGS.post, { expire: 0 });
     revalidatePath('/sitemap.xml');
     const pings = [...(await pingIndexNow([url, getLocalizedAbsoluteUrl(SITE_URL, 'uz', '/blog')], SITE_URL)), await resubmitGoogleSitemap(SITE_URL)];
     logger.info('[blog-agent] published', { slug, pings });

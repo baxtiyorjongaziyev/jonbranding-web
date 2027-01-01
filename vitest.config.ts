@@ -11,6 +11,8 @@ export default defineConfig({
     },
   },
   test: {
+    // OpenNext AWS ships extensionless ESM imports intended for a bundler.
+    server: { deps: { inline: ['@opennextjs/aws'] } },
     exclude: [...configDefaults.exclude, 'tmp/**', 'tests/**', '.claude/**', '.kilo/**', '.agents/**', 'services/**'],
     environment: 'jsdom',
     globals: true,

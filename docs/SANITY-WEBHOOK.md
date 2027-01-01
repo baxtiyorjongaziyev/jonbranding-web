@@ -1,7 +1,8 @@
 # Sanity → sayt keshi (webhook)
 
 Studio'da nashr/olib tashlash saytga o'zi yetib bormaydi: kesh `/api/revalidate` chaqirilganda tozalanadi.
-Webhook sozlanmasa, `/portfolio` kabi sahifalar keshdan (`revalidate`, hozir portfolio uchun 6 soat) yangilanadi.
+Webhook sozlanmasa, `/portfolio` kabi sahifalar 24 soatlik `revalidate` davri eskirgach, keyingi tashriflarda yangilanadi.
+KV sarfi va 429 xatolarini boshqarish: [CLOUDFLARE-KV-BUDGET.md](CLOUDFLARE-KV-BUDGET.md).
 
 **2026-12-15 holat:** `sanity hook list -p h6ymmj0v` — bo'sh, webhook yo'q edi. Shu sabab yangi keyslar
 (mercato, macsfera, tomaris, esviro-spa) ~22 soat ko'rinmadi, nashrdan olingan `beyaz` esa ro'yxatda qoldi.
@@ -26,7 +27,7 @@ Webhook sozlanmasa, `/portfolio` kabi sahifalar keshdan (`revalidate`, hozir por
 aks holda webhook `401` oladi.
 `_type` → tag (`portfolio` → `sanity:portfolio`), shu tag ro'yxat va detal sahifalarni birdan eskirtiradi.
 
-Bosh sahifa bo‘limlari va videolar uchun `homePage` yozuvi `sanity:home` tegini, tarjima uchun `websiteText` yozuvi `sanity:text` tegini yangilaydi. Ikkala so‘rov keshi bir soat. Logotip animatsiyasi `portfolio` bilan, taqqoslash `comparison` yoki `portfolio` bilan birga yangilanadi.
+Bosh sahifa bo‘limlari va videolar uchun `homePage` yozuvi `sanity:home` tegini, tarjima uchun `websiteText` yozuvi `sanity:text` tegini yangilaydi. Ikkala so‘rov keshi webhook bo‘lmasa 24 soatda eskiradi; webhook ularni darhol bekor qiladi. Logotip animatsiyasi `portfolio` bilan, taqqoslash `comparison` yoki `portfolio` bilan birga yangilanadi.
 
 ## Qo'lda tozalash
 

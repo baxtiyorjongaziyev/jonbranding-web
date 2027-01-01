@@ -119,7 +119,7 @@ describe('Studio documents for page texts', () => {
 
   // A redesigned page may import its locale file again and forget the Studio edits.
   it('reads a page text only together with its Studio edits', () => {
-    const source = /^import (?!type\b).*'@\/locales\/(?:targeting-|posm-|service-goals-|solutions\/|resources\/)/m;
+    const source = /^import (?!type\b).*['"]@\/locales\/(?:targeting-|posm-|service-goals-|solutions\/|resources\/)/m;
     const files = (readdirSync('src', { recursive: true }) as string[])
       .filter(file => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file));
     const direct = files.filter(file => {

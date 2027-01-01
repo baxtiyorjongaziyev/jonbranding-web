@@ -37,7 +37,8 @@ const existing = await client.fetch('*[_id in $ids]{_id,_type,_rev,homeManaged,c
 });
 if (process.argv.includes('--missing')) {
   // Sections added after the first import. The file holds drafts only: the owner publishes them in Studio.
-  const drafts = documents.filter(doc => !existing.some(row => row._id === doc._id))
+  // Without SANITY_TOKEN existing drafts are invisible here; the CLI's --missing flag leaves them as they are.
+  const drafts = documents.filter(doc => !existing.some(row => row._id === doc._id || row._id === 'drafts.' + doc._id))
     .map(doc => ({ ...doc, _id: 'drafts.' + doc._id }));
   const file = 'node_modules/.cache/jonbranding/text-drafts.json';
   mkdirSync('node_modules/.cache/jonbranding', { recursive: true });

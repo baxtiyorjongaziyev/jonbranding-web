@@ -19,7 +19,6 @@ export const fetchHomeContent = cache(async () => {
   try {
     const content = await sanityFetch<StudioHome>(query, {}, {
       tags: [SANITY_TAGS.all, SANITY_TAGS.home, SANITY_TAGS.portfolio, SANITY_TAGS.brands, SANITY_TAGS.settings],
-      revalidate: 3600,
     });
     return homeContent(content);
   } catch (error) {

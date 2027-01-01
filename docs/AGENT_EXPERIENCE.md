@@ -279,3 +279,8 @@ yangilang, eskirganini o'chiring. Test bilan ushlab bo'ladigan xatoga avval test
 - **Belgi** — Playwright sahifa yuklangan zahoti «Tinglash»ni bosgach, `#audio .review-audio audio` topilmaydi. Brauzer manzili MP3 fayliga almashgan bo‘lishi mumkin.
 - **Saboq** — sharhlar bo‘limi ishga tushguncha havola yozuvni bevosita ochadi. Skriptsiz sinovda uchala MP3 havolasining ko‘rinishini va fayldan so‘ralgan baytlarni tekshiring. Sahifa ichidagi pleyer uchun shu bo‘limdagi muqova faollashishini kuting. OGG yuklanmasa tanlangan MP3 aynan shu yozuvga tegishli bo‘lib, ijro vaqti o‘sishini tekshiring.
 - **Dalil** — GitHub Actions `52794079146`, Playwright yozuvida birinchi bosishdan keyin brauzer `/audio/sevara-holmanova.mp3` faylini ochgan. `tests/p0-p1-regression.spec.ts` da ikkala holat mahalliy Chromium sinovidan o‘tdi.
+## 2026-12-31 — KV yozish limiti va qisqa data TTL
+
+- **Belgi** — Sahifada `revalidate = 86400` bo‘lsa ham kunlik 1 000 `put` limiti tugaydi; regional cache hit KV o‘qishini kamaytirmaydi.
+- **Saboq** — Sahifaga bog‘langan barcha `fetch` TTL’larini tekshiring: eng kichigi route regeneratsiyasini tezlashtiradi. Next 16 regional cache standartida backing store’ni hit’da ham fon orqali o‘qishi mumkin. Uni o‘chirganda DO teg tekshiruvini saqlang. KV adapteri xatoni yutsa, tashqi backoff 429’ni ko‘rmaydi.
+- **Dalil** — 30-dekabr Cloudflare xati `put` 1 000 limitini ko‘rsatdi. Home va umumiy matn TTL’i 3 600 edi; portfolio 21 600 edi. `regional-cache.test.ts` o‘rnatilgan OpenNext adapterlari bilan 100 regional hit’da 0 backing o‘qish va 100 teg tekshiruvini, ikki hududda invalidatsiya hamda KV yozish xatosida yangi render saqlanishini tekshiradi.
