@@ -62,6 +62,33 @@ const config = [
       "react-hooks/refs": "off",
     },
   },
+  // Dizayn almashsa ham kontent Sanity'dan keladi: sahifa va komponent repo'dagi
+  // zaxira ro'yxatni bevosita olmaydi. Pastdagi fayllarda u faqat zaxira.
+  {
+    files: ["src/app/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
+    ignores: [
+      "**/*.test.{ts,tsx}",
+      "src/app/\\[lang\\]/portfolio/\\[slug\\]/page.tsx",
+      "src/components/atelier/at-quotes.tsx",
+      "src/components/sections/client-logos.tsx",
+      "src/components/sections/testimonials.tsx",
+    ],
+    rules: {
+      "no-restricted-imports": ["error", {
+        patterns: [
+          ["**/lib/static-data", ["staticBrands", "staticTestimonials", "staticTestimonialsRu", "staticTestimonialsEn", "staticTestimonialsZh", "projects"]],
+          ["**/lib/team", ["FOUNDER", "TEAM"]],
+          ["**/lib/patent-certificates", ["PATENT_CERTIFICATES"]],
+          ["**/lib/portfolio-fallbacks", ["FALLBACK_PORTFOLIO", "getPortfolioFallback"]],
+          ["**/lib/comparison-fallbacks", ["FALLBACK_COMPARISONS"]],
+        ].map(([source, importNames]) => ({
+          group: [source],
+          importNames,
+          message: "Bu repo'dagi zaxira. Ma'lumotni src/lib/data/ orqali Sanity'dan oling (AGENTS.md, 12-qoida).",
+        })),
+      }],
+    },
+  },
 ];
 
 export default config;
