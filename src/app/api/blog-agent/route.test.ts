@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('next/cache', () => ({ revalidateTag: mocks.revalidateTag, revalidatePath: mocks.revalidatePath }));
 vi.mock('@/sanity/lib/client', () => ({
-  SANITY_TAGS: { all: 'sanity:all', post: 'sanity:post' },
+  SANITY_TAGS: { all: 'sanity', post: 'sanity:post' },
   client: { withConfig: () => ({ fetch: mocks.fetchSanity, create: mocks.create }) },
 }));
 vi.mock('@/lib/blog-autopilot/generate', () => ({ generateArticle: mocks.generate }));
@@ -50,9 +50,12 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  // A blog or cover update must not expire unrelated portfolio, home or text data.
+  const unexpectedTags = mocks.revalidateTag.mock.calls.map(([tag]) => tag).filter((tag) => tag !== 'sanity:post');
   vi.unstubAllGlobals();
   Object.values(mocks).forEach((mock) => mock.mockReset());
   process.env = { ...ENV };
+  expect(unexpectedTags).toEqual([]);
 });
 
 const call = (query = '', auth = 'Bearer cron-secret') =>
@@ -81,7 +84,7 @@ describe('/api/blog-agent autopilot', () => {
     expect(doc.autopilotTopicId).toBeTruthy();
     expect(doc.faq).toHaveLength(3);
     expect(doc.relatedService).toMatch(/^\/xizmatlar\//);
-    expect(mocks.revalidateTag).toHaveBeenCalledWith('sanity:post', 'max');
+    expect(mocks.revalidateTag).toHaveBeenCalledExactlyOnceWith('sanity:post', { expire: 0 });
     const indexNowCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('indexnow'));
     expect(indexNowCalls).toHaveLength(2);
     expect(JSON.parse(indexNowCalls[0][1].body).urlList[0]).toBe(json.url);
@@ -125,7 +128,7 @@ describe('/api/blog-agent autopilot', () => {
     process.env.BLOG_AUTOPILOT = 'off'; // muqovalar baribir qo'yiladi, xabar yo'qolmasin
     const json = await (await call('?covers=1&logo=logo-nima,<b>x</b>&plain=qadoq')).json();
     expect(json).toEqual({ reported: 2 });
-    expect(mocks.revalidateTag).toHaveBeenCalledWith('sanity:post', 'max');
+    expect(mocks.revalidateTag).toHaveBeenCalledExactlyOnceWith('sanity:post', { expire: 0 });
     expect(telegramTexts()).toHaveLength(1);
     expect(telegramTexts()[0]).toMatch(/✅ logo bilan: .*\/blog\/logo-nima/);
     expect(telegramTexts()[0]).toMatch(/⚠️ logosiz .*\/blog\/qadoq/);
