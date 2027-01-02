@@ -198,6 +198,7 @@ const nextConfig = {
   },
   experimental: {
     cpus: 1,
+    inlineCss: true,
   },
   turbopack: {
     root: __dirname,

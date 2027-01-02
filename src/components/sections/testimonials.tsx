@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useMemo, type MouseEvent } from 'react';
 import Image from 'next/image';
 import Autoplay from 'embla-carousel-autoplay';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { Pause, PlayCircle, Star, Volume2, X } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { CardContent } from '@/components/ui/card';
@@ -359,6 +359,7 @@ const TestimonialsClient = ({ testimonials, dictionary, lang }: { testimonials: 
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <BrandSection tone="soft" className="overflow-hidden">
       <div className="container mx-auto px-4">
         <SectionIntro eyebrow={translations.eyebrow || 'Mijozlar ovozi'} title={translations.title} description={translations.subtitle} className="mb-12" />
@@ -488,6 +489,7 @@ const TestimonialsClient = ({ testimonials, dictionary, lang }: { testimonials: 
         )}
       </AnimatePresence>
     </BrandSection>
+    </MotionConfig>
   );
 };
 

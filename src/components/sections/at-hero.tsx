@@ -3,7 +3,7 @@
 import { type FC, type ReactNode, useEffect, useRef, useState } from 'react';
 import Image, { getImageProps } from 'next/image';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
-import { useReducedMotion } from 'framer-motion';
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
 import { useSalesFlow } from '@/components/website-text';
 import heroImageLoader from '@/lib/hero-image-loader';
@@ -47,7 +47,7 @@ const AtHero: FC<Props> = ({ onOpen, lang = 'uz', portfolioImages = [], hasGalle
   const [hovered, setHovered] = useState(false);
   const project = useRef<HTMLAnchorElement>(null);
   const [settledSrc, setSettledSrc] = useState<string>();
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
   const count = portfolioImages.length;
   const current = count ? index % count : 0;
   const activeItem = portfolioImages[current];

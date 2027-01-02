@@ -235,7 +235,7 @@ if(${ANALYTICS_CONSENT}.test(document.cookie)){(function(m,e,t,r,i,k,a){m[i]=m[i
         {(lang === 'uz' || lang === 'ru') && (
           <Script
             id="oisha-callback-widget"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
             src="https://oisha.jonbranding.uz/api/callback-widget.js"
             data-color="#2554FF"
             data-lang={lang}

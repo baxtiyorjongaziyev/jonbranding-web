@@ -7,7 +7,7 @@ import { FC, useState, useEffect, useMemo, useRef } from 'react';
 import { useForm, useWatch, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
@@ -271,6 +271,7 @@ const ContactModal: FC<ContactModalProps> = ({ isOpen, onClose, packageSummary, 
   }, [isOpen, form, user]);
 
   return (
+    <MotionConfig reducedMotion="user">
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
       <DialogContent className="fixed bottom-0 top-auto left-0 translate-x-0 w-full max-w-full h-[92dvh] max-h-[92dvh] rounded-t-[2.5rem] rounded-b-none border-none p-0 overflow-hidden shadow-2xl transition duration-300 sm:left-[50%] sm:top-[50%] sm:translate-x-[-50%] sm:translate-y-[-50%] sm:w-[95vw] sm:max-w-[1000px] sm:h-[620px] sm:max-h-[85vh] sm:rounded-3xl [&>button:last-child]:hidden">
         <DialogDescription className="sr-only">
@@ -522,6 +523,7 @@ const ContactModal: FC<ContactModalProps> = ({ isOpen, onClose, packageSummary, 
         </div>
       </DialogContent>
     </Dialog>
+    </MotionConfig>
   );
 };
 

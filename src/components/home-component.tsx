@@ -12,8 +12,6 @@ import { ATGallery, type ATGalleryProject } from '@/components/atelier/at-galler
 import Founder from '@/components/sections/founder';
 import { AgencyFilm } from '@/components/atelier/agency-film';
 
-import { MotionConfig } from 'framer-motion';
-
 // ── Above-the-fold: SSR, no lazy-load ────────────────────────────────────────
 import AtHero, { type PortfolioImage } from '@/components/sections/at-hero';
 import ClientLogos from '@/components/sections/client-logos';
@@ -163,7 +161,6 @@ const HomeComponent: FC<{
   };
 
   return (
-    <MotionConfig reducedMotion="user">
       <div
         className="jon-home min-h-screen"
         style={{
@@ -188,7 +185,6 @@ const HomeComponent: FC<{
         {/* ── Utility / overlays ──── */}
         <DesktopStickyCta onOpen={openConsultation} lang={lang} />
       </div>
-    </MotionConfig>
   );
 };
 

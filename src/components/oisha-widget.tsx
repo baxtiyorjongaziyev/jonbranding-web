@@ -7,7 +7,7 @@ import { CreditCard, Landmark, Clock3, Layers, ArrowUpRight, Check, Pencil, Circ
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { Loader2, Send } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -278,7 +278,7 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number; greeting?: string | 
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div
         data-oisha-launcher=""
         className={cn(
@@ -442,7 +442,7 @@ const OishaWidget: FC<{ lang: string; chatRequest?: number; greeting?: string | 
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </MotionConfig>
   );
 };
 

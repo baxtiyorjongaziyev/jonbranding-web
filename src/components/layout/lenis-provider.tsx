@@ -1,6 +1,5 @@
 'use client';
 
-import { MotionConfig } from 'framer-motion';
 import { useEffect, useState, type ReactNode } from 'react';
 
 // Touch scrolling is native. Mount the root controller alongside the page so
@@ -40,9 +39,9 @@ function SmoothWheel() {
 
 export function LenisProvider({ children }: { children: ReactNode }) {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       {children}
       <SmoothWheel />
-    </MotionConfig>
+    </>
   );
 }
