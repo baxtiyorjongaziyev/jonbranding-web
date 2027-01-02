@@ -1,3 +1,10 @@
+## 2027-01-02 — Dependabot xavfsizlik yangilanishlari (ws va glob)
+
+- PR #613 va #614 (`minimatch` 11.0.31) merge qilinganidan keyin ham 12 ta ochiq Dependabot alerti qolgan edi: `services/case-reels` da 4 ta High `ws` (`#382–#385`) va root hamda `services/portfolio-bot` da 8 ta Medium/Low `glob` (`#371–#374`, `#377`, `#381`, `#388`, `#392`).
+- Dependabot avtomatik yangilay olmagan (`@remotion/renderer@4.0.551` `ws@8.23.0` ni, `overrides` esa `glob@^14.0.7` ni ushlab turgan).
+- `overrides` yangilandi: `services/case-reels` da `ws: ^8.23.4`, `glob: ^15.0.14`, `minimatch: ^11.0.31`; root va `services/portfolio-bot` da `glob: ^15.0.14` (natijada `glob` 15.0.21, `ws` 8.23.4, `minimatch` 11.0.31).
+- Tekshiruv: uchala katalogda `npm audit` (va root `--omit=dev`) **0 vulnerabilities**; root `typecheck` o‘tdi; `portfolio-bot` `27/27` test o‘tdi; `case-reels` `typecheck` va `84/84` test o‘tdi.
+
 ## 2027-01-02 — Eski 7 ta o‘zbekcha blog maqolasi 7-qadamli Anti-Slop SEO standartiga o‘tkazildi + Dependabot PR #613/#614 merge
 
 - Dependabot xavfsizlik PR’lari `#613` (`services/portfolio-bot` `minimatch`) va `#614` (root `minimatch`) CI tekshiruvlaridan so‘ng `main` ga squash-merge qilindi.
