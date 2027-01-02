@@ -7,40 +7,46 @@ image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1080&q=80
 imageHint: "O'zbekistonda tovar belgisini ro'yxatdan o'tkazish bo'yicha to'liq qo'llanma"
 ---
 
-O'zbekistonda har yili minglab yangi tadbirkorlik subyektlari ro'yxatdan o'tadi. Biroq, ko'pchilik brend nomi yoki logotipni qonuniy himoya qilish (patentlash) haqida kech o'ylaydi. Ushbu maqolada biz **tovar belgisini ro'yxatdan o'tkazish** bo'yicha barcha savollaringizga javob beramiz.
+O‘zbekistonda **tovar belgisini ro‘yxatdan o‘tkazish** uchta asosiy bosqichdan iborat: bazada dastlabki tekshiruv, Intellektual mulk markaziga ariza topshirish va davlat ekspertizasi. Jarayon oddiy tartibda **7 oy**, tezkor tartibda esa **20–40 kun** davom etadi.
 
 ## Tovar belgisi nima va u nima uchun kerak?
 
-**Tovar belgisi** (Trade Mark) — bu sizning mahsulotingizni yoki xizmatingizni raqobatchilardan ajratib turuvchi belgi (nom, logotip, ranglar kombinatsiyasi). Uni ro'yxatdan o'tkazish quyidagi imkoniyatlarni beradi:
+**Tovar belgisi (Trade Mark)** — mahsulotingiz yoki xizmatingizni raqobatchilardan ajratib turuvchi rasmiy belgi (nom, logotip yoki ularning birikmasi). Guvohnoma sizga quyidagi huquqlarni beradi:
 
-1. **Eksklyuziv huquq:** Sizning nomingizdan boshqa hech kim foydalana olmaydi.
-2. **Qonuniy himoya:** Raqobatchilar sizning brendingizni o'g'irlashsa, ularni sudga berish huquqi.
-3. **Franshiza imkoniyati:** Brendingizni boshqalarga sotish yoki ijaraga berish.
-4. **Bozorda ishonch:** Mijozlar rasmiy ro'yxatdan o'tgan brendlarga ko'proq ishonadi.
+1. **Eksklyuziv egalik:** shu klassda nomingizdan boshqa hech kim ruxsatsiz foydalana olmaydi.
+2. **Qonuniy himoya:** raqobatchi nusxa ko‘chirsa, [brendni qonuniy himoya qilish](/blog/brendni-ogrilikdan-himoya-qilish) va rasmiy shikoyat kiritish mumkin.
+3. **Franshiza va litsenziya:** brendingizdan foydalanish huquqini rasman ijaraga berish yoki sotish imkoniyati.
+4. **Bozorda ishonch:** yirik tarmoqlar va marketpleyslar ro‘yxatdan o‘tgan brendlar bilan ishlashni afzal ko‘radi.
 
-## Ro'yxatdan o'tkazish bosqichlari
+## Tovar belgisini ro‘yxatdan o‘tkazish qaysi bosqichlardan o‘tadi?
 
-O'zbekistonda jarayon odatda quyidagi tartibda kechadi:
+### 1-bosqich: Dastlabki tekshiruv (0-bosqich)
+Ariza topshirishdan oldin nom va logotip o‘xshash brendlar bazasida tekshiriladi. Bu rad javobi va davlat boji kuyib ketishining oldini oladi.
 
-### 1-bosqich: Dastlabki tekshiruv
-Hujjatlarni topshirishdan oldin, sizning brendingiz boshqa brendlar bilan o'xshash emasligini tekshirish kerak. Bu **0-bosqich** deb ham ataladi.
-> **Maslahat:** Bizning [Patent Kalkulyatorimizda](/uz/xizmatlar/patent-kalkulyatori) ushbu xizmatni tanlab, dastlabki tekshiruvni amalga oshirishingiz mumkin.
+> [!TIP]
+> Hujjat topshirishdan oldin nomingizni MKTU klasslari bo‘yicha tekshirtiring. [Tovar belgisini patentlash](/xizmatlar/patent) sahifasida jarayon va klass tanlash tartibini ko‘rishingiz mumkin.
 
 ### 2-bosqich: Ariza topshirish
-Adliya vazirligi huzuridagi Intellektual mulk markaziga ariza beriladi. Shu bosqichda birinchi davlat boji to'lanadi.
+Adliya vazirligi huzuridagi Intellektual mulk markaziga ariza yuboriladi va birinchi davlat boji to‘lanadi. Shu kundan boshlab sizda ustuvorlik (prioritet) sanasi qayd etiladi.
 
-### 3-bosqich: Davlat ekspertizasi
-Mutaxassislar sizning brendingizni oddiy tartibda 7 oy davomida o'rganib chiqishadi. Agar sizga tezroq kerak bo'lsa, **Tezkor tartibda (20–40 kun)** ro'yxatdan o'tkazish imkoniyati mavjud.
+### 3-bosqich: Davlat ekspertizasi va guvohnoma
+Ekspertiza belgida o‘xshashlik yo‘qligini tasdiqlagach, rasmiy guvohnoma beriladi.
 
-## Narxlar va Bojlar (2026)
+| Tartib | Ekspertiza muddati | Kimga mos |
+|---|---|---|
+| **Oddiy tartib** | 7 oy | Vaqti yetarli bo‘lgan va reja asosida kirayotgan bizneslar |
+| **Tezkor tartib** | 20–40 kun | Tezda qadoq chiqarayotgan, marketpleys yoki franshizaga kirayotgan brendlar |
 
-2026-yil holatiga ko'ra, O'zbekistonda BHM (Bazaviy hisoblash miqdori) **440 000 so'm**ni tashkil etadi. 
+## Tovar belgisini patentlash xarajati nimaga bog‘liq?
 
-- **Yuridik shaxslar uchun:** Ariza topshirish 2,640,000 so'm (1 ta klass uchun).
-- **Agentlik xizmati:** Jon Branding orqali professional hamrohlik — **5 000 000 so'm** (oddiy) yoki **7 000 000 so'm** (tezkor).
+Xarajat ikki qismdan iborat: davlat bojlari (tanlangan MKTU klasslari soni va yuridik/jismoniy shaxs maqomiga qarab) hamda to‘liq yuridik hamrohlik xizmati.
 
-## Xulosa
+Barcha amaldagi tariflar va paket tarkibini [narxlar sahifasida](/narxlar) yoki [Patent xizmati](/xizmatlar/patent) bo‘limida tekshiring.
 
-Brendni patentlash — bu shunchaki qog'oz emas, bu sizning biznesingiz kelajagiga investitsiya. Kechikish raqobatchilaringizga sizning nomingizni egallab olish imkonini beradi.
+> [!CHECKLIST]
+> - Nom va logotipning yakuniy ko‘rinishi tasdiqlanganmi?
+> - Faoliyatingizga mos MKTU klasslari ro‘yxati aniqlanganmi?
+> - O‘xshashlik bo‘yicha dastlabki tekshiruv o‘tkazilganmi?
 
-Sizning brendingiz ro'yxatdan o'tishga tayyormi? [Kalkulyatorimizda hisoblab ko'ring](/uz/xizmatlar/patent-kalkulyatori) va bizning mutaxassislar bilan bog'laning.
+> [!TAKEAWAY]
+> Patentlashni kechiktirish — nomingizni boshqa tadbirkor ro‘yxatdan o‘tkazib qo‘yish xavfini oshiradi. Ishni boshlash uchun [Tovar belgisini patentlash](/xizmatlar/patent) sahifasi orqali mutaxassis bilan bog‘laning.

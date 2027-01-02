@@ -1,3 +1,12 @@
+## 2027-01-02 — Eski 7 ta o‘zbekcha blog maqolasi 7-qadamli Anti-Slop SEO standartiga o‘tkazildi + Dependabot PR #613/#614 merge
+
+- Dependabot xavfsizlik PR’lari `#613` (`services/portfolio-bot` `minimatch`) va `#614` (root `minimatch`) CI tekshiruvlaridan so‘ng `main` ga squash-merge qilindi.
+- `src/posts/uz/` dagi 28 ta maqola audit qilinib, kalka/umumiy H2/savolsiz H2 aniqlangan 7 ta maqola (`brend-identifikatsiyasi-nima.md`, `brending-nima-va-u-biznesga-qanday-yordam-beradi.md`, `brendni-ogrilikdan-himoya-qilish.md`, `ijtimoiy-tarmoqlar-uchun-dizayn.md`, `packaging-dizayni-sirlari.md`, `tovar-belgisini-royxatdan-otkazish-qollanma.md`, `restoran-brendi-keysi.md`) yangilandi:
+  - AI-slop / kalka iboralari `4 → 0`, umumiy `## Xulosa` H2 lar `2 → 0`;
+  - Answer-first kirishlar, People Also Ask savol ko‘rinishidagi H2 lar, `[!TIP]` / `[!EXAMPLE]` / `[!CHECKLIST]` / `[!TAKEAWAY]` callout bloklari (`0 → 7`), taqqoslash jadvallari (`3 → 8`) va gap ichidagi xizmat/blog ichki havolalari qo‘shildi;
+  - `node scripts/build-blog-content.mjs` bilan `src/lib/blog-markdown-content.json` (109 maqola) qayta yig‘ildi.
+- Tekshiruv: 7 ta blog test fayli (`blog-posts`, `blog-feed`, `blog-posts-workers`, `blog-inline`, `blog-list`, `blog-dates`, `blog-diagnostic`) — 49/49 test yashil.
+
 ## 2027-01-01 — PR #617 ochiq review e’tirozlari uchun minimal patch
 
 - Asos: PR head `260b2bbd74a9c8493a03334a9ba4d9699991d54a`; tekshirilgan main `e823e3dbf2632f4a2c58291bf1355daf3b784edd`. Yettita ochiq Sourcery/Codex izohi beshta masalaga tegishli.
