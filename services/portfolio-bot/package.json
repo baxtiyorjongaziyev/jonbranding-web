@@ -35,7 +35,7 @@
   "overrides": {
     "ip-address": ">=10.4.0",
     "qs": "^6.17.1",
-    "glob": "^14.0.7",
+    "glob": "^15.0.14",
     "minimatch": "^11.0.31",
     "htmlparser2": "^12.0.0"
   }
