@@ -1,3 +1,9 @@
+## 2027-01-02 — Dizayn skill to‘plami tozalandi va AGENTS.md iyerarxiyasi belgilandi
+
+- Yangi global skilllar o‘rnatildi (`~/.agents/skills/`): `Nutlope/hallmark` (v2.0.0, `sloplint.mjs`) va `agshinrajabov/no-slop-design` (v1.24.0).
+- Kontekst shishishini (skill bloat) kamaytirish uchun 5 ta takrorlanuvchi global UI skill olib tashlandi: `high-end-visual-design`, `minimalist-ui`, `redesign-existing-projects`, `gpt-taste`, `stitch-design-taste`.
+- `AGENTS.md` (`### 0. Skill Iyerarxiyasi va Ustunlik Qoidasi`), `CLAUDE.md` (7-qoida) va `GEMINI.md` (8-qoida) ga aniq rol taqsimoti va ustunlik qoidasi (`Instrument Serif` kursiv sarlavhasi `hallmark` 3-qoidasidan ustun) qo‘shildi.
+
 ## 2027-01-02 — Dependabot xavfsizlik yangilanishlari (ws va glob)
 
 - PR #613 va #614 (`minimatch` 11.0.31) merge qilinganidan keyin ham 12 ta ochiq Dependabot alerti qolgan edi: `services/case-reels` da 4 ta High `ws` (`#382–#385`) va root hamda `services/portfolio-bot` da 8 ta Medium/Low `glob` (`#371–#374`, `#377`, `#381`, `#388`, `#392`).
