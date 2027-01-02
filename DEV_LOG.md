@@ -1,3 +1,14 @@
+## 2027-01-02 — Mobil tezlik (framer-motion olib tashlandi, Oisha kechiktirildi, inlineCss) + Sanity Studio qoralamalari
+
+- **Sanity CMS:** `websiteText` bo‘yicha 16 ta xavfsiz qoralama (14 yangi oyna bo‘limi + 2 ta faqat qo‘shuvchi mavjud bo‘lim: `patentCalculatorPage` +1, `salesFlow` +24, 0 ustiga yozish) bitta tranzaksiyada (`zBWIWYIeyvVWw5eU3CpGYQ`) e’lon qilindi. `prepare-website-catalog.mts` endi 0 ta e’lon qilinmagan bo‘lim ogohlantirishini chiqaradi. 5 ta kontent qoralama (`Bekbazar`, `Beyaz`, 3 ta `blog-autopilot`) tegilmadi.
+- **Mobil tezlik (`perf/mobile-lighthouse-90`):**
+  - SSR-xavfsiz `src/hooks/use-prefers-reduced-motion.ts` qo‘shildi.
+  - Global layout va bosh sahifa boshlang‘ich to‘plamidan `framer-motion` chiqarildi (`header.tsx`, `language-switcher.tsx`, `scroll-depth-tracker.tsx` — rAF bilan cheklangan passiv `scroll`; `at-hero.tsx`, `at-quotes.tsx` — `usePrefersReducedMotion`; `lenis-provider.tsx` va `home-component.tsx` dan `MotionConfig` olib tashlandi).
+  - `reducedMotion="user"` faqat `framer-motion` ishlatadigan lazy/ichki komponentlarga (`contact-modal.tsx`, `oisha-widget.tsx`, `credentials-client.tsx`, `online-brief-wizard.tsx`, `trademark-calculator.tsx`, `testimonials.tsx`) ko‘chirildi.
+  - `oisha-callback-widget.js` `afterInteractive` → `lazyOnload` qilindi (`<head>` preload olib tashlandi).
+  - `next.config.js` da `experimental.inlineCss: true` yoqildi (5 ta render-blocking CSS `<link>` → 1 ta inline `<style>`, 249 KB raw / 44 KB gz).
+- **Lokal tekshiruv:** `typecheck` 0 xato, `lint` 0 xato, `detect.mjs` 0 topilma, 6 ta maqsadli Vitest fayli (`47/47`), `npm run build` (`579/579` sahifa). Built HTML tekshiruvi: `/uz`, `/uz/narxlar`, `/en` da `framer-motion` chunklari **0 ta**, `stylesheet <link>` **0 ta**, Oisha `<link preload>` **false**, boshlang‘ich JS `/uz` da **232 KB gz**.
+
 ## 2027-01-02 — Dizayn skill to‘plami tozalandi va AGENTS.md iyerarxiyasi belgilandi
 
 - Yangi global skilllar o‘rnatildi (`~/.agents/skills/`): `Nutlope/hallmark` (v2.0.0, `sloplint.mjs`) va `agshinrajabov/no-slop-design` (v1.24.0).

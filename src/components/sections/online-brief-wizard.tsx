@@ -1,7 +1,7 @@
 'use client';
 
 import { FC, useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -183,6 +183,7 @@ Kutilayotgan xizmatlar: ${resultObj.services}
   ].map((style) => (lang === 'zh' && zhStyles[style.id] ? { ...style, ...zhStyles[style.id] } : style));
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="container max-w-4xl mx-auto px-4">
       {/* Top Header with step label and progress */}
       <div className="mb-8">
@@ -590,6 +591,7 @@ Kutilayotgan xizmatlar: ${resultObj.services}
         lang={lang}
       />
     </div>
+    </MotionConfig>
   );
 };
 

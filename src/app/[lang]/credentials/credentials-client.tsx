@@ -3,7 +3,7 @@ import { useSiteContacts } from '@/components/site-contact-context';
 
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import CertificateCard from '@/components/credentials/certificate-card';
 import TeamSlide from '@/components/credentials/team-slide';
 import { TEAM_COPY, teamLocale } from '@/lib/team';
@@ -733,7 +733,7 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
   });
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Deck
         slides={slides}
         modalOpen={modalOpen}
@@ -787,6 +787,6 @@ export default function CredentialsClient({ cases, quotes, logos, sales, copy, l
           </div>
         </div>
       ) : null}
-    </>
+    </MotionConfig>
   );
 }

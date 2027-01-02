@@ -4,7 +4,6 @@
 import * as React from 'react';
 import { useState, useEffect, useCallback } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { useScroll, useMotionValueEvent } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { locales, localeNames, setLocaleCookie, switchLocalePath } from '@/lib/i18n/locale';
@@ -92,11 +91,27 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ lang, isInverted = 
   };
   
   const [scrolled, setScrolled] = useState(false);
-  const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 20);
-  });
+  useEffect(() => {
+    if (!isInverted || typeof window === 'undefined') {
+      setScrolled(false);
+      return;
+    }
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      setScrolled(window.scrollY > 20);
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [isInverted]);
 
   const CurrentLangIcon = localeIcons[lang];
   const triggerTone = isInverted

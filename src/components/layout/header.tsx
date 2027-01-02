@@ -1,9 +1,8 @@
 'use client';
 
-import { FC, useState, useEffect } from 'react';
+import { FC, useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useScroll, useMotionValueEvent } from 'framer-motion';
 import { useSiteContacts } from '@/components/site-contact-context';
 import { Logo } from '@/components/icons/logo';
 import { cn } from '@/lib/utils';
@@ -78,20 +77,40 @@ const Header: FC<{ lang: string; dictionary: Dictionary }> = ({ lang = 'uz', dic
     return () => mql.removeEventListener('change', handler);
   }, []);
 
-  const { scrollY } = useScroll();
+  const prevScrollYRef = useRef(0);
 
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    setScrolled(latest > 5);
-    const previous = scrollY.getPrevious() || 0;
-    const diff = Math.abs(latest - previous);
-    if (isMobileMenuOpen || latest <= 80) {
-      setVisible(true);
-    } else if (latest > previous && diff > 10) {
-      setVisible(false);
-    } else if (latest < previous && diff > 5) {
-      setVisible(true);
-    }
-  });
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    prevScrollYRef.current = window.scrollY;
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const latest = window.scrollY;
+      setScrolled(latest > 5);
+      const previous = prevScrollYRef.current;
+      prevScrollYRef.current = latest;
+      const diff = Math.abs(latest - previous);
+      if (isMobileMenuOpen || latest <= 80) {
+        setVisible(true);
+      } else if (latest > previous && diff > 10) {
+        setVisible(false);
+      } else if (latest < previous && diff > 5) {
+        setVisible(true);
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [isMobileMenuOpen]);
 
   const handleContactClick = () => {
     setMobileMenuOpen(false);

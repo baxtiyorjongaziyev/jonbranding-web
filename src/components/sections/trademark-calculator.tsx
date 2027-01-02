@@ -13,7 +13,7 @@ import { Download, Loader2, Lock, Minus, Plus, Send } from 'lucide-react';
 import { downloadEstimateImage, shareEstimateImage, type EstimateImageData, type EstimateSection } from '@/lib/patent-estimate-image';
 import { useToast } from '@/hooks/use-toast';
 import { event as gtagEvent } from '@/lib/analytics/gtag';
-import { motion } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import { Slider } from '@/components/ui/slider';
 import { HoneypotField } from '@/components/ui/honeypot-field';
 import { Checkbox } from '../ui/checkbox';
@@ -344,6 +344,7 @@ export default function TrademarkCalculator({
   if (!translations) return null;
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
       <Card className="p-6">
         <h3 className="text-xl font-bold text-foreground mb-4">{translations?.formTitle}</h3>
@@ -591,6 +592,7 @@ export default function TrademarkCalculator({
         </Card>
       </aside>
     </div>
+    </MotionConfig>
   );
 }
 

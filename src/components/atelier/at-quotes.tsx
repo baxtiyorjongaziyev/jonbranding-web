@@ -3,7 +3,7 @@
 import { type FC, type RefObject, useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { getLocalizedPath, type Locale } from '@/lib/i18n/locale';
-import { useReducedMotion } from 'framer-motion';
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { useClientReady } from '@/hooks/use-client-ready';
 import type { Testimonial } from '@/lib/types';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
@@ -30,7 +30,7 @@ type RowProps = Pick<ATQuotesProps, 'dictionary' | 'lang'> & {
 
 function VideoRow({ group, playing, dictionary, lang }: RowProps) {
   const rail = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [scrollable, setScrollable] = useState(false);
   const id = `${group.id}-sharhlar`;
 
