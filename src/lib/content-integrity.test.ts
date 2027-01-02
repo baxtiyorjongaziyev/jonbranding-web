@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { RAW_HTML } from '@/lib/blog-inline';
+import { renderBlogMarkdown } from '@/lib/blog-posts';
 import { FABRICATED_CLIENTS } from '@/lib/fabricated-clients';
 import { getPortfolioFallback, type PortfolioProject } from '@/lib/portfolio-fallbacks';
 import { staticTestimonials, staticTestimonialsEn, staticTestimonialsRu, staticTestimonialsZh } from '@/lib/static-data';
@@ -70,12 +71,23 @@ describe('content integrity', () => {
   }, 30_000);
 
   // Portable Text HTML'ni bilmaydi: maqoladagi teg o'quvchiga kod bo'lib ko'rinadi (Den Aroma keysi).
-  it('blog posts contain no raw HTML, code ticks or GitHub alert marks', () => {
-    const hits = sourceFiles(path.join(SRC_DIR, 'posts')).flatMap((file) => {
+  // Faqat qo'llab-quvvatlanadigan editorial callout bloklari ([!TIP|EXAMPLE|TAKEAWAY|CHECKLIST|NOTE|IMPORTANT|WARNING|CAUTION])
+  // ruxsat etiladi va ular HTML'da xom "[!" ko'rinishida chiqmasligi tekshiriladi.
+  it('blog posts contain no raw HTML, code ticks or unsupported alert marks', async () => {
+    const unsupportedAlert = /^\s*>\s*\[!(?!(?:TIP|EXAMPLE|TAKEAWAY|CHECKLIST|NOTE|IMPORTANT|WARNING|CAUTION)\b)/im;
+    const files = sourceFiles(path.join(SRC_DIR, 'posts'));
+    const hits = files.flatMap((file) => {
       const body = readFileSync(file, 'utf8').replace(/^---[\s\S]*?\n---/, '');
-      return [RAW_HTML, /`/, /^\s*>\s*\[!/m, /\{\{|\bundefined\b/].flatMap((mark) => body.match(mark)?.[0] ?? []).map((mark) => `${path.relative(SRC_DIR, file)}: ${mark}`);
+      return [RAW_HTML, /`/, unsupportedAlert, /\{\{|\bundefined\b/].flatMap((mark) => body.match(mark)?.[0] ?? []).map((mark) => `${path.relative(SRC_DIR, file)}: ${mark}`);
     });
     expect(hits).toEqual([]);
+
+    for (const file of files) {
+      const body = readFileSync(file, 'utf8').replace(/^---[\s\S]*?\n---/, '');
+      if (!/^\s*>\s*\[!/m.test(body)) continue;
+      const html = await renderBlogMarkdown(body, 'uz');
+      expect(html, path.relative(SRC_DIR, file)).not.toContain('[!');
+    }
   });
 
   // Mijoz gapi bitta tilda bor, o'zbekchasida yo'q bo'lsa — u tarjima emas, to'qima.
