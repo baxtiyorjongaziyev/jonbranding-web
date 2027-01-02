@@ -145,6 +145,12 @@ Barcha AI agentlar (Claude, Gemini, ChatGPT va boshqalar) **JonBranding agentlig
 Repo ichidagi `.agents/skills/` va `.claude/skills/` barcha AI agentlar uchun umumiy skill manbasi hisoblanadi.
 Har qanday frontend, UI/UX, animatsiya, sahifa yoki komponent ustida ishlaganda har bir agent quyidagi **Master Design & Craftsmanship Protocol**ga qat'iy amal qilishi SHART:
 
+### 0. Skill Iyerarxiyasi va Ustunlik Qoidasi
+- **Yangi sahifa / brend landing (0 dan qurish):** `no-slop-design` (global: brief → research → moodboard → tokens) → `hallmark` (global: brend sahifasini qurish + `sloplint.mjs`).
+- **Mavjud sahifani audit, redizayn va sayqallash:** `.agents/skills/impeccable` (`detect.mjs` → 0 xato) + `ui-craft-editorial` + `design-taste-frontend` + `ui-ux-pro-max`. (`hallmark` mavjud dizaynga faqat foydalanuvchi aniq nomi bilan chaqirganda — `/hallmark redesign <path>` yoki `/hallmark audit <path>` — qo'llaniladi.)
+- **Animatsiya va mikro-interaksiya:** `emil-design-eng` (global) + `.agents/skills/ui-animation` + `gsap-*`.
+- **Ustunlik (Conflict Resolution):** `jonbranding-web` brend qoidalari (60-30-10 palitra, `palette.test.ts`, Atelier tokenlari, CMS-first 12-qoida va `Instrument Serif` kursiv sarlavhalari `h1 em, h2 em { font-weight: 400; }`) har qanday umumiy skill qoidasidan ustun turadi. Xususan, `hallmark` ning 3-qoidasi (*"Never one italic word inside a roman heading"*) `jonbranding.uz` da brend tipografiyasi sababli rasman waive qilinadi (faux-bold taqiqi kuchda qoladi).
+
 ### 1. Vizual Uslub va Yo'nalish (Conception & Mood)
 - `.agents/skills/design-taste-frontend/SKILL.md` — Premium, brend xarakteriga ega va shablondan butunlay xoli frontend.
 - `.agents/skills/ui-craft/SKILL.md` — Discovery bosqichi, anti-slop qoidalari, proporsiyalar va qulay iyerarxiya.

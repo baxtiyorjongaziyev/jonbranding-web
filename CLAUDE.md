@@ -36,6 +36,8 @@ src/lib/static-data.ts           # staticBrands, staticTestimonials
 6. **Uzbek-first Policy** — O'zbek tili saytimizning asosiy tili. Har qanday matn yoki o'zgarish birinchi navbatda o'zbek tilida (uz.json da) amalga oshiriladi, so'ngra boshqa 3 ta tilga tarjima qilinadi.
    - **Dizayn o'zgarsa ham ma'lumot CMS'dan olinadi** (egasi, 2026-12-31): tafsiloti `AGENTS.md`, 12-qoida.
 7. **Master Design & Anti-AI-Slop Qoidalari (.claude/skills/ va .agents/skills/)**:
+   - **Iyerarxiya:** Yangi sahifa (0 dan): `no-slop-design` → `hallmark` (`sloplint.mjs`); mavjud sahifa audit/polish: `impeccable` + `ui-craft-editorial` + `design-taste-frontend` + `ui-ux-pro-max`; motion: `emil-design-eng` + `ui-animation`.
+   - **Ustunlik:** `jonbranding-web` brend qoidalari (60-30-10, `Instrument Serif` kursiv sarlavha) umumiy skill qoidalaridan ustun (`hallmark` 3-qoidasi — sarlavhada kursiv so'z taqiqi — rasman waive qilinadi, faux-bold taqiqi kuchda qoladi).
    - Har qanday UI/UX yoki sahifa yaratish/tahrirlashda `design-taste-frontend`, `ui-craft`, `ui-craft-editorial`, `colorize`, `kinetic-typography` skill'lariga amal qilinadi.
    - **60-30-10 tizimi:** 60% fon oq `#FFFFFF`, 30% struktura to'q siyoh `#0A0B0E`, 10% elektr aksent `#2554FF` (hover `#1D4ED8`).
    - **Rang qo'riqchisi:** `src/lib/palette.test.ts` — yangi begona hex rang CI'ni yiqitadi. Eski ranglar `palette-baseline.json`da muzlatilgan (faqat kichrayadi). Tozalagach: `UPDATE_PALETTE_BASELINE=1 npx vitest run src/lib/palette.test.ts`.
